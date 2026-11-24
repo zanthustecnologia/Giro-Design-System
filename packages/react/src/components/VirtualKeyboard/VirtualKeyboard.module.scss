@@ -22,23 +22,23 @@
 }
 
 .container {
-  font-family: var(--font-family-primary);
+  font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
   width: 100%;
   container-type: inline-size;
   container-name: vkeyboard;
 
   :global(.hg-theme-default) {
-    font-family: var(--font-family-primary);
-    font-weight: var(--font-weight-medium);
-    background-color: var(--color-neutral-high-default);
+    font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
+    font-weight: var(--virtual-keyboard-font-weight, var(--font-weight-medium));
+    background-color: var(--virtual-keyboard-background, var(--color-neutral-high-default));
 
     :global(.hg-button) {
-      font-family: var(--font-family-primary);
-      font-weight: var(--font-weight-medium);
+      font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
+      font-weight: var(--virtual-keyboard-font-weight, var(--font-weight-medium));
       @include fluid-font(20, 2, 40);
       height: 44px;
-      background-color: var(--color-neutral-high-medium);
-      border-radius: var(--border-radius-8);
+      background-color: var(--virtual-keyboard-key-background, var(--color-neutral-high-medium));
+      border-radius: var(--virtual-keyboard-key-radius, var(--border-radius-8));
       box-shadow: none;
       line-height: 1;
 
@@ -60,8 +60,8 @@
       border-bottom: none;
     }
     :global(.hg-button[data-skbtn="{enter}"]) {
-      background-color: var(--color-brand-primary-default);
-      color: var(--color-neutral-high-default);
+      background-color: var(--virtual-keyboard-action-background, var(--color-brand-primary-default));
+      color: var(--virtual-keyboard-action-color, var(--color-neutral-high-default));
     }
   }
 
@@ -100,7 +100,7 @@
 
       :global(.hg-button) {
         @include buttonFlex;
-        border-radius: var(--border-radius-8);
+        border-radius: var(--virtual-keyboard-key-radius, var(--border-radius-8));
         height: auto;
         // max-height: 80px;
       }
@@ -177,7 +177,7 @@
 
       :global(.hg-row) {
         flex: 1 0 auto;
-        min-height: calc(44px + 2 * var(--spacing-4));
+        min-height: calc(44px + 2 * var(--virtual-keyboard-key-margin, var(--spacing-4)));
         // max-height: 60px;
       }
 
@@ -205,18 +205,18 @@
   &.mode--fixed {
     display: flex;
     flex-direction: column;
-    border: var(--border-width-1) solid var(--color-neutral-high-medium);
-    border-radius: var(--border-radius-12);
+    border: var(--virtual-keyboard-border-width, var(--border-width-1)) solid var(--virtual-keyboard-fixed-border, var(--color-neutral-high-medium));
+    border-radius: var(--virtual-keyboard-fixed-radius, var(--border-radius-12));
     overflow: hidden;
-    background-color: var(--color-neutral-high-default);
+    background-color: var(--virtual-keyboard-background, var(--color-neutral-high-default));
 
     .textFieldContainer {
-      padding: var(--spacing-8);
-      background-color: var(--color-neutral-high-default);
+      padding: var(--virtual-keyboard-field-padding, var(--spacing-8));
+      background-color: var(--virtual-keyboard-background, var(--color-neutral-high-default));
     }
 
     .keyboardWrapper {
-      padding: 0 var(--spacing-4) var(--spacing-4);
+      padding: 0 var(--virtual-keyboard-padding, var(--spacing-4)) var(--virtual-keyboard-padding, var(--spacing-4));
       flex: 1;
       min-height: 0;
     }
@@ -232,7 +232,7 @@
     }
 
     :global(.hg-theme-default) {
-      border-radius: var(--border-radius-none);
+      border-radius: 0;
     }
 
     :global(.hg-button[data-skbtn="{enter}"]) {
@@ -243,9 +243,9 @@
 
 .overlay {
   position: fixed;
-  bottom: var(--spacing-0);
-  left: var(--spacing-0);
-  right: var(--spacing-0);
+  bottom: 0;
+  left: 0;
+  right: 0;
   // Radix Dialog/Popover (modal=true) zera `pointer-events` em document.body enquanto está
   // aberto, reabilitando apenas no seu próprio Content. Como este overlay é portalizado
   // separadamente para document.body, precisa reafirmar `pointer-events: auto` explicitamente
@@ -259,15 +259,15 @@
   container-name: vkeyboard-native;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-neutral-high-default);
+  background-color: var(--virtual-keyboard-background, var(--color-neutral-high-default));
   // backdrop-filter: blur(20px);
-  border-top: var(--border-width-1) solid var(--color-neutral-high-dark);
+  border-top: var(--virtual-keyboard-border-width, var(--border-width-1)) solid var(--virtual-keyboard-border, var(--color-neutral-high-dark));
   transform: translateY(100%);
   transition: transform 0.25s ease-out;
   will-change: transform;
-  font-family: var(--font-family-primary);
-  font-weight: var(--font-weight-medium);
-  padding: var(--spacing-4);
+  font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
+  font-weight: var(--virtual-keyboard-font-weight, var(--font-weight-medium));
+  padding: var(--virtual-keyboard-padding, var(--spacing-4));
 
   .keyboardWrapper {
     flex: 1;
@@ -275,25 +275,25 @@
   }
 
   :global(.hg-theme-default) {
-    font-family: var(--font-family-primary);
-    border-radius: var(--border-radius-none);
-    font-weight: var(--font-weight-medium);
-    background-color: var(--color-neutral-high-default);
+    font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
+    border-radius: 0;
+    font-weight: var(--virtual-keyboard-font-weight, var(--font-weight-medium));
+    background-color: var(--virtual-keyboard-background, var(--color-neutral-high-default));
     // backdrop-filter: blur(20px);
     box-shadow: none;
     height: 100%;
 
     :global(.hg-button) {
-      font-family: var(--font-family-primary);
-      font-weight: var(--font-weight-medium);
+      font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
+      font-weight: var(--virtual-keyboard-font-weight, var(--font-weight-medium));
       @include fluid-font(20, 2, 40);
-      background-color: var(--color-neutral-high-medium);
-      margin: var(--spacing-4);
+      background-color: var(--virtual-keyboard-key-background, var(--color-neutral-high-medium));
+      margin: var(--virtual-keyboard-key-margin, var(--spacing-4));
       height: auto;
       min-height: 44px;
       line-height: 1;
       letter-spacing: normal;
-      border-radius: var(--border-radius-8);
+      border-radius: var(--virtual-keyboard-key-radius, var(--border-radius-8));
       display: inline-flex;
       flex-direction: row;
       justify-content: center;
@@ -314,8 +314,8 @@
      }
 
     :global(.hg-button[data-skbtn="{enter}"]) {
-      background-color: var(--color-brand-primary-default);
-      color: var(--color-neutral-high-default);
+      background-color: var(--virtual-keyboard-action-background, var(--color-brand-primary-default));
+      color: var(--virtual-keyboard-action-color, var(--color-neutral-high-default));
     }
   }
 
@@ -341,8 +341,8 @@
       transform: translateX(-50%);
       width: 100vw;
       height: 100%;
-      background-color: var(--color-neutral-high-default);
-      border-top: var(--border-width-1) solid var(--color-neutral-high-dark);
+      background-color: var(--virtual-keyboard-background, var(--color-neutral-high-default));
+      border-top: var(--virtual-keyboard-border-width, var(--border-width-1)) solid var(--virtual-keyboard-border, var(--color-neutral-high-dark));
     }
 
     &.overlayOpen {
@@ -370,8 +370,8 @@
 
       :global(.hg-row) {
         flex: 1 0 auto;
-        min-height: calc(44px + 2 * var(--spacing-4));
-        // max-height: calc(80px + 2 * var(--spacing-4));
+        min-height: calc(44px + 2 * var(--virtual-keyboard-key-margin, var(--spacing-4)));
+        // max-height: calc(80px + 2 * var(--virtual-keyboard-key-margin, var(--spacing-4)));
       }
 
       :global(.hg-button[data-skbtn="{//}"]) {
@@ -465,14 +465,14 @@
   justify-content: center;
   width: 50px;
   height: 50px;
-  padding: var(--spacing-4);
-  border-radius: var(--border-radius-8);
-  border: var(--border-width-1) solid var(--color-neutral-low-light);
-  background: var(--color-neutral-high-medium);
+  padding: var(--virtual-keyboard-popup-padding, var(--spacing-4));
+  border-radius: var(--virtual-keyboard-popup-radius, var(--border-radius-8));
+  border: var(--virtual-keyboard-border-width, var(--border-width-1)) solid var(--virtual-keyboard-popup-border, var(--color-neutral-low-medium));
+  background: var(--virtual-keyboard-popup-background, var(--color-neutral-high-medium));
   box-shadow: none;
-  font-family: var(--font-family-primary);
+  font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
   @include fluid-font(20, 2, 40);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--virtual-keyboard-font-weight, var(--font-weight-medium));
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -488,34 +488,34 @@
   display: inline-flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--spacing-4);
-  padding: var(--spacing-4);
-  border-radius: var(--border-radius-8);
-  border: var(--border-width-1) solid var(--color-neutral-low-light);
-  background: var(--color-neutral-high-medium);
+  gap: var(--virtual-keyboard-popup-gap, var(--spacing-4));
+  padding: var(--virtual-keyboard-popup-padding, var(--spacing-4));
+  border-radius: var(--virtual-keyboard-popup-radius, var(--border-radius-8));
+  border: var(--virtual-keyboard-border-width, var(--border-width-1)) solid var(--virtual-keyboard-popup-border, var(--color-neutral-low-medium));
+  background: var(--virtual-keyboard-popup-background, var(--color-neutral-high-medium));
   box-shadow: none;
 }
 
 .accentMenuRow {
   display: flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--virtual-keyboard-popup-gap, var(--spacing-4));
 }
 
 .accentOption {
   min-width: 50px;
   height: 50px;
-  padding: 0 var(--spacing-8);
+  padding: 0 var(--virtual-keyboard-option-padding-inline, var(--spacing-8));
   border: none;
-  border-radius: var(--border-radius-8);
-  font-family: var(--font-family-primary);
+  border-radius: var(--virtual-keyboard-option-radius, var(--border-radius-8));
+  font-family: var(--virtual-keyboard-font-family, var(--font-family-primary));
   @include fluid-font(20, 2, 40);
   background: none;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--virtual-keyboard-font-weight, var(--font-weight-medium));
   cursor: pointer;
 
   &:hover {
-    background: var(--color-neutral-high-light);
+    background: var(--virtual-keyboard-option-background-hover, var(--color-neutral-high-light));
   }
 
   &:focus-visible {
@@ -530,7 +530,7 @@
 @container vkeyboard (min-width: 769px) {
   :global(.hg-theme-default) {
     :global(.hg-button) {
-      margin: var(--spacing-4);
+      margin: var(--virtual-keyboard-key-margin, var(--spacing-4));
     }
   }
 }
@@ -546,11 +546,11 @@
 
 @container vkeyboard (max-width: 480px) {
   .textFieldContainer {
-    padding: var(--spacing-4);
+    padding: var(--virtual-keyboard-padding, var(--spacing-4));
   }
 
   .keyboardWrapper {
-    padding: 2px var(--spacing-4) var(--spacing-4);
+    padding: 2px var(--virtual-keyboard-padding, var(--spacing-4)) var(--virtual-keyboard-padding, var(--spacing-4));
   }
 
   :global(.hg-theme-default) {
@@ -563,11 +563,11 @@
 
 @container vkeyboard (max-width: 390px) {
   .textFieldContainer {
-    padding: var(--spacing-4) var(--spacing-4) 2px;
+    padding: var(--virtual-keyboard-padding, var(--spacing-4)) var(--virtual-keyboard-padding, var(--spacing-4)) 2px;
   }
 
   .keyboardWrapper {
-    padding: 2px 2px var(--spacing-4);
+    padding: 2px 2px var(--virtual-keyboard-padding, var(--spacing-4));
   }
 
   :global(.hg-theme-default) {
@@ -591,7 +591,7 @@
     :global(.hg-button) {
       min-height: 38px;
       margin: 2px;
-      border-radius: var(--border-radius-4);
+      border-radius: var(--virtual-keyboard-key-radius-compact, var(--border-radius-4));
     }
   }
 }
@@ -606,7 +606,7 @@
     :global(.hg-theme-default) {
       :global(.hg-button) {
         min-height: clamp(44px, 6dvh, 64px);
-        margin: var(--spacing-4);
+        margin: var(--virtual-keyboard-key-margin, var(--spacing-4));
       }
     }
   }
@@ -651,13 +651,13 @@
 
 @media (max-width: 360px) {
   .overlay {
-    padding: 2px 2px var(--spacing-4);
+    padding: 2px 2px var(--virtual-keyboard-padding, var(--spacing-4));
 
     :global(.hg-theme-default) {
       :global(.hg-button) {
         min-height: clamp(38px, 6dvh, 48px);
         margin: 2px;
-        border-radius: var(--border-radius-4);
+        border-radius: var(--virtual-keyboard-key-radius-compact, var(--border-radius-4));
       }
     }
   }
@@ -700,7 +700,7 @@
   .accentOption {
     min-width: 44px;
     height: 44px;
-    padding: 0 var(--spacing-4);
+    padding: 0 var(--virtual-keyboard-option-padding-inline-compact, var(--spacing-4));
   }
 }
 
@@ -713,6 +713,6 @@
   .accentOption {
     min-width: 44px;
     height: 44px;
-    padding: 0 var(--spacing-4);
+    padding: 0 var(--virtual-keyboard-option-padding-inline-compact, var(--spacing-4));
   }
 }

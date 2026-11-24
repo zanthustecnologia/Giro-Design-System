@@ -1,0 +1,40 @@
+{
+  "virtualKeyboard": {
+    "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
+    "fontWeight":  { "value": "{font.weight.label}",     "type": "fontWeight" },
+    "background":  { "value": "{color.surface.default}", "type": "color" },
+    "padding":     { "value": "{space.inset.2xs}",       "type": "dimension" },
+    "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}",  "type": "color" },
+    "fixed": {
+      "border": { "value": "{color.border.subtle}", "type": "color" },
+      "radius": { "value": "{radius.md}",           "type": "borderRadius" }
+    },
+    "field": {
+      "padding": { "value": "{space.inset.xs}", "type": "dimension" }
+    },
+    "key": {
+      "background":    { "value": "{color.surface.sunken}", "type": "color" },
+      "radius":        { "value": "{radius.sm}",            "type": "borderRadius" },
+      "radiusCompact": { "value": "{radius.xs}",            "type": "borderRadius" },
+      "margin":        { "value": "{space.gap.2xs}",        "type": "dimension" }
+    },
+    "action": {
+      "background": { "value": "{color.interactive.primary.default}", "type": "color" },
+      "color":      { "value": "{color.text.onBrand}",                "type": "color" }
+    },
+    "popup": {
+      "background": { "value": "{color.surface.sunken}", "type": "color" },
+      "border":     { "value": "{color.border.strong}",  "type": "color" },
+      "radius":     { "value": "{radius.sm}",            "type": "borderRadius" },
+      "padding":    { "value": "{space.inset.2xs}",      "type": "dimension" },
+      "gap":        { "value": "{space.gap.2xs}",        "type": "dimension" }
+    },
+    "option": {
+      "paddingInline":   { "value": "{space.inset.xs}",       "type": "dimension" },
+      "paddingInlineCompact": { "value": "{space.inset.2xs}", "type": "dimension" },
+      "radius":          { "value": "{radius.sm}",            "type": "borderRadius" },
+      "backgroundHover": { "value": "{color.surface.subtle}", "type": "color" }
+    }
+  }
+}

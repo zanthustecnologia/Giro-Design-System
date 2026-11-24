@@ -368,4 +368,28 @@
   --verification-code-error-color: var(--color-text-alert);
   --verification-code-error-font-size: var(--font-size-label-sm);
   --verification-code-error-font-weight: var(--font-weight-body);
+  --virtual-keyboard-font-family: var(--font-family-body);
+  --virtual-keyboard-font-weight: var(--font-weight-label);
+  --virtual-keyboard-background: var(--color-surface-default);
+  --virtual-keyboard-padding: var(--space-inset-2xs);
+  --virtual-keyboard-border-width: var(--border-width-default);
+  --virtual-keyboard-border: var(--color-border-default);
+  --virtual-keyboard-fixed-border: var(--color-border-subtle);
+  --virtual-keyboard-fixed-radius: var(--radius-md);
+  --virtual-keyboard-field-padding: var(--space-inset-xs);
+  --virtual-keyboard-key-background: var(--color-surface-sunken);
+  --virtual-keyboard-key-radius: var(--radius-sm);
+  --virtual-keyboard-key-radius-compact: var(--radius-xs);
+  --virtual-keyboard-key-margin: var(--space-gap-2xs);
+  --virtual-keyboard-action-background: var(--color-interactive-primary-default);
+  --virtual-keyboard-action-color: var(--color-text-on-brand);
+  --virtual-keyboard-popup-background: var(--color-surface-sunken);
+  --virtual-keyboard-popup-border: var(--color-border-strong);
+  --virtual-keyboard-popup-radius: var(--radius-sm);
+  --virtual-keyboard-popup-padding: var(--space-inset-2xs);
+  --virtual-keyboard-popup-gap: var(--space-gap-2xs);
+  --virtual-keyboard-option-padding-inline: var(--space-inset-xs);
+  --virtual-keyboard-option-padding-inline-compact: var(--space-inset-2xs);
+  --virtual-keyboard-option-radius: var(--radius-sm);
+  --virtual-keyboard-option-background-hover: var(--color-surface-subtle);
 }
