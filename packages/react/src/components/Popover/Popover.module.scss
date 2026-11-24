@@ -1,6 +1,6 @@
 .Content {
-	background-color: var(--color-neutral-high-default);
-	border-radius: var(--border-radius-8);
+	background-color: var(--popover-background, var(--color-neutral-high-default));
+	border-radius: var(--popover-radius, var(--border-radius-8));
 	box-shadow: 0 2px 16px 0px rgba(0, 0, 0, 0.20);
 	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	will-change: transform, opacity;
@@ -22,17 +22,17 @@
 .IconButton {
 	all: unset;
 	font-family: inherit;
-	border-radius: var(--border-radius-circular);
+	border-radius: var(--popover-close-radius, var(--border-radius-circular));
 	height: 16px;
 	width: 16px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	background-color: var(--color-neutral-high-default);
+	background-color: var(--popover-close-background, var(--color-neutral-high-default));
 }
 
 .Arrow {
-	fill: var(--color-neutral-high-default);
+	fill: var(--popover-background, var(--color-neutral-high-default));
 }
 
 @keyframes slideUpAndFade {

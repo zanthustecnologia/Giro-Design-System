@@ -1,0 +1,25 @@
+{
+  "chips": {
+    "background": {
+      "default":  { "value": "{color.surface.sunken}",         "type": "color" },
+      "brand":    { "value": "{color.surface.brand.subtle}",   "type": "color" },
+      "success":  { "value": "{color.surface.success.subtle}", "type": "color" },
+      "alert":    { "value": "{color.surface.alert.subtle}",   "type": "color" },
+      "disabled": { "value": "{color.surface.subtle}",         "type": "color" }
+    },
+    "color": {
+      "default":  { "value": "{color.text.primary}",  "type": "color" },
+      "disabled": { "value": "{color.text.disabled}", "type": "color" }
+    },
+    "paddingBlock":  { "value": "{space.inset.xs}",    "type": "dimension" },
+    "paddingInline": { "value": "{space.inset.md}",    "type": "dimension" },
+    "radius":        { "value": "{radius.full}",       "type": "borderRadius" },
+    "fontFamily":    { "value": "{font.family.body}",  "type": "fontFamily" },
+    "fontSize":      { "value": "{font.size.label.md}", "type": "fontSize" },
+    "fontWeight":    { "value": "{font.weight.label}", "type": "fontWeight" },
+    "icon": {
+      "size":          { "value": "{size.16}",        "type": "dimension" },
+      "paddingInline": { "value": "{space.inset.xs}", "type": "dimension" }
+    }
+  }
+}

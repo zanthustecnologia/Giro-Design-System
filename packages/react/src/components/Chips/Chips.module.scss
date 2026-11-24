@@ -2,17 +2,17 @@
 
 .chips {
   --giro-scale: 1;
-  --chips-bg: var(--color-neutral-high-medium);
-  --chips-text: var(--color-neutral-low-default);
+  --chips-bg: var(--chips-background-default, var(--color-neutral-high-medium));
+  --chips-text: var(--chips-color-default, var(--color-neutral-low-default));
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: scale(var(--spacing-8)) scale(var(--spacing-16));
-  border-radius: scale(var(--border-radius-pill));
-  font-family: var(--font-family-primary);
-  font-size: scale(var(--font-size-14));
-  font-weight: var(--font-weight-medium);
+  padding: scale(var(--chips-padding-block, var(--spacing-8))) scale(var(--chips-padding-inline, var(--spacing-16)));
+  border-radius: scale(var(--chips-radius, var(--border-radius-pill)));
+  font-family: var(--chips-font-family, var(--font-family-primary));
+  font-size: scale(var(--chips-font-size, var(--font-size-14)));
+  font-weight: var(--chips-font-weight, var(--font-weight-medium));
   background-color: var(--chips-bg);
   color: var(--chips-text);
 }
@@ -26,8 +26,8 @@
   align-items: center;
   justify-content: center;
   color: inherit;
-  padding: var(--spacing-0) scale(var(--spacing-8));
-  font-size: scale(var(--font-size-16));
+  padding: var(--spacing-0) scale(var(--chips-icon-padding-inline, var(--spacing-8)));
+  font-size: scale(var(--chips-icon-size, var(--font-size-16)));
 
   svg {
     width: 1em;
@@ -40,8 +40,8 @@
   align-items: center;
   justify-content: center;
   color: inherit;
-  padding: var(--spacing-0) scale(var(--spacing-8));
-  font-size: scale(var(--font-size-16));
+  padding: var(--spacing-0) scale(var(--chips-icon-padding-inline, var(--spacing-8)));
+  font-size: scale(var(--chips-icon-size, var(--font-size-16)));
 
   svg {
     width: 1em;
@@ -50,27 +50,27 @@
 }
 
 .hasLeftIcon {
-  padding: scale(var(--spacing-8)) scale(var(--spacing-16)) scale(var(--spacing-8)) var(--spacing-0);
+  padding: scale(var(--chips-padding-block, var(--spacing-8))) scale(var(--chips-padding-inline, var(--spacing-16))) scale(var(--chips-padding-block, var(--spacing-8))) var(--spacing-0);
 }
 
 .hasRightIcon {
-  padding: scale(var(--spacing-8)) var(--spacing-0) scale(var(--spacing-8)) scale(var(--spacing-16));
+  padding: scale(var(--chips-padding-block, var(--spacing-8))) var(--spacing-0) scale(var(--chips-padding-block, var(--spacing-8))) scale(var(--chips-padding-inline, var(--spacing-16)));
 }
 
 .hasLeftIcon.hasRightIcon {
-  padding: scale(var(--spacing-8)) var(--spacing-0);
+  padding: scale(var(--chips-padding-block, var(--spacing-8))) var(--spacing-0);
 }
 
 .brand {
-  --chips-bg: var(--color-brand-primary-light);
+  --chips-bg: var(--chips-background-brand, var(--color-brand-primary-light));
 }
 
 .success {
-  --chips-bg: var(--color-feedback-success-light);
+  --chips-bg: var(--chips-background-success, var(--color-feedback-success-light));
 }
 
 .alert {
-  --chips-bg: var(--color-feedback-alert-light);
+  --chips-bg: var(--chips-background-alert, var(--color-feedback-alert-light));
 }
 
 .interactive {
@@ -78,8 +78,8 @@
 }
 
 .disabled {
-  --chips-bg: var(--color-neutral-high-light);
-  --chips-text: var(--color-neutral-low-light);
+  --chips-bg: var(--chips-background-disabled, var(--color-neutral-high-light));
+  --chips-text: var(--chips-color-disabled, var(--color-neutral-low-light));
   cursor: not-allowed;
   pointer-events: none;
 }

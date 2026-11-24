@@ -1,0 +1,10 @@
+{
+  "popover": {
+    "background": { "value": "{color.surface.default}", "type": "color" },
+    "radius":     { "value": "{radius.sm}",             "type": "borderRadius" },
+    "close": {
+      "background": { "value": "{color.surface.default}", "type": "color" },
+      "radius":     { "value": "{radius.round}",          "type": "borderRadius" }
+    }
+  }
+}
