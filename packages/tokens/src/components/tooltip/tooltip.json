@@ -1,6 +1,6 @@
 {
   "tooltip": {
-    "background":    { "value": "{color.surface.inverse}", "type": "color" },
+    "background":    { "value": "{color.surface.inverseSubtle}", "type": "color" },
     "color":         { "value": "{color.text.inverse}",    "type": "color" },
     "fontFamily":    { "value": "{font.family.body}",      "type": "fontFamily" },
     "fontSize":      { "value": "{font.size.body.sm}",     "type": "fontSize" },

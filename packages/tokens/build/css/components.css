@@ -159,7 +159,7 @@
   --toast-viewport-padding-lg: var(--space-container-2xl);
   --toast-viewport-padding-md: var(--space-container-lg);
   --toast-viewport-padding-sm: var(--space-container-sm);
-  --toast-background: var(--color-surface-inverse);
+  --toast-background: var(--color-surface-inverse-subtle);
   --toast-color: var(--color-text-inverse);
   --toast-radius: var(--radius-sm);
   --toast-min-height: var(--size-component-xl);
@@ -205,7 +205,7 @@
   --toggle-button-lg-padding-inline-with-icon: var(--space-inset-md);
   --toggle-button-sm-height: var(--size-component-md);
   --toggle-button-sm-padding-inline-with-icon: var(--space-inset-xs);
-  --tooltip-background: var(--color-surface-inverse);
+  --tooltip-background: var(--color-surface-inverse-subtle);
   --tooltip-color: var(--color-text-inverse);
   --tooltip-font-family: var(--font-family-body);
   --tooltip-font-size: var(--font-size-body-sm);

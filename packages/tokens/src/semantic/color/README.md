@@ -29,6 +29,7 @@ Camadas de conteúdo sobre o background — cards, modais, drawers, painéis.
 | `surface.subtle` | `color.neutral.100` | Superfície leve |
 | `surface.sunken` | `color.neutral.200` | Superfície rebaixada |
 | `surface.inverse` | `color.neutral.900` | Superfície invertida |
+| `surface.inverseSubtle` | `color.neutral.800` | Superfície invertida suave (tooltips, toasts) |
 | `surface.brand.default` | `color.brand.primary.500` | Superfície de marca |
 | `surface.brand.subtle` | `color.brand.primary.100` | Superfície de marca suave |
 | `surface.success.default` | `color.feedback.success.500` | Superfície de sucesso |

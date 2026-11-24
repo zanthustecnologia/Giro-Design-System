@@ -21,6 +21,10 @@
         "value": "{color.neutral.900}",
         "type": "color"
       },
+      "inverseSubtle": {
+        "value": "{color.neutral.800}",
+        "type": "color"
+      },
       "brand": {
         "default": {
           "value": "{color.brand.primary.500}",

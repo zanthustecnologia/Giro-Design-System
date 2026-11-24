@@ -8,7 +8,7 @@
         "sm": { "value": "{space.container.sm}",   "type": "dimension" }
       }
     },
-    "background":    { "value": "{color.surface.inverse}", "type": "color" },
+    "background":    { "value": "{color.surface.inverseSubtle}", "type": "color" },
     "color":         { "value": "{color.text.inverse}",    "type": "color" },
     "radius":        { "value": "{radius.sm}",             "type": "borderRadius" },
     "minHeight":     { "value": "{size.component.xl}",     "type": "dimension" },

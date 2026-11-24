@@ -6,6 +6,7 @@
       "sunken":   { "value": "{color.neutral.800}", "type": "color" },
       "pressed":  { "value": "{color.neutral.700}", "type": "color" },
       "inverse":  { "value": "{color.neutral.0}",   "type": "color" },
+      "inverseSubtle": { "value": "{color.neutral.100}", "type": "color" },
       "brand": {
         "subtle": { "value": "{color.brand.primary.700}", "type": "color" }
       },

@@ -50,6 +50,7 @@
   --color-surface-sunken: var(--color-neutral-200);
   --color-surface-pressed: var(--color-neutral-300);
   --color-surface-inverse: var(--color-neutral-900);
+  --color-surface-inverse-subtle: var(--color-neutral-800);
   --color-surface-brand-default: var(--color-brand-primary-500);
   --color-surface-brand-subtle: var(--color-brand-primary-100);
   --color-surface-success-default: var(--color-feedback-success-500);
