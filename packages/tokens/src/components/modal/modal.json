@@ -1,0 +1,27 @@
+{
+  "modal": {
+    "overlay": { "value": "{color.surface.inverse}", "type": "color" },
+    "background":  { "value": "{color.surface.default}", "type": "color" },
+    "radius":      { "value": "{radius.lg}",             "type": "borderRadius" },
+    "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}",  "type": "color" },
+    "gutter":      { "value": "{space.container.lg}",    "type": "dimension" },
+    "padding":     { "value": "{space.container.md}",    "type": "dimension" },
+    "header": {
+      "gap": { "value": "{space.gap.xs}", "type": "dimension" }
+    },
+    "title": {
+      "color":      { "value": "{color.text.primary}",  "type": "color" },
+      "fontFamily": { "value": "{font.family.heading}", "type": "fontFamily" },
+      "fontSize":   { "value": "{font.size.title.md}",  "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.title}",   "type": "fontWeight" }
+    },
+    "body": {
+      "paddingBlock": { "value": "{space.container.sm}",   "type": "dimension" },
+      "color":        { "value": "{color.text.secondary}", "type": "color" },
+      "fontFamily":   { "value": "{font.family.body}",     "type": "fontFamily" },
+      "fontSize":     { "value": "{font.size.body.md}",    "type": "fontSize" },
+      "fontWeight":   { "value": "{font.weight.body}",     "type": "fontWeight" }
+    }
+  }
+}

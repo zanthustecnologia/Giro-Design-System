@@ -2,7 +2,7 @@
 
 .drawerShadow {
   position: fixed;
-  background-color: var(--color-neutral-low-default);
+  background-color: var(--drawer-overlay, var(--color-neutral-low-default));
   left: 0;
   right: 0;
   bottom: 0;
@@ -20,15 +20,15 @@
 
 .drawerSidebar {
   position: fixed;
-  background-color: var(--color-neutral-high-default);
-  border: var(--border-width-1) solid var(--color-neutral-high-dark);
-  right: var(--spacing-0);
-  top: var(--spacing-0);
-  bottom: var(--spacing-0);
+  background-color: var(--drawer-background, var(--color-neutral-high-default));
+  border: var(--drawer-border-width, var(--border-width-1)) solid var(--drawer-border, var(--color-neutral-high-dark));
+  right: 0;
+  top: 0;
+  bottom: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  font-family: var(--font-family-primary);
+  font-family: var(--drawer-font-family, var(--font-family-primary));
   width: 0;
   opacity: 0;
   visibility: hidden;
@@ -37,7 +37,7 @@
 
   @media (max-width: 768px) {
     width: 100%;
-    right: var(--spacing-0);
+    right: 0;
     transform: translateX(100%);
 
     &--open {
@@ -72,15 +72,15 @@
 .drawerSidebar .drawerTitleClose {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
-  padding: var(--spacing-24) var(--spacing-24) var(--spacing-0) var(--spacing-24);
+  gap: var(--drawer-header-gap, var(--spacing-8));
+  padding: var(--drawer-padding, var(--spacing-24)) var(--drawer-padding, var(--spacing-24)) 0 var(--drawer-padding, var(--spacing-24));
   flex-shrink: 0;
 }
 
 .drawerSidebar .drawerTitleClose .drawerTitle {
-  font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  font-size: var(--drawer-title-font-size, var(--font-size-24));
+  font-weight: var(--drawer-title-font-weight, var(--font-weight-medium));
+  color: var(--drawer-title-color, var(--color-neutral-low-default));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -96,21 +96,21 @@
   position: relative;
   display: flex;
   flex-direction: column;
- padding: var(--spacing-24) calc(var(--spacing-24) - var(--drawer-scrollbar-width, 0px)) var(--spacing-24) var(--spacing-24);
+ padding: var(--drawer-padding, var(--spacing-24)) calc(var(--drawer-padding, var(--spacing-24)) - var(--drawer-scrollbar-width, 0px)) var(--drawer-padding, var(--spacing-24)) var(--drawer-padding, var(--spacing-24));
   overflow-x: visible;
   @include scrollable-area();
 }
 
 .drawerChildren {
-  font-size: var(--font-size-16);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-neutral-low-default);
+  font-size: var(--drawer-content-font-size, var(--font-size-16));
+  font-weight: var(--drawer-content-font-weight, var(--font-weight-regular));
+  color: var(--drawer-content-color, var(--color-neutral-low-default));
 }
 
 .drawerHeaderContent {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--drawer-header-gap, var(--spacing-8));
   flex-shrink: 0;
 }
 

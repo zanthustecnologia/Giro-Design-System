@@ -5,7 +5,7 @@
 
 .DialogOverlay {
 	opacity: 0.3;
-	background-color: var(--color-neutral-low-default);
+	background-color: var(--dialog-overlay, var(--color-neutral-low-default));
 	position: fixed;
 	inset: 0;
 
@@ -13,16 +13,16 @@
 }
 
 .DialogContent {
-	background: var(--color-neutral-high-default);
+	background: var(--dialog-background, var(--color-neutral-high-default));
 	position: fixed;
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
 	width: 400px;
 	max-height: 50vh;
-	padding: var(--spacing-24);
-	border-radius: var(--border-radius-16);
-	border: var(--border-width-1) solid var(--color-neutral-high-dark);
+	padding: var(--dialog-padding, var(--spacing-24));
+	border-radius: var(--dialog-radius, var(--border-radius-16));
+	border: var(--dialog-border-width, var(--border-width-1)) solid var(--dialog-border, var(--color-neutral-high-dark));
 
 	@include content-scale-transition();
 }
@@ -33,26 +33,26 @@
 .DialogTitle {
 	display: flex;
 	align-items: center;
-	margin: var(--spacing-0) var(--spacing-0) var(--spacing-16) var(--spacing-0) !important;
-	color: var(--color-neutral-low-default);
-	font-size: var(--font-size-20);
-	font-weight: var(--font-weight-bold);
-	font-family: var(--font-family-primary);
+	margin: 0 0 var(--dialog-title-margin-bottom, var(--spacing-16)) 0 !important;
+	color: var(--dialog-title-color, var(--color-neutral-low-default));
+	font-size: var(--dialog-title-font-size, var(--font-size-20));
+	font-weight: var(--dialog-title-font-weight, var(--font-weight-medium));
+	font-family: var(--dialog-title-font-family, var(--font-family-primary));
 }
 
 .DialogDescription {
-	margin-bottom: var(--spacing-32);
-	color: var(--color-neutral-low-dark);
-	font-family: var(--font-family-primary);
-	font-weight: var(--font-weight-regular);
-	font-size: var(--font-size-16);
+	margin-bottom: var(--dialog-description-margin-bottom, var(--spacing-32));
+	color: var(--dialog-description-color, var(--color-neutral-low-dark));
+	font-family: var(--dialog-description-font-family, var(--font-family-primary));
+	font-weight: var(--dialog-description-font-weight, var(--font-weight-regular));
+	font-size: var(--dialog-description-font-size, var(--font-size-16));
 	line-height: 1.3;
 }
 
 .DivButtons {
 	display: flex;
 	justify-content: flex-end;
-	gap: var(--spacing-16);
+	gap: var(--dialog-gap, var(--spacing-16));
 }
 
 @media (max-width: 1024px) {

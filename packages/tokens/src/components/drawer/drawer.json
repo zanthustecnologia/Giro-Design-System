@@ -1,0 +1,23 @@
+{
+  "drawer": {
+    "overlay": { "value": "{color.surface.inverse}", "type": "color" },
+    "background":  { "value": "{color.surface.default}", "type": "color" },
+    "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}",  "type": "color" },
+    "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
+    "padding":     { "value": "{space.container.md}",    "type": "dimension" },
+    "header": {
+      "gap": { "value": "{space.gap.xs}", "type": "dimension" }
+    },
+    "title": {
+      "color":      { "value": "{color.text.primary}", "type": "color" },
+      "fontSize":   { "value": "{font.size.title.lg}", "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.title}",  "type": "fontWeight" }
+    },
+    "content": {
+      "color":      { "value": "{color.text.primary}", "type": "color" },
+      "fontSize":   { "value": "{font.size.body.md}",  "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.body}",   "type": "fontWeight" }
+    }
+  }
+}

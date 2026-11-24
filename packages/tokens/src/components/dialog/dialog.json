@@ -1,0 +1,25 @@
+{
+  "dialog": {
+    "overlay": { "value": "{color.surface.inverse}", "type": "color" },
+    "background":  { "value": "{color.surface.default}", "type": "color" },
+    "padding":     { "value": "{space.container.md}",    "type": "dimension" },
+    "radius":      { "value": "{radius.lg}",             "type": "borderRadius" },
+    "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}",  "type": "color" },
+    "gap":         { "value": "{space.gap.md}",          "type": "dimension" },
+    "title": {
+      "marginBottom": { "value": "{space.stack.md}",      "type": "dimension" },
+      "color":        { "value": "{color.text.primary}",  "type": "color" },
+      "fontFamily":   { "value": "{font.family.heading}", "type": "fontFamily" },
+      "fontSize":     { "value": "{font.size.title.md}",  "type": "fontSize" },
+      "fontWeight":   { "value": "{font.weight.title}",   "type": "fontWeight" }
+    },
+    "description": {
+      "marginBottom": { "value": "{space.stack.xl}",       "type": "dimension" },
+      "color":        { "value": "{color.text.secondary}", "type": "color" },
+      "fontFamily":   { "value": "{font.family.body}",     "type": "fontFamily" },
+      "fontSize":     { "value": "{font.size.body.md}",    "type": "fontSize" },
+      "fontWeight":   { "value": "{font.weight.body}",     "type": "fontWeight" }
+    }
+  }
+}
