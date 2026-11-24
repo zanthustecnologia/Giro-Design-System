@@ -55,7 +55,7 @@
         "value": "{color.interactive.primary.default}", 
         "type": "color" },
       "color": {
-        "value": "{color.text.inverse}",
+        "value": "{color.text.onBrand}",
         "type": "color"
       },
       "border": {

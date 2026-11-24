@@ -5,7 +5,6 @@
       "secondary":  { "value": "{color.neutral.300}",          "type": "color" },
       "disabled":   { "value": "{color.neutral.700}",          "type": "color" },
       "inverse":    { "value": "{color.neutral.900}",          "type": "color" },
-      "onBrand":    { "value": "{color.neutral.900}",          "type": "color" },
       "onSuccess":  { "value": "{color.neutral.900}",          "type": "color" },
       "brand":      { "value": "{color.brand.primary.300}",    "type": "color" },
       "success":    { "value": "{color.feedback.success.300}", "type": "color" },

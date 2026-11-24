@@ -8,8 +8,7 @@
       "inverse":  { "value": "{color.neutral.0}",   "type": "color" },
       "inverseSubtle": { "value": "{color.neutral.100}", "type": "color" },
       "brand": {
-        "default": { "value": "{color.brand.primary.300}", "type": "color" },
-        "subtle":  { "value": "{color.brand.primary.700}", "type": "color" }
+        "subtle": { "value": "{color.brand.primary.700}", "type": "color" }
       },
       "success": {
         "subtle": { "value": "{color.feedback.success.900}", "type": "color" }

@@ -2,9 +2,6 @@
   "color": {
     "interactive": {
       "primary": {
-        "default":  { "value": "{color.brand.primary.300}",  "type": "color" },
-        "hover":    { "value": "{color.brand.primary.100}",  "type": "color" },
-        "pressed":  { "value": "{color.brand.primary.100}",  "type": "color" },
         "disabled": { "value": "{color.neutral.700}",        "type": "color" }
       },
       "secondary": {

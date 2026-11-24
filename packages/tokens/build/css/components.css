@@ -88,7 +88,7 @@
   --calendar-caption-font-size: var(--font-size-label-lg);
   --calendar-nav-size: var(--size-icon-sm);
   --calendar-selected-background: var(--color-interactive-primary-default);
-  --calendar-selected-color: var(--color-text-inverse);
+  --calendar-selected-color: var(--color-text-on-brand);
   --calendar-selected-border: var(--color-border-brand);
   --calendar-range-background: var(--color-surface-brand-subtle);
   --calendar-today-color: var(--color-text-brand);
