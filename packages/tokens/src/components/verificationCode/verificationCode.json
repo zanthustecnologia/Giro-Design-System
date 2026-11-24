@@ -1,0 +1,31 @@
+{
+  "verificationCode": {
+    "fontFamily": { "value": "{font.family.body}", "type": "fontFamily" },
+    "gap":        { "value": "{space.gap.xs}",     "type": "dimension" },
+    "input": {
+      "radius":      { "value": "{radius.sm}",           "type": "borderRadius" },
+      "fontSize":    { "value": "{font.size.body.md}",   "type": "fontSize" },
+      "caretColor":  { "value": "{color.text.brand}",    "type": "color" },
+      "borderWidth": {
+        "default": { "value": "{border.width.default}", "type": "borderWidth" },
+        "focus":   { "value": "{border.width.medium}",  "type": "borderWidth" }
+      },
+      "border": {
+        "default":  { "value": "{color.border.default}",  "type": "color" },
+        "hover":    { "value": "{color.border.strong}",   "type": "color" },
+        "focus":    { "value": "{color.border.brand}",    "type": "color" },
+        "error":    { "value": "{color.border.alert}",    "type": "color" },
+        "disabled": { "value": "{color.border.disabled}", "type": "color" }
+      },
+      "color": {
+        "disabled": { "value": "{color.text.disabled}", "type": "color" }
+      }
+    },
+    "error": {
+      "marginTop":  { "value": "{space.stack.xs}",     "type": "dimension" },
+      "color":      { "value": "{color.text.alert}",   "type": "color" },
+      "fontSize":   { "value": "{font.size.label.sm}", "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.body}",   "type": "fontWeight" }
+    }
+  }
+}

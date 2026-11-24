@@ -1,57 +1,57 @@
 .container {
-  font-family: var(--font-family-primary);
+  font-family: var(--verification-code-font-family, var(--font-family-primary));
 }
 
 .inputGroup {
   display: flex;
-  gap: var(--spacing-8);
+  gap: var(--verification-code-gap, var(--spacing-8));
 }
 
 .input {
   width: 40px;
   height: 44px;
-  border: var(--border-width-1) solid var(--color-neutral-high-dark);
-  border-radius: var(--border-radius-8);
+  border: var(--verification-code-input-border-width-default, var(--border-width-1)) solid var(--verification-code-input-border-default, var(--color-neutral-high-dark));
+  border-radius: var(--verification-code-input-radius, var(--border-radius-8));
   text-align: center;
-  font-size: var(--font-size-16);
-  font-family: var(--font-family-primary);
+  font-size: var(--verification-code-input-font-size, var(--font-size-16));
+  font-family: var(--verification-code-font-family, var(--font-family-primary));
   background: transparent;
   outline: none;
-  caret-color: var(--color-brand-primary-default);
+  caret-color: var(--verification-code-input-caret-color, var(--color-brand-primary-default));
 
   &:hover {
-    border-color: var(--color-neutral-low-default);
+    border-color: var(--verification-code-input-border-hover, var(--color-neutral-low-medium));
   }
 
   &:focus {
-    border-width: var(--border-width-2);
-    border-color: var(--color-brand-primary-default);
+    border-width: var(--verification-code-input-border-width-focus, var(--border-width-2));
+    border-color: var(--verification-code-input-border-focus, var(--color-brand-primary-default));
   }
 
   &.inputError {
-    border-color: var(--color-feedback-alert-default);
+    border-color: var(--verification-code-input-border-error, var(--color-feedback-alert-default));
 
     &:focus {
-      border-width: var(--border-width-2);
-      border-color: var(--color-feedback-alert-default);
+      border-width: var(--verification-code-input-border-width-focus, var(--border-width-2));
+      border-color: var(--verification-code-input-border-error, var(--color-feedback-alert-default));
     }
   }
 
   &:disabled,
   &.inputDisabled {
     cursor: not-allowed;
-    border-color: var(--color-neutral-high-dark);
-    color: var(--color-neutral-low-light);
+    border-color: var(--verification-code-input-border-disabled, var(--color-neutral-high-medium));
+    color: var(--verification-code-input-color-disabled, var(--color-neutral-low-light));
   }
 }
 
 .errorMessage {
   display: block;
-  margin-top: var(--spacing-8);
-  color: var(--color-feedback-alert-default);
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-regular);
+  margin-top: var(--verification-code-error-margin-top, var(--spacing-8));
+  color: var(--verification-code-error-color, var(--color-feedback-alert-dark));
+  font-family: var(--verification-code-font-family, var(--font-family-primary));
+  font-size: var(--verification-code-error-font-size, var(--font-size-12));
+  font-weight: var(--verification-code-error-font-weight, var(--font-weight-regular));
   animation: fadeIn 0.3s ease-out;
 }
 

@@ -1,0 +1,28 @@
+{
+  "quantity": {
+    "gap": {
+      "sm": { "value": "{space.gap.2xs}", "type": "dimension" },
+      "lg": { "value": "{space.gap.xs}",  "type": "dimension" }
+    },
+    "input": {
+      "fontFamily":    { "value": "{font.family.body}", "type": "fontFamily" },
+      "fontWeight":    { "value": "{font.weight.body}", "type": "fontWeight" },
+      "paddingInline": { "value": "{space.inset.xs}",   "type": "dimension" },
+      "fontSize": {
+        "sm": { "value": "{font.size.body.sm}", "type": "fontSize" },
+        "lg": { "value": "{font.size.body.md}", "type": "fontSize" }
+      },
+      "color": {
+        "default":     { "value": "{color.text.primary}",     "type": "color" },
+        "placeholder": { "value": "{color.text.placeholder}", "type": "color" },
+        "disabled":    { "value": "{color.text.disabled}",    "type": "color" }
+      }
+    },
+    "focus": {
+      "outlineColor":  { "value": "{color.focus.ring.default}", "type": "color" },
+      "outlineWidth":  { "value": "{border.width.focus}",       "type": "borderWidth" },
+      "outlineOffset": { "value": "{space.inset.2xs}",          "type": "dimension" },
+      "radius":        { "value": "{radius.xs}",                "type": "borderRadius" }
+    }
+  }
+}

@@ -6,36 +6,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: scale(var(--spacing-8));
+  gap: scale(var(--quantity-gap-lg, var(--spacing-8)));
 
   .quantityInput {
     border: none;
     text-align: center;
-    color: var(--color-neutral-low-default);
+    color: var(--quantity-input-color-default, var(--color-neutral-low-default));
     background: transparent;
-    font-family: var(--font-family-primary);
-    font-size: scale(var(--font-size-16));
-    padding-right: scale(var(--spacing-8));
-    padding-left: scale(var(--spacing-8));
+    font-family: var(--quantity-input-font-family, var(--font-family-primary));
+    font-size: scale(var(--quantity-input-font-size-lg, var(--font-size-16)));
+    padding-right: scale(var(--quantity-input-padding-inline, var(--spacing-8)));
+    padding-left: scale(var(--quantity-input-padding-inline, var(--spacing-8)));
 
     &::placeholder {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: scale(var(--font-size-16));
-      font-weight: var(--font-weight-regular);
-      color: var(--color-neutral-low-medium);
+      font-size: scale(var(--quantity-input-font-size-lg, var(--font-size-16)));
+      font-weight: var(--quantity-input-font-weight, var(--font-weight-regular));
+      color: var(--quantity-input-color-placeholder, var(--color-neutral-low-medium));
     }
 
     &.disabled {
-      color: var(--color-neutral-low-light);
+      color: var(--quantity-input-color-disabled, var(--color-neutral-low-light));
     }
   }
 
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button {
     -webkit-appearance: none;
-    margin: var(--spacing-0);
+    margin: 0;
   }
 
   input[type='text'] {
@@ -55,27 +55,27 @@
 
 // Variações de tamanho
 .quantity--sm {
-  gap: scale(var(--spacing-4));
+  gap: scale(var(--quantity-gap-sm, var(--spacing-4)));
 
   .quantityInput {
 
-    font-size: scale(var(--font-size-14));
+    font-size: scale(var(--quantity-input-font-size-sm, var(--font-size-14)));
 
     &::placeholder {
-      font-size: scale(var(--font-size-14));
+      font-size: scale(var(--quantity-input-font-size-sm, var(--font-size-14)));
     }
   }
 }
 
 .quantity--lg {
-  gap: scale(var(--spacing-8));
+  gap: scale(var(--quantity-gap-lg, var(--spacing-8)));
 
   .quantityInput {
 
-    font-size: scale(var(--font-size-16));
+    font-size: scale(var(--quantity-input-font-size-lg, var(--font-size-16)));
 
     &::placeholder {
-      font-size: scale(var(--font-size-16));
+      font-size: scale(var(--quantity-input-font-size-lg, var(--font-size-16)));
     }
   }
 }
@@ -86,7 +86,7 @@
   opacity: 0.6;
 
   .quantityInput {
-    color: var(--color-neutral-low-light);
+    color: var(--quantity-input-color-disabled, var(--color-neutral-low-light));
     background: transparent;
     cursor: not-allowed;
   }
@@ -95,13 +95,13 @@
 // Estados de foco melhorados
 .quantityInput {
   &:focus {
-    outline: var(--border-width-2) solid var(--color-brand-primary-default);
-    outline-offset: scale(var(--spacing-4));
-    border-radius: var(--border-radius-4);
+    outline: var(--quantity-focus-outline-width, var(--border-width-2)) solid var(--quantity-focus-outline-color, var(--color-neutral-high-dark));
+    outline-offset: scale(var(--quantity-focus-outline-offset, var(--spacing-4)));
+    border-radius: var(--quantity-focus-radius, var(--border-radius-4));
   }
 
   &:focus-visible {
-    outline: var(--border-width-2) solid var(--color-brand-primary-default);
-    outline-offset: scale(var(--spacing-4));
+    outline: var(--quantity-focus-outline-width, var(--border-width-2)) solid var(--quantity-focus-outline-color, var(--color-neutral-high-dark));
+    outline-offset: scale(var(--quantity-focus-outline-offset, var(--spacing-4)));
   }
 }
