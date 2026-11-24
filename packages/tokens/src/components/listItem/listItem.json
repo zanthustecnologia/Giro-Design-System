@@ -1,0 +1,18 @@
+{
+  "listItem": {
+    "color":                { "value": "{color.text.primary}",   "type": "color" },
+    "colorDisabled":        { "value": "{color.text.disabled}",  "type": "color" },
+    "fontFamily":           { "value": "{font.family.body}",     "type": "fontFamily" },
+    "fontWeight":           { "value": "{font.weight.body}",     "type": "fontWeight" },
+    "radius":               { "value": "{radius.sm}",            "type": "borderRadius" },
+    "backgroundHover":      { "value": "{color.surface.sunken}", "type": "color" },
+    "spacing":              { "value": "{space.stack.md}",       "type": "dimension" },
+    "paddingInline":        { "value": "{space.inset.md}",       "type": "dimension" },
+    "checkboxPaddingStart": { "value": "{space.inset.xs}",       "type": "dimension" },
+    "gap":                  { "value": "{space.gap.xs}",         "type": "dimension" },
+    "textGap":              { "value": "{space.gap.2xs}",        "type": "dimension" },
+    "titleFontSize":        { "value": "{font.size.body.md}",    "type": "fontSize" },
+    "subtextFontSize":      { "value": "{font.size.body.sm}",    "type": "fontSize" },
+    "childrenIndent":       { "value": "{space.inset.md}",       "type": "dimension" }
+  }
+}

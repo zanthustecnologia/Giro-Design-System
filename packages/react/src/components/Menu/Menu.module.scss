@@ -4,21 +4,21 @@
 .subContent {
   --giro-scale: 1;
   min-width: scale(200px);
-  background-color: var(--color-neutral-high-default);
-  border-radius: scale(var(--border-radius-8));
+  background-color: var(--menu-background, var(--color-neutral-high-default));
+  border-radius: scale(var(--menu-radius, var(--border-radius-8)));
   box-shadow: 0 scale(2px) scale(16px) 0px rgba(0, 0, 0, 0.20);
-  border: scale(var(--border-width-1)) solid var(--color-neutral-high-dark);
+  border: scale(var(--menu-border-width, var(--border-width-1))) solid var(--menu-border, var(--color-neutral-high-dark));
   display: flex;
   flex-direction: column;
-  gap: scale(var(--spacing-16));
-  padding: scale(var(--spacing-16));
+  gap: scale(var(--menu-gap, var(--spacing-16)));
+  padding: scale(var(--menu-padding, var(--spacing-16)));
   position: relative;
 }
 
 .itemsWrapper {
   display: flex;
   flex-direction: column;
-  gap: scale(var(--spacing-16));
+  gap: scale(var(--menu-gap, var(--spacing-16)));
   overflow-y: auto;
   overflow-x: hidden;
   max-height: 400px; 
@@ -32,58 +32,58 @@
   }
   
   &::-webkit-scrollbar-thumb {
-    background: var(--color-neutral-high-dark);
-    border-radius: var(--border-radius-pill);
+    background: var(--menu-scrollbar-thumb, var(--color-neutral-high-dark));
+    border-radius: var(--menu-scrollbar-radius, var(--border-radius-pill));
     
     &:hover {
-      background: var(--color-neutral-low-medium);
+      background: var(--menu-scrollbar-thumb-hover, var(--color-neutral-low-medium));
     }
   }
 }
 .item,
 .subTrigger {
   height: scale(44px);
-  color: var(--color-neutral-low-default);
-  font-size: scale(var(--font-size-16));
-  border-radius: scale(var(--border-radius-8));
+  color: var(--menu-item-color, var(--color-neutral-low-default));
+  font-size: scale(var(--menu-item-font-size, var(--font-size-16)));
+  border-radius: scale(var(--menu-radius, var(--border-radius-8)));
   display: flex;
   align-items: center;
   flex-direction: row;
-  gap: scale(var(--spacing-8));
-  font-family: var(--font-family-primary);
+  gap: scale(var(--menu-item-gap, var(--spacing-8)));
+  font-family: var(--menu-font-family, var(--font-family-primary));
   box-sizing: border-box;
   width: 100%;
   overflow: hidden;
   cursor: pointer;
   user-select: none;
   outline: none;
-  padding: var(--spacing-0) scale(var(--spacing-16));
-  flex-shrink: var(--spacing-0);
+  padding: 0 scale(var(--menu-item-padding-inline, var(--spacing-16)));
+  flex-shrink: 0;
   &:hover:not([data-disabled]) {
-    background-color: var(--color-neutral-high-medium);
+    background-color: var(--menu-item-background-hover, var(--color-neutral-high-medium));
   }
   
   &[data-disabled] {
-    color: var(--color-neutral-low-light);
+    color: var(--menu-item-color-disabled, var(--color-neutral-low-light));
     cursor: not-allowed;
     pointer-events: none;
     
     .itemSubText,
     .itemIcon {
-      color: var(--color-neutral-low-light);
+      color: var(--menu-item-icon-color-disabled, var(--color-neutral-low-light));
     }
   
   }
   
   &[data-highlighted] {
-    background-color: var(--color-neutral-high-medium);
+    background-color: var(--menu-item-background-hover, var(--color-neutral-high-medium));
     outline: none;
   }
 }
 
 .subTrigger[data-state="open"]:not([data-highlighted], [data-disabled]) {
-  background-color: var(--color-neutral-high-medium);
-  color: var(--color-neutral-low-default);
+  background-color: var(--menu-item-background-hover, var(--color-neutral-high-medium));
+  color: var(--menu-item-color, var(--color-neutral-low-default));
 }
 
 
@@ -96,9 +96,9 @@
 }
 
 .itemText {
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--menu-item-font-weight, var(--font-weight-regular));
   line-height: 1.4;
-  font-size: scale(var(--font-size-16));
+  font-size: scale(var(--menu-item-font-size, var(--font-size-16)));
   width: 100%;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -107,9 +107,9 @@
 }
 
 .itemSubText {
-  font-size: scale(var(--font-size-14));
-  color: var(--color-neutral-low-dark);
-  font-family: var(--font-family-primary);
+  font-size: scale(var(--menu-subtext-font-size, var(--font-size-14)));
+  color: var(--menu-subtext-color, var(--color-neutral-low-dark));
+  font-family: var(--menu-font-family, var(--font-family-primary));
   line-height: 1.3;
   width: 100%;
   white-space: nowrap;
@@ -121,11 +121,11 @@
 .itemIcon {
   width: scale(16px);
   height: scale(16px);
-  flex-shrink: var(--spacing-0);
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-neutral-low-default);
+  color: var(--menu-item-icon-color, var(--color-neutral-low-default));
   
   svg {
     width: 1em;
@@ -137,29 +137,29 @@
   margin-left: auto;
   width: scale(16px);
   height: scale(16px);
-  flex-shrink: var(--spacing-0);
+  flex-shrink: 0;
 }
 
 .searchWrapper {
-  margin-bottom: scale(var(--spacing-8));
-  flex-shrink: var(--spacing-0);
+  margin-bottom: scale(var(--menu-search-margin, var(--spacing-8)));
+  flex-shrink: 0;
 }
 
 .loadingState,
 .noResults {
-  font-size: scale(var(--font-size-14));
-  color: var(--color-neutral-low-medium);
-  font-family: var(--font-family-primary);
-  padding: scale(var(--spacing-12)) scale(var(--spacing-16));
+  font-size: scale(var(--menu-subtext-font-size, var(--font-size-14)));
+  color: var(--menu-feedback-color, var(--color-neutral-low-medium));
+  font-family: var(--menu-font-family, var(--font-family-primary));
+  padding: scale(var(--menu-feedback-padding-block, var(--spacing-12))) scale(var(--menu-item-padding-inline, var(--spacing-16)));
   text-align: center;
   font-style: italic;
-  flex-shrink: var(--spacing-0);
+  flex-shrink: 0;
 }
 
 .loadingMore {
-  padding: scale(var(--spacing-12)) scale(var(--spacing-16));
-  color: var(--color-neutral-low-medium);
-  font-size: scale(var(--font-size-14));
+  padding: scale(var(--menu-feedback-padding-block, var(--spacing-12))) scale(var(--menu-item-padding-inline, var(--spacing-16)));
+  color: var(--menu-feedback-color, var(--color-neutral-low-medium));
+  font-size: scale(var(--menu-subtext-font-size, var(--font-size-14)));
   text-align: center;
-  flex-shrink: var(--spacing-0);
+  flex-shrink: 0;
 }

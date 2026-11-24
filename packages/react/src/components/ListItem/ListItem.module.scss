@@ -5,11 +5,11 @@
     --giro-scale: 1;
     list-style: none;
     width: 100%;
-    color: var(--color-neutral-low-default);
-    font-family: var(--font-family-primary);
+    color: var(--list-item-color, var(--color-neutral-low-default));
+    font-family: var(--list-item-font-family, var(--font-family-primary));
 
     & + .listItem {
-        margin-top: scale(var(--spacing-16));
+        margin-top: scale(var(--list-item-spacing, var(--spacing-16)));
     }
 }
 
@@ -20,38 +20,38 @@
     flex-direction: row;
     align-items: center;
     transition: all ease-in-out 0.1s;
-    border-radius: scale(var(--border-radius-8));
-    padding: var(--spacing-0) scale(var(--spacing-16));
+    border-radius: scale(var(--list-item-radius, var(--border-radius-8)));
+    padding: 0 scale(var(--list-item-padding-inline, var(--spacing-16)));
     cursor: pointer;
 
     &:focus-visible {
         outline: none;
-        background-color: var(--color-neutral-high-medium);
+        background-color: var(--list-item-background-hover, var(--color-neutral-high-medium));
     }
 }
 
 /* Paddings por variante */
 .listItem-checkbox > .listItemRow {
-    padding: var(--spacing-0) scale(var(--spacing-16)) var(--spacing-0) scale(var(--spacing-8));
+    padding: 0 scale(var(--list-item-padding-inline, var(--spacing-16))) 0 scale(var(--list-item-checkbox-padding-start, var(--spacing-8)));
 }
 
 .listItem-icon > .listItemRow {
-    padding: var(--spacing-0) scale(var(--spacing-16));
-    gap: scale(var(--spacing-8));
+    padding: 0 scale(var(--list-item-padding-inline, var(--spacing-16)));
+    gap: scale(var(--list-item-gap, var(--spacing-8)));
 }
 
 .listItem-text > .listItemRow {
-    padding: var(--spacing-0) scale(var(--spacing-16));
+    padding: 0 scale(var(--list-item-padding-inline, var(--spacing-16)));
 }
 
 /* Hover */
 .listItem:not(.listItemDisabled) > .listItemRow:hover {
-    background-color: var(--color-neutral-high-medium);
+    background-color: var(--list-item-background-hover, var(--color-neutral-high-medium));
 }
 
 /* Disabled */
 .listItemDisabled {
-    color: var(--color-neutral-low-light);
+    color: var(--list-item-color-disabled, var(--color-neutral-low-light));
     cursor: not-allowed;
 }
 
@@ -63,7 +63,7 @@
 .listItemWrapperText {
     display: flex;
     flex-direction: column;
-    gap: scale(var(--spacing-4));
+    gap: scale(var(--list-item-text-gap, var(--spacing-4)));
     align-items: flex-start;
     flex: 1;
     min-width: 0;
@@ -75,16 +75,16 @@
 
 /* ── Tipografia ─────────────────────────────────────────────── */
 span.listItemTitle {
-    font-size: scale(var(--font-size-16));
-    font-weight: var(--font-weight-regular);
+    font-size: scale(var(--list-item-title-font-size, var(--font-size-16)));
+    font-weight: var(--list-item-font-weight, var(--font-weight-regular));
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 span.listItemSubtext {
-    font-size: scale(var(--font-size-14));
-    font-weight: var(--font-weight-regular);
+    font-size: scale(var(--list-item-subtext-font-size, var(--font-size-14)));
+    font-weight: var(--list-item-font-weight, var(--font-weight-regular));
 }
 
 
@@ -95,7 +95,7 @@ span.listItemSubtext {
     align-items: center;
     justify-content: center;
     margin-left: auto;
-    padding: var(--spacing-0);
+    padding: 0;
     width: scale(24px);
     height: scale(24px);
     min-width: scale(24px);
@@ -113,7 +113,7 @@ span.listItemSubtext {
 .listItemChildren {
     list-style: none;
     margin: 0;
-    padding: 0 0 0 scale(var(--spacing-16));
-    margin-top: scale(var(--spacing-16));
+    padding: 0 0 0 scale(var(--list-item-children-indent, var(--spacing-16)));
+    margin-top: scale(var(--list-item-spacing, var(--spacing-16)));
 }
 

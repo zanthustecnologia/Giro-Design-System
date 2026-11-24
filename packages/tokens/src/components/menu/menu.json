@@ -1,0 +1,38 @@
+{
+  "menu": {
+    "background":  { "value": "{color.surface.default}", "type": "color" },
+    "radius":      { "value": "{radius.sm}",             "type": "borderRadius" },
+    "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}",  "type": "color" },
+    "gap":         { "value": "{space.gap.md}",          "type": "dimension" },
+    "padding":     { "value": "{space.inset.md}",        "type": "dimension" },
+    "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
+    "scrollbar": {
+      "thumb":      { "value": "{color.border.default}", "type": "color" },
+      "thumbHover": { "value": "{color.border.strong}",  "type": "color" },
+      "radius":     { "value": "{radius.full}",          "type": "borderRadius" }
+    },
+    "item": {
+      "color":             { "value": "{color.text.primary}",   "type": "color" },
+      "colorDisabled":     { "value": "{color.text.disabled}",  "type": "color" },
+      "iconColor":         { "value": "{color.icon.primary}",   "type": "color" },
+      "iconColorDisabled": { "value": "{color.icon.disabled}",  "type": "color" },
+      "fontSize":          { "value": "{font.size.body.md}",    "type": "fontSize" },
+      "fontWeight":        { "value": "{font.weight.body}",     "type": "fontWeight" },
+      "gap":               { "value": "{space.gap.xs}",         "type": "dimension" },
+      "paddingInline":     { "value": "{space.inset.md}",       "type": "dimension" },
+      "backgroundHover":   { "value": "{color.surface.sunken}", "type": "color" }
+    },
+    "subtext": {
+      "fontSize": { "value": "{font.size.body.sm}",    "type": "fontSize" },
+      "color":    { "value": "{color.text.secondary}", "type": "color" }
+    },
+    "feedback": {
+      "color":        { "value": "{color.text.placeholder}", "type": "color" },
+      "paddingBlock": { "value": "{space.inset.sm}",         "type": "dimension" }
+    },
+    "search": {
+      "margin": { "value": "{space.stack.xs}", "type": "dimension" }
+    }
+  }
+}
