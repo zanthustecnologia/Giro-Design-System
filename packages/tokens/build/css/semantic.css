@@ -101,6 +101,9 @@
   --size-component-lg: var(--size-44);
   --size-component-xl: var(--size-48);
   --size-component-2xl: var(--size-56);
+  --size-icon-sm: var(--size-16);
+  --size-icon-md: var(--size-20);
+  --size-icon-lg: var(--size-24);
   --font-family-body: var(--font-family-primary);
   --font-family-heading: var(--font-family-primary);
   --font-letter-spacing-label: var(--font-letter-spacing-wide);

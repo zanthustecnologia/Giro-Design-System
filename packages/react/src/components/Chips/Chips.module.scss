@@ -26,7 +26,7 @@
   align-items: center;
   justify-content: center;
   color: inherit;
-  padding: var(--spacing-0) scale(var(--chips-icon-padding-inline, var(--spacing-8)));
+  padding: 0 scale(var(--chips-icon-padding-inline, var(--spacing-8)));
   font-size: scale(var(--chips-icon-size, var(--font-size-16)));
 
   svg {
@@ -40,7 +40,7 @@
   align-items: center;
   justify-content: center;
   color: inherit;
-  padding: var(--spacing-0) scale(var(--chips-icon-padding-inline, var(--spacing-8)));
+  padding: 0 scale(var(--chips-icon-padding-inline, var(--spacing-8)));
   font-size: scale(var(--chips-icon-size, var(--font-size-16)));
 
   svg {
@@ -50,15 +50,15 @@
 }
 
 .hasLeftIcon {
-  padding: scale(var(--chips-padding-block, var(--spacing-8))) scale(var(--chips-padding-inline, var(--spacing-16))) scale(var(--chips-padding-block, var(--spacing-8))) var(--spacing-0);
+  padding: scale(var(--chips-padding-block, var(--spacing-8))) scale(var(--chips-padding-inline, var(--spacing-16))) scale(var(--chips-padding-block, var(--spacing-8))) 0;
 }
 
 .hasRightIcon {
-  padding: scale(var(--chips-padding-block, var(--spacing-8))) var(--spacing-0) scale(var(--chips-padding-block, var(--spacing-8))) scale(var(--chips-padding-inline, var(--spacing-16)));
+  padding: scale(var(--chips-padding-block, var(--spacing-8))) 0 scale(var(--chips-padding-block, var(--spacing-8))) scale(var(--chips-padding-inline, var(--spacing-16)));
 }
 
 .hasLeftIcon.hasRightIcon {
-  padding: scale(var(--chips-padding-block, var(--spacing-8))) var(--spacing-0);
+  padding: scale(var(--chips-padding-block, var(--spacing-8))) 0;
 }
 
 .brand {

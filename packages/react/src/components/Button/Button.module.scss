@@ -135,7 +135,7 @@
 }
 
 .buttonIconOnly span {
-  font-size: scale(var(--font-size-16));
+  font-size: scale(var(--button-icon-size, var(--font-size-16)));
   width: 1em;
   height: 1em;
 }
@@ -143,8 +143,8 @@
 .buttonIconLeft,
 .buttonIconRight,
 .buttonIconOnly {
-  font-size: scale(var(--font-size-16));
-  @include iconSize(var(--font-size-16));
+  font-size: scale(var(--button-icon-size, var(--font-size-16)));
+  @include iconSize(var(--button-icon-size, var(--font-size-16)));
 }
 
 .button svg {
@@ -297,9 +297,9 @@
   gap: scale(var(--button-gap, var(--spacing-8)));
   opacity: 0;
   pointer-events: none;
-  font-size: scale(var(--font-size-16));
+  font-size: scale(var(--button-icon-size, var(--font-size-16)));
 
-  @include iconSize(var(--font-size-16));
+  @include iconSize(var(--button-icon-size, var(--font-size-16)));
 }
 
 .buttonLoadingSpinner {
@@ -308,9 +308,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: scale(var(--font-size-16));
+  font-size: scale(var(--button-icon-size, var(--font-size-16)));
 
-  @include iconSize(var(--font-size-16));
+  @include iconSize(var(--button-icon-size, var(--font-size-16)));
 
   svg {
     transform-box: fill-box;

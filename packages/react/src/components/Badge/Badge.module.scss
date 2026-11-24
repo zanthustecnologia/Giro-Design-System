@@ -20,8 +20,8 @@
 .badge {
   @extend %badge-base;
   position: absolute;
-  top: var(--spacing-0);
-  right: var(--spacing-0);
+  top: 0;
+  right: 0;
   transform: translate(30%, -30%);
   transform-origin: 100% 0%;
   width: 20px;
@@ -30,12 +30,12 @@
   &__empty {
     width: 8px;
     height: 8px;
-    padding: var(--spacing-0);
+    padding: 0;
   }
 
   &__flex {
     width: auto;
-    padding: var(--spacing-0) var(--badge-padding-inline, var(--spacing-4));
+    padding: 0 var(--badge-padding-inline, var(--spacing-4));
   }
 }
 
@@ -49,12 +49,12 @@
   &__empty {
     width: 8px;
     height: 8px;
-    padding: var(--spacing-0);
+    padding: 0;
   }
 
   &__flex {
     width: auto;
-    padding: var(--spacing-0) var(--badge-padding-inline, var(--spacing-4));
+    padding: 0 var(--badge-padding-inline, var(--spacing-4));
   }
 
   &__filterBadge {

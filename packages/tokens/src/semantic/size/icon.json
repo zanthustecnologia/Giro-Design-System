@@ -1,0 +1,18 @@
+{
+  "size": {
+    "icon": {
+      "sm": {
+        "value": "{size.16}",
+        "type": "dimension"
+      },
+      "md": {
+        "value": "{size.20}",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "{size.24}",
+        "type": "dimension"
+      }
+    }
+  }
+}

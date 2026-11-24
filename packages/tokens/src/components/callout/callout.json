@@ -12,7 +12,7 @@
     "padding":   { "value": "{space.inset.md}",      "type": "dimension" },
     "gap":       { "value": "{space.gap.xs}",        "type": "dimension" },
     "icon": {
-      "size": { "value": "{size.24}",      "type": "dimension" },
+      "size": { "value": "{size.icon.lg}",      "type": "dimension" },
       "gap":  { "value": "{space.gap.md}", "type": "dimension" }
     },
     "title": {

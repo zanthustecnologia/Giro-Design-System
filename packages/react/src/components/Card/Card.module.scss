@@ -1,6 +1,6 @@
 .card {
   width: 100%;
-  margin: var(--spacing-0);
+  margin: 0;
   padding: var(--card-padding, var(--spacing-16));
   border: var(--card-border-width, var(--border-width-1)) solid var(--card-border-default, var(--color-neutral-high-dark));
   border-radius: var(--card-radius, var(--border-radius-8));

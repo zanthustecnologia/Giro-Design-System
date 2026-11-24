@@ -47,7 +47,7 @@
     },
     "nav": {
       "size": { 
-        "value": "{size.16}",                              
+        "value": "{size.icon.sm}",                              
         "type": "dimension" }
     },
     "selected": {

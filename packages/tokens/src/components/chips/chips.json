@@ -18,7 +18,7 @@
     "fontSize":      { "value": "{font.size.label.md}", "type": "fontSize" },
     "fontWeight":    { "value": "{font.weight.label}", "type": "fontWeight" },
     "icon": {
-      "size":          { "value": "{size.16}",        "type": "dimension" },
+      "size":          { "value": "{size.icon.sm}",        "type": "dimension" },
       "paddingInline": { "value": "{space.inset.xs}", "type": "dimension" }
     }
   }

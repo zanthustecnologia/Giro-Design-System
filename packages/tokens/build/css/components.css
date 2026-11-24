@@ -9,10 +9,10 @@
   --avatar-font-family: var(--font-family-body);
   --avatar-sm-size: var(--size-component-sm);
   --avatar-sm-font-size: var(--font-size-label-sm);
-  --avatar-sm-icon-size: var(--size-16);
+  --avatar-sm-icon-size: var(--size-icon-sm);
   --avatar-lg-size: var(--size-component-lg);
   --avatar-lg-font-size: var(--font-size-body-lg);
-  --avatar-lg-icon-size: var(--size-24);
+  --avatar-lg-icon-size: var(--size-icon-lg);
   --badge-background-default: var(--color-surface-alert-default);
   --badge-background-brand: var(--color-surface-brand-default);
   --badge-color-default: var(--color-text-on-alert);
@@ -62,6 +62,7 @@
   --button-font-family: var(--font-family-body);
   --button-font-size: var(--font-size-label-md);
   --button-font-weight: var(--font-weight-label);
+  --button-icon-size: var(--size-icon-sm);
   --button-lg-height: var(--size-component-lg);
   --button-lg-padding-inline: var(--space-inset-lg);
   --button-lg-min-width: 92px;
@@ -85,7 +86,7 @@
   --calendar-day-border-width: var(--border-width-medium);
   --calendar-day-font-size: var(--font-size-label-sm);
   --calendar-caption-font-size: var(--font-size-label-lg);
-  --calendar-nav-size: var(--size-16);
+  --calendar-nav-size: var(--size-icon-sm);
   --calendar-selected-background: var(--color-interactive-primary-default);
   --calendar-selected-color: var(--color-text-inverse);
   --calendar-selected-border: var(--color-border-brand);
@@ -108,7 +109,7 @@
   --callout-min-height: var(--size-component-xl);
   --callout-padding: var(--space-inset-md);
   --callout-gap: var(--space-gap-xs);
-  --callout-icon-size: var(--size-24);
+  --callout-icon-size: var(--size-icon-lg);
   --callout-icon-gap: var(--space-gap-md);
   --callout-title-font-family: var(--font-family-heading);
   --callout-title-font-size: var(--font-size-title-sm);
@@ -137,7 +138,7 @@
   --chips-font-family: var(--font-family-body);
   --chips-font-size: var(--font-size-label-md);
   --chips-font-weight: var(--font-weight-label);
-  --chips-icon-size: var(--size-16);
+  --chips-icon-size: var(--size-icon-sm);
   --chips-icon-padding-inline: var(--space-inset-xs);
   --label-gap: var(--space-gap-2xs);
   --label-margin-bottom: var(--space-stack-2xs);
@@ -200,7 +201,7 @@
   --toggle-button-font-size: var(--font-size-label-md);
   --toggle-button-font-weight: var(--font-weight-label);
   --toggle-button-padding-inline: var(--space-inset-md);
-  --toggle-button-icon-size: var(--size-16);
+  --toggle-button-icon-size: var(--size-icon-sm);
   --toggle-button-lg-height: var(--size-component-lg);
   --toggle-button-lg-padding-inline-with-icon: var(--space-inset-md);
   --toggle-button-sm-height: var(--size-component-md);
