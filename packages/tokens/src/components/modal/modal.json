@@ -14,7 +14,7 @@
       "color":      { "value": "{color.text.primary}",  "type": "color" },
       "fontFamily": { "value": "{font.family.heading}", "type": "fontFamily" },
       "fontSize":   { "value": "{font.size.title.md}",  "type": "fontSize" },
-      "fontWeight": { "value": "{font.weight.title}",   "type": "fontWeight" }
+      "fontWeight": { "value": "{font.weight.titleStrong}",   "type": "fontWeight" }
     },
     "body": {
       "paddingBlock": { "value": "{space.container.sm}",   "type": "dimension" },

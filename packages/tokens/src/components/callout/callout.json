@@ -18,7 +18,7 @@
     "title": {
       "fontFamily": { "value": "{font.family.heading}", "type": "fontFamily" },
       "fontSize":   { "value": "{font.size.title.sm}",  "type": "fontSize" },
-      "fontWeight": { "value": "{font.weight.title}",   "type": "fontWeight" }
+      "fontWeight": { "value": "{font.weight.titleStrong}",   "type": "fontWeight" }
     },
     "text": {
       "fontFamily": { "value": "{font.family.body}",  "type": "fontFamily" },

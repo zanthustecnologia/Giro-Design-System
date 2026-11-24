@@ -13,6 +13,10 @@
         "value": "{font.weight.medium}",
         "type": "fontWeight"
       },
+      "titleStrong": {
+        "value": "{font.weight.bold}",
+        "type": "fontWeight"
+      },
       "heading": {
         "value": "{font.weight.bold}",
         "type": "fontWeight"

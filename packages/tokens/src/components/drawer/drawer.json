@@ -12,7 +12,7 @@
     "title": {
       "color":      { "value": "{color.text.primary}", "type": "color" },
       "fontSize":   { "value": "{font.size.title.lg}", "type": "fontSize" },
-      "fontWeight": { "value": "{font.weight.title}",  "type": "fontWeight" }
+      "fontWeight": { "value": "{font.weight.titleStrong}",  "type": "fontWeight" }
     },
     "content": {
       "color":      { "value": "{color.text.primary}", "type": "color" },

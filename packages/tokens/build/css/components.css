@@ -113,7 +113,7 @@
   --callout-icon-gap: var(--space-gap-md);
   --callout-title-font-family: var(--font-family-heading);
   --callout-title-font-size: var(--font-size-title-sm);
-  --callout-title-font-weight: var(--font-weight-title);
+  --callout-title-font-weight: var(--font-weight-title-strong);
   --callout-text-font-family: var(--font-family-body);
   --callout-text-font-size: var(--font-size-body-md);
   --callout-text-font-weight: var(--font-weight-body);
@@ -169,7 +169,7 @@
   --dialog-title-color: var(--color-text-primary);
   --dialog-title-font-family: var(--font-family-heading);
   --dialog-title-font-size: var(--font-size-title-md);
-  --dialog-title-font-weight: var(--font-weight-title);
+  --dialog-title-font-weight: var(--font-weight-title-strong);
   --dialog-description-margin-bottom: var(--space-stack-xl);
   --dialog-description-color: var(--color-text-secondary);
   --dialog-description-font-family: var(--font-family-body);
@@ -184,7 +184,7 @@
   --drawer-header-gap: var(--space-gap-xs);
   --drawer-title-color: var(--color-text-primary);
   --drawer-title-font-size: var(--font-size-title-lg);
-  --drawer-title-font-weight: var(--font-weight-title);
+  --drawer-title-font-weight: var(--font-weight-title-strong);
   --drawer-content-color: var(--color-text-primary);
   --drawer-content-font-size: var(--font-size-body-md);
   --drawer-content-font-weight: var(--font-weight-body);
@@ -318,7 +318,7 @@
   --modal-title-color: var(--color-text-primary);
   --modal-title-font-family: var(--font-family-heading);
   --modal-title-font-size: var(--font-size-title-md);
-  --modal-title-font-weight: var(--font-weight-title);
+  --modal-title-font-weight: var(--font-weight-title-strong);
   --modal-body-padding-block: var(--space-container-sm);
   --modal-body-color: var(--color-text-secondary);
   --modal-body-font-family: var(--font-family-body);
