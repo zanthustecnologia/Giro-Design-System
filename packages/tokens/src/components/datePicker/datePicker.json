@@ -1,0 +1,5 @@
+{
+  "datePicker": {
+    "marginBottom": { "value": "{space.stack.xs}", "type": "dimension" }
+  }
+}
