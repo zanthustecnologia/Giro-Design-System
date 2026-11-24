@@ -25,9 +25,9 @@
     },
     "icon": {
       "gap":     { "value": "{space.gap.md}",     "type": "dimension" },
-      "info":    { "value": "{color.icon.brand}",   "type": "color" },
-      "success": { "value": "{color.icon.success}", "type": "color" },
-      "alert":   { "value": "{color.icon.alert}",   "type": "color" }
+      "info":    { "value": "{color.icon.onInverse.brand}",   "type": "color" },
+      "success": { "value": "{color.icon.onInverse.success}", "type": "color" },
+      "alert":   { "value": "{color.icon.onInverse.alert}",   "type": "color" }
     }
   }
 }

@@ -33,6 +33,9 @@
   --color-icon-on-success: var(--color-neutral-0);
   --color-icon-alert: var(--color-feedback-alert-700);
   --color-icon-on-alert: var(--color-neutral-0);
+  --color-icon-on-inverse-brand: var(--color-brand-primary-300);
+  --color-icon-on-inverse-success: var(--color-feedback-success-300);
+  --color-icon-on-inverse-alert: var(--color-feedback-alert-300);
   --color-interactive-primary-default: var(--color-brand-primary-500);
   --color-interactive-primary-hover: var(--color-brand-primary-300);
   --color-interactive-primary-pressed: var(--color-brand-primary-700);

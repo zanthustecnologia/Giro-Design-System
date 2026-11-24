@@ -113,13 +113,13 @@
 }
 
 .iconInfo {
-	color: var(--toast-icon-info, var(--color-brand-primary-default));
+	color: var(--toast-icon-info, var(--color-brand-primary-medium));
 }
 
 .iconSuccess {
-	color: var(--toast-icon-success, var(--color-feedback-success-dark));
+	color: var(--toast-icon-success, var(--color-feedback-success-medium));
 }
 
 .iconAlert {
-	color: var(--toast-icon-alert, var(--color-feedback-alert-dark));
+	color: var(--toast-icon-alert, var(--color-feedback-alert-medium));
 }

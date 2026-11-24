@@ -77,6 +77,9 @@ Espelha a hierarquia de `text`.
 | `icon.onSuccess` | `color.neutral.0` | Ícone sobre surface de sucesso |
 | `icon.alert` | `color.feedback.alert.700` | Ícone contextual de alerta |
 | `icon.onAlert` | `color.neutral.0` | Ícone sobre surface de alerta |
+| `icon.onInverse.brand` | `color.brand.primary.300` | Ícone de marca sobre surface invertida |
+| `icon.onInverse.success` | `color.feedback.success.300` | Ícone positivo sobre surface invertida |
+| `icon.onInverse.alert` | `color.feedback.alert.300` | Ícone de alerta sobre surface invertida |
 
 ---
 

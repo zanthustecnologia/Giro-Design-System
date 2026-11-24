@@ -171,9 +171,9 @@
   --toast-title-gap: var(--space-gap-lg);
   --toast-close-color: var(--color-icon-inverse);
   --toast-icon-gap: var(--space-gap-md);
-  --toast-icon-info: var(--color-icon-brand);
-  --toast-icon-success: var(--color-icon-success);
-  --toast-icon-alert: var(--color-icon-alert);
+  --toast-icon-info: var(--color-icon-on-inverse-brand);
+  --toast-icon-success: var(--color-icon-on-inverse-success);
+  --toast-icon-alert: var(--color-icon-on-inverse-alert);
   --toggle-button-off-background-default: var(--color-surface-default);
   --toggle-button-off-background-hover: var(--color-surface-sunken);
   --toggle-button-off-background-pressed: var(--color-surface-pressed);

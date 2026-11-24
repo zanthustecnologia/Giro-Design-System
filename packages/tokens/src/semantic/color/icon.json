@@ -44,6 +44,20 @@
       "onAlert": {
         "value": "{color.neutral.0}",
         "type": "color"
+      },
+      "onInverse": {
+        "brand": {
+          "value": "{color.brand.primary.300}",
+          "type": "color"
+        },
+        "success": {
+          "value": "{color.feedback.success.300}",
+          "type": "color"
+        },
+        "alert": {
+          "value": "{color.feedback.alert.300}",
+          "type": "color"
+        }
       }
     }
   }
