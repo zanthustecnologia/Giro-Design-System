@@ -35,6 +35,10 @@
         "700": {
           "value": "#0AB16B",
           "type": "color"
+        },
+        "900": {
+          "value": "#0A4D33",
+          "type": "color"
         }
       }
     }
