@@ -54,10 +54,18 @@
       "background": { 
         "value": "{color.interactive.primary.default}", 
         "type": "color" },
-      "color": { 
-        "value": "{color.text.inverse}",               
-        "type": "color" 
-      }
+      "color": {
+        "value": "{color.text.inverse}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.border.brand}",
+        "type": "color" }
+    },
+    "range": {
+      "background": {
+        "value": "{color.surface.brand.subtle}",
+        "type": "color" }
     },
     "today": {
       "color": { 

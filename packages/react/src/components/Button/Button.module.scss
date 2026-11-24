@@ -45,10 +45,10 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: scale(var(--button-gap));
-  border-radius: scale(var(--button-radius));
+  gap: scale(var(--button-gap, var(--spacing-8)));
+  border-radius: scale(var(--button-radius, var(--border-radius-8)));
   box-shadow: none;
-  padding: 0 var(--button-lg-padding-inline);
+  padding: 0 var(--button-lg-padding-inline, var(--spacing-24));
   text-align: center;
   transition:
     background-color 0.3s ease-in-out,
@@ -58,80 +58,80 @@
   cursor: pointer;
   box-sizing: border-box;
 
-  font-family: var(--button-font-family);
-  font-size: scale(var(--button-font-size));
+  font-family: var(--button-font-family, var(--font-family-primary));
+  font-size: scale(var(--button-font-size, var(--font-size-14)));
   font-style: normal;
-  font-weight: var(--button-font-weight);
+  font-weight: var(--button-font-weight, var(--font-weight-medium));
   text-decoration: none;
 }
 
 .button.button-lg {
-  @include buttonSize(var(--button-lg-height), var(--button-lg-padding-inline), var(--button-lg-min-width));
+  @include buttonSize(var(--button-lg-height, 44px), var(--button-lg-padding-inline, var(--spacing-24)), var(--button-lg-min-width, 92px));
 }
 
 .button.button-sm {
-  @include buttonSize(var(--button-sm-height), var(--button-sm-padding-inline), var(--button-sm-min-width));
+  @include buttonSize(var(--button-sm-height, 36px), var(--button-sm-padding-inline, var(--spacing-16)), var(--button-sm-min-width, 76px));
 }
 
 .button.button-filled {
-  background: var(--button-filled-background-default);
-  color: var(--button-filled-color-default);
+  background: var(--button-filled-background-default, var(--color-brand-primary-default));
+  color: var(--button-filled-color-default, var(--color-neutral-high-default));
   border: none;
 }
 
 .button.button-outlined {
-  border: var(--button-outlined-border-width) solid var(--button-outlined-border-default);
-  background-color: var(--button-outlined-background-default);
-  color: var(--button-outlined-color-default);
+  border: var(--button-outlined-border-width, var(--border-width-1)) solid var(--button-outlined-border-default, var(--color-neutral-high-dark));
+  background-color: var(--button-outlined-background-default, var(--color-neutral-high-default));
+  color: var(--button-outlined-color-default, var(--color-brand-primary-default));
 }
 
 .button.button-text {
   border: none;
   outline: none;
   background-color: transparent;
-  color: var(--button-ghost-color-default);
+  color: var(--button-ghost-color-default, var(--color-brand-primary-default));
 }
 
 .button.button-lg.buttonWithIcon {
-  @include buttonIconPadding(var(--button-lg-padding-inline-icon), var(--button-lg-padding-inline));
+  @include buttonIconPadding(var(--button-lg-padding-inline-icon, var(--spacing-16)), var(--button-lg-padding-inline, var(--spacing-24)));
 }
 
 .button.button-sm.buttonWithIcon {
-  @include buttonIconPadding(var(--button-sm-padding-inline-icon), var(--button-sm-padding-inline));
+  @include buttonIconPadding(var(--button-sm-padding-inline-icon, var(--spacing-8)), var(--button-sm-padding-inline, var(--spacing-16)));
 }
 
 .button.button-text.button-lg {
-  padding: 0 scale(var(--button-text-lg-padding-inline));
+  padding: 0 scale(var(--button-text-lg-padding-inline, var(--spacing-4)));
   min-width: unset;
   
   &.buttonWithIcon {
-    @include buttonIconPadding(var(--button-sm-padding-inline-icon), var(--button-text-lg-padding-inline));
+    @include buttonIconPadding(var(--button-sm-padding-inline-icon, var(--spacing-8)), var(--button-text-lg-padding-inline, var(--spacing-4)));
     
     &.buttonNoContent {
-      padding: 0 scale(var(--button-lg-padding-inline-icon));
+      padding: 0 scale(var(--button-lg-padding-inline-icon, var(--spacing-16)));
     }
   }
 }
 
 .button.button-text.button-sm {
-  padding: 0 scale(var(--button-text-sm-padding-inline));
+  padding: 0 scale(var(--button-text-sm-padding-inline, var(--spacing-4)));
   min-width: unset;
   
   &.buttonWithIcon {
-    @include buttonIconPadding(var(--button-text-sm-padding-inline-icon), var(--button-text-sm-padding-inline));
+    @include buttonIconPadding(var(--button-text-sm-padding-inline-icon, var(--spacing-4)), var(--button-text-sm-padding-inline, var(--spacing-4)));
     
     &.buttonNoContent {
-      padding: 0 scale(var(--button-text-sm-padding-inline));
+      padding: 0 scale(var(--button-text-sm-padding-inline, var(--spacing-4)));
     }
   }
 }
 
 .button.button-lg.buttonIconOnly {
-  @include iconOnlySize(var(--button-lg-icon-size));
+  @include iconOnlySize(var(--button-lg-icon-size, 44px));
 }
 
 .button.button-sm.buttonIconOnly {
-  @include iconOnlySize(var(--button-sm-icon-size));
+  @include iconOnlySize(var(--button-sm-icon-size, 36px));
 }
 
 .buttonIconOnly span {
@@ -176,78 +176,78 @@
 }
 
 .button.button-filled:hover {
-  background: var(--button-filled-background-hover);
+  background: var(--button-filled-background-hover, var(--color-brand-primary-medium));
 }
 
 .button.button-filled:focus-visible,
 .button.button-filled[data-state="open"] {
-  outline: scale(var(--button-focus-outline-width)) solid var(--button-focus-outline-color);
-  outline-offset: scale(var(--button-focus-outline-offset));
+  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-high-dark));
+  outline-offset: scale(var(--button-focus-outline-offset, var(--border-width-2)));
 }
 
 .button.button-filled:active {
-  background: var(--button-filled-background-pressed);
-  color: var(--button-filled-color-default);
+  background: var(--button-filled-background-pressed, var(--color-brand-primary-dark));
+  color: var(--button-filled-color-default, var(--color-neutral-high-default));
   outline: none;
 }
 
 .button.button-filled:disabled,
 .button.button-filled.disabled {
-  background: var(--button-filled-background-disabled);
-  color: var(--button-filled-color-disabled);
+  background: var(--button-filled-background-disabled, var(--color-neutral-high-light));
+  color: var(--button-filled-color-disabled, var(--color-neutral-low-light));
   cursor: not-allowed;
   outline: none;
 }
 
 .button.button-outlined:hover {
-  color: var(--button-outlined-color-default);
-  background-color: var(--button-outlined-background-hover);
+  color: var(--button-outlined-color-default, var(--color-brand-primary-default));
+  background-color: var(--button-outlined-background-hover, var(--color-neutral-high-medium));
 }
 
 .button.button-outlined:focus-visible,
 .button.button-outlined[data-state="open"] {
-  outline: scale(var(--button-focus-outline-width)) solid var(--button-focus-outline-color);
-  outline-offset: scale(var(--button-focus-outline-offset));
-  color: var(--button-outlined-color-default);
-  background-color: var(--button-outlined-background-default);
+  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-high-dark));
+  outline-offset: scale(var(--button-focus-outline-offset, var(--border-width-2)));
+  color: var(--button-outlined-color-default, var(--color-brand-primary-default));
+  background-color: var(--button-outlined-background-default, var(--color-neutral-high-default));
 }
 
 .button.button-outlined:active {
   outline: none;
-  color: var(--button-outlined-color-default);
-  background-color: var(--button-outlined-background-pressed);
+  color: var(--button-outlined-color-default, var(--color-brand-primary-default));
+  background-color: var(--button-outlined-background-pressed, var(--color-neutral-high-dark));
 }
 
 .button.button-outlined:disabled,
 .button.button-outlined.disabled {
-  outline: var(--button-outlined-border-width) solid var(--button-outlined-border-disabled);
-  color: var(--button-outlined-color-disabled);
+  outline: var(--button-outlined-border-width, var(--border-width-1)) solid var(--button-outlined-border-disabled, var(--color-neutral-high-medium));
+  color: var(--button-outlined-color-disabled, var(--color-neutral-low-light));
   cursor: not-allowed;
-  background-color: var(--button-outlined-background-disabled);
+  background-color: var(--button-outlined-background-disabled, var(--color-neutral-high-default));
 }
 
 .button.button-text:hover {
-  color: var(--button-ghost-color-default);
-  background-color: var(--button-ghost-background-hover);
+  color: var(--button-ghost-color-default, var(--color-brand-primary-default));
+  background-color: var(--button-ghost-background-hover, var(--color-neutral-high-medium));
 }
 
 .button.button-text:focus-visible,
 .button.button-text[data-state="open"] {
-  outline: scale(var(--button-focus-outline-width)) solid var(--button-focus-outline-color);
-  outline-offset: scale(var(--button-focus-outline-offset));
-  color: var(--button-ghost-color-default);
+  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-high-dark));
+  outline-offset: scale(var(--button-focus-outline-offset, var(--border-width-2)));
+  color: var(--button-ghost-color-default, var(--color-brand-primary-default));
   background-color: transparent;
 }
 
 .button.button-text:active {
   outline: none;
-  color: var(--button-ghost-color-default);
-  background-color: var(--button-ghost-background-pressed);
+  color: var(--button-ghost-color-default, var(--color-brand-primary-default));
+  background-color: var(--button-ghost-background-pressed, var(--color-neutral-high-dark));
 }
 
 .button.button-text:disabled,
 .button.button-text.disabled {
-  color: var(--button-ghost-color-disabled);
+  color: var(--button-ghost-color-disabled, var(--color-neutral-low-light));
   cursor: not-allowed;
   outline: none;
 
@@ -266,27 +266,27 @@
 }
 
 .button.button-lg.buttonLoading {
-  @include buttonSize(var(--button-lg-height), var(--button-lg-padding-inline), var(--button-lg-min-width));
+  @include buttonSize(var(--button-lg-height, 44px), var(--button-lg-padding-inline, var(--spacing-24)), var(--button-lg-min-width, 92px));
   
   &.buttonWithIcon {
     &.buttonIconPosition-left,
     &.buttonIconPosition-right,
     &.buttonIconPosition-both,
     &.buttonNoContent {
-      padding: 0 scale(var(--button-lg-padding-inline));
+      padding: 0 scale(var(--button-lg-padding-inline, var(--spacing-24)));
     }
   }
 }
 
 .button.button-sm.buttonLoading {
-  @include buttonSize(var(--button-sm-height), var(--button-sm-padding-inline), var(--button-sm-min-width));
+  @include buttonSize(var(--button-sm-height, 36px), var(--button-sm-padding-inline, var(--spacing-16)), var(--button-sm-min-width, 76px));
   
   &.buttonWithIcon {
     &.buttonIconPosition-left,
     &.buttonIconPosition-right,
     &.buttonIconPosition-both,
     &.buttonNoContent {
-      padding: 0 scale(var(--button-sm-padding-inline));
+      padding: 0 scale(var(--button-sm-padding-inline, var(--spacing-16)));
     }
   }
 }
@@ -294,7 +294,7 @@
 .buttonContentHidden {
   display: flex;
   align-items: center;
-  gap: scale(var(--button-gap));
+  gap: scale(var(--button-gap, var(--spacing-8)));
   opacity: 0;
   pointer-events: none;
   font-size: scale(var(--font-size-16));

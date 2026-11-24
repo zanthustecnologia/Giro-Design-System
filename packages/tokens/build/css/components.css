@@ -76,6 +76,8 @@
   --calendar-nav-size: var(--size-16);
   --calendar-selected-background: var(--color-interactive-primary-default);
   --calendar-selected-color: var(--color-text-inverse);
+  --calendar-selected-border: var(--color-border-brand);
+  --calendar-range-background: var(--color-surface-brand-subtle);
   --calendar-today-color: var(--color-text-brand);
   --calendar-hover-background: var(--color-surface-sunken);
   --calendar-cell-radius: var(--radius-full);

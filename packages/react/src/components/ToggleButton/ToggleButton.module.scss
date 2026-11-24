@@ -1,12 +1,12 @@
 @use '../../styles/mixins/scale' as *;
 
 @mixin border-separator-h {
-  margin-left: calc(-1 * var(--toggle-button-off-border-width));
+  margin-left: calc(-1 * var(--toggle-button-off-border-width, var(--border-width-1)));
 }
 
 @mixin border-separator-v {
   margin-left: 0;
-  margin-top: calc(-1 * var(--toggle-button-off-border-width));
+  margin-top: calc(-1 * var(--toggle-button-off-border-width, var(--border-width-1)));
 }
 
 .toggle,
@@ -16,16 +16,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: scale(var(--toggle-button-gap));
-  border-radius: scale(var(--toggle-button-radius));
-  border: var(--toggle-button-off-border-width) solid var(--toggle-button-off-border-default);
-  background-color: var(--toggle-button-off-background-default);
-  color: var(--toggle-button-off-color-default);
+  gap: scale(var(--toggle-button-gap, var(--spacing-8)));
+  border-radius: scale(var(--toggle-button-radius, var(--border-radius-8)));
+  border: var(--toggle-button-off-border-width, var(--border-width-1)) solid var(--toggle-button-off-border-default, var(--color-neutral-high-dark));
+  background-color: var(--toggle-button-off-background-default, var(--color-neutral-high-default));
+  color: var(--toggle-button-off-color-default, var(--color-brand-primary-default));
   cursor: pointer;
   box-sizing: border-box;
-  font-family: var(--toggle-button-font-family);
-  font-size: scale(var(--toggle-button-font-size));
-  font-weight: var(--toggle-button-font-weight);
+  font-family: var(--toggle-button-font-family, var(--font-family-primary));
+  font-size: scale(var(--toggle-button-font-size, var(--font-size-14)));
+  font-weight: var(--toggle-button-font-weight, var(--font-weight-medium));
   text-align: center;
   transition:
     background-color 0.3s ease-in-out,
@@ -34,7 +34,7 @@
     opacity 0.3s ease-in-out;
 
   &:hover {
-    background-color: var(--toggle-button-off-background-hover);
+    background-color: var(--toggle-button-off-background-hover, var(--color-neutral-high-medium));
   }
 
   &:focus {
@@ -42,17 +42,17 @@
   }
 
   &:focus-visible {
-    outline: scale(var(--toggle-button-focus-outline-width)) solid var(--toggle-button-focus-outline-color);
+    outline: scale(var(--toggle-button-focus-outline-width, var(--border-width-4))) solid var(--toggle-button-focus-outline-color, var(--color-neutral-high-dark));
   }
 
   &[data-state='on'] {
-    background-color: var(--toggle-button-on-background-default);
+    background-color: var(--toggle-button-on-background-default, var(--color-brand-primary-default));
     border: none;
-    color: var(--toggle-button-on-color-default);
+    color: var(--toggle-button-on-color-default, var(--color-neutral-high-default));
 
     &:hover {
-      background-color: var(--toggle-button-on-background-hover);
-      border-color: var(--toggle-button-on-border-hover);
+      background-color: var(--toggle-button-on-background-hover, var(--color-brand-primary-medium));
+      border-color: var(--toggle-button-on-border-hover, var(--color-neutral-low-medium));
     }
 
     &:focus {
@@ -60,47 +60,47 @@
     }
 
     &:focus-visible {
-      outline: scale(var(--toggle-button-focus-outline-width)) solid var(--toggle-button-focus-outline-color);
+      outline: scale(var(--toggle-button-focus-outline-width, var(--border-width-4))) solid var(--toggle-button-focus-outline-color, var(--color-neutral-high-dark));
     }
 
     &:active {
       outline: none;
-      background-color: var(--toggle-button-on-background-pressed);
-      border-color: var(--toggle-button-on-border-pressed);
+      background-color: var(--toggle-button-on-background-pressed, var(--color-brand-primary-dark));
+      border-color: var(--toggle-button-on-border-pressed, var(--color-neutral-low-medium));
     }
   }
 
   &[data-disabled] {
-    border-color: var(--toggle-button-off-border-disabled);
-    color: var(--toggle-button-off-color-disabled);
-    background-color: var(--toggle-button-off-background-disabled);
+    border-color: var(--toggle-button-off-border-disabled, var(--color-neutral-high-medium));
+    color: var(--toggle-button-off-color-disabled, var(--color-neutral-low-light));
+    background-color: var(--toggle-button-off-background-disabled, var(--color-neutral-high-default));
     cursor: not-allowed;
     pointer-events: none;
   }
 
   &[data-state='on'][data-disabled] {
-    background-color: var(--toggle-button-off-background-disabled);
-    border: var(--toggle-button-off-border-width) solid var(--toggle-button-off-border-disabled);
-    color: var(--toggle-button-off-color-disabled);
+    background-color: var(--toggle-button-off-background-disabled, var(--color-neutral-high-default));
+    border: var(--toggle-button-off-border-width, var(--border-width-1)) solid var(--toggle-button-off-border-disabled, var(--color-neutral-high-medium));
+    color: var(--toggle-button-off-color-disabled, var(--color-neutral-low-light));
   }
 }
 
 .toggle-lg,
 .item-lg {
-  height: scale(var(--toggle-button-lg-height));
-  padding: 0 scale(var(--toggle-button-padding-inline));
-  min-width: scale(var(--toggle-button-lg-height));
+  height: scale(var(--toggle-button-lg-height, 44px));
+  padding: 0 scale(var(--toggle-button-padding-inline, var(--spacing-16)));
+  min-width: scale(var(--toggle-button-lg-height, 44px));
 }
 
 .toggle-sm,
 .item-sm {
-  height: scale(var(--toggle-button-sm-height));
-  padding: 0 scale(var(--toggle-button-padding-inline));
-  min-width: scale(var(--toggle-button-sm-height));
+  height: scale(var(--toggle-button-sm-height, 36px));
+  padding: 0 scale(var(--toggle-button-padding-inline, var(--spacing-16)));
+  min-width: scale(var(--toggle-button-sm-height, 36px));
 }
 
 .toggleIconLeft {
-  @include scale-icon(var(--toggle-button-icon-size));
+  @include scale-icon(var(--toggle-button-icon-size, 16px));
   display: flex;
 }
 
@@ -111,32 +111,32 @@
 
 .toggle.toggleWithIcon .toggleIconLeft,
 .item.toggleWithIcon .toggleIconLeft {
-  margin-right: scale(var(--toggle-button-gap));
+  margin-right: scale(var(--toggle-button-gap, var(--spacing-8)));
 }
 
 .toggle.toggle-lg.toggleIconOnly,
 .item.item-lg.toggleIconOnly {
   padding: 0;
-  width: scale(var(--toggle-button-lg-height));
-  min-width: scale(var(--toggle-button-lg-height));
+  width: scale(var(--toggle-button-lg-height, 44px));
+  min-width: scale(var(--toggle-button-lg-height, 44px));
 }
 
 .toggle.toggle-sm.toggleIconOnly,
 .item.item-sm.toggleIconOnly {
   padding: 0;
-  width: scale(var(--toggle-button-sm-height));
-  min-width: scale(var(--toggle-button-sm-height));
+  width: scale(var(--toggle-button-sm-height, 36px));
+  min-width: scale(var(--toggle-button-sm-height, 36px));
 }
 
 
 .toggle-lg.toggleWithIcon,
 .item-lg.toggleWithIcon {
-  padding-left: scale(var(--toggle-button-lg-padding-inline-with-icon));
+  padding-left: scale(var(--toggle-button-lg-padding-inline-with-icon, var(--spacing-16)));
 }
 
 .toggle-sm.toggleWithIcon,
 .item-sm.toggleWithIcon {
-  padding-left: scale(var(--toggle-button-sm-padding-inline-with-icon));
+  padding-left: scale(var(--toggle-button-sm-padding-inline-with-icon, var(--spacing-8)));
 }
 
 // Item que exibe somente o ícone quando não selecionado e ícone + label quando selecionado
@@ -166,14 +166,14 @@
 
 .item-lg.itemExpandOnSelect {
   padding: 0;
-  width: scale(var(--toggle-button-lg-height));
-  min-width: scale(var(--toggle-button-lg-height));
+  width: scale(var(--toggle-button-lg-height, 44px));
+  min-width: scale(var(--toggle-button-lg-height, 44px));
 }
 
 .item-sm.itemExpandOnSelect {
   padding: 0;
-  width: scale(var(--toggle-button-sm-height));
-  min-width: scale(var(--toggle-button-sm-height));
+  width: scale(var(--toggle-button-sm-height, 36px));
+  min-width: scale(var(--toggle-button-sm-height, 36px));
 }
 
 .item.itemExpandOnSelect[data-state='on'] {
@@ -182,7 +182,7 @@
 }
 
 .item.itemExpandOnSelect[data-state='on'] .toggleIconLeft {
-  margin-right: scale(var(--toggle-button-gap));
+  margin-right: scale(var(--toggle-button-gap, var(--spacing-8)));
 }
 
 .item.itemExpandOnSelect[data-state='on'] .toggleLabel {
@@ -191,11 +191,11 @@
 }
 
 .item-lg.itemExpandOnSelect[data-state='on'] {
-  padding: 0 scale(var(--toggle-button-lg-padding-inline-with-icon));
+  padding: 0 scale(var(--toggle-button-lg-padding-inline-with-icon, var(--spacing-16)));
 }
 
 .item-sm.itemExpandOnSelect[data-state='on'] {
-  padding: 0 scale(var(--toggle-button-sm-padding-inline-with-icon));
+  padding: 0 scale(var(--toggle-button-sm-padding-inline-with-icon, var(--spacing-8)));
 }
 
 .group {

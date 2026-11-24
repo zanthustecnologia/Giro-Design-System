@@ -123,7 +123,7 @@ Indicador de foco visível.
 
 | Token | Alias | Descrição |
 | --- | --- | --- |
-| `focus.ring.default` | `color.brand.primary.500` | Foco padrão |
+| `focus.ring.default` | `color.neutral.300` | Foco padrão |
 | `focus.ring.inverse` | `color.neutral.0` | Foco sobre fundo invertido |
 
 ---
