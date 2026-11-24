@@ -1,11 +1,11 @@
 %badge-base {
-  font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-12);
-  font-family: var(--font-family-primary);
-  color: var(--color-neutral-high-light);
-  background-color: var(--color-feedback-alert-default);
-  border-radius: var(--border-radius-pill);
-  border: var(--border-width-2) solid var(--color-neutral-high-light);
+  font-weight: var(--badge-font-weight, var(--font-weight-medium));
+  font-size: var(--badge-font-size, var(--font-size-12));
+  font-family: var(--badge-font-family, var(--font-family-primary));
+  color: var(--badge-color-default, var(--color-neutral-high-default));
+  background-color: var(--badge-background-default, var(--color-feedback-alert-default));
+  border-radius: var(--badge-radius, var(--border-radius-pill));
+  border: var(--badge-border-width, var(--border-width-2)) solid var(--badge-border, var(--color-neutral-high-default));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -35,14 +35,14 @@
 
   &__flex {
     width: auto;
-    padding: var(--spacing-0) var(--spacing-4);
+    padding: var(--spacing-0) var(--badge-padding-inline, var(--spacing-4));
   }
 }
 
 // Modo inline: badge standalone ao lado de outros elementos
 .badge__status {
   @extend %badge-base;
-  margin-left: var(--spacing-8);
+  margin-left: var(--badge-status-gap, var(--spacing-8));
   height: 20px;
   width: 20px;
 
@@ -54,10 +54,11 @@
 
   &__flex {
     width: auto;
-    padding: var(--spacing-0) var(--spacing-4);
+    padding: var(--spacing-0) var(--badge-padding-inline, var(--spacing-4));
   }
 
   &__filterBadge {
-    background-color: var(--color-brand-primary-default);
+    background-color: var(--badge-background-brand, var(--color-brand-primary-default));
+    color: var(--badge-color-brand, var(--color-neutral-high-default));
   }
 }

@@ -3,29 +3,29 @@
 .labelContainer {
   display: flex;
   align-items: center;
-  gap: scale(var(--spacing-4));
-  margin-bottom: scale(var(--spacing-4));
+  gap: scale(var(--label-gap, var(--spacing-4)));
+  margin-bottom: scale(var(--label-margin-bottom, var(--spacing-4)));
 }
 
 .wrapperLabel {
-  color: var(--color-neutral-low-default);
-  font-family: var(--font-family-primary);
-  font-size: scale(var(--font-size-14));
+  color: var(--label-color-default, var(--color-neutral-low-default));
+  font-family: var(--label-font-family, var(--font-family-primary));
+  font-size: scale(var(--label-font-size, var(--font-size-14)));
   font-style: normal;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--label-font-weight, var(--font-weight-regular));
   display: flex;
   align-items: center;
   flex-direction: row;
 }
 .requiredLabel {
-  color: var(--color-brand-primary-default);
-  margin-left: scale(var(--spacing-4));
+  color: var(--label-color-required, var(--color-brand-primary-default));
+  margin-left: scale(var(--label-gap, var(--spacing-4)));
 }
 .infoIcon {
   display: inline-flex;
   line-height: 0;
-  color: var(--color-brand-primary-default);
-  font-size: scale(var(--font-size-14));
+  color: var(--label-icon-info, var(--color-brand-primary-default));
+  font-size: scale(var(--label-font-size, var(--font-size-14)));
   svg {
     width: 1em;
     height: 1em;
@@ -34,8 +34,8 @@
 .errorIcon {
   display: inline-flex;
   line-height: 0;
-  color: var(--color-feedback-alert-default);
-  font-size: scale(var(--font-size-14));
+  color: var(--label-icon-error, var(--color-feedback-alert-dark));
+  font-size: scale(var(--label-font-size, var(--font-size-14)));
   svg {
     width: 1em;
     height: 1em;
@@ -44,29 +44,29 @@
 .disabledIcon {
   display: inline-flex;
   line-height: 0;
-  color: var(--color-neutral-high-dark);
-  font-size: scale(var(--font-size-14));
+  color: var(--label-icon-disabled, var(--color-neutral-low-light));
+  font-size: scale(var(--label-font-size, var(--font-size-14)));
   svg {
     width: 1em;
     height: 1em;
   }
 }
 .errorLabel {
-  color: var(--color-feedback-alert-default);
+  color: var(--label-color-error, var(--color-feedback-alert-dark));
   .requiredLabel {
-    color: var(--color-feedback-alert-default);
+    color: var(--label-color-error, var(--color-feedback-alert-dark));
   }
 }
 .disabledLabel {
-  color: var(--color-neutral-high-dark);
+  color: var(--label-color-disabled, var(--color-neutral-low-light));
   .requiredLabel {
-    color: var(--color-neutral-high-dark);
+    color: var(--label-color-disabled, var(--color-neutral-low-light));
   }
 }
 .disabledContainer {
-  color: var(--color-neutral-high-dark);
+  color: var(--label-color-disabled, var(--color-neutral-low-light));
 
   .infoIcon {
-    color: var(--color-neutral-high-dark);
+    color: var(--label-icon-disabled, var(--color-neutral-low-light));
   }
 }

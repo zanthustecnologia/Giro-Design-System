@@ -1,11 +1,11 @@
 .tooltipContent {
-  white-space: nowrap; 
-  background-color: var(--color-neutral-low-dark);
-  font-size: var(--font-size-14);
-  font-family: var(--font-family-primary);
-  color: var(--color-neutral-high-default);
-  padding: var(--spacing-12) var(--spacing-16);
-  border-radius: var(--border-radius-8);
+  white-space: nowrap;
+  background-color: var(--tooltip-background, var(--color-neutral-low-default));
+  font-size: var(--tooltip-font-size, var(--font-size-14));
+  font-family: var(--tooltip-font-family, var(--font-family-primary));
+  color: var(--tooltip-color, var(--color-neutral-high-default));
+  padding: var(--tooltip-padding-block, var(--spacing-12)) var(--tooltip-padding-inline, var(--spacing-16));
+  border-radius: var(--tooltip-radius, var(--border-radius-8));
   animation-duration: 600ms;
 	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	will-change: transform, opacity;
