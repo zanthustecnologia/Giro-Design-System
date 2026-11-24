@@ -3,32 +3,32 @@
 .search {
   --giro-scale: 1;
   display: flex;
-  font-family: var(--font-family-primary);
+  font-family: var(--search-font-family, var(--font-family-primary));
   align-items: center;
   justify-content: center;
   position: relative;
   width: 100%;
   height: scale(44px);
   box-sizing: border-box;
-  padding: var(--spacing-0) scale(var(--spacing-16));
-  gap: scale(var(--spacing-16));
-  border: var(--border-width-1) solid var(--color-neutral-high-dark);
-  border-radius: scale(var(--border-radius-8));
-  background-color: var(--color-neutral-high-default);
-  font-size: scale(var(--font-size-16));
-  font-weight: var(--font-weight-regular);
+  padding: 0 scale(var(--search-padding-inline, var(--spacing-16)));
+  gap: scale(var(--search-gap, var(--spacing-16)));
+  border: var(--search-border-width-default, var(--border-width-1)) solid var(--search-border-default, var(--color-neutral-high-dark));
+  border-radius: scale(var(--search-radius, var(--border-radius-8)));
+  background-color: var(--search-background, var(--color-neutral-high-default));
+  font-size: scale(var(--search-font-size, var(--font-size-16)));
+  font-weight: var(--search-font-weight, var(--font-weight-regular));
 
   &LeftIcon {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: var(--font-size-0);
-    color: var(--color-brand-primary-default);
-    font-size: scale(var(--font-size-16));
+    color: var(--search-icon-color-default, var(--color-brand-primary-default));
+    font-size: scale(var(--search-icon-size, var(--font-size-16)));
     svg { width: 1em; height: 1em; }
 
     &.disabled {
-      color: var(--color-neutral-high-medium);
+      color: var(--search-icon-color-disabled, var(--color-neutral-low-light));
     }
   }
 
@@ -37,9 +37,9 @@
     flex: 1;
     min-width: 0;
     width: auto;
-    padding: var(--spacing-0);
-    border: var(--spacing-0);
-    outline: var(--spacing-0);
+    padding: 0;
+    border: 0;
+    outline: 0;
     overflow: hidden;
     background-color: transparent;
     font-size: inherit;
@@ -47,16 +47,16 @@
     font-family: inherit;
 
     &.disabled {
-      color: var(--color-neutral-high-medium);
+      color: var(--search-color-disabled, var(--color-neutral-low-light));
       cursor: not-allowed;
     }
 
     &.inputWithClearIcon {
-      padding-right: scale(var(--spacing-32));
+      padding-right: scale(var(--search-clear-input-padding, var(--spacing-32)));
     }
-    
+
     &::placeholder {
-      color: var(--color-neutral-low-medium);
+      color: var(--search-color-placeholder, var(--color-neutral-low-medium));
       font-family: inherit;
     }
 
@@ -64,79 +64,78 @@
     &:-webkit-autofill:hover,
     &:-webkit-autofill:focus,
     &:-webkit-autofill:active {
-      -webkit-box-shadow: var(--spacing-0) var(--spacing-0) var(--spacing-0) 1000px var(--color-neutral-high-default) inset;
-      box-shadow: var(--spacing-0) var(--spacing-0) var(--spacing-0) 1000px var(--color-neutral-high-default) inset;
+      -webkit-box-shadow: 0 0 0 1000px var(--search-background, var(--color-neutral-high-default)) inset;
+      box-shadow: 0 0 0 1000px var(--search-background, var(--color-neutral-high-default)) inset;
       -webkit-transition: background-color 5000s ease-in-out 0s;
       transition: background-color 5000s ease-in-out 0s;
       background-color: transparent;
       background-image: none;
-      color: var(--color-neutral-low-default);
-      -webkit-text-fill-color: var(--color-neutral-low-default);
+      color: var(--search-color-default, var(--color-neutral-low-default));
+      -webkit-text-fill-color: var(--search-color-default, var(--color-neutral-low-default));
     }
 
     &:-moz-autofill {
       background-color: transparent;
       background-image: none;
-      box-shadow: var(--spacing-0) var(--spacing-0) var(--spacing-0) 1000px var(--color-neutral-high-default) inset;
-      color: var(--color-neutral-low-default);
+      box-shadow: 0 0 0 1000px var(--search-background, var(--color-neutral-high-default)) inset;
+      color: var(--search-color-default, var(--color-neutral-low-default));
     }
 
     &:-ms-input-placeholder {
       background-color: transparent;
-      color: var(--color-neutral-low-default);
+      color: var(--search-color-default, var(--color-neutral-low-default));
     }
   }
   &ClearIcon {
     position: absolute;
-    right: var(--spacing-16);
+    right: var(--search-icon-offset, var(--spacing-16));
     width: scale(30px);
     height: scale(30px);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: scale(var(--font-size-16));
+    font-size: scale(var(--search-icon-size, var(--font-size-16)));
     svg { width: 1em; height: 1em; }
 
     &:hover {
-      background: var(--color-neutral-high-medium);
-      border-radius: var(--border-radius-circular);
+      background: var(--search-clear-background-hover, var(--color-neutral-high-medium));
+      border-radius: var(--search-clear-radius, var(--border-radius-circular));
     }
   }
 
   &:hover {
-    border: var(--border-width-1) solid var(--color-neutral-low-default);
+    border: var(--search-border-width-default, var(--border-width-1)) solid var(--search-border-hover, var(--color-neutral-low-medium));
   }
 
   &:focus-within {
-    border: var(--border-width-2) solid var(--color-brand-primary-default);
+    border: var(--search-border-width-focus, var(--border-width-2)) solid var(--search-border-focus, var(--color-brand-primary-default));
     &:hover {
-      border: var(--border-width-2) solid var(--color-brand-primary-default);
+      border: var(--search-border-width-focus, var(--border-width-2)) solid var(--search-border-focus, var(--color-brand-primary-default));
     }
   }
 
   &.disabled {
-    border: var(--border-width-1) solid var(--color-neutral-high-medium);
-    color: var(--color-neutral-high-dark);
+    border: var(--search-border-width-default, var(--border-width-1)) solid var(--search-border-disabled, var(--color-neutral-high-medium));
+    color: var(--search-color-disabled, var(--color-neutral-low-light));
 
     input {
-      color: var(--color-neutral-high-dark);
+      color: var(--search-color-disabled, var(--color-neutral-low-light));
 
       &::placeholder {
-        color: var(--color-neutral-high-dark);
+        color: var(--search-color-disabled, var(--color-neutral-low-light));
       }
     }
 
     .searchLeftIcon,
     .searchClearIcon {
-      color: var(--color-neutral-high-medium);
+      color: var(--search-icon-color-disabled, var(--color-neutral-low-light));
       cursor: not-allowed;
     }
-    
+
   }
   &:-webkit-autofill-strong-password,
   &:-webkit-autofill-strong-password-viewable {
-    background-color: var(--color-neutral-high-default);
+    background-color: var(--search-background, var(--color-neutral-high-default));
   }
 }
-
