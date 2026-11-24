@@ -1,5 +1,5 @@
 .wrapper {
-  font-family: var(--font-family-primary);
+  font-family: var(--table-font-family, var(--font-family-primary));
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -12,32 +12,32 @@
 .tableContainer {
   width: 100%;
   min-width: 0;
-  background-color: var(--color-neutral-high-default);
+  background-color: var(--table-background, var(--color-neutral-high-default));
   overflow: hidden;
-  border-radius: var(--spacing-8);
-  border: var(--border-width-1) solid var(--color-neutral-high-dark);
+  border-radius: var(--table-radius, var(--border-radius-8));
+  border: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
   box-sizing: border-box;
 }
 
 .tableHeader + .tableContainer {
-  border-radius: var(--border-radius-none) var(--border-radius-none)
-    var(--spacing-8) var(--spacing-8);
-  border-top: var(--border-width-none);
+  border-radius: 0 0
+    var(--table-radius, var(--border-radius-8)) var(--table-radius, var(--border-radius-8));
+  border-top: 0;
 }
 
 .bulkActionsBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-16);
+  gap: var(--table-bulk-gap, var(--spacing-16));
   flex-wrap: wrap;
-  margin-bottom: var(--spacing-24);
+  margin-bottom: var(--table-bulk-margin-bottom, var(--spacing-24));
 }
 
 .bulkActionsInfo {
   display: flex;
   align-items: center;
-  gap: var(--spacing-12);
+  gap: var(--table-bulk-info-gap, var(--spacing-12));
 }
 
 .bulkActionsClearButton {
@@ -47,7 +47,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: var(--spacing-4);
+  padding: var(--table-bulk-clear-padding, var(--spacing-4));
   color: var(--color-feedback-negative-default);
   transition: background-color 0.15s;
 
@@ -57,40 +57,40 @@
 }
 
 .bulkActionsLabel {
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-16);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  font-family: var(--table-font-family, var(--font-family-primary));
+  font-size: var(--table-bulk-label-font-size, var(--font-size-16));
+  font-weight: var(--table-bulk-label-font-weight, var(--font-weight-bold));
+  color: var(--table-color, var(--color-neutral-low-default));
 }
 
 .bulkActionsButtons {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--table-bulk-buttons-gap, var(--spacing-8));
   flex-wrap: wrap;
 }
 
 .tableContainer:has(+ .tablePagination) {
-  border-radius: var(--spacing-8) var(--spacing-8) var(--border-radius-none)
-    var(--border-radius-none);
-  border-bottom: var(--border-width-none);
+  border-radius: var(--table-radius, var(--border-radius-8)) var(--table-radius, var(--border-radius-8)) 0
+    0;
+  border-bottom: 0;
 }
 
 .tableHeader + .tableContainer:has(+ .tablePagination) {
-  border-radius: var(--border-radius-none);
-  border-top: var(--border-width-none);
-  border-bottom: var(--border-width-none);
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
 }
 
 .tableHeader:has(+ .tableContainer) {
-  border-top: var(--border-width-1) solid var(--color-neutral-high-dark);
-  border-left: var(--border-width-1) solid var(--color-neutral-high-dark);
-  border-right: var(--border-width-1) solid var(--color-neutral-high-dark);
+  border-top: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
+  border-left: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
+  border-right: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
 }
 
 .tableContainer + .tablePagination {
-  border-left: var(--border-width-1) solid var(--color-neutral-high-dark);
-  border-right: var(--border-width-1) solid var(--color-neutral-high-dark);
+  border-left: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
+  border-right: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
 }
 /* Fim da parte responsável pelas bordas e background da tabela */
 
@@ -98,45 +98,45 @@
 .table {
   width: 100%;
   border-collapse: separate;
-  border-spacing: var(--spacing-0);
-  font-size: var(--font-size-16);
+  border-spacing: 0;
+  font-size: var(--table-font-size, var(--font-size-16));
 }
 
 .tableHead {
-  background-color: var(--color-neutral-high-light);
+  background-color: var(--table-head-background, var(--color-neutral-high-light));
   text-align: left;
   height: 44px;
 }
 
 .tableTh {
-  padding: var(--spacing-0);
+  padding: 0;
   vertical-align: middle;
 }
 
 .tableThContent {
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  font-weight: var(--table-head-font-weight, var(--font-weight-bold));
+  color: var(--table-color, var(--color-neutral-low-default));
   min-height: 44px;
   display: flex;
   align-items: center;
-  padding: var(--spacing-0) var(--spacing-16);
+  padding: 0 var(--table-cell-padding-inline, var(--spacing-16));
 
   &:has(.tableSortButton) {
-    padding: var(--spacing-0);
+    padding: 0;
   }
 }
 
 .tableBody .tableTd {
-  padding: var(--spacing-8) var(--spacing-16);
-  border-top: var(--border-width-1) solid var(--color-neutral-high-dark);
-  color: var(--color-neutral-low-default);
+  padding: var(--table-cell-padding-block, var(--spacing-8)) var(--table-cell-padding-inline, var(--spacing-16));
+  border-top: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
+  color: var(--table-color, var(--color-neutral-low-default));
   height: 44px;
   vertical-align: middle;
   white-space: nowrap;
 }
 
 .tableBody .tableRow:hover {
-  background-color: var(--color-neutral-high-light);
+  background-color: var(--table-row-background-hover, var(--color-neutral-high-light));
 }
 
 .checkboxCell {
@@ -144,7 +144,7 @@
   align-items: center;
   justify-content: center;
   width: 44px;
-  padding: var(--spacing-0);
+  padding: 0;
 
   > * {
     gap: 0;
@@ -154,15 +154,15 @@
 .tableSortButton {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--table-sort-gap, var(--spacing-4));
   background: none;
   border: none;
-  padding: var(--spacing-0) var(--spacing-16);
+  padding: 0 var(--table-cell-padding-inline, var(--spacing-16));
   cursor: pointer;
-  font-family: var(--font-family-primary);
+  font-family: var(--table-font-family, var(--font-family-primary));
   font-size: inherit;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  font-weight: var(--table-head-font-weight, var(--font-weight-bold));
+  color: var(--table-color, var(--color-neutral-low-default));
   text-align: inherit;
   width: 100%;
   min-height: 44px;
@@ -187,25 +187,25 @@
 }
 
 .tablePagination {
-  background: var(--color-neutral-high-light);
-  border-top: var(--border-width-1) solid var(--color-neutral-high-dark);
-  font-family: var(--font-family-primary);
+  background: var(--table-pagination-background, var(--color-neutral-high-light));
+  border-top: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
+  font-family: var(--table-font-family, var(--font-family-primary));
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
-  font-size: var(--font-size-12);
-  color: var(--color-neutral-low-default);
-  border-radius: 0 0 var(--border-radius-8) var(--border-radius-8);
-  border-bottom: var(--border-width-1) solid var(--color-neutral-high-dark);
-  gap: var(--spacing-8);
+  font-size: var(--table-pagination-font-size, var(--font-size-12));
+  color: var(--table-color, var(--color-neutral-low-default));
+  border-radius: 0 0 var(--table-radius, var(--border-radius-8)) var(--table-radius, var(--border-radius-8));
+  border-bottom: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
+  gap: var(--table-pagination-gap, var(--spacing-8));
   height: 44px;
-  padding: var(--spacing-0) var(--spacing-8);
+  padding: 0 var(--table-pagination-padding-inline, var(--spacing-8));
 
   @media (max-width: 768px) {
     height: auto;
-    padding: var(--spacing-8);
+    padding: var(--table-pagination-padding-inline, var(--spacing-8));
   }
 }
 
@@ -213,13 +213,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--color-neutral-high-light);
-  padding: var(--spacing-12) var(--spacing-24);
-  border-radius: var(--border-radius-8) var(--border-radius-8)
-    var(--border-radius-none) var(--border-radius-none);
-  border-bottom: var(--border-width-1) solid var(--color-neutral-high-dark);
+  background: var(--table-header-background, var(--color-neutral-high-light));
+  padding: var(--table-header-padding-block, var(--spacing-12)) var(--table-header-padding-inline, var(--spacing-24));
+  border-radius: var(--table-radius, var(--border-radius-8)) var(--table-radius, var(--border-radius-8))
+    0 0;
+  border-bottom: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
   flex-wrap: wrap;
-  gap: var(--spacing-16);
+  gap: var(--table-header-gap, var(--spacing-16));
   position: relative;
   overflow: visible;
 }
@@ -227,7 +227,7 @@
 .tableHeaderLeft {
   display: flex;
   align-items: center;
-  gap: var(--spacing-16);
+  gap: var(--table-header-gap, var(--spacing-16));
   flex: 1 1 300px;
   min-width: 0;
 }
@@ -251,16 +251,16 @@
   flex: 0 1 auto;
   min-width: 0;
   position: relative;
-  gap: var(--spacing-16);
+  gap: var(--table-header-gap, var(--spacing-16));
   flex-wrap: wrap;
   margin-left: auto;
 }
 
 .tableHeaderFilterLabel {
-  font-weight: var(--font-weight-medium);
-  color: var(--color-neutral-low-default);
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-16);
+  font-weight: var(--table-filter-label-font-weight, var(--font-weight-medium));
+  color: var(--table-color, var(--color-neutral-low-default));
+  font-family: var(--table-font-family, var(--font-family-primary));
+  font-size: var(--table-filter-label-font-size, var(--font-size-16));
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -268,7 +268,7 @@
 .tableHeaderFilterItems {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-16);
+  gap: var(--table-header-gap, var(--spacing-16));
   align-items: center;
   min-width: 0;
 }
@@ -276,32 +276,32 @@
 .tablePaginationSelect {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--table-pagination-gap, var(--spacing-8));
   letter-spacing: 0.24px;
 }
 
 .tablePaginationLabel {
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-12);
-  color: var(--color-neutral-low-default);
+  font-family: var(--table-font-family, var(--font-family-primary));
+  font-size: var(--table-pagination-font-size, var(--font-size-12));
+  color: var(--table-color, var(--color-neutral-low-default));
 }
 
 .tablePaginationSelectInput {
-  padding: var(--spacing-4) var(--spacing-8);
-  border-radius: var(--border-radius-8);
-  border: var(--border-width-1) solid var(--color-neutral-high-dark);
-  background-color: var(--color-neutral-high-light);
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-12);
+  padding: var(--table-pagination-select-padding-block, var(--spacing-4)) var(--table-pagination-select-padding-inline, var(--spacing-8));
+  border-radius: var(--table-radius, var(--border-radius-8));
+  border: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
+  background-color: var(--table-pagination-select-background, var(--color-neutral-high-light));
+  font-family: var(--table-font-family, var(--font-family-primary));
+  font-size: var(--table-pagination-font-size, var(--font-size-12));
 }
 
 .tablePaginationInfo {
   display: flex;
-  gap: var(--spacing-8);
+  gap: var(--table-pagination-gap, var(--spacing-8));
   text-align: center;
-  margin-left: var(--spacing-24);
-  margin-right: var(--spacing-8);
-  font-family: var(--font-family-primary);
+  margin-left: var(--table-pagination-info-offset, var(--spacing-24));
+  margin-right: var(--table-pagination-gap, var(--spacing-8));
+  font-family: var(--table-font-family, var(--font-family-primary));
 
   span {
     display: flex;
@@ -310,15 +310,15 @@
   }
 
   @media (max-width: 480px) {
-    margin-left: var(--spacing-8);
+    margin-left: var(--table-pagination-gap, var(--spacing-8));
     margin-right: 0;
   }
 }
 
 .tablePaginationControls {
   display: flex;
-  gap: var(--spacing-16);
-  padding-right: var(--spacing-16);
+  gap: var(--table-pagination-controls-gap, var(--spacing-16));
+  padding-right: var(--table-pagination-controls-padding-end, var(--spacing-16));
 
   @media (max-width: 480px) {
     padding-right: 0;
@@ -332,16 +332,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-0);
-  border-radius: var(--border-radius-4);
+  padding: 0;
+  border-radius: var(--table-pagination-button-radius, var(--border-radius-4));
 
   &:hover:not(:disabled) {
-    background-color: var(--color-neutral-high-medium);
+    background-color: var(--table-pagination-button-background-hover, var(--color-neutral-high-medium));
   }
 
   &:disabled {
     cursor: not-allowed;
-    color: var(--color-neutral-high-dark);
+    color: var(--table-pagination-button-color-disabled, var(--color-neutral-low-light));
   }
 }
 
@@ -359,7 +359,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-32);
+  padding: var(--table-empty-padding, var(--spacing-32));
 }
 
 .tableEmptyCell {
@@ -371,15 +371,15 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-32);
+  padding: var(--table-empty-padding, var(--spacing-32));
 }
 
 .tableEmptyContent {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-brand-primary-light);
-  border-radius: var(--border-radius-circular);
+  background-color: var(--table-empty-icon-background, var(--color-brand-primary-light));
+  border-radius: var(--table-empty-icon-radius, var(--border-radius-circular));
   width: 120px;
   height: 120px;
 }
@@ -390,29 +390,29 @@
 }
 
 .tableEmpty path {
-  fill: var(--color-brand-primary-default);
+  fill: var(--table-empty-icon-color, var(--color-brand-primary-default));
 }
 
 .tableEmptyText {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--table-empty-gap, var(--spacing-8));
   text-align: center;
 }
 
 .tableEmptyTitle {
-  margin: var(--spacing-32) var(--spacing-0) var(--spacing-0) var(--spacing-0);
-  font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  margin: var(--table-empty-title-margin, var(--spacing-32)) 0 0 0;
+  font-size: var(--table-empty-title-font-size, var(--font-size-24));
+  font-weight: var(--table-empty-title-font-weight, var(--font-weight-bold));
+  color: var(--table-color, var(--color-neutral-low-default));
 }
 
 .tableEmptyCaption {
-  font-size: var(--font-size-20);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-neutral-low-default);
-  margin: var(--spacing-0);
+  font-size: var(--table-empty-caption-font-size, var(--font-size-20));
+  font-weight: var(--table-empty-caption-font-weight, var(--font-weight-regular));
+  color: var(--table-color, var(--color-neutral-low-default));
+  margin: 0;
 }
 
 .tableCellMaxHeight {
@@ -420,7 +420,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-8);
+  gap: var(--table-cell-content-gap, var(--spacing-8));
   /* overflow: clip + margin evita cortar o outline de foco/aberto e o círculo de hover do Checkbox (40px vs 18px = 11px de sangria) */
   overflow: clip;
   overflow-clip-margin: 12px;

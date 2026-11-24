@@ -142,6 +142,7 @@
   --font-size-display-md: var(--font-size-64);
   --font-size-display-lg: var(--font-size-96);
   --font-weight-label: var(--font-weight-medium);
+  --font-weight-label-strong: var(--font-weight-bold);
   --font-weight-body: var(--font-weight-regular);
   --font-weight-title: var(--font-weight-medium);
   --font-weight-title-strong: var(--font-weight-bold);

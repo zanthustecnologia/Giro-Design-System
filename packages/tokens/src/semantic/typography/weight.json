@@ -5,6 +5,10 @@
         "value": "{font.weight.medium}",
         "type": "fontWeight"
       },
+      "labelStrong": {
+        "value": "{font.weight.bold}",
+        "type": "fontWeight"
+      },
       "body": {
         "value": "{font.weight.regular}",
         "type": "fontWeight"

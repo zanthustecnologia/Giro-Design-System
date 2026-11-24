@@ -1,0 +1,78 @@
+{
+  "table": {
+    "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
+    "fontSize":    { "value": "{font.size.body.md}",     "type": "fontSize" },
+    "color":       { "value": "{color.text.primary}",    "type": "color" },
+    "background":  { "value": "{color.surface.default}", "type": "color" },
+    "radius":      { "value": "{radius.sm}",             "type": "borderRadius" },
+    "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}",  "type": "color" },
+    "head": {
+      "background": { "value": "{color.surface.subtle}",     "type": "color" },
+      "fontWeight": { "value": "{font.weight.labelStrong}",  "type": "fontWeight" }
+    },
+    "cell": {
+      "paddingBlock":  { "value": "{space.inset.xs}", "type": "dimension" },
+      "paddingInline": { "value": "{space.inset.md}", "type": "dimension" }
+    },
+    "cellContent": {
+      "gap": { "value": "{space.gap.xs}", "type": "dimension" }
+    },
+    "row": {
+      "backgroundHover": { "value": "{color.surface.subtle}", "type": "color" }
+    },
+    "sort": {
+      "gap": { "value": "{space.gap.2xs}", "type": "dimension" }
+    },
+    "bulk": {
+      "gap":             { "value": "{space.gap.md}",            "type": "dimension" },
+      "marginBottom":    { "value": "{space.stack.lg}",          "type": "dimension" },
+      "infoGap":         { "value": "{space.gap.sm}",            "type": "dimension" },
+      "clearPadding":    { "value": "{space.inset.2xs}",         "type": "dimension" },
+      "buttonsGap":      { "value": "{space.gap.xs}",            "type": "dimension" },
+      "labelFontSize":   { "value": "{font.size.label.lg}",      "type": "fontSize" },
+      "labelFontWeight": { "value": "{font.weight.labelStrong}", "type": "fontWeight" }
+    },
+    "header": {
+      "background":    { "value": "{color.surface.subtle}", "type": "color" },
+      "paddingBlock":  { "value": "{space.inset.sm}",       "type": "dimension" },
+      "paddingInline": { "value": "{space.inset.lg}",       "type": "dimension" },
+      "gap":           { "value": "{space.gap.md}",         "type": "dimension" }
+    },
+    "filter": {
+      "labelFontSize":   { "value": "{font.size.label.lg}", "type": "fontSize" },
+      "labelFontWeight": { "value": "{font.weight.label}",  "type": "fontWeight" }
+    },
+    "pagination": {
+      "background":         { "value": "{color.surface.subtle}", "type": "color" },
+      "fontSize":           { "value": "{font.size.label.sm}",   "type": "fontSize" },
+      "gap":                { "value": "{space.gap.xs}",         "type": "dimension" },
+      "paddingInline":      { "value": "{space.inset.xs}",       "type": "dimension" },
+      "infoOffset":         { "value": "{space.gap.lg}",         "type": "dimension" },
+      "controlsGap":        { "value": "{space.gap.md}",         "type": "dimension" },
+      "controlsPaddingEnd": { "value": "{space.inset.md}",       "type": "dimension" },
+      "select": {
+        "paddingBlock":  { "value": "{space.inset.2xs}",      "type": "dimension" },
+        "paddingInline": { "value": "{space.inset.xs}",       "type": "dimension" },
+        "background":    { "value": "{color.surface.subtle}", "type": "color" }
+      },
+      "button": {
+        "radius":          { "value": "{radius.xs}",            "type": "borderRadius" },
+        "backgroundHover": { "value": "{color.surface.sunken}", "type": "color" },
+        "colorDisabled":   { "value": "{color.icon.disabled}",  "type": "color" }
+      }
+    },
+    "empty": {
+      "padding":           { "value": "{space.container.lg}",         "type": "dimension" },
+      "iconBackground":    { "value": "{color.surface.brand.subtle}", "type": "color" },
+      "iconRadius":        { "value": "{radius.round}",               "type": "borderRadius" },
+      "iconColor":         { "value": "{color.icon.brand}",           "type": "color" },
+      "gap":               { "value": "{space.gap.xs}",               "type": "dimension" },
+      "titleMargin":       { "value": "{space.stack.xl}",             "type": "dimension" },
+      "titleFontSize":     { "value": "{font.size.title.lg}",         "type": "fontSize" },
+      "titleFontWeight":   { "value": "{font.weight.titleStrong}",    "type": "fontWeight" },
+      "captionFontSize":   { "value": "{font.size.title.md}",         "type": "fontSize" },
+      "captionFontWeight": { "value": "{font.weight.body}",           "type": "fontWeight" }
+    }
+  }
+}

@@ -43,6 +43,7 @@ Tokens que mapeiam a escala tipográfica do core em papéis de estilo de texto.
 | Token | Alias |
 | --- | --- |
 | `font.weight.label` | `font.weight.medium` |
+| `font.weight.labelStrong` | `font.weight.bold` |
 | `font.weight.body` | `font.weight.regular` |
 | `font.weight.title` | `font.weight.medium` |
 | `font.weight.titleStrong` | `font.weight.bold` |
