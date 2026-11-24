@@ -3,7 +3,7 @@
 .root {
   --giro-scale: 1;
   display: flex;
-  gap: scale(var(--spacing-8));
+  gap: scale(var(--radio-gap, var(--spacing-8)));
   &[data-orientation='vertical'] {
     flex-direction: column;
   }
@@ -19,13 +19,13 @@
   cursor: pointer;
 
   &.disabled .labelText{
-    color: var(--color-neutral-low-light);
+    color: var(--radio-label-color-disabled, var(--color-neutral-low-light));
     cursor: not-allowed;
   }
 
   &:has(.item:focus-visible) .itemWrapper {
-    background-color: var(--color-neutral-high-dark);
-    outline-offset: scale(var(--border-width-2));
+    background-color: var(--radio-wrapper-background-pressed, var(--color-neutral-high-dark));
+    outline-offset: scale(var(--radio-focus-outline-offset, var(--border-width-2)));
   }
 
   &:has(.item[data-disabled='true']) {
@@ -49,21 +49,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: scale(var(--border-radius-circular));
+  border-radius: scale(var(--radio-wrapper-radius, var(--border-radius-circular)));
 
   &:hover{
-  background-color: var(--color-neutral-high-medium);
+  background-color: var(--radio-wrapper-background-hover, var(--color-neutral-high-medium));
   }
 
-  &:active, &:focus{ 
-  background-color: var(--color-neutral-high-dark);
+  &:active, &:focus{
+  background-color: var(--radio-wrapper-background-pressed, var(--color-neutral-high-dark));
   }
 }
 
 .item {
-  border: var(--border-width-2) solid var(--color-neutral-low-dark);
-  border-radius: scale(var(--border-radius-12));
-  padding: scale(var(--spacing-8));
+  border: var(--radio-border-width, var(--border-width-2)) solid var(--radio-border-default, var(--color-neutral-low-medium));
+  border-radius: scale(var(--radio-radius, var(--border-radius-12)));
+  padding: scale(var(--radio-padding, var(--spacing-8)));
   width: scale(20px);
   height: scale(20px);
   appearance: none;
@@ -76,7 +76,7 @@
   background-color: transparent;
 
   &[data-state='checked'] {
-    border: var(--border-width-2) solid var(--color-brand-primary-default);
+    border: var(--radio-border-width, var(--border-width-2)) solid var(--radio-border-checked, var(--color-brand-primary-default));
   }
 
   &:focus-visible {
@@ -84,16 +84,16 @@
   }
 
   &[data-disabled='true'] {
-    border: var(--border-width-2) solid var(--color-neutral-low-light);
+    border: var(--radio-border-width, var(--border-width-2)) solid var(--radio-border-disabled, var(--color-neutral-high-dark));
     cursor: not-allowed;
   }
 
   &[data-disabled='true'][data-state='checked'] {
-    border: var(--border-width-2) solid var(--color-neutral-low-light);
+    border: var(--radio-border-width, var(--border-width-2)) solid var(--radio-border-disabled, var(--color-neutral-high-dark));
   }
 
   &[data-disabled='true'] .indicator::after {
-    background-color: var(--color-neutral-low-light);
+    background-color: var(--radio-indicator-background-disabled, var(--color-neutral-high-dark));
   }
 }
 
@@ -113,17 +113,17 @@
     transform: translate(-50%, -50%);
     width: scale(10px);
     height: scale(10px);
-    border-radius: scale(var(--border-radius-circular));
-    background-color: var(--color-brand-primary-default);
+    border-radius: scale(var(--radio-indicator-radius, var(--border-radius-circular)));
+    background-color: var(--radio-indicator-background-default, var(--color-brand-primary-default));
   }
 }
 
 .labelText {
-  margin-left: scale(var(--spacing-8));
-  font-family: var(--font-family-primary);
-  font-size: scale(var(--font-size-16));
-  color: var(--color-neutral-low-default);
-  font-weight: var(--font-weight-regular);
+  margin-left: scale(var(--radio-label-gap, var(--spacing-8)));
+  font-family: var(--radio-label-font-family, var(--font-family-primary));
+  font-size: scale(var(--radio-label-font-size, var(--font-size-16)));
+  color: var(--radio-label-color-default, var(--color-neutral-low-default));
+  font-weight: var(--radio-label-font-weight, var(--font-weight-regular));
   cursor: pointer;
   text-overflow: ellipsis;
   line-height: 1.5;

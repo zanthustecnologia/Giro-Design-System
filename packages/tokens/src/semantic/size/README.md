@@ -25,6 +25,7 @@ Tamanho de ícones.
 
 | Token | Alias | Valor |
 | --- | --- | --- |
+| `size.icon.xs` | `size.12` | 12px |
 | `size.icon.sm` | `size.16` | 16px |
 | `size.icon.md` | `size.20` | 20px |
 | `size.icon.lg` | `size.24` | 24px |

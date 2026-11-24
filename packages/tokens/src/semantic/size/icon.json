@@ -1,6 +1,10 @@
 {
   "size": {
     "icon": {
+      "xs": {
+        "value": "{size.12}",
+        "type": "dimension"
+      },
       "sm": {
         "value": "{size.16}",
         "type": "dimension"

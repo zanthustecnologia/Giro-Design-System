@@ -1,0 +1,33 @@
+{
+  "checkbox": {
+    "gap":         { "value": "{space.gap.xs}",        "type": "dimension" },
+    "radius":      { "value": "{radius.xs}",           "type": "borderRadius" },
+    "borderWidth": { "value": "{border.width.medium}", "type": "borderWidth" },
+    "iconSize":    { "value": "{size.icon.xs}",        "type": "dimension" },
+    "border": {
+      "default":  { "value": "{color.border.strong}",               "type": "color" },
+      "checked":  { "value": "{color.border.brand}",                "type": "color" },
+      "disabled": { "value": "{color.interactive.primary.disabled}", "type": "color" }
+    },
+    "background": {
+      "checked":  { "value": "{color.interactive.primary.default}",  "type": "color" },
+      "disabled": { "value": "{color.interactive.primary.disabled}", "type": "color" }
+    },
+    "wrapper": {
+      "radius": { "value": "{radius.round}", "type": "borderRadius" },
+      "background": {
+        "hover":   { "value": "{color.surface.sunken}",  "type": "color" },
+        "pressed": { "value": "{color.surface.pressed}", "type": "color" }
+      }
+    },
+    "label": {
+      "fontFamily": { "value": "{font.family.body}",  "type": "fontFamily" },
+      "fontSize":   { "value": "{font.size.body.md}", "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.body}",  "type": "fontWeight" },
+      "color": {
+        "default":  { "value": "{color.text.primary}",  "type": "color" },
+        "disabled": { "value": "{color.text.disabled}", "type": "color" }
+      }
+    }
+  }
+}

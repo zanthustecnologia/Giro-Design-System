@@ -9,42 +9,42 @@
 .switchRoot {
 	width: scale(54px);
 	height: scale(34px);
-	background-color: var(--color-neutral-high-light);
-	border-radius: scale(var(--border-radius-pill));
+	background-color: var(--switch-background-default, var(--color-neutral-high-light));
+	border-radius: scale(var(--switch-radius, var(--border-radius-pill)));
 	box-shadow: none;
-	padding: scale(var(--spacing-4));
-	outline: var(--border-width-1) solid var(--color-neutral-high-dark);
+	padding: scale(var(--switch-padding, var(--spacing-4)));
+	outline: var(--switch-border-width, var(--border-width-1)) solid var(--switch-border, var(--color-neutral-high-dark));
 	border: none;
 	position: relative;
 	align-items: center;
 	&:hover {
-		background-color: var(--color-neutral-high-medium);
+		background-color: var(--switch-background-hover, var(--color-neutral-high-medium));
 	}
 	&:focus {
-		background-color: var(--color-neutral-high-light);
-		outline: scale(var(--border-width-2)) solid var(--color-brand-primary-light);
+		background-color: var(--switch-background-default, var(--color-neutral-high-light));
+		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-high-dark));
 		box-shadow: none;
 	}
 	&[data-state="checked"] {
-		background-color: var(--color-brand-primary-default);
+		background-color: var(--switch-background-checked, var(--color-brand-primary-default));
 		outline: none;
 		box-shadow: none;
 	}
 	&[data-state="checked"]:hover {
-		background-color: var(--color-brand-primary-medium);
+		background-color: var(--switch-background-checked-hover, var(--color-brand-primary-medium));
 		outline: none;
 		box-shadow: none;
 	}
 	&[data-state="checked"]:focus {
-		outline: scale(var(--border-width-2)) solid var(--color-brand-primary-light);
+		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-high-dark));
 		box-shadow: none;
 	}
 	&:disabled {
-		background: var(--color-neutral-high-dark);
+		background: var(--switch-background-disabled, var(--color-neutral-high-dark));
 		box-shadow: none;
 	}
 	&[data-state="checked"]:disabled {
-		background: var(--color-brand-primary-light);
+		background: var(--switch-background-checked-disabled, var(--color-brand-primary-light));
 		box-shadow: none;
 	}
 }
@@ -53,19 +53,19 @@
 	display: block;
 	width: scale(22px);
 	height: scale(22px);
-	background-color: var(--color-neutral-low-medium);
-	border-radius: scale(var(--border-radius-circular));
+	background-color: var(--switch-thumb-background-default, var(--color-neutral-low-medium));
+	border-radius: scale(var(--switch-thumb-radius, var(--border-radius-circular)));
 	border: none;
 	box-shadow: none;
 	transition: transform 100ms;
 	will-change: transform;
 	&:focus {
-		outline: scale(var(--border-width-2)) solid var(--color-brand-primary-light);
+		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-high-dark));
 	}
 	&[data-state="checked"] {
 		transform: translateX(scale(20px));
 		width: scale(26px);
 		height: scale(26px);
-		background-color: var(--color-neutral-high-default);
+		background-color: var(--switch-thumb-background-checked, var(--color-neutral-high-default));
 	}
 }

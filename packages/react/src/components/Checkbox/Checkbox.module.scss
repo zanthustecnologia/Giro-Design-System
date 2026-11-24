@@ -4,7 +4,7 @@
   --giro-scale: 1;
   display: flex;
   align-items: center;
-  gap: scale(var(--spacing-8));
+  gap: scale(var(--checkbox-gap, var(--spacing-8)));
 }
 
 .root {
@@ -13,14 +13,14 @@
   width: scale(18px);
   height: scale(18px);
   align-items: center;
-  border: var(--border-width-2) solid var(--color-neutral-low-dark);
-  border-radius: scale(var(--border-radius-4));
+  border: var(--checkbox-border-width, var(--border-width-2)) solid var(--checkbox-border-default, var(--color-neutral-low-medium));
+  border-radius: scale(var(--checkbox-radius, var(--border-radius-4)));
   display: flex;
   justify-content: center;
   flex-shrink: 0;
-  font-size: scale(var(--font-size-16));
-  font-weight: var(--font-weight-regular);
-  font-family: var(--font-family-primary);
+  font-size: scale(var(--checkbox-label-font-size, var(--font-size-16)));
+  font-weight: var(--checkbox-label-font-weight, var(--font-weight-regular));
+  font-family: var(--checkbox-label-font-family, var(--font-family-primary));
 
   &::after {
     content: '';
@@ -30,16 +30,16 @@
 
   &[data-state='checked'],
   &[data-state='indeterminate'] {
-    background-color: var(--color-brand-primary-default);
-    border: var(--border-width-2) solid var(--color-brand-primary-default);
+    background-color: var(--checkbox-background-checked, var(--color-brand-primary-default));
+    border: var(--checkbox-border-width, var(--border-width-2)) solid var(--checkbox-border-checked, var(--color-brand-primary-default));
   }
   &[data-disabled='true'] {
-    border: var(--border-width-2) solid var(--color-neutral-low-light);
+    border: var(--checkbox-border-width, var(--border-width-2)) solid var(--checkbox-border-disabled, var(--color-neutral-high-dark));
     cursor: not-allowed;
 
     &[data-state='checked'] {
-      background-color: var(--color-neutral-low-light);
-      border-color: var(--color-neutral-low-light);
+      background-color: var(--checkbox-background-disabled, var(--color-neutral-high-dark));
+      border-color: var(--checkbox-border-disabled, var(--color-neutral-high-dark));
     }
   }
   &:hover {
@@ -47,9 +47,9 @@
   }
 }
 .disabled {
-  color: var(--color-neutral-low-light);
+  color: var(--checkbox-label-color-disabled, var(--color-neutral-low-light));
   &.label {
-    color: var(--color-neutral-low-light);
+    color: var(--checkbox-label-color-disabled, var(--color-neutral-low-light));
     cursor: not-allowed;
   }
 }
@@ -60,7 +60,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: scale(var(--font-size-12));
+  font-size: scale(var(--checkbox-icon-size, var(--font-size-12)));
 
   svg {
     width: 1em;
@@ -74,28 +74,28 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: var(--border-radius-circular);
+  border-radius: var(--checkbox-wrapper-radius, var(--border-radius-circular));
   border: none ;
   &:focus:not(.disabled) {
-    background-color: var(--color-neutral-high-dark);
+    background-color: var(--checkbox-wrapper-background-pressed, var(--color-neutral-high-dark));
     cursor: pointer;
     outline: none;
   }
   &:focus-visible:not(.disabled) {
-    background-color: var(--color-neutral-high-dark);
+    background-color: var(--checkbox-wrapper-background-pressed, var(--color-neutral-high-dark));
     cursor: pointer;
     outline: none;
   }
   &:active:not(.disabled) {
-    background-color: var(--color-neutral-high-dark);
+    background-color: var(--checkbox-wrapper-background-pressed, var(--color-neutral-high-dark));
     cursor: pointer;
   }
   &:hover:not(.disabled) {
-    background-color: var(--color-neutral-high-medium);
+    background-color: var(--checkbox-wrapper-background-hover, var(--color-neutral-high-medium));
     cursor: pointer;
   }
   &:has(> .root:active):not(.disabled){
-    background-color: var(--color-neutral-high-dark);
+    background-color: var(--checkbox-wrapper-background-pressed, var(--color-neutral-high-dark));
     cursor: pointer;
   }
   &.disabled {
@@ -108,10 +108,10 @@
 
 
 .label {
-  color: var(--color-neutral-low-default);
-  font-size: scale(var(--font-size-16));
-  font-family: var(--font-family-primary);
-  font-weight: var(--font-weight-regular);
+  color: var(--checkbox-label-color-default, var(--color-neutral-low-default));
+  font-size: scale(var(--checkbox-label-font-size, var(--font-size-16)));
+  font-family: var(--checkbox-label-font-family, var(--font-family-primary));
+  font-weight: var(--checkbox-label-font-weight, var(--font-weight-regular));
   line-height: 1;
   &:hover {
     cursor: pointer;
