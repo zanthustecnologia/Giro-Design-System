@@ -157,6 +157,9 @@
   --chips-font-weight: var(--font-weight-label);
   --chips-icon-size: var(--size-icon-sm);
   --chips-icon-padding-inline: var(--space-inset-xs);
+  --container-padding-sm: var(--space-container-sm);
+  --container-padding-md: var(--space-container-lg);
+  --container-padding-lg: var(--space-container-2xl);
   --date-picker-margin-bottom: var(--space-stack-xs);
   --dialog-overlay: var(--color-surface-inverse);
   --dialog-background: var(--color-surface-default);
