@@ -1,6 +1,6 @@
 {
   "drawer": {
-    "overlay": { "value": "{color.surface.inverse}", "type": "color" },
+    "overlay": { "value": "{color.scrim}", "type": "color" },
     "background":  { "value": "{color.surface.default}", "type": "color" },
     "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
     "border":      { "value": "{color.border.default}",  "type": "color" },

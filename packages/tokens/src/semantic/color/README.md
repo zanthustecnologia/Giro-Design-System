@@ -132,6 +132,16 @@ Indicador de foco visível.
 
 ---
 
+## Scrim
+
+Camada que bloqueia o conteúdo de fundo (overlay de modal, dialog, drawer). Usada com `opacity.scrim`.
+
+| Token | Alias | Descrição |
+| --- | --- | --- |
+| `scrim` | `color.neutral.900` | Fundo de bloqueio — escuro em todos os temas |
+
+---
+
 ## Regras
 
 - Componentes consomem tokens semânticos — nunca tokens core diretamente.

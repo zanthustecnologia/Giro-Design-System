@@ -161,7 +161,7 @@
   --container-padding-md: var(--space-container-lg);
   --container-padding-lg: var(--space-container-2xl);
   --date-picker-margin-bottom: var(--space-stack-xs);
-  --dialog-overlay: var(--color-surface-inverse);
+  --dialog-overlay: var(--color-scrim);
   --dialog-background: var(--color-surface-default);
   --dialog-padding: var(--space-container-md);
   --dialog-radius: var(--radius-lg);
@@ -178,7 +178,7 @@
   --dialog-description-font-family: var(--font-family-body);
   --dialog-description-font-size: var(--font-size-body-md);
   --dialog-description-font-weight: var(--font-weight-body);
-  --drawer-overlay: var(--color-surface-inverse);
+  --drawer-overlay: var(--color-scrim);
   --drawer-background: var(--color-surface-default);
   --drawer-border-width: var(--border-width-default);
   --drawer-border: var(--color-border-default);
@@ -310,7 +310,7 @@
   --menu-feedback-color: var(--color-text-placeholder);
   --menu-feedback-padding-block: var(--space-inset-sm);
   --menu-search-margin: var(--space-stack-xs);
-  --modal-overlay: var(--color-surface-inverse);
+  --modal-overlay: var(--color-scrim);
   --modal-background: var(--color-surface-default);
   --modal-radius: var(--radius-lg);
   --modal-border-width: var(--border-width-default);

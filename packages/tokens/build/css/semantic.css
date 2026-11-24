@@ -48,6 +48,7 @@
   --color-interactive-alert-hover: var(--color-feedback-alert-300);
   --color-interactive-alert-pressed: var(--color-feedback-alert-700);
   --color-interactive-alert-disabled: var(--color-neutral-300);
+  --color-scrim: var(--color-neutral-900);
   --color-surface-default: var(--color-neutral-0);
   --color-surface-subtle: var(--color-neutral-100);
   --color-surface-sunken: var(--color-neutral-200);

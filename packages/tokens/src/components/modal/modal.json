@@ -1,6 +1,6 @@
 {
   "modal": {
-    "overlay": { "value": "{color.surface.inverse}", "type": "color" },
+    "overlay": { "value": "{color.scrim}", "type": "color" },
     "background":  { "value": "{color.surface.default}", "type": "color" },
     "radius":      { "value": "{radius.lg}",             "type": "borderRadius" },
     "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
