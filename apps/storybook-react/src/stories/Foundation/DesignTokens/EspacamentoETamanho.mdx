@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { TokenPage, TokenList, TokenTiles } from '../../../internal-components/tokens/TokenDocs';
+
+<Meta title="Foundation/Espaçamento e tamanho" />
+
+<TokenPage>
+
+# Espaçamento e tamanho
+
+O espaçamento segue uma escala de 4px. O mesmo valor pode aparecer em famílias diferentes: escolha pela intenção.
+
+## Inset
+
+Padding interno de componentes.
+
+<TokenList prefix="space.inset" />
+
+## Gap
+
+Espaço entre elementos irmãos em flex ou grid.
+
+<TokenList prefix="space.gap" />
+
+## Stack
+
+Espaço vertical entre blocos empilhados.
+
+<TokenList prefix="space.stack" />
+
+## Container
+
+Padding de blocos estruturais: cards, modais e drawers.
+
+<TokenList prefix="space.container" />
+
+## Altura de componente
+
+Altura de controles e elementos interativos.
+
+<TokenTiles prefix="size.component" />
+
+## Tamanho de ícone
+
+<TokenTiles prefix="size.icon" />
+
+</TokenPage>
+
+<Footer />

@@ -1,0 +1,73 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { ComponentRules } from '../../../internal-components/mdx/Rules/Rules';
+import { TokenPage, DocTable } from '../../../internal-components/tokens/TokenDocs';
+
+<Meta title="Foundation/Como usar" />
+
+<TokenPage>
+
+# Como usar
+
+## Instalação
+
+```bash
+npm install @giro-ds/tokens
+```
+
+Importe uma vez, na raiz do app:
+
+```css
+@import '@giro-ds/tokens/build/css/giro-tokens.css';
+```
+
+<DocTable
+  columns={['Arquivo', 'Quando usar']}
+  rows={[
+    ['`giro-tokens.css`', 'Padrão. Inclui todas as camadas, o tema escuro e os tokens legados.'],
+    ['`tokens.css`', 'Só tokens legados. Para apps que ainda não migraram; será descontinuado.'],
+  ]}
+/>
+
+## No CSS do produto
+
+Use tokens **semânticos**. Escolha pelo papel (`text.secondary`), nunca pela aparência.
+
+<ComponentRules
+  rules={[
+    {
+      negative: {
+        component: <pre><code>{`.card {\n  background: #FFFFFF;\n  color: var(--color-neutral-900);\n}`}</code></pre>,
+        description: 'Valor fixo ou token core: não acompanha o tema escuro nem a marca.',
+      },
+      positive: {
+        component: <pre><code>{`.card {\n  background: var(--color-surface-default);\n  color: var(--color-text-primary);\n}`}</code></pre>,
+        description: 'Token semântico: funciona nos dois temas e com qualquer marca.',
+      },
+    },
+    {
+      negative: {
+        component: <pre><code>{`:root {\n  --button-filled-background-default: red;\n}`}</code></pre>,
+        description: 'Sobrescrever token de componente quebra o tema escuro e o contrato do componente.',
+      },
+      positive: {
+        component: <pre><code>{`:root {\n  --color-brand-primary-500: #F25C05;\n}`}</code></pre>,
+        description: 'Para a marca do produto, sobrescreva só o contrato de marca.',
+      },
+    },
+  ]}
+/>
+
+## Tokens legados
+
+Os tokens legados (`--color-brand-primary-default`, `--spacing-16`…) continuam publicados. Os componentes usam o próprio token e o legado como reserva, com o mesmo valor:
+
+```css
+background: var(--button-filled-background-default, var(--color-brand-primary-default));
+```
+
+Em código novo, use sempre os tokens semânticos.
+
+</TokenPage>
+
+<Footer />

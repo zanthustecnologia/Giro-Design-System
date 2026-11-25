@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { TokenPage, TokenTiles } from '../../../internal-components/tokens/TokenDocs';
+
+<Meta title="Foundation/Forma e elevação" />
+
+<TokenPage>
+
+# Forma e elevação
+
+Raio, borda, sombra e opacidade definem a forma dos elementos e a profundidade da interface.
+
+## Raio
+
+Quanto maior o elemento, maior o raio.
+
+<TokenTiles prefix="radius" />
+
+## Borda
+
+<TokenTiles prefix="border.width" />
+
+## Sombra
+
+Escolha pelo nível de elevação, não pela intensidade.
+
+<TokenTiles prefix="shadow" />
+
+## Opacidade
+
+<TokenTiles prefix="opacity" />
+
+</TokenPage>
+
+<Footer />

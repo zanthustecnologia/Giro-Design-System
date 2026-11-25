@@ -1,0 +1,259 @@
+// Página de acessibilidade: mesma casca da documentação de tokens (tokens core,
+// que não mudam com o tema) e o mesmo ritmo vertical (blocos com 24px acima).
+
+$text: var(--color-neutral-900);
+$text-secondary: var(--color-neutral-800);
+$muted: var(--color-neutral-700);
+$line: var(--color-neutral-200);
+$line-strong: var(--color-neutral-300);
+$surface: var(--color-neutral-0);
+$surface-subtle: var(--color-neutral-100);
+$brand: var(--color-brand-primary-500);
+
+.block {
+  margin: 24px 0 0;
+}
+
+.block + .block {
+  margin-top: 32px;
+}
+
+/* ---------- Princípios ---------- */
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.principle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $surface;
+}
+
+.principleIndex {
+  font-size: 12px;
+  font-weight: 600;
+  color: $muted;
+}
+
+.principleTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: $text;
+}
+
+.principleText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $text-secondary;
+}
+
+/* ---------- Dica ---------- */
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border-left: 3px solid $brand;
+  border-radius: 0 8px 8px 0;
+  background: $surface-subtle;
+}
+
+.tipTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: $text;
+}
+
+.tipText {
+  font-size: 14px;
+  line-height: 1.55;
+  color: $text-secondary;
+
+  a {
+    color: $brand;
+  }
+
+  code {
+    font-size: 12.5px;
+  }
+}
+
+/* ---------- Demonstração de foco ---------- */
+
+.demo {
+  border: 1px solid $line;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $surface;
+}
+
+.demoHint {
+  display: block;
+  padding: 12px 20px;
+  border-bottom: 1px solid $line;
+  font-size: 13px;
+  color: $muted;
+
+  kbd {
+    padding: 1px 6px;
+    border: 1px solid $line-strong;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: $surface;
+    font-family: inherit;
+    font-size: 12px;
+    color: $text;
+  }
+}
+
+.demoStage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 420px;
+  padding: 24px 20px;
+}
+
+.demoActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Cor não é a única informação ---------- */
+
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+/* ---------- Área de toque ---------- */
+
+.targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.target {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 14px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $surface;
+}
+
+.targetStage {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  margin-bottom: 10px;
+  background: $surface-subtle;
+}
+
+.targetBox {
+  display: block;
+  border-radius: 6px;
+  background: $brand;
+}
+
+.targetName,
+.targetValue,
+.status {
+  margin: 0 16px;
+}
+
+.targetName {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text;
+}
+
+.targetValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: $muted;
+}
+
+.status {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.statusOk {
+  color: var(--color-feedback-success-900, #0a4d33);
+}
+
+.statusLow {
+  color: var(--color-feedback-alert-700);
+}
+
+/* ---------- Checklist ---------- */
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.checkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $surface;
+}
+
+.checkTitle {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: $text;
+}
+
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: $text-secondary;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: $brand;
+    cursor: pointer;
+  }
+
+  input:checked + span {
+    color: $muted;
+    text-decoration: line-through;
+  }
+}

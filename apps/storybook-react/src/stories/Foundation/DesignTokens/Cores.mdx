@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { TokenPage, TokenList, ContrastPairs } from '../../../internal-components/tokens/TokenDocs';
+
+<Meta title="Foundation/Cores" />
+
+<TokenPage>
+
+# Cores
+
+Cada token de cor descreve **onde** a cor é usada. O valor muda entre os temas claro e escuro; o nome não.
+
+## Fundo
+
+<TokenList prefix="color.background" />
+
+## Superfície
+
+Cards, painéis, campos, menus e estados de hover e pressionado.
+
+<TokenList prefix="color.surface" />
+
+## Texto
+
+<TokenList prefix="color.text" />
+
+## Ícone
+
+<TokenList prefix="color.icon" />
+
+## Borda
+
+<TokenList prefix="color.border" />
+
+## Interação
+
+Fundo de ações e controles.
+
+<TokenList prefix="color.interactive" />
+
+## Foco
+
+<TokenList prefix="color.focus" />
+
+## Scrim
+
+Camada atrás de modais e drawers. Igual nos dois temas.
+
+<TokenList prefix="color.scrim" />
+
+## Combinações acessíveis
+
+Contraste de cada texto sobre a superfície em que é usado. O mínimo para texto é 4,5:1 (WCAG AA).
+
+<ContrastPairs />
+
+</TokenPage>
+
+<Footer />

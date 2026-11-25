@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { TokenPage, Palette, TokenList } from '../../../internal-components/tokens/TokenDocs';
+
+<Meta title="Foundation/Primitivos" />
+
+<TokenPage>
+
+# Primitivos
+
+Os valores brutos que servem de base para os tokens semânticos. **Não use direto no produto:** eles não mudam com o tema nem com a marca.
+
+## Cores
+
+<Palette prefix="color.brand.primary" title="Brand primary" />
+<Palette prefix="color.brand.secondary" title="Brand secondary" />
+<Palette prefix="color.feedback.success" title="Success" />
+<Palette prefix="color.feedback.alert" title="Alert" />
+<Palette prefix="color.neutral" title="Neutral" />
+
+Os tons `825`, `850` e `875` existem para as camadas do tema escuro.
+
+## Espaçamento
+
+<TokenList layer="core" prefix="spacing" />
+
+## Tamanho
+
+<TokenList layer="core" prefix="size" />
+
+## Tipografia
+
+<TokenList layer="core" prefix="font.size" />
+<TokenList layer="core" prefix="font.weight" />
+
+## Raio
+
+<TokenList layer="core" prefix="radius" />
+
+</TokenPage>
+
+<Footer />

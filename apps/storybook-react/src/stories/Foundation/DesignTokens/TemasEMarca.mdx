@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { TokenPage, ThemePreview, BrandContract } from '../../../internal-components/tokens/TokenDocs';
+
+<Meta title="Foundation/Temas e marca" />
+
+<TokenPage>
+
+# Temas e marca
+
+## Tema escuro
+
+O tema escuro troca apenas os tokens semânticos de cor. Componentes e CSS feito com tokens semânticos acompanham sem nenhum código extra.
+
+<ThemePreview />
+
+Ative no elemento `<html>`:
+
+```js
+document.documentElement.dataset.theme = 'dark';
+```
+
+- O atributo precisa ficar no `<html>`: um `data-theme` num elemento interno não afeta os componentes.
+- O `giro-tokens.css` já inclui o tema escuro e o `color-scheme`, que escurece barras de rolagem e campos nativos do navegador.
+- Os valores de cada token no escuro estão na coluna **Escuro** da página Cores.
+
+## Marca do produto
+
+Produtos whitelabel aplicam a própria marca sobrescrevendo **só** os tokens abaixo, em `:root`, depois do import do Giro. O tema escuro e os componentes acompanham.
+
+```css
+@import '@giro-ds/tokens/build/css/giro-tokens.css';
+@import './brand.css';
+```
+
+O `brand.css` é gerado no Theme Playground (botão **Marca**): ele monta a escala a partir da cor principal, confere o contraste e baixa o arquivo.
+
+<BrandContract />
+
+</TokenPage>
+
+<Footer />

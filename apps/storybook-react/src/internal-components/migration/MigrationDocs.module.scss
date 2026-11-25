@@ -1,0 +1,153 @@
+// Guia de migração: mesma casca e ritmo da documentação de tokens.
+
+$text: var(--color-neutral-900);
+$text-secondary: var(--color-neutral-800);
+$muted: var(--color-neutral-700);
+$line: var(--color-neutral-200);
+$line-strong: var(--color-neutral-300);
+$surface: var(--color-neutral-0);
+$surface-subtle: var(--color-neutral-100);
+$brand: var(--color-brand-primary-500);
+$mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+.block {
+  margin: 24px 0 0;
+}
+
+.block + .block {
+  margin-top: 32px;
+}
+
+.mono {
+  font-family: $mono;
+  font-size: 12.5px;
+  color: $text;
+}
+
+/* ---------- Tabela de equivalência ---------- */
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: var(--columns, minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.3fr));
+  column-gap: 32px;
+  padding: 0 12px;
+}
+
+.header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid $line;
+  font-size: 12px;
+  font-weight: 600;
+  color: $muted;
+}
+
+.row {
+  align-items: baseline;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-top: 1px solid $line;
+  font-size: 14px;
+  line-height: 1.5;
+
+  &:hover {
+    background: $surface-subtle;
+  }
+}
+
+.header + .row {
+  border-top: 0;
+}
+
+// Linhas seguidas do mesmo token legado ficam agrupadas (sem separador forte).
+.rowContinued {
+  border-top-color: transparent;
+}
+
+.legacy .mono {
+  font-weight: 600;
+}
+
+.usage {
+  color: $text-secondary;
+}
+
+.next {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Instruções para IA ---------- */
+
+.ai {
+  border: 1px solid $line;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $surface;
+}
+
+.aiActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid $line;
+}
+
+.button,
+.buttonPrimary {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $brand;
+    outline-offset: 2px;
+  }
+}
+
+.button {
+  border: 1px solid $line-strong;
+  background: $surface;
+  color: $text;
+
+  &:hover {
+    border-color: $text;
+  }
+}
+
+.buttonPrimary {
+  border: 1px solid $text;
+  background: $text;
+  color: $surface;
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.preview {
+  max-height: 360px;
+  margin: 0;
+  padding: 16px 20px;
+  overflow: auto;
+  background: $surface-subtle;
+  color: $text-secondary;
+  font-family: $mono;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 720px) {
+  .header {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+}

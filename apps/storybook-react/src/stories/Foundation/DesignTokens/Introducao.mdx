@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { TokenPage, LayerDiagram, DocTable } from '../../../internal-components/tokens/TokenDocs';
+
+<Meta title="Foundation/Introdução" />
+
+<TokenPage>
+
+# Design Tokens
+
+Design tokens são as decisões visuais do Giro (cor, tipografia, espaçamento, forma e movimento) guardadas como dados. São a fonte única que alimenta os componentes e o CSS dos produtos: quando um token muda, tudo o que depende dele muda junto.
+
+Os valores desta documentação são lidos direto do pacote `@giro-ds/tokens`.
+
+## Três camadas
+
+Cada camada aponta para a anterior. O componente não sabe qual é a cor; ele sabe qual é o papel.
+
+<LayerDiagram />
+
+- **Core:** paletas e escalas. Não usar direto no produto.
+- **Semântico:** o que o produto usa. É a camada que o tema escuro troca.
+- **Componente:** uso interno de cada componente.
+
+## Nomenclatura
+
+Do mais geral ao mais específico: **categoria · papel · variante · estado**. No CSS, os pontos viram hífens.
+
+<DocTable
+  columns={['Token', 'Variável CSS']}
+  rows={[
+    ['color.text.primary', '`--color-text-primary`'],
+    ['color.interactive.primary.hover', '`--color-interactive-primary-hover`'],
+    ['space.inset.md', '`--space-inset-md`'],
+    ['button.filled.background.hover', '`--button-filled-background-hover`'],
+  ]}
+/>
+
+## Próximos passos
+
+- **Como usar:** instalação e regras de uso no código.
+- **Temas e marca:** tema escuro e marca do produto (whitelabel).
+- **Cores, Tipografia, Espaçamento e tamanho, Forma e elevação, Movimento:** catálogo dos tokens semânticos.
+- **Tokens de componente:** o contrato de tokens de cada componente.
+
+</TokenPage>
+
+<Footer />

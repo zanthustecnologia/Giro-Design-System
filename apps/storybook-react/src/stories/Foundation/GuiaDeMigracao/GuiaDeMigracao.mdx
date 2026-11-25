@@ -1,0 +1,99 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+import { TokenPage } from '../../../internal-components/tokens/TokenDocs';
+import { MigrationTable, AiInstructions } from '../../../internal-components/migration/MigrationDocs';
+
+<Meta title="Foundation/Guia de migração" />
+
+<TokenPage>
+
+# Guia de migração
+
+Para produtos que usam a versão antiga dos tokens: importam `tokens.css` e usam variáveis como `--color-neutral-low-default` ou `--spacing-16` no próprio CSS.
+
+- **Nada quebra.** Os tokens legados continuam publicados e os componentes já usam a nova estrutura.
+- **No tema claro, o visual fica igual**, exceto em quatro ajustes de acessibilidade (veja **Valores que mudam**). Nos demais casos, o token novo tem o mesmo valor do legado que substitui.
+- **O ganho:** o produto passa a funcionar no tema escuro e com a marca do produto (whitelabel).
+- **Os tokens legados serão removidos numa versão major futura.**
+
+## Passo a passo
+
+### 1. Atualize os pacotes
+
+Atualize `@giro-ds/tokens` e `@giro-ds/react` para a versão com a nova estrutura (veja o Changelog).
+
+### 2. Troque o import
+
+```css
+/* antes */
+@import '@giro-ds/tokens/build/css/tokens.css';
+
+/* depois */
+@import '@giro-ds/tokens/build/css/giro-tokens.css';
+```
+
+O `giro-tokens.css` inclui os tokens legados: o produto continua funcionando antes de você trocar qualquer variável.
+
+### 3. Encontre os usos legados
+
+```bash
+rg -n "var\(--(color-(neutral|brand|feedback)|spacing|border-(radius|width)|font-(size|weight|family))-" src
+```
+
+Procure também por cores fixas do Giro (`#3b45f2`, `#111119`, `#ffffff`…) e pelas variáveis SCSS e JS legadas: elas têm valor fixo e não acompanham o tema.
+
+### 4. Substitua pelo papel, não pelo valor
+
+O mesmo token legado vira tokens diferentes conforme o uso: `--color-neutral-high-default` como fundo de card vira `--color-surface-default`; como texto sobre um botão azul, vira `--color-text-on-brand`. Use as tabelas abaixo pela coluna **Uso**.
+
+### 5. Teste nos dois temas
+
+Ative o tema escuro no `<html>` com `document.documentElement.dataset.theme = 'dark'`. O que continuar claro ainda usa token legado ou valor fixo.
+
+### 6. Marca do produto
+
+Se o produto é whitelabel, sobrescreva só o contrato de marca, em `:root`, depois do Giro. Veja **Temas e marca**.
+
+## Valores que mudam
+
+Para atender a WCAG 2.2 AA, estes elementos ficam mais escuros ao migrar, de propósito. O anel de foco dos componentes também passou a `--color-focus-ring-default` (#88898C, 3,5:1).
+
+<MigrationTable section="Valores que mudam" />
+
+## Equivalências
+
+### Cores
+
+<MigrationTable section="Cores" />
+
+Sem equivalente semântico: `--color-brand-secondary-light`. Fale com o time do design system antes de usar.
+
+### Espaçamento
+
+`inset` para padding de componentes, `container` para cards, modais e seções, `gap` entre irmãos em flex ou grid, `stack` entre blocos empilhados.
+
+<MigrationTable section="Espaçamento" />
+
+### Raio
+
+<MigrationTable section="Raio" />
+
+### Borda
+
+<MigrationTable section="Borda" />
+
+### Tipografia
+
+Combine tamanho, altura de linha e peso do mesmo papel: `--font-size-body-md` com `--font-line-height-body-md` e `--font-weight-body`.
+
+<MigrationTable section="Tipografia" />
+
+## Migração com IA
+
+O guia também foi escrito para assistentes de IA (Claude, Copilot, Cursor). Ele é publicado no pacote em `node_modules/@giro-ds/tokens/MIGRATION.md`; aponte o assistente para esse arquivo ou cole as instruções abaixo no pedido.
+
+<AiInstructions />
+
+</TokenPage>
+
+<Footer />
