@@ -48,7 +48,7 @@
     }
 
     &::placeholder {
-      color: var(--text-area-color-placeholder, var(--color-neutral-low-medium));
+      color: var(--text-area-color-placeholder, var(--color-neutral-low-dark));
       font-family: inherit;
       font-weight: inherit;
       font-size: var(--text-area-font-size, var(--font-size-16));
@@ -65,7 +65,7 @@
 
 .helperText {
   font-size: var(--text-area-helper-font-size, var(--font-size-12));
-  color: var(--text-area-helper-color-default, var(--color-neutral-low-medium));
+  color: var(--text-area-helper-color-default, var(--color-neutral-low-dark));
   font-family: inherit;
   font-weight: inherit;
   padding-top: var(--text-area-helper-padding-top, var(--spacing-8));
@@ -84,7 +84,7 @@
 
 .charCount {
   font-size: var(--text-area-helper-font-size, var(--font-size-12));
-  color: var(--text-area-helper-color-default, var(--color-neutral-low-medium));
+  color: var(--text-area-helper-color-default, var(--color-neutral-low-dark));
   font-family: inherit;
   font-weight: inherit;
   padding-top: var(--text-area-helper-padding-top, var(--spacing-8));

@@ -6,7 +6,6 @@
       "placeholder": { "value": "{color.neutral.600}",           "type": "color" },
       "disabled":    { "value": "{color.neutral.700}",           "type": "color" },
       "inverse":     { "value": "{color.neutral.900}",           "type": "color" },
-      "onSuccess":   { "value": "{color.neutral.900}",           "type": "color" },
       "brand":       { "value": "{color.brand.primary.300}",     "type": "color" },
       "success":     { "value": "{color.feedback.success.300}",  "type": "color" },
       "alert":       { "value": "{color.feedback.alert.300}",    "type": "color" }

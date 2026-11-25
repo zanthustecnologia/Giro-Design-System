@@ -1,5 +1,8 @@
 {
   "drawer": {
+    "scrollbar": {
+      "thumb": { "value": "{color.border.strong}", "type": "color" }
+    },
     "overlay": { "value": "{color.scrim}", "type": "color" },
     "background":  { "value": "{color.surface.default}", "type": "color" },
     "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },

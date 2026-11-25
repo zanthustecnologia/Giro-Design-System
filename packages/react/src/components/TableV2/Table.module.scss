@@ -1,3 +1,5 @@
+@use '../../styles/mixins/scroll' as *;
+
 .wrapper {
   font-family: var(--table-font-family, var(--font-family-primary));
   width: 100%;
@@ -356,6 +358,7 @@
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  @include scrollbar(var(--table-scrollbar-thumb, var(--color-neutral-low-medium)));
 }
 
 .table {

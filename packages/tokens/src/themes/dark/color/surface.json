@@ -14,7 +14,6 @@
         "subtle": { "value": "{color.feedback.success.900}", "type": "color" }
       },
       "alert": {
-        "default": { "value": "{color.feedback.alert.700}", "type": "color" },
         "subtle":  { "value": "{color.feedback.alert.700}", "type": "color" }
       }
     }

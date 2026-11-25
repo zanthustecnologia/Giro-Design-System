@@ -13,3 +13,29 @@
   overflow-y: auto;
   scrollbar-gutter: stable;
 }
+
+/// Barra de rolagem fina, com a cor vinda do token do componente.
+/// Usa o padrão (`scrollbar-width` / `scrollbar-color`); o bloco
+/// `::-webkit-scrollbar` atende só o Safari — Chrome 121+ e Firefox o
+/// ignoram quando as propriedades padrão estão definidas.
+///
+/// @param {String} $thumb - Cor do indicador (ex.: `var(--modal-scrollbar-thumb, …)`)
+/// @param {String} $radius - Raio do indicador no Safari (padrão: pílula)
+@mixin scrollbar($thumb, $radius: 999px) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: $radius;
+  }
+}

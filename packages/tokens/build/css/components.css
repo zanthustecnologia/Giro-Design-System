@@ -178,6 +178,7 @@
   --dialog-description-font-family: var(--font-family-body);
   --dialog-description-font-size: var(--font-size-body-md);
   --dialog-description-font-weight: var(--font-weight-body);
+  --drawer-scrollbar-thumb: var(--color-border-strong);
   --drawer-overlay: var(--color-scrim);
   --drawer-background: var(--color-surface-default);
   --drawer-border-width: var(--border-width-default);
@@ -293,8 +294,7 @@
   --menu-gap: var(--space-gap-md);
   --menu-padding: var(--space-inset-md);
   --menu-font-family: var(--font-family-body);
-  --menu-scrollbar-thumb: var(--color-border-default);
-  --menu-scrollbar-thumb-hover: var(--color-border-strong);
+  --menu-scrollbar-thumb: var(--color-border-strong);
   --menu-scrollbar-radius: var(--radius-full);
   --menu-item-color: var(--color-text-primary);
   --menu-item-color-disabled: var(--color-text-disabled);
@@ -310,6 +310,7 @@
   --menu-feedback-color: var(--color-text-placeholder);
   --menu-feedback-padding-block: var(--space-inset-sm);
   --menu-search-margin: var(--space-stack-xs);
+  --modal-scrollbar-thumb: var(--color-border-strong);
   --modal-overlay: var(--color-scrim);
   --modal-background: var(--color-surface-default);
   --modal-radius: var(--radius-lg);
@@ -388,6 +389,7 @@
   --search-clear-input-padding: var(--space-inset-xl);
   --search-clear-radius: var(--radius-round);
   --search-clear-background-hover: var(--color-surface-sunken);
+  --select-scrollbar-thumb: var(--color-border-strong);
   --select-font-family: var(--font-family-body);
   --select-font-size: var(--font-size-body-md);
   --select-font-weight: var(--font-weight-body);
@@ -438,6 +440,7 @@
   --switch-thumb-background-checked: var(--color-icon-on-brand);
   --switch-focus-outline-color: var(--color-focus-ring-default);
   --switch-focus-outline-width: var(--border-width-focus);
+  --table-scrollbar-thumb: var(--color-border-strong);
   --table-font-family: var(--font-family-body);
   --table-font-size: var(--font-size-body-md);
   --table-color: var(--color-text-primary);

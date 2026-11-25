@@ -99,6 +99,7 @@
  padding: var(--drawer-padding, var(--spacing-24)) calc(var(--drawer-padding, var(--spacing-24)) - var(--drawer-scrollbar-width, 0px)) var(--drawer-padding, var(--spacing-24)) var(--drawer-padding, var(--spacing-24));
   overflow-x: visible;
   @include scrollable-area();
+  @include scrollbar(var(--drawer-scrollbar-thumb, var(--color-neutral-low-medium)));
 }
 
 .drawerChildren {

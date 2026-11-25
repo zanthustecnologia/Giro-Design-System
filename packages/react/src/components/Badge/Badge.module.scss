@@ -3,7 +3,7 @@
   font-size: var(--badge-font-size, var(--font-size-12));
   font-family: var(--badge-font-family, var(--font-family-primary));
   color: var(--badge-color-default, var(--color-neutral-high-default));
-  background-color: var(--badge-background-default, var(--color-feedback-alert-default));
+  background-color: var(--badge-background-default, var(--color-feedback-alert-dark));
   border-radius: var(--badge-radius, var(--border-radius-pill));
   border: var(--badge-border-width, var(--border-width-2)) solid var(--badge-border, var(--color-neutral-high-default));
   display: flex;

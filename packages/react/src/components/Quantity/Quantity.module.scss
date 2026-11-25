@@ -24,7 +24,7 @@
       justify-content: center;
       font-size: scale(var(--quantity-input-font-size-lg, var(--font-size-16)));
       font-weight: var(--quantity-input-font-weight, var(--font-weight-regular));
-      color: var(--quantity-input-color-placeholder, var(--color-neutral-low-medium));
+      color: var(--quantity-input-color-placeholder, var(--color-neutral-low-dark));
     }
 
     &.disabled {
@@ -95,13 +95,13 @@
 // Estados de foco melhorados
 .quantityInput {
   &:focus {
-    outline: var(--quantity-focus-outline-width, var(--border-width-2)) solid var(--quantity-focus-outline-color, var(--color-neutral-high-dark));
+    outline: var(--quantity-focus-outline-width, var(--border-width-2)) solid var(--quantity-focus-outline-color, var(--color-neutral-low-medium));
     outline-offset: scale(var(--quantity-focus-outline-offset, var(--spacing-4)));
     border-radius: var(--quantity-focus-radius, var(--border-radius-4));
   }
 
   &:focus-visible {
-    outline: var(--quantity-focus-outline-width, var(--border-width-2)) solid var(--quantity-focus-outline-color, var(--color-neutral-high-dark));
+    outline: var(--quantity-focus-outline-width, var(--border-width-2)) solid var(--quantity-focus-outline-color, var(--color-neutral-low-medium));
     outline-offset: scale(var(--quantity-focus-outline-offset, var(--spacing-4)));
   }
 }

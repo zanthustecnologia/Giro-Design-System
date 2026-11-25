@@ -61,7 +61,7 @@
     font-weight: inherit;
 
     &::placeholder {
-      color: var(--text-field-color-placeholder, var(--color-neutral-low-medium));
+      color: var(--text-field-color-placeholder, var(--color-neutral-low-dark));
       font-family: inherit;
       font-weight: inherit;
       font-size: scale(var(--text-field-font-size, var(--font-size-16)));
@@ -128,7 +128,7 @@
 
 .helperText {
   font-size: scale(var(--text-field-helper-font-size, var(--font-size-12)));
-  color: var(--text-field-helper-color-default, var(--color-neutral-low-medium));
+  color: var(--text-field-helper-color-default, var(--color-neutral-low-dark));
   padding-top: scale(var(--text-field-helper-padding-top, var(--spacing-8)));
   max-width: 100%;
   word-wrap: break-word;

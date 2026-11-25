@@ -84,7 +84,7 @@
   border-radius: var(--callout-dismiss-radius, var(--border-radius-4));
 
   &:focus-visible {
-    outline: var(--callout-focus-outline-width, var(--border-width-2)) solid var(--callout-focus-outline-color, var(--color-neutral-high-dark));
+    outline: var(--callout-focus-outline-width, var(--border-width-2)) solid var(--callout-focus-outline-color, var(--color-neutral-low-medium));
     outline-offset: -2px;
   }
 }

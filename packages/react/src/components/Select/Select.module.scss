@@ -1,4 +1,5 @@
 @use '../../styles/mixins/scale' as *;
+@use '../../styles/mixins/scroll' as *;
 
 // Variaveis
 $select-trigger-height: 44px;
@@ -26,7 +27,7 @@ $select-icon-size: 16px;
   border-radius: scale(var(--select-radius, var(--border-radius-8)));
   border: var(--select-border-width-default, var(--border-width-1)) solid var(--select-border-default, var(--color-neutral-high-dark));
   background-color: var(--select-background, var(--color-neutral-high-default));
-  color: var(--select-color-placeholder, var(--color-neutral-low-medium));
+  color: var(--select-color-placeholder, var(--color-neutral-low-dark));
   font-family: var(--select-font-family, var(--font-family-primary));
   font-size: scale(var(--select-font-size, var(--font-size-16)));
   white-space: nowrap;
@@ -130,6 +131,7 @@ $select-icon-size: 16px;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  @include scrollbar(var(--select-scrollbar-thumb, var(--color-neutral-low-medium)));
   max-height: scale($select-viewport-max-height);
 }
 .group {
@@ -279,7 +281,7 @@ $select-icon-size: 16px;
 }
 .helper {
   font-size: scale(var(--select-helper-font-size, var(--font-size-12)));
-  color: var(--select-helper-color, var(--color-neutral-low-medium));
+  color: var(--select-helper-color, var(--color-neutral-low-dark));
   font-family: var(--select-font-family, var(--font-family-primary));
   padding-top: scale(var(--select-helper-padding-top, var(--spacing-8)));
   max-width: 100%;
@@ -336,7 +338,7 @@ $select-icon-size: 16px;
 .noResults,
 .loadingMore {
   padding: scale(var(--select-feedback-padding-block, var(--spacing-12))) scale(var(--select-content-padding, var(--spacing-16)));
-  color: var(--select-feedback-color, var(--color-neutral-low-medium));
+  color: var(--select-feedback-color, var(--color-neutral-low-dark));
   font-size: scale(var(--select-subtitle-font-size, var(--font-size-14)));
   text-align: center;
 }

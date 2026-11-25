@@ -1,5 +1,8 @@
 {
   "modal": {
+    "scrollbar": {
+      "thumb": { "value": "{color.border.strong}", "type": "color" }
+    },
     "overlay": { "value": "{color.scrim}", "type": "color" },
     "background":  { "value": "{color.surface.default}", "type": "color" },
     "radius":      { "value": "{radius.lg}",             "type": "borderRadius" },

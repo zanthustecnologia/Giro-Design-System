@@ -181,7 +181,7 @@
 
 .button.button-filled:focus-visible,
 .button.button-filled[data-state="open"] {
-  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-high-dark));
+  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-low-medium));
   outline-offset: scale(var(--button-focus-outline-offset, var(--border-width-2)));
 }
 
@@ -206,7 +206,7 @@
 
 .button.button-outlined:focus-visible,
 .button.button-outlined[data-state="open"] {
-  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-high-dark));
+  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-low-medium));
   outline-offset: scale(var(--button-focus-outline-offset, var(--border-width-2)));
   color: var(--button-outlined-color-default, var(--color-brand-primary-default));
   background-color: var(--button-outlined-background-default, var(--color-neutral-high-default));
@@ -233,7 +233,7 @@
 
 .button.button-text:focus-visible,
 .button.button-text[data-state="open"] {
-  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-high-dark));
+  outline: scale(var(--button-focus-outline-width, var(--border-width-4))) solid var(--button-focus-outline-color, var(--color-neutral-low-medium));
   outline-offset: scale(var(--button-focus-outline-offset, var(--border-width-2)));
   color: var(--button-ghost-color-default, var(--color-brand-primary-default));
   background-color: transparent;

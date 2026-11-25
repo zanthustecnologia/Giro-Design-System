@@ -28,13 +28,14 @@ Camadas de conteúdo sobre o background — cards, modais, drawers, painéis.
 | `surface.default` | `color.neutral.0` | Superfície base |
 | `surface.subtle` | `color.neutral.100` | Superfície leve |
 | `surface.sunken` | `color.neutral.200` | Superfície rebaixada |
+| `surface.pressed` | `color.neutral.300` | Superfície em estado pressionado |
 | `surface.inverse` | `color.neutral.900` | Superfície invertida |
 | `surface.inverseSubtle` | `color.neutral.800` | Superfície invertida suave (tooltips, toasts) |
 | `surface.brand.default` | `color.brand.primary.500` | Superfície de marca |
 | `surface.brand.subtle` | `color.brand.primary.100` | Superfície de marca suave |
 | `surface.success.default` | `color.feedback.success.500` | Superfície de sucesso |
 | `surface.success.subtle` | `color.feedback.success.100` | Superfície de sucesso suave |
-| `surface.alert.default` | `color.feedback.alert.500` | Superfície de alerta |
+| `surface.alert.default` | `color.feedback.alert.700` | Superfície de alerta |
 | `surface.alert.subtle` | `color.feedback.alert.100` | Superfície de alerta suave |
 
 ---
@@ -47,14 +48,14 @@ Conteúdo textual da interface.
 | --- | --- | --- |
 | `text.primary` | `color.neutral.900` | Texto principal |
 | `text.secondary` | `color.neutral.800` | Texto secundário |
-| `text.placeholder` | `color.neutral.700` | Texto auxiliar ou placeholder |
+| `text.placeholder` | `color.neutral.800` | Texto auxiliar ou placeholder |
 | `text.disabled` | `color.neutral.600` | Texto desativado |
 | `text.inverse` | `color.neutral.0` | Texto sobre fundo invertido |
 | `text.brand` | `color.brand.primary.500` | Texto de marca |
 | `text.onBrand` | `color.brand.primary.on` | Texto sobre surface de marca |
 | `text.onSecondary` | `color.brand.secondary.on` | Texto sobre surface secundária |
-| `text.success` | `color.feedback.success.700` | Texto contextual positivo |
-| `text.onSuccess` | `color.neutral.0` | Texto sobre surface de sucesso |
+| `text.success` | `color.feedback.success.800` | Texto contextual positivo |
+| `text.onSuccess` | `color.neutral.900` | Texto sobre surface de sucesso |
 | `text.alert` | `color.feedback.alert.700` | Texto contextual de alerta |
 | `text.onAlert` | `color.neutral.0` | Texto sobre surface de alerta |
 
@@ -73,8 +74,8 @@ Espelha a hierarquia de `text`.
 | `icon.brand` | `color.brand.primary.500` | Ícone de marca |
 | `icon.onBrand` | `color.brand.primary.on` | Ícone sobre surface de marca |
 | `icon.onSecondary` | `color.brand.secondary.on` | Ícone sobre surface secundária |
-| `icon.success` | `color.feedback.success.700` | Ícone contextual positivo |
-| `icon.onSuccess` | `color.neutral.0` | Ícone sobre surface de sucesso |
+| `icon.success` | `color.feedback.success.800` | Ícone contextual positivo |
+| `icon.onSuccess` | `color.neutral.900` | Ícone sobre surface de sucesso |
 | `icon.alert` | `color.feedback.alert.700` | Ícone contextual de alerta |
 | `icon.onAlert` | `color.neutral.0` | Ícone sobre surface de alerta |
 | `icon.onInverse.brand` | `color.brand.primary.300` | Ícone de marca sobre surface invertida |
@@ -127,7 +128,7 @@ Indicador de foco visível.
 
 | Token | Alias | Descrição |
 | --- | --- | --- |
-| `focus.ring.default` | `color.neutral.300` | Foco padrão |
+| `focus.ring.default` | `color.neutral.700` | Foco padrão |
 | `focus.ring.inverse` | `color.neutral.0` | Foco sobre fundo invertido |
 
 ---
@@ -148,10 +149,24 @@ Os valores do tema escuro ficam em `src/themes/dark/` e sobrescrevem apenas toke
 
 - **Ativação:** `data-theme="dark"` no elemento `<html>`. Os tokens de componente são declarados em `:root` e resolvem as referências ali, por isso o atributo precisa estar na raiz do documento.
 - **Entry point:** `giro-tokens.css` já inclui `themes/dark.css`; sem o atributo, nada muda.
+- **Elementos nativos:** `giro-tokens.css` também inclui `themes/color-scheme.css` (mantido à mão), que define `color-scheme: dark` junto com o atributo. Barras de rolagem, campos de data e cor e preenchimento automático do navegador acompanham o tema.
+- **Barras de rolagem dos componentes:** finas, com `color.border.strong` no indicador (token `<componente>.scrollbar.thumb`).
 - **Ação primária:** usa os mesmos tons do tema claro (`primary.500`, hover `primary.300`, pressed `primary.700`) com conteúdo `onBrand` (`brand.primary.on`, branco por padrão).
 - **Camadas neutras:** espelham a escada do tema claro com passos curtos a partir do fundo `neutral.900`: `surface.subtle`/`background.subtle` → `neutral.875`, `surface.sunken` e `border.subtle`/`border.disabled` → `neutral.850`, `surface.pressed` e `border.default` → `neutral.825`, `border.strong` → `neutral.700`. Os tons 825/850/875 existem só para o tema escuro.
 - **Scrim** não muda entre temas.
 - **Sucesso suave** usa `color.feedback.success.900` (tom exclusivo do escuro).
+
+---
+
+## Contraste
+
+Valores ajustados para atender a WCAG 2.2 AA no tema claro (texto 4,5:1; foco e ícones 3:1):
+
+- `focus.ring.default` → `neutral.700` (3,5:1 sobre branco).
+- `text.success` e `icon.success` → `feedback.success.800` (#0C784B), tom criado para texto e ícone (5,5:1 sobre branco; 4,7:1 sobre `surface.success.subtle`).
+- `text.onSuccess` e `icon.onSuccess` → `neutral.900`: conteúdo escuro sobre o verde claro de `surface.success.default` (12,1:1).
+- `surface.alert.default` → `feedback.alert.700`: o texto branco passa de 4,4:1 para 7,0:1.
+- `text.placeholder` → `neutral.800` (7,8:1). Também usado em textos de ajuda.
 
 ---
 

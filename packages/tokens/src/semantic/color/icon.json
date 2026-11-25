@@ -30,11 +30,11 @@
         "type": "color"
       },
       "success": {
-        "value": "{color.feedback.success.700}",
+        "value": "{color.feedback.success.800}",
         "type": "color"
       },
       "onSuccess": {
-        "value": "{color.neutral.0}",
+        "value": "{color.neutral.900}",
         "type": "color"
       },
       "alert": {

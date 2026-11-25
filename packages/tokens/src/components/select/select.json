@@ -1,5 +1,8 @@
 {
   "select": {
+    "scrollbar": {
+      "thumb": { "value": "{color.border.strong}", "type": "color" }
+    },
     "fontFamily": { "value": "{font.family.body}",      "type": "fontFamily" },
     "fontSize":   { "value": "{font.size.body.md}",     "type": "fontSize" },
     "fontWeight": { "value": "{font.weight.body}",      "type": "fontWeight" },

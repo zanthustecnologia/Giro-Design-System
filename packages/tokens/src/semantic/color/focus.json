@@ -3,7 +3,7 @@
     "focus": {
       "ring": {
         "default": {
-          "value": "{color.neutral.300}",
+          "value": "{color.neutral.700}",
           "type": "color"
         },
         "inverse": {

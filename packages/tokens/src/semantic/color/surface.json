@@ -47,7 +47,7 @@
       },
       "alert": {
         "default": {
-          "value": "{color.feedback.alert.500}",
+          "value": "{color.feedback.alert.700}",
           "type": "color"
         },
         "subtle": {

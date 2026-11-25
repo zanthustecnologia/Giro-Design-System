@@ -94,6 +94,7 @@
   font-weight: var(--modal-body-font-weight, var(--font-weight-regular));
   font-size: var(--modal-body-font-size, var(--font-size-16));
   @include scrollable-area();
+  @include scrollbar(var(--modal-scrollbar-thumb, var(--color-neutral-low-medium)));
 }
 
 .modalFooter {

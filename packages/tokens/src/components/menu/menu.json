@@ -8,8 +8,7 @@
     "padding":     { "value": "{space.inset.md}",        "type": "dimension" },
     "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
     "scrollbar": {
-      "thumb":      { "value": "{color.border.default}", "type": "color" },
-      "thumbHover": { "value": "{color.border.strong}",  "type": "color" },
+      "thumb":      { "value": "{color.border.strong}", "type": "color" },
       "radius":     { "value": "{radius.full}",          "type": "borderRadius" }
     },
     "item": {

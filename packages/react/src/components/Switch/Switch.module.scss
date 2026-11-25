@@ -22,7 +22,7 @@
 	}
 	&:focus {
 		background-color: var(--switch-background-default, var(--color-neutral-high-light));
-		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-high-dark));
+		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-low-medium));
 		box-shadow: none;
 	}
 	&[data-state="checked"] {
@@ -36,7 +36,7 @@
 		box-shadow: none;
 	}
 	&[data-state="checked"]:focus {
-		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-high-dark));
+		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-low-medium));
 		box-shadow: none;
 	}
 	&:disabled {
@@ -60,7 +60,7 @@
 	transition: transform 100ms;
 	will-change: transform;
 	&:focus {
-		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-high-dark));
+		outline: scale(var(--switch-focus-outline-width, var(--border-width-2))) solid var(--switch-focus-outline-color, var(--color-neutral-low-medium));
 	}
 	&[data-state="checked"] {
 		transform: translateX(scale(20px));
