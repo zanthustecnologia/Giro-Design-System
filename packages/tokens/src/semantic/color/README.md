@@ -149,6 +149,7 @@ Os valores do tema escuro ficam em `src/themes/dark/` e sobrescrevem apenas toke
 - **Ativação:** `data-theme="dark"` no elemento `<html>`. Os tokens de componente são declarados em `:root` e resolvem as referências ali, por isso o atributo precisa estar na raiz do documento.
 - **Entry point:** `giro-tokens.css` já inclui `themes/dark.css`; sem o atributo, nada muda.
 - **Ação primária:** usa os mesmos tons do tema claro (`primary.500`, hover `primary.300`, pressed `primary.700`) com conteúdo `onBrand` branco.
+- **Camadas neutras:** espelham a escada do tema claro com passos curtos a partir do fundo `neutral.900`: `surface.subtle`/`background.subtle` → `neutral.875`, `surface.sunken` e `border.subtle`/`border.disabled` → `neutral.850`, `surface.pressed` e `border.default` → `neutral.825`, `border.strong` → `neutral.700`. Os tons 825/850/875 existem só para o tema escuro.
 - **Scrim** não muda entre temas.
 - **Sucesso suave** usa `color.feedback.success.900` (tom exclusivo do escuro).
 

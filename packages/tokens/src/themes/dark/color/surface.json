@@ -2,9 +2,9 @@
   "color": {
     "surface": {
       "default":  { "value": "{color.neutral.900}", "type": "color" },
-      "subtle":   { "value": "{color.neutral.800}", "type": "color" },
-      "sunken":   { "value": "{color.neutral.800}", "type": "color" },
-      "pressed":  { "value": "{color.neutral.700}", "type": "color" },
+      "subtle":   { "value": "{color.neutral.875}", "type": "color" },
+      "sunken":   { "value": "{color.neutral.850}", "type": "color" },
+      "pressed":  { "value": "{color.neutral.825}", "type": "color" },
       "inverse":  { "value": "{color.neutral.0}",   "type": "color" },
       "inverseSubtle": { "value": "{color.neutral.100}", "type": "color" },
       "brand": {

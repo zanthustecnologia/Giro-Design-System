@@ -2,7 +2,7 @@
   "color": {
     "background": {
       "default":  { "value": "{color.neutral.900}", "type": "color" },
-      "subtle":   { "value": "{color.neutral.800}", "type": "color" },
+      "subtle":   { "value": "{color.neutral.875}", "type": "color" },
       "inverse":  { "value": "{color.neutral.0}",   "type": "color" },
       "brand": {
         "subtle": { "value": "{color.brand.primary.700}", "type": "color" }
