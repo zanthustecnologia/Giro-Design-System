@@ -1,3 +1,5 @@
+@use '../../styles/mixins/transitions' as *;
+
 .toastViewport {
 	position: fixed;
 	bottom: 0;
@@ -65,10 +67,12 @@
 
 .toastRoot[data-state="open"] {
 	animation: slideIn 0.4s ease forwards;
+	@include reduced-motion;
 }
 
 .toastRoot[data-state="closed"] {
 	animation: fadeOut 0.2s ease forwards;
+	@include reduced-motion;
 }
 
 .toastTitle {

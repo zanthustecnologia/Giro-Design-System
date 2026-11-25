@@ -1,4 +1,5 @@
 @use '../../styles/mixins/scale' as *;
+@use '../../styles/mixins/transitions' as *;
 
 .root {
   --giro-scale: 1;
@@ -73,6 +74,7 @@
   cursor: pointer;
   position: relative;
   transition: all ease-in-out 0.1s;
+  @include reduced-motion;
   background-color: transparent;
 
   &[data-state='checked'] {

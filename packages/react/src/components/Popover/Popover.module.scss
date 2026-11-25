@@ -1,3 +1,5 @@
+@use '../../styles/mixins/transitions' as *;
+
 .Content {
 	background-color: var(--popover-background, var(--color-neutral-high-default));
 	border-radius: var(--popover-radius, var(--border-radius-8));
@@ -7,15 +9,19 @@
 
 	&[data-state="open"][data-side="top"] {
 		animation-name: slideDownAndFade;
+		@include reduced-motion;
 	}
 	&[data-state="open"][data-side="right"] {
 		animation-name: slideLeftAndFade;
+		@include reduced-motion;
 	}
 	&[data-state="open"][data-side="bottom"] {
 		animation-name: slideUpAndFade;
+		@include reduced-motion;
 	}
 	&[data-state="open"][data-side="left"] {
 		animation-name: slideRightAndFade;
+		@include reduced-motion;
 	}
 }
 

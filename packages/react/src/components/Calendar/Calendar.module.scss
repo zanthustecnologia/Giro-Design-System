@@ -1,4 +1,5 @@
 @use '../../styles/mixins/scale' as *;
+@use '../../styles/mixins/transitions' as *;
 
 .root[data-broadcast-calendar="true"] {
   opacity: unset;
@@ -334,34 +335,42 @@
 
 .weeks_before_enter {
   animation: slide_in_left 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .weeks_before_exit {
   animation: slide_out_left 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .weeks_after_enter {
   animation: slide_in_right 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .weeks_after_exit {
   animation: slide_out_right 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .root[dir="rtl"] .weeks_after_enter {
   animation: slide_in_left 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .root[dir="rtl"] .weeks_before_exit {
   animation: slide_out_right 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .root[dir="rtl"] .weeks_before_enter {
   animation: slide_in_right 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .root[dir="rtl"] .weeks_after_exit {
   animation: slide_out_left 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 @keyframes fade_in {
@@ -384,18 +393,22 @@
 
 .caption_after_enter {
   animation: fade_in 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .caption_after_exit {
   animation: fade_out 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .caption_before_enter {
   animation: fade_in 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 .caption_before_exit {
   animation: fade_out 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @include reduced-motion;
 }
 
 /* ─────────────────────────── SCSS do modo grid do ano e dos meses ─────────────────────────────────────────── */

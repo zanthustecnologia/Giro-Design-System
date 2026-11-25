@@ -20,7 +20,9 @@ const Checkbox: React.FC<CheckboxProps> = ({
   indeterminate = false,
   ...rest
 }) => {
-  const componentId = id || React.useId();
+  // O hook roda sempre, na mesma ordem (rules-of-hooks); o id da prop tem prioridade.
+  const generatedId = React.useId();
+  const componentId = id || generatedId;
 
   return (
     <div

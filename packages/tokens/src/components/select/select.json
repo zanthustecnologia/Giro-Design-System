@@ -40,6 +40,7 @@
     "item": {
       "spacing":         { "value": "{space.stack.md}",       "type": "dimension" },
       "gap":             { "value": "{space.gap.2xs}",        "type": "dimension" },
+      "textGap":         { "value": "{space.gap.2xs}",        "type": "dimension" },
       "paddingInline":   { "value": "{space.inset.md}",       "type": "dimension" },
       "backgroundHover": { "value": "{color.surface.sunken}", "type": "color" }
     },

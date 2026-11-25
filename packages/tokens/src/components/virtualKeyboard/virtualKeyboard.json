@@ -17,7 +17,8 @@
       "background":    { "value": "{color.surface.sunken}", "type": "color" },
       "radius":        { "value": "{radius.sm}",            "type": "borderRadius" },
       "radiusCompact": { "value": "{radius.xs}",            "type": "borderRadius" },
-      "margin":        { "value": "{space.gap.2xs}",        "type": "dimension" }
+      "margin":        { "value": "{space.gap.2xs}",        "type": "dimension" },
+      "gap":           { "value": "{space.gap.2xs}",        "type": "dimension" }
     },
     "action": {
       "background": { "value": "{color.interactive.primary.default}", "type": "color" },
@@ -34,7 +35,9 @@
       "paddingInline":   { "value": "{space.inset.xs}",       "type": "dimension" },
       "paddingInlineCompact": { "value": "{space.inset.2xs}", "type": "dimension" },
       "radius":          { "value": "{radius.sm}",            "type": "borderRadius" },
-      "backgroundHover": { "value": "{color.surface.subtle}", "type": "color" }
+      "backgroundHover": { "value": "{color.surface.subtle}", "type": "color" },
+      "focusOutlineColor": { "value": "{color.focus.ring.default}", "type": "color" },
+      "focusOutlineWidth": { "value": "{border.width.focus}",       "type": "borderWidth" }
     }
   }
 }

@@ -1,4 +1,5 @@
 @use '../../styles/mixins/scroll' as *;
+@use '../../styles/mixins/transitions' as *;
 
 .wrapper {
   font-family: var(--table-font-family, var(--font-family-primary));
@@ -50,11 +51,12 @@
   border: none;
   cursor: pointer;
   padding: var(--table-bulk-clear-padding, var(--spacing-4));
-  color: var(--color-feedback-negative-default);
+  color: var(--table-bulk-clear-color, var(--color-feedback-alert-dark));
   transition: background-color 0.15s;
+  @include reduced-motion;
 
   &:hover {
-    background-color: var(--color-feedback-negative-light);
+    background-color: var(--table-bulk-clear-background-hover, var(--color-feedback-alert-light));
   }
 }
 
@@ -177,7 +179,7 @@
   min-height: 44px;
 
   &:hover {
-    color: var(--color-brand-default);
+    color: var(--table-sort-color-hover, var(--color-brand-primary-default));
 
     .tableSortIconNeutral {
       opacity: 1;
@@ -193,6 +195,7 @@
   flex-shrink: 0;
   opacity: 0.4;
   transition: opacity 0.2s;
+  @include reduced-motion;
 }
 
 .tablePagination {

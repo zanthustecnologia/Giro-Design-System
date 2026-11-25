@@ -1,3 +1,5 @@
+@use '../../styles/mixins/transitions' as *;
+
 .container {
   display: flex;
   flex-direction: column;
@@ -21,6 +23,7 @@
   cursor: pointer;
   box-sizing: border-box;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+  @include reduced-motion;
   outline: none;
   gap: var(--file-upload-gap, var(--spacing-8));
   &:hover:not(.disabled):not(.alert) {
@@ -193,6 +196,7 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
+  @include reduced-motion;
   svg {
     width: 12px;
     height: 12px;

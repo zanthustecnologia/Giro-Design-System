@@ -303,6 +303,7 @@
   --menu-item-font-size: var(--font-size-body-md);
   --menu-item-font-weight: var(--font-weight-body);
   --menu-item-gap: var(--space-gap-xs);
+  --menu-item-text-gap: var(--space-gap-2xs);
   --menu-item-padding-inline: var(--space-inset-md);
   --menu-item-background-hover: var(--color-surface-sunken);
   --menu-subtext-font-size: var(--font-size-body-sm);
@@ -414,6 +415,7 @@
   --select-content-padding: var(--space-inset-md);
   --select-item-spacing: var(--space-stack-md);
   --select-item-gap: var(--space-gap-2xs);
+  --select-item-text-gap: var(--space-gap-2xs);
   --select-item-padding-inline: var(--space-inset-md);
   --select-item-background-hover: var(--color-surface-sunken);
   --select-subtitle-font-size: var(--font-size-body-sm);
@@ -457,10 +459,13 @@
   --table-skeleton-base: var(--color-surface-sunken);
   --table-skeleton-highlight: var(--color-surface-subtle);
   --table-sort-gap: var(--space-gap-2xs);
+  --table-sort-color-hover: var(--color-text-brand);
   --table-bulk-gap: var(--space-gap-md);
   --table-bulk-margin-bottom: var(--space-stack-lg);
   --table-bulk-info-gap: var(--space-gap-sm);
   --table-bulk-clear-padding: var(--space-inset-2xs);
+  --table-bulk-clear-color: var(--color-text-alert);
+  --table-bulk-clear-background-hover: var(--color-surface-alert-subtle);
   --table-bulk-buttons-gap: var(--space-gap-xs);
   --table-bulk-label-font-size: var(--font-size-label-lg);
   --table-bulk-label-font-weight: var(--font-weight-label-strong);
@@ -629,6 +634,7 @@
   --virtual-keyboard-key-radius: var(--radius-sm);
   --virtual-keyboard-key-radius-compact: var(--radius-xs);
   --virtual-keyboard-key-margin: var(--space-gap-2xs);
+  --virtual-keyboard-key-gap: var(--space-gap-2xs);
   --virtual-keyboard-action-background: var(--color-interactive-primary-default);
   --virtual-keyboard-action-color: var(--color-text-on-brand);
   --virtual-keyboard-popup-background: var(--color-surface-sunken);
@@ -640,4 +646,6 @@
   --virtual-keyboard-option-padding-inline-compact: var(--space-inset-2xs);
   --virtual-keyboard-option-radius: var(--radius-sm);
   --virtual-keyboard-option-background-hover: var(--color-surface-subtle);
+  --virtual-keyboard-option-focus-outline-color: var(--color-focus-ring-default);
+  --virtual-keyboard-option-focus-outline-width: var(--border-width-focus);
 }

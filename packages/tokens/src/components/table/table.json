@@ -29,13 +29,16 @@
       "highlight": { "value": "{color.surface.subtle}", "type": "color" }
     },
     "sort": {
-      "gap": { "value": "{space.gap.2xs}", "type": "dimension" }
+      "gap":        { "value": "{space.gap.2xs}",   "type": "dimension" },
+      "colorHover": { "value": "{color.text.brand}", "type": "color" }
     },
     "bulk": {
       "gap":             { "value": "{space.gap.md}",            "type": "dimension" },
       "marginBottom":    { "value": "{space.stack.lg}",          "type": "dimension" },
       "infoGap":         { "value": "{space.gap.sm}",            "type": "dimension" },
       "clearPadding":    { "value": "{space.inset.2xs}",         "type": "dimension" },
+      "clearColor":      { "value": "{color.text.alert}",          "type": "color" },
+      "clearBackgroundHover": { "value": "{color.surface.alert.subtle}", "type": "color" },
       "buttonsGap":      { "value": "{space.gap.xs}",            "type": "dimension" },
       "labelFontSize":   { "value": "{font.size.label.lg}",      "type": "fontSize" },
       "labelFontWeight": { "value": "{font.weight.labelStrong}", "type": "fontWeight" }

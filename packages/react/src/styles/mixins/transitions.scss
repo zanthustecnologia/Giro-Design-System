@@ -3,6 +3,18 @@
 // que usam o padrão Radix UI (`data-state="open"|"closed"`), como Modal e Dialog.
 // =============================================================================
 
+/// Respeita `prefers-reduced-motion`: reduz animações e transições do bloco a
+/// 0,01ms. Incluir no mesmo bloco que declara `transition` ou `animation`.
+/// Usa 0,01ms (e não `none`) para os eventos de fim de animação continuarem
+/// disparando — o Radix depende deles para desmontar overlays.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
+
 /// Gera os `@keyframes` de fade para overlays (Modal, Dialog, etc).
 /// Deve ser incluído uma única vez, fora de qualquer seletor.
 ///
@@ -34,10 +46,12 @@
 @mixin overlay-fade-transition($duration: 200ms) {
   &[data-state='open'] {
     animation: overlayShow #{$duration} cubic-bezier(0.16, 1, 0.3, 1);
+    @include reduced-motion;
   }
 
   &[data-state='closed'] {
     animation: overlayHide #{$duration} cubic-bezier(0.16, 1, 0.3, 1);
+    @include reduced-motion;
   }
 }
 
@@ -75,9 +89,11 @@
 @mixin content-scale-transition($duration: 200ms) {
   &[data-state='open'] {
     animation: contentShow #{$duration} cubic-bezier(0.16, 1, 0.3, 1);
+    @include reduced-motion;
   }
 
   &[data-state='closed'] {
     animation: contentHide #{$duration} cubic-bezier(0.16, 1, 0.3, 1);
+    @include reduced-motion;
   }
 }

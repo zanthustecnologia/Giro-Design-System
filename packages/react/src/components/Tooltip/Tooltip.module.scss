@@ -1,3 +1,5 @@
+@use '../../styles/mixins/transitions' as *;
+
 .tooltipContent {
   white-space: nowrap;
   background-color: var(--tooltip-background, var(--color-neutral-low-dark));
@@ -7,6 +9,7 @@
   padding: var(--tooltip-padding-block, var(--spacing-12)) var(--tooltip-padding-inline, var(--spacing-16));
   border-radius: var(--tooltip-radius, var(--border-radius-8));
   animation-duration: 600ms;
+  @include reduced-motion;
 	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	will-change: transform, opacity;
 
@@ -22,15 +25,19 @@
 /* Parte exclusiva apra as animações da Tooltip */
 .tooltipContent[data-state="delayed-open"][data-side="top"] {
 	animation-name: slideDownAndFade;
+	@include reduced-motion;
 }
 .tooltipContent[data-state="delayed-open"][data-side="right"] {
 	animation-name: slideLeftAndFade;
+	@include reduced-motion;
 }
 .tooltipContent[data-state="delayed-open"][data-side="bottom"] {
 	animation-name: slideUpAndFade;
+	@include reduced-motion;
 }
 .tooltipContent[data-state="delayed-open"][data-side="left"] {
 	animation-name: slideRightAndFade;
+	@include reduced-motion;
 }
 
 // keyframes das animações

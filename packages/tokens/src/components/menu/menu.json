@@ -19,6 +19,7 @@
       "fontSize":          { "value": "{font.size.body.md}",    "type": "fontSize" },
       "fontWeight":        { "value": "{font.weight.body}",     "type": "fontWeight" },
       "gap":               { "value": "{space.gap.xs}",         "type": "dimension" },
+      "textGap":           { "value": "{space.gap.2xs}",        "type": "dimension" },
       "paddingInline":     { "value": "{space.inset.md}",       "type": "dimension" },
       "backgroundHover":   { "value": "{color.surface.sunken}", "type": "color" }
     },

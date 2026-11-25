@@ -1,3 +1,5 @@
+@use '../../styles/mixins/transitions' as *;
+
 .container {
   font-family: var(--verification-code-font-family, var(--font-family-primary));
 }
@@ -53,6 +55,7 @@
   font-size: var(--verification-code-error-font-size, var(--font-size-12));
   font-weight: var(--verification-code-error-font-weight, var(--font-weight-regular));
   animation: fadeIn 0.3s ease-out;
+  @include reduced-motion;
 }
 
 @keyframes fadeIn {

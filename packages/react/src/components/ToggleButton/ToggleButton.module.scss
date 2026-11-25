@@ -1,4 +1,5 @@
 @use '../../styles/mixins/scale' as *;
+@use '../../styles/mixins/transitions' as *;
 
 @mixin border-separator-h {
   margin-left: calc(-1 * var(--toggle-button-off-border-width, var(--border-width-1)));
@@ -32,6 +33,7 @@
     color 0.3s ease-in-out,
     border-color 0.3s ease-in-out,
     opacity 0.3s ease-in-out;
+  @include reduced-motion;
 
   &:hover {
     background-color: var(--toggle-button-off-background-hover, var(--color-neutral-high-medium));
@@ -147,6 +149,7 @@
   max-width: 0;
   opacity: 0;
   transition: max-width 0.3s ease-in-out, opacity 0.2s ease-in-out;
+  @include reduced-motion;
 }
 
 .item.itemExpandOnSelect {
@@ -158,6 +161,7 @@
     background-color 0.3s ease-in-out,
     color 0.3s ease-in-out,
     border-color 0.3s ease-in-out;
+  @include reduced-motion;
 }
 
 .item.itemExpandOnSelect .toggleIconLeft {

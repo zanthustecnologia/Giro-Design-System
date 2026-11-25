@@ -78,7 +78,7 @@
 .wrapperText {
   display: flex;
   flex-direction: column;
-  gap: scale(var(--spacing-2));
+  gap: scale(var(--menu-item-text-gap, var(--spacing-4)));
   flex: 1;
   overflow: hidden;
 }
