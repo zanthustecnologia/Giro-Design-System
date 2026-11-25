@@ -6,7 +6,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 117px;
 }
 
 html,
@@ -23,17 +23,57 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.topBar {
+/* Stacking context próprio para a casca do app: o z-index do header vale só aqui dentro,
+   e os portais do Giro (anexados ao fim do <body>) ficam acima da casca inteira. */
+.page {
+  isolation: isolate;
+}
+
+/* Header no estilo do Evolution: caixa transparente com desfoque, grudada no topo,
+   que cresce para 102% depois de 40px de rolagem. Cores em tokens semânticos. */
+.topBarWrap {
+  --header-top: 16px;
+  --header-height: 69px;
+  --header-gap: 32px;
+
   position: sticky;
-  top: 0;
+  top: var(--header-top);
   z-index: 10;
+  max-width: 1440px;
+  margin: var(--header-top) auto var(--header-gap);
+  padding: 0 48px;
+}
+
+.topBar {
+  height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 24px;
-  background: var(--color-surface-default);
-  border-bottom: 1px solid var(--color-border-default);
+  padding: 0 16px;
+  background: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease;
+}
+
+.topBar.isScrolled {
+  transform: scale(1.02);
+}
+
+@media (max-width: 1366px) {
+  .topBarWrap {
+    --header-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topBar {
+    transition: none;
+  }
 }
 
 .topBar strong {
@@ -76,11 +116,12 @@ body {
   grid-template-columns: 200px minmax(0, 1fr);
 }
 
+/* Menu lateral com a altura toda da tela; o header fica na coluna ao lado. */
 .index {
   position: sticky;
-  top: 61px;
+  top: 0;
   align-self: start;
-  max-height: calc(100vh - 61px);
+  height: 100vh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -101,8 +142,15 @@ body {
   color: var(--color-text-primary);
 }
 
+/* Coluna à direita do menu: header e conteúdo centralizados no mesmo limite. */
+.column {
+  min-width: 0;
+}
+
 .content {
-  padding: 24px 32px 120px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px 120px;
   min-width: 0;
 }
 
@@ -336,6 +384,18 @@ body {
   }
 
   .index {
+    display: none;
+  }
+
+  .topBarWrap {
+    padding: 0 16px;
+  }
+
+  .topBar {
+    padding: 0 12px;
+  }
+
+  .topBarHint {
     display: none;
   }
 

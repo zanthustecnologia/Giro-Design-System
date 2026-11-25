@@ -67,7 +67,12 @@ class SectionBoundary extends React.Component {
 
   render() {
     if (this.state.error) {
-      return <pre className="sectionError">Erro ao renderizar: {String(this.state.error.message || this.state.error)}</pre>;
+      return (
+        <pre className="sectionError">
+          Erro ao renderizar:{' '}
+          {String(this.state.error.message || this.state.error)}
+        </pre>
+      );
     }
     return this.props.children;
   }
@@ -86,7 +91,9 @@ function Variant({ name, children, column = false }) {
   return (
     <div className="variant">
       <h3 className="variantName">{name}</h3>
-      <div className={column ? 'variantBody isColumn' : 'variantBody'}>{children}</div>
+      <div className={column ? 'variantBody isColumn' : 'variantBody'}>
+        {children}
+      </div>
     </div>
   );
 }
@@ -120,16 +127,52 @@ const STEPS = [
 ];
 
 const GIRO_BRAND = {
-  primary: { 100: '#CADAFF', 300: '#4F83FB', 500: '#3B45F2', 700: '#0D1874', on: '#FFFFFF' },
-  secondary: { 100: '#EEFFD8', 300: '#D3FF9A', 500: '#8CD92A', 700: '#3C7A2C', on: '#111119' },
+  primary: {
+    100: '#CADAFF',
+    300: '#4F83FB',
+    500: '#3B45F2',
+    700: '#0D1874',
+    on: '#FFFFFF',
+  },
+  secondary: {
+    100: '#EEFFD8',
+    300: '#D3FF9A',
+    500: '#8CD92A',
+    700: '#3C7A2C',
+    on: '#111119',
+  },
 };
 
 const PRESETS = {
   Giro: GIRO_BRAND.primary,
-  Laranja: { 100: '#FFE3CC', 300: '#FF8A3D', 500: '#F25C05', 700: '#A63B00', on: '#FFFFFF' },
-  Verde: { 100: '#D1FAE5', 300: '#34D399', 500: '#059669', 700: '#065F46', on: '#FFFFFF' },
-  Roxo: { 100: '#EDE9FE', 300: '#A78BFA', 500: '#7C3AED', 700: '#4C1D95', on: '#FFFFFF' },
-  Amarelo: { 100: '#FFF6CC', 300: '#FFD84D', 500: '#F2C200', 700: '#996F00', on: '#111119' },
+  Laranja: {
+    100: '#FFE3CC',
+    300: '#FF8A3D',
+    500: '#F25C05',
+    700: '#A63B00',
+    on: '#FFFFFF',
+  },
+  Verde: {
+    100: '#D1FAE5',
+    300: '#34D399',
+    500: '#059669',
+    700: '#065F46',
+    on: '#FFFFFF',
+  },
+  Roxo: {
+    100: '#EDE9FE',
+    300: '#A78BFA',
+    500: '#7C3AED',
+    700: '#4C1D95',
+    on: '#FFFFFF',
+  },
+  Amarelo: {
+    100: '#FFF6CC',
+    300: '#FFD84D',
+    500: '#F2C200',
+    700: '#996F00',
+    on: '#111119',
+  },
 };
 
 /** Fundos de página dos dois temas (background.default). */
@@ -137,11 +180,18 @@ const PAGE_BACKGROUND = { light: '#FFFFFF', dark: '#111119' };
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const cssVar = (scale, step) => `--color-brand-${scale}-${step}`;
-const cloneBrand = (brand) => ({ primary: { ...brand.primary }, secondary: { ...brand.secondary } });
-const allSteps = (fn) => SCALES.every(([scale]) => STEPS.every(([step]) => fn(scale, step)));
+const cloneBrand = (brand) => ({
+  primary: { ...brand.primary },
+  secondary: { ...brand.secondary },
+});
+const allSteps = (fn) =>
+  SCALES.every(([scale]) => STEPS.every(([step]) => fn(scale, step)));
 
 function isDefaultBrand(brand) {
-  return allSteps((scale, step) => brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]);
+  return allSteps(
+    (scale, step) =>
+      brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]
+  );
 }
 
 function readBrand() {
@@ -167,7 +217,7 @@ function applyBrand(brand) {
     STEPS.forEach(([step]) => {
       if (isDefault) root.style.removeProperty(cssVar(scale, step));
       else root.style.setProperty(cssVar(scale, step), brand[scale][step]);
-    }),
+    })
   );
   try {
     if (isDefault) localStorage.removeItem(BRAND_KEY);
@@ -179,7 +229,9 @@ function applyBrand(brand) {
 
 /** CSS que o produto cola no projeto, depois do import do Giro. */
 function brandCss(brand) {
-  const lines = SCALES.flatMap(([scale]) => STEPS.map(([step]) => `  ${cssVar(scale, step)}: ${brand[scale][step]};`));
+  const lines = SCALES.flatMap(([scale]) =>
+    STEPS.map(([step]) => `  ${cssVar(scale, step)}: ${brand[scale][step]};`)
+  );
   return `/* Marca do produto — carregar depois do @giro-ds/tokens */\n:root {\n${lines.join('\n')}\n}\n`;
 }
 
@@ -206,11 +258,24 @@ function contrastChecks(scale, colors) {
   ];
   if (scale === 'primary') {
     checks.push(
-      ['Texto de marca no claro (500 sobre fundo)', colors[500], PAGE_BACKGROUND.light],
-      ['Texto de marca no escuro (300 sobre fundo)', colors[300], PAGE_BACKGROUND.dark],
+      [
+        'Texto de marca no claro (500 sobre fundo)',
+        colors[500],
+        PAGE_BACKGROUND.light,
+      ],
+      [
+        'Texto de marca no escuro (300 sobre fundo)',
+        colors[300],
+        PAGE_BACKGROUND.dark,
+      ]
     );
   }
-  return checks.map(([label, fg, bg]) => ({ label, fg, bg, ratio: contrast(fg, bg) }));
+  return checks.map(([label, fg, bg]) => ({
+    label,
+    fg,
+    bg,
+    ratio: contrast(fg, bg),
+  }));
 }
 
 function ContrastPanel({ scale, colors }) {
@@ -222,10 +287,19 @@ function ContrastPanel({ scale, colors }) {
       <span className="contrastTitle">Contraste (mínimo 4,5:1)</span>
       {contrastChecks(scale, colors).map(({ label, fg, bg, ratio }) => (
         <div key={label} className="contrastRow">
-          <span className="contrastSample" style={{ color: fg, background: bg }}>Aa</span>
+          <span
+            className="contrastSample"
+            style={{ color: fg, background: bg }}
+          >
+            Aa
+          </span>
           <span className="contrastLabel">{label}</span>
-          <span className="contrastRatio">{ratio.toFixed(2).replace('.', ',')}:1</span>
-          <Chips variant={ratio >= 4.5 ? 'success' : 'alert'}>{ratio >= 4.5 ? 'ok' : 'baixo'}</Chips>
+          <span className="contrastRatio">
+            {ratio.toFixed(2).replace('.', ',')}:1
+          </span>
+          <Chips variant={ratio >= 4.5 ? 'success' : 'alert'}>
+            {ratio >= 4.5 ? 'ok' : 'baixo'}
+          </Chips>
         </div>
       ))}
     </div>
@@ -268,7 +342,10 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
   }, [isOpen, applied]);
 
   const setColor = (scale, step, value) =>
-    setDraft((current) => ({ ...current, [scale]: { ...current[scale], [step]: value } }));
+    setDraft((current) => ({
+      ...current,
+      [scale]: { ...current[scale], [step]: value },
+    }));
 
   const allValid = allSteps((scale, step) => HEX.test(draft[scale][step]));
 
@@ -277,7 +354,10 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
       await navigator.clipboard.writeText(brandCss(draft));
       showToast({ title: 'CSS da marca copiado.', iconType: 'Success' });
     } catch {
-      showToast({ title: 'Não foi possível copiar. Use o bloco "Ver CSS".', iconType: 'Alert' });
+      showToast({
+        title: 'Não foi possível copiar. Use o bloco "Ver CSS".',
+        iconType: 'Alert',
+      });
     }
   };
 
@@ -287,23 +367,36 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
       onClose={onClose}
       title="Marca do produto"
       customWidth="720px"
+      customHeight="min(85vh, 880px)"
       footer={
         <div className="modalFooter">
           <div className="modalFooterActions">
-            <Button variant="text" onClick={() => setDraft(cloneBrand(GIRO_BRAND))}>Restaurar padrão</Button>
-            <Button variant="text" disabled={!allValid} onClick={copyCss}>Copiar CSS</Button>
+            <Button
+              variant="text"
+              onClick={() => setDraft(cloneBrand(GIRO_BRAND))}
+            >
+              Restaurar padrão
+            </Button>
+            <Button variant="text" disabled={!allValid} onClick={copyCss}>
+              Copiar CSS
+            </Button>
           </div>
           <div className="modalFooterActions">
-            <Button variant="outlined" onClick={onClose}>Cancelar</Button>
-            <Button disabled={!allValid} onClick={() => onApply(draft)}>Aplicar</Button>
+            <Button variant="outlined" onClick={onClose}>
+              Cancelar
+            </Button>
+            <Button disabled={!allValid} onClick={() => onApply(draft)}>
+              Aplicar
+            </Button>
           </div>
         </div>
       }
     >
       <div className="stack">
         <p className="modalHint">
-          Simula o produto whitelabel: sobrescreve só os tokens core da marca em <code>:root</code>.
-          Tokens semânticos, de componente e o tema escuro acompanham sozinhos.
+          Simula o produto whitelabel: sobrescreve só os tokens core da marca em{' '}
+          <code>:root</code>. Tokens semânticos, de componente e o tema escuro
+          acompanham sozinhos.
         </p>
 
         <div className="presetRow">
@@ -313,7 +406,9 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
               key={name}
               size="sm"
               variant="outlined"
-              onClick={() => setDraft((current) => ({ ...current, primary: { ...scale } }))}
+              onClick={() =>
+                setDraft((current) => ({ ...current, primary: { ...scale } }))
+              }
             >
               {name}
             </Button>
@@ -389,23 +484,60 @@ const radioItems = [
   { value: 'c', label: 'Desabilitada', disabled: true },
 ];
 
-const statusVariant = { 'Sem retorno': 'neutral', Processado: 'success', Cancelado: 'alert', 'Em andamento': 'brand' };
+const statusVariant = {
+  'Sem retorno': 'neutral',
+  Processado: 'success',
+  Cancelado: 'alert',
+  'Em andamento': 'brand',
+};
 
 const tableData = [
-  { id: 1, criacao: '18/11/2026 12:59', loja: 'Loja Centro', tipo: 'Movimento', situacao: 'Sem retorno' },
-  { id: 2, criacao: '18/11/2026 12:55', loja: 'Loja Norte', tipo: 'Vendas', situacao: 'Processado' },
-  { id: 3, criacao: '17/11/2026 15:06', loja: 'Loja Sul', tipo: 'Movimento', situacao: 'Cancelado' },
-  { id: 4, criacao: '16/11/2026 12:09', loja: 'Loja Centro', tipo: 'Estoque', situacao: 'Em andamento' },
+  {
+    id: 1,
+    criacao: '18/11/2026 12:59',
+    loja: 'Loja Centro',
+    tipo: 'Movimento',
+    situacao: 'Sem retorno',
+  },
+  {
+    id: 2,
+    criacao: '18/11/2026 12:55',
+    loja: 'Loja Norte',
+    tipo: 'Vendas',
+    situacao: 'Processado',
+  },
+  {
+    id: 3,
+    criacao: '17/11/2026 15:06',
+    loja: 'Loja Sul',
+    tipo: 'Movimento',
+    situacao: 'Cancelado',
+  },
+  {
+    id: 4,
+    criacao: '16/11/2026 12:09',
+    loja: 'Loja Centro',
+    tipo: 'Estoque',
+    situacao: 'Em andamento',
+  },
 ];
 
 const col = createTableColumnHelper();
 const tableColumns = [
-  col.accessor('criacao', { header: 'Criação', cell: (info) => info.getValue() }),
+  col.accessor('criacao', {
+    header: 'Criação',
+    cell: (info) => info.getValue(),
+  }),
   col.accessor('loja', { header: 'Loja', cell: (info) => info.getValue() }),
-  col.accessor('tipo', { header: 'Tipo de movimento', cell: (info) => info.getValue() }),
+  col.accessor('tipo', {
+    header: 'Tipo de movimento',
+    cell: (info) => info.getValue(),
+  }),
   col.accessor('situacao', {
     header: 'Situação',
-    cell: (info) => <Chips variant={statusVariant[info.getValue()]}>{info.getValue()}</Chips>,
+    cell: (info) => (
+      <Chips variant={statusVariant[info.getValue()]}>{info.getValue()}</Chips>
+    ),
   }),
 ];
 
@@ -417,13 +549,40 @@ function ToastButtons() {
   const { showToast } = useToast();
   return (
     <>
-      <Button variant="outlined" onClick={() => showToast({ title: 'Mensagem informativa.', iconType: 'Info', automaticClose: false })}>
+      <Button
+        variant="outlined"
+        onClick={() =>
+          showToast({
+            title: 'Mensagem informativa.',
+            iconType: 'Info',
+            automaticClose: false,
+          })
+        }
+      >
         Info
       </Button>
-      <Button variant="outlined" onClick={() => showToast({ title: 'Arquivo exportado com sucesso.', iconType: 'Success', automaticClose: false })}>
+      <Button
+        variant="outlined"
+        onClick={() =>
+          showToast({
+            title: 'Arquivo exportado com sucesso.',
+            iconType: 'Success',
+            automaticClose: false,
+          })
+        }
+      >
         Sucesso
       </Button>
-      <Button variant="outlined" onClick={() => showToast({ title: 'Não foi possível salvar.', iconType: 'Alert', automaticClose: false })}>
+      <Button
+        variant="outlined"
+        onClick={() =>
+          showToast({
+            title: 'Não foi possível salvar.',
+            iconType: 'Alert',
+            automaticClose: false,
+          })
+        }
+      >
         Alerta
       </Button>
     </>
@@ -461,14 +620,19 @@ function Overlays() {
             title="Importar CSV"
             footer={
               <>
-                <Button variant="outlined" onClick={() => setModal(false)}>Cancelar</Button>
+                <Button variant="outlined" onClick={() => setModal(false)}>
+                  Cancelar
+                </Button>
                 <Button onClick={() => setModal(false)}>Importar</Button>
               </>
             }
           >
             <div className="stack">
               <TextField label="Nome do arquivo" placeholder="movimentos.csv" />
-              <FileUpload description="Arraste o arquivo ou clique para selecionar" accept=".csv" />
+              <FileUpload
+                description="Arraste o arquivo ou clique para selecionar"
+                accept=".csv"
+              />
             </div>
           </Modal>
         </Variant>
@@ -485,8 +649,16 @@ function Overlays() {
           >
             <div className="stack">
               <TextField label="Loja" value="Loja Centro" readOnly />
-              <Select variant="text" label="Situação" items={selectItems} placeholder="Selecione" />
-              <Callout variant="brand" text="Os documentos serão reprocessados em segundo plano." />
+              <Select
+                variant="text"
+                label="Situação"
+                items={selectItems}
+                placeholder="Selecione"
+              />
+              <Callout
+                variant="brand"
+                text="Os documentos serão reprocessados em segundo plano."
+              />
             </div>
           </Drawer>
         </Variant>
@@ -498,8 +670,11 @@ function Overlays() {
 function Table() {
   const [search, setSearch] = useState('');
   const data = useMemo(
-    () => tableData.filter((row) => row.loja.toLowerCase().includes(search.toLowerCase())),
-    [search],
+    () =>
+      tableData.filter((row) =>
+        row.loja.toLowerCase().includes(search.toLowerCase())
+      ),
+    [search]
   );
 
   return (
@@ -514,18 +689,37 @@ function Table() {
             searchPlaceholder: 'Buscar reprocessamentos',
             onSearchChange: setSearch,
             filterItems: [
-              { id: 'situacao', buttonText: 'Situação', type: 'multiple', items: filterItems },
-              { id: 'data', buttonText: 'Data de criação', type: 'calendar', locale: 'pt-br' },
+              {
+                id: 'situacao',
+                buttonText: 'Situação',
+                type: 'multiple',
+                items: filterItems,
+              },
+              {
+                id: 'data',
+                buttonText: 'Data de criação',
+                type: 'calendar',
+                locale: 'pt-br',
+              },
             ],
           }}
-          footer={{ totalItems: data.length, defaultPageSize: 10, pageSizeOptions: [10, 25] }}
+          footer={{
+            totalItems: data.length,
+            defaultPageSize: 10,
+            pageSizeOptions: [10, 25],
+          }}
         />
       </Variant>
       <Variant name="Carregando" column>
         <TableV2 columns={tableColumns} data={[]} loading />
       </Variant>
       <Variant name="Vazia" column>
-        <TableV2 columns={tableColumns} data={[]} emptyTitle="Nenhum reprocessamento" emptyText="Crie um novo reprocessamento para começar." />
+        <TableV2
+          columns={tableColumns}
+          data={[]}
+          emptyTitle="Nenhum reprocessamento"
+          emptyText="Crie um novo reprocessamento para começar."
+        />
       </Variant>
     </Section>
   );
@@ -536,22 +730,62 @@ function Table() {
 /* ------------------------------------------------------------------ */
 
 const SECTIONS = [
-  'Avatar', 'Badge', 'Button', 'Calendar', 'Callout', 'Card', 'Checkbox', 'Chips', 'Container',
-  'DatePicker', 'Dialog', 'Drawer', 'FileUpload', 'Filter', 'ListItem', 'Menu', 'Modal', 'Popover',
-  'Quantity', 'Radio', 'Search', 'Select', 'Switch', 'TableV2', 'TextArea', 'TextField', 'Toast',
-  'ToggleButton', 'Tooltip', 'VerificationCode', 'VirtualKeyboard',
+  'Avatar',
+  'Badge',
+  'Button',
+  'Calendar',
+  'Callout',
+  'Card',
+  'Checkbox',
+  'Chips',
+  'Container',
+  'DatePicker',
+  'Dialog',
+  'Drawer',
+  'FileUpload',
+  'Filter',
+  'ListItem',
+  'Menu',
+  'Modal',
+  'Popover',
+  'Quantity',
+  'Radio',
+  'Search',
+  'Select',
+  'Switch',
+  'TableV2',
+  'TextArea',
+  'TextField',
+  'Toast',
+  'ToggleButton',
+  'Tooltip',
+  'VerificationCode',
+  'VirtualKeyboard',
 ];
 
 export default function App() {
   const [theme, setTheme] = useState(readTheme);
   const [brand, setBrand] = useState(readBrand);
   const [brandOpen, setBrandOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [quantity, setQuantity] = useState(2);
 
   useEffect(() => {
     applyBrand(brand);
   }, [brand]);
-  const [range, setRange] = useState({ from: new Date(2026, 10, 10), to: new Date(2026, 10, 14) });
+
+  useEffect(() => {
+    // Mesmo gatilho do Evolution: cresce depois de 40px de rolagem.
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const [range, setRange] = useState({
+    from: new Date(2026, 10, 10),
+    to: new Date(2026, 10, 14),
+  });
   const [single, setSingle] = useState(new Date(2026, 10, 18));
 
   useEffect(() => {
@@ -567,388 +801,677 @@ export default function App() {
 
   return (
     <ToastProvider maxToasts={5}>
-      <header className="topBar">
-        <div>
-          <strong>Giro · Theme Playground</strong>
-          <span className="topBarHint">Todos os componentes e variantes para testar os temas</span>
-        </div>
-        <div className="topBarActions">
-          {!isDefaultBrand(brand) && <Chips variant="brand">Marca personalizada</Chips>}
-          <Button variant="outlined" size="sm" onClick={() => setBrandOpen(true)}>
-            <span className="brandDots" aria-hidden="true">
-              <i style={{ background: brand.primary[500] }} />
-              <i style={{ background: brand.secondary[500] }} />
-            </span>
-            Marca
-          </Button>
-          <div className="themeSwitch" role="group" aria-label="Tema">
-            <button type="button" className={theme === 'light' ? 'isActive' : ''} onClick={() => setTheme('light')}>
-              Claro
-            </button>
-            <button type="button" className={theme === 'dark' ? 'isActive' : ''} onClick={() => setTheme('dark')}>
-              Escuro
-            </button>
+      {/* Casca isolada: os portais (Modal, Toast, Tooltip…) ficam acima dela, inclusive do header. */}
+      <div className="page">
+        <BrandModal
+          isOpen={brandOpen}
+          applied={brand}
+          onClose={() => setBrandOpen(false)}
+          onApply={(next) => {
+            setBrand(cloneBrand(next));
+            setBrandOpen(false);
+          }}
+        />
+
+        <div className="layout">
+          <nav className="index" aria-label="Componentes">
+            {SECTIONS.map((name) => (
+              <a key={name} href={`#${name}`}>
+                {name}
+              </a>
+            ))}
+          </nav>
+          <div className="column">
+            <div className="topBarWrap">
+              <header className={scrolled ? 'topBar isScrolled' : 'topBar'}>
+                <div>
+                  <strong>Giro · Theme Playground</strong>
+                  <span className="topBarHint">
+                    Todos os componentes e variantes para testar os temas
+                  </span>
+                </div>
+                <div className="topBarActions">
+                  {!isDefaultBrand(brand) && (
+                    <Chips variant="brand">Marca personalizada</Chips>
+                  )}
+                  <Button
+                    variant="outlined"
+                    size="sm"
+                    onClick={() => setBrandOpen(true)}
+                  >
+                    <span className="brandDots" aria-hidden="true">
+                      <i style={{ background: brand.primary[500] }} />
+                      <i style={{ background: brand.secondary[500] }} />
+                    </span>
+                    Marca
+                  </Button>
+                  <div className="themeSwitch" role="group" aria-label="Tema">
+                    <button
+                      type="button"
+                      className={theme === 'light' ? 'isActive' : ''}
+                      onClick={() => setTheme('light')}
+                    >
+                      Claro
+                    </button>
+                    <button
+                      type="button"
+                      className={theme === 'dark' ? 'isActive' : ''}
+                      onClick={() => setTheme('dark')}
+                    >
+                      Escuro
+                    </button>
+                  </div>
+                </div>
+              </header>
+            </div>
+
+            <main className="content">
+              <Section name="Avatar">
+                <Variant name="Ícone">
+                  <Avatar size="sm" icon={<Person20Regular />} />
+                  <Avatar size="lg" icon={<Person20Regular />} />
+                </Variant>
+                <Variant name="Texto">
+                  <Avatar size="sm" text="FJ" />
+                  <Avatar size="lg" text="FJ" />
+                </Variant>
+              </Section>
+
+              <Section name="Badge">
+                <Variant name="Sobreposto">
+                  <Badge badgeValue={3}>
+                    <Button
+                      variant="outlined"
+                      iconOnly
+                      icon={<Alert20Regular />}
+                      aria-label="Notificações"
+                    />
+                  </Badge>
+                  <Badge badgeValue={120}>
+                    <Button
+                      variant="outlined"
+                      iconOnly
+                      icon={<Alert20Regular />}
+                      aria-label="Notificações"
+                    />
+                  </Badge>
+                  <Badge badgeValue={null}>
+                    <Button
+                      variant="outlined"
+                      iconOnly
+                      icon={<Alert20Regular />}
+                      aria-label="Notificações"
+                    />
+                  </Badge>
+                </Variant>
+                <Variant name="Inline">
+                  <Badge badgeValue={3} />
+                  <Badge badgeValue="+5" />
+                  <Badge badgeValue={null} />
+                  <Badge badgeValue={3} filterVariant />
+                </Variant>
+              </Section>
+
+              <Section name="Button">
+                {['filled', 'outlined', 'text'].map((variant) => (
+                  <Variant key={variant} name={variant}>
+                    <Button variant={variant} size="lg">
+                      Grande
+                    </Button>
+                    <Button variant={variant} size="sm">
+                      Pequeno
+                    </Button>
+                    <Button variant={variant} icon={<Add16Regular />}>
+                      Com ícone
+                    </Button>
+                    <Button
+                      variant={variant}
+                      icon={<Add16Regular />}
+                      iconPosition="right"
+                    >
+                      Ícone à direita
+                    </Button>
+                    <Button
+                      variant={variant}
+                      iconOnly
+                      icon={<Add16Regular />}
+                      aria-label="Adicionar"
+                    />
+                    <Button variant={variant} loading>
+                      Carregando
+                    </Button>
+                    <Button variant={variant} disabled>
+                      Desabilitado
+                    </Button>
+                  </Variant>
+                ))}
+                <Variant name="Com tooltip">
+                  <Button
+                    tooltipText="Cria um novo reprocessamento"
+                    icon={<Add16Regular />}
+                  >
+                    Novo reprocessamento
+                  </Button>
+                </Variant>
+              </Section>
+
+              <Section name="Calendar">
+                <Variant name="single">
+                  <Calendar
+                    mode="single"
+                    selected={single}
+                    onDaySelect={setSingle}
+                    defaultMonth={new Date(2026, 10, 1)}
+                    locale="pt-br"
+                  />
+                </Variant>
+                <Variant name="range">
+                  <Calendar
+                    mode="range"
+                    selectedRange={range}
+                    onRangeSelect={setRange}
+                    defaultMonth={new Date(2026, 10, 1)}
+                    locale="pt-br"
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="Callout">
+                {['neutral', 'brand', 'success', 'alert'].map((variant) => (
+                  <Variant key={variant} name={variant} column>
+                    <Callout
+                      variant={variant}
+                      title="Título do aviso"
+                      text="Texto de apoio do callout."
+                      icon={<Info16Regular />}
+                    />
+                    <Callout
+                      variant={variant}
+                      text="Sem título, com botão de fechar."
+                      dismiss
+                      onDismiss={() => {}}
+                    />
+                  </Variant>
+                ))}
+              </Section>
+
+              <Section name="Card">
+                <Variant name="Padrão">
+                  <Card>
+                    <div className="cardBody">Card padrão</div>
+                  </Card>
+                </Variant>
+                <Variant name="Hoverable">
+                  <Card hoverable>
+                    <div className="cardBody">Passe o mouse</div>
+                  </Card>
+                </Variant>
+                <Variant name="Raios">
+                  {[4, 8, 16, 24].map((radius) => (
+                    <Card key={radius} borderRadius={radius}>
+                      <div className="cardBody">raio {radius}</div>
+                    </Card>
+                  ))}
+                </Variant>
+              </Section>
+
+              <Section name="Checkbox">
+                <Variant name="Estados">
+                  <Checkbox label="Desmarcado" />
+                  <Checkbox label="Marcado" defaultChecked />
+                  <Checkbox label="Indeterminado" indeterminate />
+                  <Checkbox label="Desabilitado" disabled />
+                  <Checkbox
+                    label="Marcado desabilitado"
+                    defaultChecked
+                    disabled
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="Chips">
+                {['neutral', 'brand', 'success', 'alert'].map((variant) => (
+                  <Variant key={variant} name={variant}>
+                    <Chips variant={variant}>Sem retorno</Chips>
+                    <Chips variant={variant} leftIcon={<Star16Regular />}>
+                      Com ícone
+                    </Chips>
+                    <Chips variant={variant} disabled>
+                      Desabilitado
+                    </Chips>
+                  </Variant>
+                ))}
+              </Section>
+
+              <Section name="Container">
+                <Variant name="Padrão" column>
+                  <Container>
+                    <div className="containerDemo">
+                      Conteúdo dentro do Container (padding lateral responsivo)
+                    </div>
+                  </Container>
+                </Variant>
+              </Section>
+
+              <Section name="DatePicker">
+                <Variant name="Estados">
+                  <DatePicker label="Data inicial" required locale="pt-br" />
+                  <DatePicker
+                    label="Com ajuda"
+                    helperText="Formato DD/MM/AAAA"
+                    locale="pt-br"
+                  />
+                  <DatePicker
+                    label="Com erro"
+                    error="Data inválida"
+                    locale="pt-br"
+                  />
+                  <DatePicker label="Desabilitado" disabled locale="pt-br" />
+                </Variant>
+              </Section>
+
+              <Overlays />
+
+              <Section name="FileUpload">
+                <Variant name="Padrão" column>
+                  <FileUpload
+                    description="Arraste o arquivo ou clique para selecionar"
+                    helperText="CSV até 5 MB"
+                    accept=".csv"
+                  />
+                </Variant>
+                <Variant name="Erro" column>
+                  <FileUpload
+                    description="Arraste o arquivo ou clique para selecionar"
+                    error
+                    errorMessage="Arquivo inválido"
+                  />
+                </Variant>
+                <Variant name="Desabilitado" column>
+                  <FileUpload
+                    description="Arraste o arquivo ou clique para selecionar"
+                    disabled
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="Filter">
+                <Variant name="single / multiple / calendar">
+                  <Filter
+                    type="single"
+                    items={filterItems}
+                    buttonText="Situação"
+                    variant="outlined"
+                  />
+                  <Filter
+                    type="multiple"
+                    items={filterItems}
+                    buttonText="Situações"
+                    variant="outlined"
+                    enableSearch
+                  />
+                  <Filter
+                    type="calendar"
+                    buttonText="Data de criação"
+                    variant="outlined"
+                    locale="pt-br"
+                  />
+                </Variant>
+                <Variant name="Variantes de botão">
+                  <Filter
+                    type="multiple"
+                    items={filterItems}
+                    buttonText="filled"
+                    variant="filled"
+                  />
+                  <Filter
+                    type="multiple"
+                    items={filterItems}
+                    buttonText="text"
+                    variant="text"
+                  />
+                  <Filter
+                    type="multiple"
+                    items={filterItems}
+                    buttonText="Desabilitado"
+                    disabled
+                  />
+                </Variant>
+                <Variant name="combined (drawer)">
+                  <Filter
+                    mode="combined"
+                    title="Filtros"
+                    buttonText="Filtros"
+                    icon={<Filter16Regular />}
+                    appliedFilterCount={2}
+                  >
+                    <div className="stack">
+                      <Checkbox label="Somente ativos" defaultChecked />
+                      <Select
+                        variant="text"
+                        label="Loja"
+                        items={selectItems}
+                        placeholder="Selecione"
+                      />
+                    </div>
+                  </Filter>
+                </Variant>
+              </Section>
+
+              <Section name="ListItem">
+                <Variant name="text / checkbox / icon">
+                  <ul className="list">
+                    <ListItem variant="text" text="Texto" subText="Subtexto" />
+                    <ListItem variant="text" text="Selecionado" selected />
+                    <ListItem variant="text" text="Desabilitado" disabled />
+                  </ul>
+                  <ul className="list">
+                    <ListItem variant="checkbox" text="Marcado" checked />
+                    <ListItem variant="checkbox" text="Desmarcado" />
+                    <ListItem variant="checkbox" text="Desabilitado" disabled />
+                  </ul>
+                  <ul className="list">
+                    <ListItem
+                      variant="icon"
+                      icon={<UsbPlug20Regular />}
+                      text="Com ícone"
+                      subText="Subtexto"
+                    />
+                    <ListItem
+                      variant="icon"
+                      icon={<UsbPlug20Regular />}
+                      text="Expansível"
+                      defaultExpanded
+                    >
+                      <ListItem variant="text" text="Filho A" />
+                      <ListItem variant="text" text="Filho B" />
+                    </ListItem>
+                  </ul>
+                </Variant>
+              </Section>
+
+              <Section name="Menu">
+                <Variant name="text / icon / com busca">
+                  <Menu items={menuItems}>
+                    <Button
+                      variant="text"
+                      iconOnly
+                      icon={<MoreHorizontal16Regular />}
+                      aria-label="Ações"
+                    />
+                  </Menu>
+                  <Menu items={menuIconItems} type="icon">
+                    <Button
+                      variant="outlined"
+                      icon={<MoreHorizontal16Regular />}
+                    >
+                      Com ícones
+                    </Button>
+                  </Menu>
+                  <Menu items={menuItems} search>
+                    <Button variant="outlined">Com busca</Button>
+                  </Menu>
+                </Variant>
+              </Section>
+
+              <Section name="Popover">
+                <Variant name="Com e sem seta">
+                  <Popover
+                    trigger={
+                      <Button variant="outlined" icon={<Info16Regular />}>
+                        Com seta
+                      </Button>
+                    }
+                    content={
+                      <div className="popoverBody">Conteúdo do popover.</div>
+                    }
+                    showArrow
+                  />
+                  <Popover
+                    trigger={<Button variant="outlined">Sem seta</Button>}
+                    content={
+                      <div className="popoverBody">Conteúdo do popover.</div>
+                    }
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="Quantity">
+                <Variant name="Tamanhos">
+                  <Quantity size="sm" value={quantity} onChange={setQuantity} />
+                  <Quantity size="lg" value={quantity} onChange={setQuantity} />
+                </Variant>
+                <Variant name="Decimal / Desabilitado">
+                  <Quantity decimal decimalPlaces={2} value={1.5} />
+                  <Quantity disabled value={1} />
+                </Variant>
+              </Section>
+
+              <Section name="Radio">
+                <Variant name="Vertical">
+                  <Radio items={radioItems} defaultValue="a" />
+                </Variant>
+                <Variant name="Horizontal / Grupo desabilitado">
+                  <Radio
+                    items={radioItems}
+                    defaultValue="b"
+                    orientation="horizontal"
+                  />
+                  <Radio items={radioItems} defaultValue="a" disabled />
+                </Variant>
+              </Section>
+
+              <Section name="Search">
+                <Variant name="Estados">
+                  <Search placeholder="Buscar reprocessamentos" />
+                  <Search placeholder="Desabilitado" disabled />
+                </Variant>
+              </Section>
+
+              <Section name="Select">
+                <Variant name="text / icon / checkbox">
+                  <Select
+                    variant="text"
+                    label="Loja"
+                    items={selectItems}
+                    placeholder="Selecionar loja"
+                    required
+                  />
+                  <Select
+                    variant="icon"
+                    label="Ação"
+                    items={selectIconItems}
+                    placeholder="Selecionar ação"
+                  />
+                  <Select
+                    variant="checkbox"
+                    multiple
+                    search
+                    label="Lojas"
+                    items={selectItems}
+                    placeholder="Selecionar lojas"
+                  />
+                </Variant>
+                <Variant name="Ajuda / Erro / Desabilitado">
+                  <Select
+                    variant="text"
+                    label="Com ajuda"
+                    helperText="Texto de ajuda"
+                    items={selectItems}
+                    placeholder="Selecione"
+                  />
+                  <Select
+                    variant="text"
+                    label="Com erro"
+                    error
+                    errorMessage="Campo obrigatório"
+                    items={selectItems}
+                    placeholder="Selecione"
+                  />
+                  <Select
+                    variant="text"
+                    label="Desabilitado"
+                    disabled
+                    items={selectItems}
+                    placeholder="Selecione"
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="Switch">
+                <Variant name="Estados">
+                  <Switch />
+                  <Switch defaultChecked />
+                  <Switch disabled />
+                  <Switch defaultChecked disabled />
+                </Variant>
+              </Section>
+
+              <Table />
+
+              <Section name="TextArea">
+                <Variant name="Estados">
+                  <TextArea
+                    label="Observação"
+                    placeholder="Digite aqui"
+                    helperText="Texto de ajuda"
+                    charCount
+                    maxLength={200}
+                  />
+                  <TextArea
+                    label="Com erro"
+                    error
+                    errorMessage="Campo obrigatório"
+                  />
+                  <TextArea
+                    label="Desabilitado"
+                    disabled
+                    value="Somente leitura"
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="TextField">
+                <Variant name="Estados">
+                  <TextField label="PDV" placeholder="Ex.: 1" required />
+                  <TextField
+                    label="Com ajuda"
+                    placeholder="Documentos"
+                    helperText="Separe por vírgula"
+                  />
+                  <TextField
+                    label="Com erro"
+                    value="abc"
+                    error
+                    errorMessage="Valor inválido"
+                  />
+                  <TextField label="Desabilitado" value="Bloqueado" disabled />
+                </Variant>
+                <Variant name="Com ícone / Senha / Tooltip">
+                  <TextField
+                    label="Com ícone"
+                    placeholder="Buscar"
+                    icon={<Star16Regular />}
+                  />
+                  <TextField label="Senha" type="password" value="segredo" />
+                  <TextField
+                    label="Com tooltip"
+                    tooltipText="Explicação do campo"
+                    placeholder="Passe o mouse no ícone"
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="Toast">
+                <Variant name="Info / Sucesso / Alerta">
+                  <ToastButtons />
+                </Variant>
+              </Section>
+
+              <Section name="ToggleButton">
+                <Variant name="simple">
+                  <ToggleButton mode="simple" label="Desmarcado" />
+                  <ToggleButton mode="simple" label="Marcado" defaultPressed />
+                  <ToggleButton
+                    mode="simple"
+                    label="Com ícone"
+                    icon={<Star16Regular />}
+                  />
+                  <ToggleButton mode="simple" label="Desabilitado" disabled />
+                </Variant>
+                <Variant name="combined">
+                  <ToggleButton
+                    mode="combined"
+                    defaultValue="lista"
+                    items={[
+                      {
+                        value: 'lista',
+                        label: 'Lista',
+                        icon: <TextBulletListLtr16Regular />,
+                      },
+                      {
+                        value: 'grade',
+                        label: 'Grade',
+                        icon: <Grid16Regular />,
+                      },
+                      { value: 'off', label: 'Desabilitado', disabled: true },
+                    ]}
+                  />
+                  <ToggleButton
+                    mode="combined"
+                    selectionType="multiple"
+                    defaultValue={['a']}
+                    items={[
+                      { value: 'a', label: 'A' },
+                      { value: 'b', label: 'B' },
+                      { value: 'c', label: 'C' },
+                    ]}
+                  />
+                </Variant>
+              </Section>
+
+              <Section name="Tooltip">
+                <Variant name="Lados">
+                  {['top', 'right', 'bottom', 'left'].map((side) => (
+                    <Tooltip key={side} text={`Tooltip ${side}`} side={side}>
+                      <Button variant="outlined">{side}</Button>
+                    </Tooltip>
+                  ))}
+                </Variant>
+              </Section>
+
+              <Section name="VerificationCode">
+                <Variant name="Padrão / Erro / Desabilitado" column>
+                  <VerificationCode length={6} defaultValue="123" />
+                  <VerificationCode
+                    length={6}
+                    defaultValue="123456"
+                    hasError
+                    errorMessage="Código inválido"
+                  />
+                  <VerificationCode length={6} disabled />
+                </Variant>
+              </Section>
+
+              <Section name="VirtualKeyboard">
+                <Variant name="fixed · default" column>
+                  <VirtualKeyboard
+                    variant="fixed"
+                    type="default"
+                    placeholder="Digite"
+                  />
+                </Variant>
+                <Variant name="fixed · numeric" column>
+                  <VirtualKeyboard
+                    variant="fixed"
+                    type="numeric"
+                    placeholder="Quantidade"
+                  />
+                </Variant>
+              </Section>
+            </main>
           </div>
         </div>
-      </header>
-
-      <BrandModal
-        isOpen={brandOpen}
-        applied={brand}
-        onClose={() => setBrandOpen(false)}
-        onApply={(next) => {
-          setBrand(cloneBrand(next));
-          setBrandOpen(false);
-        }}
-      />
-
-      <div className="layout">
-        <nav className="index" aria-label="Componentes">
-          {SECTIONS.map((name) => (
-            <a key={name} href={`#${name}`}>{name}</a>
-          ))}
-        </nav>
-
-        <main className="content">
-          <Section name="Avatar">
-            <Variant name="Ícone">
-              <Avatar size="sm" icon={<Person20Regular />} />
-              <Avatar size="lg" icon={<Person20Regular />} />
-            </Variant>
-            <Variant name="Texto">
-              <Avatar size="sm" text="FJ" />
-              <Avatar size="lg" text="FJ" />
-            </Variant>
-          </Section>
-
-          <Section name="Badge">
-            <Variant name="Sobreposto">
-              <Badge badgeValue={3}>
-                <Button variant="outlined" iconOnly icon={<Alert20Regular />} aria-label="Notificações" />
-              </Badge>
-              <Badge badgeValue={120}>
-                <Button variant="outlined" iconOnly icon={<Alert20Regular />} aria-label="Notificações" />
-              </Badge>
-              <Badge badgeValue={null}>
-                <Button variant="outlined" iconOnly icon={<Alert20Regular />} aria-label="Notificações" />
-              </Badge>
-            </Variant>
-            <Variant name="Inline">
-              <Badge badgeValue={3} />
-              <Badge badgeValue="+5" />
-              <Badge badgeValue={null} />
-              <Badge badgeValue={3} filterVariant />
-            </Variant>
-          </Section>
-
-          <Section name="Button">
-            {['filled', 'outlined', 'text'].map((variant) => (
-              <Variant key={variant} name={variant}>
-                <Button variant={variant} size="lg">Grande</Button>
-                <Button variant={variant} size="sm">Pequeno</Button>
-                <Button variant={variant} icon={<Add16Regular />}>Com ícone</Button>
-                <Button variant={variant} icon={<Add16Regular />} iconPosition="right">Ícone à direita</Button>
-                <Button variant={variant} iconOnly icon={<Add16Regular />} aria-label="Adicionar" />
-                <Button variant={variant} loading>Carregando</Button>
-                <Button variant={variant} disabled>Desabilitado</Button>
-              </Variant>
-            ))}
-            <Variant name="Com tooltip">
-              <Button tooltipText="Cria um novo reprocessamento" icon={<Add16Regular />}>Novo reprocessamento</Button>
-            </Variant>
-          </Section>
-
-          <Section name="Calendar">
-            <Variant name="single">
-              <Calendar mode="single" selected={single} onDaySelect={setSingle} defaultMonth={new Date(2026, 10, 1)} locale="pt-br" />
-            </Variant>
-            <Variant name="range">
-              <Calendar mode="range" selectedRange={range} onRangeSelect={setRange} defaultMonth={new Date(2026, 10, 1)} locale="pt-br" />
-            </Variant>
-          </Section>
-
-          <Section name="Callout">
-            {['neutral', 'brand', 'success', 'alert'].map((variant) => (
-              <Variant key={variant} name={variant} column>
-                <Callout variant={variant} title="Título do aviso" text="Texto de apoio do callout." icon={<Info16Regular />} />
-                <Callout variant={variant} text="Sem título, com botão de fechar." dismiss onDismiss={() => {}} />
-              </Variant>
-            ))}
-          </Section>
-
-          <Section name="Card">
-            <Variant name="Padrão">
-              <Card><div className="cardBody">Card padrão</div></Card>
-            </Variant>
-            <Variant name="Hoverable">
-              <Card hoverable><div className="cardBody">Passe o mouse</div></Card>
-            </Variant>
-            <Variant name="Raios">
-              {[4, 8, 16, 24].map((radius) => (
-                <Card key={radius} borderRadius={radius}><div className="cardBody">raio {radius}</div></Card>
-              ))}
-            </Variant>
-          </Section>
-
-          <Section name="Checkbox">
-            <Variant name="Estados">
-              <Checkbox label="Desmarcado" />
-              <Checkbox label="Marcado" defaultChecked />
-              <Checkbox label="Indeterminado" indeterminate />
-              <Checkbox label="Desabilitado" disabled />
-              <Checkbox label="Marcado desabilitado" defaultChecked disabled />
-            </Variant>
-          </Section>
-
-          <Section name="Chips">
-            {['neutral', 'brand', 'success', 'alert'].map((variant) => (
-              <Variant key={variant} name={variant}>
-                <Chips variant={variant}>Sem retorno</Chips>
-                <Chips variant={variant} leftIcon={<Star16Regular />}>Com ícone</Chips>
-                <Chips variant={variant} disabled>Desabilitado</Chips>
-              </Variant>
-            ))}
-          </Section>
-
-          <Section name="Container">
-            <Variant name="Padrão" column>
-              <Container>
-                <div className="containerDemo">Conteúdo dentro do Container (padding lateral responsivo)</div>
-              </Container>
-            </Variant>
-          </Section>
-
-          <Section name="DatePicker">
-            <Variant name="Estados">
-              <DatePicker label="Data inicial" required locale="pt-br" />
-              <DatePicker label="Com ajuda" helperText="Formato DD/MM/AAAA" locale="pt-br" />
-              <DatePicker label="Com erro" error="Data inválida" locale="pt-br" />
-              <DatePicker label="Desabilitado" disabled locale="pt-br" />
-            </Variant>
-          </Section>
-
-          <Overlays />
-
-          <Section name="FileUpload">
-            <Variant name="Padrão" column>
-              <FileUpload description="Arraste o arquivo ou clique para selecionar" helperText="CSV até 5 MB" accept=".csv" />
-            </Variant>
-            <Variant name="Erro" column>
-              <FileUpload description="Arraste o arquivo ou clique para selecionar" error errorMessage="Arquivo inválido" />
-            </Variant>
-            <Variant name="Desabilitado" column>
-              <FileUpload description="Arraste o arquivo ou clique para selecionar" disabled />
-            </Variant>
-          </Section>
-
-          <Section name="Filter">
-            <Variant name="single / multiple / calendar">
-              <Filter type="single" items={filterItems} buttonText="Situação" variant="outlined" />
-              <Filter type="multiple" items={filterItems} buttonText="Situações" variant="outlined" enableSearch />
-              <Filter type="calendar" buttonText="Data de criação" variant="outlined" locale="pt-br" />
-            </Variant>
-            <Variant name="Variantes de botão">
-              <Filter type="multiple" items={filterItems} buttonText="filled" variant="filled" />
-              <Filter type="multiple" items={filterItems} buttonText="text" variant="text" />
-              <Filter type="multiple" items={filterItems} buttonText="Desabilitado" disabled />
-            </Variant>
-            <Variant name="combined (drawer)">
-              <Filter mode="combined" title="Filtros" buttonText="Filtros" icon={<Filter16Regular />} appliedFilterCount={2}>
-                <div className="stack">
-                  <Checkbox label="Somente ativos" defaultChecked />
-                  <Select variant="text" label="Loja" items={selectItems} placeholder="Selecione" />
-                </div>
-              </Filter>
-            </Variant>
-          </Section>
-
-          <Section name="ListItem">
-            <Variant name="text / checkbox / icon">
-              <ul className="list">
-                <ListItem variant="text" text="Texto" subText="Subtexto" />
-                <ListItem variant="text" text="Selecionado" selected />
-                <ListItem variant="text" text="Desabilitado" disabled />
-              </ul>
-              <ul className="list">
-                <ListItem variant="checkbox" text="Marcado" checked />
-                <ListItem variant="checkbox" text="Desmarcado" />
-                <ListItem variant="checkbox" text="Desabilitado" disabled />
-              </ul>
-              <ul className="list">
-                <ListItem variant="icon" icon={<UsbPlug20Regular />} text="Com ícone" subText="Subtexto" />
-                <ListItem variant="icon" icon={<UsbPlug20Regular />} text="Expansível" defaultExpanded>
-                  <ListItem variant="text" text="Filho A" />
-                  <ListItem variant="text" text="Filho B" />
-                </ListItem>
-              </ul>
-            </Variant>
-          </Section>
-
-          <Section name="Menu">
-            <Variant name="text / icon / com busca">
-              <Menu items={menuItems}>
-                <Button variant="text" iconOnly icon={<MoreHorizontal16Regular />} aria-label="Ações" />
-              </Menu>
-              <Menu items={menuIconItems} type="icon">
-                <Button variant="outlined" icon={<MoreHorizontal16Regular />}>Com ícones</Button>
-              </Menu>
-              <Menu items={menuItems} search>
-                <Button variant="outlined">Com busca</Button>
-              </Menu>
-            </Variant>
-          </Section>
-
-          <Section name="Popover">
-            <Variant name="Com e sem seta">
-              <Popover
-                trigger={<Button variant="outlined" icon={<Info16Regular />}>Com seta</Button>}
-                content={<div className="popoverBody">Conteúdo do popover.</div>}
-                showArrow
-              />
-              <Popover
-                trigger={<Button variant="outlined">Sem seta</Button>}
-                content={<div className="popoverBody">Conteúdo do popover.</div>}
-              />
-            </Variant>
-          </Section>
-
-          <Section name="Quantity">
-            <Variant name="Tamanhos">
-              <Quantity size="sm" value={quantity} onChange={setQuantity} />
-              <Quantity size="lg" value={quantity} onChange={setQuantity} />
-            </Variant>
-            <Variant name="Decimal / Desabilitado">
-              <Quantity decimal decimalPlaces={2} value={1.5} />
-              <Quantity disabled value={1} />
-            </Variant>
-          </Section>
-
-          <Section name="Radio">
-            <Variant name="Vertical">
-              <Radio items={radioItems} defaultValue="a" />
-            </Variant>
-            <Variant name="Horizontal / Grupo desabilitado">
-              <Radio items={radioItems} defaultValue="b" orientation="horizontal" />
-              <Radio items={radioItems} defaultValue="a" disabled />
-            </Variant>
-          </Section>
-
-          <Section name="Search">
-            <Variant name="Estados">
-              <Search placeholder="Buscar reprocessamentos" />
-              <Search placeholder="Desabilitado" disabled />
-            </Variant>
-          </Section>
-
-          <Section name="Select">
-            <Variant name="text / icon / checkbox">
-              <Select variant="text" label="Loja" items={selectItems} placeholder="Selecionar loja" required />
-              <Select variant="icon" label="Ação" items={selectIconItems} placeholder="Selecionar ação" />
-              <Select variant="checkbox" multiple search label="Lojas" items={selectItems} placeholder="Selecionar lojas" />
-            </Variant>
-            <Variant name="Ajuda / Erro / Desabilitado">
-              <Select variant="text" label="Com ajuda" helperText="Texto de ajuda" items={selectItems} placeholder="Selecione" />
-              <Select variant="text" label="Com erro" error errorMessage="Campo obrigatório" items={selectItems} placeholder="Selecione" />
-              <Select variant="text" label="Desabilitado" disabled items={selectItems} placeholder="Selecione" />
-            </Variant>
-          </Section>
-
-          <Section name="Switch">
-            <Variant name="Estados">
-              <Switch />
-              <Switch defaultChecked />
-              <Switch disabled />
-              <Switch defaultChecked disabled />
-            </Variant>
-          </Section>
-
-          <Table />
-
-          <Section name="TextArea">
-            <Variant name="Estados">
-              <TextArea label="Observação" placeholder="Digite aqui" helperText="Texto de ajuda" charCount maxLength={200} />
-              <TextArea label="Com erro" error errorMessage="Campo obrigatório" />
-              <TextArea label="Desabilitado" disabled value="Somente leitura" />
-            </Variant>
-          </Section>
-
-          <Section name="TextField">
-            <Variant name="Estados">
-              <TextField label="PDV" placeholder="Ex.: 1" required />
-              <TextField label="Com ajuda" placeholder="Documentos" helperText="Separe por vírgula" />
-              <TextField label="Com erro" value="abc" error errorMessage="Valor inválido" />
-              <TextField label="Desabilitado" value="Bloqueado" disabled />
-            </Variant>
-            <Variant name="Com ícone / Senha / Tooltip">
-              <TextField label="Com ícone" placeholder="Buscar" icon={<Star16Regular />} />
-              <TextField label="Senha" type="password" value="segredo" />
-              <TextField label="Com tooltip" tooltipText="Explicação do campo" placeholder="Passe o mouse no ícone" />
-            </Variant>
-          </Section>
-
-          <Section name="Toast">
-            <Variant name="Info / Sucesso / Alerta">
-              <ToastButtons />
-            </Variant>
-          </Section>
-
-          <Section name="ToggleButton">
-            <Variant name="simple">
-              <ToggleButton mode="simple" label="Desmarcado" />
-              <ToggleButton mode="simple" label="Marcado" defaultPressed />
-              <ToggleButton mode="simple" label="Com ícone" icon={<Star16Regular />} />
-              <ToggleButton mode="simple" label="Desabilitado" disabled />
-            </Variant>
-            <Variant name="combined">
-              <ToggleButton
-                mode="combined"
-                defaultValue="lista"
-                items={[
-                  { value: 'lista', label: 'Lista', icon: <TextBulletListLtr16Regular /> },
-                  { value: 'grade', label: 'Grade', icon: <Grid16Regular /> },
-                  { value: 'off', label: 'Desabilitado', disabled: true },
-                ]}
-              />
-              <ToggleButton
-                mode="combined"
-                selectionType="multiple"
-                defaultValue={['a']}
-                items={[
-                  { value: 'a', label: 'A' },
-                  { value: 'b', label: 'B' },
-                  { value: 'c', label: 'C' },
-                ]}
-              />
-            </Variant>
-          </Section>
-
-          <Section name="Tooltip">
-            <Variant name="Lados">
-              {['top', 'right', 'bottom', 'left'].map((side) => (
-                <Tooltip key={side} text={`Tooltip ${side}`} side={side}>
-                  <Button variant="outlined">{side}</Button>
-                </Tooltip>
-              ))}
-            </Variant>
-          </Section>
-
-          <Section name="VerificationCode">
-            <Variant name="Padrão / Erro / Desabilitado" column>
-              <VerificationCode length={6} defaultValue="123" />
-              <VerificationCode length={6} defaultValue="123456" hasError errorMessage="Código inválido" />
-              <VerificationCode length={6} disabled />
-            </Variant>
-          </Section>
-
-          <Section name="VirtualKeyboard">
-            <Variant name="fixed · default" column>
-              <VirtualKeyboard variant="fixed" type="default" placeholder="Digite" />
-            </Variant>
-            <Variant name="fixed · numeric" column>
-              <VirtualKeyboard variant="fixed" type="numeric" placeholder="Quantidade" />
-            </Variant>
-          </Section>
-        </main>
       </div>
 
       <ToastContainer />

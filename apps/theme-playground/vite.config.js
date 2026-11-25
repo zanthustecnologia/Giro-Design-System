@@ -14,9 +14,15 @@ export default defineConfig({
     alias: {
       react: path.resolve(__dirname, 'node_modules/react'),
       'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
-      '@giro-ds/react': path.resolve(__dirname, '../../packages/react/src/index.ts'),
+      '@giro-ds/react': path.resolve(
+        __dirname,
+        '../../packages/react/src/index.ts'
+      ),
       '@': path.resolve(__dirname, '../../packages/react/src'),
-      '@components': path.resolve(__dirname, '../../packages/react/src/components'),
+      '@components': path.resolve(
+        __dirname,
+        '../../packages/react/src/components'
+      ),
     },
   },
 });
