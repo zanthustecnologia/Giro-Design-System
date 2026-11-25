@@ -139,6 +139,13 @@
   background-color: var(--table-row-background-hover, var(--color-neutral-high-light));
 }
 
+// react-loading-skeleton declara as próprias cores na classe do elemento;
+// sobrescreve ali para o skeleton seguir o tema.
+.tableTd :global(.react-loading-skeleton) {
+  --base-color: var(--table-skeleton-base, var(--color-neutral-high-medium));
+  --highlight-color: var(--table-skeleton-highlight, var(--color-neutral-high-light));
+}
+
 .checkboxCell {
   display: flex;
   align-items: center;

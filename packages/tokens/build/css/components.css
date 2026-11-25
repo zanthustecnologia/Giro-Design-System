@@ -451,6 +451,8 @@
   --table-cell-padding-inline: var(--space-inset-md);
   --table-cell-content-gap: var(--space-gap-xs);
   --table-row-background-hover: var(--color-surface-subtle);
+  --table-skeleton-base: var(--color-surface-sunken);
+  --table-skeleton-highlight: var(--color-surface-subtle);
   --table-sort-gap: var(--space-gap-2xs);
   --table-bulk-gap: var(--space-gap-md);
   --table-bulk-margin-bottom: var(--space-stack-lg);

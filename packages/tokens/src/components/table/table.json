@@ -21,6 +21,10 @@
     "row": {
       "backgroundHover": { "value": "{color.surface.subtle}", "type": "color" }
     },
+    "skeleton": {
+      "base":      { "value": "{color.surface.sunken}", "type": "color" },
+      "highlight": { "value": "{color.surface.subtle}", "type": "color" }
+    },
     "sort": {
       "gap": { "value": "{space.gap.2xs}", "type": "dimension" }
     },
