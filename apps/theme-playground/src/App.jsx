@@ -106,39 +106,53 @@ function readTheme() {
 /* Marca (whitelabel): o produto sobrescreve só a escala core da marca */
 /* ------------------------------------------------------------------ */
 
+const SCALES = [
+  ['primary', 'Primária'],
+  ['secondary', 'Secundária'],
+];
+
 const STEPS = [
   ['100', 'Fundo suave'],
   ['300', 'Hover / tom claro'],
   ['500', 'Principal'],
   ['700', 'Pressionado / tom escuro'],
+  ['on', 'Conteúdo (texto e ícone) sobre a cor'],
 ];
 
 const GIRO_BRAND = {
-  primary: { 100: '#CADAFF', 300: '#4F83FB', 500: '#3B45F2', 700: '#0D1874' },
-  secondary: { 100: '#EEFFD8', 300: '#D3FF9A', 500: '#8CD92A', 700: '#3C7A2C' },
+  primary: { 100: '#CADAFF', 300: '#4F83FB', 500: '#3B45F2', 700: '#0D1874', on: '#FFFFFF' },
+  secondary: { 100: '#EEFFD8', 300: '#D3FF9A', 500: '#8CD92A', 700: '#3C7A2C', on: '#111119' },
 };
 
 const PRESETS = {
   Giro: GIRO_BRAND.primary,
-  Laranja: { 100: '#FFE3CC', 300: '#FF8A3D', 500: '#F25C05', 700: '#A63B00' },
-  Verde: { 100: '#D1FAE5', 300: '#34D399', 500: '#059669', 700: '#065F46' },
-  Roxo: { 100: '#EDE9FE', 300: '#A78BFA', 500: '#7C3AED', 700: '#4C1D95' },
+  Laranja: { 100: '#FFE3CC', 300: '#FF8A3D', 500: '#F25C05', 700: '#A63B00', on: '#FFFFFF' },
+  Verde: { 100: '#D1FAE5', 300: '#34D399', 500: '#059669', 700: '#065F46', on: '#FFFFFF' },
+  Roxo: { 100: '#EDE9FE', 300: '#A78BFA', 500: '#7C3AED', 700: '#4C1D95', on: '#FFFFFF' },
+  Amarelo: { 100: '#FFF6CC', 300: '#FFD84D', 500: '#F2C200', 700: '#996F00', on: '#111119' },
 };
+
+/** Fundos de página dos dois temas (background.default). */
+const PAGE_BACKGROUND = { light: '#FFFFFF', dark: '#111119' };
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const cssVar = (scale, step) => `--color-brand-${scale}-${step}`;
 const cloneBrand = (brand) => ({ primary: { ...brand.primary }, secondary: { ...brand.secondary } });
+const allSteps = (fn) => SCALES.every(([scale]) => STEPS.every(([step]) => fn(scale, step)));
 
 function isDefaultBrand(brand) {
-  return ['primary', 'secondary'].every((scale) =>
-    STEPS.every(([step]) => brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]),
-  );
+  return allSteps((scale, step) => brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]);
 }
 
 function readBrand() {
   try {
     const stored = JSON.parse(localStorage.getItem(BRAND_KEY));
-    if (stored?.primary && stored?.secondary) return stored;
+    if (stored?.primary && stored?.secondary) {
+      return {
+        primary: { ...GIRO_BRAND.primary, ...stored.primary },
+        secondary: { ...GIRO_BRAND.secondary, ...stored.secondary },
+      };
+    }
   } catch {
     /* sem storage ou valor inválido */
   }
@@ -149,7 +163,7 @@ function readBrand() {
 function applyBrand(brand) {
   const root = document.documentElement;
   const isDefault = isDefaultBrand(brand);
-  ['primary', 'secondary'].forEach((scale) =>
+  SCALES.forEach(([scale]) =>
     STEPS.forEach(([step]) => {
       if (isDefault) root.style.removeProperty(cssVar(scale, step));
       else root.style.setProperty(cssVar(scale, step), brand[scale][step]);
@@ -161,6 +175,61 @@ function applyBrand(brand) {
   } catch {
     /* sem storage: a marca só não persiste no F5 */
   }
+}
+
+/** CSS que o produto cola no projeto, depois do import do Giro. */
+function brandCss(brand) {
+  const lines = SCALES.flatMap(([scale]) => STEPS.map(([step]) => `  ${cssVar(scale, step)}: ${brand[scale][step]};`));
+  return `/* Marca do produto — carregar depois do @giro-ds/tokens */\n:root {\n${lines.join('\n')}\n}\n`;
+}
+
+/* Contraste WCAG 2.x */
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a, b) {
+  const [x, y] = [luminance(a), luminance(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+/** Pares que a marca precisa sustentar (mínimo 4,5:1 — texto normal). */
+function contrastChecks(scale, colors) {
+  const checks = [
+    ['Botão (on sobre 500)', colors.on, colors[500]],
+    ['Hover (on sobre 300)', colors.on, colors[300]],
+    ['Pressionado (on sobre 700)', colors.on, colors[700]],
+  ];
+  if (scale === 'primary') {
+    checks.push(
+      ['Texto de marca no claro (500 sobre fundo)', colors[500], PAGE_BACKGROUND.light],
+      ['Texto de marca no escuro (300 sobre fundo)', colors[300], PAGE_BACKGROUND.dark],
+    );
+  }
+  return checks.map(([label, fg, bg]) => ({ label, fg, bg, ratio: contrast(fg, bg) }));
+}
+
+function ContrastPanel({ scale, colors }) {
+  const valid = STEPS.every(([step]) => HEX.test(colors[step]));
+  if (!valid) return null;
+
+  return (
+    <div className="contrastPanel">
+      <span className="contrastTitle">Contraste (mínimo 4,5:1)</span>
+      {contrastChecks(scale, colors).map(({ label, fg, bg, ratio }) => (
+        <div key={label} className="contrastRow">
+          <span className="contrastSample" style={{ color: fg, background: bg }}>Aa</span>
+          <span className="contrastLabel">{label}</span>
+          <span className="contrastRatio">{ratio.toFixed(2).replace('.', ',')}:1</span>
+          <Chips variant={ratio >= 4.5 ? 'success' : 'alert'}>{ratio >= 4.5 ? 'ok' : 'baixo'}</Chips>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function ColorRow({ scale, step, role, value, onChange }) {
@@ -191,6 +260,7 @@ function ColorRow({ scale, step, role, value, onChange }) {
 }
 
 function BrandModal({ isOpen, applied, onClose, onApply }) {
+  const { showToast } = useToast();
   const [draft, setDraft] = useState(() => cloneBrand(applied));
 
   useEffect(() => {
@@ -200,17 +270,29 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
   const setColor = (scale, step, value) =>
     setDraft((current) => ({ ...current, [scale]: { ...current[scale], [step]: value } }));
 
-  const allValid = ['primary', 'secondary'].every((scale) => STEPS.every(([step]) => HEX.test(draft[scale][step])));
+  const allValid = allSteps((scale, step) => HEX.test(draft[scale][step]));
+
+  const copyCss = async () => {
+    try {
+      await navigator.clipboard.writeText(brandCss(draft));
+      showToast({ title: 'CSS da marca copiado.', iconType: 'Success' });
+    } catch {
+      showToast({ title: 'Não foi possível copiar. Use o bloco "Ver CSS".', iconType: 'Alert' });
+    }
+  };
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
       title="Marca do produto"
-      customWidth="640px"
+      customWidth="720px"
       footer={
         <div className="modalFooter">
-          <Button variant="text" onClick={() => setDraft(cloneBrand(GIRO_BRAND))}>Restaurar padrão</Button>
+          <div className="modalFooterActions">
+            <Button variant="text" onClick={() => setDraft(cloneBrand(GIRO_BRAND))}>Restaurar padrão</Button>
+            <Button variant="text" disabled={!allValid} onClick={copyCss}>Copiar CSS</Button>
+          </div>
           <div className="modalFooterActions">
             <Button variant="outlined" onClick={onClose}>Cancelar</Button>
             <Button disabled={!allValid} onClick={() => onApply(draft)}>Aplicar</Button>
@@ -220,7 +302,7 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
     >
       <div className="stack">
         <p className="modalHint">
-          Simula o produto whitelabel: sobrescreve só a escala core da marca em <code>:root</code>.
+          Simula o produto whitelabel: sobrescreve só os tokens core da marca em <code>:root</code>.
           Tokens semânticos, de componente e o tema escuro acompanham sozinhos.
         </p>
 
@@ -238,10 +320,7 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
           ))}
         </div>
 
-        {[
-          ['primary', 'Primária'],
-          ['secondary', 'Secundária'],
-        ].map(([scale, title]) => (
+        {SCALES.map(([scale, title]) => (
           <fieldset key={scale} className="colorGroup">
             <legend>{title}</legend>
             {STEPS.map(([step, role]) => (
@@ -254,8 +333,16 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
                 onChange={(value) => setColor(scale, step, value)}
               />
             ))}
+            <ContrastPanel scale={scale} colors={draft[scale]} />
           </fieldset>
         ))}
+
+        {allValid && (
+          <details className="cssPreview">
+            <summary>Ver CSS</summary>
+            <pre>{brandCss(draft)}</pre>
+          </details>
+        )}
       </div>
     </Modal>
   );
