@@ -1,9 +1,14 @@
 ---
-import '@giro-ds/tokens/build/css/tokens.css';
+import '@giro-ds/tokens/build/css/giro-tokens.css';
 import '@giro-ds/react/dist/styles.css';
 import '../styles/global.css';
 import '../styles/header.css';
 import { Button } from '@giro-ds/react';
+
+import logoSvg from '../../public/giro-logo.svg?raw';
+import MobileMenu from '../components/MobileMenu';
+import ThemeToggle from '../components/ThemeToggle';
+import { FEEDBACK_URL, NAV_LINKS } from '../components/nav';
 
 interface Props {
   title?: string;
@@ -14,6 +19,12 @@ const {
   title = 'Giro Design System',
   description = 'O design system AI-Driven da Zanthus e da Neos',
 } = Astro.props;
+
+// Logo no HTML: o texto usa currentColor para acompanhar o tema.
+const logo = logoSvg
+  .replace(/\swidth="\d+"\s+height="\d+"/, '')
+  .replace(/fill="#2D2D2D"/g, 'fill="currentColor"')
+  .replace('<svg ', '<svg role="img" aria-label="Giro Design System" ');
 ---
 
 <!doctype html>
@@ -28,33 +39,56 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+    <!-- Aplica o tema antes da primeira pintura: escolha salva ou preferência do sistema. -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('giro-hub-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.dataset.theme = 'dark';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <header class="header">
-      <div class="header__inner">
-        <a href="/" class="header__logo">
-          <img src="/giro-logo.svg" alt="Giro Design System" height="28" />
-        </a>
-        <nav class="header__nav" aria-label="Links principais">
-          <a href="/blog" class="header__nav-link">Blog</a>
-          <a href="https://github.com/zanthustecnologia/Giro-Design-System" target="_blank" rel="noopener noreferrer" class="header__nav-link">GitHub</a>
-          <a href="https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7" target="_blank" rel="noopener noreferrer" class="header__nav-link">Figma</a>
-          <Button href="#" variant="filled" size="sm">Feedback</Button>
-        </nav>
-      </div>
-    </header>
+    <div class="page">
+      <header class="header">
+        <div class="header__inner">
+          <a href="/" class="header__logo" set:html={logo}></a>
 
-    <slot />
+          <div class="header__actions">
+            <nav class="header__nav" aria-label="Links principais">
+              {NAV_LINKS.map((link) =>
+                link.external ? (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" class="header__nav-link">
+                    {link.label}
+                    <span class="header__external" aria-hidden="true">↗</span>
+                    <span class="sr-only">(abre em nova aba)</span>
+                  </a>
+                ) : (
+                  <a href={link.href} class="header__nav-link">{link.label}</a>
+                ),
+              )}
+              <Button href={FEEDBACK_URL} external variant="filled" size="sm">Feedback</Button>
+            </nav>
+            <ThemeToggle client:only="react" />
+            <div class="header__mobile">
+              <MobileMenu client:only="react" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <slot />
+    </div>
 
     <script>
       const header = document.querySelector('.header');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 0) {
-          header?.classList.add('header--scrolled');
-        } else {
-          header?.classList.remove('header--scrolled');
-        }
-      }, { passive: true });
+      window.addEventListener(
+        'scroll',
+        () => header?.classList.toggle('header--scrolled', window.scrollY > 0),
+        { passive: true },
+      );
     </script>
   </body>
 </html>

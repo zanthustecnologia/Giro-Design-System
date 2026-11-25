@@ -1,160 +1,163 @@
 .section {
-  padding: calc(70px + 16px + 32px) 0 var(--spacing-80);
+  padding: calc(70px + 16px + 32px) 0 80px;
 }
 
 .container {
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 var(--spacing-32);
+  padding: 0 var(--space-container-lg);
 }
 
 .back-link {
   display: inline-block;
-  font-size: var(--font-size-14);
-  color: var(--color-neutral-low-medium);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
   text-decoration: none;
-  margin-bottom: var(--spacing-40);
+  margin-bottom: var(--space-stack-2xl);
   transition: color 0.15s ease;
 }
 
 .back-link:hover {
-  color: var(--color-brand-primary-default);
+  color: var(--color-text-brand);
 }
 
 .post-header {
-  margin-bottom: var(--spacing-48);
-  padding-bottom: var(--spacing-40);
-  border-bottom: var(--border-width-1) solid var(--color-neutral-high-medium);
+  margin-bottom: var(--space-container-2xl);
+  padding-bottom: var(--space-stack-2xl);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 .post-header__meta {
   display: flex;
   align-items: center;
-  gap: var(--spacing-12);
-  margin-bottom: var(--spacing-16);
-  font-size: var(--font-size-12);
-  color: var(--color-neutral-low-medium);
+  gap: var(--space-gap-sm);
+  margin-bottom: var(--space-stack-md);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
 }
 
 .post-header__author::before {
   content: '·';
-  margin-right: var(--spacing-12);
+  margin-right: var(--space-gap-sm);
 }
 
 .post-header__title {
-  font-size: var(--font-size-36);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  /* Antes usava --font-size-36, que não existe: o título caía para 16px. */
+  font-size: var(--font-size-heading-md);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-text-primary);
   line-height: 1.2;
-  margin-bottom: var(--spacing-12);
+  margin-bottom: var(--space-stack-sm);
 }
 
 .post-header__desc {
-  font-size: var(--font-size-16);
-  color: var(--color-neutral-low-medium);
+  font-size: var(--font-size-body-md);
+  color: var(--color-text-secondary);
   line-height: 1.6;
-  margin-bottom: var(--spacing-16);
+  margin-bottom: var(--space-stack-md);
 }
 
 .post-header__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-8);
+  gap: var(--space-gap-xs);
 }
 
 .post-header__tag {
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-medium);
-  background: var(--color-brand-primary-light);
-  color: var(--color-brand-primary-default);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-text-brand);
   padding: 2px 8px;
-  border-radius: var(--border-radius-pill);
+  border-radius: var(--radius-full);
 }
 
 /* ===== PROSE ===== */
 .prose {
-  font-size: var(--font-size-16);
+  font-size: var(--font-size-body-md);
   line-height: 1.75;
-  color: var(--color-neutral-low-default);
+  color: var(--color-text-primary);
 }
 
 .prose h2 {
-  font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
-  margin-top: var(--spacing-48);
-  margin-bottom: var(--spacing-16);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  margin-top: var(--space-container-2xl);
+  margin-bottom: var(--space-stack-md);
 }
 
 .prose h3 {
-  font-size: var(--font-size-18);
-  font-weight: var(--font-weight-bold);
-  margin-top: var(--spacing-32);
-  margin-bottom: var(--spacing-12);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  margin-top: var(--space-stack-xl);
+  margin-bottom: var(--space-stack-sm);
 }
 
 .prose p {
-  margin-bottom: var(--spacing-16);
+  margin-bottom: var(--space-stack-md);
 }
 
 .prose ul,
 .prose ol {
-  padding-left: var(--spacing-24);
-  margin-bottom: var(--spacing-16);
+  padding-left: var(--space-inset-lg);
+  margin-bottom: var(--space-stack-md);
 }
 
 .prose li {
-  margin-bottom: var(--spacing-8);
+  margin-bottom: var(--space-stack-xs);
 }
 
 .prose strong {
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
 }
 
 .prose a {
-  color: var(--color-brand-primary-default);
+  color: var(--color-text-brand);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .prose code {
   font-size: 0.875em;
-  background: var(--color-neutral-high-light);
-  border: var(--border-width-1) solid var(--color-neutral-high-medium);
-  border-radius: var(--border-radius-4);
+  background: var(--color-surface-subtle);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
   padding: 2px 6px;
 }
 
+/* Blocos de código: superfície rebaixada, legível nos dois temas. */
 .prose pre {
-  background: var(--color-neutral-low-default);
-  border-radius: var(--border-radius-8);
-  padding: var(--spacing-24);
+  background: var(--color-surface-sunken);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: var(--space-container-md);
   overflow-x: auto;
-  margin-bottom: var(--spacing-24);
+  margin-bottom: var(--space-stack-lg);
 }
 
 .prose pre code {
   background: none;
   border: none;
   padding: 0;
-  color: var(--color-neutral-high-default);
-  font-size: var(--font-size-14);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body-sm);
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--color-brand-primary-default);
-  padding-left: var(--spacing-16);
-  margin: var(--spacing-24) 0;
-  color: var(--color-neutral-low-medium);
+  border-left: 3px solid var(--color-border-brand);
+  padding-left: var(--space-inset-md);
+  margin: var(--space-stack-lg) 0;
+  color: var(--color-text-secondary);
   font-style: italic;
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 var(--spacing-16);
+    padding: 0 var(--space-container-sm);
   }
 
   .post-header__title {
-    font-size: var(--font-size-28);
+    font-size: var(--font-size-heading-sm);
   }
 }

@@ -23,4 +23,5 @@ const isExternal = href.startsWith('http');
   <h4 class="foundation-card__title">{title}</h4>
   <p class="foundation-card__description">{description}</p>
   <span class="foundation-card__link">{linkLabel} →</span>
+  {isExternal && <span class="sr-only">(abre em nova aba)</span>}
 </a>

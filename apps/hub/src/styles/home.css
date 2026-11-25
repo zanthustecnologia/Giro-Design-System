@@ -1,19 +1,19 @@
 /* ===== SECTIONS ===== */
 .section {
-  padding: calc(70px + 16px + 16px) 0 var(--spacing-48);
+  padding: calc(70px + 16px + 16px) 0 var(--space-container-2xl);
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 var(--spacing-32);
+  padding: 0 var(--space-container-lg);
 }
 
 .section__title {
-  font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
-  margin-bottom: var(--spacing-24);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-stack-lg);
 }
 
 /* ===== BENTO GRID ===== */
@@ -21,12 +21,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: 290px 290px;
-  gap: var(--spacing-16);
+  gap: var(--space-gap-md);
 }
 
 .bento-card {
-  border-radius: var(--border-radius-16);
-  border: var(--border-width-1) solid var(--color-neutral-high-medium);
+  border-radius: var(--radius-lg);
+  border: var(--border-width-default) solid var(--color-border-subtle);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -37,73 +37,90 @@
 }
 
 .bento-card:hover {
-  box-shadow: 0 8px 40px rgba(59, 69, 242, 0.1);
-  border-color: var(--color-brand-primary-light);
+  box-shadow: 0 8px 40px color-mix(in srgb, var(--color-interactive-primary-default) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-border-brand) 40%, var(--color-border-subtle));
 }
 
+/* Fundos com um toque de cor, derivados dos tokens: acompanham tema e marca. */
 .bento-card--react {
   grid-column: 1 / 3;
   grid-row: 1 / 3;
-  background: linear-gradient(145deg, #eef1ff 0%, #f5f7ff 30%, var(--color-neutral-high-default) 100%);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-surface-brand-subtle) 45%, var(--color-surface-default)) 0%,
+    color-mix(in srgb, var(--color-surface-brand-subtle) 20%, var(--color-surface-default)) 30%,
+    var(--color-surface-default) 100%
+  );
   display: grid;
   grid-template-rows: auto 1fr;
-  padding: var(--spacing-40);
-  gap: var(--spacing-32);
+  padding: var(--space-container-xl);
+  gap: var(--space-gap-xl);
 }
 
 .bento-card--flutter {
   grid-column: 3 / 4;
   grid-row: 1 / 2;
-  background: linear-gradient(145deg, #eeffd8 0%, #f5fff0 50%, var(--color-neutral-high-default) 100%);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-interactive-secondary-default) 18%, var(--color-surface-default)) 0%,
+    color-mix(in srgb, var(--color-interactive-secondary-default) 6%, var(--color-surface-default)) 50%,
+    var(--color-surface-default) 100%
+  );
 }
 
 .bento-card--figma {
   grid-column: 3 / 4;
   grid-row: 2 / 3;
-  background: linear-gradient(145deg, #f0ecff 0%, #f8f5ff 50%, var(--color-neutral-high-default) 100%);
+  /* Roxo do Figma (decorativo), misturado à superfície do tema. */
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, #8e44ad 12%, var(--color-surface-default)) 0%,
+    color-mix(in srgb, #8e44ad 5%, var(--color-surface-default)) 50%,
+    var(--color-surface-default) 100%
+  );
 }
 
 .bento-card--flutter,
 .bento-card--figma {
-  padding: var(--spacing-24);
-  gap: var(--spacing-12);
+  padding: var(--space-container-md);
+  gap: var(--space-gap-sm);
 }
 
 .bento-card__text {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--space-gap-xs);
 }
 
 .bento-card__text--bottom {
-  padding: var(--spacing-24);
+  padding: var(--space-container-md);
   padding-top: 0;
 }
 
 .bento-card__eyebrow {
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-neutral-low-medium);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .bento-card__title {
-  font-size: var(--font-size-20);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-neutral-low-default);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-primary);
   line-height: 1.3;
 }
 
 .bento-card__title strong {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-title-strong);
 }
 
 .bento-card__cta {
-  font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-brand-primary-default);
-  margin-top: var(--spacing-4);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-brand);
+  margin-top: var(--space-stack-2xs);
 }
 
 .bento-card__visual {
@@ -115,24 +132,24 @@
 
 .bento-card__visual--icons {
   flex: 1;
-  padding: var(--spacing-24);
-  padding-bottom: var(--spacing-12);
+  padding: var(--space-container-md);
+  padding-bottom: var(--space-inset-sm);
 }
 
-/* ===== MOCK BROWSER ===== */
+/* ===== MOCK BROWSER (ilustração de interface, feita com tokens) ===== */
 .mock-browser {
   width: 100%;
   max-width: 360px;
-  background: var(--color-neutral-high-default);
-  border-radius: var(--border-radius-8);
-  border: var(--border-width-1) solid var(--color-neutral-high-dark);
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.07);
+  background: var(--color-surface-default);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-default) solid var(--color-border-default);
+  box-shadow: var(--shadow-overlay);
   overflow: hidden;
 }
 
 .mock-browser__bar {
-  background: var(--color-neutral-high-light);
-  border-bottom: var(--border-width-1) solid var(--color-neutral-high-medium);
+  background: var(--color-surface-subtle);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
   padding: 10px 14px;
   display: flex;
   gap: 6px;
@@ -143,58 +160,58 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-neutral-high-dark);
+  background: var(--color-surface-pressed);
 }
 
 .mock-browser__canvas {
-  padding: var(--spacing-16);
+  padding: var(--space-inset-md);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-12);
+  gap: var(--space-gap-sm);
 }
 
 .mock-row {
   display: flex;
-  gap: var(--spacing-8);
+  gap: var(--space-gap-xs);
   align-items: center;
 }
 
 .mock-btn {
-  background: var(--color-brand-primary-default);
-  color: var(--color-neutral-high-default);
+  background: var(--color-interactive-primary-default);
+  color: var(--color-text-on-brand);
   font-size: 12px;
   font-weight: 500;
   padding: 6px 14px;
-  border-radius: var(--border-radius-pill);
-  font-family: var(--font-family-primary);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-body);
 }
 
 .mock-btn--outline {
   background: transparent;
-  color: var(--color-brand-primary-default);
-  border: 1.5px solid var(--color-brand-primary-default);
+  color: var(--color-text-brand);
+  border: 1.5px solid var(--color-border-brand);
 }
 
 .mock-input {
   height: 34px;
-  border: var(--border-width-1) solid var(--color-neutral-high-dark);
-  border-radius: var(--border-radius-8);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
 }
 
 .mock-card {
-  border: var(--border-width-1) solid var(--color-neutral-high-medium);
-  border-radius: var(--border-radius-8);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: var(--spacing-12);
+  gap: var(--space-gap-sm);
 }
 
 .mock-card__avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--color-brand-primary-light);
+  background: var(--color-surface-brand-subtle);
   flex-shrink: 0;
 }
 
@@ -207,8 +224,8 @@
 
 .mock-line {
   height: 9px;
-  background: var(--color-neutral-high-medium);
-  border-radius: var(--border-radius-4);
+  background: var(--color-surface-sunken);
+  border-radius: var(--radius-xs);
 }
 
 .mock-line--short { width: 55%; }
@@ -217,19 +234,19 @@
   font-size: 11px;
   font-weight: 500;
   padding: 3px 10px;
-  border-radius: var(--border-radius-pill);
-  font-family: var(--font-family-primary);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-body);
 }
 
-.mock-tag--blue  { background: var(--color-brand-primary-light);   color: var(--color-brand-primary-default); }
-.mock-tag--green { background: var(--color-brand-secondary-medium); color: var(--color-brand-secondary-dark); }
-.mock-tag--red   { background: #ffc7d8; color: #b4052f; }
+.mock-tag--blue  { background: var(--color-surface-brand-subtle);   color: var(--color-text-brand); }
+.mock-tag--green { background: var(--color-surface-success-subtle); color: var(--color-text-success); }
+.mock-tag--red   { background: var(--color-surface-alert-subtle);   color: var(--color-text-alert); }
 
-/* ===== FLUTTER / FIGMA DECORAÇÕES ===== */
+/* ===== FLUTTER / FIGMA DECORAÇÕES (ilustrações: cores fixas de propósito) ===== */
 .flutter-widgets {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-8);
+  gap: var(--space-gap-xs);
   height: 100%;
 }
 
@@ -242,7 +259,7 @@
 .figma-bubbles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-8);
+  gap: var(--space-gap-xs);
   height: 100%;
 }
 
@@ -256,60 +273,61 @@
 .foundations-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-12);
+  gap: var(--space-gap-sm);
 }
 
 /* ===== LINKS GRID ===== */
 .links-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-12);
+  gap: var(--space-gap-sm);
 }
 
 .link-card {
-  background: var(--color-neutral-high-default);
-  border: var(--border-width-1) solid var(--color-neutral-high-medium);
-  border-radius: var(--border-radius-16);
-  padding: var(--spacing-24) var(--spacing-28);
+  background: var(--color-surface-default);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  /* Antes usava --spacing-28, que não existe: o padding inteiro era descartado. */
+  padding: var(--space-inset-lg) var(--space-inset-xl);
   display: flex;
   align-items: center;
-  gap: var(--spacing-16);
-  color: var(--color-neutral-low-default);
+  gap: var(--space-gap-md);
+  color: var(--color-text-primary);
   text-decoration: none;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .link-card:hover {
-  border-color: var(--color-brand-primary-light);
-  box-shadow: 0 4px 24px rgba(59, 69, 242, 0.08);
+  border-color: color-mix(in srgb, var(--color-border-brand) 40%, var(--color-border-subtle));
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--color-interactive-primary-default) 10%, transparent);
 }
 
 .link-card svg {
   flex-shrink: 0;
-  color: var(--color-neutral-low-medium);
+  color: var(--color-icon-secondary);
 }
 
 .link-card div {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--space-gap-2xs);
 }
 
 .link-card strong {
-  font-size: var(--font-size-14);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
 }
 
 .link-card span {
-  font-size: var(--font-size-12);
-  color: var(--color-neutral-low-medium);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
 }
 
 /* ===== FOOTER ===== */
 .footer {
-  margin-top: var(--spacing-80);
-  border-top: var(--border-width-1) solid var(--color-neutral-high-medium);
-  padding: var(--spacing-32) 0;
+  margin-top: 80px;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  padding: var(--space-container-lg) 0;
 }
 
 .footer__inner {
@@ -319,14 +337,14 @@
 }
 
 .footer__brand {
-  font-size: var(--font-size-14);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-neutral-low-default);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
 }
 
 .footer__copy {
-  font-size: var(--font-size-12);
-  color: var(--color-neutral-low-medium);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
 }
 
 /* ===== RESPONSIVE ===== */
@@ -348,7 +366,7 @@
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 var(--spacing-16);
+    padding: 0 var(--space-container-sm);
   }
 
   .bento {
@@ -371,7 +389,7 @@
 
   .footer__inner {
     flex-direction: column;
-    gap: var(--spacing-8);
+    gap: var(--space-gap-xs);
     text-align: center;
   }
 }
