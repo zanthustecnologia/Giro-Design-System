@@ -22,11 +22,11 @@
         "type": "color"
       },
       "onBrand": {
-        "value": "{color.neutral.0}",
+        "value": "{color.brand.primary.on}",
         "type": "color"
       },
       "onSecondary": {
-        "value": "{color.neutral.900}",
+        "value": "{color.brand.secondary.on}",
         "type": "color"
       },
       "success": {

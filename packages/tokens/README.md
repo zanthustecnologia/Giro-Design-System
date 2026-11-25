@@ -92,6 +92,47 @@ const styles = {
 }
 ```
 
+## 🏷️ Marca do produto (whitelabel)
+
+O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente os tokens core de marca**; tokens semânticos, de componente e o tema escuro acompanham sozinhos.
+
+```css
+@import '@giro-ds/tokens/build/css/giro-tokens.css';
+
+/* Marca do produto — sempre depois do import do Giro */
+:root {
+  --color-brand-primary-100: #FFE3CC;
+  --color-brand-primary-300: #FF8A3D;
+  --color-brand-primary-500: #F25C05;
+  --color-brand-primary-700: #A63B00;
+  --color-brand-primary-on: #FFFFFF;
+
+  --color-brand-secondary-100: #EEFFD8;
+  --color-brand-secondary-300: #D3FF9A;
+  --color-brand-secondary-500: #8CD92A;
+  --color-brand-secondary-700: #3C7A2C;
+  --color-brand-secondary-on: #111119;
+}
+```
+
+| Token | Papel |
+| --- | --- |
+| `100` | Fundo suave de marca (callout, chip e fundos "brand") |
+| `300` | Tom claro: hover da ação; texto, ícone e borda de marca no tema escuro |
+| `500` | Cor principal: ação primária; texto, ícone e borda de marca no tema claro |
+| `700` | Tom escuro: pressionado; fundo suave de marca no tema escuro |
+| `on` | Texto e ícone sobre a cor (botão, chip, switch) |
+
+### Regras
+
+- Sobrescreva em `:root`. Os tokens semânticos e de componente são resolvidos em `:root`; sobrescrever em `body` ou num wrapper não tem efeito.
+- Sobrescreva só a lista acima. Não sobrescreva tokens semânticos (`--color-interactive-*`, `--color-text-brand` etc.) nem de componente: eles deixariam de seguir o tema escuro.
+- Os 4 tons precisam respeitar a ordem de claridade: `100` mais claro → `700` mais escuro.
+- `on` precisa de contraste mínimo de 4,5:1 sobre `300`, `500` e `700`. Para marcas claras, use um `on` escuro.
+- Os nomes legados (`--color-brand-primary-default` etc.) não fazem parte do contrato.
+
+Para escolher e validar as cores, use o playground (`pnpm --filter theme-playground dev`): o botão **Marca** aplica as cores nos dois temas, mostra o contraste e copia o CSS pronto.
+
 ## 📂 Estrutura de Arquivos
 
 ```

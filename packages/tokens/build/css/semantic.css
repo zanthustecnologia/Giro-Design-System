@@ -27,8 +27,8 @@
   --color-icon-disabled: var(--color-neutral-600);
   --color-icon-inverse: var(--color-neutral-0);
   --color-icon-brand: var(--color-brand-primary-500);
-  --color-icon-on-brand: var(--color-neutral-0);
-  --color-icon-on-secondary: var(--color-neutral-900);
+  --color-icon-on-brand: var(--color-brand-primary-on);
+  --color-icon-on-secondary: var(--color-brand-secondary-on);
   --color-icon-success: var(--color-feedback-success-700);
   --color-icon-on-success: var(--color-neutral-0);
   --color-icon-alert: var(--color-feedback-alert-700);
@@ -67,8 +67,8 @@
   --color-text-disabled: var(--color-neutral-600);
   --color-text-inverse: var(--color-neutral-0);
   --color-text-brand: var(--color-brand-primary-500);
-  --color-text-on-brand: var(--color-neutral-0);
-  --color-text-on-secondary: var(--color-neutral-900);
+  --color-text-on-brand: var(--color-brand-primary-on);
+  --color-text-on-secondary: var(--color-brand-secondary-on);
   --color-text-success: var(--color-feedback-success-700);
   --color-text-on-success: var(--color-neutral-0);
   --color-text-alert: var(--color-feedback-alert-700);

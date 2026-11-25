@@ -51,8 +51,8 @@ Conteúdo textual da interface.
 | `text.disabled` | `color.neutral.600` | Texto desativado |
 | `text.inverse` | `color.neutral.0` | Texto sobre fundo invertido |
 | `text.brand` | `color.brand.primary.500` | Texto de marca |
-| `text.onBrand` | `color.neutral.0` | Texto sobre surface de marca |
-| `text.onSecondary` | `color.neutral.900` | Texto sobre surface secundária |
+| `text.onBrand` | `color.brand.primary.on` | Texto sobre surface de marca |
+| `text.onSecondary` | `color.brand.secondary.on` | Texto sobre surface secundária |
 | `text.success` | `color.feedback.success.700` | Texto contextual positivo |
 | `text.onSuccess` | `color.neutral.0` | Texto sobre surface de sucesso |
 | `text.alert` | `color.feedback.alert.700` | Texto contextual de alerta |
@@ -71,8 +71,8 @@ Espelha a hierarquia de `text`.
 | `icon.disabled` | `color.neutral.600` | Ícone desativado |
 | `icon.inverse` | `color.neutral.0` | Ícone sobre fundo invertido |
 | `icon.brand` | `color.brand.primary.500` | Ícone de marca |
-| `icon.onBrand` | `color.neutral.0` | Ícone sobre surface de marca |
-| `icon.onSecondary` | `color.neutral.900` | Ícone sobre surface secundária |
+| `icon.onBrand` | `color.brand.primary.on` | Ícone sobre surface de marca |
+| `icon.onSecondary` | `color.brand.secondary.on` | Ícone sobre surface secundária |
 | `icon.success` | `color.feedback.success.700` | Ícone contextual positivo |
 | `icon.onSuccess` | `color.neutral.0` | Ícone sobre surface de sucesso |
 | `icon.alert` | `color.feedback.alert.700` | Ícone contextual de alerta |
@@ -148,7 +148,7 @@ Os valores do tema escuro ficam em `src/themes/dark/` e sobrescrevem apenas toke
 
 - **Ativação:** `data-theme="dark"` no elemento `<html>`. Os tokens de componente são declarados em `:root` e resolvem as referências ali, por isso o atributo precisa estar na raiz do documento.
 - **Entry point:** `giro-tokens.css` já inclui `themes/dark.css`; sem o atributo, nada muda.
-- **Ação primária:** usa os mesmos tons do tema claro (`primary.500`, hover `primary.300`, pressed `primary.700`) com conteúdo `onBrand` branco.
+- **Ação primária:** usa os mesmos tons do tema claro (`primary.500`, hover `primary.300`, pressed `primary.700`) com conteúdo `onBrand` (`brand.primary.on`, branco por padrão).
 - **Camadas neutras:** espelham a escada do tema claro com passos curtos a partir do fundo `neutral.900`: `surface.subtle`/`background.subtle` → `neutral.875`, `surface.sunken` e `border.subtle`/`border.disabled` → `neutral.850`, `surface.pressed` e `border.default` → `neutral.825`, `border.strong` → `neutral.700`. Os tons 825/850/875 existem só para o tema escuro.
 - **Scrim** não muda entre temas.
 - **Sucesso suave** usa `color.feedback.success.900` (tom exclusivo do escuro).
