@@ -2,6 +2,8 @@ import {
   Add16Regular,
   Alert20Regular,
   ArrowDownload16Regular,
+  ArrowUpload16Regular,
+  Copy16Regular,
   Delete16Regular,
   Edit16Regular,
   Filter16Regular,
@@ -9,6 +11,7 @@ import {
   Info16Regular,
   MoreHorizontal16Regular,
   Person20Regular,
+  Sparkle16Regular,
   Star16Regular,
   TextBulletListLtr16Regular,
   UsbPlug20Regular,
@@ -49,7 +52,9 @@ import {
   createTableColumnHelper,
   useToast,
 } from '@giro-ds/react';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+
+import tokensPkg from '../../../packages/tokens/package.json';
 
 /* ------------------------------------------------------------------ */
 /* Estrutura da página                                                 */
@@ -113,6 +118,9 @@ function readTheme() {
 /* Marca (whitelabel): o produto sobrescreve só a escala core da marca */
 /* ------------------------------------------------------------------ */
 
+/** Versão do contrato de marca (README do @giro-ds/tokens). Mudou a lista de tokens → nova versão. */
+const BRAND_CONTRACT_VERSION = 1;
+
 const SCALES = [
   ['primary', 'Primária'],
   ['secondary', 'Secundária'],
@@ -125,6 +133,29 @@ const STEPS = [
   ['700', 'Pressionado / tom escuro'],
   ['on', 'Conteúdo (texto e ícone) sobre a cor'],
 ];
+
+/** Família padrão do Giro (já carregada pelo index.html). */
+const GIRO_FONT = { family: 'Figtree', googleFonts: true };
+
+/** Fontes do Google Fonts com os 3 pesos usados pelo Giro (400, 500 e 700). */
+const FONT_OPTIONS = [
+  'Figtree',
+  'Inter',
+  'Roboto',
+  'Open Sans',
+  'Montserrat',
+  'Poppins',
+  'Nunito Sans',
+  'DM Sans',
+  'Work Sans',
+  'IBM Plex Sans',
+  'Source Sans 3',
+  'Manrope',
+  'Rubik',
+];
+const FONT_OTHER = '__other__';
+const FONT_WEIGHTS = '400;500;700';
+const FONT_NAME = /^[A-Za-z0-9][A-Za-z0-9 -]*$/;
 
 const GIRO_BRAND = {
   primary: {
@@ -141,6 +172,7 @@ const GIRO_BRAND = {
     700: '#3C7A2C',
     on: '#111119',
   },
+  font: GIRO_FONT,
 };
 
 const PRESETS = {
@@ -175,22 +207,36 @@ const PRESETS = {
   },
 };
 
-/** Fundos de página dos dois temas (background.default). */
+/** Fundos de página dos dois temas (background.default) e candidatos a "on". */
 const PAGE_BACKGROUND = { light: '#FFFFFF', dark: '#111119' };
+const ON_CANDIDATES = ['#FFFFFF', '#111119'];
+const MIN_CONTRAST = 4.5;
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const cssVar = (scale, step) => `--color-brand-${scale}-${step}`;
 const cloneBrand = (brand) => ({
   primary: { ...brand.primary },
   secondary: { ...brand.secondary },
+  font: { ...GIRO_FONT, ...brand.font },
 });
 const allSteps = (fn) =>
   SCALES.every(([scale]) => STEPS.every(([step]) => fn(scale, step)));
+const isValidFont = (font) => FONT_NAME.test(font?.family?.trim() ?? '');
+const isValidBrand = (brand) =>
+  Boolean(brand?.primary && brand?.secondary) &&
+  allSteps((scale, step) => HEX.test(brand[scale][step] ?? '')) &&
+  isValidFont(brand.font ?? GIRO_FONT);
+const isDefaultFont = (font) => font.family.trim() === GIRO_FONT.family;
+const fontStack = (font) => `"${font.family.trim()}", sans-serif`;
+const googleFontsUrl = (font) =>
+  `https://fonts.googleapis.com/css2?family=${font.family.trim().replace(/ /g, '+')}:wght@${FONT_WEIGHTS}&display=swap`;
 
 function isDefaultBrand(brand) {
-  return allSteps(
-    (scale, step) =>
-      brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]
+  return (
+    allSteps(
+      (scale, step) =>
+        brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]
+    ) && isDefaultFont(brand.font)
   );
 }
 
@@ -201,6 +247,7 @@ function readBrand() {
       return {
         primary: { ...GIRO_BRAND.primary, ...stored.primary },
         secondary: { ...GIRO_BRAND.secondary, ...stored.secondary },
+        font: { ...GIRO_FONT, ...stored.font },
       };
     }
   } catch {
@@ -209,8 +256,21 @@ function readBrand() {
   return cloneBrand(GIRO_BRAND);
 }
 
+/** Carrega a fonte do Google Fonts no playground (o produto faz isso pelo brand.css). */
+function loadFont(font, onError) {
+  const id = 'brand-font';
+  document.getElementById(id)?.remove();
+  if (isDefaultFont(font) || !font.googleFonts) return;
+  const link = document.createElement('link');
+  link.id = id;
+  link.rel = 'stylesheet';
+  link.href = googleFontsUrl(font);
+  link.onerror = onError;
+  document.head.appendChild(link);
+}
+
 /** Aplica no :root (o <html>) — o único lugar onde a sobrescrita funciona. */
-function applyBrand(brand) {
+function applyBrand(brand, onFontError) {
   const root = document.documentElement;
   const isDefault = isDefaultBrand(brand);
   SCALES.forEach(([scale]) =>
@@ -219,6 +279,10 @@ function applyBrand(brand) {
       else root.style.setProperty(cssVar(scale, step), brand[scale][step]);
     })
   );
+  if (isDefaultFont(brand.font))
+    root.style.removeProperty('--font-family-primary');
+  else root.style.setProperty('--font-family-primary', fontStack(brand.font));
+  loadFont(brand.font, onFontError);
   try {
     if (isDefault) localStorage.removeItem(BRAND_KEY);
     else localStorage.setItem(BRAND_KEY, JSON.stringify(brand));
@@ -227,15 +291,8 @@ function applyBrand(brand) {
   }
 }
 
-/** CSS que o produto cola no projeto, depois do import do Giro. */
-function brandCss(brand) {
-  const lines = SCALES.flatMap(([scale]) =>
-    STEPS.map(([step]) => `  ${cssVar(scale, step)}: ${brand[scale][step]};`)
-  );
-  return `/* Marca do produto — carregar depois do @giro-ds/tokens */\n:root {\n${lines.join('\n')}\n}\n`;
-}
+/* ---------- Cor: contraste WCAG 2.x ---------- */
 
-/* Contraste WCAG 2.x */
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -248,6 +305,8 @@ function contrast(a, b) {
   const [x, y] = [luminance(a), luminance(b)];
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
+
+const formatRatio = (ratio) => `${ratio.toFixed(2).replace('.', ',')}:1`;
 
 /** Pares que a marca precisa sustentar (mínimo 4,5:1 — texto normal). */
 function contrastChecks(scale, colors) {
@@ -278,6 +337,158 @@ function contrastChecks(scale, colors) {
   }));
 }
 
+/** Todos os pares reprovados da marca, com o nome da escala. */
+function failedChecks(brand) {
+  return SCALES.flatMap(([scale, title]) =>
+    contrastChecks(scale, brand[scale])
+      .filter(({ ratio }) => ratio < MIN_CONTRAST)
+      .map((check) => ({ ...check, scaleTitle: title }))
+  );
+}
+
+/* ---------- Cor: geração da escala em OKLCH ---------- */
+
+const toLinear = (c) =>
+  c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const toGamma = (c) =>
+  c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+
+function hexToOklch(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) =>
+    toLinear(parseInt(hex.slice(i, i + 2), 16) / 255)
+  );
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return { L, C: Math.hypot(A, B), H: Math.atan2(B, A) };
+}
+
+/** OKLCH → sRGB linear; devolve null se cair fora do gamut. */
+function oklchToRgb({ L, C, H }) {
+  const A = C * Math.cos(H);
+  const B = C * Math.sin(H);
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+  const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+  const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  const rgb = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+  return rgb.every((c) => c >= -0.0001 && c <= 1.0001) ? rgb : null;
+}
+
+/** Reduz o croma até a cor caber no sRGB. */
+function oklchToHex(color) {
+  let { C } = color;
+  let rgb = oklchToRgb({ ...color, C });
+  while (!rgb && C > 0) {
+    C = Math.max(0, C - 0.005);
+    rgb = oklchToRgb({ ...color, C });
+  }
+  return `#${rgb
+    .map((c) =>
+      Math.round(
+        Math.min(1, Math.max(0, toGamma(Math.min(1, Math.max(0, c))))) * 255
+      )
+    )
+    .map((n) => n.toString(16).padStart(2, '0'))
+    .join('')}`.toUpperCase();
+}
+
+/** "on" com o maior contraste sobre o 500 (a cor do botão). */
+function pickOn(colors) {
+  return ON_CANDIDATES.reduce((best, on) =>
+    contrast(on, colors[500]) > contrast(best, colors[500]) ? on : best
+  );
+}
+
+/** Gera 100/300/700 e o "on" a partir do 500, mantendo matiz e croma da marca. */
+function generateScale(base) {
+  const { L, C, H } = hexToOklch(base);
+  const colors = {
+    100: oklchToHex({ L: 0.94, C: Math.min(C * 0.35, 0.06), H }),
+    300: oklchToHex({ L: Math.min(L + 0.12, 0.92), C: C * 0.95, H }),
+    500: base.toUpperCase(),
+    700: oklchToHex({ L: Math.max(L - 0.22, 0.24), C: C * 0.85, H }),
+  };
+  return { ...colors, on: pickOn(colors) };
+}
+
+/* ---------- Arquivos ---------- */
+
+function fileHeader(brand) {
+  const failed = failedChecks(brand);
+  const lines = [
+    'Marca do produto — gerado pelo Giro Theme Playground',
+    `Contrato de marca v${BRAND_CONTRACT_VERSION} · @giro-ds/tokens ${tokensPkg.version} · ${new Date().toISOString().slice(0, 10)}`,
+    'Importe depois de @giro-ds/tokens/build/css/giro-tokens.css',
+  ];
+  if (!isDefaultFont(brand.font) && !brand.font.googleFonts) {
+    lines.push(
+      '',
+      `Fonte "${brand.font.family.trim()}": o produto carrega os arquivos (@font-face) com os pesos 400, 500 e 700.`
+    );
+  }
+  if (failed.length) {
+    lines.push(
+      '',
+      `AVISO: ${failed.length} par(es) abaixo de 4,5:1 de contraste:`
+    );
+    failed.forEach(({ scaleTitle, label, ratio }) =>
+      lines.push(`- ${scaleTitle}: ${label} — ${formatRatio(ratio)}`)
+    );
+  }
+  return `/*\n${lines.map((line) => ` * ${line}`.trimEnd()).join('\n')}\n */\n`;
+}
+
+/** CSS que o produto importa, depois do Giro. */
+function brandCss(brand) {
+  const blocks = SCALES.map(([scale]) =>
+    STEPS.map(
+      ([step]) => `  ${cssVar(scale, step)}: ${brand[scale][step]};`
+    ).join('\n')
+  );
+  const customFont = !isDefaultFont(brand.font);
+  if (customFont)
+    blocks.push(`  --font-family-primary: ${fontStack(brand.font)};`);
+  const fontImport =
+    customFont && brand.font.googleFonts
+      ? `@import url('${googleFontsUrl(brand.font)}');\n\n`
+      : '';
+  return `${fileHeader(brand)}${fontImport}:root {\n${blocks.join('\n\n')}\n}\n`;
+}
+
+/** Configuração que reabre no playground para edição. */
+function brandJson(brand) {
+  return `${JSON.stringify(
+    {
+      contract: BRAND_CONTRACT_VERSION,
+      giroTokens: tokensPkg.version,
+      generatedAt: new Date().toISOString(),
+      brand: cloneBrand(brand),
+    },
+    null,
+    2
+  )}\n`;
+}
+
+function downloadFile(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Interface ---------- */
+
 function ContrastPanel({ scale, colors }) {
   const valid = STEPS.every(([step]) => HEX.test(colors[step]));
   if (!valid) return null;
@@ -294,11 +505,9 @@ function ContrastPanel({ scale, colors }) {
             Aa
           </span>
           <span className="contrastLabel">{label}</span>
-          <span className="contrastRatio">
-            {ratio.toFixed(2).replace('.', ',')}:1
-          </span>
-          <Chips variant={ratio >= 4.5 ? 'success' : 'alert'}>
-            {ratio >= 4.5 ? 'ok' : 'baixo'}
+          <span className="contrastRatio">{formatRatio(ratio)}</span>
+          <Chips variant={ratio >= MIN_CONTRAST ? 'success' : 'alert'}>
+            {ratio >= MIN_CONTRAST ? 'ok' : 'baixo'}
           </Chips>
         </div>
       ))}
@@ -333,8 +542,106 @@ function ColorRow({ scale, step, role, value, onChange }) {
   );
 }
 
+function FontFields({ font, onChange }) {
+  const isListed = FONT_OPTIONS.includes(font.family);
+  const [other, setOther] = useState(!isListed);
+
+  useEffect(() => {
+    if (!FONT_OPTIONS.includes(font.family)) setOther(true);
+  }, [font.family]);
+
+  const valid = isValidFont(font);
+  const previewFont = valid ? fontStack(font) : undefined;
+
+  const [notFound, setNotFound] = useState(false);
+
+  // Prévia: carrega a família escolhida sem aplicar na página
+  // (com atraso, para não pedir uma fonte a cada letra digitada).
+  useEffect(() => {
+    setNotFound(false);
+    if (!valid || isDefaultFont(font) || !font.googleFonts) return undefined;
+    let link;
+    const timer = setTimeout(() => {
+      link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = googleFontsUrl(font);
+      link.onerror = () => setNotFound(true);
+      document.head.appendChild(link);
+    }, 600);
+    return () => {
+      clearTimeout(timer);
+      link?.remove();
+    };
+  }, [font, valid]);
+
+  return (
+    <fieldset className="colorGroup">
+      <legend>Tipografia</legend>
+      <div className="fontRow">
+        <Select
+          variant="text"
+          label="Família tipográfica"
+          items={[
+            ...FONT_OPTIONS.map((name) => ({ text: name, value: name })),
+            {
+              text: 'Outra (Google Fonts ou fonte própria)',
+              value: FONT_OTHER,
+            },
+          ]}
+          value={other ? FONT_OTHER : font.family}
+          onValueChange={(value) => {
+            if (value === FONT_OTHER) {
+              setOther(true);
+              return;
+            }
+            setOther(false);
+            onChange({ family: value, googleFonts: true });
+          }}
+        />
+        {other && (
+          <TextField
+            label="Nome da família"
+            placeholder="Ex.: Lexend"
+            value={font.family}
+            onChange={(value) => onChange({ ...font, family: value })}
+            error={!valid}
+            errorMessage="Use letras, números, espaços ou hífen"
+          />
+        )}
+      </div>
+      {!isDefaultFont(font) && (
+        <Checkbox
+          label="Carregar do Google Fonts (desmarque se o produto hospeda a fonte)"
+          checked={font.googleFonts}
+          onCheckedChange={(checked) =>
+            onChange({ ...font, googleFonts: checked })
+          }
+        />
+      )}
+      {notFound && (
+        <Callout
+          variant="alert"
+          text={`"${font.family.trim()}" não foi encontrada no Google Fonts com os pesos 400, 500 e 700. Confira o nome ou desmarque o Google Fonts se o produto hospeda a fonte.`}
+        />
+      )}
+      <div className="fontPreview" style={{ fontFamily: previewFont }}>
+        <span style={{ fontWeight: 700 }}>Reprocessar movimentos</span>
+        <span style={{ fontWeight: 500 }}>Loja Centro · 18/11/2026 12:59</span>
+        <span style={{ fontWeight: 400 }}>
+          Aa Bb Cc Çç Ãã 0123456789 — o rato roeu a roupa do rei de Roma.
+        </span>
+      </div>
+      <p className="modalHint">
+        Variável: <code>--font-family-primary</code>. Pesos usados pelo Giro:
+        400, 500 e 700.
+      </p>
+    </fieldset>
+  );
+}
+
 function BrandModal({ isOpen, applied, onClose, onApply }) {
   const { showToast } = useToast();
+  const fileInputRef = useRef(null);
   const [draft, setDraft] = useState(() => cloneBrand(applied));
 
   useEffect(() => {
@@ -347,7 +654,16 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
       [scale]: { ...current[scale], [step]: value },
     }));
 
-  const allValid = allSteps((scale, step) => HEX.test(draft[scale][step]));
+  const allValid = isValidBrand(draft);
+  const failed = allValid ? failedChecks(draft) : [];
+
+  const generate = (scale) => {
+    if (!HEX.test(draft[scale][500])) return;
+    setDraft((current) => ({
+      ...current,
+      [scale]: generateScale(current[scale][500]),
+    }));
+  };
 
   const copyCss = async () => {
     try {
@@ -356,6 +672,31 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
     } catch {
       showToast({
         title: 'Não foi possível copiar. Use o bloco "Ver CSS".',
+        iconType: 'Alert',
+      });
+    }
+  };
+
+  const importJson = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const brand = data?.brand ?? data;
+      if (!isValidBrand(brand)) throw new Error('formato');
+      setDraft(cloneBrand(brand));
+      const note =
+        data?.contract && data.contract !== BRAND_CONTRACT_VERSION
+          ? ` Arquivo do contrato v${data.contract}; revise antes de baixar.`
+          : '';
+      showToast({
+        title: `Marca importada de ${file.name}.${note}`,
+        iconType: note ? 'Alert' : 'Success',
+      });
+    } catch {
+      showToast({
+        title: 'Arquivo inválido: use um brand.json baixado do playground.',
         iconType: 'Alert',
       });
     }
@@ -370,17 +711,12 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
       customHeight="min(85vh, 880px)"
       footer={
         <div className="modalFooter">
-          <div className="modalFooterActions">
-            <Button
-              variant="text"
-              onClick={() => setDraft(cloneBrand(GIRO_BRAND))}
-            >
-              Restaurar padrão
-            </Button>
-            <Button variant="text" disabled={!allValid} onClick={copyCss}>
-              Copiar CSS
-            </Button>
-          </div>
+          <Button
+            variant="text"
+            onClick={() => setDraft(cloneBrand(GIRO_BRAND))}
+          >
+            Restaurar padrão
+          </Button>
           <div className="modalFooterActions">
             <Button variant="outlined" onClick={onClose}>
               Cancelar
@@ -394,9 +730,8 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
     >
       <div className="stack">
         <p className="modalHint">
-          Simula o produto whitelabel: sobrescreve só os tokens core da marca em{' '}
-          <code>:root</code>. Tokens semânticos, de componente e o tema escuro
-          acompanham sozinhos.
+          Configure a marca, confira nos dois temas e baixe o arquivo. O produto
+          só importa o <code>brand.css</code> depois do Giro.
         </p>
 
         <div className="presetRow">
@@ -413,11 +748,38 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
               {name}
             </Button>
           ))}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            hidden
+            onChange={importJson}
+          />
+          <Button
+            size="sm"
+            variant="text"
+            icon={<ArrowUpload16Regular />}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            Importar brand.json
+          </Button>
         </div>
 
         {SCALES.map(([scale, title]) => (
           <fieldset key={scale} className="colorGroup">
             <legend>{title}</legend>
+            <div className="colorGroupActions">
+              <span>Informe o 500 e gere o resto da escala:</span>
+              <Button
+                size="sm"
+                variant="outlined"
+                icon={<Sparkle16Regular />}
+                disabled={!HEX.test(draft[scale][500])}
+                onClick={() => generate(scale)}
+              >
+                Gerar a partir do 500
+              </Button>
+            </div>
             {STEPS.map(([step, role]) => (
               <ColorRow
                 key={step}
@@ -432,12 +794,60 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
           </fieldset>
         ))}
 
-        {allValid && (
-          <details className="cssPreview">
-            <summary>Ver CSS</summary>
-            <pre>{brandCss(draft)}</pre>
-          </details>
-        )}
+        <FontFields
+          font={draft.font}
+          onChange={(font) => setDraft((current) => ({ ...current, font }))}
+        />
+
+        <fieldset className="colorGroup">
+          <legend>Exportar</legend>
+          {failed.length > 0 && (
+            <Callout
+              variant="alert"
+              title={`${failed.length} par(es) abaixo de 4,5:1`}
+              text="Você pode baixar mesmo assim; o aviso vai como comentário no topo do arquivo."
+            />
+          )}
+          <div className="exportActions">
+            <Button
+              icon={<ArrowDownload16Regular />}
+              disabled={!allValid}
+              onClick={() =>
+                downloadFile('brand.css', brandCss(draft), 'text/css')
+              }
+            >
+              Baixar brand.css
+            </Button>
+            <Button
+              variant="outlined"
+              icon={<ArrowDownload16Regular />}
+              disabled={!allValid}
+              onClick={() =>
+                downloadFile('brand.json', brandJson(draft), 'application/json')
+              }
+            >
+              Baixar brand.json
+            </Button>
+            <Button
+              variant="text"
+              icon={<Copy16Regular />}
+              disabled={!allValid}
+              onClick={copyCss}
+            >
+              Copiar CSS
+            </Button>
+          </div>
+          <p className="modalHint">
+            <code>brand.css</code> vai para o produto. <code>brand.json</code>{' '}
+            guarda a configuração para reabrir aqui e ajustar depois.
+          </p>
+          {allValid && (
+            <details className="cssPreview">
+              <summary>Ver CSS</summary>
+              <pre>{brandCss(draft)}</pre>
+            </details>
+          )}
+        </fieldset>
       </div>
     </Modal>
   );

@@ -9,6 +9,13 @@ html {
   scroll-padding-top: 117px;
 }
 
+/* Barras do próprio app (página e menu lateral) no mesmo padrão dos componentes do Giro. */
+html,
+.index {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
 html,
 body,
 #root {
@@ -299,6 +306,37 @@ body {
 .colorInfo code {
   color: var(--color-text-primary);
   overflow-wrap: anywhere;
+}
+
+.fontRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.fontPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+  font-size: 16px;
+}
+
+.colorGroupActions,
+.exportActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.colorGroupActions {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-text-secondary);
 }
 
 .contrastPanel {
