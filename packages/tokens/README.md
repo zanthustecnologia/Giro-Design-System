@@ -94,7 +94,9 @@ const styles = {
 
 ## 🏷️ Marca do produto (whitelabel)
 
-O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente os tokens core de marca**; tokens semânticos, de componente e o tema escuro acompanham sozinhos.
+O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente os tokens core de marca** (cores e família tipográfica); tokens semânticos, de componente e o tema escuro acompanham sozinhos.
+
+**Versão do contrato: 1** (cores e família tipográfica). Quando a lista de tokens abaixo mudar, a versão sobe e os arquivos de marca precisam ser gerados de novo.
 
 ```css
 @import '@giro-ds/tokens/build/css/giro-tokens.css';
@@ -112,6 +114,8 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
   --color-brand-secondary-500: #8CD92A;
   --color-brand-secondary-700: #3C7A2C;
   --color-brand-secondary-on: #111119;
+
+  --font-family-primary: "Inter", sans-serif; /* opcional */
 }
 ```
 
@@ -122,6 +126,7 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
 | `500` | Cor principal: ação primária; texto, ícone e borda de marca no tema claro |
 | `700` | Tom escuro: pressionado; fundo suave de marca no tema escuro |
 | `on` | Texto e ícone sobre a cor (botão, chip, switch) |
+| `--font-family-primary` | Família tipográfica de todos os componentes (opcional; padrão Figtree) |
 
 ### Regras
 
@@ -129,9 +134,24 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
 - Sobrescreva só a lista acima. Não sobrescreva tokens semânticos (`--color-interactive-*`, `--color-text-brand` etc.) nem de componente: eles deixariam de seguir o tema escuro.
 - Os 4 tons precisam respeitar a ordem de claridade: `100` mais claro → `700` mais escuro.
 - `on` precisa de contraste mínimo de 4,5:1 sobre `300`, `500` e `700`. Para marcas claras, use um `on` escuro.
-- Os nomes legados (`--color-brand-primary-default` etc.) não fazem parte do contrato.
+- Os nomes legados de cor (`--color-brand-primary-default` etc.) não fazem parte do contrato.
+- A fonte precisa ter os pesos 400, 500 e 700, e o produto é responsável por carregá-la (Google Fonts ou `@font-face` próprio).
 
-Para escolher e validar as cores, use o playground (`pnpm --filter theme-playground dev`): o botão **Marca** aplica as cores nos dois temas, mostra o contraste e copia o CSS pronto.
+### Gerar o arquivo da marca
+
+Use o playground (`pnpm --filter theme-playground dev`), botão **Marca**:
+
+1. Informe a cor principal (`500`) de cada escala e clique em **Gerar a partir do 500**; ajuste os tons se precisar.
+2. Se quiser, escolha a família tipográfica (lista do Google Fonts ou nome livre; desmarque o Google Fonts se o produto hospeda a fonte).
+3. Confira os componentes nos temas claro e escuro e o painel de contraste.
+4. Baixe os arquivos:
+   - `brand.css`: vai para o produto, importado logo depois do Giro. O cabeçalho traz a versão do contrato, a versão do `@giro-ds/tokens` e, se houver, os avisos de contraste. Com fonte do Google Fonts, o próprio arquivo já faz o `@import` dela.
+   - `brand.json`: guarda a configuração. Use **Importar brand.json** para reabrir a marca e ajustar depois.
+
+```css
+@import '@giro-ds/tokens/build/css/giro-tokens.css';
+@import './brand.css';
+```
 
 ## 📂 Estrutura de Arquivos
 
