@@ -1,235 +1,870 @@
-import { Add16Regular, Checkmark16Regular } from '@fluentui/react-icons';
-import { Button } from '@giro-ds/react';
-import React, { useEffect, useState } from 'react';
+import {
+  Add16Regular,
+  Alert20Regular,
+  ArrowDownload16Regular,
+  Delete16Regular,
+  Edit16Regular,
+  Filter16Regular,
+  Grid16Regular,
+  Info16Regular,
+  MoreHorizontal16Regular,
+  Person20Regular,
+  Star16Regular,
+  TextBulletListLtr16Regular,
+  UsbPlug20Regular,
+} from '@fluentui/react-icons';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Calendar,
+  Callout,
+  Card,
+  Checkbox,
+  Chips,
+  Container,
+  DatePicker,
+  Dialog,
+  Drawer,
+  FileUpload,
+  Filter,
+  ListItem,
+  Menu,
+  Modal,
+  Popover,
+  Quantity,
+  Radio,
+  Search,
+  Select,
+  Switch,
+  TableV2,
+  TextArea,
+  TextField,
+  ToastContainer,
+  ToastProvider,
+  ToggleButton,
+  Tooltip,
+  VerificationCode,
+  VirtualKeyboard,
+  createTableColumnHelper,
+  useToast,
+} from '@giro-ds/react';
+import React, { useEffect, useMemo, useState } from 'react';
 
-const INITIAL_BRAND = {
-  primary100: '#CADAFF',
-  primary300: '#4F83FB',
-  primary500: '#3B45F2',
-  primary700: '#0D1874',
-  secondary100: '#EEFFD8',
-  secondary300: '#D3FF9A',
-  secondary500: '#8CD92A',
-  secondary700: '#3C7A2C',
-};
+/* ------------------------------------------------------------------ */
+/* Estrutura da página                                                 */
+/* ------------------------------------------------------------------ */
 
-function App() {
-  const [theme, setTheme] = useState('light');
-  const [brandEnabled, setBrandEnabled] = useState(false);
-  const [brandName, setBrandName] = useState('pay');
-  const [brand, setBrand] = useState({
-    ...INITIAL_BRAND,
-    primary300: '#FF8A3D',
-    primary500: '#F25C05',
-    primary700: '#A63B00',
-    secondary300: '#FFE580',
-    secondary500: '#F2C200',
-    secondary700: '#996F00',
-  });
+class SectionBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
 
-  useEffect(() => {
-    const root = document.documentElement;
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
 
-    root.setAttribute('data-theme', theme);
-
-    if (brandEnabled) {
-      root.setAttribute('data-brand', brandName);
-      root.style.setProperty('--color-brand-primary-100', brand.primary100);
-      root.style.setProperty('--color-brand-primary-300', brand.primary300);
-      root.style.setProperty('--color-brand-primary-500', brand.primary500);
-      root.style.setProperty('--color-brand-primary-700', brand.primary700);
-      root.style.setProperty('--color-brand-secondary-100', brand.secondary100);
-      root.style.setProperty('--color-brand-secondary-300', brand.secondary300);
-      root.style.setProperty('--color-brand-secondary-500', brand.secondary500);
-      root.style.setProperty('--color-brand-secondary-700', brand.secondary700);
-      return;
+  render() {
+    if (this.state.error) {
+      return <pre className="sectionError">Erro ao renderizar: {String(this.state.error.message || this.state.error)}</pre>;
     }
-
-    root.removeAttribute('data-brand');
-    root.style.removeProperty('--color-brand-primary-100');
-    root.style.removeProperty('--color-brand-primary-300');
-    root.style.removeProperty('--color-brand-primary-500');
-    root.style.removeProperty('--color-brand-primary-700');
-    root.style.removeProperty('--color-brand-secondary-100');
-    root.style.removeProperty('--color-brand-secondary-300');
-    root.style.removeProperty('--color-brand-secondary-500');
-    root.style.removeProperty('--color-brand-secondary-700');
-  }, [brand, brandEnabled, brandName, theme]);
-
-  return (
-    <div className="playgroundShell" data-theme={theme} data-brand={brandEnabled ? brandName : undefined}>
-      <aside className="controlPanel">
-        <div>
-          <p className="eyebrow">Theme Lab</p>
-          <h1>Teste claro, escuro e marca</h1>
-          <p className="lede">
-            App temporario para validar a cascata <strong>core → semantic → component</strong>
-            {' '}com alternancia de tema e sobrescrita de marca em runtime.
-          </p>
-        </div>
-
-        <section className="controlGroup">
-          <span className="controlLabel">Tema</span>
-          <div className="segmentedControl">
-            <button type="button" className={theme === 'light' ? 'isActive' : ''} onClick={() => setTheme('light')}>
-              Light
-            </button>
-            <button type="button" className={theme === 'dark' ? 'isActive' : ''} onClick={() => setTheme('dark')}>
-              Dark
-            </button>
-          </div>
-        </section>
-
-        <section className="controlGroup">
-          <label className="toggleRow">
-            <input type="checkbox" checked={brandEnabled} onChange={(event) => setBrandEnabled(event.target.checked)} />
-            <span>Ativar sobrescrita de marca no app consumidor</span>
-          </label>
-          <label className="fieldLabel">
-            Nome do brand selector
-            <input value={brandName} onChange={(event) => setBrandName(event.target.value || 'brand')} />
-          </label>
-        </section>
-
-        <section className="controlGroup">
-          <div className="controlGroupHeader">
-            <span className="controlLabel">Brand override</span>
-            <p className="controlHint">
-              Este bloco simula a sobrescrita que o produto consumidor faria nos tokens core da marca.
-              Ele nao muda o contrato do componente; muda apenas a base que os tokens semanticos leem.
-            </p>
-          </div>
-
-          <div className="impactCard">
-            <span className="impactTitle">O que vai ser modificado</span>
-            <ul className="impactList">
-              <li>color.brand.primary.100, 300, 500, 700</li>
-              <li>color.brand.secondary.100, 300, 500, 700</li>
-            </ul>
-            <span className="impactTitle">Exemplos que reagem a isso</span>
-            <ul className="impactList">
-              <li>color.text.brand</li>
-              <li>color.interactive.primary.default, hover e pressed</li>
-              <li>color.focus.ring.default</li>
-            </ul>
-          </div>
-
-          <div className="brandSections">
-            <BrandTokenGroup
-              title="Primary brand scale"
-              basePath="color.brand.primary"
-              fields={[
-                ['primary100', '100'],
-                ['primary300', '300'],
-                ['primary500', '500'],
-                ['primary700', '700'],
-              ]}
-              brand={brand}
-              setBrand={setBrand}
-            />
-
-            <BrandTokenGroup
-              title="Secondary brand scale"
-              basePath="color.brand.secondary"
-              fields={[
-                ['secondary100', '100'],
-                ['secondary300', '300'],
-                ['secondary500', '500'],
-                ['secondary700', '700'],
-              ]}
-              brand={brand}
-              setBrand={setBrand}
-            />
-          </div>
-        </section>
-      </aside>
-
-      <main className="previewPanel">
-        <section className="surfaceCard heroCard">
-          <div>
-            <p className="eyebrow">Runtime snapshot</p>
-            <h2>Estado atual</h2>
-          </div>
-          <div className="tokenChips">
-            <span>theme.{theme}</span>
-            <span>{brandEnabled ? `brand.${brandName}` : 'brand.giro'}</span>
-            <span>surface.default</span>
-          </div>
-        </section>
-
-        <section className="surfaceCard">
-          <div className="sectionHeader">
-            <div>
-              <p className="eyebrow">Buttons</p>
-              <h2>Contrato do componente</h2>
-            </div>
-          </div>
-          <div className="buttonGrid">
-            <Button variant="filled" size="lg">Filled</Button>
-            <Button variant="outlined" size="lg">Outlined</Button>
-            <Button variant="text" size="lg">Text</Button>
-            <Button variant="filled" size="sm" icon={<Add16Regular />}>Small</Button>
-            <Button variant="outlined" size="sm" icon={<Checkmark16Regular />}>Confirm</Button>
-            <Button variant="text" size="sm" icon={<Add16Regular />}>Action</Button>
-            <Button variant="filled" size="lg" disabled>Disabled</Button>
-            <Button variant="outlined" size="lg" loading>Loading</Button>
-            <Button variant="text" size="lg" iconOnly ariaLabel="Adicionar" icon={<Add16Regular />} />
-          </div>
-        </section>
-
-        <section className="surfaceCard">
-          <div className="sectionHeader">
-            <div>
-              <p className="eyebrow">Semantic colors</p>
-              <h2>Leitura visual da cascata</h2>
-            </div>
-          </div>
-          <div className="swatchGrid">
-            <Swatch name="background.default" style={{ background: 'var(--color-background-default)', color: 'var(--color-text-primary)' }} />
-            <Swatch name="surface.default" style={{ background: 'var(--color-surface-default)', color: 'var(--color-text-primary)' }} />
-            <Swatch name="surface.subtle" style={{ background: 'var(--color-surface-subtle)', color: 'var(--color-text-primary)' }} />
-            <Swatch name="text.brand" style={{ background: 'var(--color-surface-subtle)', color: 'var(--color-text-brand)' }} />
-            <Swatch name="interactive.primary" style={{ background: 'var(--color-interactive-primary-default)', color: 'var(--color-text-on-brand)' }} />
-            <Swatch name="focus.ring" style={{ background: 'var(--color-surface-default)', color: 'var(--color-focus-ring-default)', border: '2px solid var(--color-focus-ring-default)' }} />
-          </div>
-        </section>
-      </main>
-    </div>
-  );
+    return this.props.children;
+  }
 }
 
-function Swatch({ name, style }) {
+function Section({ name, children }) {
   return (
-    <div className="swatch" style={style}>
-      <span>{name}</span>
-    </div>
-  );
-}
-
-function BrandTokenGroup({ title, basePath, fields, brand, setBrand }) {
-  return (
-    <section className="brandTokenGroup">
-      <div className="brandTokenGroupHeader">
-        <span className="impactTitle">{title}</span>
-        <span className="groupPath">{basePath}.*</span>
-      </div>
-
-      <div className="fieldGrid">
-        {fields.map(([token, step]) => (
-          <label key={token} className="fieldLabel fieldLabelColor">
-            <span className="fieldTokenPath">{basePath}.{step}</span>
-            <input
-              type="color"
-              value={brand[token]}
-              onChange={(event) => {
-                setBrand((current) => ({ ...current, [token]: event.target.value }));
-              }}
-            />
-          </label>
-        ))}
-      </div>
+    <section className="component" id={name}>
+      <h2 className="componentName">{name}</h2>
+      <SectionBoundary>{children}</SectionBoundary>
     </section>
   );
 }
 
-export default App;
+function Variant({ name, children, column = false }) {
+  return (
+    <div className="variant">
+      <h3 className="variantName">{name}</h3>
+      <div className={column ? 'variantBody isColumn' : 'variantBody'}>{children}</div>
+    </div>
+  );
+}
+
+const THEME_KEY = 'giro-playground-theme';
+const BRAND_KEY = 'giro-playground-brand';
+
+function readTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Marca (whitelabel): o produto sobrescreve só a escala core da marca */
+/* ------------------------------------------------------------------ */
+
+const STEPS = [
+  ['100', 'Fundo suave'],
+  ['300', 'Hover / tom claro'],
+  ['500', 'Principal'],
+  ['700', 'Pressionado / tom escuro'],
+];
+
+const GIRO_BRAND = {
+  primary: { 100: '#CADAFF', 300: '#4F83FB', 500: '#3B45F2', 700: '#0D1874' },
+  secondary: { 100: '#EEFFD8', 300: '#D3FF9A', 500: '#8CD92A', 700: '#3C7A2C' },
+};
+
+const PRESETS = {
+  Giro: GIRO_BRAND.primary,
+  Laranja: { 100: '#FFE3CC', 300: '#FF8A3D', 500: '#F25C05', 700: '#A63B00' },
+  Verde: { 100: '#D1FAE5', 300: '#34D399', 500: '#059669', 700: '#065F46' },
+  Roxo: { 100: '#EDE9FE', 300: '#A78BFA', 500: '#7C3AED', 700: '#4C1D95' },
+};
+
+const HEX = /^#[0-9a-f]{6}$/i;
+const cssVar = (scale, step) => `--color-brand-${scale}-${step}`;
+const cloneBrand = (brand) => ({ primary: { ...brand.primary }, secondary: { ...brand.secondary } });
+
+function isDefaultBrand(brand) {
+  return ['primary', 'secondary'].every((scale) =>
+    STEPS.every(([step]) => brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]),
+  );
+}
+
+function readBrand() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(BRAND_KEY));
+    if (stored?.primary && stored?.secondary) return stored;
+  } catch {
+    /* sem storage ou valor inválido */
+  }
+  return cloneBrand(GIRO_BRAND);
+}
+
+/** Aplica no :root (o <html>) — o único lugar onde a sobrescrita funciona. */
+function applyBrand(brand) {
+  const root = document.documentElement;
+  const isDefault = isDefaultBrand(brand);
+  ['primary', 'secondary'].forEach((scale) =>
+    STEPS.forEach(([step]) => {
+      if (isDefault) root.style.removeProperty(cssVar(scale, step));
+      else root.style.setProperty(cssVar(scale, step), brand[scale][step]);
+    }),
+  );
+  try {
+    if (isDefault) localStorage.removeItem(BRAND_KEY);
+    else localStorage.setItem(BRAND_KEY, JSON.stringify(brand));
+  } catch {
+    /* sem storage: a marca só não persiste no F5 */
+  }
+}
+
+function ColorRow({ scale, step, role, value, onChange }) {
+  const valid = HEX.test(value);
+  return (
+    <div className="colorRow">
+      <input
+        type="color"
+        className="colorSwatch"
+        aria-label={`${scale} ${step}`}
+        value={valid ? value.toLowerCase() : '#000000'}
+        onChange={(event) => onChange(event.target.value.toUpperCase())}
+      />
+      <div className="colorInfo">
+        <code>{cssVar(scale, step)}</code>
+        <span>{role}</span>
+      </div>
+      <TextField
+        aria-label={`Hex ${scale} ${step}`}
+        value={value}
+        onChange={(next) => onChange(next.trim())}
+        error={!valid}
+        errorMessage="Use #RRGGBB"
+        maxLength={7}
+      />
+    </div>
+  );
+}
+
+function BrandModal({ isOpen, applied, onClose, onApply }) {
+  const [draft, setDraft] = useState(() => cloneBrand(applied));
+
+  useEffect(() => {
+    if (isOpen) setDraft(cloneBrand(applied));
+  }, [isOpen, applied]);
+
+  const setColor = (scale, step, value) =>
+    setDraft((current) => ({ ...current, [scale]: { ...current[scale], [step]: value } }));
+
+  const allValid = ['primary', 'secondary'].every((scale) => STEPS.every(([step]) => HEX.test(draft[scale][step])));
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Marca do produto"
+      customWidth="640px"
+      footer={
+        <div className="modalFooter">
+          <Button variant="text" onClick={() => setDraft(cloneBrand(GIRO_BRAND))}>Restaurar padrão</Button>
+          <div className="modalFooterActions">
+            <Button variant="outlined" onClick={onClose}>Cancelar</Button>
+            <Button disabled={!allValid} onClick={() => onApply(draft)}>Aplicar</Button>
+          </div>
+        </div>
+      }
+    >
+      <div className="stack">
+        <p className="modalHint">
+          Simula o produto whitelabel: sobrescreve só a escala core da marca em <code>:root</code>.
+          Tokens semânticos, de componente e o tema escuro acompanham sozinhos.
+        </p>
+
+        <div className="presetRow">
+          <span>Predefinições da primária:</span>
+          {Object.entries(PRESETS).map(([name, scale]) => (
+            <Button
+              key={name}
+              size="sm"
+              variant="outlined"
+              onClick={() => setDraft((current) => ({ ...current, primary: { ...scale } }))}
+            >
+              {name}
+            </Button>
+          ))}
+        </div>
+
+        {[
+          ['primary', 'Primária'],
+          ['secondary', 'Secundária'],
+        ].map(([scale, title]) => (
+          <fieldset key={scale} className="colorGroup">
+            <legend>{title}</legend>
+            {STEPS.map(([step, role]) => (
+              <ColorRow
+                key={step}
+                scale={scale}
+                step={step}
+                role={role}
+                value={draft[scale][step]}
+                onChange={(value) => setColor(scale, step, value)}
+              />
+            ))}
+          </fieldset>
+        ))}
+      </div>
+    </Modal>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Dados de exemplo                                                    */
+/* ------------------------------------------------------------------ */
+
+const selectItems = [
+  { text: 'Loja Centro', value: 'centro' },
+  { text: 'Loja Norte', value: 'norte' },
+  { text: 'Loja Sul', value: 'sul' },
+];
+
+const selectIconItems = [
+  { text: 'Favoritos', value: 'fav', icon: <Star16Regular /> },
+  { text: 'Editar', value: 'edit', icon: <Edit16Regular /> },
+  { text: 'Excluir', value: 'del', icon: <Delete16Regular /> },
+];
+
+const filterItems = [
+  { id: 'ativo', text: 'Ativo' },
+  { id: 'pendente', text: 'Pendente', subText: 'Aguardando retorno' },
+  { id: 'cancelado', text: 'Cancelado' },
+  { id: 'bloqueado', text: 'Bloqueado', disabled: true },
+];
+
+const menuItems = [
+  { id: '1', text: 'Ver detalhes', value: '1' },
+  { id: '2', text: 'Editar', subText: 'Altera os dados', value: '2' },
+  { id: '3', text: 'Desativado', value: '3', disabled: true },
+];
+
+const menuIconItems = [
+  { id: '1', text: 'Exportar', icon: <ArrowDownload16Regular />, value: '1' },
+  { id: '2', text: 'Editar', icon: <Edit16Regular />, value: '2' },
+  { id: '3', text: 'Excluir', icon: <Delete16Regular />, value: '3' },
+];
+
+const radioItems = [
+  { value: 'a', label: 'Opção A' },
+  { value: 'b', label: 'Opção B' },
+  { value: 'c', label: 'Desabilitada', disabled: true },
+];
+
+const statusVariant = { 'Sem retorno': 'neutral', Processado: 'success', Cancelado: 'alert', 'Em andamento': 'brand' };
+
+const tableData = [
+  { id: 1, criacao: '18/11/2026 12:59', loja: 'Loja Centro', tipo: 'Movimento', situacao: 'Sem retorno' },
+  { id: 2, criacao: '18/11/2026 12:55', loja: 'Loja Norte', tipo: 'Vendas', situacao: 'Processado' },
+  { id: 3, criacao: '17/11/2026 15:06', loja: 'Loja Sul', tipo: 'Movimento', situacao: 'Cancelado' },
+  { id: 4, criacao: '16/11/2026 12:09', loja: 'Loja Centro', tipo: 'Estoque', situacao: 'Em andamento' },
+];
+
+const col = createTableColumnHelper();
+const tableColumns = [
+  col.accessor('criacao', { header: 'Criação', cell: (info) => info.getValue() }),
+  col.accessor('loja', { header: 'Loja', cell: (info) => info.getValue() }),
+  col.accessor('tipo', { header: 'Tipo de movimento', cell: (info) => info.getValue() }),
+  col.accessor('situacao', {
+    header: 'Situação',
+    cell: (info) => <Chips variant={statusVariant[info.getValue()]}>{info.getValue()}</Chips>,
+  }),
+];
+
+/* ------------------------------------------------------------------ */
+/* Componentes com estado                                              */
+/* ------------------------------------------------------------------ */
+
+function ToastButtons() {
+  const { showToast } = useToast();
+  return (
+    <>
+      <Button variant="outlined" onClick={() => showToast({ title: 'Mensagem informativa.', iconType: 'Info', automaticClose: false })}>
+        Info
+      </Button>
+      <Button variant="outlined" onClick={() => showToast({ title: 'Arquivo exportado com sucesso.', iconType: 'Success', automaticClose: false })}>
+        Sucesso
+      </Button>
+      <Button variant="outlined" onClick={() => showToast({ title: 'Não foi possível salvar.', iconType: 'Alert', automaticClose: false })}>
+        Alerta
+      </Button>
+    </>
+  );
+}
+
+function Overlays() {
+  const [dialog, setDialog] = useState(false);
+  const [modal, setModal] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+
+  return (
+    <>
+      <Section name="Dialog">
+        <Variant name="Padrão">
+          <Button onClick={() => setDialog(true)}>Abrir dialog</Button>
+          <Dialog
+            show={dialog}
+            title="Cancelar reprocessamento?"
+            bodyContent="Essa ação não pode ser desfeita."
+            textPrimaryAction="Cancelar reprocessamento"
+            textSecondaryAction="Voltar"
+            onPrimaryAction={() => setDialog(false)}
+            onSecondaryAction={() => setDialog(false)}
+          />
+        </Variant>
+      </Section>
+
+      <Section name="Modal">
+        <Variant name="Com rodapé">
+          <Button onClick={() => setModal(true)}>Abrir modal</Button>
+          <Modal
+            isOpen={modal}
+            onClose={() => setModal(false)}
+            title="Importar CSV"
+            footer={
+              <>
+                <Button variant="outlined" onClick={() => setModal(false)}>Cancelar</Button>
+                <Button onClick={() => setModal(false)}>Importar</Button>
+              </>
+            }
+          >
+            <div className="stack">
+              <TextField label="Nome do arquivo" placeholder="movimentos.csv" />
+              <FileUpload description="Arraste o arquivo ou clique para selecionar" accept=".csv" />
+            </div>
+          </Modal>
+        </Variant>
+      </Section>
+
+      <Section name="Drawer">
+        <Variant name="Com rodapé">
+          <Button onClick={() => setDrawer(true)}>Abrir drawer</Button>
+          <Drawer
+            isOpen={drawer}
+            onClose={() => setDrawer(false)}
+            title="Detalhes do reprocessamento"
+            footer={<Button onClick={() => setDrawer(false)}>Fechar</Button>}
+          >
+            <div className="stack">
+              <TextField label="Loja" value="Loja Centro" readOnly />
+              <Select variant="text" label="Situação" items={selectItems} placeholder="Selecione" />
+              <Callout variant="brand" text="Os documentos serão reprocessados em segundo plano." />
+            </div>
+          </Drawer>
+        </Variant>
+      </Section>
+    </>
+  );
+}
+
+function Table() {
+  const [search, setSearch] = useState('');
+  const data = useMemo(
+    () => tableData.filter((row) => row.loja.toLowerCase().includes(search.toLowerCase())),
+    [search],
+  );
+
+  return (
+    <Section name="TableV2">
+      <Variant name="Com busca, filtros, seleção e paginação" column>
+        <TableV2
+          columns={tableColumns}
+          data={data}
+          enableSorting
+          rowSelection={{}}
+          header={{
+            searchPlaceholder: 'Buscar reprocessamentos',
+            onSearchChange: setSearch,
+            filterItems: [
+              { id: 'situacao', buttonText: 'Situação', type: 'multiple', items: filterItems },
+              { id: 'data', buttonText: 'Data de criação', type: 'calendar', locale: 'pt-br' },
+            ],
+          }}
+          footer={{ totalItems: data.length, defaultPageSize: 10, pageSizeOptions: [10, 25] }}
+        />
+      </Variant>
+      <Variant name="Carregando" column>
+        <TableV2 columns={tableColumns} data={[]} loading />
+      </Variant>
+      <Variant name="Vazia" column>
+        <TableV2 columns={tableColumns} data={[]} emptyTitle="Nenhum reprocessamento" emptyText="Crie um novo reprocessamento para começar." />
+      </Variant>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
+
+const SECTIONS = [
+  'Avatar', 'Badge', 'Button', 'Calendar', 'Callout', 'Card', 'Checkbox', 'Chips', 'Container',
+  'DatePicker', 'Dialog', 'Drawer', 'FileUpload', 'Filter', 'ListItem', 'Menu', 'Modal', 'Popover',
+  'Quantity', 'Radio', 'Search', 'Select', 'Switch', 'TableV2', 'TextArea', 'TextField', 'Toast',
+  'ToggleButton', 'Tooltip', 'VerificationCode', 'VirtualKeyboard',
+];
+
+export default function App() {
+  const [theme, setTheme] = useState(readTheme);
+  const [brand, setBrand] = useState(readBrand);
+  const [brandOpen, setBrandOpen] = useState(false);
+  const [quantity, setQuantity] = useState(2);
+
+  useEffect(() => {
+    applyBrand(brand);
+  }, [brand]);
+  const [range, setRange] = useState({ from: new Date(2026, 10, 10), to: new Date(2026, 10, 14) });
+  const [single, setSingle] = useState(new Date(2026, 10, 18));
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* sem storage: o tema só não persiste no F5 */
+    }
+  }, [theme]);
+
+  return (
+    <ToastProvider maxToasts={5}>
+      <header className="topBar">
+        <div>
+          <strong>Giro · Theme Playground</strong>
+          <span className="topBarHint">Todos os componentes e variantes para testar os temas</span>
+        </div>
+        <div className="topBarActions">
+          {!isDefaultBrand(brand) && <Chips variant="brand">Marca personalizada</Chips>}
+          <Button variant="outlined" size="sm" onClick={() => setBrandOpen(true)}>
+            <span className="brandDots" aria-hidden="true">
+              <i style={{ background: brand.primary[500] }} />
+              <i style={{ background: brand.secondary[500] }} />
+            </span>
+            Marca
+          </Button>
+          <div className="themeSwitch" role="group" aria-label="Tema">
+            <button type="button" className={theme === 'light' ? 'isActive' : ''} onClick={() => setTheme('light')}>
+              Claro
+            </button>
+            <button type="button" className={theme === 'dark' ? 'isActive' : ''} onClick={() => setTheme('dark')}>
+              Escuro
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <BrandModal
+        isOpen={brandOpen}
+        applied={brand}
+        onClose={() => setBrandOpen(false)}
+        onApply={(next) => {
+          setBrand(cloneBrand(next));
+          setBrandOpen(false);
+        }}
+      />
+
+      <div className="layout">
+        <nav className="index" aria-label="Componentes">
+          {SECTIONS.map((name) => (
+            <a key={name} href={`#${name}`}>{name}</a>
+          ))}
+        </nav>
+
+        <main className="content">
+          <Section name="Avatar">
+            <Variant name="Ícone">
+              <Avatar size="sm" icon={<Person20Regular />} />
+              <Avatar size="lg" icon={<Person20Regular />} />
+            </Variant>
+            <Variant name="Texto">
+              <Avatar size="sm" text="FJ" />
+              <Avatar size="lg" text="FJ" />
+            </Variant>
+          </Section>
+
+          <Section name="Badge">
+            <Variant name="Sobreposto">
+              <Badge badgeValue={3}>
+                <Button variant="outlined" iconOnly icon={<Alert20Regular />} aria-label="Notificações" />
+              </Badge>
+              <Badge badgeValue={120}>
+                <Button variant="outlined" iconOnly icon={<Alert20Regular />} aria-label="Notificações" />
+              </Badge>
+              <Badge badgeValue={null}>
+                <Button variant="outlined" iconOnly icon={<Alert20Regular />} aria-label="Notificações" />
+              </Badge>
+            </Variant>
+            <Variant name="Inline">
+              <Badge badgeValue={3} />
+              <Badge badgeValue="+5" />
+              <Badge badgeValue={null} />
+              <Badge badgeValue={3} filterVariant />
+            </Variant>
+          </Section>
+
+          <Section name="Button">
+            {['filled', 'outlined', 'text'].map((variant) => (
+              <Variant key={variant} name={variant}>
+                <Button variant={variant} size="lg">Grande</Button>
+                <Button variant={variant} size="sm">Pequeno</Button>
+                <Button variant={variant} icon={<Add16Regular />}>Com ícone</Button>
+                <Button variant={variant} icon={<Add16Regular />} iconPosition="right">Ícone à direita</Button>
+                <Button variant={variant} iconOnly icon={<Add16Regular />} aria-label="Adicionar" />
+                <Button variant={variant} loading>Carregando</Button>
+                <Button variant={variant} disabled>Desabilitado</Button>
+              </Variant>
+            ))}
+            <Variant name="Com tooltip">
+              <Button tooltipText="Cria um novo reprocessamento" icon={<Add16Regular />}>Novo reprocessamento</Button>
+            </Variant>
+          </Section>
+
+          <Section name="Calendar">
+            <Variant name="single">
+              <Calendar mode="single" selected={single} onDaySelect={setSingle} defaultMonth={new Date(2026, 10, 1)} locale="pt-br" />
+            </Variant>
+            <Variant name="range">
+              <Calendar mode="range" selectedRange={range} onRangeSelect={setRange} defaultMonth={new Date(2026, 10, 1)} locale="pt-br" />
+            </Variant>
+          </Section>
+
+          <Section name="Callout">
+            {['neutral', 'brand', 'success', 'alert'].map((variant) => (
+              <Variant key={variant} name={variant} column>
+                <Callout variant={variant} title="Título do aviso" text="Texto de apoio do callout." icon={<Info16Regular />} />
+                <Callout variant={variant} text="Sem título, com botão de fechar." dismiss onDismiss={() => {}} />
+              </Variant>
+            ))}
+          </Section>
+
+          <Section name="Card">
+            <Variant name="Padrão">
+              <Card><div className="cardBody">Card padrão</div></Card>
+            </Variant>
+            <Variant name="Hoverable">
+              <Card hoverable><div className="cardBody">Passe o mouse</div></Card>
+            </Variant>
+            <Variant name="Raios">
+              {[4, 8, 16, 24].map((radius) => (
+                <Card key={radius} borderRadius={radius}><div className="cardBody">raio {radius}</div></Card>
+              ))}
+            </Variant>
+          </Section>
+
+          <Section name="Checkbox">
+            <Variant name="Estados">
+              <Checkbox label="Desmarcado" />
+              <Checkbox label="Marcado" defaultChecked />
+              <Checkbox label="Indeterminado" indeterminate />
+              <Checkbox label="Desabilitado" disabled />
+              <Checkbox label="Marcado desabilitado" defaultChecked disabled />
+            </Variant>
+          </Section>
+
+          <Section name="Chips">
+            {['neutral', 'brand', 'success', 'alert'].map((variant) => (
+              <Variant key={variant} name={variant}>
+                <Chips variant={variant}>Sem retorno</Chips>
+                <Chips variant={variant} leftIcon={<Star16Regular />}>Com ícone</Chips>
+                <Chips variant={variant} disabled>Desabilitado</Chips>
+              </Variant>
+            ))}
+          </Section>
+
+          <Section name="Container">
+            <Variant name="Padrão" column>
+              <Container>
+                <div className="containerDemo">Conteúdo dentro do Container (padding lateral responsivo)</div>
+              </Container>
+            </Variant>
+          </Section>
+
+          <Section name="DatePicker">
+            <Variant name="Estados">
+              <DatePicker label="Data inicial" required locale="pt-br" />
+              <DatePicker label="Com ajuda" helperText="Formato DD/MM/AAAA" locale="pt-br" />
+              <DatePicker label="Com erro" error="Data inválida" locale="pt-br" />
+              <DatePicker label="Desabilitado" disabled locale="pt-br" />
+            </Variant>
+          </Section>
+
+          <Overlays />
+
+          <Section name="FileUpload">
+            <Variant name="Padrão" column>
+              <FileUpload description="Arraste o arquivo ou clique para selecionar" helperText="CSV até 5 MB" accept=".csv" />
+            </Variant>
+            <Variant name="Erro" column>
+              <FileUpload description="Arraste o arquivo ou clique para selecionar" error errorMessage="Arquivo inválido" />
+            </Variant>
+            <Variant name="Desabilitado" column>
+              <FileUpload description="Arraste o arquivo ou clique para selecionar" disabled />
+            </Variant>
+          </Section>
+
+          <Section name="Filter">
+            <Variant name="single / multiple / calendar">
+              <Filter type="single" items={filterItems} buttonText="Situação" variant="outlined" />
+              <Filter type="multiple" items={filterItems} buttonText="Situações" variant="outlined" enableSearch />
+              <Filter type="calendar" buttonText="Data de criação" variant="outlined" locale="pt-br" />
+            </Variant>
+            <Variant name="Variantes de botão">
+              <Filter type="multiple" items={filterItems} buttonText="filled" variant="filled" />
+              <Filter type="multiple" items={filterItems} buttonText="text" variant="text" />
+              <Filter type="multiple" items={filterItems} buttonText="Desabilitado" disabled />
+            </Variant>
+            <Variant name="combined (drawer)">
+              <Filter mode="combined" title="Filtros" buttonText="Filtros" icon={<Filter16Regular />} appliedFilterCount={2}>
+                <div className="stack">
+                  <Checkbox label="Somente ativos" defaultChecked />
+                  <Select variant="text" label="Loja" items={selectItems} placeholder="Selecione" />
+                </div>
+              </Filter>
+            </Variant>
+          </Section>
+
+          <Section name="ListItem">
+            <Variant name="text / checkbox / icon">
+              <ul className="list">
+                <ListItem variant="text" text="Texto" subText="Subtexto" />
+                <ListItem variant="text" text="Selecionado" selected />
+                <ListItem variant="text" text="Desabilitado" disabled />
+              </ul>
+              <ul className="list">
+                <ListItem variant="checkbox" text="Marcado" checked />
+                <ListItem variant="checkbox" text="Desmarcado" />
+                <ListItem variant="checkbox" text="Desabilitado" disabled />
+              </ul>
+              <ul className="list">
+                <ListItem variant="icon" icon={<UsbPlug20Regular />} text="Com ícone" subText="Subtexto" />
+                <ListItem variant="icon" icon={<UsbPlug20Regular />} text="Expansível" defaultExpanded>
+                  <ListItem variant="text" text="Filho A" />
+                  <ListItem variant="text" text="Filho B" />
+                </ListItem>
+              </ul>
+            </Variant>
+          </Section>
+
+          <Section name="Menu">
+            <Variant name="text / icon / com busca">
+              <Menu items={menuItems}>
+                <Button variant="text" iconOnly icon={<MoreHorizontal16Regular />} aria-label="Ações" />
+              </Menu>
+              <Menu items={menuIconItems} type="icon">
+                <Button variant="outlined" icon={<MoreHorizontal16Regular />}>Com ícones</Button>
+              </Menu>
+              <Menu items={menuItems} search>
+                <Button variant="outlined">Com busca</Button>
+              </Menu>
+            </Variant>
+          </Section>
+
+          <Section name="Popover">
+            <Variant name="Com e sem seta">
+              <Popover
+                trigger={<Button variant="outlined" icon={<Info16Regular />}>Com seta</Button>}
+                content={<div className="popoverBody">Conteúdo do popover.</div>}
+                showArrow
+              />
+              <Popover
+                trigger={<Button variant="outlined">Sem seta</Button>}
+                content={<div className="popoverBody">Conteúdo do popover.</div>}
+              />
+            </Variant>
+          </Section>
+
+          <Section name="Quantity">
+            <Variant name="Tamanhos">
+              <Quantity size="sm" value={quantity} onChange={setQuantity} />
+              <Quantity size="lg" value={quantity} onChange={setQuantity} />
+            </Variant>
+            <Variant name="Decimal / Desabilitado">
+              <Quantity decimal decimalPlaces={2} value={1.5} />
+              <Quantity disabled value={1} />
+            </Variant>
+          </Section>
+
+          <Section name="Radio">
+            <Variant name="Vertical">
+              <Radio items={radioItems} defaultValue="a" />
+            </Variant>
+            <Variant name="Horizontal / Grupo desabilitado">
+              <Radio items={radioItems} defaultValue="b" orientation="horizontal" />
+              <Radio items={radioItems} defaultValue="a" disabled />
+            </Variant>
+          </Section>
+
+          <Section name="Search">
+            <Variant name="Estados">
+              <Search placeholder="Buscar reprocessamentos" />
+              <Search placeholder="Desabilitado" disabled />
+            </Variant>
+          </Section>
+
+          <Section name="Select">
+            <Variant name="text / icon / checkbox">
+              <Select variant="text" label="Loja" items={selectItems} placeholder="Selecionar loja" required />
+              <Select variant="icon" label="Ação" items={selectIconItems} placeholder="Selecionar ação" />
+              <Select variant="checkbox" multiple search label="Lojas" items={selectItems} placeholder="Selecionar lojas" />
+            </Variant>
+            <Variant name="Ajuda / Erro / Desabilitado">
+              <Select variant="text" label="Com ajuda" helperText="Texto de ajuda" items={selectItems} placeholder="Selecione" />
+              <Select variant="text" label="Com erro" error errorMessage="Campo obrigatório" items={selectItems} placeholder="Selecione" />
+              <Select variant="text" label="Desabilitado" disabled items={selectItems} placeholder="Selecione" />
+            </Variant>
+          </Section>
+
+          <Section name="Switch">
+            <Variant name="Estados">
+              <Switch />
+              <Switch defaultChecked />
+              <Switch disabled />
+              <Switch defaultChecked disabled />
+            </Variant>
+          </Section>
+
+          <Table />
+
+          <Section name="TextArea">
+            <Variant name="Estados">
+              <TextArea label="Observação" placeholder="Digite aqui" helperText="Texto de ajuda" charCount maxLength={200} />
+              <TextArea label="Com erro" error errorMessage="Campo obrigatório" />
+              <TextArea label="Desabilitado" disabled value="Somente leitura" />
+            </Variant>
+          </Section>
+
+          <Section name="TextField">
+            <Variant name="Estados">
+              <TextField label="PDV" placeholder="Ex.: 1" required />
+              <TextField label="Com ajuda" placeholder="Documentos" helperText="Separe por vírgula" />
+              <TextField label="Com erro" value="abc" error errorMessage="Valor inválido" />
+              <TextField label="Desabilitado" value="Bloqueado" disabled />
+            </Variant>
+            <Variant name="Com ícone / Senha / Tooltip">
+              <TextField label="Com ícone" placeholder="Buscar" icon={<Star16Regular />} />
+              <TextField label="Senha" type="password" value="segredo" />
+              <TextField label="Com tooltip" tooltipText="Explicação do campo" placeholder="Passe o mouse no ícone" />
+            </Variant>
+          </Section>
+
+          <Section name="Toast">
+            <Variant name="Info / Sucesso / Alerta">
+              <ToastButtons />
+            </Variant>
+          </Section>
+
+          <Section name="ToggleButton">
+            <Variant name="simple">
+              <ToggleButton mode="simple" label="Desmarcado" />
+              <ToggleButton mode="simple" label="Marcado" defaultPressed />
+              <ToggleButton mode="simple" label="Com ícone" icon={<Star16Regular />} />
+              <ToggleButton mode="simple" label="Desabilitado" disabled />
+            </Variant>
+            <Variant name="combined">
+              <ToggleButton
+                mode="combined"
+                defaultValue="lista"
+                items={[
+                  { value: 'lista', label: 'Lista', icon: <TextBulletListLtr16Regular /> },
+                  { value: 'grade', label: 'Grade', icon: <Grid16Regular /> },
+                  { value: 'off', label: 'Desabilitado', disabled: true },
+                ]}
+              />
+              <ToggleButton
+                mode="combined"
+                selectionType="multiple"
+                defaultValue={['a']}
+                items={[
+                  { value: 'a', label: 'A' },
+                  { value: 'b', label: 'B' },
+                  { value: 'c', label: 'C' },
+                ]}
+              />
+            </Variant>
+          </Section>
+
+          <Section name="Tooltip">
+            <Variant name="Lados">
+              {['top', 'right', 'bottom', 'left'].map((side) => (
+                <Tooltip key={side} text={`Tooltip ${side}`} side={side}>
+                  <Button variant="outlined">{side}</Button>
+                </Tooltip>
+              ))}
+            </Variant>
+          </Section>
+
+          <Section name="VerificationCode">
+            <Variant name="Padrão / Erro / Desabilitado" column>
+              <VerificationCode length={6} defaultValue="123" />
+              <VerificationCode length={6} defaultValue="123456" hasError errorMessage="Código inválido" />
+              <VerificationCode length={6} disabled />
+            </Variant>
+          </Section>
+
+          <Section name="VirtualKeyboard">
+            <Variant name="fixed · default" column>
+              <VirtualKeyboard variant="fixed" type="default" placeholder="Digite" />
+            </Variant>
+            <Variant name="fixed · numeric" column>
+              <VirtualKeyboard variant="fixed" type="numeric" placeholder="Quantidade" />
+            </Variant>
+          </Section>
+        </main>
+      </div>
+
+      <ToastContainer />
+    </ToastProvider>
+  );
+}
