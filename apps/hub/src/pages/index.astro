@@ -1,173 +1,248 @@
 ﻿---
-import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
 import FoundationCard from '../components/FoundationCard.astro';
+import ComponentShowcase from '../components/ComponentShowcase';
+import Layout from '../layouts/Layout.astro';
+import reactPkg from '../../../../packages/react/package.json';
+import tokensPkg from '../../../../packages/tokens/package.json';
 import '../styles/home.css';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+
+const SB = '/storybook/?path=/docs/';
+const docs = {
+  start: `${SB}comece-aqui--docs`,
+  intro: `${SB}foundation-introdu%C3%A7%C3%A3o--docs`,
+  themes: `${SB}foundation-temas-e-marca--docs`,
+  a11y: `${SB}foundation-acessibilidade--docs`,
+  migration: `${SB}foundation-guia-de-migra%C3%A7%C3%A3o--docs`,
+  mcp: `${SB}giro-mcp--docs`,
+  changelog: `${SB}changelog--docs`,
+  contribute: `${SB}contribua--docs`,
+  components: `${SB}components-avatar--docs`,
+};
+const FIGMA = 'https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7';
+const GITHUB = 'https://github.com/zanthustecnologia/Giro-Design-System';
+const NPM = 'https://www.npmjs.com/package/@giro-ds/react';
 ---
 
 <Layout title="Giro Design System" description="O design system AI-Driven da Zanthus e da Neos">
-
   <main>
-
-    <!-- ===== BENTO GRID ===== -->
-    <section class="section">
+    <!-- ===== BENTO ===== -->
+    <section class="section section--first" aria-labelledby="explore-title">
       <div class="container">
+        <h1 id="explore-title" class="section__title">Explore o Giro</h1>
+
         <div class="bento">
-
-          <!-- Card grande: React / Storybook -->
-          <a href="/storybook" class="bento-card bento-card--react">
-            <div class="bento-card__text">
-              <p class="bento-card__eyebrow">Web</p>
-              <h3 class="bento-card__title">Construa interfaces com os componentes <strong>React</strong></h3>
-              <span class="bento-card__cta">Acessar Storybook →</span>
+          <!-- React -->
+          <article class="tile tile--react">
+            <div class="tile__text">
+              <p class="tile__eyebrow">Web · React {reactPkg.version}</p>
+              <h3 class="tile__title">
+                <a href={docs.components} class="tile__link">Componentes React</a>
+              </h3>
+              <p class="tile__desc">Documentados e interativos no Storybook, prontos para tema escuro e marca.</p>
+              <span class="tile__cta" aria-hidden="true">Acessar Storybook</span>
             </div>
-            <div class="bento-card__visual">
-              <div class="mock-browser">
-                <div class="mock-browser__bar">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="mock-browser__canvas">
-                  <div class="mock-row">
-                    <div class="mock-btn">Button</div>
-                    <div class="mock-btn mock-btn--outline">Outline</div>
-                  </div>
-                  <div class="mock-input"></div>
-                  <div class="mock-card">
-                    <div class="mock-card__avatar"></div>
-                    <div class="mock-card__lines">
-                      <div class="mock-line"></div>
-                      <div class="mock-line mock-line--short"></div>
-                    </div>
-                  </div>
-                  <div class="mock-row mock-row--tags">
-                    <div class="mock-tag mock-tag--blue">primary</div>
-                    <div class="mock-tag mock-tag--green">success</div>
-                    <div class="mock-tag mock-tag--red">alert</div>
-                  </div>
-                </div>
+            <div class="tile__stage" inert aria-hidden="true">
+              <ComponentShowcase />
+            </div>
+          </article>
+
+          <!-- Flutter -->
+          <article class="tile tile--flutter">
+            <div class="tile__visual" aria-hidden="true">
+              <div class="blobs">
+                <span class="blob blob--f1"></span>
+                <span class="blob blob--f2"></span>
+                <span class="blob blob--f3"></span>
+                <span class="blob blob--f4"></span>
               </div>
             </div>
-          </a>
+            <div class="tile__text">
+              <p class="tile__eyebrow">Mobile e desktop</p>
+              <h3 class="tile__title"><a href="/widgetbook" class="tile__link">Widgets Flutter</a></h3>
+              <span class="tile__cta" aria-hidden="true">Acessar Widgetbook</span>
+            </div>
+          </article>
 
-          <!-- Card pequeno: Flutter / Widgetbook (col 3, row 1) -->
-          <a href="/widgetbook" class="bento-card bento-card--flutter">
-            <div class="bento-card__visual bento-card__visual--icons">
-              <div class="flutter-widgets">
-                <div class="flutter-widget flutter-widget--1"></div>
-                <div class="flutter-widget flutter-widget--2"></div>
-                <div class="flutter-widget flutter-widget--3"></div>
-                <div class="flutter-widget flutter-widget--4"></div>
+          <!-- Figma -->
+          <article class="tile tile--figma">
+            <div class="tile__visual" aria-hidden="true">
+              <div class="blobs">
+                <span class="blob blob--g1"></span>
+                <span class="blob blob--g2"></span>
+                <span class="blob blob--g3"></span>
+                <span class="blob blob--g4"></span>
               </div>
             </div>
-            <div class="bento-card__text bento-card__text--bottom">
-              <p class="bento-card__eyebrow">Mobile & Desktop</p>
-              <h3 class="bento-card__title">Widgets para <strong>Flutter</strong></h3>
-              <span class="bento-card__cta">Acessar Widgetbook →</span>
+            <div class="tile__text">
+              <p class="tile__eyebrow">Design</p>
+              <h3 class="tile__title">
+                <a href={FIGMA} target="_blank" rel="noopener noreferrer" class="tile__link">
+                  Biblioteca no Figma<span class="sr-only"> (abre em nova aba)</span>
+                </a>
+              </h3>
+              <span class="tile__cta tile__cta--external" aria-hidden="true">Abrir no Figma</span>
             </div>
-          </a>
+          </article>
 
-          <!-- Card pequeno: Figma (col 3, row 2) -->
-          <a href="https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7" target="_blank" rel="noopener noreferrer" class="bento-card bento-card--figma">
-            <div class="bento-card__visual bento-card__visual--icons">
-              <div class="figma-bubbles">
-                <div class="figma-bubble figma-bubble--tl"></div>
-                <div class="figma-bubble figma-bubble--tr"></div>
-                <div class="figma-bubble figma-bubble--bl"></div>
-                <div class="figma-bubble figma-bubble--br"></div>
+          <!-- Temas e marca -->
+          <article class="tile tile--themes">
+            <div class="tile__text">
+              <p class="tile__eyebrow">Temas e marca</p>
+              <h3 class="tile__title"><a href={docs.themes} class="tile__link">Escuro e whitelabel</a></h3>
+              <p class="tile__desc">
+                O tema escuro vem pronto. Produtos whitelabel aplicam a própria marca com um único arquivo.
+              </p>
+              <span class="tile__cta" aria-hidden="true">Ver como funciona</span>
+            </div>
+            <div class="tile__stage themes-demo" aria-hidden="true">
+              <div class="themes-demo__pane themes-demo__pane--light">
+                <span class="themes-demo__label">Claro</span>
+                <span class="themes-demo__line"></span>
+                <span class="themes-demo__line themes-demo__line--short"></span>
+                <span class="themes-demo__button">Salvar</span>
+              </div>
+              <div class="themes-demo__pane themes-demo__pane--dark">
+                <span class="themes-demo__label">Escuro</span>
+                <span class="themes-demo__line"></span>
+                <span class="themes-demo__line themes-demo__line--short"></span>
+                <span class="themes-demo__button">Salvar</span>
+              </div>
+              <div class="themes-demo__brands">
+                <span style="background:#3B45F2"></span>
+                <span style="background:#F25C05"></span>
+                <span style="background:#059669"></span>
+                <span style="background:#7C3AED"></span>
               </div>
             </div>
-            <div class="bento-card__text bento-card__text--bottom">
-              <p class="bento-card__eyebrow">Design</p>
-              <h3 class="bento-card__title">Biblioteca no <strong>Figma</strong></h3>
-              <span class="bento-card__cta">Abrir no Figma →</span>
-            </div>
-          </a>
+          </article>
 
+          <!-- Tokens -->
+          <article class="tile tile--small">
+            <div class="tile__visual tile__visual--chain" aria-hidden="true">
+              <span class="chain__step">button.background</span>
+              <span class="chain__step">interactive.primary</span>
+              <span class="chain__step chain__step--value"><i></i>brand.500</span>
+            </div>
+            <div class="tile__text">
+              <p class="tile__eyebrow">Fundações · tokens {tokensPkg.version}</p>
+              <h3 class="tile__title"><a href={docs.intro} class="tile__link">Design tokens</a></h3>
+            </div>
+          </article>
+
+          <!-- Acessibilidade -->
+          <article class="tile tile--small">
+            <div class="tile__visual tile__visual--a11y" aria-hidden="true">
+              <span class="a11y__big">AA</span>
+              <span class="a11y__ratio">18,7:1</span>
+            </div>
+            <div class="tile__text">
+              <p class="tile__eyebrow">WCAG 2.2</p>
+              <h3 class="tile__title"><a href={docs.a11y} class="tile__link">Acessibilidade</a></h3>
+            </div>
+          </article>
+
+          <!-- Migração -->
+          <article class="tile tile--small">
+            <div class="tile__visual tile__visual--code" aria-hidden="true">
+              <code><s>tokens.css</s></code>
+              <code>giro-tokens.css</code>
+            </div>
+            <div class="tile__text">
+              <p class="tile__eyebrow">Para quem já usa</p>
+              <h3 class="tile__title"><a href={docs.migration} class="tile__link">Guia de migração</a></h3>
+            </div>
+          </article>
+
+          <!-- MCP -->
+          <article class="tile tile--small">
+            <div class="tile__visual tile__visual--chat" aria-hidden="true">
+              <span class="chat__bubble chat__bubble--user">Crie um formulário de login</span>
+              <span class="chat__bubble">TextField, Button…</span>
+            </div>
+            <div class="tile__text">
+              <p class="tile__eyebrow">IA</p>
+              <h3 class="tile__title"><a href={docs.mcp} class="tile__link">Giro MCP</a></h3>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== FUNDAÇÕES ===== -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section__title">Fundações compartilhadas</h2>
-        <div class="foundations-grid">
-
-          <FoundationCard
-            icon="🎨"
-            title="Tokens de design"
-            description="Cores, tipografia, espaçamento, forma e movimento, com tema escuro e marca do produto."
-            href="/storybook/?path=/docs/foundation-introdu%C3%A7%C3%A3o--docs"
-            linkLabel="Ver tokens"
-          />
-
-          <FoundationCard
-            icon="♿"
-            title="Acessibilidade"
-            description="Diretrizes e boas práticas para construir interfaces acessíveis para todos."
-            href="/storybook/?path=/docs/foundation-acessibilidade--docs"
-            linkLabel="Ver guia"
-          />
-
-          <FoundationCard
-            icon="📦"
-            title="Componentes"
-            description="Catálogo completo de componentes com documentação e exemplos interativos."
-            href="/storybook/?path=/docs/components-avatar--docs"
-            linkLabel="Ver componentes"
-          />
-
+    <!-- ===== BLOG ===== -->
+    {posts.length > 0 && (
+      <section class="section" aria-labelledby="blog-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="blog-title" class="section__title">Do blog</h2>
+            <a href="/blog" class="section__more">Ver todos <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="posts">
+            {posts.map((post) => (
+              <li>
+                <article class="post">
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <h3 class="post__title">
+                    <a href={`/blog/${post.id}`} class="tile__link">{post.data.title}</a>
+                  </h3>
+                  <p class="post__desc">{post.data.description}</p>
+                </article>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
+    )}
+
+    <!-- ===== ATALHOS ===== -->
+    <section class="section section--compact" aria-label="Atalhos">
+      <div class="container shortcuts">
+        <FoundationCard icon="🚀" title="Primeiros passos" description="Instale os pacotes e use o primeiro componente." href={docs.start} linkLabel="Começar" />
+        <FoundationCard icon="🤝" title="Contribua" description="Como propor componentes, reportar bugs e evoluir o Giro." href={docs.contribute} linkLabel="Ver guia" />
+        <FoundationCard icon="📝" title="Changelog" description="Tudo o que mudou em cada versão dos pacotes." href={docs.changelog} linkLabel="Ver novidades" />
       </div>
     </section>
-
-    <!-- ===== LINKS ÚTEIS ===== -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section__title">Links úteis</h2>
-        <div class="links-grid">
-
-          <a href="https://github.com/zanthustecnologia/Giro-Design-System" target="_blank" rel="noopener noreferrer" class="link-card">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-            </svg>
-            <div>
-              <strong>GitHub</strong>
-              <span>Código-fonte, issues e contribuições</span>
-            </div>
-          </a>
-
-          <a href="https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7" target="_blank" rel="noopener noreferrer" class="link-card">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M15.332 8.668a3.333 3.333 0 0 0 0-6.663H8.668a3.333 3.333 0 0 0 0 6.663 3.333 3.333 0 0 0 0 6.665 3.333 3.333 0 1 0 3.333 3.333V8.668h3.331zm-6.664 0a1.333 1.333 0 1 1 0-2.663 1.333 1.333 0 0 1 0 2.663zm0 6.665a1.333 1.333 0 1 1 0-2.665 1.333 1.333 0 0 1 0 2.665zm0 4.666a1.333 1.333 0 1 1 0-2.666 1.333 1.333 0 0 1 0 2.666zm6.664-10.664a1.333 1.333 0 1 1 0-2.665 1.333 1.333 0 0 1 0 2.665z"/>
-            </svg>
-            <div>
-              <strong>Figma</strong>
-              <span>Biblioteca de design e protótipos</span>
-            </div>
-          </a>
-
-          <a href="https://www.npmjs.com/package/@giro-ds/react" target="_blank" rel="noopener noreferrer" class="link-card">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/>
-            </svg>
-            <div>
-              <strong>npm</strong>
-              <span>Pacotes publicados do Giro DS</span>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <span class="footer__brand">Giro Design System</span>
-      <span class="footer__copy">© {new Date().getFullYear()} Zanthus Tecnologia. Todos os direitos reservados.</span>
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <strong>Giro Design System</strong>
+        <p>O design system AI-Driven da Zanthus e da Neos.</p>
+        <p class="footer__versions">@giro-ds/react {reactPkg.version} · @giro-ds/tokens {tokensPkg.version}</p>
+      </div>
+      <nav aria-label="Documentação">
+        <h2 class="footer__heading">Documentação</h2>
+        <a href={docs.start}>Comece aqui</a>
+        <a href={docs.intro}>Design tokens</a>
+        <a href={docs.a11y}>Acessibilidade</a>
+        <a href={docs.migration}>Guia de migração</a>
+      </nav>
+      <nav aria-label="Recursos">
+        <h2 class="footer__heading">Recursos</h2>
+        <a href="/storybook">Storybook</a>
+        <a href="/widgetbook">Widgetbook</a>
+        <a href={FIGMA} target="_blank" rel="noopener noreferrer">Figma<span class="sr-only"> (abre em nova aba)</span></a>
+        <a href="/blog">Blog</a>
+      </nav>
+      <nav aria-label="Comunidade">
+        <h2 class="footer__heading">Comunidade</h2>
+        <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+        <a href={NPM} target="_blank" rel="noopener noreferrer">npm<span class="sr-only"> (abre em nova aba)</span></a>
+        <a href={docs.contribute}>Contribua</a>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <span>© {new Date().getFullYear()} Zanthus Tecnologia. Todos os direitos reservados.</span>
     </div>
   </footer>
-
 </Layout>
