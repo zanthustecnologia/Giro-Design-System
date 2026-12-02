@@ -4,6 +4,7 @@
     "radius":      { "value": "{radius.xs}",           "type": "borderRadius" },
     "borderWidth": { "value": "{border.width.medium}", "type": "borderWidth" },
     "iconSize":    { "value": "{size.icon.xs}",        "type": "dimension" },
+    "iconColor":   { "value": "{color.icon.onBrand}",  "type": "color" },
     "border": {
       "default":  { "value": "{color.border.strong}",               "type": "color" },
       "checked":  { "value": "{color.border.brand}",                "type": "color" },

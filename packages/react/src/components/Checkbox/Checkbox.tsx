@@ -48,7 +48,11 @@ const Checkbox: React.FC<CheckboxProps> = ({
           {...rest}
         >
           <CheckboxRadix.Indicator className={styles.indicator}>
-            {indeterminate ? <CheckHalf /> : <CheckSmall />}
+            {indeterminate ? (
+              <CheckHalf fill="currentColor" />
+            ) : (
+              <CheckSmall fill="currentColor" />
+            )}
           </CheckboxRadix.Indicator>
         </CheckboxRadix.Root>
       </div>
