@@ -129,6 +129,7 @@
   --checkbox-radius: var(--radius-xs);
   --checkbox-border-width: var(--border-width-medium);
   --checkbox-icon-size: var(--size-icon-xs);
+  --checkbox-icon-color: var(--color-icon-on-brand);
   --checkbox-border-default: var(--color-border-strong);
   --checkbox-border-checked: var(--color-border-brand);
   --checkbox-border-disabled: var(--color-interactive-primary-disabled);
