@@ -1,0 +1,31 @@
+---
+/**
+ * Capa do card de post: a primeira imagem do post ou o placeholder de linha.
+ * Com href, a capa também abre o post (link oculto do teclado e do leitor de
+ * tela: o link acessível continua sendo o título).
+ */
+import { getCover, type Post } from '../lib/blog';
+
+interface Props {
+  post: Post;
+  eager?: boolean;
+  href?: string;
+}
+
+const { post, eager = false, href } = Astro.props;
+const cover = getCover(post);
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class="post-cover-art" href={href} tabindex={href ? -1 : undefined} aria-hidden={href ? 'true' : undefined}>
+  {cover ? (
+    <img src={cover.src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <svg class="post-cover-art__placeholder" viewBox="0 0 160 96" aria-hidden="true">
+      <circle cx="80" cy="48" r="44" />
+      <circle cx="80" cy="48" r="28" />
+      <circle class="solid" cx="80" cy="48" r="10" />
+      <path d="M0 48h36M124 48h36" />
+    </svg>
+  )}
+</Tag>

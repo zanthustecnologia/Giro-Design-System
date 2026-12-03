@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import PostList from '../../../../components/blog/PostList.astro';
+import Layout from '../../../../layouts/Layout.astro';
+import { CATEGORY_LABELS, getPosts, getUsedCategories, PAGE_SIZE } from '../../../../lib/blog';
+import '../../../../styles/blog.css';
+
+// /blog/categoria/guia, /blog/categoria/guia/2… Só categorias com posts geram página.
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPosts();
+  const categories = getUsedCategories(posts);
+  return categories.flatMap((category) =>
+    paginate(
+      posts.filter((p) => p.data.category === category),
+      { pageSize: PAGE_SIZE, params: { category }, props: { category, categories } },
+    ),
+  );
+}) satisfies GetStaticPaths;
+
+const { page, category, categories } = Astro.props;
+const label = CATEGORY_LABELS[category].many;
+---
+
+<Layout title={`${label} — Blog do Giro Design System`} description={`${label} do blog do Giro Design System`}>
+  <main class="section">
+    <div class="container">
+      <PostList
+        posts={page.data}
+        categories={categories}
+        activeCategory={category}
+        currentPage={page.currentPage}
+        lastPage={page.lastPage}
+        prevUrl={page.url.prev}
+        nextUrl={page.url.next}
+      />
+    </div>
+  </main>
+</Layout>

@@ -1,50 +1,218 @@
 ﻿---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { Avatar } from '@giro-ds/react';
+
 import Layout from '../../layouts/Layout.astro';
+import {
+  CATEGORY_LABELS,
+  formatDate,
+  getAuthor,
+  getCover,
+  getPosts,
+  getReadingTime,
+  type Post,
+} from '../../lib/blog';
 import '../../styles/post.css';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
+  const posts = await getPosts();
+  // A lista vem do mais recente para o mais antigo.
+  return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
-
-function formatDate(date: Date) {
-  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
 }
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const hasToc = toc.filter((h) => h.depth === 2).length >= 2;
+const author = await getAuthor(post);
+const cover = getCover(post);
+const { category, versions, generation } = post.data;
+
+const SB = '/storybook/?path=/docs/';
 ---
 
-<Layout title={`${post.data.title} — Giro DS Blog`} description={post.data.description}>
-  <main>
-    <article class="section">
-      <div class="container">
-        <a href="/blog" class="back-link">← Voltar para o blog</a>
+<Layout
+  title={`${post.data.title} — Giro DS Blog`}
+  description={post.data.description}
+  image={cover?.src}
+  imageAlt={cover?.alt}
+  type="article"
+  publishedTime={post.data.pubDate}
+>
+  <main class="section">
+    <div class:list={['post-layout', { 'post-layout--toc': hasToc }]}>
+      <article class="post">
+        <a href="/blog" class="back-link">Blog</a>
+
+        {post.data.draft && (
+          <p class="post-draft" role="note">
+            <strong>Rascunho.</strong> Este post aparece só no ambiente local e fica fora do site publicado.
+          </p>
+        )}
 
         <header class="post-header">
-          <div class="post-header__meta">
-            <time datetime={post.data.pubDate.toISOString()}>
-              {formatDate(post.data.pubDate)}
-            </time>
-            <span class="post-header__author">{post.data.author}</span>
-          </div>
+          <a href={`/blog/categoria/${category}`} class="post-header__category">{CATEGORY_LABELS[category].one}</a>
           <h1 class="post-header__title">{post.data.title}</h1>
           <p class="post-header__desc">{post.data.description}</p>
-          <div class="post-header__tags">
-            {post.data.tags.map((tag) => (
-              <span class="post-header__tag">{tag}</span>
-            ))}
+          <div class="post-header__byline">
+            <Avatar size="sm" text={author.initials} src={author.image} aria-hidden="true" />
+            <p class="post-header__meta">
+              <span>
+                {author.url ? (
+                  <a href={author.url} class="post-header__author" target="_blank" rel="noopener noreferrer">
+                    {author.name}<span class="sr-only"> (abre em nova aba)</span>
+                  </a>
+                ) : (
+                  <span class="post-header__author">{author.name}</span>
+                )}
+                {author.role && <span> · {author.role}</span>}
+              </span>
+              <span>
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                {' · '}{getReadingTime(post)} min de leitura
+              </span>
+            </p>
           </div>
+          {post.data.tags.length > 0 && (
+            <ul class="post-header__tags" aria-label="Tags">
+              {post.data.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          )}
         </header>
+
+        {post.data.cover && <img class="post-cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} />}
+
+        {(versions?.length || generation) && (
+          <aside class="release" aria-labelledby="release-title">
+            <p id="release-title" class="release__title">Nesta release</p>
+            {generation && (
+              <p class="release__generation">
+                Abre a geração <a href={`${SB}gera%C3%A7%C3%B5es--docs`}>{generation}</a>
+              </p>
+            )}
+            {versions && versions.length > 0 && (
+              <dl class="release__versions">
+                {versions.map((v) => (
+                  <div>
+                    <dt>{v.package}</dt>
+                    <dd>{v.version}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <a href={`${SB}changelog--docs`} class="release__link">Ver o changelog completo</a>
+          </aside>
+        )}
 
         <div class="prose">
           <Content />
         </div>
-      </div>
-    </article>
+
+        {(older || newer) && (
+          <nav class="post-nav" aria-label="Outros artigos">
+            {older && (
+              <a href={`/blog/${older.id}`} class="post-nav__link">
+                <span class="post-nav__label">Anterior</span>
+                <span class="post-nav__title">{older.data.title}</span>
+              </a>
+            )}
+            {newer && (
+              <a href={`/blog/${newer.id}`} class="post-nav__link post-nav__link--next">
+                <span class="post-nav__label">Próximo</span>
+                <span class="post-nav__title">{newer.data.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
+      </article>
+
+      {hasToc && (
+        <aside class="toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="toc__title">Neste artigo</p>
+          <ul class="toc__list">
+            {toc.map((h) => (
+              <li class:list={['toc__item', { 'toc__item--sub': h.depth === 3 }]}>
+                <a href={`#${h.slug}`} class="toc__link">{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
   </main>
 </Layout>
+
+<script>
+  const prose = document.querySelector('.prose');
+
+  // Link âncora nos títulos: copiar o endereço de uma seção específica.
+  prose?.querySelectorAll<HTMLHeadingElement>('h2[id], h3[id]').forEach((heading) => {
+    const anchor = document.createElement('a');
+    anchor.href = `#${heading.id}`;
+    anchor.className = 'heading-anchor';
+    anchor.setAttribute('aria-label', `Link para a seção ${heading.textContent ?? ''}`);
+    anchor.textContent = '#';
+    heading.append(anchor);
+  });
+
+  // Botão de copiar nos blocos de código.
+  prose?.querySelectorAll<HTMLPreElement>('pre').forEach((pre) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.replaceWith(wrapper);
+    wrapper.append(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-block__copy';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        button.textContent = 'Copiado';
+      } catch {
+        button.textContent = 'Não foi possível copiar';
+      }
+      setTimeout(() => (button.textContent = 'Copiar'), 2000);
+    });
+    wrapper.append(button);
+  });
+
+  // Índice: marca a seção que está sendo lida.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.toc__link')].map((a) => [
+      decodeURIComponent(a.hash.slice(1)),
+      a,
+    ]),
+  );
+  const targets = [...links.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length > 0) {
+    const setActive = (id: string) => {
+      links.forEach((a, key) => {
+        if (key === id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-110px 0px -70% 0px' },
+    );
+    targets.forEach((el) => observer.observe(el));
+  }
+</script>

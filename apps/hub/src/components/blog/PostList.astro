@@ -1,0 +1,99 @@
+---
+/**
+ * Lista do blog, usada na página principal e nas categorias:
+ * filtro por categoria, post em destaque (só na primeira página do blog), grade e paginação.
+ */
+import PostCover from '../PostCover.astro';
+import { CATEGORY_LABELS, formatDate, getAuthor, getReadingTime, type Category, type Post } from '../../lib/blog';
+
+interface Props {
+  posts: Post[];
+  featured?: Post;
+  categories: Category[];
+  activeCategory?: Category;
+  currentPage: number;
+  lastPage: number;
+  prevUrl?: string;
+  nextUrl?: string;
+}
+
+const { posts, featured, categories, activeCategory, currentPage, lastPage, prevUrl, nextUrl } = Astro.props;
+
+const heading = activeCategory ? `${CATEGORY_LABELS[activeCategory].many} do blog` : 'Blog do Giro Design System';
+const isEmpty = !featured && posts.length === 0;
+const featuredAuthor = featured && (await getAuthor(featured));
+---
+
+<h1 class="sr-only">{heading}{currentPage > 1 ? `, página ${currentPage}` : ''}</h1>
+
+{categories.length > 0 && (
+  <nav class="blog-filter" aria-label="Categorias">
+    <a href="/blog" class="blog-filter__link" aria-current={activeCategory ? undefined : 'page'}>Todos</a>
+    {categories.map((category) => (
+      <a
+        href={`/blog/categoria/${category}`}
+        class="blog-filter__link"
+        aria-current={activeCategory === category ? 'page' : undefined}
+      >
+        {CATEGORY_LABELS[category].many}
+      </a>
+    ))}
+  </nav>
+)}
+
+{isEmpty && <p class="blog-empty">Nenhum artigo publicado ainda.</p>}
+
+{featured && (
+  <article class="post-card post-card--featured">
+    <PostCover post={featured} eager href={`/blog/${featured.id}`} />
+    <div class="post-card__body">
+      <p class="post-card__eyebrow">
+        <span class="post-card__latest">Mais recente</span>
+        <span>{CATEGORY_LABELS[featured.data.category].one}</span>
+        <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate, 'short')}</time>
+        {featured.data.draft && <span class="post-card__draft">Rascunho</span>}
+      </p>
+      <h2 class="post-card__title">
+        <a href={`/blog/${featured.id}`} class="post-card__link">{featured.data.title}</a>
+      </h2>
+      <p class="post-card__desc">{featured.data.description}</p>
+      <p class="post-card__foot">
+        <span>{featuredAuthor?.name} · {getReadingTime(featured)} min de leitura</span>
+      </p>
+    </div>
+  </article>
+)}
+
+{posts.length > 0 && (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <article class="post-card">
+          <PostCover post={post} />
+          <div class="post-card__body">
+            <p class="post-card__eyebrow">
+              <span>{CATEGORY_LABELS[post.data.category].one}</span>
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, 'short')}</time>
+              {post.data.draft && <span class="post-card__draft">Rascunho</span>}
+            </p>
+            <h2 class="post-card__title">
+              <a href={`/blog/${post.id}`} class="post-card__link">{post.data.title}</a>
+            </h2>
+            <p class="post-card__desc">{post.data.description}</p>
+            <p class="post-card__foot">
+              <span>{getReadingTime(post)} min de leitura</span>
+            </p>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+)}
+
+{lastPage > 1 && (
+  <nav class="blog-pagination" aria-label="Paginação">
+    {prevUrl ? <a href={prevUrl} class="blog-pagination__link" rel="prev">Anterior</a> : <span />}
+    <span class="blog-pagination__status">Página {currentPage} de {lastPage}</span>
+    {nextUrl ? <a href={nextUrl} class="blog-pagination__link blog-pagination__link--next" rel="next">Próxima</a> : <span />}
+  </nav>
+)}

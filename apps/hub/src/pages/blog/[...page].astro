@@ -1,0 +1,34 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import PostList from '../../components/blog/PostList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, getUsedCategories, PAGE_SIZE } from '../../lib/blog';
+import '../../styles/blog.css';
+
+// /blog, /blog/2, /blog/3… O mais recente vira o destaque da primeira página.
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPosts();
+  const [featured, ...rest] = posts;
+  return paginate(rest, { pageSize: PAGE_SIZE, props: { featured, categories: getUsedCategories(posts) } });
+}) satisfies GetStaticPaths;
+
+const { page, featured, categories } = Astro.props;
+const title = page.currentPage > 1 ? `Blog, página ${page.currentPage} — Giro Design System` : 'Blog — Giro Design System';
+---
+
+<Layout title={title} description="Novidades, releases e artigos do Giro Design System">
+  <main class="section">
+    <div class="container">
+      <PostList
+        posts={page.data}
+        featured={page.currentPage === 1 ? featured : undefined}
+        categories={categories}
+        currentPage={page.currentPage}
+        lastPage={page.lastPage}
+        prevUrl={page.url.prev}
+        nextUrl={page.url.next}
+      />
+    </div>
+  </main>
+</Layout>

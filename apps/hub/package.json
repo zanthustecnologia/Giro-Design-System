@@ -6,13 +6,16 @@
   "scripts": {
     "dev": "tinacms dev -c \"astro dev --port 4321 --open\"",
     "dev:astro": "astro dev --port 4321",
-    "build": "tinacms build && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "lint": "eslint .",
     "new-post": "node scripts/new-post.mjs"
   },
   "dependencies": {
+    "@astrojs/mdx": "^6.0.3",
     "@astrojs/react": "^5.0.4",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@giro-ds/react": "workspace:*",
     "@giro-ds/tokens": "workspace:*",
     "@tinacms/cli": "^2.2.5",
