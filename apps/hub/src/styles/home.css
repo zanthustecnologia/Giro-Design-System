@@ -1,7 +1,8 @@
 /*
- * Página inicial do Hub: bento moderno.
- * Só tokens semânticos (acompanha tema escuro e marca). Exceções comentadas:
- * ilustrações (bolhas) e a demonstração de tema claro/escuro.
+ * Página inicial do Hub.
+ * Linguagem: superfícies planas e tonais, bordas de 1px, uma única cor de marca usada
+ * com intenção (o card de React), dados reais como elemento gráfico e uma anatomia
+ * igual para todos os cards. Só tokens semânticos: acompanha tema escuro e marca.
  */
 
 .container {
@@ -10,72 +11,62 @@
   padding: 0 var(--space-container-lg);
 }
 
-.section {
-  padding: var(--space-container-2xl) 0;
+.home {
+  padding-bottom: var(--space-container-2xl);
 }
 
-.section--first {
-  padding-top: calc(70px + 16px + 40px);
+/* ===== INTRODUÇÃO ===== */
+.intro {
+  padding-top: calc(70px + 16px + 64px);
+  padding-bottom: var(--space-container-xl);
 }
 
-.section--compact {
-  padding-top: 0;
-}
-
-.section__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-gap-md);
-}
-
-.section__title {
-  font-size: var(--font-size-heading-sm);
+.intro__title {
+  max-width: 760px;
+  font-size: clamp(2rem, 4vw, var(--font-size-heading-lg));
   font-weight: var(--font-weight-heading);
   letter-spacing: var(--font-letter-spacing-heading);
+  line-height: 1.1;
   color: var(--color-text-primary);
-  margin-bottom: var(--space-stack-lg);
+  text-wrap: balance;
 }
 
-.section__more {
-  font-size: var(--font-size-label-md);
-  font-weight: var(--font-weight-label);
-  color: var(--color-text-brand);
-}
-
-.section__more:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.intro__text {
+  max-width: 620px;
+  margin-top: var(--space-stack-md);
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
 }
 
 /* ===== BENTO ===== */
 .bento {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(240px, auto);
-  gap: var(--space-gap-md);
+  grid-auto-rows: minmax(200px, auto);
+  gap: var(--space-gap-sm);
 }
 
+/* Anatomia única: rótulo, título, apoio, metadado e seta. */
 .tile {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-gap-md);
   padding: var(--space-container-md);
+  padding-bottom: calc(var(--space-container-md) + 52px);
   border: var(--border-width-default) solid var(--color-border-subtle);
   border-radius: var(--radius-xl);
   background: var(--color-surface-default);
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease;
 }
 
 .tile:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--color-border-brand) 35%, var(--color-border-subtle));
-  box-shadow: 0 16px 48px color-mix(in srgb, var(--color-interactive-primary-default) 12%, transparent);
+  border-color: var(--color-border-strong);
 }
 
-/* Card inteiro clicável: o link do título cobre o card. */
+/* O card inteiro é clicável: o link do título cobre o card. */
 .tile__link::after {
   content: '';
   position: absolute;
@@ -88,437 +79,461 @@
   outline: none;
 }
 
-.tile:has(.tile__link:focus-visible),
-.post:has(.tile__link:focus-visible) {
+.tile:has(.tile__link:focus-visible) {
   outline: var(--border-width-focus) solid var(--color-focus-ring-default);
   outline-offset: 3px;
 }
 
-.tile__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-gap-xs);
-}
-
-.tile__eyebrow {
-  font-size: var(--font-size-label-sm);
+.tile__label {
+  font-size: var(--font-size-label-md);
   font-weight: var(--font-weight-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 
 .tile__title {
+  margin-top: var(--space-stack-xs);
   font-size: var(--font-size-title-lg);
   font-weight: var(--font-weight-title-strong);
   letter-spacing: var(--font-letter-spacing-heading);
   line-height: 1.2;
-  color: var(--color-text-primary);
 }
 
-.tile--small .tile__title,
-.tile--flutter .tile__title,
-.tile--figma .tile__title {
-  font-size: var(--font-size-title-md);
-}
-
-.tile__desc {
-  max-width: 420px;
+.tile__text {
+  max-width: 440px;
+  margin-top: var(--space-stack-xs);
   font-size: var(--font-size-body-sm);
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
 
-.tile__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: var(--space-stack-2xs);
+.tile__meta {
+  margin-top: auto;
+  padding-top: var(--space-stack-md);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/*
+ * Grafismos: traço de 1px, monocromático, que explica o assunto do card.
+ * Só o elemento .accent ganha a cor da marca, e só no hover.
+ */
+.art {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 96px;
+  margin-bottom: var(--space-stack-lg);
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art * {
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.art .soft {
+  stroke: var(--color-border-default);
+}
+
+.art .dashed {
+  stroke-dasharray: 3 3;
+}
+
+.art .solid {
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+
+.art .knob {
+  fill: var(--color-surface-default);
+  stroke: var(--color-text-primary);
+}
+
+.art .ring {
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+}
+
+.art text {
+  fill: var(--color-text-secondary);
+  stroke: none;
+  font-size: 11px;
+}
+
+.art .mono {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 10px;
+}
+
+.tile:hover .art .accent {
+  stroke: var(--color-interactive-primary-default);
+}
+
+.tile:hover .art .solid.accent {
+  fill: var(--color-interactive-primary-default);
+}
+
+/* Temas: a amostra de claro e escuro é fixa nos dois temas (é a ilustração do tema). */
+.art--themes {
+  max-width: 400px;
+}
+
+.art--themes .brand {
+  fill: var(--color-interactive-primary-default);
+  stroke: none;
+}
+
+.art--themes .light {
+  fill: var(--color-neutral-0);
+  stroke: var(--color-border-default);
+}
+
+.art--themes .dark {
+  fill: var(--color-neutral-900);
+  stroke: var(--color-border-default);
+}
+
+.art--themes text {
+  font-size: 12px;
+}
+
+.art--themes .on-light {
+  fill: var(--color-neutral-900);
+}
+
+.art--themes .on-dark {
+  fill: var(--color-neutral-0);
+}
+
+/* React: o desenho de uma interface, em traço sobre a cor da marca. */
+.art--react {
+  position: absolute;
+  right: var(--space-container-md);
+  bottom: calc(var(--space-container-md) + 150px);
+  width: 50%;
+  max-width: 300px;
+  height: auto;
+  margin: 0;
+  stroke: color-mix(in srgb, var(--color-text-on-brand) 55%, transparent);
+}
+
+.art--react .soft {
+  stroke: color-mix(in srgb, var(--color-text-on-brand) 30%, transparent);
+}
+
+.art--react .solid,
+.tile--react:hover .art--react .solid.accent {
+  fill: var(--color-text-on-brand);
+}
+
+/* Seta circular no canto: um único ícone de traço, desenhado por máscara. */
+.tile__arrow {
+  position: absolute;
+  right: var(--space-container-md);
+  bottom: var(--space-container-md);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.tile__arrow::before,
+.news__arrow::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.tile__arrow--external::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E");
+}
+
+.tile:hover .tile__arrow {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: var(--color-surface-default);
+}
+
+.tile:hover .tile__arrow::before {
+  transform: translateX(2px);
+}
+
+.tile:hover .tile__arrow--external::before {
+  transform: translate(1px, -1px);
+}
+
+/* --- React: o card de destaque, em cor de marca sólida --- */
+.tile--react {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-color: transparent;
+  /* Superfície da marca (não a cor de ação): azul vivo no claro, azul profundo no escuro. */
+  background: var(--color-surface-brand-default);
+  color: var(--color-text-on-brand);
+}
+
+[data-theme='dark'] .tile--react {
+  background: var(--color-surface-brand-subtle);
+}
+
+.tile--react .tile__label,
+.tile--react .tile__text,
+.tile--react .tile__meta {
+  color: color-mix(in srgb, var(--color-text-on-brand) 78%, transparent);
+}
+
+.tile--react .tile__title {
+  font-size: var(--font-size-heading-md);
+}
+
+.tile__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+  margin-top: auto;
+}
+
+.tile__footer .tile__meta {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Dado real como elemento gráfico. */
+.tile__figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-gap-xs);
+  font-size: clamp(4rem, 9vw, var(--font-size-display-lg));
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile__figure span {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title);
+  letter-spacing: 0;
+}
+
+.tile--react .tile__arrow {
+  border-color: color-mix(in srgb, var(--color-text-on-brand) 45%, transparent);
+  color: var(--color-text-on-brand);
+}
+
+/* Sem hover no card de destaque: ele já é o elemento mais forte da página. */
+.tile--react:hover {
+  border-color: transparent;
+}
+
+.tile--react:hover .tile__arrow {
+  border-color: color-mix(in srgb, var(--color-text-on-brand) 45%, transparent);
+  background: transparent;
+  color: var(--color-text-on-brand);
+}
+
+.tile--react:hover .tile__arrow::before {
+  transform: none;
+}
+
+/* --- Larguras --- */
+.tile--wide {
+  grid-column: span 2;
+}
+
+.tile--full {
+  grid-column: 1 / -1;
+}
+
+/* --- Superfície tonal (Material): um tom da marca, sem degradê --- */
+.tile--tonal {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-surface-brand-subtle) 55%, var(--color-surface-default));
+}
+
+/*
+ * No escuro, a mesma relação do claro: o card de React é a marca forte e este é um
+ * toque suave da marca sobre a superfície.
+ */
+[data-theme='dark'] .tile--tonal {
+  background: color-mix(in srgb, var(--color-surface-brand-subtle) 30%, var(--color-surface-default));
+}
+
+.tile--tonal:hover {
+  border-color: color-mix(in srgb, var(--color-border-brand) 45%, transparent);
+}
+
+/* --- Gerações --- */
+.tile--generation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-container-lg);
+  padding-bottom: var(--space-container-md);
+}
+
+/* Linha do tempo: nó cheio para a vigente, vazado e tracejado para a próxima. */
+.generation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 36px;
+}
+
+.generation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+}
+
+.generation::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  right: calc(-1 * var(--space-container-lg));
+  border-top: var(--border-width-default) solid var(--color-border-strong);
+}
+
+.generation--next {
+  padding-right: 56px;
+}
+
+.generation--next::before {
+  border: 1.5px solid var(--color-text-primary);
+  background: var(--color-surface-default);
+}
+
+.generation--next::after {
+  right: 0;
+  border-top-style: dashed;
+  border-top-color: var(--color-border-default);
+}
+
+.generation__name {
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-heading-md);
+  font-weight: var(--font-weight-heading);
+  letter-spacing: var(--font-letter-spacing-heading);
+  line-height: 1.1;
+}
+
+.generation__name--next {
+  color: var(--color-text-brand);
+}
+
+/* ===== BLOG ===== */
+.news {
+  margin-top: var(--space-container-2xl);
+}
+
+.news__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--space-stack-md);
+}
+
+.news__title {
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  letter-spacing: var(--font-letter-spacing-heading);
+  color: var(--color-text-primary);
+}
+
+.news__more {
   font-size: var(--font-size-label-md);
   font-weight: var(--font-weight-label);
   color: var(--color-text-brand);
 }
 
-.tile__cta::after {
-  content: '→';
-  transition: transform 0.2s ease;
+.news__more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.tile__cta--external::after {
-  content: '↗';
+.news__list {
+  list-style: none;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
 }
 
-.tile:hover .tile__cta::after {
-  transform: translateX(4px);
-}
-
-.tile__visual {
-  flex: 1;
+.news__item {
+  position: relative;
   display: grid;
-  place-items: center;
-  min-height: 96px;
-}
-
-/* --- React: grande, com componentes reais do Giro --- */
-.tile--react {
-  grid-column: span 2;
-  grid-row: span 2;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--color-surface-brand-subtle) 45%, var(--color-surface-default)) 0%,
-    var(--color-surface-default) 55%
-  );
-}
-
-.tile__stage {
-  margin-top: auto;
-  padding: var(--space-inset-lg);
-  border: var(--border-width-default) solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-default);
-  box-shadow: var(--shadow-overlay);
-}
-
-.tile--react .tile__stage {
-  transition: transform 0.3s ease;
-}
-
-.tile--react:hover .tile__stage {
-  transform: translateY(-4px);
-}
-
-.showcase {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-gap-md);
+  padding: var(--space-inset-md) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
 }
 
-.showcase__row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-gap-sm);
-}
-
-.showcase__row--end {
-  flex-wrap: wrap;
-}
-
-.showcase__lines {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.showcase__lines strong {
-  font-size: var(--font-size-body-sm);
-  font-weight: var(--font-weight-title-strong);
-  color: var(--color-text-primary);
-}
-
-.showcase__lines span {
-  font-size: var(--font-size-label-sm);
-  color: var(--color-text-secondary);
-}
-
-.showcase__spacer {
-  flex: 1;
-}
-
-/* --- Flutter e Figma: fundo com um toque de cor + ilustração --- */
-.tile--flutter {
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--color-interactive-secondary-default) 16%, var(--color-surface-default)) 0%,
-    var(--color-surface-default) 70%
-  );
-}
-
-.tile--figma {
-  /* Roxo do Figma (decorativo) misturado à superfície do tema. */
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, #8e44ad 12%, var(--color-surface-default)) 0%,
-    var(--color-surface-default) 70%
-  );
-}
-
-/* Ilustrações: cores fixas de propósito. */
-.blobs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: 112px;
-  height: 112px;
-  transition: transform 0.4s ease;
-}
-
-.tile:hover .blobs {
-  transform: rotate(-8deg) scale(1.05);
-}
-
-.blob { border-radius: 50%; }
-.blob--f1 { background: linear-gradient(135deg, #54d68a, #0aed9b); border-radius: 40% 60% 55% 45% / 55% 45% 60% 40%; }
-.blob--f2 { background: linear-gradient(135deg, #6cf4c3, #0ab16b); border-radius: 60% 40% 45% 55% / 40% 60% 40% 60%; }
-.blob--f3 { background: linear-gradient(135deg, #d3ff9a, #8cd92a); border-radius: 50% 50% 60% 40% / 60% 40% 60% 40%; }
-.blob--f4 { background: linear-gradient(135deg, #cadaff, #3b45f2); border-radius: 45% 55% 40% 60% / 45% 55% 45% 55%; }
-.blob--g1 { background: linear-gradient(135deg, #cadaff, #3b45f2); }
-.blob--g2 { background: linear-gradient(135deg, #d2b4de, #8e44ad); border-radius: 40% 60% 60% 40% / 50% 50% 50% 50%; }
-.blob--g3 { background: linear-gradient(135deg, #ffc7d8, #e81e42); border-radius: 60% 40% 40% 60% / 50% 50% 50% 50%; }
-.blob--g4 { background: linear-gradient(135deg, #c1fae6, #0aed9b); }
-
-/* --- Temas e marca --- */
-.tile--themes {
-  grid-column: span 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-gap-lg);
-}
-
-.themes-demo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-gap-sm);
-  margin-top: 0;
-  padding: var(--space-inset-md);
-}
-
-/*
- * Demonstração: os dois painéis mostram SEMPRE claro e escuro, em qualquer tema
- * da página, por isso usam os valores das camadas core (ilustração, não interface).
- */
-.themes-demo__pane {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: var(--radius-md);
-}
-
-.themes-demo__pane--light {
-  background: var(--color-neutral-0);
-  border: 1px solid var(--color-neutral-200);
-  --demo-text: var(--color-neutral-800);
-  --demo-line: var(--color-neutral-200);
-}
-
-.themes-demo__pane--dark {
-  background: var(--color-neutral-900);
-  border: 1px solid var(--color-neutral-825);
-  --demo-text: var(--color-neutral-300);
-  --demo-line: var(--color-neutral-825);
-}
-
-.themes-demo__label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--demo-text);
-}
-
-.themes-demo__line {
-  height: 8px;
-  border-radius: 4px;
-  background: var(--demo-line);
-}
-
-.themes-demo__line--short {
-  width: 60%;
-}
-
-.themes-demo__button {
-  align-self: flex-end;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--color-interactive-primary-default);
-  color: var(--color-text-on-brand);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-/* Marcas whitelabel de exemplo. */
-.themes-demo__brands {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-
-.themes-demo__brands span {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--color-surface-default), 0 0 0 3px var(--color-border-subtle);
-}
-
-/* --- Cards pequenos --- */
-.tile__visual--chain {
-  justify-items: start;
-  align-content: center;
-  gap: 6px;
-}
-
-.chain__step {
-  padding: 3px 10px;
-  border: var(--border-width-default) solid var(--color-border-subtle);
-  border-radius: var(--radius-full);
-  background: var(--color-surface-subtle);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-  color: var(--color-text-secondary);
-}
-
-.chain__step:nth-child(2) { margin-left: 14px; }
-.chain__step:nth-child(3) { margin-left: 28px; }
-
-.chain__step--value {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--color-surface-brand-subtle);
-  color: var(--color-text-brand);
-}
-
-.chain__step--value i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--color-interactive-primary-default);
-}
-
-.tile__visual--a11y {
-  grid-auto-flow: column;
-  align-items: center;
-  justify-content: start;
-  gap: var(--space-gap-sm);
-}
-
-.a11y__big {
-  font-size: 56px;
-  font-weight: var(--font-weight-display);
-  letter-spacing: var(--font-letter-spacing-display);
-  line-height: 1;
-  color: var(--color-text-primary);
-}
-
-.a11y__ratio {
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-success-subtle);
-  color: var(--color-text-success);
-  font-size: var(--font-size-label-md);
-  font-weight: var(--font-weight-label-strong);
-}
-
-.tile__visual--code {
-  justify-items: start;
-  align-content: center;
-  gap: 8px;
-}
-
-.tile__visual--code code {
-  padding: 6px 10px;
-  border: var(--border-width-default) solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-subtle);
+.news__item time {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
   font-size: 12px;
   color: var(--color-text-secondary);
 }
 
-.tile__visual--code code + code {
-  margin-left: 18px;
-  border-color: color-mix(in srgb, var(--color-border-brand) 45%, var(--color-border-subtle));
-  background: var(--color-surface-brand-subtle);
+.news__link {
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-primary);
+}
+
+.news__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.news__link:focus-visible {
+  outline: none;
+}
+
+.news__item:has(.news__link:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+.news__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+}
+
+.news__item:hover .news__link {
   color: var(--color-text-brand);
 }
 
-.tile__visual--chat {
-  justify-items: stretch;
-  align-content: center;
-  gap: 8px;
-  width: 100%;
+.news__item:hover .news__arrow {
+  color: var(--color-text-brand);
 }
 
-.chat__bubble {
-  justify-self: start;
-  max-width: 90%;
-  padding: 8px 12px;
-  border-radius: 14px 14px 14px 4px;
-  background: var(--color-surface-sunken);
-  font-size: var(--font-size-label-sm);
-  color: var(--color-text-primary);
-}
-
-.chat__bubble--user {
-  justify-self: end;
-  border-radius: 14px 14px 4px 14px;
-  background: var(--color-interactive-primary-default);
-  color: var(--color-text-on-brand);
-}
-
-/* ===== BLOG ===== */
-.posts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-gap-md);
-  list-style: none;
-}
-
-.post {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-gap-xs);
-  height: 100%;
-  padding: var(--space-container-md);
-  border: var(--border-width-default) solid var(--color-border-subtle);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface-default);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.post:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--color-border-brand) 35%, var(--color-border-subtle));
-  box-shadow: 0 16px 48px color-mix(in srgb, var(--color-interactive-primary-default) 10%, transparent);
-}
-
-.post time {
-  font-size: var(--font-size-label-sm);
-  color: var(--color-text-secondary);
-}
-
-.post__title {
-  font-size: var(--font-size-title-sm);
-  font-weight: var(--font-weight-title-strong);
-  line-height: 1.3;
-  color: var(--color-text-primary);
-}
-
-.post__desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: var(--font-size-body-sm);
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-}
-
-/* ===== ATALHOS ===== */
-.shortcuts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-gap-md);
-}
-
-.shortcuts .foundation-card {
-  border-radius: var(--radius-xl);
+.news__item:hover .news__arrow::before {
+  transform: translateX(3px);
 }
 
 /* ===== FOOTER ===== */
 .footer {
-  margin-top: var(--space-container-xl);
   border-top: var(--border-width-default) solid var(--color-border-subtle);
   background: var(--color-surface-default);
   padding: var(--space-container-2xl) 0 var(--space-container-lg);
@@ -543,14 +558,9 @@
 }
 
 .footer__brand p {
-  max-width: 320px;
+  max-width: 300px;
   font-size: var(--font-size-body-sm);
   color: var(--color-text-secondary);
-}
-
-.footer__versions {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: var(--font-size-label-sm) !important;
 }
 
 .footer nav {
@@ -561,11 +571,9 @@
 
 .footer__heading {
   margin-bottom: 4px;
-  font-size: var(--font-size-label-sm);
+  font-size: var(--font-size-label-md);
   font-weight: var(--font-weight-label-strong);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .footer nav a {
@@ -580,11 +588,18 @@
 }
 
 .footer__bottom {
-  margin-top: var(--space-container-lg);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  margin-top: var(--space-container-xl);
   padding-top: var(--space-inset-lg);
   border-top: var(--border-width-default) solid var(--color-border-subtle);
   font-size: var(--font-size-label-sm);
   color: var(--color-text-secondary);
+}
+
+.footer__mono {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 /* ===== RESPONSIVO ===== */
@@ -595,6 +610,7 @@
 
   .tile--react {
     grid-row: span 1;
+    min-height: 420px;
   }
 
   .footer__grid {
@@ -603,13 +619,25 @@
 }
 
 @media (max-width: 760px) {
-  .tile--themes {
+  .tile--generation {
     grid-template-columns: 1fr;
+    padding-bottom: calc(var(--space-container-md) + 52px);
   }
 
-  .posts,
-  .shortcuts {
-    grid-template-columns: 1fr;
+  .generation--next {
+    padding-right: 0;
+  }
+
+  .generation::after {
+    display: none;
+  }
+
+  .news__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .news__item time {
+    grid-column: 1 / -1;
   }
 }
 
@@ -618,17 +646,28 @@
     padding: 0 var(--space-container-sm);
   }
 
+  .intro {
+    padding-top: calc(70px + 16px + 40px);
+  }
 
   .bento {
     grid-template-columns: 1fr;
   }
 
   .tile--react,
-  .tile--themes {
+  .tile--wide {
     grid-column: span 1;
+  }
+
+  .art--react {
+    display: none;
   }
 
   .footer__grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
   }
 }

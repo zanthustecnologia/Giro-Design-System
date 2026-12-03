@@ -7,12 +7,13 @@
   width: calc(100% - 64px);
   max-width: 1136px;
   z-index: 100;
-  /* Vidro legível nos dois temas: superfície translúcida + desfoque. */
-  background: color-mix(in oklab, var(--color-surface-default) 72%, transparent);
+  /* Vidro: sem cor de fundo, só desfoque, borda e sombra leve. */
+  background: transparent;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: var(--border-width-default) solid var(--color-border-subtle);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-raised);
   transition: width 0.3s ease, max-width 0.3s ease;
 }
 

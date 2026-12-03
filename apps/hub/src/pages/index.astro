@@ -1,19 +1,21 @@
 ﻿---
-import { getCollection } from 'astro:content';
-
-import FoundationCard from '../components/FoundationCard.astro';
-import ComponentShowcase from '../components/ComponentShowcase';
 import Layout from '../layouts/Layout.astro';
-import reactPkg from '../../../../packages/react/package.json';
-import tokensPkg from '../../../../packages/tokens/package.json';
+import TileArt from '../components/TileArt.astro';
+import { formatDate, getPosts } from '../lib/blog';
+import generations from '../../../../packages/version/src/generations.json';
+import { PACKAGE_VERSIONS } from '../../../../packages/version/src/generated/semver';
 import '../styles/home.css';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+// Dados reais, lidos do monorepo no build.
+const componentCount = new Set(
+  Object.keys(import.meta.glob('../../../../packages/react/src/components/*/*.tsx')).map((file) =>
+    file.split('/').at(-2),
+  ),
+).size;
+const currentGeneration = generations.find((g) => g.status === 'current');
+const nextGeneration = generations.find((g) => g.status === 'next');
 
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+const posts = (await getPosts()).slice(0, 4);
 
 const SB = '/storybook/?path=/docs/';
 const docs = {
@@ -26,190 +28,147 @@ const docs = {
   changelog: `${SB}changelog--docs`,
   contribute: `${SB}contribua--docs`,
   components: `${SB}components-avatar--docs`,
+  generations: `${SB}gera%C3%A7%C3%B5es--docs`,
 };
 const FIGMA = 'https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7';
 const GITHUB = 'https://github.com/zanthustecnologia/Giro-Design-System';
 const NPM = 'https://www.npmjs.com/package/@giro-ds/react';
+
+const v = PACKAGE_VERSIONS;
 ---
 
 <Layout title="Giro Design System" description="O design system AI-Driven da Zanthus e da Neos">
-  <main>
+  <main class="home">
+    <!-- ===== INTRODUÇÃO ===== -->
+    <section class="intro container" aria-labelledby="intro-title">
+      <h1 id="intro-title" class="intro__title">Design System da Zanthus e da Neos</h1>
+      <p class="intro__text">
+        Componentes, design tokens e diretrizes para construir produtos consistentes, acessíveis e com a marca de
+        cada produto.
+      </p>
+    </section>
+
     <!-- ===== BENTO ===== -->
-    <section class="section section--first" aria-labelledby="explore-title">
-      <div class="container">
-        <h1 id="explore-title" class="section__title">Explore o Giro</h1>
+    <section class="container" aria-label="Explore o Giro">
+      <div class="bento">
+        <!-- React: o único card com a cor da marca -->
+        <article class="tile tile--react">
+          <TileArt kind="react" />
+          <p class="tile__label">Web</p>
+          <h2 class="tile__title"><a href={docs.components} class="tile__link">Componentes React</a></h2>
+          <p class="tile__text">Documentação interativa no Storybook, com tema escuro e marca do produto.</p>
+          <div class="tile__footer">
+            <p class="tile__figure">
+              {componentCount}
+              <span>componentes</span>
+            </p>
+            <span class="tile__meta">@giro-ds/react {v.react}</span>
+          </div>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
 
-        <div class="bento">
-          <!-- React -->
-          <article class="tile tile--react">
-            <div class="tile__text">
-              <p class="tile__eyebrow">Web · React {reactPkg.version}</p>
-              <h3 class="tile__title">
-                <a href={docs.components} class="tile__link">Componentes React</a>
-              </h3>
-              <p class="tile__desc">Documentados e interativos no Storybook, prontos para tema escuro e marca.</p>
-              <span class="tile__cta" aria-hidden="true">Acessar Storybook</span>
-            </div>
-            <div class="tile__stage" inert aria-hidden="true">
-              <ComponentShowcase />
-            </div>
-          </article>
+        <article class="tile">
+          <TileArt kind="flutter" />
+          <p class="tile__label">Mobile e desktop</p>
+          <h2 class="tile__title"><a href="/widgetbook" class="tile__link">Widgets Flutter</a></h2>
+          <span class="tile__meta">flutter_giro {v.flutter_giro}</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
 
-          <!-- Flutter -->
-          <article class="tile tile--flutter">
-            <div class="tile__visual" aria-hidden="true">
-              <div class="blobs">
-                <span class="blob blob--f1"></span>
-                <span class="blob blob--f2"></span>
-                <span class="blob blob--f3"></span>
-                <span class="blob blob--f4"></span>
+        <article class="tile">
+          <TileArt kind="figma" />
+          <p class="tile__label">Design</p>
+          <h2 class="tile__title">
+            <a href={FIGMA} target="_blank" rel="noopener noreferrer" class="tile__link">
+              Biblioteca no Figma<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </h2>
+          <span class="tile__meta">Componentes e estilos</span>
+          <span class="tile__arrow tile__arrow--external" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile tile--wide tile--tonal">
+          <TileArt kind="themes" />
+          <p class="tile__label">Temas e marca</p>
+          <h2 class="tile__title"><a href={docs.themes} class="tile__link">Claro, escuro e whitelabel</a></h2>
+          <p class="tile__text">
+            O tema escuro vem pronto. Cada produto aplica a própria marca com um único arquivo.
+          </p>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="tokens" />
+          <p class="tile__label">Fundações</p>
+          <h2 class="tile__title"><a href={docs.intro} class="tile__link">Design tokens</a></h2>
+          <span class="tile__meta">@giro-ds/tokens {v.tokens}</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="a11y" />
+          <p class="tile__label">WCAG 2.2 AA</p>
+          <h2 class="tile__title"><a href={docs.a11y} class="tile__link">Acessibilidade</a></h2>
+          <span class="tile__meta">Contraste, teclado e foco</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="migration" />
+          <p class="tile__label">Para quem já usa</p>
+          <h2 class="tile__title"><a href={docs.migration} class="tile__link">Guia de migração</a></h2>
+          <span class="tile__meta">Sem breaking changes</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="mcp" />
+          <p class="tile__label">IA</p>
+          <h2 class="tile__title"><a href={docs.mcp} class="tile__link">Giro MCP</a></h2>
+          <span class="tile__meta">@giro-ds/mcp {v.mcp}</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        {currentGeneration && (
+          <article class="tile tile--full tile--generation">
+            <div class="generation">
+              <p class="tile__label">Geração vigente</p>
+              <h2 class="generation__name">
+                <a href={docs.generations} class="tile__link">{currentGeneration.name}</a>
+              </h2>
+              <p class="tile__text">{currentGeneration.concept}. {currentGeneration.synthesis}</p>
+            </div>
+            {nextGeneration && (
+              <div class="generation generation--next">
+                <p class="tile__label">Próxima</p>
+                <p class="generation__name generation__name--next">{nextGeneration.name}</p>
+                <p class="tile__text">{nextGeneration.concept}. {nextGeneration.synthesis}</p>
               </div>
-            </div>
-            <div class="tile__text">
-              <p class="tile__eyebrow">Mobile e desktop</p>
-              <h3 class="tile__title"><a href="/widgetbook" class="tile__link">Widgets Flutter</a></h3>
-              <span class="tile__cta" aria-hidden="true">Acessar Widgetbook</span>
-            </div>
+            )}
+            <span class="tile__arrow" aria-hidden="true"></span>
           </article>
-
-          <!-- Figma -->
-          <article class="tile tile--figma">
-            <div class="tile__visual" aria-hidden="true">
-              <div class="blobs">
-                <span class="blob blob--g1"></span>
-                <span class="blob blob--g2"></span>
-                <span class="blob blob--g3"></span>
-                <span class="blob blob--g4"></span>
-              </div>
-            </div>
-            <div class="tile__text">
-              <p class="tile__eyebrow">Design</p>
-              <h3 class="tile__title">
-                <a href={FIGMA} target="_blank" rel="noopener noreferrer" class="tile__link">
-                  Biblioteca no Figma<span class="sr-only"> (abre em nova aba)</span>
-                </a>
-              </h3>
-              <span class="tile__cta tile__cta--external" aria-hidden="true">Abrir no Figma</span>
-            </div>
-          </article>
-
-          <!-- Temas e marca -->
-          <article class="tile tile--themes">
-            <div class="tile__text">
-              <p class="tile__eyebrow">Temas e marca</p>
-              <h3 class="tile__title"><a href={docs.themes} class="tile__link">Escuro e whitelabel</a></h3>
-              <p class="tile__desc">
-                O tema escuro vem pronto. Produtos whitelabel aplicam a própria marca com um único arquivo.
-              </p>
-              <span class="tile__cta" aria-hidden="true">Ver como funciona</span>
-            </div>
-            <div class="tile__stage themes-demo" aria-hidden="true">
-              <div class="themes-demo__pane themes-demo__pane--light">
-                <span class="themes-demo__label">Claro</span>
-                <span class="themes-demo__line"></span>
-                <span class="themes-demo__line themes-demo__line--short"></span>
-                <span class="themes-demo__button">Salvar</span>
-              </div>
-              <div class="themes-demo__pane themes-demo__pane--dark">
-                <span class="themes-demo__label">Escuro</span>
-                <span class="themes-demo__line"></span>
-                <span class="themes-demo__line themes-demo__line--short"></span>
-                <span class="themes-demo__button">Salvar</span>
-              </div>
-              <div class="themes-demo__brands">
-                <span style="background:#3B45F2"></span>
-                <span style="background:#F25C05"></span>
-                <span style="background:#059669"></span>
-                <span style="background:#7C3AED"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Tokens -->
-          <article class="tile tile--small">
-            <div class="tile__visual tile__visual--chain" aria-hidden="true">
-              <span class="chain__step">button.background</span>
-              <span class="chain__step">interactive.primary</span>
-              <span class="chain__step chain__step--value"><i></i>brand.500</span>
-            </div>
-            <div class="tile__text">
-              <p class="tile__eyebrow">Fundações · tokens {tokensPkg.version}</p>
-              <h3 class="tile__title"><a href={docs.intro} class="tile__link">Design tokens</a></h3>
-            </div>
-          </article>
-
-          <!-- Acessibilidade -->
-          <article class="tile tile--small">
-            <div class="tile__visual tile__visual--a11y" aria-hidden="true">
-              <span class="a11y__big">AA</span>
-              <span class="a11y__ratio">18,7:1</span>
-            </div>
-            <div class="tile__text">
-              <p class="tile__eyebrow">WCAG 2.2</p>
-              <h3 class="tile__title"><a href={docs.a11y} class="tile__link">Acessibilidade</a></h3>
-            </div>
-          </article>
-
-          <!-- Migração -->
-          <article class="tile tile--small">
-            <div class="tile__visual tile__visual--code" aria-hidden="true">
-              <code><s>tokens.css</s></code>
-              <code>giro-tokens.css</code>
-            </div>
-            <div class="tile__text">
-              <p class="tile__eyebrow">Para quem já usa</p>
-              <h3 class="tile__title"><a href={docs.migration} class="tile__link">Guia de migração</a></h3>
-            </div>
-          </article>
-
-          <!-- MCP -->
-          <article class="tile tile--small">
-            <div class="tile__visual tile__visual--chat" aria-hidden="true">
-              <span class="chat__bubble chat__bubble--user">Crie um formulário de login</span>
-              <span class="chat__bubble">TextField, Button…</span>
-            </div>
-            <div class="tile__text">
-              <p class="tile__eyebrow">IA</p>
-              <h3 class="tile__title"><a href={docs.mcp} class="tile__link">Giro MCP</a></h3>
-            </div>
-          </article>
-        </div>
+        )}
       </div>
     </section>
 
     <!-- ===== BLOG ===== -->
     {posts.length > 0 && (
-      <section class="section" aria-labelledby="blog-title">
-        <div class="container">
-          <div class="section__head">
-            <h2 id="blog-title" class="section__title">Do blog</h2>
-            <a href="/blog" class="section__more">Ver todos <span aria-hidden="true">→</span></a>
-          </div>
-          <ul class="posts">
-            {posts.map((post) => (
-              <li>
-                <article class="post">
-                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-                  <h3 class="post__title">
-                    <a href={`/blog/${post.id}`} class="tile__link">{post.data.title}</a>
-                  </h3>
-                  <p class="post__desc">{post.data.description}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
+      <section class="container news" aria-labelledby="news-title">
+        <div class="news__head">
+          <h2 id="news-title" class="news__title">Do blog</h2>
+          <a href="/blog" class="news__more">Ver todos</a>
         </div>
+        <ul class="news__list">
+          {posts.map((post) => (
+            <li class="news__item">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, 'short')}</time>
+              <a href={`/blog/${post.id}`} class="news__link">{post.data.title}</a>
+              <span class="news__arrow" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ul>
       </section>
     )}
-
-    <!-- ===== ATALHOS ===== -->
-    <section class="section section--compact" aria-label="Atalhos">
-      <div class="container shortcuts">
-        <FoundationCard icon="🚀" title="Primeiros passos" description="Instale os pacotes e use o primeiro componente." href={docs.start} linkLabel="Começar" />
-        <FoundationCard icon="🤝" title="Contribua" description="Como propor componentes, reportar bugs e evoluir o Giro." href={docs.contribute} linkLabel="Ver guia" />
-        <FoundationCard icon="📝" title="Changelog" description="Tudo o que mudou em cada versão dos pacotes." href={docs.changelog} linkLabel="Ver novidades" />
-      </div>
-    </section>
   </main>
 
   <!-- ===== FOOTER ===== -->
@@ -218,7 +177,6 @@ const NPM = 'https://www.npmjs.com/package/@giro-ds/react';
       <div class="footer__brand">
         <strong>Giro Design System</strong>
         <p>O design system AI-Driven da Zanthus e da Neos.</p>
-        <p class="footer__versions">@giro-ds/react {reactPkg.version} · @giro-ds/tokens {tokensPkg.version}</p>
       </div>
       <nav aria-label="Documentação">
         <h2 class="footer__heading">Documentação</h2>
@@ -226,23 +184,26 @@ const NPM = 'https://www.npmjs.com/package/@giro-ds/react';
         <a href={docs.intro}>Design tokens</a>
         <a href={docs.a11y}>Acessibilidade</a>
         <a href={docs.migration}>Guia de migração</a>
+        <a href={docs.generations}>Gerações</a>
       </nav>
       <nav aria-label="Recursos">
         <h2 class="footer__heading">Recursos</h2>
         <a href="/storybook">Storybook</a>
         <a href="/widgetbook">Widgetbook</a>
         <a href={FIGMA} target="_blank" rel="noopener noreferrer">Figma<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href="/blog">Blog</a>
+        <a href={docs.changelog}>Changelog</a>
       </nav>
       <nav aria-label="Comunidade">
         <h2 class="footer__heading">Comunidade</h2>
         <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
         <a href={NPM} target="_blank" rel="noopener noreferrer">npm<span class="sr-only"> (abre em nova aba)</span></a>
         <a href={docs.contribute}>Contribua</a>
+        <a href="/blog">Blog</a>
       </nav>
     </div>
     <div class="container footer__bottom">
-      <span>© {new Date().getFullYear()} Zanthus Tecnologia. Todos os direitos reservados.</span>
+      <span>© {new Date().getFullYear()} Zanthus Tecnologia</span>
+      {currentGeneration && <span class="footer__mono">Giro · {currentGeneration.name}</span>}
     </div>
   </footer>
 </Layout>

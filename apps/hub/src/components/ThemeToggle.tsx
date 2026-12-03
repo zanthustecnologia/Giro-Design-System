@@ -45,10 +45,11 @@ export default function ThemeToggle() {
 
   return (
     <Button
-      variant="text"
+      variant="outlined"
       size="sm"
       iconOnly
-      icon={theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+      // O ícone mostra o tema atual; o rótulo acessível diz o que o clique faz.
+      icon={theme === 'dark' ? <MoonIcon /> : <SunIcon />}
       ariaLabel={label}
       onClick={toggle}
     />
