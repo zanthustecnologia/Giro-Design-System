@@ -6,18 +6,25 @@
  */
 
 /* ===== CASCA ===== */
+/*
+ * Mesmo respiro da home: header → título igual a ações → divisória.
+ * 88px = 16 (topo do header fixo) + 70 (altura) + 2 (bordas).
+ */
 .pg {
+  --intro-gap: var(--space-container-xl);
   max-width: 1200px;
   margin: 0 auto;
-  padding: calc(70px + 16px + 64px) var(--space-container-lg) var(--space-container-2xl);
+  padding: calc(88px + var(--intro-gap)) var(--space-container-lg) var(--space-container-2xl);
 }
 
 .pg-intro {
-  padding-bottom: var(--space-container-lg);
+  padding-bottom: var(--intro-gap);
   border-bottom: var(--border-width-default) solid var(--color-border-subtle);
 }
 
+/* text-box corta a sobra da fonte acima das maiúsculas: o respiro visível é o do token. */
 .pg-title {
+  text-box: trim-start cap alphabetic;
   font-size: clamp(2rem, 4vw, var(--font-size-heading-lg));
   font-weight: var(--font-weight-heading);
   letter-spacing: var(--font-letter-spacing-heading);
@@ -353,6 +360,7 @@
 
 @media (max-width: 640px) {
   .pg {
-    padding: calc(70px + 16px + 40px) var(--space-container-sm) var(--space-container-xl);
+    --intro-gap: var(--space-container-lg);
+    padding: calc(var(--hub-gutter-mobile) + 72px + var(--intro-gap)) var(--hub-gutter-mobile) var(--hub-gutter-mobile);
   }
 }

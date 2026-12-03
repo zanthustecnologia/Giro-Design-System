@@ -6,6 +6,7 @@ import '../styles/header.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
+import Cursor from '../components/Cursor.astro';
 import MobileMenu from '../components/MobileMenu';
 import ThemeToggle from '../components/ThemeToggle';
 import { FEEDBACK_URL, NAV_LINKS } from '../components/nav';
@@ -85,17 +86,12 @@ const logo = logoSvg
 
           <div class="header__actions">
             <nav class="header__nav" aria-label="Links principais">
-              {NAV_LINKS.map((link) =>
-                link.external ? (
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" class="header__nav-link">
-                    {link.label}
-                    <span class="header__external" aria-hidden="true">↗</span>
-                    <span class="sr-only">(abre em nova aba)</span>
-                  </a>
-                ) : (
-                  <a href={link.href} class="header__nav-link">{link.label}</a>
-                ),
-              )}
+              {NAV_LINKS.map((link) => (
+                <Button href={link.href} external={link.external} variant="text" size="sm">
+                  {link.label}
+                  {link.external && <span class="sr-only"> (abre em nova aba)</span>}
+                </Button>
+              ))}
               <Button href={FEEDBACK_URL} external variant="filled" size="sm">Feedback</Button>
             </nav>
             <ThemeToggle client:only="react" />
@@ -108,6 +104,9 @@ const logo = logoSvg
 
       <slot />
     </div>
+
+    <!-- Fora da casca isolada (.page): fica acima do header e dos portais. -->
+    <Cursor />
 
     <script>
       const header = document.querySelector('.header');

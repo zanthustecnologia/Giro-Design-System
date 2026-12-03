@@ -1,3 +1,11 @@
+/*
+ * Margem da página no celular (até 640px): topo do header, laterais e fim da página.
+ * Valor definido pelo design (fora da escala de espaçamento, que tem 16 e 20).
+ */
+:root {
+  --hub-gutter-mobile: 19px;
+}
+
 /* ===== RESET & BASE ===== */
 *, *::before, *::after {
   box-sizing: border-box;

@@ -36,9 +36,6 @@ export default function MobileMenu() {
               onClick={() => setOpen(false)}
             >
               <span>{link.label}</span>
-              {link.external && (
-                <span aria-hidden="true">↗</span>
-              )}
               {link.external && <span className="sr-only">(abre em nova aba)</span>}
             </a>
           ))}

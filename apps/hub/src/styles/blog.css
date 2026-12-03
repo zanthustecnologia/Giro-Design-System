@@ -342,11 +342,12 @@
 
 @media (max-width: 640px) {
   .section {
-    padding-top: calc(70px + 16px + 40px);
+    padding-top: calc(70px + var(--hub-gutter-mobile) + 40px);
+    padding-bottom: var(--hub-gutter-mobile);
   }
 
   .container {
-    padding: 0 var(--space-container-sm);
+    padding: 0 var(--hub-gutter-mobile);
   }
 
   .post-list {

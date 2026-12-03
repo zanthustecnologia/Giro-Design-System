@@ -540,12 +540,13 @@ a.post-header__author:hover {
 
 @media (max-width: 640px) {
   .section {
-    padding-top: calc(70px + 16px + 32px);
+    padding-top: calc(70px + var(--hub-gutter-mobile) + 32px);
+    padding-bottom: var(--hub-gutter-mobile);
   }
 
   .post-layout,
   .post-layout--toc {
-    padding: 0 var(--space-container-sm);
+    padding: 0 var(--hub-gutter-mobile);
   }
 
   .post-nav {

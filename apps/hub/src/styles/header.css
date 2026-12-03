@@ -43,36 +43,11 @@
   height: 28px;
 }
 
+/* Links: Button terciário (variant="text") do Giro; o botão já traz o próprio respiro. */
 .header__nav {
   display: flex;
   align-items: center;
-  gap: var(--space-gap-lg);
-}
-
-.header__nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-gap-2xs);
-  font-size: var(--font-size-label-md);
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.header__nav-link:hover {
-  color: var(--color-text-primary);
-}
-
-.header__nav-link:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
-  outline-offset: 4px;
-  border-radius: var(--radius-xs);
-}
-
-/* Seta discreta que sinaliza link externo (o texto acessível fica em .sr-only). */
-.header__external {
-  font-size: 0.85em;
-  opacity: 0.7;
+  gap: var(--space-gap-md);
 }
 
 .header__actions {
@@ -105,7 +80,8 @@
 @media (max-width: 640px) {
   .header,
   .header--scrolled {
-    width: calc(100% - 32px);
+    top: var(--hub-gutter-mobile);
+    width: calc(100% - 2 * var(--hub-gutter-mobile));
   }
 
   .header__inner {

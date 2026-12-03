@@ -16,12 +16,22 @@
 }
 
 /* ===== INTRODUÇÃO ===== */
+/*
+ * O respiro entre o header e o título é o mesmo entre o texto e o bento.
+ * 88px = 16 (topo do header fixo) + 70 (altura) + 2 (bordas).
+ */
 .intro {
-  padding-top: calc(70px + 16px + 64px);
-  padding-bottom: var(--space-container-xl);
+  --intro-gap: var(--space-container-xl);
+  padding-top: calc(88px + var(--intro-gap));
+  padding-bottom: var(--intro-gap);
 }
 
+/*
+ * text-box corta a sobra da fonte acima das maiúsculas (título) e abaixo da linha de base
+ * (texto): o respiro visível fica igual ao token. Navegador sem suporte ignora (~3px a mais).
+ */
 .intro__title {
+  text-box: trim-start cap alphabetic;
   max-width: 760px;
   font-size: clamp(2rem, 4vw, var(--font-size-heading-lg));
   font-weight: var(--font-weight-heading);
@@ -32,6 +42,7 @@
 }
 
 .intro__text {
+  text-box: trim-end cap alphabetic;
   max-width: 620px;
   margin-top: var(--space-stack-md);
   font-size: var(--font-size-body-lg);
@@ -227,7 +238,16 @@
   stroke: color-mix(in srgb, var(--color-text-on-brand) 30%, transparent);
 }
 
-.art--react .solid,
+.art--react .solid {
+  fill: var(--color-text-on-brand);
+}
+
+/* Como nos outros cards, o destaque acende no hover; sobre a marca, acende para o branco. */
+.art--react .solid.accent {
+  fill: color-mix(in srgb, var(--color-text-on-brand) 55%, transparent);
+  transition: fill 0.2s ease;
+}
+
 .tile--react:hover .art--react .solid.accent {
   fill: var(--color-text-on-brand);
 }
@@ -279,16 +299,17 @@
 
 /* --- React: o card de destaque, em cor de marca sólida --- */
 .tile--react {
+  /* Superfície da marca (não a cor de ação): azul vivo no claro, azul profundo no escuro. */
+  --tile-bg: var(--color-surface-brand-default);
   grid-column: span 2;
   grid-row: span 2;
   border-color: transparent;
-  /* Superfície da marca (não a cor de ação): azul vivo no claro, azul profundo no escuro. */
-  background: var(--color-surface-brand-default);
+  background: var(--tile-bg);
   color: var(--color-text-on-brand);
 }
 
 [data-theme='dark'] .tile--react {
-  background: var(--color-surface-brand-subtle);
+  --tile-bg: var(--color-surface-brand-subtle);
 }
 
 .tile--react .tile__label,
@@ -336,19 +357,18 @@
   color: var(--color-text-on-brand);
 }
 
-/* Sem hover no card de destaque: ele já é o elemento mais forte da página. */
+/*
+ * Hover igual ao dos outros cards, nas cores sobre a marca: a borda aparece, a seta
+ * se preenche (cor do texto sobre a marca, ícone na cor do card) e anda, como nos demais.
+ */
 .tile--react:hover {
-  border-color: transparent;
+  border-color: color-mix(in srgb, var(--color-text-on-brand) 45%, transparent);
 }
 
 .tile--react:hover .tile__arrow {
-  border-color: color-mix(in srgb, var(--color-text-on-brand) 45%, transparent);
-  background: transparent;
-  color: var(--color-text-on-brand);
-}
-
-.tile--react:hover .tile__arrow::before {
-  transform: none;
+  border-color: var(--color-text-on-brand);
+  background: var(--color-text-on-brand);
+  color: var(--tile-bg);
 }
 
 /* --- Larguras --- */
@@ -642,12 +662,19 @@
 }
 
 @media (max-width: 640px) {
+  /* Só as laterais: o shorthand zerava o respiro vertical da introdução. */
   .container {
-    padding: 0 var(--space-container-sm);
+    padding-inline: var(--hub-gutter-mobile);
   }
 
+  /* 72px = altura do header (70) + bordas (2); o topo do header é a margem da página. */
   .intro {
-    padding-top: calc(70px + 16px + 40px);
+    --intro-gap: var(--space-container-lg);
+    padding-top: calc(var(--hub-gutter-mobile) + 72px + var(--intro-gap));
+  }
+
+  .footer {
+    padding-bottom: var(--hub-gutter-mobile);
   }
 
   .bento {
