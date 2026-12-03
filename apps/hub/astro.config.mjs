@@ -3,6 +3,8 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
+import docsSites from './integrations/docs-sites.mjs';
+
 export default defineConfig({
   output: 'static',
   site: 'https://giro.design',
@@ -11,6 +13,8 @@ export default defineConfig({
     mdx(),
     // O painel do TinaCMS (/admin) não entra no sitemap.
     sitemap({ filter: (page) => !page.includes('/admin') }),
+    // Storybook em /storybook e Widgetbook em /widgetbook (ver integrations/docs-sites.mjs).
+    docsSites(),
   ],
   markdown: {
     // Código nos dois temas: o CSS do post escolhe a paleta pelo data-theme.

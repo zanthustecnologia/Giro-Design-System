@@ -7,6 +7,8 @@
     "dev": "tinacms dev -c \"astro dev --port 4321 --open\"",
     "dev:astro": "astro dev --port 4321",
     "build": "astro build",
+    "build:site": "pnpm --filter storybook-react build-storybook && pnpm build:widgetbook && astro build",
+    "build:widgetbook": "cd ../widgetbook-flutter && flutter build web --base-href /widgetbook/ --release",
     "preview": "astro preview",
     "lint": "eslint .",
     "new-post": "node scripts/new-post.mjs"

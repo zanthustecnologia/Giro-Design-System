@@ -7,9 +7,23 @@ Site de entrada do Giro Design System: a home com os caminhos para o Storybook, 
 Na raiz do monorepo:
 
 ```bash
-pnpm hub          # site em http://localhost:4321 + editor do blog em /admin
-pnpm hub:build    # build de produção em apps/hub/dist
+pnpm hub              # site em http://localhost:4321 + editor do blog em /admin
+pnpm hub:build        # build do Hub em apps/hub/dist (com o Storybook e o Widgetbook já gerados)
+pnpm hub:build:site   # gera o Storybook e o Widgetbook e depois o Hub: o site completo
 ```
+
+## Storybook e Widgetbook (`/storybook` e `/widgetbook`)
+
+O Hub publica os dois catálogos no mesmo endereço. A integração `integrations/docs-sites.mjs` copia, no build, as pastas abaixo para o `dist`, e as serve no `pnpm hub` para os links funcionarem igual no ambiente local:
+
+| Endereço | Pasta | Como gerar |
+| --- | --- | --- |
+| `/storybook` | `apps/storybook-react/storybook-static` | `pnpm --filter storybook-react build-storybook` |
+| `/widgetbook` | `apps/widgetbook-flutter/build/web` | `pnpm --filter hub build:widgetbook` (precisa do Flutter) |
+
+Se uma pasta não existir, o build avisa e segue sem ela. As pastas não são versionadas: gere de novo depois de mudar os componentes. O Widgetbook é gerado com `--base-href /widgetbook/`; sem isso, ele não carrega fora da raiz.
+
+O card **Componentes React** da home abre a página **Components/Visão geral** do Storybook, que lista todos os componentes a partir das stories (título e `parameters.docs.description.component` do `meta`). Componente novo aparece lá sozinho; basta a story ter a descrição.
 
 ## Temas e marca (`/temas`)
 
