@@ -19,7 +19,8 @@ export const ZanthusTheme = create({
   // Marca
   brandTitle: formatGiroVersion(),
   brandUrl: undefined,
-  brandImage: '/images/giro-logo.svg',
+  // Caminho relativo: funciona na raiz (dev) e em /storybook/ (publicado no Hub).
+  brandImage: 'images/giro-logo.svg',
 
 
   // Paleta principal (estilo Vibe)

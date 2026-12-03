@@ -12,6 +12,12 @@ const meta: Meta<typeof VirtualKeyboard> = {
     controls: {
       sort: 'alpha',
     },
+    docs: {
+      description: {
+        component:
+          'O Virtual Keyboard é um teclado on-screen para ambientes onde o teclado físico está indisponível ou não é desejável, como totens, terminais e caixas de pagamento. Ele se integra a campos de texto controlados e suporta layouts nativos (padrão e numérico), além de layouts de idioma.',
+      },
+    },
   },
   argTypes: {
     variant: {

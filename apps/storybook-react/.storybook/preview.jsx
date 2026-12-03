@@ -72,6 +72,7 @@ const preview = {
           ],
           'Layout',
           'Components',
+          ['Visão geral', '*'],
           'Patterns',
           '*', // Todas as outras histórias
         ],
