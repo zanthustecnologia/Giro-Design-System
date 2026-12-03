@@ -1,0 +1,55 @@
+[
+  {
+    "id": "moholy-nagy",
+    "name": "Moholy-Nagy",
+    "status": "current",
+    "honoree": {
+      "name": "László Moholy-Nagy",
+      "years": "1895–1946",
+      "school": "Bauhaus",
+      "about": "Figura importante da Bauhaus, cuja atuação integrou design, arte, ciência, tecnologia e experimentação."
+    },
+    "concept": "Experimentação",
+    "principles": ["Investigar", "Descobrir", "Construir"],
+    "synthesis": "Construir os fundamentos é estabelecer as possibilidades do futuro.",
+    "summary": "Estabelecimento das fundações do Giro, construção da sua linguagem visual e desenvolvimento da sua estrutura inicial.",
+    "highlights": [],
+    "startedAt": "2026-04-01",
+    "endedAt": null,
+    "inauguralVersions": {
+      "react": "4.0.0",
+      "tokens": "1.0.1",
+      "utilities": "1.1.0",
+      "mcp": "1.0.0",
+      "flutter_giro": "0.3.0"
+    }
+  },
+  {
+    "id": "aicher",
+    "name": "Aicher",
+    "status": "next",
+    "honoree": {
+      "name": "Otl Aicher",
+      "years": "1922–1991",
+      "school": "Escola Superior de Design de Ulm",
+      "about": "Designer alemão e cofundador da Escola de Ulm, reconhecido pelos sistemas de comunicação visual da Lufthansa e dos Jogos Olímpicos de Munique de 1972. Projetava com regras, estruturas modulares, sistemas cromáticos, tipografia e princípios compositivos capazes de produzir soluções diferentes sem perder a coerência do conjunto."
+    },
+    "concept": "Sistematização",
+    "principles": ["Organizar", "Integrar", "Expandir"],
+    "synthesis": "Uma linguagem comum. Infinitas possibilidades de construção.",
+    "summary": "Reestruturação da arquitetura de design tokens e maturidade metodológica do sistema: da experimentação tecnológica da Bauhaus à sistematização da Escola de Ulm.",
+    "highlights": [
+      "Reestruturação da arquitetura de tokens",
+      "Independência dos pacotes",
+      "Autonomia de evolução das diferentes implementações",
+      "Clareza das responsabilidades arquiteturais",
+      "Unidade da linguagem projetual",
+      "Consistência entre produtos e plataformas",
+      "Redução da complexidade de manutenção",
+      "Capacidade de expansão do ecossistema"
+    ],
+    "startedAt": null,
+    "endedAt": null,
+    "inauguralVersions": null
+  }
+]

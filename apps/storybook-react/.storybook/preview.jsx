@@ -50,7 +50,7 @@ const preview = {
       storySort: {
         order: [
           'Boas-vindas',
-          'Comece aqui',          'Giro MCP',          'Changelog',          'Contribua',
+          'Comece aqui',          'Giro MCP',          'Changelog',          'Gerações',          'Contribua',
           'Foundation',
           [
             'Introdução',

@@ -1,111 +1,143 @@
 # @giro-ds/version
 
-Fonte única de verdade da versão do Giro Design System.
+Fonte única de verdade da **geração** e das **versões dos pacotes** do Giro Design System.
 
 ---
 
-## Conceito
+## Duas dimensões de versionamento
 
-O Giro possui duas formas de versionamento com papéis distintos:
+O Giro tem duas formas de versionamento, independentes entre si:
 
-| Tipo | Exemplo | Responsável por |
-|---|---|---|
-| **Conceitual (nome)** | `Moholy-Nagy` | Linguagem visual, tokens, paradigma de interação |
-| **Técnico (número)** | `4.0.0` | Estado do código, componentes, breaking changes |
+| Dimensão | Exemplo | O que identifica |
+| --- | --- | --- |
+| **Geracional** | `Aicher` | Grandes ciclos de evolução conceitual, técnica e arquitetural do sistema, nomeados em homenagem a personalidades da história do design |
+| **Pacotes (SemVer)** | `@giro-ds/react 13.0.0` | O estado de cada pacote, com as alterações e os impactos de compatibilidade de cada um, pelo Changesets |
 
-### Formato oficial
+Os pacotes **não precisam compartilhar a mesma versão numérica** para pertencer a uma geração. Por isso o nome oficial do Giro é só a geração:
 
+```text
+Giro · Aicher
 ```
-Giro: Moholy-Nagy (v4.0.0)
-```
 
-O nome conceitual muda **raramente** — apenas quando há uma mudança estrutural no sistema (nova linguagem visual, mudança forte de tokens, mudança de paradigma de interação). O número técnico muda continuamente via Changesets a cada release.
+Quando for útil, a versão de um pacote vem ao lado: `Giro · Aicher · react 13.0.0`.
+
+---
+
+## Gerações
+
+| Geração | Homenagem | Conceito | Princípios | Síntese |
+| --- | --- | --- | --- | --- |
+| **Moholy-Nagy** | László Moholy-Nagy (Bauhaus) | Experimentação | Investigar, descobrir e construir | Construir os fundamentos é estabelecer as possibilidades do futuro. |
+| **Aicher** | Otl Aicher (Escola de Ulm) | Sistematização | Organizar, integrar e expandir | Uma linguagem comum. Infinitas possibilidades de construção. |
+
+A sucessão entre Moholy-Nagy e Aicher estabelece uma continuidade histórica: da experimentação tecnológica da Bauhaus à maturidade metodológica da Escola de Ulm.
+
+Os dados completos (homenageado, resumo, destaques, datas e versões inaugurais) ficam em [`src/generations.json`](src/generations.json), lido pelo pacote, pelo Storybook (página **Gerações**) e pelo Hub.
+
+Cada geração tem um `status`:
+
+- `past`: encerrada (tem `startedAt` e `endedAt`);
+- `current`: vigente; só uma por vez;
+- `next`: anunciada e ainda não lançada (sem datas nem versões inaugurais).
+
+---
+
+## Quando abrir uma nova geração
+
+Uma nova geração marca uma **evolução estrutural** do sistema, não uma release comum:
+
+- mudança de arquitetura (ex.: reestruturação dos design tokens, independência dos pacotes);
+- nova linguagem visual ou mudança forte de tokens;
+- mudança de paradigma de interação.
+
+**Não** abre geração: novos componentes, ajustes visuais, correções ou melhorias incrementais.
 
 ---
 
 ## O que este pacote exporta
 
 ```ts
-import { giroVersion, formatGiroVersion } from '@giro-ds/version';
+import {
+  giroVersion,
+  formatGiroVersion,
+  generations,
+  currentGeneration,
+  nextGeneration,
+} from '@giro-ds/version';
 
-giroVersion.system      // "Giro"
-giroVersion.conceptual  // "Moholy-Nagy"
-giroVersion.packages.react      // "4.0.0"
-giroVersion.packages.tokens     // "1.0.1"
-giroVersion.packages.utilities  // "1.1.0"
-giroVersion.packages.mcp        // "1.0.0"
+giroVersion.system            // "Giro"
+giroVersion.generation        // "Moholy-Nagy"
+giroVersion.packages.react    // "12.8.1"
+giroVersion.packages.tokens   // "2.0.2"
 
-formatGiroVersion() // "Giro: Moholy-Nagy (v4.0.0)"
+formatGiroVersion()                      // "Giro · Moholy-Nagy"
+formatGiroVersion({ package: 'react' })  // "Giro · Moholy-Nagy · react 12.8.1"
+
+currentGeneration.concept     // "Experimentação"
+nextGeneration?.name          // "Aicher"
 ```
 
-`formatGiroVersion()` usa `packages.react` como versão canônica de display, pois `@giro-ds/react` é o pacote de identidade pública do sistema.
+`giroVersion.conceptual` continua disponível por compatibilidade, mas está obsoleto: use `giroVersion.generation`.
 
 ---
 
 ## Estrutura do pacote
 
-```
+```text
 packages/version/
 ├── scripts/
-│   └── generate.ts        # Lê os package.json e gera semver.ts
+│   ├── read-versions.ts         # Lê os package.json / pubspec.yaml de packages/*
+│   ├── generate.ts              # Grava src/generated/semver.ts
+│   └── activate-generation.ts   # Ativa uma geração no lançamento oficial
 ├── src/
 │   ├── generated/
-│   │   └── semver.ts      # AUTO-GERADO — não editar manualmente
-│   └── index.ts           # API pública
+│   │   └── semver.ts            # AUTO-GERADO — não editar manualmente
+│   ├── generations.json         # Registro das gerações
+│   └── index.ts                 # API pública
 └── package.json
 ```
 
----
-
-## Como funciona a automação
-
-O arquivo `src/generated/semver.ts` é gerado automaticamente pelo script `scripts/generate.ts`, que lê os `package.json` de cada pacote do monorepo:
-
-```
-@giro-ds/react      → packages/react/package.json
-@giro-ds/tokens     → packages/tokens/package.json
-@giro-ds/utilities  → packages/utilities/package.json
-@giro-ds/mcp        → packages/mcp/package.json
-```
-
-Ninguém precisa atualizar versão manualmente no código.
+As versões dos pacotes são descobertas automaticamente em `packages/*`: `package.json` (npm) ou `pubspec.yaml` (Flutter).
 
 ---
 
 ## Fluxo de release
 
+### Release comum
+
 ```bash
-# 1. Develop normalmente e crie um changeset
-pnpm changeset
-
-# 2. Aplique as versões (atualiza os package.json dos pacotes)
-pnpm changeset:version
-
-# 3. Regenere o semver.ts com as versões atualizadas
-pnpm --filter @giro-ds/version generate
-
-# 4. Build e publish
+pnpm changeset            # descreve a mudança
+pnpm changeset:version    # aplica as versões e regenera semver.ts
 pnpm build
 pnpm changeset:publish
 ```
 
----
+O Flutter não passa pelo Changesets. Quando só a versão dele mudar, regenere manualmente:
 
-## Quando mudar o nome conceitual
+```bash
+pnpm --filter @giro-ds/version generate
+```
 
-O nome (`Moholy-Nagy`) deve mudar **somente** quando houver:
+### Lançamento de uma nova geração
 
-- Nova linguagem visual do sistema
-- Mudança estrutural forte nos tokens de design
-- Mudança de paradigma de interação
+No commit de release da geração, **depois** de `pnpm changeset:version`:
 
-**Não muda** para: novos componentes, ajustes visuais, correções ou melhorias incrementais.
+```bash
+pnpm --filter @giro-ds/version generation:activate aicher
+```
 
-Para alterar, edite a propriedade `conceptual` em `src/index.ts`.
+O script:
+
+1. encerra a geração vigente (`status: past`, `endedAt` = hoje);
+2. ativa a nova (`status: current`, `startedAt` = hoje);
+3. grava em `inauguralVersions` as versões de todos os pacotes nesse momento, que são as versões que inauguram o novo ciclo.
+
+Inclua no lançamento a documentação da geração com essas versões (página **Gerações** do Storybook e changelog).
 
 ---
 
 ## Onde é usado
 
-- **Storybook** — `brandTitle` do tema exibe `formatGiroVersion()`
-- **Código** — qualquer parte do sistema pode importar `giroVersion` para logs, debug, suporte e QA
+- **Storybook:** o título da marca exibe `formatGiroVersion()` e a página **Gerações** lê `generations`.
+- **Hub:** o bloco de gerações lê `generations.json`.
+- **Código:** qualquer parte do sistema pode importar `giroVersion` para logs, suporte e QA.

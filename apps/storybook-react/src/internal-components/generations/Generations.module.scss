@@ -1,0 +1,224 @@
+// Página Gerações: mesma casca da documentação de tokens (tokens core, que não mudam
+// com o tema da barra do Storybook) e o mesmo ritmo vertical (bloco com 24px acima).
+
+$text: var(--color-neutral-900);
+$text-secondary: var(--color-neutral-800);
+$muted: var(--color-neutral-700);
+$line: var(--color-neutral-200);
+$surface: var(--color-neutral-0);
+$surface-subtle: var(--color-neutral-100);
+$brand: var(--color-brand-primary-500);
+
+.list {
+  display: grid;
+  gap: 24px;
+  margin: 24px 0 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid $line;
+  border-radius: 20px;
+  background: $surface;
+}
+
+.next {
+  border-color: color-mix(in srgb, var(--color-brand-primary-500) 35%, var(--color-neutral-200));
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-brand-primary-100) 45%, var(--color-neutral-0)) 0%,
+    var(--color-neutral-0) 55%
+  );
+}
+
+.past {
+  background: $surface-subtle;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: $surface-subtle;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $text-secondary;
+
+  .current & {
+    background: var(--color-feedback-success-100);
+    color: var(--color-feedback-success-900);
+  }
+
+  .next & {
+    background: var(--color-brand-primary-100);
+    color: var(--color-brand-primary-700);
+  }
+}
+
+.period {
+  font-size: 13px;
+  color: $muted;
+}
+
+.name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: $text;
+}
+
+.honoree {
+  margin: 0;
+  font-size: 15px;
+  color: $text-secondary;
+
+  strong {
+    color: $text;
+  }
+}
+
+.about,
+.summary {
+  margin: 0;
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: $text-secondary;
+}
+
+.synthesis {
+  margin: 8px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid $brand;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: $text;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin: 0;
+
+  dt {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: $text;
+  }
+}
+
+.principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  span {
+    padding: 4px 12px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: $surface;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $text-secondary;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $brand;
+    }
+  }
+}
+
+.versions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid $line;
+}
+
+.versionsTitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.versionList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.version {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid $line;
+  border-radius: 8px;
+  background: $surface;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: $muted;
+
+  strong {
+    color: $text;
+  }
+}
+
+.pending {
+  margin: 0;
+  font-size: 14px;
+  color: $muted;
+}
