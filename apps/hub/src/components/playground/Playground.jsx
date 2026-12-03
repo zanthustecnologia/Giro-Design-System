@@ -54,7 +54,7 @@ import {
 } from '@giro-ds/react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import tokensPkg from '../../../packages/tokens/package.json';
+import tokensPkg from '../../../../../packages/tokens/package.json';
 
 /* ------------------------------------------------------------------ */
 /* Estrutura da página                                                 */
@@ -73,7 +73,7 @@ class SectionBoundary extends React.Component {
   render() {
     if (this.state.error) {
       return (
-        <pre className="sectionError">
+        <pre className="pg-sectionError">
           Erro ao renderizar:{' '}
           {String(this.state.error.message || this.state.error)}
         </pre>
@@ -85,8 +85,8 @@ class SectionBoundary extends React.Component {
 
 function Section({ name, children }) {
   return (
-    <section className="component" id={name}>
-      <h2 className="componentName">{name}</h2>
+    <section className="pg-component" id={name}>
+      <h2 className="pg-componentName">{name}</h2>
       <SectionBoundary>{children}</SectionBoundary>
     </section>
   );
@@ -94,25 +94,17 @@ function Section({ name, children }) {
 
 function Variant({ name, children, column = false }) {
   return (
-    <div className="variant">
-      <h3 className="variantName">{name}</h3>
-      <div className={column ? 'variantBody isColumn' : 'variantBody'}>
+    <div className="pg-variant">
+      <h3 className="pg-variantName">{name}</h3>
+      <div className={column ? 'pg-variantBody pg-isColumn' : 'pg-variantBody'}>
         {children}
       </div>
     </div>
   );
 }
 
-const THEME_KEY = 'giro-playground-theme';
+// Mesma chave do antigo apps/theme-playground: quem já gerou uma marca não a perde.
 const BRAND_KEY = 'giro-playground-brand';
-
-function readTheme() {
-  try {
-    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
-}
 
 /* ------------------------------------------------------------------ */
 /* Marca (whitelabel): o produto sobrescreve só a escala core da marca */
@@ -494,18 +486,18 @@ function ContrastPanel({ scale, colors }) {
   if (!valid) return null;
 
   return (
-    <div className="contrastPanel">
-      <span className="contrastTitle">Contraste (mínimo 4,5:1)</span>
+    <div className="pg-contrastPanel">
+      <span className="pg-contrastTitle">Contraste (mínimo 4,5:1)</span>
       {contrastChecks(scale, colors).map(({ label, fg, bg, ratio }) => (
-        <div key={label} className="contrastRow">
+        <div key={label} className="pg-contrastRow">
           <span
-            className="contrastSample"
+            className="pg-contrastSample"
             style={{ color: fg, background: bg }}
           >
             Aa
           </span>
-          <span className="contrastLabel">{label}</span>
-          <span className="contrastRatio">{formatRatio(ratio)}</span>
+          <span className="pg-contrastLabel">{label}</span>
+          <span className="pg-contrastRatio">{formatRatio(ratio)}</span>
           <Chips variant={ratio >= MIN_CONTRAST ? 'success' : 'alert'}>
             {ratio >= MIN_CONTRAST ? 'ok' : 'baixo'}
           </Chips>
@@ -518,15 +510,15 @@ function ContrastPanel({ scale, colors }) {
 function ColorRow({ scale, step, role, value, onChange }) {
   const valid = HEX.test(value);
   return (
-    <div className="colorRow">
+    <div className="pg-colorRow">
       <input
         type="color"
-        className="colorSwatch"
+        className="pg-colorSwatch"
         aria-label={`${scale} ${step}`}
         value={valid ? value.toLowerCase() : '#000000'}
         onChange={(event) => onChange(event.target.value.toUpperCase())}
       />
-      <div className="colorInfo">
+      <div className="pg-colorInfo">
         <code>{cssVar(scale, step)}</code>
         <span>{role}</span>
       </div>
@@ -575,9 +567,9 @@ function FontFields({ font, onChange }) {
   }, [font, valid]);
 
   return (
-    <fieldset className="colorGroup">
+    <fieldset className="pg-colorGroup">
       <legend>Tipografia</legend>
-      <div className="fontRow">
+      <div className="pg-fontRow">
         <Select
           variant="text"
           label="Família tipográfica"
@@ -624,14 +616,14 @@ function FontFields({ font, onChange }) {
           text={`"${font.family.trim()}" não foi encontrada no Google Fonts com os pesos 400, 500 e 700. Confira o nome ou desmarque o Google Fonts se o produto hospeda a fonte.`}
         />
       )}
-      <div className="fontPreview" style={{ fontFamily: previewFont }}>
+      <div className="pg-fontPreview" style={{ fontFamily: previewFont }}>
         <span style={{ fontWeight: 700 }}>Reprocessar movimentos</span>
         <span style={{ fontWeight: 500 }}>Loja Centro · 18/11/2026 12:59</span>
         <span style={{ fontWeight: 400 }}>
           Aa Bb Cc Çç Ãã 0123456789 — o rato roeu a roupa do rei de Roma.
         </span>
       </div>
-      <p className="modalHint">
+      <p className="pg-modalHint">
         Variável: <code>--font-family-primary</code>. Pesos usados pelo Giro:
         400, 500 e 700.
       </p>
@@ -710,14 +702,14 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
       customWidth="720px"
       customHeight="min(85vh, 880px)"
       footer={
-        <div className="modalFooter">
+        <div className="pg-modalFooter">
           <Button
             variant="text"
             onClick={() => setDraft(cloneBrand(GIRO_BRAND))}
           >
             Restaurar padrão
           </Button>
-          <div className="modalFooterActions">
+          <div className="pg-modalFooterActions">
             <Button variant="outlined" onClick={onClose}>
               Cancelar
             </Button>
@@ -728,13 +720,13 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
         </div>
       }
     >
-      <div className="stack">
-        <p className="modalHint">
+      <div className="pg-stack">
+        <p className="pg-modalHint">
           Configure a marca, confira nos dois temas e baixe o arquivo. O produto
           só importa o <code>brand.css</code> depois do Giro.
         </p>
 
-        <div className="presetRow">
+        <div className="pg-presetRow">
           <span>Predefinições da primária:</span>
           {Object.entries(PRESETS).map(([name, scale]) => (
             <Button
@@ -766,9 +758,9 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
         </div>
 
         {SCALES.map(([scale, title]) => (
-          <fieldset key={scale} className="colorGroup">
+          <fieldset key={scale} className="pg-colorGroup">
             <legend>{title}</legend>
-            <div className="colorGroupActions">
+            <div className="pg-colorGroupActions">
               <span>Informe o 500 e gere o resto da escala:</span>
               <Button
                 size="sm"
@@ -799,7 +791,7 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
           onChange={(font) => setDraft((current) => ({ ...current, font }))}
         />
 
-        <fieldset className="colorGroup">
+        <fieldset className="pg-colorGroup">
           <legend>Exportar</legend>
           {failed.length > 0 && (
             <Callout
@@ -808,7 +800,7 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
               text="Você pode baixar mesmo assim; o aviso vai como comentário no topo do arquivo."
             />
           )}
-          <div className="exportActions">
+          <div className="pg-exportActions">
             <Button
               icon={<ArrowDownload16Regular />}
               disabled={!allValid}
@@ -837,12 +829,12 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
               Copiar CSS
             </Button>
           </div>
-          <p className="modalHint">
+          <p className="pg-modalHint">
             <code>brand.css</code> vai para o produto. <code>brand.json</code>{' '}
             guarda a configuração para reabrir aqui e ajustar depois.
           </p>
           {allValid && (
-            <details className="cssPreview">
+            <details className="pg-cssPreview">
               <summary>Ver CSS</summary>
               <pre>{brandCss(draft)}</pre>
             </details>
@@ -1037,7 +1029,7 @@ function Overlays() {
               </>
             }
           >
-            <div className="stack">
+            <div className="pg-stack">
               <TextField label="Nome do arquivo" placeholder="movimentos.csv" />
               <FileUpload
                 description="Arraste o arquivo ou clique para selecionar"
@@ -1057,7 +1049,7 @@ function Overlays() {
             title="Detalhes do reprocessamento"
             footer={<Button onClick={() => setDrawer(false)}>Fechar</Button>}
           >
-            <div className="stack">
+            <div className="pg-stack">
               <TextField label="Loja" value="Loja Centro" readOnly />
               <Select
                 variant="text"
@@ -1173,24 +1165,19 @@ const SECTIONS = [
   'VirtualKeyboard',
 ];
 
-export default function App() {
-  const [theme, setTheme] = useState(readTheme);
+/**
+ * Página /temas do Hub: todos os componentes do Giro nos temas claro e escuro e o gerador
+ * de marca whitelabel (brand.css). O tema é o do Hub (botão no header); a marca aplicada
+ * vale só nesta página e fica salva no navegador.
+ */
+export default function Playground() {
   const [brand, setBrand] = useState(readBrand);
   const [brandOpen, setBrandOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [quantity, setQuantity] = useState(2);
 
   useEffect(() => {
     applyBrand(brand);
   }, [brand]);
-
-  useEffect(() => {
-    // Mesmo gatilho do Evolution: cresce depois de 40px de rolagem.
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const [range, setRange] = useState({
     from: new Date(2026, 10, 10),
@@ -1198,84 +1185,48 @@ export default function App() {
   });
   const [single, setSingle] = useState(new Date(2026, 10, 18));
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
-    else root.removeAttribute('data-theme');
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      /* sem storage: o tema só não persiste no F5 */
-    }
-  }, [theme]);
-
   return (
     <ToastProvider maxToasts={5}>
-      {/* Casca isolada: os portais (Modal, Toast, Tooltip…) ficam acima dela, inclusive do header. */}
-      <div className="page">
-        <BrandModal
-          isOpen={brandOpen}
-          applied={brand}
-          onClose={() => setBrandOpen(false)}
-          onApply={(next) => {
-            setBrand(cloneBrand(next));
-            setBrandOpen(false);
-          }}
-        />
+      <BrandModal
+        isOpen={brandOpen}
+        applied={brand}
+        onClose={() => setBrandOpen(false)}
+        onApply={(next) => {
+          setBrand(cloneBrand(next));
+          setBrandOpen(false);
+        }}
+      />
 
-        <div className="layout">
-          <nav className="index" aria-label="Componentes">
+      <main className="pg">
+        <header className="pg-intro">
+          <h1 className="pg-title">Temas e marca</h1>
+          <p className="pg-text">
+            Todos os componentes do Giro nos temas claro e escuro. Troque o tema no header e gere a marca do seu
+            produto em <strong>Marca</strong>: o Giro monta a escala de cores, confere o contraste e entrega o
+            brand.css.
+          </p>
+          <div className="pg-topBarActions">
+            <Button variant="outlined" size="sm" onClick={() => setBrandOpen(true)}>
+              <span className="pg-brandDots" aria-hidden="true">
+                <i style={{ background: brand.primary[500] }} />
+                <i style={{ background: brand.secondary[500] }} />
+              </span>
+              Marca
+            </Button>
+            {!isDefaultBrand(brand) && <Chips variant="brand">Marca personalizada</Chips>}
+          </div>
+        </header>
+
+        <div className="pg-layout">
+          <nav className="pg-index" aria-label="Componentes">
             {SECTIONS.map((name) => (
               <a key={name} href={`#${name}`}>
                 {name}
               </a>
             ))}
           </nav>
-          <div className="column">
-            <div className="topBarWrap">
-              <header className={scrolled ? 'topBar isScrolled' : 'topBar'}>
-                <div>
-                  <strong>Giro · Theme Playground</strong>
-                  <span className="topBarHint">
-                    Todos os componentes e variantes para testar os temas
-                  </span>
-                </div>
-                <div className="topBarActions">
-                  {!isDefaultBrand(brand) && (
-                    <Chips variant="brand">Marca personalizada</Chips>
-                  )}
-                  <Button
-                    variant="outlined"
-                    size="sm"
-                    onClick={() => setBrandOpen(true)}
-                  >
-                    <span className="brandDots" aria-hidden="true">
-                      <i style={{ background: brand.primary[500] }} />
-                      <i style={{ background: brand.secondary[500] }} />
-                    </span>
-                    Marca
-                  </Button>
-                  <div className="themeSwitch" role="group" aria-label="Tema">
-                    <button
-                      type="button"
-                      className={theme === 'light' ? 'isActive' : ''}
-                      onClick={() => setTheme('light')}
-                    >
-                      Claro
-                    </button>
-                    <button
-                      type="button"
-                      className={theme === 'dark' ? 'isActive' : ''}
-                      onClick={() => setTheme('dark')}
-                    >
-                      Escuro
-                    </button>
-                  </div>
-                </div>
-              </header>
-            </div>
 
-            <main className="content">
+            <div className="pg-content">
               <Section name="Avatar">
                 <Variant name="Ícone">
                   <Avatar size="sm" icon={<Person20Regular />} />
@@ -1294,7 +1245,7 @@ export default function App() {
                       variant="outlined"
                       iconOnly
                       icon={<Alert20Regular />}
-                      aria-label="Notificações"
+                      ariaLabel="Notificações"
                     />
                   </Badge>
                   <Badge badgeValue={120}>
@@ -1302,7 +1253,7 @@ export default function App() {
                       variant="outlined"
                       iconOnly
                       icon={<Alert20Regular />}
-                      aria-label="Notificações"
+                      ariaLabel="Notificações"
                     />
                   </Badge>
                   <Badge badgeValue={null}>
@@ -1310,7 +1261,7 @@ export default function App() {
                       variant="outlined"
                       iconOnly
                       icon={<Alert20Regular />}
-                      aria-label="Notificações"
+                      ariaLabel="Notificações"
                     />
                   </Badge>
                 </Variant>
@@ -1345,7 +1296,7 @@ export default function App() {
                       variant={variant}
                       iconOnly
                       icon={<Add16Regular />}
-                      aria-label="Adicionar"
+                      ariaLabel="Adicionar"
                     />
                     <Button variant={variant} loading>
                       Carregando
@@ -1408,18 +1359,18 @@ export default function App() {
               <Section name="Card">
                 <Variant name="Padrão">
                   <Card>
-                    <div className="cardBody">Card padrão</div>
+                    <div className="pg-cardBody">Card padrão</div>
                   </Card>
                 </Variant>
                 <Variant name="Hoverable">
                   <Card hoverable>
-                    <div className="cardBody">Passe o mouse</div>
+                    <div className="pg-cardBody">Passe o mouse</div>
                   </Card>
                 </Variant>
                 <Variant name="Raios">
                   {[4, 8, 16, 24].map((radius) => (
                     <Card key={radius} borderRadius={radius}>
-                      <div className="cardBody">raio {radius}</div>
+                      <div className="pg-cardBody">raio {radius}</div>
                     </Card>
                   ))}
                 </Variant>
@@ -1456,7 +1407,7 @@ export default function App() {
               <Section name="Container">
                 <Variant name="Padrão" column>
                   <Container>
-                    <div className="containerDemo">
+                    <div className="pg-containerDemo">
                       Conteúdo dentro do Container (padding lateral responsivo)
                     </div>
                   </Container>
@@ -1555,7 +1506,7 @@ export default function App() {
                     icon={<Filter16Regular />}
                     appliedFilterCount={2}
                   >
-                    <div className="stack">
+                    <div className="pg-stack">
                       <Checkbox label="Somente ativos" defaultChecked />
                       <Select
                         variant="text"
@@ -1570,17 +1521,17 @@ export default function App() {
 
               <Section name="ListItem">
                 <Variant name="text / checkbox / icon">
-                  <ul className="list">
+                  <ul className="pg-list">
                     <ListItem variant="text" text="Texto" subText="Subtexto" />
                     <ListItem variant="text" text="Selecionado" selected />
                     <ListItem variant="text" text="Desabilitado" disabled />
                   </ul>
-                  <ul className="list">
+                  <ul className="pg-list">
                     <ListItem variant="checkbox" text="Marcado" checked />
                     <ListItem variant="checkbox" text="Desmarcado" />
                     <ListItem variant="checkbox" text="Desabilitado" disabled />
                   </ul>
-                  <ul className="list">
+                  <ul className="pg-list">
                     <ListItem
                       variant="icon"
                       icon={<UsbPlug20Regular />}
@@ -1607,7 +1558,7 @@ export default function App() {
                       variant="text"
                       iconOnly
                       icon={<MoreHorizontal16Regular />}
-                      aria-label="Ações"
+                      ariaLabel="Ações"
                     />
                   </Menu>
                   <Menu items={menuIconItems} type="icon">
@@ -1633,14 +1584,14 @@ export default function App() {
                       </Button>
                     }
                     content={
-                      <div className="popoverBody">Conteúdo do popover.</div>
+                      <div className="pg-popoverBody">Conteúdo do popover.</div>
                     }
                     showArrow
                   />
                   <Popover
                     trigger={<Button variant="outlined">Sem seta</Button>}
                     content={
-                      <div className="popoverBody">Conteúdo do popover.</div>
+                      <div className="pg-popoverBody">Conteúdo do popover.</div>
                     }
                   />
                 </Variant>
@@ -1879,10 +1830,9 @@ export default function App() {
                   />
                 </Variant>
               </Section>
-            </main>
-          </div>
+            </div>
         </div>
-      </div>
+      </main>
 
       <ToastContainer />
     </ToastProvider>

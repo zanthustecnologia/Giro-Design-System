@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Playground from '../components/playground/Playground.jsx';
+import '../components/playground/playground.css';
+---
+
+<Layout
+  title="Temas e marca — Giro Design System"
+  description="Todos os componentes do Giro nos temas claro e escuro e o gerador de marca whitelabel (brand.css)."
+>
+  <!-- Só no cliente: a marca salva vem do localStorage e os componentes usam portais. -->
+  <Playground client:only="react" />
+</Layout>

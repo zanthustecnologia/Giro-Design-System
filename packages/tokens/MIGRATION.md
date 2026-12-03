@@ -53,7 +53,7 @@ Tudo o que continuar claro no tema escuro ainda usa token legado ou valor fixo.
 
 ### 6. Marca do produto (se for whitelabel)
 
-Sobrescreva só o contrato de marca (`--color-brand-primary-100/300/500/700/on`, `--color-brand-secondary-…`, `--font-family-primary`), em `:root`, depois do Giro. Gere o arquivo no Theme Playground. Nunca sobrescreva tokens semânticos nem de componente.
+Sobrescreva só o contrato de marca (`--color-brand-primary-100/300/500/700/on`, `--color-brand-secondary-…`, `--font-family-primary`), em `:root`, depois do Giro. Gere o arquivo na página Temas e marca do Hub (`/temas`). Nunca sobrescreva tokens semânticos nem de componente.
 
 ## Valores que mudam
 

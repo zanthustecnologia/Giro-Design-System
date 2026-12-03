@@ -1,6 +1,6 @@
 # Hub
 
-Site de entrada do Giro Design System: a home com os caminhos para o Storybook, o Widgetbook e o Figma, e o blog. Feito com [Astro](https://astro.build); os posts são editados com o [TinaCMS](https://tina.io) no ambiente local.
+Site de entrada do Giro Design System: a home com os caminhos para o Storybook, o Widgetbook e o Figma, a página Temas e marca e o blog. Feito com [Astro](https://astro.build); os posts são editados com o [TinaCMS](https://tina.io) no ambiente local.
 
 ## Rodar
 
@@ -9,6 +9,32 @@ Na raiz do monorepo:
 ```bash
 pnpm hub          # site em http://localhost:4321 + editor do blog em /admin
 pnpm hub:build    # build de produção em apps/hub/dist
+```
+
+## Temas e marca (`/temas`)
+
+Todos os componentes do `@giro-ds/react` nos temas claro e escuro, mais o gerador da **marca de um produto whitelabel**. O tema é o do Hub (botão no header). O código fica em `src/components/playground`.
+
+Para gerar a marca de um produto:
+
+1. Clique em **Marca**.
+2. Para cada escala (primária e secundária), informe a cor principal (`500`) e clique em **Gerar a partir do 500**. A página calcula os tons `100`, `300` e `700` e escolhe a cor `on` (texto sobre a cor) pelo contraste. Ajuste os campos se precisar.
+3. Opcional: escolha a família tipográfica (lista do Google Fonts ou nome livre; desmarque o Google Fonts se o produto hospeda a fonte).
+4. Confira o painel de contraste e clique em **Aplicar** para ver todos os componentes com a marca, nos dois temas. A marca aplicada vale só nesta página e fica salva no navegador.
+5. Em **Exportar**, baixe o `brand.css` (o produto importa logo depois do Giro) e, se quiser, o `brand.json`, para reabrir a marca com **Importar brand.json** e ajustar depois.
+
+```css
+@import '@giro-ds/tokens/build/css/giro-tokens.css';
+@import './brand.css';
+```
+
+O contrato de marca (quais variáveis o produto pode sobrescrever) está no [README do `@giro-ds/tokens`](../../packages/tokens/README.md).
+
+O Hub usa o build dos pacotes do monorepo. Depois de mudar um componente ou um token, gere de novo para ver na página:
+
+```bash
+pnpm --filter @giro-ds/react build
+cd packages/tokens && node ./config/style-dictionary.config.js
 ```
 
 ## Como publicar um post

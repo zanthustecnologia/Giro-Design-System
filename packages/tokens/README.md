@@ -139,7 +139,7 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
 
 ### Gerar o arquivo da marca
 
-Use o playground (`pnpm --filter theme-playground dev`), botão **Marca**:
+Use a página **Temas e marca** do Hub (`/temas`; no repositório, `pnpm hub`), botão **Marca**:
 
 1. Informe a cor principal (`500`) de cada escala e clique em **Gerar a partir do 500**; ajuste os tons se precisar.
 2. Se quiser, escolha a família tipográfica (lista do Google Fonts ou nome livre; desmarque o Google Fonts se o produto hospeda a fonte).

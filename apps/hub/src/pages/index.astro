@@ -21,7 +21,6 @@ const SB = '/storybook/?path=/docs/';
 const docs = {
   start: `${SB}comece-aqui--docs`,
   intro: `${SB}foundation-introdu%C3%A7%C3%A3o--docs`,
-  themes: `${SB}foundation-temas-e-marca--docs`,
   a11y: `${SB}foundation-acessibilidade--docs`,
   migration: `${SB}foundation-guia-de-migra%C3%A7%C3%A3o--docs`,
   mcp: `${SB}giro-mcp--docs`,
@@ -90,7 +89,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile tile--wide tile--tonal">
           <TileArt kind="themes" />
           <p class="tile__label">Temas e marca</p>
-          <h2 class="tile__title"><a href={docs.themes} class="tile__link">Claro, escuro e whitelabel</a></h2>
+          <h2 class="tile__title"><a href="/temas" class="tile__link">Claro, escuro e whitelabel</a></h2>
           <p class="tile__text">
             O tema escuro vem pronto. Cada produto aplica a própria marca com um único arquivo.
           </p>
@@ -188,6 +187,7 @@ const v = PACKAGE_VERSIONS;
       </nav>
       <nav aria-label="Recursos">
         <h2 class="footer__heading">Recursos</h2>
+        <a href="/temas">Temas e marca</a>
         <a href="/storybook">Storybook</a>
         <a href="/widgetbook">Widgetbook</a>
         <a href={FIGMA} target="_blank" rel="noopener noreferrer">Figma<span class="sr-only"> (abre em nova aba)</span></a>

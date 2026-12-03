@@ -16,6 +16,7 @@
     "@astrojs/react": "^5.0.4",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
+    "@fluentui/react-icons": "^2.0.307",
     "@giro-ds/react": "workspace:*",
     "@giro-ds/tokens": "workspace:*",
     "@tinacms/cli": "^2.2.5",

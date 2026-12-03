@@ -6,6 +6,7 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
+  { label: 'Temas', href: '/temas' },
   { label: 'Blog', href: '/blog' },
   { label: 'GitHub', href: 'https://github.com/zanthustecnologia/Giro-Design-System', external: true },
   { label: 'Figma', href: 'https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7', external: true },

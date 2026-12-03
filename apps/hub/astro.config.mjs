@@ -20,9 +20,10 @@ export default defineConfig({
     },
   },
   vite: {
-    ssr: {
-      // @fluentui/react-icons (dependência do @giro-ds/react) usa imports sem extensão,
-      // que o Node não resolve no SSR do modo dev; o Vite precisa empacotá-lo.
+    resolve: {
+      // @fluentui/react-icons usa imports sem extensão, que o Node não resolve na
+      // renderização no servidor; o Vite precisa empacotá-lo. Fica em resolve (e não em
+      // ssr) para valer em todos os ambientes do Astro 6, inclusive o de pré-renderização.
       noExternal: ['@fluentui/react-icons'],
     },
   },
