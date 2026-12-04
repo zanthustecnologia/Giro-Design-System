@@ -1,0 +1,83 @@
+---
+/**
+ * Contrato de marca: os tons de cada escala, o valor da marca Giro (lido dos JSON) e o
+ * papel de cada tom nos temas claro e escuro.
+ */
+import { resolvedValue } from '../../lib/tokens';
+
+const SCALES = [
+  {
+    id: 'primary',
+    label: 'Primária',
+    roles: {
+      '100': 'Fundo suave de marca no claro',
+      '300': 'Texto, ícone e borda de marca no escuro',
+      '500': 'Ação principal. No claro: texto, ícone e borda de marca',
+      '600': 'Hover da ação',
+      '700': 'Pressionado. No escuro: fundo suave de marca',
+      on: 'Texto e ícone sobre a cor',
+    },
+  },
+  {
+    id: 'secondary',
+    label: 'Secundária',
+    roles: {
+      '100': 'Ainda sem uso nos componentes',
+      '300': 'Ainda sem uso nos componentes',
+      '500': 'Ação secundária',
+      '600': 'Hover da ação secundária',
+      '700': 'Pressionado',
+      on: 'Texto e ícone sobre a cor',
+    },
+  },
+] as const;
+const STEPS = ['100', '300', '500', '600', '700', 'on'] as const;
+
+const scales = SCALES.map((scale) => ({
+  ...scale,
+  base: resolvedValue(`color.brand.${scale.id}.500`),
+  steps: STEPS.map((step) => ({
+    step,
+    value: resolvedValue(`color.brand.${scale.id}.${step}`),
+    role: scale.roles[step],
+  })),
+}));
+---
+
+<div class="bscale">
+  {scales.map((scale) => (
+    <section class="bscale__scale" aria-label={`Escala ${scale.label.toLowerCase()}`}>
+      <p class="bscale__name">
+        {scale.label} <code>color.brand.{scale.id}</code>
+      </p>
+      <ol class="bscale__steps">
+        {scale.steps.map((step) => (
+          <li class="bscale__step">
+            {step.step === 'on' ? (
+              <span class="bscale__swatch bscale__swatch--on" style={`background: ${scale.base}; color: ${step.value}`} aria-hidden="true">
+                Aa
+              </span>
+            ) : (
+              <span class="bscale__swatch" style={`background: ${step.value}`} aria-hidden="true" />
+            )}
+            <span class="bscale__step-head">
+              <span class="bscale__step-name">{step.step}</span>
+              <code class="bscale__hex">{step.value}</code>
+            </span>
+            <span class="bscale__role">{step.role}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <section class="bscale__scale" aria-label="Família tipográfica">
+    <p class="bscale__name">Fonte <code>font.family.primary</code></p>
+    <div class="bscale__font">
+      <span class="bscale__font-sample" aria-hidden="true">Aa</span>
+      <span>
+        <code class="bscale__hex">{resolvedValue('font.family.primary')}</code>
+        <span class="bscale__role">Família de todos os componentes. Opcional; precisa dos pesos 400, 500 e 700.</span>
+      </span>
+    </div>
+  </section>
+</div>

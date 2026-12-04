@@ -1,0 +1,605 @@
+/*
+ * Página Temas e marca (Fundamentos). Reaproveita evite/prefira, passos e nota da
+ * página de Acessibilidade (a11y.css). Linha de 1px, superfícies tonais e só tokens
+ * semânticos; as cores reais aparecem só nas amostras de tema e de marca.
+ */
+
+.fsection > :is(.tlayers, .tpreview, .bscale, .tcode, .ton, .tgenerate) {
+  margin-top: var(--space-stack-lg);
+}
+
+.fsection > :is(.tactivate, .dodont) {
+  margin-top: var(--space-stack-md);
+}
+
+.mono,
+.tlayers code,
+.bscale code,
+.tactivate__label code,
+.ton__title code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* Blocos de código fora de evite/prefira. */
+:is(.tactivate, .tcode, .tgenerate__aside) pre {
+  padding: var(--space-container-sm) var(--space-container-md);
+  overflow-x: auto;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken) !important;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  /* Trechos curtos: quebram a linha em vez de rolar. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:is(.tactivate, .tcode, .tgenerate__aside) :is(.astro-code, .astro-code span) {
+  color: var(--shiki-light);
+}
+
+[data-theme='dark'] :is(.tactivate, .tcode, .tgenerate__aside) :is(.astro-code, .astro-code span) {
+  color: var(--shiki-dark);
+}
+
+/* ===== ATALHO PARA O PLAYGROUND ===== */
+.tcta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  max-width: 620px;
+  margin-top: var(--space-stack-md);
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.tcta__text {
+  display: grid;
+  gap: 2px;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+}
+
+.tcta__text span {
+  color: var(--color-text-secondary);
+}
+
+.tcta__icon {
+  flex-shrink: 0;
+  color: var(--color-icon-secondary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.tcta:hover {
+  border-color: var(--color-border-brand);
+}
+
+.tcta:hover .tcta__icon {
+  color: var(--color-icon-brand);
+  transform: translateX(2px);
+}
+
+.tcta:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+.tcta + .fsection {
+  margin-top: var(--space-container-xl);
+}
+
+/* ===== COMO FUNCIONA: COMPONENTE → SEMÂNTICO → CORE ===== */
+.tlayers {
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.tlayers__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) 64px minmax(0, 1.1fr);
+  grid-template-rows: auto 112px auto;
+  column-gap: 0;
+  row-gap: var(--space-stack-sm);
+}
+
+/* Cada coluna ocupa as três linhas: rótulo da camada, nós e nota. */
+.tlayers__col {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.tlayers__layer {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.tlayers__node {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-gap-xs);
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--space-inset-sm);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-primary);
+}
+
+.tlayers__node code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tlayers__brand {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-stack-xs);
+  padding: var(--space-inset-xs);
+  border: var(--border-width-default) dashed var(--color-border-brand);
+  border-radius: var(--radius-lg);
+}
+
+.tlayers__node--brand {
+  border-color: var(--color-border-default);
+}
+
+.tlayers__swatch {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-xs);
+}
+
+.tlayers__theme {
+  margin-left: auto;
+  padding-left: var(--space-gap-xs);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.tlayers__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-gap-xs);
+  font-size: var(--font-size-label-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.tlayers__mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: var(--border-width-default) solid var(--color-text-primary);
+  border-radius: var(--radius-full);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--color-text-primary);
+}
+
+/* Ligações: uma reta e um garfo (claro em cima, escuro tracejado embaixo). */
+.tlayers__link {
+  grid-row: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.tlayers__link * {
+  vector-effect: non-scaling-stroke;
+}
+
+.tlayers__dashed {
+  stroke-dasharray: 3 3;
+}
+
+.tlayers__caption {
+  margin-top: var(--space-stack-md);
+  padding-top: var(--space-stack-md);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.tlayers__caption code {
+  font-size: 0.95em;
+  color: var(--color-text-primary);
+}
+
+/* ===== TEMA ESCURO: A MESMA TELA NOS DOIS TEMAS ===== */
+.tpreview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+}
+
+/* Cada painel recebe os tokens do seu tema (inline), então usa só var(--color-*). */
+.tpreview__pane {
+  display: grid;
+  gap: var(--space-stack-sm);
+  padding: var(--space-container-md);
+  background: var(--color-background-subtle);
+  color: var(--color-text-primary);
+}
+
+.tpreview__label {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.tpreview__card {
+  display: grid;
+  gap: var(--space-stack-sm);
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+}
+
+.tpreview__title {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+}
+
+.tpreview__meta {
+  margin-top: -6px;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.tpreview__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xs);
+}
+
+.tpreview__row--end {
+  justify-content: flex-end;
+  padding-top: var(--space-stack-xs);
+}
+
+.tpreview__chip {
+  padding: 4px var(--space-inset-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-sm);
+}
+
+.tpreview__chip--success {
+  background: var(--color-surface-success-subtle);
+  color: var(--color-text-success);
+}
+
+.tpreview__chip--alert {
+  background: var(--color-surface-alert-subtle);
+  color: var(--color-text-alert);
+}
+
+.tpreview__input {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-placeholder);
+}
+
+.tpreview__link {
+  justify-self: start;
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tpreview__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-interactive-primary-default);
+  border-radius: var(--radius-full);
+  background: var(--color-interactive-primary-default);
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-on-brand);
+}
+
+.tpreview__button--outlined {
+  border-color: var(--color-border-default);
+  background: transparent;
+  color: var(--color-text-brand);
+}
+
+.tactivate__label {
+  margin-bottom: var(--space-stack-xs);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.tactivate__label code {
+  font-weight: var(--font-weight-body);
+}
+
+.tactivate {
+  max-width: 620px;
+}
+
+/* ===== MARCA: CONTRATO E ONDE CADA TOM APARECE ===== */
+.bscale {
+  display: grid;
+  gap: var(--space-gap-sm);
+}
+
+.bscale__scale {
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.bscale__name {
+  margin-bottom: var(--space-stack-md);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.bscale__name code {
+  margin-left: var(--space-gap-xs);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
+.bscale__steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+  list-style: none;
+}
+
+.bscale__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+  min-width: 0;
+}
+
+.bscale__swatch {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+
+.bscale__swatch--on {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+}
+
+.bscale__step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-gap-xs);
+  margin-top: var(--space-stack-xs);
+}
+
+.bscale__step-name {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-primary);
+}
+
+.bscale__hex {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.bscale__role {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.bscale__font {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-md);
+}
+
+.bscale__font span {
+  display: grid;
+  gap: 2px;
+}
+
+.bscale__font-sample {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+}
+
+.fsection > .bscale + .tcode {
+  margin-top: var(--space-gap-sm);
+}
+
+/* ===== MARCA CLARA PEDE ON ESCURO ===== */
+.ton {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-container-md);
+  align-items: center;
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.ton__title {
+  margin-bottom: var(--space-stack-xs);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.ton__text p {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.ton__samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+}
+
+.ton__sample {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-stack-sm);
+  padding: var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.ton__sample--low {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.ton__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-inset-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-md);
+}
+
+.ton__meta {
+  display: grid;
+  gap: 2px;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.ton__meta strong {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-primary);
+}
+
+.ton__sample--low .ton__status {
+  color: var(--color-text-alert);
+}
+
+.ton__sample:not(.ton__sample--low) .ton__status {
+  color: var(--color-text-success);
+}
+
+/* ===== GERAR O BRAND.CSS ===== */
+.tgenerate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-container-lg);
+  align-items: start;
+}
+
+.tgenerate__hint {
+  margin-top: var(--space-stack-sm);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 1180px) {
+  .bscale__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-stack-lg);
+  }
+}
+
+@media (max-width: 960px) {
+  .tgenerate,
+  .ton {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  /* Camadas em pilha: o garfo vira os rótulos claro / escuro dentro dos nós. */
+  .tlayers__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: var(--space-stack-md);
+  }
+
+  .tlayers__col {
+    grid-row: auto;
+    grid-template-rows: none;
+    gap: var(--space-stack-xs);
+  }
+
+  .tlayers__link {
+    display: none;
+  }
+
+  .tpreview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bscale__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ton__samples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcta,
+  .tcta__icon {
+    transition: none;
+  }
+}

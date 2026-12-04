@@ -45,6 +45,23 @@
   color: var(--color-text-primary);
 }
 
+.pg-link {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-xs);
+  transition: color 0.15s ease;
+}
+
+.pg-link:hover {
+  color: var(--color-text-brand);
+}
+
+.pg-link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
 .pg-topBarActions {
   display: flex;
   flex-wrap: wrap;

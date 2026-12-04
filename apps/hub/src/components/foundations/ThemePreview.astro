@@ -1,0 +1,35 @@
+---
+/**
+ * A mesma tela nos dois temas, lado a lado. Cada painel recebe os tokens semânticos de cor
+ * já resolvidos para o seu tema (lidos dos JSON), então mostra os valores reais em
+ * qualquer tema da página. A tela usa só tokens semânticos, como um produto faria.
+ */
+import { THEMES } from '../../lib/contrast';
+import { cssVar, group, resolvedValue, type Theme } from '../../lib/tokens';
+
+const colorTokens = group('semantic', 'color');
+const themeStyle = (theme: Theme) =>
+  colorTokens.map((token) => `${cssVar(token.path)}: ${resolvedValue(token.path, theme)}`).join('; ');
+---
+
+<div class="tpreview" aria-hidden="true">
+  {THEMES.map((theme) => (
+    <div class="tpreview__pane" style={themeStyle(theme.id)}>
+      <span class="tpreview__label">{theme.label}</span>
+      <div class="tpreview__card">
+        <p class="tpreview__title">Reprocessar movimentos</p>
+        <p class="tpreview__meta">Movimento (todas as operações) · Loja Centro</p>
+        <div class="tpreview__row">
+          <span class="tpreview__chip tpreview__chip--success">Processado</span>
+          <span class="tpreview__chip tpreview__chip--alert">Cancelado</span>
+        </div>
+        <span class="tpreview__input">Buscar reprocessamentos</span>
+        <span class="tpreview__link">Ver histórico</span>
+        <div class="tpreview__row tpreview__row--end">
+          <span class="tpreview__button tpreview__button--outlined">Cancelar</span>
+          <span class="tpreview__button">Prosseguir</span>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

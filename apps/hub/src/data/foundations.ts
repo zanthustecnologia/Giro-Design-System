@@ -63,6 +63,12 @@ export const FOUNDATION_PAGES: FoundationPage[] = [
     ready: true,
   },
   {
+    slug: 'temas',
+    label: 'Temas e marca',
+    description: 'Tema claro e escuro, e como cada produto aplica a própria marca.',
+    ready: true,
+  },
+  {
     slug: 'primitivos',
     label: 'Primitivos',
     description: 'Paletas e escalas que servem de base aos tokens semânticos.',

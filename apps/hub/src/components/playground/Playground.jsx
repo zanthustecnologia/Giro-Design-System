@@ -111,7 +111,7 @@ const BRAND_KEY = 'giro-playground-brand';
 /* ------------------------------------------------------------------ */
 
 /** Versão do contrato de marca (README do @giro-ds/tokens). Mudou a lista de tokens → nova versão. */
-const BRAND_CONTRACT_VERSION = 1;
+const BRAND_CONTRACT_VERSION = 2;
 
 const SCALES = [
   ['primary', 'Primária'],
@@ -120,8 +120,9 @@ const SCALES = [
 
 const STEPS = [
   ['100', 'Fundo suave'],
-  ['300', 'Hover / tom claro'],
+  ['300', 'Tom claro (marca no escuro)'],
   ['500', 'Principal'],
+  ['600', 'Hover'],
   ['700', 'Pressionado / tom escuro'],
   ['on', 'Conteúdo (texto e ícone) sobre a cor'],
 ];
@@ -154,6 +155,7 @@ const GIRO_BRAND = {
     100: '#CADAFF',
     300: '#4F83FB',
     500: '#3B45F2',
+    600: '#3032D6',
     700: '#0D1874',
     on: '#FFFFFF',
   },
@@ -161,7 +163,8 @@ const GIRO_BRAND = {
     100: '#EEFFD8',
     300: '#D3FF9A',
     500: '#8CD92A',
-    700: '#3C7A2C',
+    600: '#7FC721',
+    700: '#549500',
     on: '#111119',
   },
   font: GIRO_FONT,
@@ -173,6 +176,7 @@ const PRESETS = {
     100: '#FFE3CC',
     300: '#FF8A3D',
     500: '#F25C05',
+    600: '#D94C00',
     700: '#A63B00',
     on: '#FFFFFF',
   },
@@ -180,6 +184,7 @@ const PRESETS = {
     100: '#D1FAE5',
     300: '#34D399',
     500: '#059669',
+    600: '#008359',
     700: '#065F46',
     on: '#FFFFFF',
   },
@@ -187,6 +192,7 @@ const PRESETS = {
     100: '#EDE9FE',
     300: '#A78BFA',
     500: '#7C3AED',
+    600: '#6B28D2',
     700: '#4C1D95',
     on: '#FFFFFF',
   },
@@ -194,6 +200,7 @@ const PRESETS = {
     100: '#FFF6CC',
     300: '#FFD84D',
     500: '#F2C200',
+    600: '#DCAF00',
     700: '#996F00',
     on: '#111119',
   },
@@ -236,10 +243,12 @@ function readBrand() {
   try {
     const stored = JSON.parse(localStorage.getItem(BRAND_KEY));
     if (stored?.primary && stored?.secondary) {
+      // Marca salva no contrato 1 (sem 600): o hover vem do 500 dela, não do Giro.
+      const upgraded = upgradeBrand(stored);
       return {
-        primary: { ...GIRO_BRAND.primary, ...stored.primary },
-        secondary: { ...GIRO_BRAND.secondary, ...stored.secondary },
-        font: { ...GIRO_FONT, ...stored.font },
+        primary: { ...GIRO_BRAND.primary, ...upgraded.primary },
+        secondary: { ...GIRO_BRAND.secondary, ...upgraded.secondary },
+        font: upgraded.font,
       };
     }
   } catch {
@@ -304,7 +313,7 @@ const formatRatio = (ratio) => `${ratio.toFixed(2).replace('.', ',')}:1`;
 function contrastChecks(scale, colors) {
   const checks = [
     ['Botão (on sobre 500)', colors.on, colors[500]],
-    ['Hover (on sobre 300)', colors.on, colors[300]],
+    ['Hover (on sobre 600)', colors.on, colors[600]],
     ['Pressionado (on sobre 700)', colors.on, colors[700]],
   ];
   if (scale === 'primary') {
@@ -398,16 +407,33 @@ function pickOn(colors) {
   );
 }
 
-/** Gera 100/300/700 e o "on" a partir do 500, mantendo matiz e croma da marca. */
+/** Hover: um pouco mais escuro que o 500, para o "on" manter o contraste. */
+function hoverTone(base) {
+  const { L, C, H } = hexToOklch(base);
+  return oklchToHex({ L: Math.max(L - 0.06, 0.24), C: C * 0.95, H });
+}
+
+/** Gera 100/300/600/700 e o "on" a partir do 500, mantendo matiz e croma da marca. */
 function generateScale(base) {
   const { L, C, H } = hexToOklch(base);
   const colors = {
     100: oklchToHex({ L: 0.94, C: Math.min(C * 0.35, 0.06), H }),
     300: oklchToHex({ L: Math.min(L + 0.12, 0.92), C: C * 0.95, H }),
     500: base.toUpperCase(),
+    600: hoverTone(base),
     700: oklchToHex({ L: Math.max(L - 0.22, 0.24), C: C * 0.85, H }),
   };
   return { ...colors, on: pickOn(colors) };
+}
+
+/** Marca do contrato 1 (sem o 600): gera o hover a partir do 500 da própria marca. */
+function upgradeBrand(brand) {
+  const next = cloneBrand(brand);
+  SCALES.forEach(([scale]) => {
+    if (!HEX.test(next[scale][600] ?? '') && HEX.test(next[scale][500] ?? ''))
+      next[scale][600] = hoverTone(next[scale][500]);
+  });
+  return next;
 }
 
 /* ---------- Arquivos ---------- */
@@ -675,7 +701,9 @@ function BrandModal({ isOpen, applied, onClose, onApply }) {
     if (!file) return;
     try {
       const data = JSON.parse(await file.text());
-      const brand = data?.brand ?? data;
+      const raw = data?.brand ?? data;
+      if (!raw?.primary || !raw?.secondary) throw new Error('formato');
+      const brand = upgradeBrand(raw);
       if (!isValidBrand(brand)) throw new Error('formato');
       setDraft(cloneBrand(brand));
       const note =
@@ -1201,11 +1229,15 @@ export default function Playground({ children }) {
       <main className="pg">
         <header className="pg-intro">
           {children}
-          <h1 className="pg-title">Temas e marca</h1>
+          <h1 className="pg-title">Playground de temas e marca</h1>
           <p className="pg-text">
             Todos os componentes do Giro nos temas claro e escuro. Troque o tema no header e gere a marca do seu
             produto em <strong>Marca</strong>: o Giro monta a escala de cores, confere o contraste e entrega o
-            brand.css.
+            brand.css. As regras de tema e de marca estão em{' '}
+            <a className="pg-link" href="/fundamentos/temas">
+              Fundamentos: Temas e marca
+            </a>
+            .
           </p>
           <div className="pg-topBarActions">
             <Button variant="outlined" size="sm" onClick={() => setBrandOpen(true)}>

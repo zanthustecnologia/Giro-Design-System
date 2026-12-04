@@ -1,0 +1,215 @@
+---
+import { ArrowRight16Regular, Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
+import { Code } from 'astro:components';
+import BrandScale from '../../components/foundations/BrandScale.astro';
+import ThemeLayers from '../../components/foundations/ThemeLayers.astro';
+import ThemePreview from '../../components/foundations/ThemePreview.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { AA_TEXT, contrast, formatRatio } from '../../lib/contrast';
+import { darkOverrides, group, resolvedValue } from '../../lib/tokens';
+import '../../styles/a11y.css';
+import '../../styles/themes.css';
+
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+// Quantos tokens semânticos de cor o tema escuro troca.
+const colorTotal = group('semantic', 'color').length;
+const colorDark = darkOverrides.filter((token) => token.path.startsWith('color.')).length;
+
+const ACTIVATE = `document.documentElement.dataset.theme = 'dark';`;
+
+const COLOR_BAD = `.resumo {
+  background: #FFFFFF;
+  color: #111119;
+}`;
+const COLOR_GOOD = `.resumo {
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+}`;
+
+const BRAND_CSS = `@import '@giro-ds/tokens/build/css/giro-tokens.css';
+
+/* Marca do produto: sempre depois do import do Giro */
+:root {
+  --color-brand-primary-100: #FFE3CC;
+  --color-brand-primary-300: #FF8A3D;
+  --color-brand-primary-500: #F25C05;
+  --color-brand-primary-600: #D94C00;
+  --color-brand-primary-700: #A63B00;
+  --color-brand-primary-on: #FFFFFF;
+  /* secondary-100 … secondary-on */
+
+  --font-family-primary: "Inter", sans-serif; /* opcional */
+}`;
+
+const BRAND_BAD = `.app {
+  --color-interactive-primary-default: #F25C05;
+}`;
+const BRAND_GOOD = `:root {
+  --color-brand-primary-500: #F25C05;
+  --color-brand-primary-600: #D94C00;
+}`;
+
+const IMPORT = `@import '@giro-ds/tokens/build/css/giro-tokens.css';
+@import './brand.css';`;
+
+// Marca clara: o "on" branco não tem contraste; um "on" escuro tem.
+const LIGHT_BRAND = '#F5B700';
+const ON_OPTIONS = [
+  { label: 'on branco', color: resolvedValue('color.neutral.0') },
+  { label: 'on escuro', color: resolvedValue('color.neutral.900') },
+].map((option) => ({ ...option, ratio: contrast(option.color, LIGHT_BRAND) }));
+
+const STEPS = [
+  'Informe a cor principal (500) de cada escala e gere os outros tons a partir dela. Ajuste se precisar.',
+  'Se quiser, escolha a família tipográfica (Google Fonts ou o nome de uma fonte que o produto já carrega).',
+  'Confira os componentes nos temas claro e escuro e o painel de contraste.',
+  'Baixe o brand.css, que vai para o produto, e o brand.json, que guarda a marca para ajustar depois.',
+];
+---
+
+<FoundationLayout
+  slug="temas"
+  intro="O Giro tem tema claro e escuro, e cada produto pode aplicar a própria marca. Tema e marca trocam valores; os nomes que os componentes usam continuam os mesmos."
+>
+  <a class="tcta" href="/temas">
+    <span class="tcta__text">
+      <strong>Playground de temas e marca</strong>
+      <span>Todos os componentes nos dois temas e o gerador do brand.css.</span>
+    </span>
+    <ArrowRight16Regular class="tcta__icon" aria-hidden="true" />
+  </a>
+
+  <section class="fsection" aria-labelledby="como-funciona">
+    <h2 class="fsection__title" id="como-funciona">Como funciona</h2>
+    <p class="fsection__text">
+      Componentes usam tokens semânticos, e os semânticos apontam para os tokens core. O tema troca para onde cada
+      semântico aponta; a marca troca o valor dos tokens core de marca. Por isso nenhum componente precisa saber qual é o
+      tema ou a marca.
+    </p>
+    <ThemeLayers />
+  </section>
+
+  <section class="fsection" aria-labelledby="tema-escuro">
+    <h2 class="fsection__title" id="tema-escuro">Tema escuro</h2>
+    <p class="fsection__text">
+      A mesma tela nos dois temas, com os valores reais dos tokens. O tema escuro troca {colorDark} dos {colorTotal} tokens
+      semânticos de cor. Os outros ficam iguais, como a ação principal e o scrim atrás de modais.
+    </p>
+    <ThemePreview />
+    <div class="tactivate">
+      <p class="tactivate__label">Ative no elemento <code>&lt;html&gt;</code></p>
+      <Code code={ACTIVATE} lang="js" themes={CODE_THEMES} defaultColor={false} />
+    </div>
+    <ul class="rules">
+      <li>
+        O atributo fica no <code>&lt;html&gt;</code>. Um <code>data-theme</code> num elemento interno não muda os
+        componentes.
+      </li>
+      <li>
+        O <code>giro-tokens.css</code> já traz o tema escuro e o <code>color-scheme</code>, que escurece barras de rolagem
+        e campos nativos do navegador.
+      </li>
+      <li>Os valores de cada token nos dois temas estão na página <a href="/fundamentos/cores">Cores</a>.</li>
+    </ul>
+    <div class="dodont">
+      <figure class="dodont__item dodont__item--dont">
+        <figcaption class="dodont__label"><Dismiss16Regular aria-hidden="true" />Evite</figcaption>
+        <div class="dodont__code"><Code code={COLOR_BAD} lang="css" themes={CODE_THEMES} defaultColor={false} /></div>
+        <p class="dodont__text">Cor fixa não muda com o tema: no escuro, o resumo continua branco.</p>
+      </figure>
+      <figure class="dodont__item dodont__item--do">
+        <figcaption class="dodont__label"><Checkmark16Regular aria-hidden="true" />Prefira</figcaption>
+        <div class="dodont__code"><Code code={COLOR_GOOD} lang="css" themes={CODE_THEMES} defaultColor={false} /></div>
+        <p class="dodont__text">Com tokens semânticos, a tela acompanha o tema e a marca sem código extra.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="marca">
+    <h2 class="fsection__title" id="marca">Marca do produto</h2>
+    <p class="fsection__text">
+      Produtos whitelabel aplicam a própria marca sobrescrevendo só o <strong>contrato de marca</strong>: cinco tons e o
+      <code>on</code> de cada escala, mais a fonte. Abaixo, os valores da marca Giro e onde cada tom aparece.
+    </p>
+    <BrandScale />
+    <div class="tcode">
+      <Code code={BRAND_CSS} lang="css" themes={CODE_THEMES} defaultColor={false} />
+    </div>
+    <p class="a11y-note">
+      <strong>Contrato versão 2.</strong> A versão 2 incluiu o tom <code>600</code>, do hover. Quando a lista de tokens do contrato mudar, a versão sobe e o arquivo da marca
+      precisa ser gerado de novo. O cabeçalho do brand.css indica a versão.
+    </p>
+  </section>
+
+  <section class="fsection" aria-labelledby="regras">
+    <h2 class="fsection__title" id="regras">Regras da marca</h2>
+    <ul class="rules rules--flush">
+      <li>Sobrescreva em <code>:root</code>, depois do import do Giro. Em <code>body</code> ou num wrapper não tem efeito.</li>
+      <li>
+        Sobrescreva só o contrato. Tokens semânticos e de componente sobrescritos deixam de seguir o tema escuro.
+      </li>
+      <li>Os cinco tons seguem a ordem de claridade: <code>100</code> o mais claro, <code>700</code> o mais escuro.</li>
+      <li>
+        O <code>on</code> tem contraste de pelo menos 4,5:1 sobre <code>500</code>, <code>600</code> e <code>700</code>, os fundos
+        em que ele aparece.
+      </li>
+      <li>O <code>300</code> tem pelo menos 4,5:1 sobre o fundo do tema escuro, porque vira texto de marca.</li>
+      <li>A fonte precisa dos pesos 400, 500 e 700, e o produto é quem carrega a fonte.</li>
+    </ul>
+    <div class="dodont">
+      <figure class="dodont__item dodont__item--dont">
+        <figcaption class="dodont__label"><Dismiss16Regular aria-hidden="true" />Evite</figcaption>
+        <div class="dodont__code"><Code code={BRAND_BAD} lang="css" themes={CODE_THEMES} defaultColor={false} /></div>
+        <p class="dodont__text">Token semântico num wrapper: não chega aos componentes e não acompanha o tema escuro.</p>
+      </figure>
+      <figure class="dodont__item dodont__item--do">
+        <figcaption class="dodont__label"><Checkmark16Regular aria-hidden="true" />Prefira</figcaption>
+        <div class="dodont__code"><Code code={BRAND_GOOD} lang="css" themes={CODE_THEMES} defaultColor={false} /></div>
+        <p class="dodont__text">Tom core da marca em <code>:root</code>: componentes e tema escuro acompanham.</p>
+      </figure>
+    </div>
+
+    <div class="ton">
+      <div class="ton__text">
+        <h3 class="ton__title">Marca clara pede <code>on</code> escuro</h3>
+        <p>
+          Em marcas claras, como amarelo e verde-limão, o texto branco some. O gerador avisa quando o <code>on</code> não
+          atinge 4,5:1.
+        </p>
+      </div>
+      <div class="ton__samples">
+        {ON_OPTIONS.map((option) => (
+          <div class:list={['ton__sample', { 'ton__sample--low': option.ratio < AA_TEXT }]}>
+            <span class="ton__chip" style={`background: ${LIGHT_BRAND}; color: ${option.color}`}>Prosseguir</span>
+            <span class="ton__meta">
+              <span>{option.label}</span>
+              <strong>{formatRatio(option.ratio)}</strong>
+              <span class="ton__status">{option.ratio < AA_TEXT ? 'Abaixo de 4,5:1' : 'Passa de 4,5:1'}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="gerar">
+    <h2 class="fsection__title" id="gerar">Gerar o brand.css</h2>
+    <p class="fsection__text">
+      O <a class="flink" href="/temas">Playground de temas e marca</a> monta a escala a partir da cor principal, confere o contraste e
+      baixa o arquivo. No playground, clique em <strong>Marca</strong>:
+    </p>
+    <div class="tgenerate">
+      <ol class="steps">
+        {STEPS.map((step) => <li class="steps__item">{step}</li>)}
+      </ol>
+      <div class="tgenerate__aside">
+        <p class="tactivate__label">No produto, logo depois do Giro</p>
+        <Code code={IMPORT} lang="css" themes={CODE_THEMES} defaultColor={false} />
+        <p class="tgenerate__hint">
+          Use <strong>Importar brand.json</strong> no playground para reabrir a marca e ajustar depois.
+        </p>
+      </div>
+    </div>
+  </section>
+</FoundationLayout>
