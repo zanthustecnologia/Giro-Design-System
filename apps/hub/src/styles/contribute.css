@@ -1,0 +1,240 @@
+/*
+ * Contribua: canais em cartões tonais, passos (de start.css), regras da revisão e o
+ * caminho até a versão numa linha de 1px. A cor da marca aparece só no hover.
+ */
+
+.csection {
+  margin-top: var(--space-container-xl);
+}
+
+/* ===== CANAIS ===== */
+.cchannels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+  list-style: none;
+}
+
+.cchannel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-stack-xs);
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.cchannel__title {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.cchannel__text {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.cchannel__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-gap-xs);
+  min-height: 44px;
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-radius: var(--radius-xs);
+  transition: color 0.15s ease;
+}
+
+.cchannel__icon {
+  color: var(--color-icon-secondary);
+  transition: color 0.15s ease, transform 0.2s ease;
+}
+
+.cchannel__link:hover,
+.cchannel__link:hover .cchannel__icon {
+  color: var(--color-text-brand);
+}
+
+.cchannel__link:hover .cchannel__icon {
+  transform: translateX(2px);
+}
+
+.cchannel__link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* ===== MAPA DE PASTAS E TIPOS DE MUDANÇA (termo e descrição) ===== */
+.cmap {
+  display: grid;
+  align-content: start;
+  padding: var(--space-inset-xs) 0;
+  min-width: 0;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.cmap__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: var(--space-gap-md);
+  padding: var(--space-inset-xs) var(--space-container-md);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+}
+
+.cmap__row + .cmap__row {
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.cmap dt {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.cmap dd {
+  color: var(--color-text-secondary);
+}
+
+/* ===== REVISÃO ===== */
+.creview {
+  display: grid;
+  max-width: 760px;
+  list-style: none;
+}
+
+.creview li {
+  position: relative;
+  padding: var(--space-stack-sm) 0 var(--space-stack-sm) var(--space-inset-lg);
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+.creview li + li {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.creview li::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-stack-sm) + 0.8em);
+  left: 0;
+  width: 8px;
+  border-top: var(--border-width-default) solid var(--color-text-primary);
+}
+
+/* ===== CAMINHO ATÉ A VERSÃO ===== */
+.cflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+  list-style: none;
+}
+
+.cflow__item {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+  padding-top: 32px;
+}
+
+/* A linha passa pelo centro do ponto e segue até o próximo passo. */
+.cflow__item::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: calc(var(--space-gap-md) * -1);
+  left: 0;
+  border-top: var(--border-width-default) solid var(--color-border-strong);
+}
+
+.cflow__item:last-child::before {
+  display: none;
+}
+
+.cflow__item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border: var(--border-width-default) solid var(--color-text-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-background-default);
+}
+
+.cflow__item:last-child::after {
+  background: var(--color-text-primary);
+}
+
+.cflow__name {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.cflow__text {
+  max-width: 320px;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.cflow__text code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--color-text-primary);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 960px) {
+  .cchannels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cmap__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .cflow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* No celular a linha fica vertical, à esquerda. */
+  .cflow__item {
+    padding: 0 0 var(--space-stack-lg) 36px;
+  }
+
+  .cflow__item::before {
+    top: 17px;
+    right: auto;
+    bottom: 0;
+    left: 8px;
+    border-top: 0;
+    border-left: var(--border-width-default) solid var(--color-border-strong);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cchannel__link,
+  .cchannel__icon {
+    transition: none;
+  }
+}

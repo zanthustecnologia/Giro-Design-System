@@ -1,0 +1,217 @@
+---
+import { ArrowRight16Regular } from '@fluentui/react-icons';
+import { Code } from 'astro:components';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { GITHUB, HUB } from '../components/links';
+import { FEEDBACK_URL } from '../components/nav';
+import Layout from '../layouts/Layout.astro';
+import '../styles/page.css';
+import '../styles/start.css';
+import '../styles/contribute.css';
+
+/*
+ * Como contribuir com o Giro. Segue o que o repositório faz hoje: MR no GitLab para a
+ * developer, bug como issue no GitHub, sugestão pelo formulário, e o changeset criado
+ * pelo revisor depois do merge.
+ */
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+const CHANNELS = [
+  {
+    title: 'Sugestão ou dúvida',
+    text: 'Ideias de componente, melhorias e perguntas gerais.',
+    action: 'Abrir o formulário',
+    href: FEEDBACK_URL,
+  },
+  {
+    title: 'Bug',
+    text: 'Abra uma issue com o modelo Bug Report: versão do pacote, componente e como reproduzir.',
+    action: 'Criar issue no GitHub',
+    href: `${GITHUB}/issues/new/choose`,
+  },
+  {
+    title: 'Código',
+    text: 'Merge request no GitLab do time, sempre para a branch developer. Os passos estão abaixo.',
+    action: 'Ver os passos',
+    href: '#enviar-codigo',
+  },
+];
+
+interface Step {
+  title: string;
+  text: string;
+  /** Trecho de código, ou uma lista de termo e descrição (empilha no celular). */
+  code?: string;
+  lang?: 'bash' | 'text';
+  items?: [string, string][];
+}
+
+const STEPS: Step[] = [
+  {
+    title: 'Prepare o ambiente',
+    text: 'Precisa do Node 18 ou mais novo e do pnpm. Para o Flutter, também do Flutter 3. Cada documentação roda na própria porta.',
+    code: `pnpm install
+
+pnpm storybook   # componentes React
+pnpm widgetbook  # componentes Flutter
+pnpm hub         # este site`,
+    lang: 'bash',
+  },
+  {
+    title: 'Crie a branch a partir da developer',
+    text: 'O nome segue o tipo da mudança, a plataforma e o assunto.',
+    code: `git checkout developer
+git pull
+git checkout -b fix/react-textfield-mensagem-erro`,
+    lang: 'bash',
+  },
+  {
+    title: 'Faça a mudança onde ela mora',
+    text: 'Uma mudança visual vem com a documentação atualizada: Storybook, Widgetbook ou Hub.',
+    items: [
+      ['packages/tokens/src/', 'Tokens: core, semantic e de componente'],
+      ['packages/react/src/', 'Componentes React'],
+      ['packages/flutter/lib/', 'Componentes Flutter'],
+      ['apps/storybook-react/', 'Documentação React'],
+      ['apps/widgetbook-flutter/', 'Documentação Flutter'],
+      ['apps/hub/', 'Este site'],
+    ],
+  },
+  {
+    title: 'Valide antes de enviar',
+    text: 'Os quatro precisam passar. No Flutter, rode também o flutter analyze em packages/flutter.',
+    code: `pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build`,
+    lang: 'bash',
+  },
+  {
+    title: 'Faça commits no padrão',
+    text: 'Conventional Commits: tipo, escopo e o que mudou. Tipos: feat, fix, docs, style, refactor, test e chore.',
+    code: `feat(button): adiciona a prop leftIcon
+fix(drawer): fecha ao pressionar Esc
+docs(tokens): explica o tom 600 da marca`,
+    lang: 'text',
+  },
+  {
+    title: 'Abra o merge request',
+    text: 'Para a developer, com o modelo de MR preenchido. Marque o tipo da mudança: ele define a próxima versão do pacote.',
+    items: [
+      ['PATCH', 'Correção, documentação ou refatoração interna'],
+      ['MINOR', 'Novidade que não quebra nada'],
+      ['MAJOR', 'Mudança incompatível: remove ou altera uma API'],
+    ],
+  },
+];
+
+// O item de acessibilidade tem link e fica no template, logo depois do primeiro.
+const REVIEW = [
+  'Tokens semânticos no lugar de valores fixos de cor, espaço, fonte e borda.',
+  'Testes cobrindo a mudança, sem diminuir a cobertura.',
+  'Documentação e exemplos atualizados quando a mudança é visual ou de API.',
+  'Nada incompatível fora de um MAJOR. Num MAJOR, o MR lista o que mudou e mostra o antes e o depois.',
+];
+---
+
+<Layout
+  title="Contribua — Giro Design System"
+  description="Como sugerir, reportar um problema e enviar código para o Giro."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb current="Contribua" />
+      <h1 class="doc-title">Contribua</h1>
+      <p class="doc-text">
+        O Giro cresce com quem usa. Sugira, reporte um problema ou envie código: cada caminho tem o seu canal.
+      </p>
+    </header>
+
+    <ul class="cchannels" aria-label="Canais">
+      {CHANNELS.map((channel) => {
+        const external = channel.href.startsWith('http');
+        return (
+          <li class="cchannel">
+            <h2 class="cchannel__title">{channel.title}</h2>
+            <p class="cchannel__text">{channel.text}</p>
+            <a
+              class="cchannel__link"
+              href={channel.href}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {channel.action}
+              {external && <span class="sr-only"> (abre em nova aba)</span>}
+              <ArrowRight16Regular class="cchannel__icon" aria-hidden="true" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <section class="csection" aria-labelledby="enviar-codigo">
+      <h2 class="start-heading" id="enviar-codigo">Enviar código</h2>
+      <ol class="start-steps">
+        {STEPS.map((step) => (
+          <li class="sstep">
+            <div class="sstep__text">
+              <h3 class="sstep__title">{step.title}</h3>
+              <p class="sstep__desc">{step.text}</p>
+            </div>
+            {step.items ? (
+              <dl class="cmap">
+                {step.items.map(([term, text]) => (
+                  <div class="cmap__row">
+                    <dt>{term}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <div class="scode">
+                <Code code={step.code ?? ''} lang={step.lang ?? 'text'} themes={CODE_THEMES} defaultColor={false} />
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="csection" aria-labelledby="revisao">
+      <h2 class="start-heading" id="revisao">O que a revisão confere</h2>
+      <ul class="creview">
+        <li>{REVIEW[0]}</li>
+        <li>
+          Acessibilidade conferida com o <a class="start-link" href="/fundamentos/acessibilidade#checklist">checklist</a>:
+          teclado, foco visível, contraste, nome acessível e alvo de toque.
+        </li>
+        {REVIEW.slice(1).map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="csection" aria-labelledby="versao">
+      <h2 class="start-heading" id="versao">Versão e changelog</h2>
+      <ol class="cflow">
+        <li class="cflow__item">
+          <span class="cflow__name">Merge</span>
+          <span class="cflow__text">O MR entra na developer.</span>
+        </li>
+        <li class="cflow__item">
+          <span class="cflow__name">Changeset</span>
+          <span class="cflow__text">
+            O revisor roda <code>pnpm changeset</code> com o tipo marcado no MR e o texto da mudança.
+          </span>
+        </li>
+        <li class="cflow__item">
+          <span class="cflow__name">Publicação</span>
+          <span class="cflow__text">
+            A versão sai no npm ou no pub.dev, e o texto entra no <a class="start-link" href={HUB.changelog}>changelog</a>.
+          </span>
+        </li>
+      </ol>
+      <p class="start-note">
+        <strong>Versão de pacote não é geração.</strong> Os pacotes seguem o SemVer a cada mudança; a
+        <a class="start-link" href={HUB.generations}>geração</a> só muda num lançamento oficial.
+      </p>
+    </section>
+  </main>
+</Layout>

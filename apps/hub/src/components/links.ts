@@ -6,13 +6,13 @@ const SB = '/storybook/?path=/docs/';
 export const DOCS = {
   migration: `${SB}foundation-guia-de-migra%C3%A7%C3%A3o--docs`,
   mcp: `${SB}giro-mcp--docs`,
-  contribute: `${SB}contribua--docs`,
   components: `${SB}components-vis%C3%A3o-geral--docs`,
 };
 
 /** Páginas que já estão no Hub. */
 export const HUB = {
   start: '/comece-aqui',
+  contribute: '/contribua',
   changelog: '/changelog',
   generations: '/geracoes',
 };
