@@ -1,0 +1,451 @@
+/*
+ * Changelog: uma linha do tempo vertical de 1px. Cada data é um ponto na linha; cada
+ * geração abre um trecho com um marcador maior. Cor só onde tem significado: a mudança
+ * incompatível usa o tom de alerta.
+ */
+
+.clog-link {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-xs);
+  transition: color 0.15s ease;
+}
+
+.clog-link:hover {
+  color: var(--color-text-brand);
+}
+
+.clog-link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+.clog-heading {
+  margin-bottom: var(--space-stack-md);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.mono,
+.clog-current__pkg,
+.clog-entry__pkg,
+.clog-day__date,
+.clog-section__label,
+.clog-gen__label,
+.clog-legend {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* ===== VERSÕES ATUAIS ===== */
+.clog-current__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  list-style: none;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.clog-current__item {
+  display: grid;
+  gap: var(--space-stack-xs);
+  padding: var(--space-container-md);
+}
+
+.clog-current__item + .clog-current__item {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.clog-current__pkg {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.clog-current__version {
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  letter-spacing: var(--font-letter-spacing-heading);
+  color: var(--color-text-primary);
+}
+
+.clog-current__meta {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ===== FILTRO E LEGENDA ===== */
+.clog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  margin-top: var(--space-container-xl);
+  padding-bottom: var(--space-stack-lg);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.clog-filter {
+  width: min(100%, 280px);
+}
+
+.clog-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-md);
+  list-style: none;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.clog-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+}
+
+.clog-legend__item::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  background: var(--color-border-strong);
+}
+
+.clog-legend__item--breaking::before {
+  background: var(--color-border-alert);
+}
+
+/* ===== LINHA DO TEMPO ===== */
+.clog {
+  --rail: 7px; /* centro da linha, a partir da esquerda */
+  --indent: 40px;
+  position: relative;
+  margin-top: var(--space-container-lg);
+}
+
+.clog::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  left: var(--rail);
+  border-left: var(--border-width-default) solid var(--color-border-default);
+}
+
+.clog-gen + .clog-gen {
+  margin-top: var(--space-container-xl);
+}
+
+.clog-gen__head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-gap-xs) var(--space-gap-md);
+  padding-left: var(--indent);
+}
+
+.clog-gen__marker {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border: var(--border-width-default) solid var(--color-text-primary);
+  border-radius: var(--radius-xs);
+  background: var(--color-text-primary);
+  transform: translateY(-50%);
+}
+
+.clog-gen__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-gap-sm);
+  font-size: var(--font-size-heading-sm);
+  font-weight: var(--font-weight-heading);
+  letter-spacing: var(--font-letter-spacing-heading);
+  color: var(--color-text-primary);
+}
+
+.clog-gen__label {
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.clog-gen__meta {
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Antes das gerações: fechado, com o marcador vazado. */
+.clog-gen__details > summary {
+  min-height: 44px;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.clog-gen__details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.clog-gen__details .clog-gen__marker {
+  background: var(--color-background-default);
+}
+
+.clog-gen__details .clog-gen__title {
+  font-size: var(--font-size-title-md);
+}
+
+.clog-gen__details > summary:hover .clog-gen__meta {
+  color: var(--color-text-brand);
+}
+
+.clog-gen__details > summary:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 4px;
+}
+
+.clog-gen__details[open] .clog-gen__meta {
+  visibility: hidden;
+}
+
+.clog-day {
+  position: relative;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-gap-md);
+  margin-top: var(--space-container-md);
+  padding-left: var(--indent);
+}
+
+.clog-day__dot {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--rail) - 4px);
+  width: 9px;
+  height: 9px;
+  border: var(--border-width-default) solid var(--color-text-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-background-default);
+}
+
+.clog-day__date {
+  padding-top: 2px;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
+.clog-day__entries {
+  display: grid;
+  gap: var(--space-gap-sm);
+  min-width: 0;
+}
+
+/* ===== VERSÃO ===== */
+.clog-entry {
+  min-width: 0;
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+  scroll-margin-top: 120px;
+}
+
+.clog-entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-gap-xs) var(--space-gap-sm);
+}
+
+.clog-entry__pkg {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.clog-entry__version {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.clog-entry__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xs);
+  margin-left: auto;
+}
+
+.clog-count {
+  padding: 2px var(--space-inset-xs);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.clog-count--breaking {
+  border-color: var(--color-border-alert);
+  color: var(--color-text-alert);
+}
+
+.clog-entry__note {
+  margin-top: var(--space-stack-sm);
+}
+
+.clog-section {
+  margin-top: var(--space-stack-md);
+  padding-left: var(--space-inset-md);
+  border-left: 3px solid var(--color-border-default);
+}
+
+.clog-section--breaking {
+  border-left-color: var(--color-border-alert);
+}
+
+.clog-section__label {
+  margin-bottom: var(--space-stack-xs);
+  font-size: var(--font-size-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.clog-section--breaking .clog-section__label {
+  color: var(--color-text-alert);
+}
+
+/* ===== TEXTO DAS MUDANÇAS (markdown dos CHANGELOGs) ===== */
+.clog-md {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.clog-md > * + * {
+  margin-top: var(--space-stack-xs);
+}
+
+.clog-md ul {
+  display: grid;
+  gap: var(--space-stack-xs);
+  padding-left: var(--space-inset-lg);
+}
+
+.clog-md ul ul {
+  margin-top: var(--space-stack-xs);
+  color: var(--color-text-secondary);
+}
+
+.clog-md li::marker {
+  color: var(--color-border-strong);
+}
+
+.clog-md li > p {
+  margin-top: var(--space-stack-xs);
+  color: var(--color-text-secondary);
+}
+
+.clog-md strong {
+  font-weight: var(--font-weight-label-strong);
+}
+
+.clog-md code {
+  padding: 1px 4px;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-sunken);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.clog-md pre {
+  margin-top: var(--space-stack-xs);
+  padding: var(--space-inset-sm) var(--space-inset-md);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-size: var(--font-size-label-sm);
+  line-height: 1.6;
+}
+
+.clog-md pre code {
+  padding: 0;
+  background: none;
+}
+
+.clog-md table {
+  width: 100%;
+  margin-top: var(--space-stack-xs);
+  border-collapse: collapse;
+  font-size: var(--font-size-label-sm);
+}
+
+.clog-md :is(th, td) {
+  padding: var(--space-inset-xs) var(--space-inset-sm);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.clog-md th {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-secondary);
+}
+
+.clog-md a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.clog-md .cl-subhead {
+  font-weight: var(--font-weight-label-strong);
+}
+
+.clog-md .cl-quote {
+  padding-left: var(--space-inset-sm);
+  border-left: var(--border-width-medium) solid var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 960px) {
+  .clog-day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack-xs);
+  }
+}
+
+@media (max-width: 640px) {
+  .clog {
+    --indent: 28px;
+  }
+
+  .clog-current__item + .clog-current__item {
+    border-left: 0;
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
+  }
+
+  .clog-entry {
+    padding: var(--space-container-sm);
+  }
+
+  .clog-entry__summary {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clog-link {
+    transition: none;
+  }
+}

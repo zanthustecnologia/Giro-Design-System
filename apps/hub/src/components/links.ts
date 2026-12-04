@@ -7,10 +7,14 @@ export const DOCS = {
   start: `${SB}comece-aqui--docs`,
   migration: `${SB}foundation-guia-de-migra%C3%A7%C3%A3o--docs`,
   mcp: `${SB}giro-mcp--docs`,
-  changelog: `${SB}changelog--docs`,
   contribute: `${SB}contribua--docs`,
   components: `${SB}components-vis%C3%A3o-geral--docs`,
-  generations: `${SB}gera%C3%A7%C3%B5es--docs`,
+};
+
+/** Páginas que já estão no Hub. */
+export const HUB = {
+  changelog: '/changelog',
+  generations: '/geracoes',
 };
 
 export const FIGMA = 'https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7';

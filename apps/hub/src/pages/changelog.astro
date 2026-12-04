@@ -1,0 +1,139 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ChangelogFilter from '../components/ChangelogFilter';
+import Layout from '../layouts/Layout.astro';
+import { formatDay, latest, packages, timeline, type ChangeSection, type Release } from '../lib/changelog';
+import '../styles/page.css';
+import '../styles/changelog.css';
+
+// "2 novidades · 1 correção": resumo no cabeçalho de cada versão.
+const KIND_COUNT: Record<ChangeSection['kind'], [string, string]> = {
+  breaking: ['incompatível', 'incompatíveis'],
+  feature: ['novidade', 'novidades'],
+  fix: ['correção', 'correções'],
+  change: ['alteração', 'alterações'],
+  deprecated: ['descontinuado', 'descontinuados'],
+};
+const ORDER = Object.keys(KIND_COUNT) as ChangeSection['kind'][];
+
+function summary(release: Release) {
+  const totals = new Map<ChangeSection['kind'], number>();
+  release.sections.forEach((section) => totals.set(section.kind, (totals.get(section.kind) ?? 0) + Math.max(section.count, 1)));
+  return ORDER.filter((kind) => totals.has(kind)).map((kind) => {
+    const total = totals.get(kind)!;
+    return { kind, text: `${total} ${KIND_COUNT[kind][total === 1 ? 0 : 1]}` };
+  });
+}
+
+// As versões de antes das gerações começam fechadas: a página abre no que é atual.
+const COLLAPSED = new Set(['antes']);
+---
+
+<Layout
+  title="Changelog — Giro Design System"
+  description="Todas as versões dos pacotes do Giro: React, Flutter, tokens, utilitários e MCP."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb current="Changelog" />
+      <h1 class="doc-title">Changelog</h1>
+      <p class="doc-text">
+        Todas as versões dos pacotes do Giro, da mais recente para a mais antiga, agrupadas por
+        <a class="clog-link" href="/geracoes">geração</a>. A página é gerada a partir do CHANGELOG de cada pacote.
+      </p>
+    </header>
+
+    <section class="clog-current" aria-labelledby="versoes-atuais">
+      <h2 class="clog-heading" id="versoes-atuais">Versões atuais</h2>
+      <ul class="clog-current__list">
+        {latest.map((item) => (
+          <li class="clog-current__item">
+            <code class="clog-current__pkg">{item.pkg}</code>
+            <span class="clog-current__version">{item.version}</span>
+            <span class="clog-current__meta">{item.date ? formatDay(item.date) : 'Sem data'}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="clog-toolbar">
+      <div class="clog-filter">
+        <ChangelogFilter client:load packages={packages} />
+      </div>
+      <ul class="clog-legend" aria-label="Tipos de mudança">
+        <li class="clog-legend__item clog-legend__item--breaking">Mudança incompatível</li>
+        <li class="clog-legend__item">Novidade, alteração ou correção</li>
+      </ul>
+    </div>
+
+    <div class="clog">
+      {timeline.map((group) => {
+        const body = group.dates.map((day) => (
+          <div class="clog-day" data-day>
+            <span class="clog-day__dot" aria-hidden="true" />
+            <h3 class="clog-day__date">{day.date ? <time datetime={day.date}>{formatDay(day.date)}</time> : 'Sem data'}</h3>
+            <div class="clog-day__entries">
+              {day.releases.map((release) => (
+                <article
+                  class="clog-entry"
+                  data-pkg={release.pkg}
+                  id={`${release.pkg.replace('@giro-ds/', '')}-${release.version}`}
+                >
+                  <header class="clog-entry__head">
+                    <code class="clog-entry__pkg">{release.pkg}</code>
+                    <span class="clog-entry__version">{release.version}</span>
+                    <span class="clog-entry__summary">
+                      {summary(release).map((item) => (
+                        <span class:list={['clog-count', `clog-count--${item.kind}`]}>{item.text}</span>
+                      ))}
+                    </span>
+                  </header>
+                  {release.note && <div class="clog-md clog-entry__note" set:html={release.note} />}
+                  {release.sections.map((section) => (
+                    <div class:list={['clog-section', `clog-section--${section.kind}`]}>
+                      <p class="clog-section__label">{section.label}</p>
+                      <div class="clog-md" set:html={section.html} />
+                    </div>
+                  ))}
+                </article>
+              ))}
+            </div>
+          </div>
+        ));
+
+        return (
+          <section class="clog-gen" id={`geracao-${group.id}`} data-generation aria-labelledby={`titulo-${group.id}`}>
+            {COLLAPSED.has(group.id) ? (
+              <details class="clog-gen__details">
+                <summary class="clog-gen__head">
+                  <span class="clog-gen__marker" aria-hidden="true" />
+                  <span class="clog-gen__title" id={`titulo-${group.id}`}>{group.title}</span>
+                  <span class="clog-gen__meta">
+                    {group.dates.reduce((total, day) => total + day.releases.length, 0)} versões · mostrar
+                  </span>
+                </summary>
+                {body}
+              </details>
+            ) : (
+              <>
+                <header class="clog-gen__head">
+                  <span class="clog-gen__marker" aria-hidden="true" />
+                  <h2 class="clog-gen__title" id={`titulo-${group.id}`}>
+                    {group.concept ? <span class="clog-gen__label">Geração</span> : null}
+                    {group.title}
+                  </h2>
+                  {group.concept && (
+                    <a class="clog-gen__meta clog-link" href={`/geracoes#${group.id}`}>
+                      {group.concept}
+                    </a>
+                  )}
+                </header>
+                {body}
+              </>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  </main>
+</Layout>

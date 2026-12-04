@@ -1,0 +1,184 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import GenerationArt from '../components/GenerationArt.astro';
+import Layout from '../layouts/Layout.astro';
+import { formatDay, generationOf, latest, releases } from '../lib/changelog';
+import generationsData from '../../../../packages/version/src/generations.json';
+import '../styles/page.css';
+import '../styles/generations.css';
+
+/*
+ * Lê packages/version/src/generations.json, a mesma fonte do pacote @giro-ds/version,
+ * do card da home e da página do Storybook. Nada aqui é escrito à mão.
+ */
+type Status = 'past' | 'current' | 'next';
+interface Generation {
+  id: string;
+  name: string;
+  status: Status;
+  honoree: { name: string; years: string; school: string; about: string };
+  concept: string;
+  principles: string[];
+  synthesis: string;
+  summary: string;
+  highlights: string[];
+  startedAt: string | null;
+  endedAt: string | null;
+  inauguralVersions: Record<string, string> | null;
+}
+
+const generations = generationsData as Generation[];
+
+const STATUS_LABEL: Record<Status, string> = {
+  past: 'Geração anterior',
+  current: 'Geração vigente',
+  next: 'Próxima geração',
+};
+
+const PACKAGE_LABEL: Record<string, string> = {
+  react: '@giro-ds/react',
+  tokens: '@giro-ds/tokens',
+  utilities: '@giro-ds/utilities',
+  mcp: '@giro-ds/mcp',
+  flutter_giro: 'flutter_giro',
+};
+
+// Da mais nova (próxima) para a mais antiga, como no Storybook.
+const ORDER: Status[] = ['next', 'current', 'past'];
+const sorted = [...generations].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
+// Linha do tempo: da mais antiga para a mais nova, da esquerda para a direita.
+const chronological = [...generations].sort((a, b) => ORDER.indexOf(b.status) - ORDER.indexOf(a.status));
+
+const period = (generation: Generation) => {
+  if (!generation.startedAt) return 'Lançamento oficial a definir';
+  const end = generation.endedAt ? formatDay(generation.endedAt) : 'hoje';
+  return `${formatDay(generation.startedAt)} até ${end}`;
+};
+
+const react = latest.find((item) => item.pkg === '@giro-ds/react');
+const releaseCount = (id: string) => releases.filter((release) => generationOf(release)?.id === id).length;
+---
+
+<Layout
+  title="Gerações — Giro Design System"
+  description="Os grandes ciclos de evolução do Giro, nomeados em homenagem a personalidades da história do design."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb current="Gerações" />
+      <h1 class="doc-title">Gerações</h1>
+      <p class="doc-text">
+        O Giro nomeia os seus grandes ciclos de evolução em homenagem a personalidades da história do design. Cada
+        geração é uma evolução conceitual, técnica e arquitetural do sistema, independente do número de versão dos
+        pacotes.
+      </p>
+    </header>
+
+    <ol class="gline" aria-label="Linha do tempo das gerações">
+      {chronological.map((generation) => (
+        <li class:list={['gline__item', `gline__item--${generation.status}`]}>
+          <span class="gline__dot" aria-hidden="true" />
+          <a class="gline__name" href={`#${generation.id}`}>{generation.name}</a>
+          <span class="gline__meta">
+            {generation.concept} · {generation.startedAt ? formatDay(generation.startedAt) : 'a definir'}
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <section class="gdims" aria-labelledby="duas-dimensoes">
+      <h2 class="gheading" id="duas-dimensoes">Duas dimensões de versão</h2>
+      <div class="gdims__grid">
+        <div class="gdim">
+          <p class="gdim__name">Geração</p>
+          <p class="gdim__example">Giro · {generations.find((g) => g.status === 'current')?.name}</p>
+          <p class="gdim__text">Grandes ciclos de evolução do sistema. A troca acontece no lançamento oficial.</p>
+        </div>
+        <div class="gdim">
+          <p class="gdim__name">Pacotes (SemVer)</p>
+          <p class="gdim__example">@giro-ds/react {react?.version}</p>
+          <p class="gdim__text">
+            O estado de cada pacote, com as suas mudanças e o impacto na compatibilidade. Veja no
+            <a class="glink" href="/changelog">changelog</a>.
+          </p>
+        </div>
+      </div>
+      <p class="gdims__note">
+        Os pacotes não precisam ter a mesma versão para pertencer a uma geração. O lançamento oficial registra as versões
+        de cada pacote que abrem o novo ciclo.
+      </p>
+    </section>
+
+    <div class="glist">
+      {sorted.map((generation) => {
+        const count = releaseCount(generation.id);
+        return (
+          <article class:list={['gen', `gen--${generation.status}`]} id={generation.id} aria-labelledby={`nome-${generation.id}`}>
+            <div class="gen__aside">
+              <GenerationArt id={generation.id} />
+              <p class="gen__status">{STATUS_LABEL[generation.status]}</p>
+              <p class="gen__period">{period(generation)}</p>
+            </div>
+
+            <div class="gen__body">
+              <h2 class="gen__name" id={`nome-${generation.id}`}>{generation.name}</h2>
+              <p class="gen__concept">{generation.concept}</p>
+              <blockquote class="gen__synthesis">{generation.synthesis}</blockquote>
+
+              <ol class="gen__principles" aria-label="Princípios">
+                {generation.principles.map((principle) => <li>{principle}</li>)}
+              </ol>
+
+              <p class="gen__summary">{generation.summary}</p>
+
+              {generation.highlights.length > 0 && (
+                <ul class="gen__highlights">
+                  {generation.highlights.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+
+              <div class="gen__honoree">
+                <p class="gen__honoree-name">
+                  Homenagem a <strong>{generation.honoree.name}</strong> ({generation.honoree.years})
+                </p>
+                <p class="gen__honoree-school">{generation.honoree.school}</p>
+                <p class="gen__honoree-about">{generation.honoree.about}</p>
+              </div>
+
+              <div class="gen__versions">
+                <p class="gen__versions-title">Versões inaugurais</p>
+                {generation.inauguralVersions ? (
+                  <ul class="gen__version-list">
+                    {Object.entries(generation.inauguralVersions).map(([pkg, version]) => (
+                      <li>
+                        <code>{PACKAGE_LABEL[pkg] ?? pkg}</code>
+                        <strong>{version}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="gen__pending">Definidas no lançamento oficial, junto com o changelog.</p>
+                )}
+                {count > 0 && (
+                  <a class="glink gen__changelog" href={`/changelog#geracao-${generation.id}`}>
+                    {count} versões publicadas nesta geração
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <section class="gclose" aria-labelledby="bauhaus-ulm">
+      <h2 class="gheading" id="bauhaus-ulm">Da Bauhaus a Ulm</h2>
+      <p>
+        A sucessão entre Moholy-Nagy e Aicher estabelece uma continuidade histórica: da experimentação tecnológica da
+        Bauhaus à maturidade metodológica da Escola de Ulm. Na primeira geração, o Giro investigou e construiu os seus
+        fundamentos; na segunda, organiza esses fundamentos num sistema capaz de gerar soluções diferentes sem perder a
+        coerência do conjunto.
+      </p>
+    </section>
+  </main>
+</Layout>

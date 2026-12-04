@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PrincipleArt from '../components/PrincipleArt.astro';
 import TileArt from '../components/TileArt.astro';
-import { DOCS as docs, FIGMA } from '../components/links';
+import { DOCS as docs, FIGMA, HUB } from '../components/links';
 import { PRINCIPLES, PRINCIPLES_TITLE } from '../data/principles';
 import { formatDate, getPosts } from '../lib/blog';
 import generations from '../../../../packages/version/src/generations.json';
@@ -137,7 +137,7 @@ const v = PACKAGE_VERSIONS;
             <div class="generation">
               <p class="tile__label">Geração vigente</p>
               <h2 class="generation__name">
-                <a href={docs.generations} class="tile__link">{currentGeneration.name}</a>
+                <a href={HUB.generations} class="tile__link">{currentGeneration.name}</a>
               </h2>
               <p class="tile__text">{currentGeneration.concept}. {currentGeneration.synthesis}</p>
             </div>
