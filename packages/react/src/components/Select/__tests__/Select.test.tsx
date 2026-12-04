@@ -988,6 +988,19 @@ describe('Select Component', () => {
   });
 
   describe('Interações com Busca', () => {
+    it('mantém o item escolhido marcado com a lista aberta', async () => {
+      render(<Select items={mockItems} variant="text" search={true} value="2" data-testid="select" />);
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      await waitFor(() => {
+        expect(screen.getByTestId('select-item-2')).toHaveAttribute('data-selected', 'true');
+        expect(screen.getByTestId('select-item-1')).not.toHaveAttribute('data-selected');
+        const options = screen.getAllByRole('option');
+        expect(options.find((option) => option.textContent === 'Item 2')).toHaveAttribute('aria-selected', 'true');
+      });
+    });
+
     it('permite digitar no campo de busca', async () => {
       render(
         <Select

@@ -241,7 +241,11 @@ const Select: React.FC<SelectProps> = ({
               {variant === 'checkbox' ? (
                 <span className={styles.triggerText}>{displayText}</span>
               ) : (
-                <SelectRadix.Value placeholder={placeholder} className={styles.placeholder}>{displayText}</SelectRadix.Value>
+                // Com busca, o valor do Radix fica vazio enquanto a lista está aberta (para o foco
+                // não sair do campo de busca). O texto do item escolhido continua no campo.
+                <SelectRadix.Value placeholder={search && state.isOpen ? displayText : placeholder} className={styles.placeholder}>
+                  {displayText}
+                </SelectRadix.Value>
               )}
               <div className={styles.triggerIcon}>
                 {state.isOpen ? <ChevronUp16Regular /> : <ChevronDown16Regular />}
@@ -336,6 +340,7 @@ const Select: React.FC<SelectProps> = ({
                           {...item}
                           variant={variant}
                           disableFocusOnHover={search}
+                          selected={state.selectedValues[0] === item.value}
                         />
                       );
                     })}
