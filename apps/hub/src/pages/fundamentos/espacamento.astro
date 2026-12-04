@@ -1,0 +1,96 @@
+---
+import TokenTable from '../../components/foundations/TokenTable.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+
+// Famílias do README de espaçamento. O desenho usa o token md de cada uma (valor real).
+const FAMILIES = [
+  { id: 'inset', intention: 'Espaço dentro de um elemento.', example: 'Padding de botões, campos e chips.' },
+  { id: 'gap', intention: 'Espaço entre elementos irmãos.', example: 'Gap de flex e grid.' },
+  { id: 'stack', intention: 'Espaço vertical entre blocos empilhados.', example: 'Título, texto e ações de uma seção.' },
+  { id: 'container', intention: 'Respiro interno de estruturas maiores.', example: 'Padding de cards, modais e drawers.' },
+];
+
+const SPACING_TABLES = [
+  { id: 'inset', title: 'Inset', text: 'Padding interno de componentes.' },
+  { id: 'gap', title: 'Gap', text: 'Espaço entre elementos irmãos em flex ou grid.' },
+  { id: 'stack', title: 'Stack', text: 'Espaço vertical entre blocos empilhados.' },
+  { id: 'container', title: 'Container', text: 'Padding de blocos estruturais: cards, modais e drawers.' },
+];
+---
+
+<FoundationLayout
+  slug="espacamento"
+  intro="O espaçamento segue uma escala de 4px. O mesmo valor pode aparecer em famílias diferentes: escolha pela intenção, não pelo número."
+>
+  <section class="fsection" aria-labelledby="familias">
+    <h2 class="fsection__title" id="familias">Quatro famílias</h2>
+    <p class="fsection__text">
+      Cada família responde a uma pergunta de layout. A área hachurada é o espaço que o token define.
+    </p>
+
+    <ul class="families">
+      {FAMILIES.map((family) => (
+        <li class="family">
+          <div class:list={['family__stage', `family__stage--${family.id}`]} aria-hidden="true">
+            {family.id === 'inset' && (
+              <span class="space-demo space-demo--inset"><span class="space-demo__block space-demo__block--pill" /></span>
+            )}
+            {family.id === 'gap' && (
+              <span class="space-demo space-demo--gap">
+                <span class="space-demo__block" />
+                <span class="space-demo__block" />
+                <span class="space-demo__block" />
+              </span>
+            )}
+            {family.id === 'stack' && (
+              <span class="space-demo space-demo--stack">
+                <span class="space-demo__block space-demo__block--line" />
+                <span class="space-demo__block space-demo__block--line" />
+                <span class="space-demo__block space-demo__block--line space-demo__block--short" />
+              </span>
+            )}
+            {family.id === 'container' && (
+              <span class="space-demo space-demo--container">
+                <span class="space-demo__card">
+                  <span class="space-demo__content">
+                    <span class="space-demo__block space-demo__block--line space-demo__block--short" />
+                    <span class="space-demo__block space-demo__block--line" />
+                  </span>
+                </span>
+              </span>
+            )}
+          </div>
+          <code class="family__name">space.{family.id}</code>
+          <p class="family__intention">{family.intention}</p>
+          <p class="family__example">{family.example}</p>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="rules">
+      <li>O mesmo valor pode estar em famílias diferentes: <code>inset.md</code> e <code>gap.md</code> valem 16px, mas dizem coisas diferentes.</li>
+      <li><code>container</code> é para blocos maiores; <code>inset</code>, para componentes pequenos.</li>
+      <li>Produtos e componentes não usam a escala do core (<code>spacing.16</code>) direto.</li>
+    </ul>
+  </section>
+
+  {SPACING_TABLES.map((table) => (
+    <section class="fsection" aria-labelledby={table.id}>
+      <h2 class="fsection__title" id={table.id}>{table.title}</h2>
+      <p class="fsection__text">{table.text}</p>
+      <TokenTable prefix={`space.${table.id}`} />
+    </section>
+  ))}
+
+  <section class="fsection" aria-labelledby="altura">
+    <h2 class="fsection__title" id="altura">Altura de componente</h2>
+    <p class="fsection__text">Altura de controles e elementos interativos. Não use para ícones.</p>
+    <TokenTable prefix="size.component" measure="height" />
+  </section>
+
+  <section class="fsection" aria-labelledby="icone">
+    <h2 class="fsection__title" id="icone">Tamanho de ícone</h2>
+    <p class="fsection__text">Tamanho de ícones. Não use para a altura de controles.</p>
+    <TokenTable prefix="size.icon" measure="square" />
+  </section>
+</FoundationLayout>

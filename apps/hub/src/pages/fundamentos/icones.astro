@@ -1,0 +1,138 @@
+---
+import * as Fluent from '@fluentui/react-icons';
+import { Code } from 'astro:components';
+import CopyButton from '../../components/foundations/CopyButton.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { group, resolvedValue } from '../../lib/tokens';
+import '../../styles/token-table.css';
+
+type IconComponent = (props: Record<string, unknown>) => unknown;
+const icon = (name: string) => (Fluent as unknown as Record<string, IconComponent>)[name];
+
+// Mesmo ícone nos dois estilos.
+const STYLES = [
+  { id: 'Regular', text: 'Contorno. É o padrão: ações, navegação e estados normais.' },
+  { id: 'Filled', text: 'Preenchido. Para o estado ativo ou selecionado e para dar mais peso.' },
+];
+const STYLE_ICONS = ['Home', 'Star', 'Cart', 'Settings'];
+
+// Tamanhos: cada token size.icon corresponde a um tamanho do Fluent (o sufixo numérico).
+const sizes = group('semantic', 'size.icon').map((token) => {
+  const value = resolvedValue(token.path);
+  const px = parseInt(value, 10);
+  return { path: token.path, value, Icon: icon(`Search${px}Regular`), suffix: px };
+});
+
+// Exemplos: ícones comuns de interface e do varejo. Nome base igual nas duas plataformas.
+const EXAMPLES = [
+  'Home', 'Search', 'Add', 'Edit', 'Delete', 'Dismiss', 'Checkmark', 'Filter',
+  'Settings', 'Person', 'People', 'Alert', 'Info', 'Calendar', 'Eye', 'Share',
+  'ArrowDownload', 'Attach', 'DocumentText', 'MoreHorizontal', 'Cart', 'Receipt', 'Payment', 'Box',
+  'Tag', 'Money', 'Print', 'BuildingShop', 'QrCode', 'Wallet', 'ScanDash', 'Star',
+].map((name) => ({ name, Regular: icon(`${name}20Regular`), Filled: icon(`${name}20Filled`) }));
+
+const CATALOG = 'https://storybooks.fluentui.dev/react/?path=/docs/icons-catalog--docs';
+const REPO = 'https://github.com/microsoft/fluentui-system-icons';
+
+const REACT_CODE = `import { Add20Regular, Star20Filled } from '@fluentui/react-icons';
+
+<Add20Regular />`;
+const FLUTTER_CODE = `import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+
+Icon(FluentIcons.add_20_regular)`;
+---
+
+<FoundationLayout
+  slug="icones"
+  intro="O Giro usa os Fluent System Icons, da Microsoft: a mesma biblioteca na web e no Flutter, com traço simples e geométrico em dois estilos."
+>
+  <section class="fsection" aria-labelledby="estilos">
+    <h2 class="fsection__title" id="estilos">Estilos</h2>
+    <p class="fsection__text">Não misture os dois estilos num mesmo grupo de ícones, como uma barra de ações.</p>
+
+    <ul class="icon-styles">
+      {STYLES.map((style) => (
+        <li class="icon-style">
+          <div class="icon-style__stage" aria-hidden="true">
+            {STYLE_ICONS.map((name) => {
+              const Icon = icon(`${name}24${style.id}`);
+              return <Icon className="icon-style__icon" />;
+            })}
+          </div>
+          <code class="family__name">{style.id}</code>
+          <p class="family__intention">{style.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="tamanhos">
+    <h2 class="fsection__title" id="tamanhos">Tamanhos</h2>
+    <p class="fsection__text">
+      Cada token <code>size.icon</code> corresponde a um tamanho do Fluent, o número no nome do ícone. Use o tamanho que o
+      componente pede.
+    </p>
+
+    <ul class="icon-sizes">
+      {sizes.map(({ path, value, Icon, suffix }) => (
+        <li class="icon-size">
+          <div class="icon-size__stage" aria-hidden="true">{Icon && <Icon />}</div>
+          <span class="tname">
+            <code class="tname__path">{path}</code>
+            <CopyButton path={path} />
+          </span>
+          <span class="cval__hex">{value} · Search<strong>{suffix}</strong>Regular</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="uso">
+    <h2 class="fsection__title" id="uso">Quando usar</h2>
+    <ul class="rules">
+      <li>Ícone sozinho, sem texto ao lado, precisa de um nome acessível (<code>aria-label</code> ou <code>semanticLabel</code>) e de um tooltip.</li>
+      <li>Ícone ao lado de texto é decorativo: esconda dos leitores de tela.</li>
+      <li>Use as cores <a href="/fundamentos/cores#icone"><code>color.icon</code></a>; não pinte ícones com cores fora dos tokens.</li>
+      <li>Prefira o ícone que o Fluent já usa para a ideia: o mesmo símbolo significa a mesma coisa em todo o produto.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="exemplos">
+    <h2 class="fsection__title" id="exemplos">Exemplos</h2>
+    <p class="fsection__text">
+      Alguns ícones comuns, em 20px. Passe o mouse para ver o Filled. A lista completa está no
+      <a class="flink" href={CATALOG} target="_blank" rel="noopener noreferrer">catálogo do Fluent<span class="sr-only"> (abre em nova aba)</span></a>.
+    </p>
+
+    <ul class="icon-grid">
+      {EXAMPLES.filter((item) => item.Regular).map(({ name, Regular, Filled }) => (
+        <li class="icon-cell">
+          <span class="icon-cell__icons" aria-hidden="true">
+            <Regular className="icon-cell__regular" />
+            {Filled && <Filled className="icon-cell__filled" />}
+          </span>
+          <code class="icon-cell__name">{name}</code>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="plataformas">
+    <h2 class="fsection__title" id="plataformas">Nas plataformas</h2>
+    <p class="fsection__text">
+      O nome é o mesmo nas duas: base, tamanho e estilo. No React, o pacote já vem com <code>@giro-ds/react</code>. Código
+      fonte dos ícones no <a class="flink" href={REPO} target="_blank" rel="noopener noreferrer">GitHub da Microsoft<span class="sr-only"> (abre em nova aba)</span></a>.
+    </p>
+
+    <div class="platforms">
+      <div class="platform">
+        <p class="platform__name">React <code>@fluentui/react-icons</code></p>
+        <Code code={REACT_CODE} lang="tsx" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+      </div>
+      <div class="platform">
+        <p class="platform__name">Flutter <code>fluentui_system_icons</code></p>
+        <Code code={FLUTTER_CODE} lang="dart" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+      </div>
+    </div>
+  </section>
+</FoundationLayout>

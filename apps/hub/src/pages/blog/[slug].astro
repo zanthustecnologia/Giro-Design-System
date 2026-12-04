@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { Avatar } from '@giro-ds/react';
 
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import Layout from '../../layouts/Layout.astro';
 import {
   CATEGORY_LABELS,
@@ -51,7 +52,7 @@ const SB = '/storybook/?path=/docs/';
   <main class="section">
     <div class:list={['post-layout', { 'post-layout--toc': hasToc }]}>
       <article class="post">
-        <a href="/blog" class="back-link">Blog</a>
+        <Breadcrumb parents={[{ label: 'Blog', href: '/blog' }]} current={post.data.title} />
 
         {post.data.draft && (
           <p class="post-draft" role="note">

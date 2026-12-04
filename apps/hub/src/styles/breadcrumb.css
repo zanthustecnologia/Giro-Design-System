@@ -1,0 +1,89 @@
+/*
+ * Trilha de navegação (componente Breadcrumb.astro). Rótulo pequeno e discreto, como o
+ * antigo "← Blog" dos posts; links na cor secundária, a página atual na primária.
+ */
+.crumbs {
+  margin-bottom: var(--space-stack-lg);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  list-style: none;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  min-width: 0;
+}
+
+/* Separador entre os níveis. */
+.crumbs li + li::before {
+  content: '/';
+  color: var(--color-border-default);
+}
+
+.crumbs a {
+  color: inherit;
+  border-radius: var(--radius-xs);
+  transition: color 0.15s ease;
+}
+
+.crumbs a:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumbs a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* Página atual: uma linha só (títulos longos de post terminam em reticências). */
+.crumbs__current {
+  display: block;
+  max-width: 48ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+/* Celular: só o nível de cima, com a seta de voltar. */
+@media (max-width: 640px) {
+  .crumbs li {
+    display: none;
+  }
+
+  .crumbs li.crumbs__parent {
+    display: inline-flex;
+  }
+
+  .crumbs li.crumbs__parent::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .crumbs li.crumbs__parent a {
+    padding-block: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crumbs a {
+    transition: none;
+  }
+}

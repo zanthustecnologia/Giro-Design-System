@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import PostList from '../../components/blog/PostList.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getPosts, getUsedCategories, PAGE_SIZE } from '../../lib/blog';
@@ -20,6 +21,11 @@ const title = page.currentPage > 1 ? `Blog, página ${page.currentPage} — Giro
 <Layout title={title} description="Novidades, releases e artigos do Giro Design System">
   <main class="section">
     <div class="container">
+      {page.currentPage > 1 ? (
+        <Breadcrumb parents={[{ label: 'Blog', href: '/blog' }]} current={`Página ${page.currentPage}`} />
+      ) : (
+        <Breadcrumb current="Blog" />
+      )}
       <PostList
         posts={page.data}
         featured={page.currentPage === 1 ? featured : undefined}

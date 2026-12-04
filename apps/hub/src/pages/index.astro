@@ -1,6 +1,9 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
+import PrincipleArt from '../components/PrincipleArt.astro';
 import TileArt from '../components/TileArt.astro';
+import { DOCS as docs, FIGMA } from '../components/links';
+import { PRINCIPLES, PRINCIPLES_TITLE } from '../data/principles';
 import { formatDate, getPosts } from '../lib/blog';
 import generations from '../../../../packages/version/src/generations.json';
 import { PACKAGE_VERSIONS } from '../../../../packages/version/src/generated/semver';
@@ -16,22 +19,6 @@ const currentGeneration = generations.find((g) => g.status === 'current');
 const nextGeneration = generations.find((g) => g.status === 'next');
 
 const posts = (await getPosts()).slice(0, 4);
-
-const SB = '/storybook/?path=/docs/';
-const docs = {
-  start: `${SB}comece-aqui--docs`,
-  intro: `${SB}foundation-introdu%C3%A7%C3%A3o--docs`,
-  a11y: `${SB}foundation-acessibilidade--docs`,
-  migration: `${SB}foundation-guia-de-migra%C3%A7%C3%A3o--docs`,
-  mcp: `${SB}giro-mcp--docs`,
-  changelog: `${SB}changelog--docs`,
-  contribute: `${SB}contribua--docs`,
-  components: `${SB}components-vis%C3%A3o-geral--docs`,
-  generations: `${SB}gera%C3%A7%C3%B5es--docs`,
-};
-const FIGMA = 'https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7';
-const GITHUB = 'https://github.com/zanthustecnologia/Giro-Design-System';
-const NPM = 'https://www.npmjs.com/package/@giro-ds/react';
 
 const v = PACKAGE_VERSIONS;
 ---
@@ -96,10 +83,27 @@ const v = PACKAGE_VERSIONS;
           <span class="tile__arrow" aria-hidden="true"></span>
         </article>
 
+        <!-- Princípios: o que guia o sistema, com um grafismo por princípio -->
+        <article class="tile tile--full tile--principles">
+          <div class="principles-tile__head">
+            <p class="tile__label">O que nos guia</p>
+            <h2 class="tile__title"><a href="/principios" class="tile__link">{PRINCIPLES_TITLE}</a></h2>
+          </div>
+          <ul class="principles-tile__list">
+            {PRINCIPLES.map((principle) => (
+              <li>
+                <PrincipleArt kind={principle.id} />
+                <span>{principle.name}</span>
+              </li>
+            ))}
+          </ul>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
         <article class="tile">
           <TileArt kind="tokens" />
-          <p class="tile__label">Fundações</p>
-          <h2 class="tile__title"><a href={docs.intro} class="tile__link">Design tokens</a></h2>
+          <p class="tile__label">Fundamentos</p>
+          <h2 class="tile__title"><a href="/fundamentos" class="tile__link">Design tokens</a></h2>
           <span class="tile__meta">@giro-ds/tokens {v.tokens}</span>
           <span class="tile__arrow" aria-hidden="true"></span>
         </article>
@@ -107,7 +111,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile">
           <TileArt kind="a11y" />
           <p class="tile__label">WCAG 2.2 AA</p>
-          <h2 class="tile__title"><a href={docs.a11y} class="tile__link">Acessibilidade</a></h2>
+          <h2 class="tile__title"><a href="/fundamentos/acessibilidade" class="tile__link">Acessibilidade</a></h2>
           <span class="tile__meta">Contraste, teclado e foco</span>
           <span class="tile__arrow" aria-hidden="true"></span>
         </article>
@@ -169,41 +173,4 @@ const v = PACKAGE_VERSIONS;
       </section>
     )}
   </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <strong>Giro Design System</strong>
-        <p>O design system AI-Driven da Zanthus e da Neos.</p>
-      </div>
-      <nav aria-label="Documentação">
-        <h2 class="footer__heading">Documentação</h2>
-        <a href={docs.start}>Comece aqui</a>
-        <a href={docs.intro}>Design tokens</a>
-        <a href={docs.a11y}>Acessibilidade</a>
-        <a href={docs.migration}>Guia de migração</a>
-        <a href={docs.generations}>Gerações</a>
-      </nav>
-      <nav aria-label="Recursos">
-        <h2 class="footer__heading">Recursos</h2>
-        <a href="/temas">Temas e marca</a>
-        <a href="/storybook/">Storybook</a>
-        <a href="/widgetbook/">Widgetbook</a>
-        <a href={FIGMA} target="_blank" rel="noopener noreferrer">Figma<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href={docs.changelog}>Changelog</a>
-      </nav>
-      <nav aria-label="Comunidade">
-        <h2 class="footer__heading">Comunidade</h2>
-        <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href={NPM} target="_blank" rel="noopener noreferrer">npm<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href={docs.contribute}>Contribua</a>
-        <a href="/blog">Blog</a>
-      </nav>
-    </div>
-    <div class="container footer__bottom">
-      <span>© {new Date().getFullYear()} Zanthus Tecnologia</span>
-      {currentGeneration && <span class="footer__mono">Giro · {currentGeneration.name}</span>}
-    </div>
-  </footer>
 </Layout>

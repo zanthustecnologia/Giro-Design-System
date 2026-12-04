@@ -1,0 +1,44 @@
+/*
+ * Grafismos pequenos (PrincipleArt): mesma regra dos grafismos dos cards da home.
+ * Linha de 1px que não escala com o tamanho, monocromática, só tokens semânticos.
+ */
+.glyph {
+  display: block;
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glyph * {
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.glyph .soft {
+  stroke: var(--color-border-default);
+}
+
+.glyph .solid {
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+
+/* Sobre um card, o elemento principal ganha a cor da marca no hover (como os cards da home). */
+.tile:hover .glyph .accent {
+  stroke: var(--color-interactive-primary-default);
+}
+
+.tile:hover .glyph .solid.accent {
+  fill: var(--color-interactive-primary-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph * {
+    transition: none;
+  }
+}

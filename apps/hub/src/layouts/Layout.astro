@@ -3,11 +3,14 @@ import '@giro-ds/tokens/build/css/giro-tokens.css';
 import '@giro-ds/react/dist/styles.css';
 import '../styles/global.css';
 import '../styles/header.css';
+import '../styles/text-size.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
 import Cursor from '../components/Cursor.astro';
+import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu';
+import TextSizeToggle from '../components/TextSizeToggle';
 import ThemeToggle from '../components/ThemeToggle';
 import { FEEDBACK_URL, NAV_LINKS } from '../components/nav';
 
@@ -67,13 +70,16 @@ const logo = logoSvg
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
-    <!-- Aplica o tema antes da primeira pintura: escolha salva ou preferência do sistema. -->
+    <!-- Aplica o tema e o tamanho do texto antes da primeira pintura. -->
     <script is:inline>
       (function () {
         try {
           var saved = localStorage.getItem('giro-hub-theme');
           var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (dark) document.documentElement.dataset.theme = 'dark';
+          // Tamanho do texto escolhido no botão "Aa" (125 ou 150; 100 é o normal).
+          var size = localStorage.getItem('giro-hub-text-size');
+          if (size === '125' || size === '150') document.documentElement.dataset.textSize = size;
         } catch (e) {}
       })();
     </script>
@@ -94,6 +100,7 @@ const logo = logoSvg
               ))}
               <Button href={FEEDBACK_URL} external variant="filled" size="sm">Feedback</Button>
             </nav>
+            <TextSizeToggle client:only="react" />
             <ThemeToggle client:only="react" />
             <div class="header__mobile">
               <MobileMenu client:only="react" />
@@ -103,6 +110,8 @@ const logo = logoSvg
       </header>
 
       <slot />
+
+      <Footer />
     </div>
 
     <!-- Fora da casca isolada (.page): fica acima do header e dos portais. -->

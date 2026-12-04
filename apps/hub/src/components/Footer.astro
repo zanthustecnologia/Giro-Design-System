@@ -1,0 +1,45 @@
+---
+/** Rodapé do Hub, em todas as páginas (entra pelo Layout). */
+import generations from '../../../../packages/version/src/generations.json';
+import { DOCS, FIGMA, GITHUB, NPM } from './links';
+import '../styles/footer.css';
+
+const currentGeneration = generations.find((g) => g.status === 'current');
+---
+
+<footer class="footer">
+  <div class="footer__inner footer__grid">
+    <div class="footer__brand">
+      <strong>Giro Design System</strong>
+      <p>O design system AI-Driven da Zanthus e da Neos.</p>
+    </div>
+    <nav aria-label="Documentação">
+      <h2 class="footer__heading">Documentação</h2>
+      <a href="/principios">Princípios</a>
+      <a href={DOCS.start}>Comece aqui</a>
+      <a href="/fundamentos">Fundamentos</a>
+      <a href="/fundamentos/acessibilidade">Acessibilidade</a>
+      <a href={DOCS.migration}>Guia de migração</a>
+      <a href={DOCS.generations}>Gerações</a>
+    </nav>
+    <nav aria-label="Recursos">
+      <h2 class="footer__heading">Recursos</h2>
+      <a href="/temas">Temas e marca</a>
+      <a href="/storybook/">Storybook</a>
+      <a href="/widgetbook/">Widgetbook</a>
+      <a href={FIGMA} target="_blank" rel="noopener noreferrer">Figma<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href={DOCS.changelog}>Changelog</a>
+    </nav>
+    <nav aria-label="Comunidade">
+      <h2 class="footer__heading">Comunidade</h2>
+      <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href={NPM} target="_blank" rel="noopener noreferrer">npm<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href={DOCS.contribute}>Contribua</a>
+      <a href="/blog">Blog</a>
+    </nav>
+  </div>
+  <div class="footer__inner footer__bottom">
+    <span>© {new Date().getFullYear()} Zanthus Tecnologia</span>
+    {currentGeneration && <span class="footer__mono">Giro · {currentGeneration.name}</span>}
+  </div>
+</footer>

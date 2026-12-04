@@ -1,0 +1,54 @@
+---
+import FoundationLayout from '../../../layouts/FoundationLayout.astro';
+import { components } from '../../../lib/componentTokens';
+import { chain, resolvedValue, stats } from '../../../lib/tokens';
+
+// Exemplo real do contrato: o fundo do botão preenchido até o valor final.
+const EXAMPLE = 'button.filled.background.default';
+const exampleChain = chain(EXAMPLE);
+const exampleValue = resolvedValue(EXAMPLE);
+const LEVELS = ['Componente', 'Semântico', 'Core'];
+---
+
+<FoundationLayout
+  slug="componentes"
+  intro="Cada componente tem o seu contrato: todas as propriedades visuais dele, cada uma apontando para um token semântico. É de uso interno da biblioteca; os produtos não devem sobrescrevê-lo."
+>
+  <section class="fsection" aria-labelledby="contrato">
+    <h2 class="fsection__title" id="contrato">Como funciona</h2>
+    <p class="fsection__text">
+      O componente não guarda cores nem medidas: ele aponta para um papel. Quando o tema ou a marca mudam o papel, o
+      componente acompanha sem nenhuma mudança no código.
+    </p>
+
+    <ol class="contract">
+      {exampleChain.map((path, index) => (
+        <li class="contract__step">
+          <span class="contract__level">{LEVELS[index] ?? ''}</span>
+          <code class="contract__path">{path}</code>
+        </li>
+      ))}
+      <li class="contract__step contract__step--value">
+        <span class="contract__level">Valor</span>
+        <span class="contract__value">
+          <span class="contract__swatch" style={`background: ${exampleValue}`} aria-hidden="true"></span>
+          <code class="contract__path">{exampleValue}</code>
+        </span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="lista">
+    <h2 class="fsection__title" id="lista">Componentes</h2>
+    <p class="fsection__text">{stats.components} componentes, {stats.component} tokens. Escolha um para ver o contrato completo.</p>
+
+    <ul class="fcards fcards--compact">
+      {components.map((component) => (
+        <li class="fcard">
+          <a class="fcard__title fcard__link" href={component.href}>{component.label}</a>
+          <p class="fcard__meta">{component.count} tokens</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</FoundationLayout>

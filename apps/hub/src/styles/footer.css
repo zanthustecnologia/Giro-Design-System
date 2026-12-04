@@ -1,0 +1,100 @@
+/* Rodapé do Hub (componente Footer.astro), em todas as páginas. Só tokens semânticos. */
+.footer {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  background: var(--color-surface-default);
+  padding: var(--space-container-2xl) var(--space-container-lg) var(--space-container-lg);
+}
+
+/*
+ * Mesma largura do conteúdo das páginas (1200 menos as laterais). As laterais ficam no
+ * .footer, assim a linha de cima do rodapé de baixo acompanha o conteúdo.
+ */
+.footer__inner {
+  max-width: calc(1200px - 2 * var(--space-container-lg));
+  margin: 0 auto;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-container-lg);
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-xs);
+}
+
+.footer__brand strong {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.footer__brand p {
+  max-width: 300px;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.footer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__heading {
+  margin-bottom: 4px;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.footer nav a {
+  width: fit-content;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+  transition: color 0.15s ease;
+}
+
+.footer nav a:hover {
+  color: var(--color-text-primary);
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  margin-top: var(--space-container-xl);
+  padding-top: var(--space-inset-lg);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.footer__mono {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  /* O fim do rodapé é o fim da página: margem do celular. */
+  .footer {
+    padding-inline: var(--hub-gutter-mobile);
+    padding-bottom: var(--hub-gutter-mobile);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+  }
+}

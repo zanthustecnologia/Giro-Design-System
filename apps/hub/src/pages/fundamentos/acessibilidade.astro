@@ -1,0 +1,376 @@
+---
+import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
+import { Chips } from '@giro-ds/react';
+import { Code } from 'astro:components';
+import A11yArt from '../../components/foundations/A11yArt.astro';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import ContrastPairs from '../../components/foundations/ContrastPairs.astro';
+import ContrastScale from '../../components/foundations/ContrastScale.astro';
+import FocusDemo from '../../components/foundations/FocusDemo';
+import ScreenReaderExamples from '../../components/foundations/ScreenReaderExamples';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { group, resolvedValue } from '../../lib/tokens';
+import '../../styles/a11y.css';
+
+const WCAG = 'https://www.w3.org/WAI/WCAG22/quickref/';
+
+const PRINCIPLES = [
+  { id: 'perceptivel', title: 'Perceptível', text: 'A informação chega a todos os sentidos: contraste, texto alternativo e estado que não depende só de cor.' },
+  { id: 'operavel', title: 'Operável', text: 'Tudo funciona pelo teclado e por tecnologias assistivas, com foco visível e alvos fáceis de acionar.' },
+  { id: 'compreensivel', title: 'Compreensível', text: 'Linguagem simples, comportamento previsível e erros explicados em texto.' },
+  { id: 'robusto', title: 'Robusto', text: 'Marcação semântica e correta, para funcionar com os leitores de tela de hoje e de amanhã.' },
+] as const;
+
+// Pedidos de exemplo: o mesmo status mostrado só com cor e com texto.
+const ORDERS = [
+  { id: '1032', status: 'Processado', variant: 'success', dot: 'var(--color-surface-success-default)' },
+  { id: '1033', status: 'Cancelado', variant: 'alert', dot: 'var(--color-surface-alert-default)' },
+  { id: '1034', status: 'Sem retorno', variant: 'neutral', dot: 'var(--color-border-strong)' },
+] as const;
+
+const KEYS = [
+  { keys: ['Tab', 'Shift + Tab'], action: 'Avança / volta entre os elementos interativos' },
+  { keys: ['Enter'], action: 'Aciona botões e links' },
+  { keys: ['Espaço'], action: 'Aciona botões, marca checkbox e switch' },
+  { keys: ['↑', '↓', '←', '→'], action: 'Navegam dentro de menus, selects e grupos de radio' },
+  { keys: ['Home', 'End'], action: 'Vão para o primeiro / último item de uma lista' },
+  { keys: ['Esc'], action: 'Fecha modal, drawer, menu, select e popover' },
+];
+
+const FOCUS_STEPS = [
+  'Ao abrir um modal ou drawer, o foco entra nele.',
+  'Enquanto estiver aberto, o Tab circula só lá dentro.',
+  'Ao fechar, o foco volta ao elemento que abriu.',
+];
+
+const FOCUS_BAD = `button:focus {
+  outline: none;
+}`;
+const FOCUS_GOOD = `button:focus-visible {
+  outline: var(--border-width-focus) solid
+    var(--color-focus-ring-default);
+}`;
+
+// Alturas de componente comparadas com a área mínima (24) e a recomendada (44).
+const MIN_TARGET = 24;
+const RECOMMENDED_TARGET = 44;
+const targets = group('semantic', 'size.component').map((token) => {
+  const value = resolvedValue(token.path);
+  const px = parseFloat(value);
+  const status = px >= RECOMMENDED_TARGET ? 'Recomendado' : px >= MIN_TARGET ? 'Atende o mínimo' : 'Abaixo do mínimo';
+  return { name: token.path.replace('size.component.', ''), path: token.path, value, px, status };
+});
+
+const REACT_NAME = `import { Button } from '@giro-ds/react';
+import { Delete20Regular } from '@fluentui/react-icons';
+
+<Button iconOnly icon={<Delete20Regular />} ariaLabel="Excluir" />`;
+const FLUTTER_NAME = `Semantics(
+  label: 'Excluir',
+  child: GiroButton.outlined(
+    text: 'Excluir',
+    iconOnly: true,
+    icon: const Icon(FluentIcons.delete_20_regular),
+    onPressed: onDelete,
+  ),
+)`;
+
+const MORE = [
+  { id: 'movimento', title: 'Movimento', text: 'Respeite a preferência de movimento reduzido e nunca pisque mais de três vezes por segundo.', ref: '2.3.3' },
+  { id: 'zoom', title: 'Zoom', text: 'A interface funciona com 200% de zoom e em 320px de largura, sem rolagem horizontal.', ref: '1.4.4 · 1.4.10' },
+  { id: 'temas', title: 'Temas', text: 'Use tokens semânticos: o contraste se mantém no claro e no escuro.', ref: '1.4.3' },
+] as const;
+
+const ASSISTIVE = [
+  { platform: 'Windows', tools: 'NVDA e JAWS' },
+  { platform: 'macOS e iOS', tools: 'VoiceOver' },
+  { platform: 'Android', tools: 'TalkBack' },
+  { platform: 'Também', tools: 'Ampliação de tela, alto contraste, controle por voz e acionadores' },
+];
+---
+
+<FoundationLayout
+  slug="acessibilidade"
+  intro="Acessibilidade garante que qualquer pessoa, inclusive com deficiência visual, motora, auditiva ou cognitiva, consiga perceber, entender e usar o produto. É responsabilidade de design e de desenvolvimento."
+>
+  <p class="a11y-ref">
+    A referência do Giro é a <strong>WCAG 2.2, nível AA</strong>. Os números entre parênteses indicam o critério; o
+    <a class="flink" href={WCAG} target="_blank" rel="noopener noreferrer">guia rápido da WCAG<span class="sr-only"> (abre em nova aba)</span></a> tem todos.
+  </p>
+
+  <section class="fsection" aria-labelledby="principios">
+    <h2 class="fsection__title" id="principios">Quatro princípios</h2>
+    <p class="fsection__text">A WCAG se organiza em quatro princípios. Tudo nesta página atende a um deles.</p>
+    <ol class="a11y-principles">
+      {PRINCIPLES.map((principle, index) => (
+        <li class="a11y-principle">
+          <A11yArt kind={principle.id} />
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{principle.title}</h3>
+          <p class="a11y-principle__text">{principle.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="contraste">
+    <h2 class="fsection__title" id="contraste">Contraste</h2>
+    <p class="fsection__text">
+      Texto precisa de <strong>4,5:1</strong> com o fundo, inclusive placeholder, ajuda e texto em hover ou foco (1.4.3).
+      Texto grande (a partir de 24px, ou 18,66px em negrito) e elementos não textuais, como bordas de campo, o
+      indicador de foco e ícones que informam, precisam de <strong>3:1</strong> (1.4.11).
+    </p>
+    <ContrastScale />
+    <ul class="rules">
+      <li>Ficam de fora: elementos desabilitados, decorativos ou invisíveis, logotipos e nomes de marca.</li>
+      <li>Use os pares de tokens abaixo: o contraste já foi calculado nos dois temas.</li>
+    </ul>
+    <ContrastPairs />
+  </section>
+
+  <section class="fsection" aria-labelledby="cor">
+    <h2 class="fsection__title" id="cor">Cor não é a única informação</h2>
+    <p class="fsection__text">
+      Estado, erro e seleção precisam de texto, ícone ou forma além da cor (1.4.1). Embaixo de cada exemplo, o mesmo
+      conteúdo em tons de cinza, como vê quem não distingue cores.
+    </p>
+    <div class="dodont">
+      {[false, true].map((good) => (
+        <figure class:list={['dodont__item', good ? 'dodont__item--do' : 'dodont__item--dont']}>
+          <figcaption class="dodont__label">
+            {good ? <Checkmark16Regular aria-hidden="true" /> : <Dismiss16Regular aria-hidden="true" />}
+            {good ? 'Prefira' : 'Evite'}
+          </figcaption>
+          {['Como aparece', 'Sem distinguir cores'].map((view, viewIndex) => (
+            <div class:list={['status-view', { 'status-view--gray': viewIndex === 1 }]} aria-hidden={viewIndex === 1 ? 'true' : undefined}>
+              <span class="status-view__label">{view}</span>
+              <ul class="status-list">
+                {ORDERS.map((order) => (
+                  <li class="status-list__row">
+                    <span>Pedido {order.id}</span>
+                    {good ? (
+                      <Chips variant={order.variant}>{order.status}</Chips>
+                    ) : (
+                      <span class="status-dot" style={`background: ${order.dot}`} />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p class="dodont__text">
+            {good
+              ? 'Status com texto: qualquer pessoa entende, e o leitor de tela também.'
+              : 'Status só pela cor do ponto: sem cor, não dá para saber qual pedido foi cancelado.'}
+          </p>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="teclado">
+    <h2 class="fsection__title" id="teclado">Teclado</h2>
+    <p class="fsection__text">
+      Tudo o que funciona com o mouse funciona com o teclado (2.1.1), numa ordem que segue a ordem visual: de cima para
+      baixo, da esquerda para a direita (2.4.3).
+    </p>
+    <div class="keyboard">
+      <figure class="a11y-figure">
+        <A11yArt kind="focus-order" />
+        <figcaption class="a11y-figure__caption">A ordem do Tab segue a leitura. O campo 2 está com foco.</figcaption>
+      </figure>
+      <dl class="keys">
+        {KEYS.map((row) => (
+          <div class="keys__row">
+            <dt class="keys__caps">
+              {row.keys.map((key) => <kbd class="key">{key}</kbd>)}
+            </dt>
+            <dd class="keys__action">{row.action}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="gestao-foco">
+    <h2 class="fsection__title" id="gestao-foco">Gestão de foco</h2>
+    <p class="fsection__text">
+      O foco nunca se perde. Receber foco não muda o contexto sozinho: não abre diálogo nem leva para outro lugar
+      (3.2.1).
+    </p>
+    <div class="trap">
+      <figure class="a11y-figure">
+        <A11yArt kind="focus-trap" />
+      </figure>
+      <ol class="steps">
+        {FOCUS_STEPS.map((step) => <li class="steps__item">{step}</li>)}
+      </ol>
+    </div>
+    <p class="a11y-note">
+      <strong>No React, o Giro já faz isso.</strong> Modal, Menu, Select, Toast, Checkbox, Radio e ToggleButton seguem
+      os padrões de teclado e foco da WAI-ARIA. Em componentes próprios, siga os mesmos padrões.
+    </p>
+  </section>
+
+  <section class="fsection" aria-labelledby="foco-visivel">
+    <h2 class="fsection__title" id="foco-visivel">Foco visível</h2>
+    <p class="fsection__text">
+      O elemento com foco está sempre visível (2.4.7). Teste com os componentes do Giro:
+    </p>
+    <FocusDemo client:visible />
+    <div class="dodont">
+      <figure class="dodont__item dodont__item--dont">
+        <figcaption class="dodont__label"><Dismiss16Regular aria-hidden="true" />Evite</figcaption>
+        <div class="dodont__code"><Code code={FOCUS_BAD} lang="css" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} /></div>
+        <p class="dodont__text">Remover o foco sem substituto deixa quem usa teclado sem saber onde está.</p>
+      </figure>
+      <figure class="dodont__item dodont__item--do">
+        <figcaption class="dodont__label"><Checkmark16Regular aria-hidden="true" />Prefira</figcaption>
+        <div class="dodont__code"><Code code={FOCUS_GOOD} lang="css" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} /></div>
+        <p class="dodont__text">Use <code>:focus-visible</code> com os tokens de foco: aparece no teclado, não no clique.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="toque">
+    <h2 class="fsection__title" id="toque">Área de toque</h2>
+    <p class="fsection__text">
+      Alvos interativos têm pelo menos <strong>24 × 24px</strong> (2.5.8). Sempre que possível, use
+      <strong>44 × 44px</strong> (2.5.5), principalmente em telas de toque. A área conta, não o desenho: um ícone de
+      16px pode ter uma área de toque maior.
+    </p>
+    <div class="touch">
+      <figure class="a11y-figure a11y-figure--center">
+        <A11yArt kind="target" />
+      </figure>
+      <div class="targets">
+        <p class="targets__title">Alturas de componente do Giro</p>
+        <div class="targets__stage">
+          <span class="targets__guide" style={`bottom: ${RECOMMENDED_TARGET}px`}><span>44</span></span>
+          <span class="targets__guide targets__guide--min" style={`bottom: ${MIN_TARGET}px`}><span>24</span></span>
+          {targets.map((target) => (
+            <span class="targets__bar" style={`height: ${target.value}`} aria-hidden="true" />
+          ))}
+        </div>
+        <ul class="targets__legend">
+          {targets.map((target) => (
+            <li class="targets__item">
+              <code class="targets__name">{target.name}</code>
+              <span class="targets__value">{target.value}</span>
+              <span class:list={['targets__status', { 'targets__status--ok': target.px >= RECOMMENDED_TARGET }]}>{target.status}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="nomes">
+    <h2 class="fsection__title" id="nomes">Nomes acessíveis</h2>
+    <p class="fsection__text">
+      Todo elemento interativo tem um nome que o leitor de tela anuncia (4.1.2). O botão de excluir abaixo parece
+      igual com ou sem nome; para quem ouve, sem nome ele só diz “botão”.
+    </p>
+    <ScreenReaderExamples />
+    <p class="a11y-caption">Anúncios aproximados: cada leitor de tela fala de um jeito.</p>
+    <ul class="rules">
+      <li><strong>Rótulo em todo campo</strong> (3.3.2): visível, não só o placeholder.</li>
+      <li><strong>Botão só com ícone</strong>: informe o nome. O Button do React avisa no console quando ele falta.</li>
+      <li><strong>Erros</strong> (3.3.1): explique o problema em texto, não só com a borda vermelha.</li>
+      <li><strong>Obrigatório</strong>: indique em texto ou com legenda, não só com um asterisco colorido.</li>
+    </ul>
+    <div class="platforms">
+      <div class="platform">
+        <p class="platform__name">React <code>ariaLabel</code></p>
+        <Code code={REACT_NAME} lang="tsx" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+      </div>
+      <div class="platform">
+        <p class="platform__name">Flutter <code>Semantics</code></p>
+        <Code code={FLUTTER_NAME} lang="dart" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+      </div>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="imagens">
+    <h2 class="fsection__title" id="imagens">Imagens e ícones</h2>
+    <p class="fsection__text">Duas perguntas decidem o texto alternativo (1.1.1).</p>
+    <div class="flow">
+      <p class="flow__node flow__node--question">A imagem traz uma informação?</p>
+      <div class="flow__branches">
+        <div class="flow__branch">
+          <span class="flow__edge">Não</span>
+          <p class="flow__node flow__node--answer"><strong>Decorativa.</strong> Esconda do leitor de tela: <code>alt=""</code> ou <code>aria-hidden</code>.</p>
+        </div>
+        <div class="flow__branch">
+          <span class="flow__edge">Sim</span>
+          <p class="flow__node flow__node--question">O texto ao lado já diz o mesmo?</p>
+          <div class="flow__branches">
+            <div class="flow__branch">
+              <span class="flow__edge">Sim</span>
+              <p class="flow__node flow__node--answer"><strong>Decorativa.</strong> Ícone com texto ao lado entra aqui.</p>
+            </div>
+            <div class="flow__branch">
+              <span class="flow__edge">Não</span>
+              <p class="flow__node flow__node--answer"><strong>Descreva.</strong> Texto curto, com a mesma informação.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="rules">
+      <li>Não comece com "imagem de" ou "ícone de": o leitor de tela já avisa o que é.</li>
+      <li>Ícone sozinho num botão: o nome vai no botão (veja Nomes acessíveis).</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="estrutura">
+    <h2 class="fsection__title" id="estrutura">Estrutura e semântica</h2>
+    <p class="fsection__text">
+      Quem usa leitor de tela navega pelas regiões e pelos títulos, como quem passa o olho na página (1.3.1).
+    </p>
+    <div class="structure">
+      <figure class="a11y-figure">
+        <A11yArt kind="landmarks" />
+      </figure>
+      <ul class="rules rules--flush">
+        <li>A ordem do código é a ordem de leitura: igual à ordem visual.</li>
+        <li>Use o elemento certo: <code>button</code> para ações, <code>a</code> para navegação, listas para listas e tabelas com <code>th</code>.</li>
+        <li>Um único <code>h1</code> por página e títulos em ordem, sem pular níveis.</li>
+        <li>Marque as regiões: <code>header</code>, <code>nav</code>, <code>main</code> e <code>footer</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="movimento">
+    <h2 class="fsection__title" id="movimento">Movimento, zoom e temas</h2>
+    <ul class="a11y-principles a11y-principles--three">
+      {MORE.map((item) => (
+        <li class="a11y-principle">
+          <A11yArt kind={item.id} />
+          <span class="a11y-principle__index">{item.ref}</span>
+          <h3 class="a11y-principle__title">{item.title}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="assistivas">
+    <h2 class="fsection__title" id="assistivas">Tecnologias assistivas</h2>
+    <p class="fsection__text">Teste com o que as pessoas realmente usam.</p>
+    <dl class="assistive">
+      {ASSISTIVE.map((item) => (
+        <div class="assistive__item">
+          <dt class="assistive__platform">{item.platform}</dt>
+          <dd class="assistive__tools">{item.tools}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma tela ou um componente.</p>
+    <A11yChecklist client:visible />
+  </section>
+</FoundationLayout>

@@ -1,4 +1,5 @@
 ---
+import Breadcrumb from '../components/Breadcrumb.astro';
 import Layout from '../layouts/Layout.astro';
 import Playground from '../components/playground/Playground.jsx';
 import '../components/playground/playground.css';
@@ -9,5 +10,7 @@ import '../components/playground/playground.css';
   description="Todos os componentes do Giro nos temas claro e escuro e o gerador de marca whitelabel (brand.css)."
 >
   <!-- Só no cliente: a marca salva vem do localStorage e os componentes usam portais. -->
-  <Playground client:only="react" />
+  <Playground client:only="react">
+    <Breadcrumb current="Temas e marca" />
+  </Playground>
 </Layout>

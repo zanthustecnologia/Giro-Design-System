@@ -1,0 +1,63 @@
+---
+/**
+ * Grade de cards com uma prévia desenhada com o próprio token: raio, borda, sombra e
+ * opacidade. Cada card traz nome (com copiar), valor e a descrição do README.
+ */
+import { describe, group, resolvedValue, type Layer, type Token } from '../../lib/tokens';
+import CopyButton from './CopyButton.astro';
+import '../../styles/token-table.css';
+
+interface Props {
+  prefix: string;
+  layer?: Layer;
+}
+
+const { prefix, layer = 'semantic' } = Astro.props;
+const rows = group(layer, prefix);
+
+/** Forma e estilo da prévia de cada tipo de token. */
+function preview(token: Token, value: string) {
+  switch (token.type) {
+    case 'borderRadius': {
+      // full é para elementos alongados; round, para quadrados (círculo).
+      const kind = token.path.endsWith('.full') || token.path.endsWith('.pill') ? 'pill' : 'square';
+      return { kind, style: `border-radius: ${value}` };
+    }
+    case 'borderWidth':
+      return { kind: 'border', style: `border-width: ${value}` };
+    case 'shadow':
+      return { kind: 'shadow', style: `box-shadow: ${value}` };
+    case 'number':
+      return { kind: 'opacity', style: `opacity: ${value}` };
+    default:
+      return { kind: 'square', style: '' };
+  }
+}
+
+/** Opacidade também em porcentagem (0.08 → 8%). */
+const display = (token: Token, value: string) =>
+  token.type === 'number' && Number(value) <= 1 ? `${value} · ${Math.round(Number(value) * 100)}%` : value;
+---
+
+<ul class="ttiles">
+  {rows.map((token) => {
+    const value = resolvedValue(token.path);
+    const { kind, style } = preview(token, value);
+    const text = describe(token.path);
+    return (
+      <li class="ttile">
+        <div class="ttile__stage" aria-hidden="true">
+          <span class:list={['ttile__shape', `ttile__shape--${kind}`]} style={style} />
+        </div>
+        <div class="ttile__body">
+          <span class="tname">
+            <code class="tname__path">{token.path}</code>
+            <CopyButton path={token.path} />
+          </span>
+          <span class="cval__hex">{display(token, value)}</span>
+          {text && <p class="ttile__text">{text}</p>}
+        </div>
+      </li>
+    );
+  })}
+</ul>

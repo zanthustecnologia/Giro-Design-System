@@ -1170,7 +1170,8 @@ const SECTIONS = [
  * de marca whitelabel (brand.css). O tema é o do Hub (botão no header); a marca aplicada
  * vale só nesta página e fica salva no navegador.
  */
-export default function Playground() {
+/** children: a trilha de navegação do Hub (Breadcrumb.astro), no topo da introdução. */
+export default function Playground({ children }) {
   const [brand, setBrand] = useState(readBrand);
   const [brandOpen, setBrandOpen] = useState(false);
   const [quantity, setQuantity] = useState(2);
@@ -1199,6 +1200,7 @@ export default function Playground() {
 
       <main className="pg">
         <header className="pg-intro">
+          {children}
           <h1 className="pg-title">Temas e marca</h1>
           <p className="pg-text">
             Todos os componentes do Giro nos temas claro e escuro. Troque o tema no header e gere a marca do seu

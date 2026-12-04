@@ -1,0 +1,78 @@
+---
+import MotionDemo from '../../components/foundations/MotionDemo';
+import TokenTable from '../../components/foundations/TokenTable.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { cssVar, describe, group, resolve } from '../../lib/tokens';
+
+// Na demonstração, o que entra usa `enter` e o que sai ou recolhe usa `exit` (regra do README).
+const EXITS = ['disappear', 'collapse'];
+const rows = group('semantic', 'motion.duration').map((token) => {
+  const name = token.path.split('.').at(-1) ?? token.path;
+  const easing = EXITS.includes(name) ? 'exit' : 'enter';
+  return {
+    name,
+    value: String(resolve(token.path) ?? ''),
+    duration: cssVar(token.path),
+    easingName: easing,
+    easing: cssVar(`motion.easing.${easing}`),
+  };
+});
+
+// Curvas de easing desenhadas a partir dos valores do token (cubic-bezier).
+const curves = group('semantic', 'motion.easing').map((token) => {
+  const value = resolve(token.path);
+  const [x1, y1, x2, y2] = Array.isArray(value) ? value : [0, 0, 1, 1];
+  const point = (x: number, y: number) => `${x * 100} ${100 - y * 100}`;
+  return {
+    name: token.path.split('.').at(-1) ?? token.path,
+    path: token.path,
+    d: `M0 100 C${point(x1, y1)} ${point(x2, y2)} 100 0`,
+    handles: [`M0 100 L${point(x1, y1)}`, `M100 0 L${point(x2, y2)}`],
+    text: describe(token.path),
+    value: `cubic-bezier(${[x1, y1, x2, y2].join(', ')})`,
+  };
+});
+---
+
+<FoundationLayout
+  slug="movimento"
+  intro="Duração e easing dão ritmo às transições. Os nomes descrevem o tipo de movimento, não a velocidade."
+>
+  <section class="fsection" aria-labelledby="duracao">
+    <h2 class="fsection__title" id="duracao">Duração</h2>
+    <p class="fsection__text">
+      Saídas são mais rápidas que entradas. Respeite <code>prefers-reduced-motion</code>: com ele ativo, a transição
+      deve ser instantânea ou trocada por um fade.
+    </p>
+    <MotionDemo client:visible rows={rows} />
+    <TokenTable prefix="motion.duration" />
+  </section>
+
+  <section class="fsection" aria-labelledby="easing">
+    <h2 class="fsection__title" id="easing">Easing</h2>
+    <p class="fsection__text">O que entra desacelera ao chegar; o que sai acelera ao partir.</p>
+
+    <ul class="curves">
+      {curves.map((curve) => (
+        <li class="curve">
+          <svg class="curve__graph" viewBox="-4 -4 108 108" aria-hidden="true">
+            <path class="curve__frame" d="M0 0H100V100H0Z" />
+            <path class="curve__linear" d="M0 100L100 0" />
+            {curve.handles.map((d) => <path class="curve__handle" d={d} />)}
+            <path class="curve__line" d={curve.d} />
+          </svg>
+          <code class="family__name">{curve.name}</code>
+          {curve.text && <p class="family__intention">{curve.text}</p>}
+          <p class="family__example"><code>{curve.value}</code></p>
+        </li>
+      ))}
+    </ul>
+
+    <TokenTable prefix="motion.easing" />
+
+    <ul class="rules">
+      <li>Elementos que entram usam <code>enter</code>; elementos que saem usam <code>exit</code>.</li>
+      <li>Não use <code>page</code> em micro interações de controles.</li>
+    </ul>
+  </section>
+</FoundationLayout>

@@ -1,0 +1,31 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Layout from '../layouts/Layout.astro';
+import PrincipleArt from '../components/PrincipleArt.astro';
+import { PRINCIPLES, PRINCIPLES_STATEMENT, PRINCIPLES_TITLE } from '../data/principles';
+import '../styles/page.css';
+import '../styles/principles.css';
+---
+
+<Layout
+  title="Princípios — Giro Design System"
+  description="Simplicidade, consistência, qualidade, empatia e evolução: os princípios que guiam o Giro."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb current="Princípios" />
+      <h1 class="doc-title">{PRINCIPLES_TITLE}</h1>
+      <p class="doc-text">{PRINCIPLES_STATEMENT}</p>
+    </header>
+
+    <ul class="principles">
+      {PRINCIPLES.map((principle) => (
+        <li class="principle">
+          <PrincipleArt kind={principle.id} />
+          <h2 class="principle__name">{principle.name}</h2>
+          <p class="principle__text">{principle.description}</p>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Layout>

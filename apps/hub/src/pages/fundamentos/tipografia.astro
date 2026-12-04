@@ -1,0 +1,144 @@
+---
+import TokenTable from '../../components/foundations/TokenTable.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { cssVar, getToken, resolvedValue } from '../../lib/tokens';
+
+// Fonte: nome tirado do token (`"Figtree", sans-serif` → Figtree) e pesos do core.
+const fontName = /^["']?([^"',]+)/.exec(resolvedValue('font.family.primary'))?.[1] ?? '';
+const FONT_URL = `https://fonts.google.com/specimen/${encodeURIComponent(fontName)}`;
+const WEIGHT_LABELS: Record<string, string> = { regular: 'Regular', medium: 'Medium', bold: 'Bold' };
+const weights = Object.entries(WEIGHT_LABELS)
+  .filter(([id]) => getToken(`font.weight.${id}`))
+  .map(([id, label]) => ({ label, value: resolvedValue(`font.weight.${id}`) }));
+const GLYPHS = [
+  ['Maiúsculas', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],
+  ['Minúsculas', 'abcdefghijklmnopqrstuvwxyz'],
+  ['Acentos', 'áàâãéêíóôõúüç ÁÀÂÃÉÊÍÓÔÕÚÜÇ'],
+  ['Números', '0123456789'],
+  ['Caracteres especiais', 'R$ !?@#%&*()[]{}/'],
+];
+
+// Papéis do README de tipografia, do maior para o menor.
+const ROLES = [
+  { id: 'display', usage: 'Hero, marketing e telas de apresentação.' },
+  { id: 'heading', usage: 'Títulos de página e seções principais.' },
+  { id: 'title', usage: 'Títulos de seção e cabeçalhos de card.' },
+  { id: 'body', usage: 'Texto corrido e descrições.' },
+  { id: 'label', usage: 'Rótulos de campo, captions, badges e tags.' },
+];
+const SIZES = ['lg', 'md', 'sm'];
+// Pangrama em português (o equivalente ao "The quick brown fox…"): mostra quase todas as letras.
+const SAMPLE = 'Um pequeno jabuti xereta viu dez cegonhas felizes';
+
+/** Variável CSS do token, só se ele existir (ex.: title não tem letter-spacing próprio). */
+const varIfExists = (path: string) => (getToken(path) ? `var(${cssVar(path)})` : undefined);
+
+const scale = ROLES.map((role) => ({
+  ...role,
+  weight: resolvedValue(`font.weight.${role.id}`),
+  rows: SIZES.filter((size) => getToken(`font.size.${role.id}.${size}`)).map((size) => {
+    const sizePath = `font.size.${role.id}.${size}`;
+    const lineHeightPath = `font.lineHeight.${role.id}.${size}`;
+    // A amostra usa as variáveis (acompanha o botão de tamanho do texto); a legenda mostra o valor do token.
+    const style = [
+      `font-size: var(${cssVar(sizePath)})`,
+      varIfExists(lineHeightPath) && `line-height: ${varIfExists(lineHeightPath)}`,
+      `font-weight: var(${cssVar(`font.weight.${role.id}`)})`,
+      varIfExists(`font.letterSpacing.${role.id}`) && `letter-spacing: ${varIfExists(`font.letterSpacing.${role.id}`)}`,
+    ]
+      .filter(Boolean)
+      .join('; ');
+    return {
+      name: `${role.id}.${size}`,
+      style,
+      size: resolvedValue(sizePath),
+      lineHeight: getToken(lineHeightPath) ? resolvedValue(lineHeightPath) : 'normal',
+    };
+  }),
+}));
+
+const TABLES = [
+  { id: 'familia', title: 'Família', prefix: 'font.family' },
+  { id: 'peso', title: 'Peso', prefix: 'font.weight' },
+  { id: 'tamanho', title: 'Tamanho', prefix: 'font.size' },
+  { id: 'altura-de-linha', title: 'Altura de linha', prefix: 'font.lineHeight' },
+  { id: 'espacamento-entre-letras', title: 'Espaçamento entre letras', prefix: 'font.letterSpacing' },
+];
+---
+
+<FoundationLayout
+  slug="tipografia"
+  intro="O texto se organiza em cinco papéis, cada um com três tamanhos. Use tamanho, altura de linha e peso do mesmo papel juntos."
+>
+  <section class="fsection" aria-labelledby="fonte">
+    <h2 class="fsection__title" id="fonte">Fonte</h2>
+    <p class="fsection__text">
+      Forma limpa, moderna e equilibrada: legível em qualquer densidade de conteúdo, com pesos para criar ênfase e
+      ritmo onde a interface pede.
+    </p>
+
+    <div class="specimen">
+      <div class="specimen__hero">
+        <div class="specimen__intro">
+          <p class="specimen__name">{fontName}</p>
+          <p class="specimen__kind">Sans serif geométrica</p>
+          <a class="specimen__link" href={FONT_URL} target="_blank" rel="noopener noreferrer">
+            Baixar no Google Fonts<span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </div>
+        <ul class="specimen__weights">
+          {weights.map((weight) => (
+            <li class="specimen__weight">
+              <span class="specimen__aa" style={`font-weight: ${weight.value}`} aria-hidden="true">Aa</span>
+              <span class="specimen__weight-name">{weight.label}</span>
+              <code>{weight.value}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <dl class="glyphs">
+        {GLYPHS.map(([label, text]) => (
+          <div class="glyphs__row">
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="escala">
+    <h2 class="fsection__title" id="escala">Escala</h2>
+    <p class="fsection__text">Tamanho, altura de linha e peso de cada papel.</p>
+
+    <div class="type-scale">
+      {scale.map((role) => (
+        <section class="type-role" aria-labelledby={`papel-${role.id}`}>
+          <header class="type-role__head">
+            <h3 class="type-role__name" id={`papel-${role.id}`}><code>{role.id}</code></h3>
+            <p class="type-role__usage">{role.usage}</p>
+          </header>
+          <ul class="type-role__rows">
+            {role.rows.map((row) => (
+              <li class="type-row">
+                <span class="type-row__sample" style={row.style}>{SAMPLE}</span>
+                <span class="type-row__meta">
+                  <code class="type-row__name">{row.name}</code>
+                  <span>{row.size} · {row.lineHeight} · {role.weight}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  {TABLES.map((table) => (
+    <section class="fsection" aria-labelledby={table.id}>
+      <h2 class="fsection__title" id={table.id}>{table.title}</h2>
+      <TokenTable prefix={table.prefix} />
+    </section>
+  ))}
+</FoundationLayout>

@@ -115,7 +115,7 @@
 
 .post-card__eyebrow time {
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 12px;
+  font-size: var(--font-size-label-sm);
   font-weight: normal;
 }
 
@@ -343,7 +343,7 @@
 @media (max-width: 640px) {
   .section {
     padding-top: calc(70px + var(--hub-gutter-mobile) + 40px);
-    padding-bottom: var(--hub-gutter-mobile);
+    padding-bottom: var(--space-container-xl);
   }
 
   .container {

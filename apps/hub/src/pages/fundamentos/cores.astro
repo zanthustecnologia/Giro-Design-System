@@ -1,0 +1,38 @@
+---
+import ContrastPairs from '../../components/foundations/ContrastPairs.astro';
+import TokenTable from '../../components/foundations/TokenTable.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+
+// Mesmos grupos e textos da página Cores do Storybook.
+const GROUPS = [
+  { id: 'fundo', title: 'Fundo', prefix: 'color.background' },
+  { id: 'superficie', title: 'Superfície', prefix: 'color.surface', text: 'Cards, painéis, campos, menus e estados de hover e pressionado.' },
+  { id: 'texto', title: 'Texto', prefix: 'color.text' },
+  { id: 'icone', title: 'Ícone', prefix: 'color.icon' },
+  { id: 'borda', title: 'Borda', prefix: 'color.border' },
+  { id: 'interacao', title: 'Interação', prefix: 'color.interactive', text: 'Fundo de ações e controles.' },
+  { id: 'foco', title: 'Foco', prefix: 'color.focus' },
+  { id: 'scrim', title: 'Scrim', prefix: 'color.scrim', text: 'Camada atrás de modais e drawers. Igual nos dois temas.' },
+];
+---
+
+<FoundationLayout
+  slug="cores"
+  intro="Cada token de cor descreve onde a cor é usada. O valor muda entre os temas claro e escuro; o nome não."
+>
+  {GROUPS.map((group) => (
+    <section class="fsection" aria-labelledby={group.id}>
+      <h2 class="fsection__title" id={group.id}>{group.title}</h2>
+      {group.text && <p class="fsection__text">{group.text}</p>}
+      <TokenTable prefix={group.prefix} />
+    </section>
+  ))}
+
+  <section class="fsection" aria-labelledby="contraste">
+    <h2 class="fsection__title" id="contraste">Combinações acessíveis</h2>
+    <p class="fsection__text">
+      Contraste de cada texto sobre a superfície em que é usado. O mínimo para texto é 4,5:1 (WCAG AA).
+    </p>
+    <ContrastPairs />
+  </section>
+</FoundationLayout>

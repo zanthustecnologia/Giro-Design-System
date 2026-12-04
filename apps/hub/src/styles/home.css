@@ -107,6 +107,8 @@
   font-weight: var(--font-weight-title-strong);
   letter-spacing: var(--font-letter-spacing-heading);
   line-height: 1.2;
+  /* Rede de segurança com o texto ampliado: quebra a palavra em vez de vazar do card. */
+  overflow-wrap: break-word;
 }
 
 .tile__text {
@@ -121,7 +123,7 @@
   margin-top: auto;
   padding-top: var(--space-stack-md);
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 12px;
+  font-size: var(--font-size-label-sm);
   color: var(--color-text-secondary);
 }
 
@@ -174,12 +176,12 @@
 .art text {
   fill: var(--color-text-secondary);
   stroke: none;
-  font-size: 11px;
+  font-size: calc(11px * var(--hub-text-scale, 1));
 }
 
 .art .mono {
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 10px;
+  font-size: calc(10px * var(--hub-text-scale, 1));
 }
 
 .tile:hover .art .accent {
@@ -211,7 +213,7 @@
 }
 
 .art--themes text {
-  font-size: 12px;
+  font-size: var(--font-size-label-sm);
 }
 
 .art--themes .on-light {
@@ -380,6 +382,36 @@
   grid-column: 1 / -1;
 }
 
+/* --- Princípios: título à esquerda, os cinco grafismos à direita --- */
+.tile--principles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: var(--space-container-lg);
+}
+
+.principles-tile__head .tile__title {
+  max-width: 420px;
+  text-wrap: balance;
+}
+
+.principles-tile__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+  list-style: none;
+}
+
+.principles-tile__list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-stack-sm);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+}
+
 /* --- Superfície tonal (Material): um tom da marca, sem degradê --- */
 .tile--tonal {
   border-color: transparent;
@@ -509,7 +541,7 @@
 
 .news__item time {
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 12px;
+  font-size: var(--font-size-label-sm);
   color: var(--color-text-secondary);
 }
 
@@ -552,76 +584,6 @@
   transform: translateX(3px);
 }
 
-/* ===== FOOTER ===== */
-.footer {
-  border-top: var(--border-width-default) solid var(--color-border-subtle);
-  background: var(--color-surface-default);
-  padding: var(--space-container-2xl) 0 var(--space-container-lg);
-}
-
-.footer__grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: var(--space-container-lg);
-}
-
-.footer__brand {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-gap-xs);
-}
-
-.footer__brand strong {
-  font-size: var(--font-size-title-sm);
-  font-weight: var(--font-weight-title-strong);
-  color: var(--color-text-primary);
-}
-
-.footer__brand p {
-  max-width: 300px;
-  font-size: var(--font-size-body-sm);
-  color: var(--color-text-secondary);
-}
-
-.footer nav {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.footer__heading {
-  margin-bottom: 4px;
-  font-size: var(--font-size-label-md);
-  font-weight: var(--font-weight-label-strong);
-  color: var(--color-text-primary);
-}
-
-.footer nav a {
-  width: fit-content;
-  font-size: var(--font-size-body-sm);
-  color: var(--color-text-secondary);
-  transition: color 0.15s ease;
-}
-
-.footer nav a:hover {
-  color: var(--color-text-primary);
-}
-
-.footer__bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-gap-md);
-  margin-top: var(--space-container-xl);
-  padding-top: var(--space-inset-lg);
-  border-top: var(--border-width-default) solid var(--color-border-subtle);
-  font-size: var(--font-size-label-sm);
-  color: var(--color-text-secondary);
-}
-
-.footer__mono {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-}
-
 /* ===== RESPONSIVO ===== */
 @media (max-width: 1024px) {
   .bento {
@@ -633,12 +595,30 @@
     min-height: 420px;
   }
 
-  .footer__grid {
-    grid-template-columns: 1fr 1fr;
+
+  .tile--principles {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
 }
 
 @media (max-width: 760px) {
+  /* Celular: cada princípio numa linha, grafismo ao lado do nome. */
+  .principles-tile__list {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-gap-sm) var(--space-gap-md);
+  }
+
+  .principles-tile__list li {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .principles-tile__list .glyph {
+    width: 40px;
+    height: 40px;
+  }
+
   .tile--generation {
     grid-template-columns: 1fr;
     padding-bottom: calc(var(--space-container-md) + 52px);
@@ -673,12 +653,15 @@
     padding-top: calc(var(--hub-gutter-mobile) + 72px + var(--intro-gap));
   }
 
-  .footer {
-    padding-bottom: var(--hub-gutter-mobile);
+
+  /* minmax(0, …): com o texto ampliado, uma palavra longa não alarga o card além da tela. */
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .bento {
-    grid-template-columns: 1fr;
+  /* O título grande cabe inteiro na largura do celular, mesmo com o texto em 150%. */
+  .tile--react .tile__title {
+    font-size: min(var(--font-size-heading-md), 12vw);
   }
 
   .tile--react,
@@ -690,11 +673,5 @@
     display: none;
   }
 
-  .footer__grid {
-    grid-template-columns: 1fr;
-  }
 
-  .footer__bottom {
-    flex-direction: column;
-  }
 }

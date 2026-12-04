@@ -17,3 +17,6 @@ export const FEEDBACK_URL =
 
 /** Chave do tema no localStorage (lida também pelo script inline do Layout). */
 export const THEME_KEY = 'giro-hub-theme';
+
+/** Chave do tamanho do texto no localStorage (lida também pelo script inline do Layout). */
+export const TEXT_SIZE_KEY = 'giro-hub-text-size';

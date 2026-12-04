@@ -1,0 +1,144 @@
+---
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { FOUNDATION_PAGES, foundationHref } from '../../data/foundations';
+import { chain, cssVar, resolvedValue, stats } from '../../lib/tokens';
+import '../../styles/token-table.css';
+
+// As três camadas, com um exemplo real: a cadeia do fundo do botão preenchido.
+const example = chain('button.filled.background.default');
+const exampleValue = resolvedValue('button.filled.background.default');
+const layerExample = (layer: 'component' | 'semantic' | 'core') =>
+  example.find((path) =>
+    layer === 'component' ? !path.startsWith('color.') : layer === 'semantic' ? path.startsWith('color.interactive') : path.startsWith('color.brand'),
+  ) ?? '';
+
+const LAYERS = [
+  {
+    name: 'Core',
+    text: 'Paletas e escalas: o valor bruto. Não usar direto no produto.',
+    count: stats.core,
+    example: layerExample('core'),
+  },
+  {
+    name: 'Semântico',
+    text: 'O papel na interface. É o que o produto usa e o que o tema escuro troca.',
+    count: stats.semantic,
+    example: layerExample('semantic'),
+  },
+  {
+    name: 'Componente',
+    text: 'O contrato de cada componente. Uso interno da biblioteca.',
+    count: stats.component,
+    example: layerExample('component'),
+  },
+];
+
+const ANATOMY = [
+  ['color', 'categoria'],
+  ['interactive', 'papel'],
+  ['primary', 'variante'],
+  ['hover', 'estado'],
+];
+const anatomyPath = ANATOMY.map(([part]) => part).join('.');
+
+const NAMING_EXAMPLES = ['color.text.primary', 'color.interactive.primary.hover', 'space.inset.md', 'button.filled.background.hover'];
+
+const pages = FOUNDATION_PAGES.filter((page) => page.slug !== '');
+---
+
+<FoundationLayout
+  slug=""
+  title="Fundamentos"
+  intro="As decisões visuais do Giro (cor, tipografia, espaçamento, forma e movimento) guardadas como dados: os design tokens. São a fonte única dos componentes e do CSS dos produtos. Quando um token muda, tudo o que depende dele muda junto."
+>
+  <section class="fsection" aria-labelledby="camadas">
+    <h2 class="fsection__title" id="camadas">Três camadas</h2>
+    <p class="fsection__text">
+      Cada camada aponta para a anterior. O componente não sabe qual é a cor; ele sabe qual é o papel.
+    </p>
+
+    <ol class="layers">
+      {LAYERS.map((layer, index) => (
+        <li class="layer">
+          {index > 0 && (
+            <svg class="layer__arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 12H7M11 8l-4 4 4 4" />
+            </svg>
+          )}
+          <span class="layer__step">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="layer__name">{layer.name}</h3>
+          <p class="layer__text">{layer.text}</p>
+          <p class="layer__example">
+            {index === 0 && <span class="layer__swatch" style={`background: ${exampleValue}`} />}
+            <code>{layer.example}</code>
+          </p>
+          <p class="layer__count">{layer.count} tokens</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="nomenclatura">
+    <h2 class="fsection__title" id="nomenclatura">Nomenclatura</h2>
+    <p class="fsection__text">
+      Do mais geral ao mais específico. No CSS, os pontos viram hífens.
+    </p>
+
+    <figure class="anatomy">
+      <div class="anatomy__parts" aria-hidden="true">
+        {ANATOMY.map(([part, role], index) => (
+          <>
+            {index > 0 && <span class="anatomy__dot">.</span>}
+            <span class="anatomy__part">
+              <code>{part}</code>
+              <span class="anatomy__bracket" />
+              <span class="anatomy__role">{role}</span>
+            </span>
+          </>
+        ))}
+      </div>
+      <figcaption class="anatomy__caption">
+        <span class="sr-only">{anatomyPath}: categoria, papel, variante e estado. No CSS:</span>
+        <code>var({cssVar(anatomyPath)})</code>
+      </figcaption>
+    </figure>
+
+    <table class="ttable ttable--naming">
+      <thead>
+        <tr>
+          <th scope="col">Token</th>
+          <th scope="col">Variável CSS</th>
+        </tr>
+      </thead>
+      <tbody>
+        {NAMING_EXAMPLES.map((path) => (
+          <tr>
+            <th scope="row"><code class="tname__path">{path}</code></th>
+            <td data-label="Variável CSS"><code class="tname__path">{cssVar(path)}</code></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fsection" aria-labelledby="nesta-secao">
+    <h2 class="fsection__title" id="nesta-secao">Nesta seção</h2>
+    <p class="fsection__text">
+      Os valores vêm do pacote <code>@giro-ds/tokens</code>, publicado em CSS, SCSS, JavaScript e Dart.
+    </p>
+
+    <ul class="fcards">
+      {pages.map((page) => (
+        <li class:list={['fcard', { 'fcard--soon': !page.ready }]}>
+          {page.ready ? (
+            <a class="fcard__title fcard__link" href={foundationHref(page.slug)}>{page.label}</a>
+          ) : (
+            <span class="fcard__title">{page.label}</span>
+          )}
+          <p class="fcard__text">{page.description}</p>
+          {!page.ready && <p class="fcard__meta">Em breve</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+</FoundationLayout>

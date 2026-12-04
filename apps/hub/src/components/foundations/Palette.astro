@@ -1,0 +1,56 @@
+---
+/**
+ * Escala de cor do core numa faixa contínua. Cada tom traz o número, o hex, o botão de
+ * copiar e quantos tokens semânticos apontam para ele (nos dois temas).
+ */
+import { chain, group, referenceOf, resolvedValue, tokens } from '../../lib/tokens';
+import CopyButton from './CopyButton.astro';
+import '../../styles/token-table.css';
+
+interface Props {
+  prefix: string;
+  title: string;
+}
+
+const { prefix, title } = Astro.props;
+
+// Só os tons (o "on" é uma referência a outro tom).
+const steps = group('core', prefix).filter((token) => token.type === 'color' && !referenceOf(token.raw));
+
+// Cor do conteúdo sobre o tom de marca (`on`): é uma referência a outro tom.
+const on = group('core', prefix).find((token) => token.path.endsWith('.on'));
+const onTarget = on ? referenceOf(on.raw)?.replace(/^color\./, '').replace(/\./g, ' ') : undefined;
+
+/** Tokens semânticos que chegam a este tom no tema claro ou no escuro. */
+const usage = (path: string) =>
+  tokens.semantic.filter((token) => chain(token.path, 'light').includes(path) || chain(token.path, 'dark').includes(path)).length;
+---
+
+<div class="palette">
+  <p class="palette__title">
+    {title}
+    {on && onTarget && (
+      <span class="palette__on">
+        <code>{on.path}</code> → {onTarget}
+        <CopyButton path={on.path} />
+      </span>
+    )}
+  </p>
+  <ul class="palette__strip">
+    {steps.map((token) => {
+      const value = resolvedValue(token.path);
+      const used = usage(token.path);
+      return (
+        <li class="palette__step">
+          <span class="palette__swatch" style={`background: ${value}`} aria-hidden="true" />
+          <span class="tname">
+            <code class="tname__path">{token.path.split('.').at(-1)}</code>
+            <CopyButton path={token.path} />
+          </span>
+          <span class="cval__hex">{value}</span>
+          <span class="palette__usage">{used === 0 ? 'sem uso' : used === 1 ? '1 semântico' : `${used} semânticos`}</span>
+        </li>
+      );
+    })}
+  </ul>
+</div>

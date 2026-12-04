@@ -1,0 +1,61 @@
+/*
+ * Página /principios: um princípio por linha, separados por linhas de 1px (como a lista
+ * do blog na home). Grafismo, nome e descrição; só tokens semânticos.
+ */
+.principles {
+  list-style: none;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.principle {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 280px) minmax(0, 1fr);
+  /* Grafismo, nome e descrição alinhados pelo centro da linha. */
+  align-items: center;
+  gap: var(--space-container-lg);
+  padding-block: var(--space-container-xl);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.principle .glyph {
+  width: 96px;
+  height: 96px;
+}
+
+/* Fora de um card não há hover: o elemento principal fica na cor do texto. */
+.principle .glyph .accent {
+  stroke: var(--color-text-primary);
+}
+
+.principle__name {
+  text-box: trim-both cap alphabetic;
+  font-size: var(--font-size-heading-sm);
+  font-weight: var(--font-weight-heading);
+  letter-spacing: var(--font-letter-spacing-heading);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.principle__text {
+  text-box: trim-both cap alphabetic;
+  max-width: 560px;
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .principle {
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-stack-md) var(--space-gap-md);
+    padding-block: var(--space-container-lg);
+  }
+
+  .principle .glyph {
+    width: 64px;
+    height: 64px;
+    grid-row: span 2;
+  }
+}

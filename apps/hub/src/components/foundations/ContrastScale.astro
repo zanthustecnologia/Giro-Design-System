@@ -1,0 +1,65 @@
+---
+/**
+ * Régua de contraste de 1:1 a 21:1 (escala logarítmica), com as faixas da WCAG e os
+ * pares de tokens do Giro posicionados nela, com as cores reais, nos dois temas.
+ */
+import { AAA_TEXT, AA_LARGE, AA_TEXT, CONTRAST_PAIRS, THEMES, formatRatio, pairContrast } from '../../lib/contrast';
+
+const MAX = 21;
+const position = (ratio: number) => (Math.log(Math.max(ratio, 1)) / Math.log(MAX)) * 100;
+
+const ZONES = [
+  { from: 1, to: AA_LARGE, label: 'Insuficiente', kind: 'low' },
+  { from: AA_LARGE, to: AA_TEXT, label: 'Texto grande e elementos', kind: 'large' },
+  { from: AA_TEXT, to: AAA_TEXT, label: 'Texto (AA)', kind: 'aa' },
+  { from: AAA_TEXT, to: MAX, label: 'AAA', kind: 'aaa' },
+];
+const TICKS = [1, AA_LARGE, AA_TEXT, AAA_TEXT, MAX];
+
+const rows = THEMES.map((theme) => ({
+  ...theme,
+  pairs: CONTRAST_PAIRS.map(([fg, bg]) => ({ fg, ...pairContrast(fg, bg, theme.id) })).sort((a, b) => a.ratio - b.ratio),
+}));
+const all = rows.flatMap((row) => row.pairs);
+const passing = all.filter((pair) => pair.ratio >= AA_TEXT).length;
+---
+
+<figure class="cscale">
+  <div class="cscale__body" aria-hidden="true">
+    <div class="cscale__labels">
+      {rows.map((row) => <span class="cscale__theme">{row.label}</span>)}
+    </div>
+    <div class="cscale__plot">
+      {ZONES.map((zone) => (
+        <span
+          class:list={['cscale__zone', `cscale__zone--${zone.kind}`]}
+          style={`left: ${position(zone.from)}%; width: ${position(zone.to) - position(zone.from)}%`}
+        >
+          <span class="cscale__zone-label">{zone.label}</span>
+        </span>
+      ))}
+      {rows.map((row) => (
+        <div class="cscale__row">
+          {row.pairs.map((pair, index) => (
+            <span
+              class:list={['cscale__chip', { 'cscale__chip--low': pair.ratio < AA_TEXT }]}
+              style={`left: ${position(pair.ratio)}%; --lane: ${index % 3}; color: ${pair.color}; background: ${pair.background}`}
+              title={`${pair.fg.replace('color.', '')}: ${formatRatio(pair.ratio)}`}
+            >
+              Aa
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="cscale__axis">
+      {TICKS.map((tick) => (
+        <span class="cscale__tick" style={`left: ${position(tick)}%`}>{formatRatio(tick).replace(',0', '')}</span>
+      ))}
+    </div>
+  </div>
+  <figcaption class="cscale__caption">
+    Cada quadrado é um par de texto sobre superfície do Giro, com as cores reais. {passing} de {all.length} combinações
+    passam de 4,5:1.
+  </figcaption>
+</figure>

@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import PostList from '../../../../components/blog/PostList.astro';
 import Layout from '../../../../layouts/Layout.astro';
 import { CATEGORY_LABELS, getPosts, getUsedCategories, PAGE_SIZE } from '../../../../lib/blog';
@@ -25,6 +26,10 @@ const label = CATEGORY_LABELS[category].many;
 <Layout title={`${label} — Blog do Giro Design System`} description={`${label} do blog do Giro Design System`}>
   <main class="section">
     <div class="container">
+      <Breadcrumb
+        parents={[{ label: 'Blog', href: '/blog' }]}
+        current={page.currentPage > 1 ? `${label}, página ${page.currentPage}` : label}
+      />
       <PostList
         posts={page.data}
         categories={categories}
