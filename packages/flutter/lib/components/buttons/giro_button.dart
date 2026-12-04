@@ -209,13 +209,17 @@ class GiroButton extends StatelessWidget {
     if (iconOnly && icon != null) {
       final box =
           isLg ? GiroButtonTokens.iconOnlyLg : GiroButtonTokens.iconOnlySm;
-      return SizedBox(
-        width: box,
-        height: box,
-        child: Center(
-          child: IconTheme.merge(
-            data: const IconThemeData(size: GiroButtonTokens.iconSize),
-            child: icon!,
+      // Só ícone: o text vira o nome acessível do botão (leitores de tela).
+      return Semantics(
+        label: text,
+        child: SizedBox(
+          width: box,
+          height: box,
+          child: Center(
+            child: IconTheme.merge(
+              data: const IconThemeData(size: GiroButtonTokens.iconSize),
+              child: icon!,
+            ),
           ),
         ),
       );
