@@ -109,6 +109,7 @@ const config = {
     ];
 
     // 6) Virtual module que expõe o conteúdo dos CHANGELOGs em build/dev time
+    //    Só o ChangelogContent usa, e ele está depreciado (o Changelog foi para o Giro Hub).
     const fs = await import('node:fs');
     const { exec } = await import('node:child_process');
     const { promisify } = await import('node:util');

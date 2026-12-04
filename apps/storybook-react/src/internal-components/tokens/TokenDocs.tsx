@@ -164,7 +164,11 @@ interface TokenListProps {
   label?: (token: Token) => string;
 }
 
-/** Catálogo de tokens de um grupo: Token (nome + uso) · Claro · Escuro. */
+/**
+ * Catálogo de tokens de um grupo: Token (nome + uso) · Claro · Escuro.
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function TokenList({ layer = 'semantic', prefix, themed, usage = (t) => describe(t.path), label }: TokenListProps) {
   const rows = group(layer, prefix);
   if (!rows.length) return null;
@@ -237,7 +241,11 @@ function TilePreview({ token }: { token: Token }) {
   }
 }
 
-/** Grade de cards com prévia grande; para medidas visuais. */
+/**
+ * Grade de cards com prévia grande; para medidas visuais.
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function TokenTiles({ layer = 'semantic', prefix }: { layer?: Layer; prefix: string }) {
   const rows = group(layer, prefix);
   return (
@@ -277,7 +285,11 @@ const PAIRS: [string, string][] = [
 
 const short = (path: string) => path.replace(/^color\./, '');
 
-/** Pares texto/superfície com o contraste nos dois temas (mínimo AA: 4,5:1). */
+/**
+ * Pares texto/superfície com o contraste nos dois temas (mínimo AA: 4,5:1).
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function ContrastPairs() {
   return (
     <div className={block(styles.pairs)}>
@@ -312,7 +324,11 @@ export function ContrastPairs() {
 /* Primitivos                                                          */
 /* ------------------------------------------------------------------ */
 
-/** Escala de cor do core em uma faixa. */
+/**
+ * Escala de cor do core em uma faixa.
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function Palette({ prefix, title }: { prefix: string; title: string }) {
   const rows = group('core', prefix).filter((token) => token.type === 'color');
   return (
@@ -344,6 +360,7 @@ const LAYERS = [
   ['Componente', 'button.filled.background.default', 'O contrato de cada componente.'],
 ] as const;
 
+/** @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas. */
 export function LayerDiagram() {
   const value = resolvedValue('button.filled.background.default');
   return (
@@ -398,7 +415,11 @@ export function DocTable({ columns, rows }: { columns: string[]; rows: React.Rea
 const TYPE_ROLES = ['display', 'heading', 'title', 'body', 'label'];
 const TYPE_SIZES = ['lg', 'md', 'sm'];
 
-/** Escala tipográfica: amostra + tamanho/altura de linha/peso de cada papel. */
+/**
+ * Escala tipográfica: amostra + tamanho/altura de linha/peso de cada papel.
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function TypeScale() {
   return (
     <div className={block(styles.typeScale)}>
@@ -438,6 +459,7 @@ export function TypeScale() {
 /* Movimento                                                           */
 /* ------------------------------------------------------------------ */
 
+/** @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas. */
 export function MotionDemo() {
   const [run, setRun] = useState(0);
   const durations = group('semantic', 'motion.duration');
@@ -474,7 +496,11 @@ export function MotionDemo() {
 
 const prettyName = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 
-/** Explorador dos contratos: escolhe o componente e vê os tokens dele. */
+/**
+ * Explorador dos contratos: escolhe o componente e vê os tokens dele.
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function ComponentExplorer() {
   const [selected, setSelected] = useState(componentNames.includes('button') ? 'button' : componentNames[0]);
   const total = group('component', selected).length;
@@ -510,7 +536,11 @@ export function ComponentExplorer() {
 /* Temas e marca                                                       */
 /* ------------------------------------------------------------------ */
 
-/** A mesma interface, feita só com tokens semânticos, nos dois temas. */
+/**
+ * A mesma interface, feita só com tokens semânticos, nos dois temas.
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function ThemePreview() {
   return (
     <div className={block(styles.themePreview)}>
@@ -546,7 +576,11 @@ const BRAND_ROLES: Record<string, string> = {
   primary: 'Família tipográfica de todos os componentes',
 };
 
-/** Contrato de marca: os únicos tokens que o produto sobrescreve. */
+/**
+ * Contrato de marca: os únicos tokens que o produto sobrescreve.
+ *
+ * @deprecated As páginas de tokens agora estão no Giro Hub (/fundamentos). Não use em páginas novas.
+ */
 export function BrandContract() {
   return (
     <>

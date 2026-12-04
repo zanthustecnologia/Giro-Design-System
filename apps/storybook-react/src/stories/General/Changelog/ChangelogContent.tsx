@@ -308,6 +308,7 @@ function getChipType(packageName: string): 'brand' | 'success' | 'neutral' | 'al
 
 const PACKAGE_ORDER = ['@giro-ds/react', '@giro-ds/tokens', '@giro-ds/utilities', '@giro-ds/mcp'];
 
+/** @deprecated O Changelog agora está no Giro Hub (/changelog). Não use em páginas novas. */
 export function ChangelogContent() {
   const all = Object.entries(changelogs).flatMap(([name, content]) =>
     parseChangelog(content, name)

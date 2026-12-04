@@ -98,7 +98,11 @@ function GenerationCard({ generation }: { generation: Generation }) {
   );
 }
 
-/** Todas as gerações, da mais nova (próxima/vigente) para a mais antiga. */
+/**
+ * Todas as gerações, da mais nova (próxima/vigente) para a mais antiga.
+ *
+ * @deprecated A página Gerações agora está no Giro Hub (/geracoes). Não use em páginas novas.
+ */
 export function Generations() {
   const order: Generation['status'][] = ['next', 'current', 'past'];
   const sorted = [...generations].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
