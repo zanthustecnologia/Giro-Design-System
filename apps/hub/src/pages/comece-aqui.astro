@@ -1,0 +1,205 @@
+---
+import { ArrowRight16Regular } from '@fluentui/react-icons';
+import { Code } from 'astro:components';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { DOCS, HUB } from '../components/links';
+import PlatformSwitch from '../components/PlatformSwitch';
+import Layout from '../layouts/Layout.astro';
+import '../styles/page.css';
+import '../styles/start.css';
+
+/*
+ * Do zero ao primeiro componente, em React ou Flutter. Os trechos seguem os READMEs dos
+ * pacotes e o guia de migração dos tokens: o import é o giro-tokens.css (tokens novos,
+ * tema escuro e legados), não o tokens.css antigo.
+ */
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+interface Step {
+  title: string;
+  text: string;
+  code: string;
+  lang: 'bash' | 'tsx' | 'css' | 'js' | 'dart';
+}
+
+const REACT: Step[] = [
+  {
+    title: 'Instale os pacotes',
+    text: 'Os componentes e os tokens. Precisa do React 18 ou mais novo. Também funciona com npm e yarn.',
+    code: `pnpm add @giro-ds/react @giro-ds/tokens`,
+    lang: 'bash',
+  },
+  {
+    title: 'Carregue os estilos',
+    text: 'Uma vez, no arquivo de entrada da aplicação. O giro-tokens.css já traz a fonte Figtree e o tema escuro.',
+    code: `// main.tsx
+import '@giro-ds/tokens/build/css/giro-tokens.css';
+import '@giro-ds/react/dist/styles.css';`,
+    lang: 'tsx',
+  },
+  {
+    title: 'Use os componentes',
+    text: 'Importe do pacote só o que a tela usa.',
+    code: `import { Button, TextField } from '@giro-ds/react';
+
+export function Entrar() {
+  return (
+    <form className="entrar">
+      <TextField
+        label="E-mail"
+        type="email"
+        placeholder="nome@empresa.com.br"
+      />
+      <Button variant="filled" type="submit">Entrar</Button>
+    </form>
+  );
+}`,
+    lang: 'tsx',
+  },
+  {
+    title: 'Estilize com tokens semânticos',
+    text: 'No CSS do produto, use os tokens pelo papel, não pela cor. Assim a tela acompanha o tema escuro e a marca do produto.',
+    code: `.entrar {
+  display: grid;
+  gap: var(--space-gap-md);
+  padding: var(--space-container-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+}`,
+    lang: 'css',
+  },
+  {
+    title: 'Ative o tema escuro',
+    text: 'Marque o elemento html. Componentes e tokens semânticos trocam sozinhos.',
+    code: `document.documentElement.dataset.theme = 'dark';`,
+    lang: 'js',
+  },
+];
+
+const FLUTTER: Step[] = [
+  {
+    title: 'Instale o pacote',
+    text: 'Precisa do Flutter 3 e do Dart 3.',
+    code: `flutter pub add flutter_giro`,
+    lang: 'bash',
+  },
+  {
+    title: 'Aplique o tema',
+    text: 'O applyGiroTheme leva o visual do Giro aos widgets do Material 3: botões, checkbox, chip, switch, campos e diálogos. O pacote já exporta o material.dart.',
+    code: `import 'package:flutter_giro/flutter_giro.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      theme: applyGiroTheme(ThemeData.light()),
+      home: const Entrar(),
+    ),
+  );
+}`,
+    lang: 'dart',
+  },
+  {
+    title: 'Use os componentes',
+    text: 'Use o componente do Giro quando ele existir (GiroButton, GiroSelect, GiroDialog) e o widget do Material 3 nos demais casos.',
+    code: `GiroButton(
+  text: 'Entrar',
+  variant: GiroButtonVariant.filled,
+  onPressed: () {},
+)`,
+    lang: 'dart',
+  },
+];
+
+const PLATFORMS = [
+  { id: 'react', steps: REACT },
+  { id: 'flutter', steps: FLUTTER },
+];
+
+const NEXT = [
+  { title: 'Fundamentos', text: 'Tokens de cor, tipografia, espaço, forma e movimento.', href: '/fundamentos' },
+  { title: 'Componentes React', text: 'Exemplos, propriedades e estados no Storybook.', href: DOCS.components },
+  { title: 'Widgets Flutter', text: 'Os widgets do Giro no Widgetbook.', href: '/widgetbook/' },
+  { title: 'Temas e marca', text: 'Tema escuro e a marca de cada produto.', href: '/fundamentos/temas' },
+  { title: 'Giro MCP', text: 'O Giro dentro do assistente de código.', href: DOCS.mcp },
+  { title: 'Changelog', text: 'O que mudou em cada versão dos pacotes.', href: HUB.changelog },
+];
+---
+
+<Layout
+  title="Comece aqui — Giro Design System"
+  description="Instale o Giro em React ou Flutter e use o primeiro componente."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb current="Comece aqui" />
+      <h1 class="doc-title">Comece aqui</h1>
+      <p class="doc-text">
+        Escolha a plataforma e siga os passos: instalar, carregar os estilos e usar o primeiro componente.
+      </p>
+    </header>
+
+    <div class="start-platform" role="group" aria-labelledby="plataforma">
+      <span class="start-platform__label" id="plataforma">Plataforma</span>
+      <PlatformSwitch client:load />
+    </div>
+
+    {PLATFORMS.map((platform) => (
+      <div class="start-panel" data-start-platform={platform.id} hidden={platform.id !== 'react'}>
+        <ol class="start-steps">
+          {platform.steps.map((step) => (
+            <li class="sstep">
+              <div class="sstep__text">
+                <h2 class="sstep__title">{step.title}</h2>
+                <p class="sstep__desc">{step.text}</p>
+              </div>
+              <div class="scode">
+                <Code code={step.code} lang={step.lang} themes={CODE_THEMES} defaultColor={false} />
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        {platform.id === 'react' ? (
+          <p class="start-note">
+            <strong>Já usa o tokens.css?</strong> Troque o import pelo giro-tokens.css: nada quebra, porque ele inclui os
+            tokens antigos. Depois troque as variáveis com o <a class="start-link" href={DOCS.migration}>guia de migração</a>.
+          </p>
+        ) : (
+          <p class="start-note">
+            <strong>No Flutter, o tema escuro e a marca do produto ainda não estão disponíveis.</strong> O pacote ainda usa
+            os tokens da estrutura anterior.
+          </p>
+        )}
+      </div>
+    ))}
+
+    <!-- Abre direto na plataforma da URL, sem piscar a do padrão antes do React carregar. -->
+    <script is:inline>
+      (() => {
+        const platform = new URLSearchParams(window.location.search).get('plataforma');
+        if (!platform || !document.querySelector(`[data-start-platform="${CSS.escape(platform)}"]`)) return;
+        document.querySelectorAll('[data-start-platform]').forEach((panel) => {
+          panel.hidden = panel.dataset.startPlatform !== platform;
+        });
+      })();
+    </script>
+
+    <section class="start-next" aria-labelledby="proximos-passos">
+      <h2 class="start-heading" id="proximos-passos">Próximos passos</h2>
+      <ul class="start-next__list">
+        {NEXT.map((item) => (
+          <li>
+            <a class="snext" href={item.href}>
+              <span class="snext__text">
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+              </span>
+              <ArrowRight16Regular class="snext__icon" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Layout>

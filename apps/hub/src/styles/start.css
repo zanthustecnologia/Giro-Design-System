@@ -1,0 +1,235 @@
+/*
+ * Comece aqui: passos numerados numa linha de 1px (texto à esquerda, código à direita)
+ * e os próximos passos em cartões tonais. A cor da marca aparece só no hover.
+ */
+
+.start-link {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-xs);
+  transition: color 0.15s ease;
+}
+
+.start-link:hover {
+  color: var(--color-text-brand);
+}
+
+.start-link:focus-visible,
+.snext:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+.start-heading {
+  margin-bottom: var(--space-stack-md);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+/* ===== PLATAFORMA ===== */
+.start-platform {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-md);
+  padding-bottom: var(--space-stack-lg);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.start-platform__label {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* ===== PASSOS ===== */
+.start-steps {
+  counter-reset: sstep;
+  list-style: none;
+}
+
+.sstep {
+  --marker: 28px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-gap-md) var(--space-container-lg);
+  padding: var(--space-container-md) 0 var(--space-container-md) calc(var(--marker) + var(--space-gap-md));
+  counter-increment: sstep;
+}
+
+.sstep::before {
+  content: counter(sstep);
+  position: absolute;
+  top: var(--space-container-md);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border: var(--border-width-default) solid var(--color-text-primary);
+  border-radius: var(--radius-full);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-primary);
+}
+
+/* A linha liga um número ao próximo; os passos não têm divisor. */
+.sstep:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-container-md) + var(--marker) + var(--space-stack-xs));
+  bottom: calc(var(--space-stack-xs) - var(--space-container-md));
+  left: calc(var(--marker) / 2);
+  border-left: var(--border-width-default) solid var(--color-border-default);
+}
+
+.sstep__text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+  padding-top: 3px;
+}
+
+.sstep__title {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.sstep__desc {
+  max-width: 440px;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.scode {
+  min-width: 0;
+}
+
+.scode pre {
+  padding: var(--space-container-sm) var(--space-container-md);
+  overflow-x: auto;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken) !important;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  /* Trechos curtos: quebram a linha em vez de rolar (no celular, principalmente). */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.scode :is(.astro-code, .astro-code span) {
+  color: var(--shiki-light);
+}
+
+[data-theme='dark'] .scode :is(.astro-code, .astro-code span) {
+  color: var(--shiki-dark);
+}
+
+.start-note {
+  max-width: 720px;
+  margin-top: var(--space-stack-md);
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border-left: var(--border-width-medium) solid var(--color-border-strong);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.start-note strong {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+/* ===== PRÓXIMOS PASSOS ===== */
+.start-next {
+  margin-top: var(--space-container-xl);
+}
+
+.start-next__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+  list-style: none;
+}
+
+.snext {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  height: 100%;
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.snext__text {
+  display: grid;
+  gap: 2px;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+}
+
+.snext__text strong {
+  font-weight: var(--font-weight-label-strong);
+}
+
+.snext__text span {
+  color: var(--color-text-secondary);
+}
+
+.snext__icon {
+  flex-shrink: 0;
+  color: var(--color-icon-secondary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.snext:hover {
+  border-color: var(--color-border-brand);
+}
+
+.snext:hover .snext__icon {
+  color: var(--color-icon-brand);
+  transform: translateX(2px);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 960px) {
+  .sstep {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .start-next__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sstep {
+    --marker: 24px;
+  }
+
+  .start-next__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-link,
+  .snext,
+  .snext__icon {
+    transition: none;
+  }
+}

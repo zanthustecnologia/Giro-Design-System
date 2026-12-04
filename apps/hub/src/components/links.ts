@@ -4,7 +4,6 @@ const SB = '/storybook/?path=/docs/';
 
 /** Páginas da documentação no Storybook (IDs gerados pelo título de cada MDX). */
 export const DOCS = {
-  start: `${SB}comece-aqui--docs`,
   migration: `${SB}foundation-guia-de-migra%C3%A7%C3%A3o--docs`,
   mcp: `${SB}giro-mcp--docs`,
   contribute: `${SB}contribua--docs`,
@@ -13,6 +12,7 @@ export const DOCS = {
 
 /** Páginas que já estão no Hub. */
 export const HUB = {
+  start: '/comece-aqui',
   changelog: '/changelog',
   generations: '/geracoes',
 };
