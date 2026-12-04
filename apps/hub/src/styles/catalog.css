@@ -1,0 +1,275 @@
+/*
+ * Catálogo de componentes (/componentes): cards com prévia em desenho de linha, linhas
+ * de 1px e superfícies planas. Disponibilidade binária por plataforma: marcador cheio
+ * (disponível) ou contorno (ainda não), sem depender de cor.
+ */
+
+/* ===== BARRA: busca, plataforma e contagem ===== */
+.catbar {
+  display: grid;
+  gap: var(--space-stack-sm);
+  margin-bottom: var(--space-stack-lg);
+}
+
+.catfilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-md);
+}
+
+.catfilter > :first-child {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.catbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  margin: 0;
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+}
+
+.catlegend {
+  display: inline-flex;
+  gap: var(--space-gap-md);
+}
+
+.catempty {
+  padding: var(--space-inset-lg) 0;
+  color: var(--color-text-secondary);
+}
+
+/* ===== DISPONIBILIDADE ===== */
+.cavail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.cavail::before {
+  content: '';
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border: var(--border-width-medium) solid var(--color-icon-primary);
+  border-radius: var(--radius-round);
+  background: var(--color-icon-primary);
+}
+
+.cavail--no {
+  color: var(--color-text-secondary);
+}
+
+.cavail--no::before {
+  border-color: var(--color-icon-secondary);
+  background: transparent;
+}
+
+/* ===== CARDS ===== */
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ccard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  transition: border-color 0.15s ease;
+}
+
+/* Hover sutil, igual aos cards da home: só a borda fica mais forte. */
+.ccard:hover {
+  border-color: var(--color-border-strong);
+}
+
+.ccard[hidden] {
+  display: none;
+}
+
+.ccard__preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  background: var(--color-surface-default);
+}
+
+.ccard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  padding: var(--space-inset-md);
+}
+
+.ccard__title {
+  margin: 0;
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.ccard__text {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.ccard__platforms {
+  display: flex;
+  gap: var(--space-gap-lg);
+  margin: 0;
+  padding: var(--space-inset-sm) 0 0;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  list-style: none;
+}
+
+.ccard__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-md);
+  margin: 0;
+  font-size: var(--font-size-label-md);
+}
+
+/*
+ * ===== PRÉVIA: desenho de linha =====
+ * Mesma linguagem dos grafismos da home (home.css .art): traço de 1px, monocromático;
+ * só o .accent fica com a cor da marca, e só no hover do card.
+ */
+.cart {
+  width: 72%;
+  height: auto;
+  max-height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cart * {
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 0.25s ease,
+    stroke 0.25s ease;
+}
+
+.cart .soft {
+  stroke: var(--color-border-default);
+}
+
+.cart .dashed {
+  stroke-dasharray: 3 3;
+}
+
+.cart .solid {
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+
+.cart .dot {
+  fill: var(--color-border-default);
+  stroke: none;
+}
+
+/* Traço sobre o cheio (texto do botão, marca do checkbox). */
+.cart .on {
+  stroke: var(--color-surface-default);
+  stroke-width: 1.5;
+}
+
+.cart .fill {
+  fill: var(--color-surface-default);
+}
+
+/* Recorte em volta do ponto do Badge, na cor do fundo da prévia. */
+.cart .cut {
+  fill: var(--color-surface-default);
+  stroke: none;
+}
+
+.ccard:hover .cart .accent {
+  stroke: var(--color-interactive-primary-default);
+}
+
+.ccard:hover .cart .solid.accent {
+  fill: var(--color-interactive-primary-default);
+  stroke: none;
+}
+
+/* ===== SEÇÕES DE APOIO ===== */
+.catsection {
+  margin-top: var(--space-container-xl);
+}
+
+.catsection__text {
+  max-width: 760px;
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.catsection code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--color-text-primary);
+}
+
+.cflutter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-sm);
+  margin: var(--space-stack-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cflutter li {
+  padding: var(--space-inset-xs) var(--space-inset-sm);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-label-md);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 640px) {
+  .catfilter > :first-child {
+    max-width: none;
+  }
+
+  /* No celular, a prévia fica mais baixa para a lista não ficar longa demais. */
+  .ccard__preview {
+    aspect-ratio: 2 / 1;
+  }
+
+  .cart {
+    width: 56%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccard,
+  .cart * {
+    transition: none;
+  }
+}

@@ -41,6 +41,7 @@ ${foundations.join('\n')}
 
 ## Componentes
 
+${link('Catálogo de componentes', HUB.components, 'nome oficial e situação de cada componente no React e no Flutter')}
 ${link('Componentes React (Storybook)', DOCS.components, 'props, estados e exemplos de cada componente')}
 ${link('Componentes Flutter (Widgetbook)', '/widgetbook/')}
 ${components.map((component) => link(`Tokens de ${component.label}`, component.href)).join('\n')}

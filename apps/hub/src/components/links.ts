@@ -11,6 +11,7 @@ export const DOCS = {
 /** Páginas que já estão no Hub. */
 export const HUB = {
   start: '/comece-aqui',
+  components: '/componentes',
   contribute: '/contribua',
   ai: '/ia',
   changelog: '/changelog',
