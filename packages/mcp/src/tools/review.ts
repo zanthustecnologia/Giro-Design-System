@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'fs';
 import { resolve, extname, basename } from 'path';
 import type { ToolResult } from '../types.js';
 import { COMPONENTS, COMPONENT_NAMES } from '../data/react/components.js';
-import { TOKENS } from '../data/react/tokens.js';
+import { auditCss } from '../lib/css-audit.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
 import type { PropDeprecation } from '../data/migration.js';
 
@@ -109,67 +109,14 @@ export async function handleReviewUsage({
 }
 
 export async function handleReviewCss({ code }: { code: string }): Promise<ToolResult> {
-  const issues: string[] = [];
-
-  const valueToToken = new Map<string, string>();
-  for (const token of TOKENS) {
-    valueToToken.set(token.value.toLowerCase(), token.name);
-  }
-
-  const patterns: Array<{ regex: RegExp; label: string }> = [
-    { regex: /#([0-9a-fA-F]{3,8})\b/g, label: 'color' },
-    { regex: /:\s*(rgb|rgba|hsl|hsla)\([^)]+\)/g, label: 'color' },
-    { regex: /:\s*(\d+(?:\.\d+)?px)\b/g, label: 'px value' },
-    { regex: /:\s*(\d+(?:\.\d+)?rem)\b/g, label: 'rem value' },
-  ];
-
-  for (const { regex, label } of patterns) {
-    const matches = [...code.matchAll(regex)];
-    for (const match of matches) {
-      const raw = match[0].replace(/:\s*/, '').trim();
-      const normalized = raw.toLowerCase();
-
-      const exactToken = valueToToken.get(normalized);
-      if (exactToken) {
-        issues.push(`🔄 \`${raw}\` → use \`var(${exactToken})\``);
-        continue;
-      }
-
-      if (label === 'color') {
-        const colorTokens = TOKENS.filter((t) => t.category.startsWith('color')).slice(0, 3);
-        const suggestions = colorTokens.map((t) => `\`var(${t.name})\``).join(', ');
-        issues.push(
-          `⚠️ Hardcoded ${label} \`${raw}\` — no exact token match. Nearest color tokens: ${suggestions}`,
-        );
-      } else if (label === 'px value' || label === 'rem value') {
-        const px = parseFloat(raw);
-        const spacingTokens = TOKENS.filter(
-          (t) => t.category === 'spacing' && Math.abs(parseFloat(t.value) - px) <= 4,
-        );
-        const radiusTokens = TOKENS.filter(
-          (t) =>
-            t.category === 'border-radius' && Math.abs(parseFloat(t.value) - px) <= 4,
-        );
-        const candidates = [...spacingTokens, ...radiusTokens].map(
-          (t) => `\`var(${t.name})\` (${t.value})`,
-        );
-        if (candidates.length) {
-          issues.push(`⚠️ Hardcoded \`${raw}\` — consider: ${candidates.join(', ')}`);
-        } else {
-          issues.push(
-            `⚠️ Hardcoded \`${raw}\` — no close spacing/radius token found. Check \`--spacing-*\` and \`--border-radius-*\``,
-          );
-        }
-      }
-    }
-  }
+  const issues = auditCss(code);
 
   if (issues.length === 0) {
     return {
       content: [
         {
           type: 'text',
-          text: '✅ No hardcoded values found. Code is using tokens correctly.',
+          text: '✅ No hardcoded values, legacy or core tokens found.',
         },
       ],
     };
@@ -179,7 +126,7 @@ export async function handleReviewCss({ code }: { code: string }): Promise<ToolR
     content: [
       {
         type: 'text',
-        text: `# Giro DS CSS Audit\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nReplace hardcoded values with \`var(--token-name)\` to stay consistent with the design system.`,
+        text: `# Giro DS CSS Audit\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nUse semantic tokens, picked by role: \`var(--color-text-primary)\`, \`var(--space-inset-md)\`. They follow the dark theme and the product brand.`,
       },
     ],
   };
@@ -231,42 +178,6 @@ function applyAutoFixes(
   }
 
   return { fixed, appliedFixes };
-}
-
-/** Collect CSS issues from source code (reuses the same detection logic as review-giro-css). */
-function collectCssIssues(code: string): string[] {
-  const issues: string[] = [];
-  const valueToToken = new Map<string, string>();
-  for (const token of TOKENS) valueToToken.set(token.value.toLowerCase(), token.name);
-
-  const hexMatches = [...code.matchAll(/#([0-9a-fA-F]{3,8})\b/g)];
-  for (const match of hexMatches) {
-    const raw = match[0];
-    const token = valueToToken.get(raw.toLowerCase());
-    if (token) {
-      issues.push(`🔄 \`${raw}\` tem token exato: \`var(${token})\``);
-    } else {
-      const nearby = TOKENS.filter((t) => t.category.startsWith('color')).slice(0, 2);
-      issues.push(`⚠️ Cor hardcoded \`${raw}\` sem token exato. Verifique: ${nearby.map((t) => `\`var(${t.name})\``).join(', ')}`);
-    }
-  }
-
-  const pxMatches = [...code.matchAll(/:\s*(\d+(?:\.\d+)?px)\b/g)];
-  for (const match of pxMatches) {
-    const raw = match[1];
-    const token = valueToToken.get(raw.toLowerCase());
-    if (token) {
-      issues.push(`🔄 \`${raw}\` tem token exato: \`var(${token})\``);
-    } else {
-      const px = parseFloat(raw);
-      const nearby = TOKENS.filter(
-        (t) => (t.category === 'spacing' || t.category === 'border-radius') && Math.abs(parseFloat(t.value) - px) <= 4,
-      ).slice(0, 2);
-      if (nearby.length) issues.push(`⚠️ Valor hardcoded \`${raw}\`. Próximos tokens: ${nearby.map((t) => `\`var(${t.name})\` (${t.value})`).join(', ')}`);
-    }
-  }
-
-  return issues;
 }
 
 export async function handleReviewFile({
@@ -327,7 +238,7 @@ export async function handleReviewFile({
   }
 
   // 3. Detect CSS issues (on original — values haven't been auto-fixed)
-  const cssIssues = collectCssIssues(originalCode);
+  const cssIssues = auditCss(originalCode);
 
   // ── Build response ──────────────────────────────────────────────────────────
   const remainingIssues = usageIssues.length + cssIssues.length;
@@ -350,7 +261,7 @@ export async function handleReviewFile({
 
   const cssSection =
     cssIssues.length > 0
-      ? `\n\n## Valores hardcoded\n\n${cssIssues.join('\n')}`
+      ? `\n\n## CSS e tokens\n\n${cssIssues.join('\n')}`
       : '';
 
   const noIssues =

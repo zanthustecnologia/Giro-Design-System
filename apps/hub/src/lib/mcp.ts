@@ -46,7 +46,7 @@ const GROUPS: { title: string; tools: Record<string, string> }[] = [
     title: 'Tokens',
     tools: {
       'resolve-giro-token': 'Sugere o token para uma intenção, como "cor de erro".',
-      'list-giro-tokens': 'Lista os tokens, com filtro por categoria ou nome.',
+      'list-giro-tokens': 'Lista os tokens semânticos, com filtro por categoria ou nome.',
     },
   },
   {
@@ -60,7 +60,7 @@ const GROUPS: { title: string; tools: Record<string, string> }[] = [
     title: 'Revisar',
     tools: {
       'review-giro-usage': 'Confere um trecho JSX/TSX: props inválidas, obrigatórias ausentes e padrões antigos.',
-      'review-giro-css': 'Aponta valores fixos no CSS e sugere o token equivalente.',
+      'review-giro-css': 'Aponta valores fixos e tokens antigos no CSS e sugere o token do papel.',
       'review-giro-file': 'Revisa um arquivo inteiro e devolve a versão corrigida.',
     },
   },

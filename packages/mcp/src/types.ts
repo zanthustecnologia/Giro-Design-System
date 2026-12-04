@@ -19,7 +19,10 @@ export interface ComponentMetadata {
 
 export interface DesignToken {
   name: string;
+  /** Valor final no tema claro. */
   value: string;
+  /** Referência ao token core, como no CSS (ex.: var(--color-neutral-900)). */
+  ref?: string;
   category: string;
 }
 

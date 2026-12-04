@@ -118,16 +118,24 @@ ${componentSummaries}
 
 ## Design Tokens
 
-Always use CSS variables instead of hardcoded values.
+Use semantic tokens as CSS variables, never hardcoded hex/px values. They follow the dark theme and the product brand.
 ${tokenSummary}
 
-Usage: \`style={{ color: 'var(--color-brand-primary-default)' }}\` or className with token variables.
+Usage: \`color: var(--color-text-primary); background: var(--color-surface-default); padding: var(--space-inset-md);\`
+
+Pick the token by role, not by value:
+- background → \`--color-background-*\` (page), \`--color-surface-*\` (components and panels) or \`--color-interactive-*\` (clickable actions)
+- text → \`--color-text-*\`; icon → \`--color-icon-*\`; border → \`--color-border-*\`; focus outline → \`--color-focus-ring-default\` with \`--border-width-focus\`
+- padding → \`--space-inset-*\` (component) or \`--space-container-*\` (card, modal, section); gap → \`--space-gap-*\`; margin between stacked blocks → \`--space-stack-*\`
+- border radius → \`--radius-*\`; border width → \`--border-width-*\`; font → \`--font-*\` of the same role
 
 ## Rules
-- Import from \`@giro-ds/react\`: \`import { Button, TextField } from '@giro-ds/react'\`
-- Import tokens from \`@giro-ds/tokens\`
+- Load the styles once, in the app entry: \`import '@giro-ds/tokens/build/css/giro-tokens.css'\` and \`import '@giro-ds/react/dist/styles.css'\`
+- Import components from \`@giro-ds/react\`: \`import { Button, TextField } from '@giro-ds/react'\`
 - Never use props marked as DEPRECATED
-- Prefer token variables over hardcoded hex/px values
+- Never use core tokens (\`--color-neutral-900\`, \`--color-brand-primary-500\`, \`--spacing-16\`) or legacy tokens (\`--color-brand-primary-default\`, \`--color-neutral-low-default\`, \`--border-radius-8\`) in product CSS
+- Never override semantic or component tokens. The only allowed override is the product brand contract, in \`:root\`
+- Dark theme: \`document.documentElement.dataset.theme = 'dark'\`
 `;
 
   return { content: [{ type: 'text', text: prompt }] };

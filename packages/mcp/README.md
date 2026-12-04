@@ -9,11 +9,12 @@ Model Context Protocol (MCP) server for Giro Design System — enables AI tools 
 | `list-giro-components` | Lists all public `@giro-ds/react` component names |
 | `get-giro-component-metadata` | Returns props, types, defaults and descriptions for a component |
 | `get-giro-component-examples` | Returns React usage examples for components |
-| `list-giro-tokens` | Lists all design tokens from `@giro-ds/tokens` with filtering support |
+| `list-giro-tokens` | Lists the semantic design tokens from `@giro-ds/tokens` with filtering support |
 | `giro-migration-guide` | Returns the breaking changes and migration guide between major versions |
 | `find-giro-component` | Semantic search for components by description in PT-BR or EN |
 | `review-giro-usage` | Analyzes a JSX/TSX snippet for invalid props, missing required props and outdated patterns |
-| `review-giro-css` | Audits CSS/SCSS or inline `style={{}}` for hardcoded values that should be tokens |
+| `review-giro-css` | Audits CSS/SCSS or inline `style={{}}` for hardcoded values, legacy tokens and core tokens, suggesting the semantic token for the role |
+| `review-giro-file` | Reviews a whole file (props, deprecated APIs and CSS) and returns a corrected version |
 | `resolve-giro-token` | Returns the most suitable tokens for a design intent (e.g. `"error color"`, `"large spacing"`) |
 | `generate-giro-component` | Generates a ready-to-use JSX/TSX snippet from a description in PT-BR or EN |
 | `get-giro-system-prompt` | Returns a system prompt that makes any AI aware of Giro DS |
@@ -178,7 +179,7 @@ pnpm --filter @giro-ds/mcp build
 
 ### Generate token data
 
-Token data is auto-generated from the `@giro-ds/tokens` CSS build output:
+Token data is auto-generated from the `@giro-ds/tokens` CSS build output: the semantic tokens (`semantic.css`), with their references to the core tokens resolved to the final light theme value. Core and legacy token names are kept only so the CSS review can flag them.
 
 ```bash
 pnpm --filter @giro-ds/tokens build
