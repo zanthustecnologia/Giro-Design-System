@@ -1,0 +1,58 @@
+// Aviso de página que mudou para o Giro Hub. Só tokens semânticos.
+.notice {
+  display: grid;
+  gap: var(--space-stack-sm);
+  max-width: 620px;
+  margin: var(--space-stack-lg) 0;
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.title {
+  margin: 0 !important;
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.text {
+  margin: 0 !important;
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-gap-xs);
+  min-height: var(--size-component-lg);
+  padding: 0 var(--space-inset-md);
+  border-radius: var(--radius-md);
+  background: var(--color-interactive-primary-default);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-on-brand) !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--color-interactive-primary-hover);
+  }
+
+  &:active {
+    background: var(--color-interactive-primary-pressed);
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

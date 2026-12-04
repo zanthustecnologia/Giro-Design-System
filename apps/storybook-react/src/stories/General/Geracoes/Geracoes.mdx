@@ -1,32 +1,11 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { Footer } from '../../../internal-components/mdx/Footer/Footer';
-import { TokenPage, DocTable } from '../../../internal-components/tokens/TokenDocs';
-import { Generations } from '../../../internal-components/generations/Generations';
+import { HubNotice } from '../../../internal-components/mdx/HubNotice/HubNotice';
 
 <Meta title="Gerações" />
 
-<TokenPage>
-
 # Gerações
 
-O Giro nomeia os seus grandes ciclos de evolução em homenagem a profissionais relevantes para a história do design. Cada geração representa uma evolução conceitual, técnica e arquitetural do sistema, independente do número de versão dos pacotes.
-
-<DocTable
-  columns={['Dimensão', 'O que identifica']}
-  rows={[
-    ['Geracional', 'Grandes ciclos de evolução do Design System, nomeados por personalidades da história do design.'],
-    ['Pacotes (SemVer)', 'O estado de cada pacote, com as suas alterações e impactos de compatibilidade, pelo Changesets.'],
-  ]}
-/>
-
-Os pacotes não precisam compartilhar a mesma versão numérica para pertencer a uma geração. A troca de geração acontece no lançamento oficial, documentado com as versões dos pacotes que inauguram o novo ciclo.
-
-<Generations />
-
-## Da Bauhaus a Ulm
-
-A sucessão entre Moholy-Nagy e Aicher estabelece uma continuidade histórica: da experimentação tecnológica da Bauhaus à maturidade metodológica da Escola de Ulm. Na primeira geração, o Giro investigou e construiu os seus fundamentos; na segunda, organiza esses fundamentos num sistema capaz de gerar soluções diferentes sem perder a coerência do conjunto.
-
-</TokenPage>
+<HubNotice path="/geracoes" page="Gerações" />
 
 <Footer />
