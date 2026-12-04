@@ -1,0 +1,200 @@
+---
+import { Code } from 'astro:components';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { DOCS } from '../components/links';
+import Layout from '../layouts/Layout.astro';
+import { mcpVersion, toolCount, toolGroups } from '../lib/mcp';
+import '../styles/page.css';
+import '../styles/start.css';
+import '../styles/contribute.css';
+import '../styles/ai.css';
+
+/*
+ * Giro e IA: como usar o Giro com assistentes de código. Hoje: o Giro MCP, as instruções
+ * para assistentes e a revisão do que a IA gera. A página cresce com o tema; o MCP é uma
+ * parte dela.
+ */
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+const NPX = `{
+  "servers": {
+    "giro-ds": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@giro-ds/mcp"]
+    }
+  }
+}`;
+
+const CURSOR = `{
+  "mcpServers": {
+    "giro-ds": {
+      "command": "npx",
+      "args": ["-y", "@giro-ds/mcp"]
+    }
+  }
+}`;
+
+const CLIENTS: { title: string; text: string; code: string; lang: 'bash' | 'json' }[] = [
+  {
+    title: 'VS Code com Copilot',
+    text: 'Instale o pacote no projeto: ele cria o .vscode/mcp.json sozinho. Recarregue o VS Code e ative o servidor no painel MCP do chat, no modo Agent.',
+    code: `npm install -D @giro-ds/mcp`,
+    lang: 'bash',
+  },
+  {
+    title: 'VS Code sem instalar',
+    text: 'Crie o .vscode/mcp.json à mão. O npx baixa o servidor na primeira vez.',
+    code: NPX,
+    lang: 'json',
+  },
+  {
+    title: 'Claude Code',
+    text: 'Um comando no terminal, na pasta do projeto. No Windows, o npx precisa passar pelo cmd.',
+    code: `claude mcp add giro-ds -- npx -y @giro-ds/mcp
+
+# Windows
+claude mcp add giro-ds -- cmd /c npx -y @giro-ds/mcp`,
+    lang: 'bash',
+  },
+  {
+    title: 'Cursor',
+    text: 'Em ~/.cursor/mcp.json. O Claude Desktop usa o mesmo formato, no claude_desktop_config.json.',
+    code: CURSOR,
+    lang: 'json',
+  },
+];
+
+const PROMPTS = [
+  'Qual componente uso para uma notificação de sucesso?',
+  'Quais são as props do Drawer?',
+  'Crie um formulário de login com TextField e Button.',
+  'Revise este componente: estou usando o Select do jeito certo?',
+  'Este CSS tem valores fixos que deveriam ser tokens?',
+  'Quais props do Dialog foram descontinuadas?',
+];
+
+const MIGRATE = `Migre o CSS de src/ para os tokens semânticos do Giro.
+Siga a seção "Instruções para assistentes de IA" de
+node_modules/@giro-ds/tokens/MIGRATION.md.`;
+
+const REVIEW = [
+  'Confira as props no Storybook. Uma prop que não está lá não existe, mesmo que o código compile.',
+  'Peça ao assistente para rodar o review-giro-usage e o review-giro-css no que ele gerou.',
+  'Teste a tela nos temas claro e escuro. O que continuar claro no escuro usa valor fixo ou token antigo.',
+];
+---
+
+<Layout
+  title="Giro e IA — Giro Design System"
+  description="Como usar o Giro com assistentes de código: o Giro MCP, as instruções para assistentes e a revisão do que a IA gera."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb current="Giro e IA" />
+      <h1 class="doc-title">Giro e IA</h1>
+      <p class="doc-text">
+        Sem contexto, um assistente de código inventa props, variantes e cores. Com o Giro conectado, ele consulta os
+        componentes, as props e os tokens reais antes de escrever.
+      </p>
+    </header>
+
+    <ul class="aipillars" aria-label="O que o assistente ganha">
+      <li class="aipillar">
+        <strong>Componentes que existem</strong>
+        <span>Busca o componente certo pela descrição, em vez de recriar um botão ou um modal.</span>
+      </li>
+      <li class="aipillar">
+        <strong>Props e valores reais</strong>
+        <span>Lê as props, os tipos e os exemplos direto do código do @giro-ds/react.</span>
+      </li>
+      <li class="aipillar">
+        <strong>Revisão no mesmo lugar</strong>
+        <span>Confere o código gerado e aponta props inválidas e valores fixos.</span>
+      </li>
+    </ul>
+
+    <section class="csection" aria-labelledby="giro-mcp">
+      <h2 class="start-heading" id="giro-mcp">Giro MCP</h2>
+      <p class="aitext">
+        O <a class="start-link" href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer"
+          >Model Context Protocol</a
+        > é o padrão aberto que liga assistentes a fontes de dados. O <code>@giro-ds/mcp</code>
+        {mcpVersion && <span class="aitext__version">({mcpVersion})</span>} é o servidor do Giro: funciona com qualquer
+        cliente compatível.
+      </p>
+
+      <h3 class="aisub">Conecte</h3>
+      <div class="aiclients">
+        {CLIENTS.map((client) => (
+          <div class="aiclient">
+            <div class="aiclient__text">
+              <h4 class="aiclient__title">{client.title}</h4>
+              <p class="aiclient__desc">{client.text}</p>
+            </div>
+            <div class="scode">
+              <Code code={client.code} lang={client.lang} themes={CODE_THEMES} defaultColor={false} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="aisub">Pergunte em linguagem natural</h3>
+      <p class="aitext">O assistente escolhe a ferramenta. Quanto mais contexto na pergunta, melhor o resultado.</p>
+      <ul class="aiprompts">
+        {PROMPTS.map((prompt) => <li>{prompt}</li>)}
+      </ul>
+
+      <h3 class="aisub">As {toolCount} ferramentas</h3>
+      <div class="aitools">
+        {toolGroups.map((group) => (
+          <section class="aitools__group" aria-label={group.title}>
+            <p class="aitools__title">{group.title}</p>
+            <dl class="cmap">
+              {group.tools.map((tool) => (
+                <div class="cmap__row">
+                  <dt>{tool.name}</dt>
+                  <dd>{tool.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
+
+      <p class="start-note">
+        <strong>Hoje o MCP cobre o React e os tokens da estrutura anterior.</strong> Ele ainda não conhece os tokens
+        semânticos nem os componentes do Flutter. Para tokens, siga os <a class="start-link" href="/fundamentos">Fundamentos</a>
+        e o guia de migração.
+      </p>
+    </section>
+
+    <section class="csection" aria-labelledby="instrucoes">
+      <h2 class="start-heading" id="instrucoes">Instruções para assistentes</h2>
+      <p class="aitext">
+        Partes da documentação já vêm escritas para IA. O guia de migração dos tokens tem uma seção só para assistentes,
+        e ela vai junto no pacote <code>@giro-ds/tokens</code>. Aponte o assistente para o arquivo:
+      </p>
+      <div class="scode aiprompt-code">
+        <Code code={MIGRATE} lang="text" themes={CODE_THEMES} defaultColor={false} />
+      </div>
+      <p class="aitext">
+        Para um assistente sem MCP, como um chat, peça o <code>get-giro-system-prompt</code> a um cliente com o MCP e cole o
+        resultado nas instruções do chat. O <a class="start-link" href={DOCS.migration}>guia de migração</a> completo está no
+        Storybook.
+      </p>
+    </section>
+
+    <section class="csection" aria-labelledby="revise">
+      <h2 class="start-heading" id="revise">Revise o que a IA gera</h2>
+      <p class="aitext">O assistente acelera, mas a revisão continua sendo de quem desenvolve.</p>
+      <ul class="creview">
+        {REVIEW.map((item) => <li>{item}</li>)}
+        <li>
+          Passe pelo <a class="start-link" href="/fundamentos/acessibilidade#checklist">checklist de acessibilidade</a>:
+          teclado, foco visível, nome acessível e contraste não vêm garantidos no código gerado.
+        </li>
+      </ul>
+    </section>
+  </main>
+</Layout>

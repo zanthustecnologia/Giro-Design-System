@@ -1,0 +1,181 @@
+/*
+ * Giro e IA. Reaproveita os passos e o código de start.css e a lista de termos e a
+ * revisão de contribute.css. Aqui: os três ganhos, os clientes do MCP, os exemplos de
+ * pergunta e as ferramentas por tarefa.
+ */
+
+.aitext {
+  max-width: 720px;
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.aitext + .aitext,
+.scode + .aitext {
+  margin-top: var(--space-stack-md);
+}
+
+.aitext code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.aitext code {
+  font-size: 0.9em;
+  color: var(--color-text-primary);
+}
+
+.aitext__version {
+  color: var(--color-text-secondary);
+}
+
+.aisub {
+  margin-top: var(--space-container-md);
+  margin-bottom: var(--space-stack-sm);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+/* ===== O QUE O ASSISTENTE GANHA ===== */
+.aipillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+  list-style: none;
+}
+
+.aipillar {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+  padding: var(--space-container-md);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.aipillar + .aipillar {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.aipillar strong {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+/* ===== CLIENTES ===== */
+.aiclients {
+  display: grid;
+}
+
+.aiclient {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-gap-md) var(--space-container-lg);
+  padding: var(--space-container-sm) 0;
+}
+
+.aiclient + .aiclient {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.aiclient__text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+}
+
+.aiclient__title {
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.aiclient__desc {
+  max-width: 440px;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ===== PERGUNTAS ===== */
+.aiprompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xs);
+  margin-top: var(--space-stack-md);
+  list-style: none;
+}
+
+.aiprompts li {
+  padding: var(--space-inset-xs) var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+/* ===== FERRAMENTAS ===== */
+.aitools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+}
+
+.aitools__group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+}
+
+.aitools__title {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.aitools .cmap__row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+
+.aiprompt-code {
+  max-width: 720px;
+  margin-top: var(--space-stack-md);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 960px) {
+  .aiclient,
+  .aitools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .aipillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aipillar + .aipillar {
+    border-left: 0;
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
+  }
+
+  .aiprompts li {
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (max-width: 640px) {
+  .aitools .cmap__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
