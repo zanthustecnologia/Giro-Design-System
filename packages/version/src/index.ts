@@ -25,7 +25,7 @@ export interface Generation {
     school: string;
     about: string;
   };
-  /** Conceito central, ex.: `Sistematização`. */
+  /** Conceito central, ex.: `Método`. */
   concept: string;
   principles: string[];
   /** Síntese conceitual. */

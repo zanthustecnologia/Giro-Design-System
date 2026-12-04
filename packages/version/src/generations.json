@@ -7,13 +7,22 @@
       "name": "László Moholy-Nagy",
       "years": "1895–1946",
       "school": "Bauhaus",
-      "about": "Figura importante da Bauhaus, cuja atuação integrou design, arte, ciência, tecnologia e experimentação."
+      "about": "Artista e designer húngaro, professor da Bauhaus entre 1923 e 1928, onde conduziu o curso preliminar e a oficina de metal. Integrou design, arte, ciência e tecnologia, e experimentou com fotografia, tipografia, luz e movimento, tratando a técnica como matéria-prima do projeto. Em 1937, fundou em Chicago a New Bauhaus, que levou a pedagogia da escola para os Estados Unidos."
     },
     "concept": "Experimentação",
     "principles": ["Investigar", "Descobrir", "Construir"],
     "synthesis": "Construir os fundamentos é estabelecer as possibilidades do futuro.",
-    "summary": "Estabelecimento das fundações do Giro, construção da sua linguagem visual e desenvolvimento da sua estrutura inicial.",
-    "highlights": [],
+    "summary": "Estabelecimento das fundações do Giro, construção da sua linguagem visual e desenvolvimento da sua estrutura inicial: a experimentação da Bauhaus aplicada a um design system em formação.",
+    "highlights": [
+      "Construção da linguagem visual do Giro",
+      "Primeira arquitetura de design tokens",
+      "Biblioteca de componentes React",
+      "Primeiros componentes Flutter",
+      "Utilitários de layout, grid e espaçamento",
+      "Documentação viva no Storybook e no Widgetbook",
+      "Giro MCP: o sistema ao alcance dos assistentes de código",
+      "Versionamento e changelog de cada pacote"
+    ],
     "startedAt": "2026-04-01",
     "endedAt": null,
     "inauguralVersions": {
@@ -31,13 +40,13 @@
     "honoree": {
       "name": "Otl Aicher",
       "years": "1922–1991",
-      "school": "Escola Superior de Design de Ulm",
+      "school": "Escola Superior da Forma de Ulm",
       "about": "Designer alemão e cofundador da Escola de Ulm, reconhecido pelos sistemas de comunicação visual da Lufthansa e dos Jogos Olímpicos de Munique de 1972. Projetava com regras, estruturas modulares, sistemas cromáticos, tipografia e princípios compositivos capazes de produzir soluções diferentes sem perder a coerência do conjunto."
     },
-    "concept": "Sistematização",
+    "concept": "Método",
     "principles": ["Organizar", "Integrar", "Expandir"],
     "synthesis": "Uma linguagem comum. Infinitas possibilidades de construção.",
-    "summary": "Reestruturação da arquitetura de design tokens e maturidade metodológica do sistema: da experimentação tecnológica da Bauhaus à sistematização da Escola de Ulm.",
+    "summary": "Reestruturação da arquitetura de design tokens e maturidade do sistema: da experimentação tecnológica da Bauhaus ao método da Escola de Ulm.",
     "highlights": [
       "Reestruturação da arquitetura de tokens",
       "Independência dos pacotes",

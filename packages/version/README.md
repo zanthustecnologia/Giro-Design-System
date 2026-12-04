@@ -28,9 +28,9 @@ Quando for útil, a versão de um pacote vem ao lado: `Giro · Aicher · react 1
 | Geração | Homenagem | Conceito | Princípios | Síntese |
 | --- | --- | --- | --- | --- |
 | **Moholy-Nagy** | László Moholy-Nagy (Bauhaus) | Experimentação | Investigar, descobrir e construir | Construir os fundamentos é estabelecer as possibilidades do futuro. |
-| **Aicher** | Otl Aicher (Escola de Ulm) | Sistematização | Organizar, integrar e expandir | Uma linguagem comum. Infinitas possibilidades de construção. |
+| **Aicher** | Otl Aicher (Escola de Ulm) | Método | Organizar, integrar e expandir | Uma linguagem comum. Infinitas possibilidades de construção. |
 
-A sucessão entre Moholy-Nagy e Aicher estabelece uma continuidade histórica: da experimentação tecnológica da Bauhaus à maturidade metodológica da Escola de Ulm.
+A sucessão entre Moholy-Nagy e Aicher estabelece uma continuidade histórica: da experimentação tecnológica da Bauhaus ao método da Escola de Ulm.
 
 Os dados completos (homenageado, resumo, destaques, datas e versões inaugurais) ficam em [`src/generations.json`](src/generations.json), lido pelo pacote, pelo Storybook (página **Gerações**) e pelo Hub.
 
