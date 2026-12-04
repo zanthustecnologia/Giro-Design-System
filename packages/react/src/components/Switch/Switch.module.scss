@@ -32,7 +32,7 @@
 		box-shadow: none;
 	}
 	&[data-state="checked"]:hover {
-		background-color: var(--switch-background-checked-hover, var(--color-brand-primary-medium));
+		background-color: var(--switch-background-checked-hover, #3032D6);
 		outline: none;
 		box-shadow: none;
 	}

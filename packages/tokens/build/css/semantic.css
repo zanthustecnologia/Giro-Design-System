@@ -37,11 +37,11 @@
   --color-icon-on-inverse-success: var(--color-feedback-success-300);
   --color-icon-on-inverse-alert: var(--color-feedback-alert-300);
   --color-interactive-primary-default: var(--color-brand-primary-500);
-  --color-interactive-primary-hover: var(--color-brand-primary-300);
+  --color-interactive-primary-hover: var(--color-brand-primary-600);
   --color-interactive-primary-pressed: var(--color-brand-primary-700);
   --color-interactive-primary-disabled: var(--color-neutral-300);
   --color-interactive-secondary-default: var(--color-brand-secondary-500);
-  --color-interactive-secondary-hover: var(--color-brand-secondary-300);
+  --color-interactive-secondary-hover: var(--color-brand-secondary-600);
   --color-interactive-secondary-pressed: var(--color-brand-secondary-700);
   --color-interactive-secondary-disabled: var(--color-neutral-300);
   --color-interactive-alert-default: var(--color-feedback-alert-500);
