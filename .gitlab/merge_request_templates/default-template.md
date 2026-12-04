@@ -43,6 +43,8 @@
 - [ ] Código segue os padrões do projeto (linter, prettier)
 - [ ] Tipos TypeScript estão corretos
 - [ ] Não há console.logs ou debuggers esquecidos
+- [ ] Tokens semânticos no lugar de valores fixos
+- [ ] [Checklist de acessibilidade](https://giro.design/fundamentos/acessibilidade#checklist) conferido
 ### Testes
 
 - [ ] Testes unitários foram adicionados/atualizados
