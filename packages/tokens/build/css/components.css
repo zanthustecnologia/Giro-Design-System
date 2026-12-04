@@ -141,6 +141,7 @@
   --checkbox-label-font-family: var(--font-family-body);
   --checkbox-label-font-size: var(--font-size-body-md);
   --checkbox-label-font-weight: var(--font-weight-body);
+  --checkbox-label-line-height: var(--font-line-height-body-md);
   --checkbox-label-color-default: var(--color-text-primary);
   --checkbox-label-color-disabled: var(--color-text-disabled);
   --chips-background-default: var(--color-surface-sunken);

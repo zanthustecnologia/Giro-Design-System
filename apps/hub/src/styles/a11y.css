@@ -977,23 +977,10 @@
   list-style: none;
 }
 
-/*
- * Checkbox do Giro com rótulo de várias linhas: a área de 40px não encolhe e fica
- * alinhada com a primeira linha; o rótulo ganha entrelinha de texto corrido.
- */
-.checklist__items li > div {
-  align-items: flex-start;
-}
-
-.checklist__items li > div > div:first-child {
-  flex-shrink: 0;
-  margin-top: -9px;
-  margin-bottom: -9px;
-}
-
-.checklist__items label {
-  font-size: var(--font-size-body-sm);
-  line-height: 1.6;
+/* Checklist: rótulo do Checkbox no tamanho de texto pequeno, pelos tokens do componente. */
+.checklist__items {
+  --checkbox-label-font-size: var(--font-size-body-sm);
+  --checkbox-label-line-height: var(--font-line-height-body-sm);
 }
 
 /* ===== RESPONSIVO ===== */

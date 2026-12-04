@@ -25,6 +25,7 @@
       "fontFamily": { "value": "{font.family.body}",  "type": "fontFamily" },
       "fontSize":   { "value": "{font.size.body.md}", "type": "fontSize" },
       "fontWeight": { "value": "{font.weight.body}",  "type": "fontWeight" },
+      "lineHeight": { "value": "{font.lineHeight.body.md}", "type": "lineHeight" },
       "color": {
         "default":  { "value": "{color.text.primary}",  "type": "color" },
         "disabled": { "value": "{color.text.disabled}", "type": "color" }
