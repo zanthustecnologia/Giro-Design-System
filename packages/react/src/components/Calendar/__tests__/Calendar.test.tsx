@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { vi, describe, it, expect, beforeEach } from "vitest";
@@ -438,5 +438,138 @@ describe("Calendar — Modo Range", () => {
     await user.click(screen.getByTestId("range-start-button"));
 
     expect(onClear).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Calendar — Teclado na seleção de mês/ano", () => {
+  // Data fixa para que o ano/mês ativos sejam previsíveis
+  const renderCalendar = () => render(<Calendar currentDate={new Date(2026, 2, 1)} />);
+
+  const openYearsWithKeyboard = async (user: ReturnType<typeof userEvent.setup>) => {
+    const yearBtn = screen.getByRole("button", { pressed: false });
+    yearBtn.focus();
+    await user.keyboard("{Enter}");
+    return yearBtn;
+  };
+
+  it("ao abrir a grade de anos, foca o ano exibido", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+
+    expect(screen.getByRole("dialog", { name: "Selecione o ano" })).toBeDefined();
+    expect(document.activeElement?.textContent).toBe("2026");
+  });
+
+  it("só a célula ativa entra na ordem de Tab (roving tabindex)", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+
+    const yearCells = screen
+      .getAllByRole("button")
+      .filter((btn) => btn.classList.contains("gridCell"));
+    const tabbable = yearCells.filter((btn) => btn.tabIndex === 0);
+    expect(tabbable).toHaveLength(1);
+    expect(tabbable[0].textContent).toBe("2026");
+  });
+
+  it("setas movem o foco entre os anos (4 colunas)", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+
+    await user.keyboard("{ArrowRight}");
+    expect(document.activeElement?.textContent).toBe("2027");
+    await user.keyboard("{ArrowDown}");
+    expect(document.activeElement?.textContent).toBe("2031");
+    await user.keyboard("{ArrowLeft}");
+    expect(document.activeElement?.textContent).toBe("2030");
+    await user.keyboard("{ArrowUp}");
+    expect(document.activeElement?.textContent).toBe("2026");
+  });
+
+  it("Home e End vão para o primeiro e o último ano da página", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+
+    await user.keyboard("{Home}");
+    expect(document.activeElement?.textContent).toBe("2017");
+    await user.keyboard("{End}");
+    expect(document.activeElement?.textContent).toBe("2036");
+  });
+
+  it("PageDown/PageUp trocam a página de anos mantendo a posição do foco", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+
+    await user.keyboard("{PageDown}");
+    expect(document.activeElement?.textContent).toBe("2046");
+    await user.keyboard("{PageUp}");
+    expect(document.activeElement?.textContent).toBe("2026");
+  });
+
+  it("Enter em um ano abre a grade de meses com o mês ativo focado", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+    await user.keyboard("{ArrowRight}{Enter}");
+
+    expect(screen.getByRole("dialog", { name: "Selecione o mês" })).toBeDefined();
+    expect(document.activeElement?.classList.contains("gridCellActive")).toBe(true);
+  });
+
+  it("Enter em um mês volta para os dias e tira o inert da grade de dias", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+    await user.keyboard("{Enter}"); // ano → meses
+    await user.keyboard("{Enter}"); // mês → dias
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByTestId("day-picker").parentElement?.hasAttribute("inert")).toBe(false);
+  });
+
+  it("deixa os dias inertes enquanto a grade de mês/ano está aberta", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+
+    expect(screen.getByTestId("day-picker").parentElement?.hasAttribute("inert")).toBe(true);
+  });
+
+  it("Escape fecha a grade e devolve o foco ao botão do ano", async () => {
+    const user = userEvent.setup();
+    renderCalendar();
+
+    await openYearsWithKeyboard(user);
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("button", { pressed: false }));
+  });
+
+  it("não move o foco quando a grade é aberta sem o foco estar no calendário", async () => {
+    renderCalendar();
+    const outside = document.createElement("button");
+    document.body.appendChild(outside);
+    outside.focus();
+
+    // Abre por clique programático sem levar o foco para dentro
+    fireEvent.click(screen.getByRole("button", { pressed: false }));
+
+    expect(screen.getByRole("dialog", { name: "Selecione o ano" })).toBeDefined();
+    expect(document.activeElement).toBe(outside);
+    outside.remove();
   });
 });

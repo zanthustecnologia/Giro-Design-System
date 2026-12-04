@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import React, { useState, useEffect, useRef, useCallback, useId, KeyboardEvent } from 'react';
 
 import Calendar from '../Calendar/Calendar';
+import { getCalendarDayFocusTarget, getNextTabbableAfter } from '../Calendar/calendarFocus';
 import Popover from '../Popover';
 import TextField from '../TextField';
 import styles from './DatePicker.module.scss';
@@ -44,10 +45,23 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [internalError, setInternalError] = useState<string>('');
   const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
-  const [currentDate, setCurrentDate] = useState<Date>(new Date());
+  // Mês exibido no calendário: abre no mês da data selecionada (ou no mês atual, se não houver)
+  const [currentDate, setCurrentDate] = useState<Date>(() => value ?? defaultValue ?? new Date());
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const calendarContainerRef = useRef<HTMLDivElement>(null);
+  // Evita que devolver o foco ao input (após fechar o calendário) o reabra pelo onFocus
+  const skipOpenOnFocusRef = useRef(false);
+  const focusDayFrameRef = useRef<number | null>(null);
 
   const currentSelectedDate = isControlled ? value : internalDate;
+
+  // Em modo controlado, acompanha mudanças externas do value (compara por timestamp para não
+  // resetar o mês navegado quando o pai recria o mesmo Date a cada render)
+  const controlledTime = value ? value.getTime() : null;
+  useEffect(() => {
+    if (controlledTime !== null) setCurrentDate(new Date(controlledTime));
+  }, [controlledTime]);
   const hasValidationError = error || !!internalError;
   const displayValue = isEditing ? tempInputValue : (currentSelectedDate ? formatDate(currentSelectedDate, locale) : '');
 
@@ -80,6 +94,36 @@ const DatePicker: React.FC<DatePickerProps> = ({
     };
   }, [isCalendarOpen]);
 
+  useEffect(() => () => {
+    if (focusDayFrameRef.current !== null) cancelAnimationFrame(focusDayFrameRef.current);
+  }, []);
+
+  const isFocusInsideCalendar = () =>
+    !!calendarContainerRef.current?.contains(document.activeElement);
+
+  const focusInput = () => {
+    const input = inputRef.current;
+    if (!input || document.activeElement === input) return;
+    skipOpenOnFocusRef.current = true;
+    input.focus();
+    // Se o foco não chegou (ex.: input desabilitado), não deixa a flag presa
+    skipOpenOnFocusRef.current = false;
+  };
+
+  // O calendário é renderizado num Portal e pode ainda não existir no DOM quando acabou de abrir;
+  // tenta por alguns frames até encontrar o dia que deve receber o foco.
+  const focusCalendarDay = (attempt = 0) => {
+    const day = getCalendarDayFocusTarget(calendarContainerRef.current);
+    if (day) {
+      day.focus();
+      focusDayFrameRef.current = null;
+      return;
+    }
+    if (attempt < 10) {
+      focusDayFrameRef.current = requestAnimationFrame(() => focusCalendarDay(attempt + 1));
+    }
+  };
+
   const handleDateChange = useCallback((newDate: Date | null) => {
     if (!isControlled) {
       setInternalDate(newDate);
@@ -100,6 +144,15 @@ const DatePicker: React.FC<DatePickerProps> = ({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { key } = event;
+
+    // ↓ ou Alt+↓: abre o calendário (se preciso) e leva o foco para o dia selecionado / hoje
+    if (key === 'ArrowDown') {
+      event.preventDefault();
+      if (!showCalendar) return;
+      if (!isCalendarOpen) setIsCalendarOpen(true);
+      focusCalendarDay();
+      return;
+    }
 
     if (key === 'Enter') {
       if (isCalendarOpen) {
@@ -163,13 +216,43 @@ const DatePicker: React.FC<DatePickerProps> = ({
   };
 
   const handleDaySelect = (newSelectedDate: Date) => {
+    const shouldRestoreFocus = isFocusInsideCalendar();
     setIsCalendarOpen(false);
     handleDateChange(newSelectedDate);
+    if (shouldRestoreFocus) focusInput();
   };
 
   const handleFocus = () => {
+    if (skipOpenOnFocusRef.current) {
+      skipOpenOnFocusRef.current = false;
+      return;
+    }
     if (!disabled && showCalendar) {
       setIsCalendarOpen(true);
+    }
+  };
+
+  // Dentro do calendário, as setas navegam pelos dias e o Tab sai dele, como no input:
+  // Tab fecha e segue para o próximo componente; Shift+Tab fecha e volta para o input.
+  // O destino é calculado à mão porque o calendário fica num Portal no fim do <body>.
+  const handleCalendarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+    event.preventDefault();
+    setIsCalendarOpen(false);
+    const next = event.shiftKey
+      ? null
+      : getNextTabbableAfter(inputRef.current, calendarContainerRef.current);
+    if (next) {
+      next.focus();
+    } else {
+      focusInput();
+    }
+  };
+
+  // Escape com o foco na grade de mês/ano fecha só a grade (tratado pelo Calendar), não o calendário
+  const handleEscapeKeyDown = (event: globalThis.KeyboardEvent) => {
+    if ((event.target as Element | null)?.closest?.('[data-calendar-overlay]')) {
+      event.preventDefault();
     }
   };
 
@@ -223,11 +306,16 @@ const DatePicker: React.FC<DatePickerProps> = ({
         <Popover
           open={showCalendar && isCalendarOpen}
           onOpenChange={(open) => {
-            if (showCalendar) setIsCalendarOpen(open);
+            if (!showCalendar) return;
+            // Fechou por Escape com o foco dentro do calendário: devolve o foco ao input
+            if (!open && isFocusInsideCalendar()) focusInput();
+            setIsCalendarOpen(open);
           }}
+          onEscapeKeyDown={handleEscapeKeyDown}
           asAnchor={true}
           trigger={
             <TextField
+              ref={inputRef}
               className={styles.textfieldContainer}
               type="text"
               inputMode="numeric"
@@ -259,11 +347,15 @@ const DatePicker: React.FC<DatePickerProps> = ({
               data-testid={testId}
               placeholder={locale === 'en-us' ? 'MM/DD/YYYY' : 'DD/MM/YYYY'}
               aria-label={fallbackAriaLabel}
+              aria-haspopup="dialog"
               aria-expanded={showCalendar && isCalendarOpen}
               aria-controls={calendarId}
             />       
           }
           content={
+            // Delegação do Tab para os botões do calendário; o container não recebe foco
+            // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+            <div ref={calendarContainerRef} onKeyDown={handleCalendarKeyDown}>
             <Calendar
               selected={currentSelectedDate}
               currentDate={currentDate}
@@ -279,7 +371,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 handleDateChange(null);
                 setCurrentDate(new Date());
               }}
-            /> 
+            />
+            </div>
           }
           side={calendarSide}
           align={calendarAlign}

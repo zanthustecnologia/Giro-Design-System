@@ -16,6 +16,7 @@ const Popover: React.FC<PopoverProps> = ({
   asAnchor = false,
   onOpenAutoFocus,
   onCloseAutoFocus,
+  onEscapeKeyDown,
   showArrow = false,
   className,
   ...rest
@@ -40,6 +41,7 @@ const Popover: React.FC<PopoverProps> = ({
           onOpenAutoFocus={asAnchor ? (e) => e.preventDefault() : onOpenAutoFocus}
           onCloseAutoFocus={asAnchor ? (e) => e.preventDefault() : onCloseAutoFocus}
           onInteractOutside={asAnchor ? (e) => e.preventDefault() : undefined}
+          onEscapeKeyDown={onEscapeKeyDown}
         >
           {content}
           {showArrow && <PopoverRadix.Arrow className={styles.Arrow} />}
