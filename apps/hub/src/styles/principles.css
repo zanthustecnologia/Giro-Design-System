@@ -1,61 +1,196 @@
 /*
- * Página /principios: um princípio por linha, separados por linhas de 1px (como a lista
- * do blog na home). Grafismo, nome e descrição; só tokens semânticos.
+ * Página /principios: um card por princípio, no mesmo formato das gerações (grafismo à
+ * esquerda; número, nome e conteúdo à direita). O texto oficial abre o card, alinhado com
+ * o nome; "Na prática" liga cada compromisso à página que o mostra, e a pergunta serve
+ * para revisar uma proposta.
+ * Superfícies planas, linhas de 1px e só tokens semânticos.
  */
+.doc-intro .doc-text + .doc-text {
+  margin-top: var(--space-stack-sm);
+}
+
 .principles {
+  display: grid;
+  gap: var(--space-gap-sm);
   list-style: none;
-  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 .principle {
   display: grid;
-  grid-template-columns: 96px minmax(0, 280px) minmax(0, 1fr);
-  /* Grafismo, nome e descrição alinhados pelo centro da linha. */
-  align-items: center;
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: var(--space-container-lg);
-  padding-block: var(--space-container-xl);
-  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  padding: var(--space-container-lg);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.principle__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-md);
 }
 
 .principle .glyph {
-  width: 96px;
-  height: 96px;
+  width: 120px;
+  height: 120px;
 }
 
-/* Fora de um card não há hover: o elemento principal fica na cor do texto. */
+/* Fora do hover o grafismo é monocromático; a marca aparece só com intenção. */
 .principle .glyph .accent {
   stroke: var(--color-text-primary);
 }
 
+.principle:hover .glyph .accent {
+  stroke: var(--color-interactive-primary-default);
+}
+
+.principle__index,
+.principle__label {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.principle__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-lg);
+  min-width: 0;
+}
+
+/* O número fica colado no nome, fora do respiro entre os blocos do card. */
+.principle__index + .principle__name {
+  margin-top: calc(var(--space-stack-lg) * -1 + var(--space-stack-xs));
+}
+
 .principle__name {
-  text-box: trim-both cap alphabetic;
-  font-size: var(--font-size-heading-sm);
+  font-size: clamp(1.75rem, 3vw, var(--font-size-heading-md));
   font-weight: var(--font-weight-heading);
   letter-spacing: var(--font-letter-spacing-heading);
-  line-height: 1.2;
+  line-height: 1.1;
   color: var(--color-text-primary);
 }
 
-.principle__text {
-  text-box: trim-both cap alphabetic;
-  max-width: 560px;
-  font-size: var(--font-size-body-lg);
-  line-height: 1.6;
-  color: var(--color-text-secondary);
+.principle__lead {
+  max-width: 640px;
+  margin-top: calc(var(--space-stack-sm) * -1);
+  font-size: var(--font-size-title-sm);
+  line-height: 1.5;
+  color: var(--color-text-primary);
   text-wrap: pretty;
 }
 
-@media (max-width: 760px) {
+.principle__practice {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+/* Um compromisso por linha, separados por 1px; o link fica alinhado à direita. */
+.practice {
+  list-style: none;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.practice__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-gap-lg);
+  padding-block: var(--space-stack-md);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.practice__text {
+  max-width: 600px;
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.practice__text code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.practice__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  font-size: var(--font-size-label-md);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.practice__link svg {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.practice__link:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.practice__link:hover svg {
+  transform: translateX(2px);
+}
+
+.practice__link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.principle__question {
+  display: grid;
+  gap: var(--space-stack-xs);
+}
+
+.principle__ask {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 860px) {
   .principle {
-    grid-template-columns: 64px minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-stack-md) var(--space-gap-md);
-    padding-block: var(--space-container-lg);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack-lg);
   }
 
   .principle .glyph {
-    width: 64px;
-    height: 64px;
-    grid-row: span 2;
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .principle {
+    padding: var(--space-container-md);
+  }
+
+  .practice__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice__link,
+  .practice__link svg {
+    transition: none;
+  }
+
+  .practice__link:hover svg {
+    transform: none;
   }
 }

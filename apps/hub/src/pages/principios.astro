@@ -1,31 +1,64 @@
 ---
+import { ArrowRight16Regular } from '@fluentui/react-icons';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Layout from '../layouts/Layout.astro';
 import PrincipleArt from '../components/PrincipleArt.astro';
-import { PRINCIPLES, PRINCIPLES_STATEMENT, PRINCIPLES_TITLE } from '../data/principles';
+import { PRINCIPLES, PRINCIPLES_STATEMENT, PRINCIPLES_TITLE, PRINCIPLES_USAGE } from '../data/principles';
 import '../styles/page.css';
 import '../styles/principles.css';
+
+// Trechos entre crases no texto da prática viram <code>.
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
 ---
 
 <Layout
   title="Princípios — Giro Design System"
-  description="Simplicidade, consistência, qualidade, empatia e evolução: os princípios que guiam o Giro."
+  description="Simplicidade, consistência, qualidade, empatia e evolução: os princípios que guiam o Giro e como eles aparecem no sistema."
 >
   <main class="doc">
     <header class="doc-intro">
       <Breadcrumb current="Princípios" />
       <h1 class="doc-title">{PRINCIPLES_TITLE}</h1>
       <p class="doc-text">{PRINCIPLES_STATEMENT}</p>
+      <p class="doc-text">{PRINCIPLES_USAGE}</p>
     </header>
 
-    <ul class="principles">
-      {PRINCIPLES.map((principle) => (
-        <li class="principle">
-          <PrincipleArt kind={principle.id} />
-          <h2 class="principle__name">{principle.name}</h2>
-          <p class="principle__text">{principle.description}</p>
+    <ol class="principles">
+      {PRINCIPLES.map((principle, index) => (
+        <li class="principle" id={principle.id} aria-labelledby={`nome-${principle.id}`}>
+          <div class="principle__aside">
+            <PrincipleArt kind={principle.id} />
+          </div>
+
+          <div class="principle__body">
+            <span class="principle__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h2 class="principle__name" id={`nome-${principle.id}`}>{principle.name}</h2>
+            <p class="principle__lead">{principle.description}</p>
+
+            <div class="principle__practice">
+              <h3 class="principle__label">Na prática</h3>
+              <ul class="practice">
+                {principle.practice.map((item) => (
+                  <li class="practice__row">
+                    <p class="practice__text">
+                      {parts(item.text).map(({ part, code }) => (code ? <code>{part}</code> : part))}
+                    </p>
+                    <a class="practice__link" href={item.href}>
+                      {item.label}
+                      <ArrowRight16Regular aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p class="principle__question">
+              <span class="principle__label">Na revisão, pergunte</span>
+              <span class="principle__ask">{principle.question}</span>
+            </p>
+          </div>
         </li>
       ))}
-    </ul>
+    </ol>
   </main>
 </Layout>
