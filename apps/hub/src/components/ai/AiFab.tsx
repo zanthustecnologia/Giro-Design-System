@@ -1,0 +1,573 @@
+import { Button, ToggleButton } from '@giro-ds/react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+import Persona, { type PersonaSignal } from './Persona';
+import Typed from './Typed';
+import { intentEntries, looksLikeCode, readAssistant, readContext, readTask, type AiIndexEntry } from '../../lib/ai-intent';
+import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned } from '../../lib/ai-pin';
+import { AI_FILES, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
+import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
+import { readMs, VOICE } from '../../lib/persona-voice';
+
+
+import type { CodeReview } from '../../lib/ai-review';
+
+/** O que o console está fazendo agora (o resto do vocabulário vem da interação). */
+type Work = 'rest' | 'working' | 'ready' | 'error';
+/** Reações curtas: somem sozinhas. */
+type Mood = 'listening' | 'found' | null;
+const MOOD_MS = { listening: 900, found: 1100 };
+
+/**
+ * A apresentação (as falas estão em lib/persona-voice.ts): na primeira vez que o console abre
+ * na sessão, ela cumprimenta, diz o que faz e termina no pedido, que fica. Nas outras vezes,
+ * vai direto ao pedido.
+ */
+const INTRO = VOICE.intro;
+const INTRO_KEY = 'giro-ai-intro';
+/** O aviso de Giro fixado desatualizado: uma vez por sessão. */
+const STALE_KEY = 'giro-ai-stale';
+
+export interface AiFabProps {
+  versions: { react: string; tokens: string };
+  /** A página aberta, quando ela tem versão em markdown. */
+  page?: { title: string; markdown: string };
+}
+
+const MODES: { value: AiMode; label: string; hint: string }[] = [
+  { value: 'link', label: 'Link', hint: 'ChatGPT, Claude e Gemini' },
+  { value: 'text', label: 'Texto', hint: 'Copilot, Adapta e IAs sem web' },
+];
+
+/** Estimativa: cerca de 4 caracteres por token. */
+const tokensOf = (text: string) => {
+  const count = text.length / 4;
+  return count < 1000
+    ? `≈ ${Math.round(count / 10) * 10} tokens`
+    : `≈ ${(count / 1000).toFixed(1).replace('.', ',')} mil tokens`;
+};
+
+const CloseIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <path d="M6 6l12 12M18 6L6 18" />
+  </svg>
+);
+
+const ArrowIcon = ({ down = false }: { down?: boolean }) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {down ? <path d="M12 5v14M6 13l6 6 6-6" /> : <path d="M7 17 17 7M8 7h9v9" />}
+  </svg>
+);
+
+const PinIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 4h6l-1 6 3 3H7l3-3-1-6ZM12 13v7" />
+  </svg>
+);
+
+/** Duração da saída (a do --motion-duration-collapse), para desmontar depois da animação. */
+const CLOSE_MS = 180;
+
+/** Cache dos markdowns baixados (instruções e páginas do foco). */
+const cache = new Map<string, Promise<string>>();
+const load = (path: string) => {
+  const pending = cache.get(path) ?? fetch(path).then((response) => (response.ok ? response.text() : Promise.reject()));
+  cache.set(path, pending);
+  return pending;
+};
+
+/**
+ * Giro para IA. A funcionalidade é a personalidade: o núcleo de luz ouve enquanto a pessoa
+ * escreve, lê a tarefa e encontra no índice do Giro os componentes e as diretrizes que se
+ * aplicam, e leva esse foco no texto copiado (no modo Texto, com as páginas inteiras).
+ * O botão do canto se expande no console; não é modal: Esc ou um clique fora fecham.
+ */
+export default function AiFab({ versions, page }: AiFabProps) {
+  const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
+  const [hover, setHover] = useState(false);
+  const [mode, setMode] = useState<AiMode>('link');
+  const [task, setTask] = useState('');
+  const [state, setState] = useState<Work>('rest');
+  const [mood, setMood] = useState<Mood>(null);
+  const [thinking, setThinking] = useState(false);
+  const [message, setMessage] = useState('');
+  // O controle que a pessoa está olhando (mouse ou foco): ela explica para que serve.
+  const [explaining, setExplaining] = useState<string | null>(null);
+  const [intro, setIntro] = useState(INTRO.length - 1);
+  // Ela está digitando uma fala: a forma muda e pulsa a cada letra.
+  const [speaking, setSpeaking] = useState(false);
+  const introTimer = useRef<number | undefined>(undefined);
+  const [instructions, setInstructions] = useState('');
+  const [appendix, setAppendix] = useState<string[]>([]);
+  const [entries, setEntries] = useState<AiIndexEntry[]>([]);
+  // Tudo o que o @giro-ds/react exporta, para conferir os imports do código colado.
+  const [exported, setExported] = useState<string[]>([]);
+  const [mac, setMac] = useState(false);
+  // A IA da pessoa: a última citada numa tarefa ou escolhida em /ia/fixar (lib/ai-pin.ts).
+  const [remembered, setRemembered] = useState<string | null>(null);
+  const signal = useRef<PersonaSignal>({ impulse: 0 });
+  const moodTimer = useRef<number | undefined>(undefined);
+  const fab = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const found = useRef(new Set<string>());
+  const titleId = useId();
+  const open = phase === 'open';
+
+  const stir = (amount: number) => {
+    signal.current.impulse = Math.min(1, signal.current.impulse + amount);
+  };
+  /** Uma batida (sílaba da fala): sobe até `level` e cai sozinha, sem acumular. */
+  const pulse = (level: number) => {
+    signal.current.impulse = Math.max(signal.current.impulse, level);
+  };
+
+  /** Mouse ou foco num controle: ela conta para que ele serve; ao sair, volta à tarefa. */
+  const explains = (key: string) => ({
+    onMouseEnter: () => {
+      setExplaining(key);
+      stir(0.15);
+    },
+    onMouseLeave: () => setExplaining((currentKey) => (currentKey === key ? null : currentKey)),
+    onFocus: () => setExplaining(key),
+    onBlur: () => setExplaining((currentKey) => (currentKey === key ? null : currentKey)),
+  });
+
+  const react = (next: Exclude<Mood, null>) => {
+    setMood(next);
+    window.clearTimeout(moodTimer.current);
+    moodTimer.current = window.setTimeout(() => setMood(null), MOOD_MS[next]);
+  };
+
+  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
+  useEffect(() => {
+    try {
+      setRemembered(localStorage.getItem(PIN_STORAGE.assistant));
+    } catch {
+      /* sem armazenamento: sem memória */
+    }
+  }, []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      window.clearTimeout(moodTimer.current);
+      window.clearTimeout(introTimer.current);
+    },
+    [],
+  );
+
+  const close = useCallback(() => {
+    setPhase((current) => (current === 'open' ? 'closing' : current));
+    window.setTimeout(() => {
+      setPhase('closed');
+      setMessage('');
+      setExplaining(null);
+      setState('rest');
+      fab.current?.focus();
+    }, CLOSE_MS);
+  }, []);
+
+  // Ao abrir: foco no campo, o índice do Giro para ler a tarefa; Esc e clique fora fecham.
+  useEffect(() => {
+    if (!open) return;
+    field.current?.focus();
+    // A apresentação completa só na primeira vez da sessão.
+    if (!sessionStorage.getItem(INTRO_KEY)) {
+      sessionStorage.setItem(INTRO_KEY, '1');
+      setIntro(0);
+    } else setIntro(INTRO.length - 1);
+    setThinking(true);
+    load(AI_FILES.index)
+      .then((text) => {
+        const index = JSON.parse(text);
+        setEntries(intentEntries(index));
+        setExported(index.exports ?? []);
+      })
+      .catch(() => setEntries([]))
+      .finally(() => setThinking(false));
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && close();
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!panel.current?.contains(target) && !fab.current?.contains(target)) close();
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [open, close]);
+
+  // A página aberta, quando é uma diretriz, um padrão ou um estilo: vai junto com a tarefa.
+  const context = useMemo(() => readContext(page?.markdown, entries), [page, entries]);
+  // O que a tarefa pede e o Giro não tem; a diretriz que cobre o assunto, se houver, entra no foco.
+  // Código colado: ela confere em vez de ler a tarefa.
+  const isCode = useMemo(() => looksLikeCode(task), [task]);
+  // A leitura da tarefa (lib/ai-intent.ts): o foco e o que o Giro não tem.
+  const reading = useMemo(() => readTask(isCode ? '' : task, entries, context), [isCode, task, entries, context]);
+  const gaps = reading.gaps;
+  const [review, setReview] = useState<CodeReview | null>(null);
+  useEffect(() => {
+    if (!isCode) {
+      setReview(null);
+      return;
+    }
+    let alive = true;
+    // A conferência traz as props e os tokens: só carrega quando aparece código.
+    setThinking(true);
+    import('../../lib/ai-review')
+      .then(({ reviewCode }) => alive && setReview(reviewCode(task, exported)))
+      .catch(() => alive && setReview(null))
+      .finally(() => alive && setThinking(false));
+    return () => {
+      alive = false;
+    };
+  }, [isCode, task, exported]);
+  // O que a tarefa pede, encontrado no índice. Cada achado novo acende o núcleo.
+  const focus: AiFocus[] = useMemo(() => {
+    if (isCode) {
+      return entries
+        .filter((entry) => entry.kind === 'component' && review?.components.includes(entry.title))
+        .map((entry) => ({ title: entry.title, markdown: entry.markdown }));
+    }
+    return reading.focus;
+  }, [isCode, review, entries, reading]);
+  const missing = gaps.map((gap) => gap.label);
+
+  // A tarefa cita a IA: o modo segue a IA e ela diz por quê. Só na troca, para a pessoa
+  // poder voltar o modo à mão.
+  const [notice, setNotice] = useState('');
+  const noticeTimer = useRef<number | undefined>(undefined);
+  const assistant = isCode ? undefined : readAssistant(task);
+  const told = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (assistant?.name === told.current) return;
+    told.current = assistant?.name;
+    if (assistant) {
+      const id = pinGuideFor(assistant.name).id;
+      setRemembered(id);
+      try {
+        localStorage.setItem(PIN_STORAGE.assistant, id);
+      } catch {
+        /* sem armazenamento: só nesta visita */
+      }
+    }
+    if (!assistant || assistant.mode === mode) return;
+    setMode(assistant.mode);
+    stir(0.4);
+    const line = VOICE.assistant(assistant.name, assistant.mode);
+    setNotice(line);
+    window.clearTimeout(noticeTimer.current);
+    // O tempo de digitar a frase e de ler.
+    noticeTimer.current = window.setTimeout(() => setNotice(''), readMs(line) + 2500);
+  }, [assistant, mode]);
+  useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
+  // Ao abrir: se o Giro fixado na IA da pessoa ficou para trás, ela avisa (uma vez por sessão).
+  useEffect(() => {
+    if (!open) return;
+    const pinned = readPinned();
+    if (!pinned || pinned.react === versions.react || sessionStorage.getItem(STALE_KEY)) return;
+    sessionStorage.setItem(STALE_KEY, '1');
+    const line = VOICE.stale(pinGuide(pinned.guide)?.where ?? 'na sua IA', pinned.react, versions.react);
+    setNotice(line);
+    window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(''), readMs(line) + 4000);
+  }, [open, versions.react]);
+  // O guia para fixar o Giro: o da IA citada na tarefa ou o da lembrada.
+  const pin = assistant ? pinGuideFor(assistant.name) : pinGuide(remembered);
+  useEffect(() => {
+    const keys = new Set(focus.map((item) => item.markdown));
+    if ([...keys].some((key) => !found.current.has(key))) {
+      stir(0.6);
+      react('found');
+    }
+    found.current = keys;
+  }, [focus]);
+
+  // No modo Texto, as instruções e as páginas do foco vão inteiras: baixa antes, para o
+  // tamanho mostrado ser o do texto copiado.
+  useEffect(() => {
+    if (mode !== 'text') return;
+    let alive = true;
+    setThinking(true);
+    Promise.all([load(AI_FILES.instructions), ...focus.map((item) => load(item.markdown))])
+      .then(([text, ...pages]) => {
+        if (!alive) return;
+        setInstructions(text);
+        setAppendix(pages);
+      })
+      .catch(() => alive && setAppendix([]))
+      .finally(() => alive && setThinking(false));
+    return () => {
+      alive = false;
+    };
+  }, [mode, focus]);
+
+  const copy = async (text: () => Promise<string>, done: string) => {
+    setState('working');
+    setMessage('');
+    try {
+      await navigator.clipboard.writeText(await text());
+      setState('ready');
+      setMessage(done);
+    } catch {
+      setState('error');
+      setMessage(VOICE.blocked);
+    }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setState('rest');
+      setMessage('');
+    }, 2600);
+  };
+
+  // No código colado, a tarefa é corrigir o que a conferência achou.
+  const promptTask = isCode ? reviewTask(task, review?.lines ?? []) : task;
+  const buildPrompt = async () => {
+    if (mode === 'link') return aiPrompt({ task: promptTask, mode, focus, missing });
+    const [text, ...pages] = await Promise.all([load(AI_FILES.instructions), ...focus.map((item) => load(item.markdown))]);
+    return aiPrompt({ task: promptTask, mode, focus, missing, instructions: text, appendix: pages });
+  };
+
+  const copyPrompt = () => copy(buildPrompt, VOICE.ready);
+  const copyPage = () => page && copy(() => load(page.markdown), VOICE.readyPage(page.title));
+
+  const prompt = aiPrompt({ task: promptTask, mode, focus, missing, instructions, appendix });
+  const current = MODES.find((entry) => entry.value === mode) ?? MODES[0];
+  const size = mode === 'text' && !instructions ? '…' : tokensOf(prompt);
+  // O trabalho manda; depois "encontrou", a fala dela, a escuta, a busca e a atenção.
+  const persona: PersonaState =
+    state !== 'rest'
+      ? state
+      : mood === 'found'
+        ? 'found'
+        : speaking && open
+          ? 'speaking'
+          : (mood ?? (thinking && open ? 'thinking' : open || hover ? 'attention' : 'rest'));
+
+  // O que ela diz de cada controle.
+  const explanations: Record<string, string> = {
+    mode:
+      mode === 'link'
+        ? VOICE.explain.link
+        : VOICE.explain.text,
+    copy: task.trim()
+      ? VOICE.explain.copy
+      : VOICE.explain.copyEmpty,
+    page: page ? VOICE.explain.page(page.title) : '',
+    everything: VOICE.explain.everything,
+    instructions: VOICE.explain.instructions,
+    tokens: VOICE.explain.tokens,
+    pin: VOICE.explain.pin(pin?.where ?? 'na sua IA'),
+    ...Object.fromEntries(focus.map((item) => [`focus:${item.title}`, VOICE.explain.focus(item.title)])),
+  };
+
+  // Numa diretriz, o pedido final da apresentação diz onde a pessoa está.
+  const ask = intro === INTRO.length - 1 && context ? VOICE.here(context.title) : INTRO[intro];
+  // O que ela encontrou; antes, o que o Giro não tem.
+  const reviewed = () => {
+    if (!review) return VOICE.reviewing;
+    const total = Object.values(review.counts).reduce((sum, count) => sum + count, 0);
+    return review.components.length || total ? VOICE.reviewed(review.counts) : VOICE.noGiro;
+  };
+  const answer = isCode
+    ? reviewed()
+    : [
+        missing.length ? VOICE.missing(missing) : '',
+        focus.length ? VOICE.found(focus.map((item) => item.title)) : missing.length ? '' : VOICE.whole,
+      ]
+        .filter(Boolean)
+        .join(' ');
+
+  // A voz da personalidade: o que ela faz, o que cada controle faz e o próximo passo.
+  const voice = message
+    ? message
+    : state === 'working'
+      ? VOICE.working
+      : explaining && explanations[explaining]
+        ? explanations[explaining]
+        : notice
+          ? notice
+          : !task.trim()
+            ? ask
+            : answer;
+
+  // Na apresentação, cada frase digitada espera a leitura e dá lugar à próxima.
+  useEffect(() => {
+    setSpeaking(true);
+    return () => window.clearTimeout(introTimer.current);
+  }, [voice]);
+  const spoken = () => {
+    setSpeaking(false);
+    if (voice !== ask || intro >= INTRO.length - 1) return;
+    window.clearTimeout(introTimer.current);
+    introTimer.current = window.setTimeout(() => setIntro((index) => Math.min(index + 1, INTRO.length - 1)), readMs(voice));
+  };
+
+  return (
+    <>
+      <button
+        ref={fab}
+        type="button"
+        className="aifab"
+        data-hidden={phase !== 'closed' || undefined}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => setPhase('open')}
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+        onFocus={() => setHover(true)}
+        onBlur={() => setHover(false)}
+      >
+        <Persona state={persona} size={28} signal={phase === 'closed' ? signal : undefined} />
+        <span className="aifab__label">Usar com IA</span>
+      </button>
+
+      {phase !== 'closed' && (
+        <div
+          ref={panel}
+          className="aiconsole"
+          data-phase={phase}
+          data-state={state}
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby={titleId}
+        >
+          {/* A moldura fica parada; o conteúdo rola por dentro. */}
+          <div className="aiconsole__scroll">
+            {/* A personalidade e a voz dela. */}
+            <header className="aiconsole__head">
+              <div className="aiconsole__core">
+                <Persona state={persona} size={48} signal={signal} />
+              </div>
+              <div className="aiconsole__speech">
+                {/* O nome é o título do console para o leitor de tela; na vista, quem fala é ela. */}
+                <h2 className="sr-only" id={titleId}>
+                  Giro para IA
+                </h2>
+                <p
+                  className="aiconsole__say"
+                  id={`${titleId}-voice`}
+                  role="status"
+                  aria-live="polite"
+                  data-tone={state === 'ready' ? 'success' : state === 'error' ? 'error' : undefined}
+                >
+                  <Typed text={voice} onDone={spoken} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
+                </p>
+              </div>
+              <Button variant="text" size="sm" iconOnly icon={<CloseIcon />} ariaLabel="Fechar" onClick={close} />
+            </header>
+
+            <div className="aiconsole__body">
+              <div className="aiconsole__composer">
+                <textarea
+                  ref={field}
+                  className="aiconsole__input"
+                  aria-label="O que você vai criar"
+                  aria-describedby={`${titleId}-voice`}
+                  placeholder="Descreva o que você vai criar…"
+                  rows={3}
+                  value={task}
+                  onChange={(event) => {
+                    setTask(event.target.value);
+                    setIntro(INTRO.length - 1);
+                    stir(PERSONA_MOTION.impulse.key);
+                    if (mood !== 'found') react('listening');
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+                      event.preventDefault();
+                      copyPrompt();
+                    }
+                  }}
+                />
+                {focus.length > 0 && (
+                  <ul className="aiconsole__focus" aria-label="Foco da tarefa">
+                    {focus.map((item) => (
+                      <li key={item.markdown}>
+                        <a href={item.markdown} target="_blank" rel="noopener noreferrer" {...explains(`focus:${item.title}`)}>
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="aiconsole__bar">
+                  <span className="aiconsole__explain" {...explains('mode')}>
+                    <ToggleButton
+                    mode="combined"
+                    selectionType="single"
+                    requireSelection
+                    size="sm"
+                    value={mode}
+                    onValueChange={(value: string) => {
+                      setMode(value as AiMode);
+                      stir(0.4);
+                    }}
+                    items={MODES.map((entry) => ({ value: entry.value, label: entry.label }))}
+                    />
+                  </span>
+                  <span className="aiconsole__explain" {...explains('copy')}>
+                    <Button size="sm" loading={state === 'working'} onClick={copyPrompt}>
+                      {state === 'ready' ? 'Copiado' : 'Copiar'}
+                    </Button>
+                  </span>
+                </div>
+              </div>
+
+              <p className="aiconsole__meta">
+                <span>{current.hint}</span>
+                <span className="aiconsole__size">
+                  {size}
+                  <kbd>{mac ? '⌘' : 'Ctrl'}</kbd>
+                  <kbd>↵</kbd>
+                </span>
+              </p>
+
+              <div className="aiconsole__extras">
+                <p className="aiconsole__label">Leve também</p>
+                <div className="aiconsole__chips">
+                  {page && (
+                    <button type="button" className="aiconsole__chip" onClick={copyPage} {...explains('page')}>
+                      Esta página <span>{page.title}</span>
+                    </button>
+                  )}
+                  <a className="aiconsole__chip" href={pinHref(pin)} {...explains('pin')}>
+                    <PinIcon /> Fixar {pin?.where ?? 'na sua IA'}
+                  </a>
+                  <a className="aiconsole__chip aiconsole__chip--file" href={AI_FILES.everything} download {...explains('everything')}>
+                    <ArrowIcon down /> giro-completo.md
+                  </a>
+                  <a
+                    className="aiconsole__chip aiconsole__chip--file"
+                    href={AI_FILES.instructions}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...explains('instructions')}
+                  >
+                    <ArrowIcon /> instrucoes.md
+                  </a>
+                  <a
+                    className="aiconsole__chip aiconsole__chip--file"
+                    href={AI_FILES.tokens}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...explains('tokens')}
+                  >
+                    <ArrowIcon /> tokens.md
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* As versões que a IA recebe. */}
+            <footer className="aiconsole__foot">
+              @giro-ds/react {versions.react} · @giro-ds/tokens {versions.tokens}
+            </footer>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

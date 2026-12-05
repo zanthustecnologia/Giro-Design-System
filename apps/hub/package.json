@@ -11,6 +11,7 @@
     "build:widgetbook": "cd ../widgetbook-flutter && flutter build web --base-href /widgetbook/ --release",
     "preview": "astro preview",
     "lint": "eslint .",
+    "eval:ai": "tsx scripts/ai-eval.ts",
     "new-post": "node scripts/new-post.mjs"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "astro": "^6.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tinacms": "^3.7.5"
+    "tinacms": "^3.7.5",
+    "ultrahtml": "1.7.0"
   }
 }

@@ -1,0 +1,91 @@
+/**
+ * O texto que o painel "Giro para IA" copia. Fica separado de lib/ai.ts para o painel
+ * (que roda no navegador) não carregar os componentes e os tokens: só os endereços e o
+ * pedido. lib/ai.ts reexporta daqui.
+ */
+
+/** Endereço público do Hub. Os links do markdown saem absolutos: a IA lê fora do site. */
+export const SITE = 'https://giro.zanthusonline.com.br';
+
+export const AI_FILES = {
+  instructions: '/ai/instrucoes.md',
+  tokens: '/ai/tokens.md',
+  everything: '/ai/giro-completo.md',
+  index: '/ai/index.json',
+};
+
+/** Como a pessoa leva o Giro para a IA. */
+export type AiMode = 'link' | 'text';
+
+/** Uma página do Giro que se aplica à tarefa (componente ou diretriz), com o markdown dela. */
+export interface AiFocus {
+  title: string;
+  /** Caminho do markdown no Hub (`/ai/componentes/text-field.md`). */
+  markdown: string;
+}
+
+/**
+ * O pedido colado na IA. No modo link, a IA abre as instruções e começa pelas páginas do
+ * foco; se não conseguir abrir um link, diz isso em vez de supor. No modo texto, vão junto
+ * as instruções (`instructions`) e as páginas do foco inteiras (`appendix`), para a IA que
+ * não abre links ter as props de cada componente da tarefa. `missing` é o que a tarefa pede e
+ * o Giro não tem: a IA é avisada para não inventar e perguntar.
+ */
+export function aiPrompt({
+  task,
+  mode,
+  instructions = '',
+  focus = [],
+  appendix = [],
+  missing = [],
+}: {
+  task: string;
+  mode: AiMode;
+  instructions?: string;
+  focus?: AiFocus[];
+  appendix?: string[];
+  missing?: string[];
+}) {
+  const goal = task.trim() ? `Tarefa: ${task.trim()}` : 'Aguarde a minha tarefa.';
+  const start = focus.length
+    ? ['', 'Para esta tarefa, comece por estas páginas:', ...focus.map((page) => `- ${page.title}: ${SITE}${page.markdown}`)]
+    : [];
+  const gaps = missing.length
+    ? [`O Giro não tem: ${missing.join(', ')}. Não crie esses componentes; se a tarefa precisar deles, me diga e proponha uma saída com o que existe no Giro.`]
+    : [];
+  if (mode === 'link') {
+    return [
+      'Siga o Giro Design System em tudo o que gerar nesta conversa.',
+      `Antes de responder, leia as instruções: ${SITE}${AI_FILES.instructions}`,
+      'Use só os componentes, as props e os tokens que estão lá e nas páginas indicadas. Não invente nenhum.',
+      ...gaps,
+      `Se não conseguir abrir um link, me diga e peça o arquivo completo (${SITE}${AI_FILES.everything}). Não suponha o conteúdo.`,
+      ...start,
+      '',
+      goal,
+    ].join('\n');
+  }
+  return [
+    'Siga o Giro Design System em tudo o que gerar nesta conversa, conforme as instruções abaixo.',
+    focus.length ? `As páginas de ${focus.map((page) => page.title).join(', ')} vão completas no fim.` : '',
+    ...gaps,
+    '',
+    goal,
+    '',
+    '---',
+    '',
+    instructions.trim(),
+    ...appendix.map((page) => `\n---\n\n${page.trim()}`),
+  ].join('\n');
+}
+
+/**
+ * A tarefa de corrigir o código colado: o que a conferência achou e o código. Vai como
+ * `task` no `aiPrompt`, com os componentes usados no foco.
+ */
+export function reviewTask(code: string, findings: string[]) {
+  const found = findings.length
+    ? ['Corrija o código abaixo para seguir o Giro. Conferi e achei:', ...findings.map((finding) => `- ${finding}`)]
+    : ['Revise o código abaixo para seguir o Giro. A conferência automática não achou problemas; confira o que ela não vê (diretrizes, textos, estados).'];
+  return [...found, '', '```tsx', code.trim(), '```'].join('\n');
+}

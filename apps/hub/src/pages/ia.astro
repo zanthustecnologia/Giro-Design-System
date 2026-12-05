@@ -178,9 +178,22 @@ const REVIEW = [
         <Code code={MIGRATE} lang="text" themes={CODE_THEMES} defaultColor={false} />
       </div>
       <p class="aitext">
-        Para um assistente sem MCP, como um chat, peça o <code>get-giro-system-prompt</code> a um cliente com o MCP e cole o
-        resultado nas instruções do chat. O <a class="start-link" href={DOCS.migration}>guia de migração</a> completo está no
-        Storybook.
+        Num chat, como ChatGPT, Claude, Gemini ou Copilot, fixe o Giro nas instruções da IA uma vez, e toda conversa já
+        segue o Giro: <a class="start-link" href="/ia/fixar">Fixe o Giro na sua IA</a>. O
+        <a class="start-link" href={DOCS.migration}>guia de migração</a> completo está no Storybook.
+      </p>
+    </section>
+
+    <section class="csection" aria-labelledby="giro-para-ia">
+      <h2 class="start-heading" id="giro-para-ia">Giro para IA</h2>
+      <p class="aitext">
+        O botão <strong>Usar com IA</strong>, no canto de todas as páginas, leva o Giro para qualquer chat, sem instalar nada.
+        Escreva o que vai criar: ela encontra os componentes e as diretrizes que se aplicam e monta o texto para colar na
+        conversa. Cole o código que a IA gerou, e ela confere com as mesmas regras do Giro MCP.
+      </p>
+      <p class="aitext">
+        Os estados, o movimento, a voz e o que ela sabe estão na
+        <a class="start-link" href="/ia/personalidade">personalidade do Giro para IA</a>.
       </p>
     </section>
 

@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,6 +50,38 @@ function resolveFile(site, pathname) {
   return file;
 }
 
+/** Estilo do bloco para IA no /storybook, enquanto o Storybook carrega (lá não há tokens). */
+const STORYBOOK_AI_STYLE = `<style>
+.aiaddr{max-width:760px;margin:0 auto;padding:48px 24px;font:15px/1.6 system-ui,sans-serif}
+.aiaddr code{font:13px ui-monospace,Consolas,monospace}
+.aiaddr__components{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}
+</style>`;
+
+/**
+ * O Storybook monta a página com JavaScript: uma IA que lê o endereço só vê "Storybook".
+ * Aqui o index.html ganha título e descrição reais, o link para o mapa em texto e, dentro
+ * do #root (que o Storybook substitui ao carregar), o bloco "Para assistentes de IA" que o
+ * Hub gera em /ai/endereco.html (lib/ai-address.ts).
+ */
+function storybookForAi(out, logger) {
+  const block = path.join(out, 'ai/endereco.html');
+  const shell = path.join(out, 'storybook/index.html');
+  if (!existsSync(block) || !existsSync(shell)) return;
+  const html = readFileSync(shell, 'utf8')
+    .replace(/<title>[^<]*<\/title>/, '<title>Componentes React do Giro Design System — Storybook</title>')
+    .replace(
+      '</head>',
+      `<meta name="description" content="Props, estados e exemplos de cada componente React do Giro Design System." />
+<link rel="alternate" type="text/markdown" title="Giro para IA" href="/ai/instrucoes.md" />
+${STORYBOOK_AI_STYLE}
+</head>`,
+    )
+    .replace('<div id="root"></div>', `<div id="root">${readFileSync(block, 'utf8')}</div>`);
+  writeFileSync(shell, html);
+  rmSync(block);
+  logger.info('/storybook legível pela IA.');
+}
+
 export default function docsSites() {
   return {
     name: 'giro-docs-sites',
@@ -85,6 +117,7 @@ export default function docsSites() {
           await cp(site.dir, path.join(out, site.base), { recursive: true });
           logger.info(`${site.base} copiado para o dist.`);
         }
+        storybookForAi(out, logger);
       },
     },
   };

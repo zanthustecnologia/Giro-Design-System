@@ -2,8 +2,16 @@
 /** Rodapé do Hub, em todas as páginas (entra pelo Layout). */
 import generations from '../../../../packages/version/src/generations.json';
 import { DOCS, FIGMA, GITHUB, HUB, NPM } from './links';
+import { AI_ADDRESS_TITLE } from '../lib/ai-address';
+import { AI_FILES } from '../lib/ai-prompt';
 import '../styles/footer.css';
 
+interface Props {
+  /** Markdown da página aberta, quando ela tem (lib/ai.ts). */
+  markdown?: string;
+}
+
+const { markdown } = Astro.props;
 const currentGeneration = generations.find((g) => g.status === 'current');
 ---
 
@@ -41,6 +49,17 @@ const currentGeneration = generations.find((g) => g.status === 'current');
       <a href="/blog">Blog</a>
     </nav>
   </div>
+  <!-- Em todas as páginas: quem cola o endereço numa IA leva junto onde está a versão em texto. -->
+  <p class="footer__inner footer__ai">
+    <strong>{AI_ADDRESS_TITLE}:</strong> regras, componentes e tokens do Giro em
+    <a href={AI_FILES.instructions}>{AI_FILES.instructions}</a>; mapa da documentação em <a href="/llms.txt">/llms.txt</a>{
+      markdown && (
+        <Fragment>
+          ; esta página em <a href={markdown}>{markdown}</a>
+        </Fragment>
+      )
+    }.
+  </p>
   <div class="footer__inner footer__bottom">
     <span>© {new Date().getFullYear()} Zanthus Tecnologia</span>
     {currentGeneration && <span class="footer__mono">Giro · {currentGeneration.name}</span>}

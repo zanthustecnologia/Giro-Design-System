@@ -4,6 +4,7 @@ import PrincipleArt from '../components/PrincipleArt.astro';
 import TileArt from '../components/TileArt.astro';
 import { DOCS as docs, FIGMA, HUB } from '../components/links';
 import { PRINCIPLES, PRINCIPLES_TITLE } from '../data/principles';
+import { aiAddressHtml } from '../lib/ai-address';
 import { formatDate, getPosts } from '../lib/blog';
 import generations from '../../../../packages/version/src/generations.json';
 import { PACKAGE_VERSIONS } from '../../../../packages/version/src/generated/semver';
@@ -24,6 +25,13 @@ const v = PACKAGE_VERSIONS;
 ---
 
 <Layout title="Giro Design System" description="O design system AI-Driven da Zanthus e da Neos">
+  <!--
+    Até esta versão, a raiz era o Storybook. Os links antigos (/?path=…) seguem para o
+    Storybook, que agora fica em /storybook. O /iframe.html antigo está em public/.
+  -->
+  <script is:inline>
+    if (new URLSearchParams(location.search).has('path')) location.replace('/storybook/' + location.search + location.hash);
+  </script>
   <main class="home">
     <!-- ===== INTRODUÇÃO ===== -->
     <section class="intro container" aria-labelledby="intro-title">
@@ -172,5 +180,8 @@ const v = PACKAGE_VERSIONS;
         </ul>
       </section>
     )}
+
+    <!-- ===== PARA ASSISTENTES DE IA (lib/ai-address.ts) ===== -->
+    <div class="container" set:html={aiAddressHtml()} />
   </main>
 </Layout>

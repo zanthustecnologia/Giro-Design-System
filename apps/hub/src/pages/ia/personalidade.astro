@@ -1,0 +1,589 @@
+---
+import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PersonaLab from '../../components/ai/PersonaLab';
+import DoDont from '../../components/foundations/DoDont.astro';
+import Layout from '../../layouts/Layout.astro';
+import { ASSISTANTS, GAPS } from '../../lib/ai-intent';
+import {
+  PERSONA_CALM,
+  PERSONA_ECHO_ON,
+  PERSONA_GEOMETRY,
+  PERSONA_MOTION,
+  PERSONA_ORDER,
+  PERSONA_POSES,
+  PERSONA_STATES,
+  personaMarkup,
+  personaStill,
+  STILL,
+  type PersonaPose,
+  type PersonaState,
+} from '../../lib/persona';
+import { VOICE } from '../../lib/persona-voice';
+import '../../styles/page.css';
+import '../../styles/foundations.css';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+import '../../styles/ai-fab.css';
+import '../../styles/persona.css';
+
+/*
+ * A personalidade do Giro para IA: a marca, os estados, o movimento, a voz e o que ela sabe.
+ * Tudo sai das fontes que rodam no console: a geometria, as poses e o movimento de
+ * lib/persona.ts, as falas de lib/persona-voice.ts e o que ela reconhece de lib/ai-intent.ts.
+ * Mudou lá, muda aqui.
+ */
+
+const frame = (state: PersonaState, suffix = '') => personaMarkup(PERSONA_POSES[state], personaStill(state), `doc-${state}${suffix}`);
+const label = (state: PersonaState) => PERSONA_STATES[state].label;
+const labels = (states: PersonaState[]) => states.map(label).join(' e ');
+
+/** Número em português: vírgula no decimal. */
+const n = (value: number, digits = 1) => value.toLocaleString('pt-BR', { maximumFractionDigits: digits });
+const percent = (value: number) => `${n(value * 100, 0)}%`;
+const g = PERSONA_GEOMETRY;
+const m = PERSONA_MOTION;
+const { rest: REST } = PERSONA_POSES;
+
+/* ---------- Anatomia ---------- */
+
+// O desenho: a pose de Atenção (com o segundo anel) e um eco parado, só para mostrar onde ele passa.
+const echoRadius = g.ring + g.echoReach;
+const anatomyFigure = `${personaMarkup(PERSONA_POSES.attention, STILL, 'doc-anatomy')}<circle r="${echoRadius}" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="1.5 1.5"/>`;
+// Marcadores: o ponto da parte e onde fica o número.
+const at = (radius: number, degrees: number) => {
+  const angle = (degrees * Math.PI) / 180;
+  return [Math.round(Math.cos(angle) * radius * 100) / 100, Math.round(Math.sin(angle) * radius * 100) / 100];
+};
+const ANATOMY = [
+  {
+    name: 'Anel',
+    text: `Raio ${g.ring}, espessura ${REST.ringWidth}. Fechado em repouso; em partes iguais quando ela pensa (${PERSONA_POSES.thinking.ringSegments}) e trabalha (${PERSONA_POSES.working.ringSegments}).`,
+    point: at(g.ring, -35),
+    marker: [34, -16],
+  },
+  {
+    name: 'Forma',
+    text: `Um retângulo arredondado no centro. Em repouso, um disco de ${REST.shapeW}. Nos estados, encolhe, cresce, vira par, losango ou quadrado, e nunca passa do raio ${n(g.inside)}: sobra sempre um respiro até o anel.`,
+    point: [-REST.shapeW / 2 + 2, -3],
+    marker: [-34, -16],
+  },
+  {
+    name: 'Segundo anel',
+    text: `Raio ${n(g.halo)}, espessura 1, transparente. Aparece quando ela presta atenção, fala e ouve.`,
+    point: at(g.halo, 30),
+    marker: [34, 16],
+  },
+  {
+    name: 'Eco',
+    text: `A assinatura dela. Uma onda fina que sai do anel até o raio ${echoRadius}, desacelera e some em ${n(m.echoSeconds)} s. Só em ${labels(PERSONA_ECHO_ON)}.`,
+    point: at(echoRadius, 150),
+    marker: [-34, 16],
+  },
+];
+
+const MARK_RULES = [
+  'Simétrica sempre. Quando a forma se divide, vira um par oposto; quando o anel se divide, as partes são iguais.',
+  'O estado se lê pela forma e pelo movimento, nunca por outra cor. No erro, ela encolhe e treme, mas continua na cor da marca.',
+  'A forma nunca encosta no anel, nem no pico de um pulso.',
+  'Nada além do anel e da forma: sem texto, ícone ou segunda cor dentro. A forma já olha, pisca e respira.',
+];
+
+/* ---------- Movimento ---------- */
+
+const breatheCycle = (2 * Math.PI) / m.breathe.speed;
+const MOTION = [
+  {
+    name: 'Mola',
+    text: `Toda mudança de pose. Rigidez ${m.spring.stiffness} e amortecimento ${m.spring.damping}: passa um pouco do ponto e assenta, como algo vivo.`,
+  },
+  {
+    name: 'Antecipação',
+    text: `Antes de crescer mais de ${n(m.anticipation.growth)}, a forma encolhe um instante, como quem toma fôlego.`,
+  },
+  {
+    name: 'Respiração',
+    text: `Sempre: o tamanho varia ${percent(m.breathe.amount)} para mais e para menos, num ciclo de ${n(breatheCycle)} s.`,
+  },
+  {
+    name: 'Pulso',
+    text: `A cada sílaba da fala, a forma cresce ${percent(m.impulse.syllable * m.impulse.grow)}; a cada tecla da pessoa, ${percent(m.impulse.key * m.impulse.grow)}, somando. O pulso some em ${n(m.impulse.syllable / m.impulse.decay, 2)} s.`,
+  },
+  {
+    name: 'Piscada',
+    text: `${n(m.blink.seconds, 2)} s, a cada ${m.blink.every[0]} a ${m.blink.every[1]} s; ${percent(m.blink.double)} das vezes, duas seguidas. Só em ${labels(PERSONA_CALM)}.`,
+  },
+  {
+    name: 'Olhar',
+    text: `A forma vai na direção do ponteiro; em Atenção, ${n(PERSONA_POSES.attention.gaze)} vez mais longe. Sem ponteiro por ${n(m.wanderAfterMs / 1000)} s, o olhar passeia devagar.`,
+  },
+  {
+    name: 'Giro',
+    text: `${label('thinking')}: ${PERSONA_POSES.thinking.spin}° por segundo; ${label('working')}: ${PERSONA_POSES.working.spin}°. O anel gira ao contrário, na metade da velocidade. Ao parar, ela termina a meia volta e assenta.`,
+  },
+  {
+    name: 'Eco',
+    text: `${n(m.echoSeconds)} s, do anel até o raio ${echoRadius}, desacelerando. Em ${labels(PERSONA_ECHO_ON)}.`,
+  },
+  {
+    name: 'Tremida',
+    text: `No erro: vai e volta ${n(m.shake.amplitude)} para os lados e para em ${n(1 / m.shake.decay)} s.`,
+  },
+  {
+    name: 'Fala',
+    text: `De ${m.typing.minMs} a ${m.typing.maxMs} ms por letra (uma frase longa leva cerca de ${n(m.typing.sentenceMs / 1000)} s), com a velocidade variando como a de quem digita. Pausa ${m.typing.commaMs} ms na vírgula e ${m.typing.periodMs} ms no ponto.`,
+  },
+  {
+    name: 'Movimento reduzido',
+    text: 'Com a preferência do sistema ligada, cada estado é um quadro parado e a fala aparece inteira de uma vez.',
+  },
+];
+
+/* ---------- Voz ---------- */
+
+const VOICE_RULES = [
+  'Primeira pessoa e frases curtas: o que ela faz e o próximo passo.',
+  'Explica a funcionalidade e ensina a usar. Não faz propaganda do Giro nem fala dela mesma.',
+  'Sem “talvez”, sem desculpas e sem exclamação. A exceção é o cumprimento.',
+  'Uma fala por vez, digitada no ritmo de quem fala. O leitor de tela recebe a frase inteira.',
+];
+
+const SAYS: { moment: string; lines: string[] }[] = [
+  { moment: 'Primeira vez na sessão', lines: VOICE.intro },
+  { moment: 'Numa diretriz', lines: [VOICE.here('Formulários')] },
+  { moment: 'Achou no Giro', lines: [VOICE.found(['Dialog', 'Ações destrutivas'])] },
+  { moment: 'Não achou', lines: [VOICE.whole] },
+  { moment: 'Pediram o que não existe', lines: [`${VOICE.missing(['abas'])} ${VOICE.found(['Navegação'])}`] },
+  { moment: 'A tarefa cita a IA', lines: [VOICE.assistant('Copilot', 'text')] },
+  { moment: 'Colaram código', lines: [VOICE.reviewed({ imports: 1, props: 0, required: 0, deprecated: 2, tokens: 3 })] },
+  { moment: 'Um controle em foco', lines: [VOICE.explain.text] },
+  { moment: 'Copiando', lines: [VOICE.working] },
+  { moment: 'Copiado', lines: [VOICE.ready] },
+  { moment: 'Não copiou', lines: [VOICE.blocked] },
+];
+
+/* ---------- Inteligência ---------- */
+
+const KNOWS = [
+  {
+    what: 'Lê a tarefa',
+    how: 'Compara as palavras com o nome, os apelidos e o resumo de cada componente e diretriz do índice do Giro.',
+    example: ['“excluir um cliente”', 'Dialog e Ações destrutivas'],
+  },
+  {
+    what: 'Liga as páginas',
+    how: 'Um mapa gerado no build, do texto das páginas: a diretriz traz os componentes que mais cita, e o componente traz o padrão em que é o principal.',
+    example: ['Tabelas e filtros', 'TableV2'],
+  },
+  {
+    what: 'Sabe onde você está',
+    how: 'Numa diretriz, num padrão ou num estilo, a página aberta vai junto com a tarefa.',
+    example: ['Em Formulários', 'a página entra no foco'],
+  },
+  {
+    what: 'Escolhe o modo',
+    how: 'Se a tarefa cita a IA, ela troca entre Link e Texto e diz por quê.',
+    example: ['“no Copilot”', 'Texto'],
+  },
+  {
+    what: 'Diz o que o Giro não tem',
+    how: 'Avisa a pessoa e manda a IA não inventar. Se uma diretriz trata do assunto, ela entra no foco.',
+    example: ['“abas”', 'aviso e Navegação'],
+  },
+  {
+    what: 'Confere o código',
+    how: 'Com as conferências do Giro MCP: imports, props, props obrigatórias e obsoletas, e valores fixos no lugar de tokens.',
+    example: ['<Menu enableApiSearch>', '“prop obsoleta”'],
+  },
+];
+
+const LIMITS = [
+  'Ela não é uma IA. Lê palavras, não frases: “sem tabela” também encontra a TableV2.',
+  'Só sabe o que está no Hub. Uma diretriz que não foi escrita não entra no foco.',
+  'A conferência de código vê a API dos componentes e os tokens. Diretrizes, textos e estados continuam com quem revisa.',
+  'Componentes que aceitam os atributos do HTML, como Button e TextField, não têm as props desconhecidas apontadas: onClick e disabled são válidos ali.',
+];
+
+/* ---------- Tamanho ---------- */
+
+const SIZES = [
+  { size: 28, where: 'O botão do canto, em todas as páginas.' },
+  { size: 48, where: 'O console aberto, ao lado da fala.' },
+  { size: 88, where: 'A grade de estados desta página.' },
+  { size: 168, where: 'Destaque, como o laboratório desta página.' },
+];
+
+/* ---------- Replicar ---------- */
+
+const shapeOf = (pose: PersonaPose) => {
+  const kind = pose.corner >= 1 ? 'disco' : pose.tilt % 90 === 45 ? 'losango' : 'quadrado';
+  const corner = pose.corner >= 1 ? '' : `, cantos ${percent(pose.corner)}`;
+  const pair = pose.orbit > 0 ? `, em par a ${n(pose.orbit)} do centro` : '';
+  return `${kind} de ${n(pose.shapeW)}${corner}${pair}`;
+};
+const ringOf = (pose: PersonaPose) =>
+  pose.ringSegments > 1
+    ? `${pose.ringSegments} partes, ${percent(pose.ringSweep)} desenhado`
+    : `fechado, espessura ${n(pose.ringWidth)}`;
+const extrasOf = (pose: PersonaPose) =>
+  [
+    pose.spin ? `gira ${pose.spin}°/s` : '',
+    pose.halo ? `segundo anel ${percent(pose.halo)}` : '',
+    pose.glow ? `brilho ${percent(pose.glow)}` : '',
+  ].filter(Boolean);
+
+const ACCESSIBILITY = [
+  'A personalidade é decorativa (aria-hidden): o estado nunca depende só dela. A fala diz o que está acontecendo.',
+  'A fala é uma região viva educada (role="status"): o leitor de tela lê a frase inteira, não letra por letra.',
+  'O campo da tarefa é descrito pela fala, então quem navega pelo teclado ouve a instrução ao chegar nele.',
+  'O console não é modal: Esc ou um clique fora fecham, e o foco volta para o botão do canto.',
+  'Com movimento reduzido, nada se move: quadros parados e fala inteira.',
+  'A cor é a de ícone da marca, a mesma dos ícones do Giro, no tema claro e no escuro.',
+];
+---
+
+<Layout
+  title="Personalidade do Giro para IA — Giro Design System"
+  description="A marca, os estados, o movimento, a voz e o que a personalidade do Giro para IA sabe."
+>
+  <main class="doc pdoc">
+    <header class="doc-intro">
+      <Breadcrumb parents={[{ label: 'Giro e IA', href: '/ia' }]} current="Personalidade" />
+      <h1 class="doc-title">A personalidade do Giro para IA</h1>
+      <p class="doc-text">
+        Ela prepara o Giro para a IA que a pessoa usa: lê a tarefa, encontra os componentes e as diretrizes que se aplicam e
+        monta o texto para colar na conversa. É uma marca simples e um vocabulário de estados com nome, todos a mesma geometria
+        em outra pose. Por isso ela é reconhecida, desenhada e replicada igual em qualquer lugar.
+      </p>
+    </header>
+
+    <section class="fsection" aria-labelledby="ao-vivo">
+      <h2 class="fsection__title" id="ao-vivo">Ao vivo</h2>
+      <p class="fsection__text">Escolha um estado ou veja uma conversa inteira, do console aberto até o texto copiado.</p>
+      <PersonaLab client:only="react" />
+    </section>
+
+    <section class="fsection" aria-labelledby="marca">
+      <h2 class="fsection__title" id="marca">A marca</h2>
+      <p class="fsection__text">
+        Um anel e uma forma viva no centro, num quadro de {g.frame} por {g.frame}. Tudo o que ela faz é essa forma mudando.
+      </p>
+      <div class="panatomy">
+        <div class="panatomy__stage pdoc__anatomy" inert aria-hidden="true">
+          <svg viewBox="-44 -26 88 52" class="pdoc__figure">
+            <g class="persona" set:html={anatomyFigure} />
+            {
+              ANATOMY.map((part, index) => (
+                <g class="pdoc__marker">
+                  <line x1={part.point[0]} y1={part.point[1]} x2={part.marker[0]} y2={part.marker[1]} />
+                  <circle cx={part.marker[0]} cy={part.marker[1]} r="2.6" />
+                  <text x={part.marker[0]} y={part.marker[1]}>
+                    {index + 1}
+                  </text>
+                </g>
+              ))
+            }
+          </svg>
+        </div>
+        <ol class="panatomy__parts">
+          {
+            ANATOMY.map((part, index) => (
+              <li>
+                <span class="panatomy__index">{index + 1}</span>
+                <span>
+                  <strong>{part.name}</strong>
+                  {part.text}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <ul class="rules">{MARK_RULES.map((rule) => <li>{rule}</li>)}</ul>
+    </section>
+
+    <section class="fsection" aria-labelledby="estados">
+      <h2 class="fsection__title" id="estados">Estados</h2>
+      <p class="fsection__text">
+        Nove estados, cada um com nome e momento. Entre um e outro, ela passa por mola; o eco marca os dois momentos que
+        importam: quando encontra e quando termina.
+      </p>
+      <ol class="psheet__grid">
+        {
+          PERSONA_ORDER.map((state) => (
+            <li class="psheet__cell">
+              <svg class="persona" viewBox="-24 -24 48 48" width="88" height="88" aria-hidden="true" set:html={frame(state)} />
+              <p class="psheet__name">{label(state)}</p>
+              <p class="psheet__when">{PERSONA_STATES[state].when}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="psheet__small">
+        <p class="psheet__small-label">No botão, 28 px</p>
+        <ul class="psheet__strip">
+          {
+            PERSONA_ORDER.map((state) => (
+              <li title={label(state)}>
+                <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" aria-hidden="true" set:html={frame(state, '-sm')} />
+                <span class="psheet__strip-name">{label(state)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="fsection" aria-labelledby="movimento">
+      <h2 class="fsection__title" id="movimento">Movimento</h2>
+      <p class="fsection__text">
+        Ela nunca fica parada nem se move sem motivo: respira, pisca, olha para o ponteiro e reage a quem escreve. As medidas
+        são as que o console usa.
+      </p>
+      <table class="gtable gtable--two">
+        <thead>
+          <tr>
+            <th scope="col">Movimento</th>
+            <th scope="col">Como é</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            MOTION.map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                <td data-label="Como é">{row.text}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="fsection" aria-labelledby="voz">
+      <h2 class="fsection__title" id="voz">Voz</h2>
+      <p class="fsection__text">
+        O texto ao lado dela é a voz dela. Segue a <a class="flink" href="/fundamentos/escrita">Escrita</a> do Giro, com um
+        cuidado a mais: ela fala de si em primeira pessoa e conduz a pessoa até a cópia.
+      </p>
+      <ul class="rules">{VOICE_RULES.map((rule) => <li>{rule}</li>)}</ul>
+      <h3 class="fsection__subtitle">O que ela diz</h3>
+      <table class="gtable gtable--two">
+        <thead>
+          <tr>
+            <th scope="col">Momento</th>
+            <th scope="col">Fala</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SAYS.map((row) => (
+              <tr>
+                <th scope="row">{row.moment}</th>
+                <td data-label="Fala">{row.lines.map((text) => <span class="gex">{text}</span>)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <div class="dodont">
+        <DoDont good={false} text="Exclamação, desculpa e emoji não dizem o que houve nem o que fazer.">
+          <div class="pdoc__say">
+            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-bad')} />
+            <p>Ops! Algo deu errado 😕 Tente de novo!</p>
+          </div>
+        </DoDont>
+        <DoDont good text="O que aconteceu e a saída, numa frase.">
+          <div class="pdoc__say">
+            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-good')} />
+            <p>{VOICE.blocked}</p>
+          </div>
+        </DoDont>
+      </div>
+      <div class="dodont">
+        <DoDont good={false} text="Propaganda: números e adjetivos que não ajudam a pessoa a fazer nada.">
+          <div class="pdoc__say">
+            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('speaking', '-bad')} />
+            <p>Sou a assistente inteligente do Giro, com dezenas de componentes incríveis!</p>
+          </div>
+        </DoDont>
+        <DoDont good text="O que ela faz e o próximo passo.">
+          <div class="pdoc__say">
+            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('speaking', '-good')} />
+            <p>{VOICE.intro[1]} {VOICE.intro[2]}</p>
+          </div>
+        </DoDont>
+      </div>
+    </section>
+
+    <section class="fsection" aria-labelledby="inteligencia">
+      <h2 class="fsection__title" id="inteligencia">O que ela sabe</h2>
+      <p class="fsection__text">
+        Ela não é uma IA. Tudo o que ela sabe vem do Hub: o índice das páginas, o texto das diretrizes e a API dos componentes,
+        gerados a cada versão. Por isso ela nunca aponta algo que o Giro não tem.
+      </p>
+      <table class="gtable">
+        <thead>
+          <tr>
+            <th scope="col">O que faz</th>
+            <th scope="col">Como</th>
+            <th scope="col">Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            KNOWS.map((row) => (
+              <tr>
+                <th scope="row">{row.what}</th>
+                <td data-label="Como">{row.how}</td>
+                <td data-label="Exemplo">{row.example.map((text) => <span class="gex">{text}</span>)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <h3 class="fsection__subtitle">O que o Giro não tem</h3>
+      <p class="fsection__text">
+        Quando a tarefa pede um destes, ela avisa. A lista se confere sozinha: se o componente entrar no Giro, o aviso some.
+      </p>
+      <table class="gtable">
+        <thead>
+          <tr>
+            <th scope="col">Pedido</th>
+            <th scope="col">Palavras que ela reconhece</th>
+            <th scope="col">Diretriz que vai junto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            GAPS.map((gap) => (
+              <tr>
+                <th scope="row">{gap.label}</th>
+                <td data-label="Palavras">{gap.words.join(', ')}</td>
+                <td data-label="Diretriz">{gap.page ?? '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <h3 class="fsection__subtitle">A IA de quem pede</h3>
+      <p class="fsection__text">Se a tarefa cita uma destas IAs, ela escolhe o modo que serve.</p>
+      <table class="gtable gtable--two">
+        <thead>
+          <tr>
+            <th scope="col">IA</th>
+            <th scope="col">Modo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ASSISTANTS.map((assistant) => (
+              <tr>
+                <th scope="row">{assistant.name}</th>
+                <td data-label="Modo">
+                  {assistant.mode === 'text' ? 'Texto: não abre links, recebe as páginas inteiras.' : 'Link: lê as páginas na web.'}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <h3 class="fsection__subtitle">Limites</h3>
+      <ul class="rules">{LIMITS.map((limit) => <li>{limit}</li>)}</ul>
+    </section>
+
+    <section class="fsection" aria-labelledby="cor-e-tamanho">
+      <h2 class="fsection__title" id="cor-e-tamanho">Cor e tamanho</h2>
+      <p class="fsection__text">
+        Uma cor só: <code>--color-icon-brand</code>. Ela segue a marca do produto e o tema escuro sem nenhum ajuste. Abaixo de 24
+        px, o segundo anel e o eco somem na vista; use a partir de 28.
+      </p>
+      <table class="gtable gtable--two">
+        <thead>
+          <tr>
+            <th scope="col">Tamanho</th>
+            <th scope="col">Onde</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SIZES.map((row) => (
+              <tr>
+                <th scope="row">{row.size} px</th>
+                <td data-label="Onde">{row.where}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="fsection" aria-labelledby="acessibilidade">
+      <h2 class="fsection__title" id="acessibilidade">Acessibilidade</h2>
+      <ul class="rules">{ACCESSIBILITY.map((rule) => <li>{rule}</li>)}</ul>
+    </section>
+
+    <section class="fsection" aria-labelledby="replicar">
+      <h2 class="fsection__title" id="replicar">Replicar</h2>
+      <p class="fsection__text">
+        Os números de cada estado, no quadro de {g.frame} com o centro no meio. Medidas em unidades do quadro: multiplique pelo
+        tamanho e divida por {g.frame}. O SVG sai na cor da marca atual, para levar ao Figma.
+      </p>
+      <table class="gtable pdoc__poses">
+        <thead>
+          <tr>
+            <th scope="col">Estado</th>
+            <th scope="col">Forma</th>
+            <th scope="col">Anel</th>
+            <th scope="col">Extras</th>
+            <th scope="col"><span class="sr-only">Baixar</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            PERSONA_ORDER.map((state) => (
+              <tr>
+                <th scope="row">
+                  <span class="pdoc__state">
+                    <svg class="persona" viewBox="-24 -24 48 48" width="24" height="24" aria-hidden="true" set:html={frame(state, '-row')} />
+                    {label(state)}
+                  </span>
+                </th>
+                <td data-label="Forma">{shapeOf(PERSONA_POSES[state])}</td>
+                <td data-label="Anel">{ringOf(PERSONA_POSES[state])}</td>
+                <td data-label="Extras">{extrasOf(PERSONA_POSES[state]).join(' · ') || '—'}</td>
+                <td>
+                  <button type="button" class="flink pdoc__download" data-state={state}>
+                    SVG<span class="sr-only"> de {label(state)}</span>
+                  </button>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import { personaSvg, type PersonaState } from '../../lib/persona';
+
+  // Baixa o quadro do estado com a cor da marca resolvida (a do tema e da marca atuais).
+  document.querySelectorAll<HTMLButtonElement>('.pdoc__download').forEach((button) => {
+    button.addEventListener('click', () => {
+      const state = button.dataset.state as PersonaState;
+      const sample = button.closest('tr')?.querySelector('.persona') ?? document.body;
+      const svg = personaSvg(state, getComputedStyle(sample).color, 96);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      link.download = `giro-ia-${state}.svg`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+  });
+</script>

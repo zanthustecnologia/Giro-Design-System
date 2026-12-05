@@ -1,12 +1,14 @@
 import { DOCS, GITHUB, HUB } from '../components/links';
 import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
+import { AI_FILES, CODE_RULES } from '../lib/ai';
 import { components } from '../lib/componentTokens';
 
 import type { APIContext } from 'astro';
 
 /*
  * /llms.txt (https://llmstxt.org): o mapa do Giro Hub para assistentes de IA.
- * As listas vêm das mesmas fontes do menu, então acompanham as páginas novas.
+ * As listas vêm das mesmas fontes do menu, então acompanham as páginas novas; as regras
+ * são as mesmas do /ai/instrucoes.md e da raiz do Hub (CODE_RULES, em lib/ai.ts).
  */
 export function GET(context: APIContext) {
   const site = (context.site?.href ?? 'https://giro.design/').replace(/\/$/, '');
@@ -23,11 +25,8 @@ export function GET(context: APIContext) {
 
 Regras para gerar código com o Giro:
 
-- React: \`pnpm add @giro-ds/react @giro-ds/tokens\`. Importe uma vez \`@giro-ds/tokens/build/css/giro-tokens.css\` e \`@giro-ds/react/dist/styles.css\`.
-- No CSS do produto, use só tokens semânticos, escolhidos pelo papel: \`var(--color-text-primary)\`, \`var(--space-container-md)\`, \`var(--radius-lg)\`. Não use valores fixos, tokens core nem os tokens legados de \`tokens.css\`.
-- Tema escuro: \`document.documentElement.dataset.theme = 'dark'\`. A marca do produto é definida só no \`:root\`.
-- Flutter: \`flutter pub add flutter_giro\` e \`applyGiroTheme(ThemeData.light())\`.
-- Para consultar componentes, props e tokens, use o Giro MCP (\`npx -y @giro-ds/mcp\`).
+${CODE_RULES.map((rule) => `- ${rule}`).join('\n')}
+- Para consultar componentes, props e tokens, use o Giro MCP (\`npx -y @giro-ds/mcp\`) ou o texto em ${site}${AI_FILES.instructions}.
 
 ## Comece aqui
 

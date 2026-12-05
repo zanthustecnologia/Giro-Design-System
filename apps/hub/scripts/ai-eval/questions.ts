@@ -1,0 +1,117 @@
+/**
+ * Perguntas para avaliar a personalidade do Giro para IA: o que quem consome o Giro pergunta,
+ * com a resposta certa. `scripts/ai-eval.ts` faz cada pergunta e dá a nota.
+ *
+ * As primeiras foram escritas pelo time do Hub para ter uma linha de base. Troque e acrescente
+ * perguntas reais (do Feedback, do canal do time, de quem chega): a nota vale o que valem as
+ * perguntas.
+ *
+ * `expect` é a resposta certa. Para passar, ela precisa trazer tudo o que está em `expect` e,
+ * no máximo, um item a mais que não esteja em `ok` (o que também serve, sem ser o principal).
+ * - components, pages: nomes como no índice (`TextField`, `Formulários`);
+ * - gaps: o que o Giro não tem, como na lista de lacunas (`abas`);
+ * - tokens: nomes CSS (`--color-text-alert`);
+ * - props: `Componente.prop`;
+ * - answers: fatos que a resposta precisa dizer (`flutter:Calendar:missing`, `changelog`).
+ */
+
+export type Who = 'desenvolvimento' | 'design' | 'produto' | 'chegando';
+export type Kind = 'criar' | 'existe' | 'token' | 'como' | 'plataforma' | 'versao' | 'comecar';
+
+export interface Expectation {
+  components?: string[];
+  pages?: string[];
+  gaps?: string[];
+  tokens?: string[];
+  props?: string[];
+  answers?: string[];
+}
+
+export interface Question {
+  q: string;
+  who: Who;
+  kind: Kind;
+  expect: Expectation;
+  /** Também serve: não conta como ruído. */
+  ok?: Expectation;
+}
+
+export const QUESTIONS: Question[] = [
+  /* ---------- Criar: a pessoa descreve o que vai fazer ---------- */
+  { q: 'Tela de login com e-mail e senha', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
+  { q: 'Cadastro de cliente com nome, CPF e telefone', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'], pages: ['Formulários'] }, ok: { components: ['Button'] } },
+  {
+    q: 'Listagem de pedidos com filtro por status e busca',
+    who: 'desenvolvimento',
+    kind: 'criar',
+    expect: { components: ['TableV2', 'Filter', 'Search'], pages: ['Tabelas e filtros'] },
+    ok: { components: ['ListItem'] },
+  },
+  { q: 'Excluir um produto com confirmação', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Dialog'], pages: ['Ações destrutivas'] }, ok: { components: ['Button', 'Menu'] } },
+  { q: 'Avisar que o pedido foi salvo', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Toast'], pages: ['Mensagens e notificações'] }, ok: { components: ['Callout'] } },
+  { q: 'Escolher a data de entrega do pedido', who: 'desenvolvimento', kind: 'criar', expect: { components: ['DatePicker'] }, ok: { components: ['Calendar'] } },
+  { q: 'Ajustar a quantidade de itens no carrinho', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Quantity'] } },
+  { q: 'Código de verificação enviado por SMS', who: 'desenvolvimento', kind: 'criar', expect: { components: ['VerificationCode'] }, ok: { components: ['TextField'] } },
+  { q: 'Menu lateral com as seções do sistema', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Drawer'], pages: ['Navegação'] }, ok: { components: ['Menu'] } },
+  { q: 'Painel de vendas com gráfico por loja', who: 'produto', kind: 'criar', expect: { gaps: ['componente de gráfico'], pages: ['Visualização de dados'] } },
+  { q: 'Formulário em etapas para abrir uma conta', who: 'produto', kind: 'criar', expect: { gaps: ['etapas'], pages: ['Formulários', 'Navegação'] }, ok: { components: ['TextField'] } },
+  { q: 'O que mostrar quando não há pedidos na lista', who: 'design', kind: 'criar', expect: { pages: ['Vazio, carregando e erro'] }, ok: { components: ['TableV2', 'ListItem'] } },
+  { q: 'Carregando os dados da tabela', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TableV2'], pages: ['Vazio, carregando e erro'] }, ok: { pages: ['Tabelas e filtros'] } },
+  { q: 'Enviar a foto do documento', who: 'desenvolvimento', kind: 'criar', expect: { components: ['FileUpload'] } },
+  { q: 'Ligar e desligar o envio de e-mail nas configurações', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Switch'] }, ok: { components: ['Checkbox'] } },
+  { q: 'Escolher uma loja numa lista longa, com busca', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Select'] }, ok: { components: ['Search', 'ListItem'] } },
+  { q: 'Teclado virtual para o terminal touch', who: 'desenvolvimento', kind: 'criar', expect: { components: ['VirtualKeyboard'] }, ok: { pages: ['Toque e densidade'] } },
+  {
+    q: 'Selecionar vários pedidos da tabela e excluir de uma vez',
+    who: 'produto',
+    kind: 'criar',
+    expect: { components: ['TableV2', 'Dialog'], pages: ['Ações destrutivas'] },
+    ok: { components: ['Checkbox'], pages: ['Tabelas e filtros'] },
+  },
+  { q: 'Dica ao passar o mouse no ícone', who: 'design', kind: 'criar', expect: { components: ['Tooltip'] } },
+  { q: 'Escolher a forma de pagamento: cartão, Pix ou dinheiro', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Radio'] }, ok: { components: ['Select', 'ToggleButton'] } },
+  { q: 'Observação do pedido com várias linhas', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextArea'] } },
+  { q: 'Mostrar o status do pedido como etiqueta', who: 'design', kind: 'criar', expect: { components: ['Chips'] }, ok: { components: ['Badge'] } },
+  { q: 'Contador de notificações no sino', who: 'design', kind: 'criar', expect: { components: ['Badge'] } },
+  { q: 'Abas para dados, pedidos e histórico do cliente', who: 'produto', kind: 'criar', expect: { gaps: ['abas'], pages: ['Navegação'] } },
+  { q: 'Mensagem de erro no campo de CPF', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'], pages: ['Mensagens e notificações'] }, ok: { pages: ['Formulários', 'Escrita'] } },
+  { q: 'Aviso de certificado perto de vencer no topo da página', who: 'design', kind: 'criar', expect: { components: ['Callout'], pages: ['Mensagens e notificações'] } },
+
+  /* ---------- Existe? ---------- */
+  { q: 'Tem componente de carrossel?', who: 'design', kind: 'existe', expect: { gaps: ['carrossel'] } },
+  { q: 'Existe acordeão no Giro?', who: 'design', kind: 'existe', expect: { gaps: ['acordeão'] } },
+  { q: 'Tem select com busca?', who: 'design', kind: 'existe', expect: { components: ['Select'], props: ['Select.search'] } },
+  { q: 'Tem tabela com paginação?', who: 'produto', kind: 'existe', expect: { components: ['TableV2'], props: ['TableV2.footer'] } },
+  { q: 'Existe breadcrumb?', who: 'design', kind: 'existe', expect: { gaps: ['trilha de navegação'], pages: ['Navegação'] } },
+  { q: 'Tem botão para alternar entre lista e grade?', who: 'design', kind: 'existe', expect: { components: ['ToggleButton'] } },
+  { q: 'Tem um balão para mostrar detalhes ao clicar?', who: 'design', kind: 'existe', expect: { components: ['Popover'] }, ok: { components: ['Tooltip'] } },
+
+  /* ---------- Qual token? ---------- */
+  { q: 'Qual a cor do texto de erro?', who: 'design', kind: 'token', expect: { tokens: ['--color-text-alert'] } },
+  { q: 'Cor de fundo da página', who: 'design', kind: 'token', expect: { tokens: ['--color-background-default'] } },
+  { q: 'Sombra de um modal', who: 'design', kind: 'token', expect: { tokens: ['--shadow-dialog'] } },
+  { q: 'Sombra de um dropdown', who: 'design', kind: 'token', expect: { tokens: ['--shadow-overlay'] } },
+  { q: 'Cor do anel de foco', who: 'desenvolvimento', kind: 'token', expect: { tokens: ['--color-focus-ring-default'] } },
+  { q: 'Cor do texto secundário', who: 'design', kind: 'token', expect: { tokens: ['--color-text-secondary'] } },
+  { q: 'Raio de borda totalmente redondo', who: 'design', kind: 'token', expect: { tokens: ['--radius-full'] }, ok: { tokens: ['--radius-round'] } },
+  { q: 'Cor do fundo de escurecimento atrás do modal', who: 'desenvolvimento', kind: 'token', expect: { tokens: ['--color-scrim'] }, ok: { tokens: ['--opacity-scrim'] } },
+
+  /* ---------- Como uso? ---------- */
+  { q: 'Como mostro o erro num TextField?', who: 'desenvolvimento', kind: 'como', expect: { components: ['TextField'], props: ['TextField.errorMessage'] }, ok: { props: ['TextField.error'] } },
+  { q: 'Como deixo o botão carregando?', who: 'desenvolvimento', kind: 'como', expect: { components: ['Button'], props: ['Button.loading'] } },
+  { q: 'Como abro o Dialog?', who: 'desenvolvimento', kind: 'como', expect: { components: ['Dialog'], props: ['Dialog.show'] } },
+  { q: 'Como fecho o Modal clicando fora?', who: 'desenvolvimento', kind: 'como', expect: { components: ['Modal'], props: ['Modal.closeOnOverlayClick'] } },
+
+  /* ---------- Em qual plataforma? ---------- */
+  { q: 'O Calendar existe no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Calendar'], answers: ['flutter:Calendar:missing'] } },
+  { q: 'Tem Button no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Button'], answers: ['flutter:Button:giro'] } },
+
+  /* ---------- O que mudou? ---------- */
+  { q: 'O que mudou na última versão?', who: 'desenvolvimento', kind: 'versao', expect: { answers: ['changelog'] } },
+
+  /* ---------- Por onde começo? ---------- */
+  { q: 'Por onde começo a usar o Giro?', who: 'chegando', kind: 'comecar', expect: { pages: ['Comece aqui'] } },
+  { q: 'Como instalar o Giro no Flutter?', who: 'chegando', kind: 'comecar', expect: { pages: ['Comece aqui'] } },
+  { q: 'Quais são os princípios do Giro?', who: 'chegando', kind: 'comecar', expect: { pages: ['Princípios'] } },
+  { q: 'Como usar o Giro com o Copilot?', who: 'chegando', kind: 'comecar', expect: { pages: ['Fixe o Giro na sua IA'] }, ok: { pages: ['Giro e IA'] } },
+];

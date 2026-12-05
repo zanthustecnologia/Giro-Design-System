@@ -1,0 +1,73 @@
+/*
+ * Fixe o Giro na sua IA (/ia/fixar). Reaproveita o código e as notas de start.css, as seções
+ * de contribute.css e o texto de ai.css. Aqui: os botões do texto fixo, a escolha da IA e os
+ * passos de cada guia.
+ * Só tokens semânticos.
+ */
+
+.pin__text {
+  max-width: 760px;
+  margin-top: var(--space-stack-md);
+}
+
+.pin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-sm);
+  margin-top: var(--space-stack-md);
+}
+
+.pin__status {
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.pin__switch {
+  max-width: 320px;
+  padding-bottom: var(--space-stack-lg);
+}
+
+.pin__guide {
+  max-width: 760px;
+}
+
+.pin__name {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pin__name span {
+  margin-left: var(--space-gap-xs);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
+.pin__steps {
+  display: grid;
+  gap: var(--space-stack-sm);
+  margin-top: var(--space-stack-md);
+  padding-left: 1.4em;
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.pin__steps li::marker {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.pin__steps code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.pin__guide .aitext,
+.pin__guide .start-note {
+  margin-top: var(--space-stack-md);
+}

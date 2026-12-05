@@ -1,0 +1,479 @@
+/*
+ * Giro para IA: o botão do canto (no dock, ao lado do aviso de tema), a forma animada
+ * (Persona) e o console que nasce do botão.
+ */
+
+/* ---------- Dock: canto inferior direito, alinhado à borda do header ---------- */
+
+.hubdock {
+  position: fixed;
+  right: calc((100% - min(100% - 64px, 1136px)) / 2);
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: right 0.3s ease;
+}
+
+body:has(.header--scrolled) .hubdock {
+  right: calc((100% - min(100% - 48px, 1152px)) / 2);
+}
+
+/* Com um Drawer, Modal ou Dialog aberto, o dock sai: o painel cobre a página. */
+body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock {
+  visibility: hidden;
+}
+
+/* ---------- A personalidade (ver lib/persona.ts e Persona.tsx) ---------- */
+
+.persona {
+  display: block;
+  flex: none;
+  /* O brilho passa da borda do desenho. */
+  overflow: visible;
+  color: var(--color-icon-brand);
+  pointer-events: none;
+}
+
+/* ---------- O botão ---------- */
+
+.aifab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--radius-full);
+  /* A mesma superfície do console, que nasce dele. */
+  background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  cursor: pointer;
+  animation: aifab-in var(--motion-duration-appear) var(--motion-easing-enter);
+  transition: border-color var(--motion-duration-interact) ease;
+}
+
+.aifab:hover {
+  border-color: color-mix(in srgb, var(--color-border-brand) 60%, transparent);
+}
+
+.aifab:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+@keyframes aifab-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- O botão some enquanto o console está aberto (o console nasce dele) ---------- */
+
+.aifab[data-hidden] {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-disappear) var(--motion-easing-exit),
+    transform var(--motion-duration-disappear) var(--motion-easing-exit);
+}
+
+/* ---------- O console ---------- */
+
+/*
+ * A mesma linguagem do header do Hub: superfície do tema com desfoque, borda fina e sombra
+ * de sobreposição. Sem brilho nem borda animada: quem tem vida é a personalidade.
+ */
+.aiconsole {
+  /* Ancorado no canto do dock: cresce para cima e para a esquerda, a partir do botão. */
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text-primary);
+  transform-origin: bottom right;
+  overflow: hidden;
+  animation: aiconsole-in var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole[data-phase='closing'] {
+  animation: aiconsole-out var(--motion-duration-collapse) var(--motion-easing-exit) both;
+}
+
+.aiconsole__scroll {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Cabeçalho: a personalidade e o que ela diz. */
+
+/*
+ * A fala nasce na linha do centro da personalidade e cresce igual para cima e para baixo.
+ * A altura é a de três linhas de fala: o console não pula quando ela muda.
+ */
+.aiconsole__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: calc(var(--font-line-height-body-md) * 3 + 32px);
+  padding: 16px 12px 16px 16px;
+}
+
+.aiconsole__core {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.aiconsole__speech {
+  flex: 1;
+  min-width: 0;
+}
+
+.aiconsole__say {
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-title);
+  line-height: var(--font-line-height-body-md);
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+/* O cursor da fala: firme enquanto digita, piscando quando espera. */
+.typed__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: var(--color-icon-brand);
+  vertical-align: -0.15em;
+  animation: typed-blink 1s steps(1) infinite;
+}
+
+.typed__caret[data-typing] {
+  animation: none;
+}
+
+@keyframes typed-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.aiconsole__say[data-tone='success'] {
+  color: var(--color-text-success);
+}
+
+.aiconsole__say[data-tone='error'] {
+  color: var(--color-text-alert);
+}
+
+.aiconsole__head > :last-child {
+  align-self: flex-start;
+}
+
+/* Corpo */
+
+.aiconsole__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px 16px;
+}
+
+/* O conteúdo sobe em cascata quando o console abre. */
+.aiconsole__body > * {
+  animation: aiconsole-rise var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__body > :nth-child(2) { animation-delay: 40ms; }
+.aiconsole__body > :nth-child(3) { animation-delay: 80ms; }
+
+/* O campo: o mesmo desenho dos campos do Giro, com a barra de ações por dentro. */
+
+.aiconsole__composer {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  transition: border-color var(--motion-duration-interact) ease;
+}
+
+.aiconsole__composer:hover {
+  border-color: var(--color-border-strong);
+}
+
+.aiconsole__composer:focus-within {
+  border-color: var(--color-border-brand);
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 1px;
+}
+
+.aiconsole__input {
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 14px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-body-md);
+  line-height: var(--font-line-height-body-md);
+  resize: none;
+}
+
+.aiconsole__input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* O contorno de foco é o do campo inteiro. */
+.aiconsole__input:focus {
+  outline: none;
+}
+
+/* Os controles que ela explica (mouse ou foco). */
+.aiconsole__explain {
+  display: inline-flex;
+}
+
+.aiconsole__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* O foco da tarefa: o que ela encontrou no Giro, aparecendo enquanto a pessoa escreve. */
+.aiconsole__focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0 12px 4px;
+  list-style: none;
+}
+
+.aiconsole__focus a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-text-brand);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  line-height: var(--font-line-height-label-sm);
+  text-decoration: none;
+  animation: aiconsole-found var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__focus a:hover {
+  text-decoration: underline;
+}
+
+.aiconsole__focus a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* Abaixo do campo: para quais IAs serve o modo e o tamanho do texto. */
+.aiconsole__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -8px 2px 0;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.aiconsole__size kbd {
+  min-width: 20px;
+  padding: 0 5px;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xs);
+  font: inherit;
+  font-size: var(--font-size-label-sm);
+  text-align: center;
+}
+
+.aiconsole__size kbd:first-of-type {
+  margin-left: 6px;
+}
+
+/* Leve também */
+
+.aiconsole__extras {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.aiconsole__label {
+  margin: 0;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  line-height: var(--font-line-height-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aiconsole__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-body-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-interact) ease,
+    color var(--motion-duration-interact) ease;
+}
+
+.aiconsole__chip span {
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__chip:hover {
+  border-color: var(--color-border-brand);
+  color: var(--color-text-brand);
+}
+
+.aiconsole__chip:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* Rodapé: as versões que a IA recebe. */
+.aiconsole__foot {
+  padding: 10px 16px;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--font-line-height-label-sm);
+  color: var(--color-text-secondary);
+}
+
+@keyframes aiconsole-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3) translateY(12px);
+    border-radius: 48px;
+  }
+}
+
+@keyframes aiconsole-out {
+  to {
+    opacity: 0;
+    transform: scale(0.3) translateY(12px);
+  }
+}
+
+@keyframes aiconsole-found {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes aiconsole-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Celular: só a forma no botão; o console vira uma folha no pé da página ---------- */
+
+@media (max-width: 640px) {
+  .hubdock,
+  body:has(.header--scrolled) .hubdock {
+    right: var(--hub-gutter-mobile);
+    bottom: var(--hub-gutter-mobile);
+  }
+
+  .aifab {
+    padding: 8px;
+  }
+
+  .aiconsole {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100dvh - 24px);
+  }
+
+  .aifab__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hubdock,
+  .aifab,
+  .aiconsole,
+  .aiconsole__body > *,
+  .aiconsole__focus a,
+  .typed__caret {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Sem teclado físico, o atalho não serve. */
+@media (hover: none) {
+  .aiconsole__size kbd {
+    display: none;
+  }
+}

@@ -1,0 +1,69 @@
+/**
+ * A voz da personalidade do Giro para IA: tudo o que ela diz, num lugar só. O console
+ * (AiFab) fala com estes textos e a página da personalidade mostra os mesmos, então a
+ * documentação é sempre o que ela diz de verdade.
+ *
+ * Como ela fala: em primeira pessoa, em frases curtas, dizendo o que faz e o próximo passo.
+ * Sem "talvez", sem desculpas, sem exclamação (só no cumprimento).
+ */
+
+/** "A, B e C". */
+export const listNames = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
+
+/** "1 prop obsoleta", "2 props obsoletas"; zero não diz nada. */
+const plural = (count: number, one: string, many: string) => (count === 0 ? '' : `${count} ${count === 1 ? one : many}`);
+
+export const VOICE = {
+  /** A apresentação, na primeira vez da sessão. A última frase fica. */
+  intro: ['Olá!', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Me diga o que você vai criar.'],
+  found: (names: string[]) => `Vou destacar ${listNames(names)}. Copie e cole na sua IA.`,
+  whole: 'Não achei nada específico, então levo o Giro inteiro. Copie e cole na sua IA.',
+  /** Numa diretriz, num padrão ou num estilo, o pedido final da apresentação vira este. */
+  here: (title: string) => `Você está em ${title}. Me diga o que vai criar e eu levo esta página junto.`,
+  /** A tarefa pede algo que o Giro não tem: ela avisa antes de destacar o resto. */
+  missing: (names: string[]) => `O Giro não tem ${listNames(names)}; aviso a IA.`,
+  /** A tarefa cita a IA: ela troca o modo e diz por quê. */
+  assistant: (name: string, mode: 'link' | 'text') =>
+    mode === 'text'
+      ? `${name} não abre links: mudei para Texto, com as páginas inteiras.`
+      : `${name} lê páginas na web: mudei para Link.`,
+  /** A pessoa colou código: ela confere com o Giro. */
+  reviewing: 'Isso é código. Estou conferindo com o Giro…',
+  reviewed: (counts: { imports: number; props: number; required: number; deprecated: number; tokens: number }) => {
+    const parts = [
+      plural(counts.imports, 'import inexistente', 'imports inexistentes'),
+      plural(counts.props, 'prop inválida', 'props inválidas'),
+      plural(counts.required, 'prop obrigatória faltando', 'props obrigatórias faltando'),
+      plural(counts.deprecated, 'prop obsoleta', 'props obsoletas'),
+      plural(counts.tokens, 'valor sem token', 'valores sem token'),
+    ].filter(Boolean);
+    return parts.length
+      ? `Conferi: ${listNames(parts)}. Copie para a IA corrigir.`
+      : 'Conferi o código e está tudo no Giro. Se quiser, copie para a IA revisar o resto.';
+  },
+  noGiro: 'Não achei componentes do Giro neste código. Copie e cole na IA para ela refazer com o Giro.',
+  working: 'Montando o texto…',
+  ready: 'Pronto. Cole na conversa da IA.',
+  readyPage: (title: string) => `Pronto: ${title}. Cole na conversa da IA.`,
+  blocked: 'O navegador bloqueou a cópia. Baixe o giro-completo.md e anexe na conversa.',
+  /** Ao passar o mouse ou o foco num controle, ela diz para que ele serve. */
+  explain: {
+    link: 'Link: a IA recebe a tarefa e os links do Giro, e lê as páginas na web. Para ChatGPT, Claude e Gemini.',
+    text: 'Texto: levo as páginas inteiras no texto copiado. Para IAs que não abrem links, como Copilot e Adapta.',
+    copy: 'Copio a tarefa com o que encontrei no Giro. Depois é só colar na sua IA.',
+    copyEmpty: 'Sem tarefa, copio o Giro inteiro, para a IA conhecer o sistema antes de você pedir.',
+    page: (title: string) => `Copio a página ${title} para você perguntar sobre ela na sua IA.`,
+    everything: 'Baixe o Giro inteiro em um arquivo e anexe na conversa. Funciona em qualquer IA.',
+    instructions: 'As regras que eu passo para a IA usar o Giro. Abra para ler.',
+    tokens: 'Todos os tokens do Giro, com os valores. Abra para ler.',
+    focus: (title: string) => `Abra para ver o que a IA recebe sobre ${title}.`,
+    pin: (where: string) => `Fixe o Giro ${where} uma vez, e toda conversa nova já segue o Giro, sem colar nada.`,
+  },
+  /** O Giro fixado na IA da pessoa ficou para trás (lib/ai-pin.ts). */
+  stale: (where: string, from: string, to: string) =>
+    `O Giro mudou desde que você o fixou ${where} (${from} → ${to}). Troque o arquivo no projeto da IA.`,
+};
+
+/** Tempo de leitura depois de digitar uma frase da apresentação, antes da próxima. */
+export const readMs = (text: string) => 700 + text.length * 22;

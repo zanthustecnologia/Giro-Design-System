@@ -1,13 +1,9 @@
 /*
  * Aviso do tema customizado (BrandFab): uma pílula no canto inferior direito, só quando
- * o Hub está com a marca criada no Playground de temas.
+ * o Hub está com a marca criada no Playground de temas. Fica no dock do canto, ao lado do
+ * Giro para IA (posição em ai-fab.css).
  */
 .brandfab {
-  position: fixed;
-  /* Alinhado à borda direita do header (mesma largura e máximo; ver header.css). */
-  right: calc((100% - min(100% - 64px, 1136px)) / 2);
-  bottom: 16px;
-  z-index: 50;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -21,12 +17,6 @@
   box-shadow: var(--shadow-raised);
   color: var(--color-text-primary);
   animation: brandfab-in 0.2s ease-out;
-  transition: right 0.3s ease;
-}
-
-/* Com a página rolada o header alarga um pouco; o aviso acompanha. */
-body:has(.header--scrolled) .brandfab {
-  right: calc((100% - min(100% - 48px, 1152px)) / 2);
 }
 
 .brandfab__link {
@@ -88,17 +78,8 @@ body:has(.header--scrolled) .brandfab {
   }
 }
 
-@media (max-width: 640px) {
-  .brandfab,
-  body:has(.header--scrolled) .brandfab {
-    right: var(--hub-gutter-mobile);
-    bottom: var(--hub-gutter-mobile);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .brandfab {
     animation: none;
-    transition: none;
   }
 }

@@ -1,0 +1,144 @@
+---
+import { Button } from '@giro-ds/react';
+import { Code } from 'astro:components';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PinSwitch from '../../components/ai/PinSwitch';
+import { HUB } from '../../components/links';
+import Layout from '../../layouts/Layout.astro';
+import { AI_FILES, VERSIONS } from '../../lib/ai';
+import { inline } from '../../lib/ai-address';
+import { PIN_GUIDES, PIN_LIMIT, PIN_STORAGE, pinText } from '../../lib/ai-pin';
+import '../../styles/page.css';
+import '../../styles/start.css';
+import '../../styles/contribute.css';
+import '../../styles/ai.css';
+import '../../styles/pin.css';
+
+/*
+ * Fixe o Giro na sua IA: o texto fixo e o arquivo, uma vez, nas instruções da IA de cada
+ * pessoa. Tudo vem de lib/ai-pin.ts. Todos os guias estão no HTML (a IA e a busca leem
+ * todos); o PinSwitch mostra o da IA escolhida.
+ */
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+const PIN_TEXT = pinText(VERSIONS);
+const TEST = 'Crie um formulário de login com e-mail e senha.';
+---
+
+<Layout
+  title="Fixe o Giro na sua IA — Giro Design System"
+  description="Cole o texto fixo e o arquivo do Giro uma vez no ChatGPT, no Claude, no Gemini, no Copilot ou no editor, e toda conversa já segue o Giro."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb parents={[{ label: 'Giro e IA', href: HUB.ai }]} current="Fixe o Giro na sua IA" />
+      <h1 class="doc-title">Fixe o Giro na sua IA</h1>
+      <p class="doc-text">
+        Colar o endereço do Giro na conversa não basta: a IA esquece na próxima. Fixe uma vez, nas instruções da IA que
+        você usa, e toda conversa nova já segue o Giro.
+      </p>
+    </header>
+
+    <section class="csection" aria-labelledby="texto-fixo">
+      <h2 class="start-heading" id="texto-fixo">1. O texto fixo</h2>
+      <p class="aitext">
+        Diz à IA para seguir o Giro e onde ele está. Aponta para o
+        <a class="start-link" href={AI_FILES.instructions}>{AI_FILES.instructions}</a>, que é sempre o atual, e cabe no
+        menor campo de instruções ({PIN_TEXT.length} de {PIN_LIMIT.toLocaleString('pt-BR')} caracteres).
+      </p>
+      <div class="scode pin__text">
+        <Code code={PIN_TEXT} lang="markdown" themes={CODE_THEMES} defaultColor={false} />
+      </div>
+      <div class="pin__actions">
+        <Button id="pin-copy" size="sm">Copiar o texto fixo</Button>
+        <Button href="/ai/fixar.md" download="giro-instrucoes.md" variant="outlined" size="sm">Baixar como .md</Button>
+        <p class="pin__status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="csection" aria-labelledby="arquivo">
+      <h2 class="start-heading" id="arquivo">2. O arquivo</h2>
+      <p class="aitext">
+        O Giro inteiro num arquivo: regras, componentes com as props e tokens, de <code>@giro-ds/react {VERSIONS.react}</code>.
+        Anexado ao projeto, a IA consulta mesmo quando não consegue abrir links.
+      </p>
+      <div class="pin__actions">
+        <Button id="pin-file" href={AI_FILES.everything} download="giro-completo.md" variant="outlined" size="sm">
+          Baixar giro-completo.md
+        </Button>
+      </div>
+    </section>
+
+    <section class="csection" aria-labelledby="na-sua-ia">
+      <h2 class="start-heading" id="na-sua-ia">3. Na sua IA</h2>
+      <div class="pin__switch">
+        <PinSwitch client:load guides={PIN_GUIDES.map((guide) => ({ id: guide.id, name: guide.name }))} />
+      </div>
+
+      {PIN_GUIDES.map((guide, index) => (
+        <div class="pin__guide" id={guide.id} data-pin-guide={guide.id} hidden={index !== 0}>
+          <h3 class="pin__name">
+            {guide.name} <span>{guide.feature}</span>
+          </h3>
+          <ol class="pin__steps">
+            {guide.steps.map((step) => <li set:html={inline(step)} />)}
+          </ol>
+          {guide.id === 'editor' && (
+            <p class="aitext">
+              Como conectar o MCP em cada editor: <a class="start-link" href={`${HUB.ai}#giro-mcp`}>Giro MCP</a>.
+            </p>
+          )}
+          {guide.fallback && <p class="start-note">{guide.fallback}</p>}
+        </div>
+      ))}
+    </section>
+
+    <section class="csection" aria-labelledby="confira">
+      <h2 class="start-heading" id="confira">Confira se funcionou</h2>
+      <p class="aitext">Numa conversa nova, peça:</p>
+      <div class="scode pin__text">
+        <Code code={TEST} lang="text" themes={CODE_THEMES} defaultColor={false} />
+      </div>
+      <p class="aitext">
+        A resposta deve importar <code>TextField</code> e <code>Button</code> de <code>@giro-ds/react</code> e usar só
+        tokens semânticos no CSS. Para conferir as props, cole o código no <strong>Usar com IA</strong>, no canto da
+        página: ele confere com as mesmas regras do Giro MCP.
+      </p>
+    </section>
+
+    <section class="csection" aria-labelledby="atualizado">
+      <h2 class="start-heading" id="atualizado">Mantenha atualizado</h2>
+      <p class="aitext">
+        O link do texto fixo é sempre o Giro atual. O arquivo é uma cópia: quando sair uma versão nova do
+        <code>@giro-ds/react</code>, troque o arquivo no projeto. Se você copiou o texto fixo por esta página, o
+        <strong>Usar com IA</strong> lembra a versão e avisa quando o Giro mudar. As versões estão no
+        <a class="start-link" href={HUB.changelog}>changelog</a>.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<script define:vars={{ text: PIN_TEXT, react: VERSIONS.react, storage: PIN_STORAGE }}>
+  // Guarda o que foi fixado e em qual IA: o "Usar com IA" avisa quando o Giro mudar.
+  const remember = () => {
+    try {
+      const guide = document.documentElement.dataset.pinChoice || localStorage.getItem(storage.assistant) || 'outra';
+      localStorage.setItem(storage.pinned, JSON.stringify({ guide, react }));
+    } catch (e) {
+      /* sem armazenamento: sem aviso de versão */
+    }
+  };
+  const status = document.querySelector('.pin__status');
+  document.getElementById('pin-copy')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Copiado. Cole nas instruções da sua IA.';
+      remember();
+    } catch (e) {
+      status.textContent = 'Não consegui copiar. Selecione o texto acima e copie.';
+    }
+    setTimeout(() => (status.textContent = ''), 4000);
+  });
+  document.getElementById('pin-file')?.addEventListener('click', remember);
+  document.querySelector('a[href="/ai/fixar.md"]')?.addEventListener('click', remember);
+</script>

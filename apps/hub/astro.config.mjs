@@ -3,11 +3,12 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
+import aiContext from './integrations/ai-context.mjs';
 import docsSites from './integrations/docs-sites.mjs';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://giro.design',
+  site: 'https://giro.zanthusonline.com.br',
   integrations: [
     react(),
     mdx(),
@@ -15,6 +16,8 @@ export default defineConfig({
     sitemap({ filter: (page) => !page.includes('/admin') }),
     // Storybook em /storybook e Widgetbook em /widgetbook (ver integrations/docs-sites.mjs).
     docsSites(),
+    // Giro para IA: markdown das páginas, giro-completo.md e a conferência de links (ver integrations/ai-context.mjs).
+    aiContext(),
   ],
   markdown: {
     // Código nos dois temas: o CSS do post escolhe a paleta pelo data-theme.
