@@ -1,0 +1,9 @@
+{
+  "name": "flutter_giro",
+  "private": true,
+  "description": "Liga o pacote Flutter ao pipeline do monorepo. A versão e as dependências ficam no pubspec.yaml.",
+  "scripts": {
+    "lint": "node ../../scripts/flutter.mjs analyze --no-fatal-infos",
+    "test": "node ../../scripts/flutter.mjs test"
+  }
+}

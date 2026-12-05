@@ -1,4 +1,7 @@
-export 'package:flutter/material.dart' show 
+// O ButtonBar está depreciado no Flutter: use o OverflowBar. O reexport continua
+// para não quebrar quem já usa; o aviso aparece em quem chama o ButtonBar.
+export 'package:flutter/material.dart' show
+  // ignore: deprecated_member_use
   ButtonBar,
   OverflowBar;
 

@@ -18,6 +18,16 @@
     "lint": { "dependsOn": ["^lint"], "outputs": [] },
     "typecheck": { "dependsOn": ["^typecheck"], "outputs": [] },
     "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] },
+    "flutter_giro#lint": {
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
+    "flutter_giro#test": {
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
     "clean": { "cache": false }
   }
 }
