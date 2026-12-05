@@ -1,0 +1,1004 @@
+/*
+ * Layout, Toque e densidade e os Padrões (Formulários, Vazio, carregando e erro, Tabelas e
+ * filtros, Ações destrutivas). Desenhos no estilo de especificação, com superfícies planas,
+ * linhas de 1px e só tokens semânticos; os componentes reais do Giro aparecem parados.
+ */
+
+.fsection > :is(.wclasses, .regions, .panatomy, .ptable-demo, .pbulk, .densities, .pcode, .pstate-offline) {
+  margin-top: var(--space-stack-lg);
+}
+
+.fsection > .regions + .a11y-principles,
+.fsection > .ptable-demo + .panatomy__parts,
+.fsection > .gtable + .gtable {
+  margin-top: var(--space-gap-sm);
+}
+
+.fsection > :is(.pbulk, .pstate-offline, .pcode) + .rules,
+.fsection > .wclasses + .a11y-caption + .rules {
+  margin-top: var(--space-stack-lg);
+}
+
+/* Hachura de 1px, a mesma de Espaçamento: o espaço vazio que o token define. */
+.wframe {
+  --hatch: repeating-linear-gradient(-45deg, var(--color-border-default) 0 1px, transparent 1px 5px);
+}
+
+/* Algarismos de mesma largura nos números dos desenhos. */
+.wclass__specs code,
+.ptable__num,
+.ptable td:nth-child(4),
+.pbulk__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== LAYOUT: CLASSES DE LARGURA ===== */
+.wclasses {
+  display: grid;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+  list-style: none;
+}
+
+.wclass {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: center;
+  gap: var(--space-gap-lg);
+  padding: var(--space-container-md);
+}
+
+.wclass + .wclass {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.wclass__stage {
+  display: flex;
+  min-width: 0;
+}
+
+/* A margem é hachurada; as colunas, faixas cheias com o espaço entre elas. */
+.wframe {
+  display: block;
+  height: 56px;
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--hatch);
+}
+
+.wframe__columns {
+  display: grid;
+  gap: var(--wframe-gap);
+  height: 100%;
+  background: var(--color-surface-default);
+}
+
+.wframe__columns > span {
+  background: var(--color-surface-subtle);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-subtle);
+}
+
+.wclass__info {
+  display: grid;
+  gap: var(--space-stack-2xs);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+}
+
+.wclass__name {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.wclass__range {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  color: var(--color-text-primary);
+}
+
+.wclass__where {
+  color: var(--color-text-secondary);
+}
+
+.wclass__specs {
+  display: grid;
+  margin-top: var(--space-stack-xs);
+  color: var(--color-text-secondary);
+}
+
+.wclass__specs code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  color: var(--color-text-primary);
+}
+
+/* ===== LAYOUT: REGIÕES ===== */
+.regions {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr) 26%;
+  grid-template-rows: 44px 220px;
+  gap: var(--space-gap-xs);
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-sunken);
+}
+
+.regions > span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+  padding: var(--space-inset-sm);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-secondary);
+}
+
+.regions__header {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.regions__content > span:first-child {
+  margin-bottom: var(--space-stack-xs);
+}
+
+/* O painel é opcional: contorno tracejado. */
+.regions .regions__panel {
+  border-style: dashed;
+  background: var(--color-surface-default);
+}
+
+.regions__bar {
+  display: block;
+  width: 70%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+}
+
+.regions__bar--title {
+  width: 40%;
+  height: 12px;
+  background: var(--color-text-primary);
+}
+
+.regions__block {
+  display: block;
+  flex: 1;
+  margin-top: var(--space-stack-xs);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+/* ===== LAYOUT: LARGURA DO FORMULÁRIO ===== */
+.wform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  width: 62%;
+}
+
+.wform--stretched {
+  width: 100%;
+}
+
+.wform__row {
+  display: flex;
+  gap: var(--space-gap-sm);
+}
+
+.wform__row > .wform__field {
+  flex: 1;
+}
+
+.wform__field {
+  display: block;
+  flex: none;
+  height: 24px;
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+}
+
+.wform__row > .wform__field--short {
+  flex: 0 0 34%;
+}
+
+.wform__field--medium {
+  width: 70%;
+}
+
+/* ===== TOQUE E DENSIDADE ===== */
+.context__need {
+  margin-top: auto;
+  padding-top: var(--space-stack-md);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.densities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.density {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-stack-md);
+  padding: var(--space-container-md);
+}
+
+.density + .density {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* Os botões alinham pela base, para a diferença de altura ficar à vista. */
+.density__stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 96px;
+}
+
+.density__name {
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-secondary);
+}
+
+.pcode pre {
+  padding: var(--space-container-sm) var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default) !important;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.pcode .astro-code,
+.pcode .astro-code span {
+  color: var(--shiki-light);
+}
+
+[data-theme='dark'] .pcode .astro-code,
+[data-theme='dark'] .pcode .astro-code span {
+  color: var(--shiki-dark);
+}
+
+.gsample > .ptouch-row {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: var(--space-gap-md);
+}
+
+.gsample > .ptouch-row--tight {
+  justify-content: center;
+  gap: var(--space-gap-2xs);
+}
+
+.ptouch-row__push {
+  flex: 1;
+}
+
+/* ===== MARCADORES DE ANATOMIA ===== */
+/* Número num círculo, fora do desenho, à esquerda da parte. */
+[data-marker] {
+  position: relative;
+}
+
+[data-marker]::before {
+  content: attr(data-marker);
+  position: absolute;
+  top: 2px;
+  left: -36px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-primary);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: var(--font-weight-label-strong);
+  line-height: 1;
+  color: var(--color-background-default);
+}
+
+.panatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.panatomy__stage {
+  padding: var(--space-container-md) var(--space-container-md) var(--space-container-md) 64px;
+  border-right: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.panatomy__parts {
+  display: grid;
+  align-content: center;
+  gap: var(--space-stack-lg);
+  padding: var(--space-container-md);
+  list-style: none;
+}
+
+.panatomy__parts li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-gap-sm);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.panatomy__parts strong {
+  display: block;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.panatomy__parts code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  color: var(--color-text-primary);
+}
+
+.panatomy__index {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-primary);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: var(--font-weight-label-strong);
+  line-height: 1;
+  color: var(--color-background-default);
+}
+
+/* Lista solta, abaixo de um desenho largo. */
+.panatomy__parts--row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap-lg);
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+/* ===== FORMULÁRIO DE EXEMPLO ===== */
+/* Os espaços são os do padrão: 32px entre linhas, 16px lado a lado, 40px entre grupos. */
+.pform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xl);
+  width: 100%;
+  max-width: 440px;
+  text-align: left;
+}
+
+.panatomy .pform {
+  gap: var(--space-stack-2xl);
+}
+
+/* O último campo e as ações ficam a stack.xl, como as outras linhas. */
+.panatomy .pform__actions {
+  margin-top: calc(var(--space-stack-xl) - var(--space-stack-2xl));
+}
+
+.pform__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xl);
+}
+
+.pform__group-title + * {
+  margin-top: calc(var(--space-stack-sm) - var(--space-stack-xl));
+}
+
+.pform__head {
+  display: grid;
+  gap: var(--space-stack-xs);
+}
+
+.pform__title {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pform__text {
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.pform__group-title {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.pform__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+}
+
+.pform__short {
+  width: 50%;
+}
+
+.pform__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-gap-md);
+}
+
+/* Evite: duas colunas soltas. */
+.pform--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-stack-xl) var(--space-gap-md);
+}
+
+/* ===== ESTADOS ===== */
+.pskeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+  height: 188px;
+  padding: var(--space-container-sm);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+}
+
+.pskeleton__title {
+  margin-bottom: var(--space-stack-xs);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pskeleton__row {
+  display: block;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-subtle);
+}
+
+.pskeleton__row--head {
+  height: 16px;
+  width: 60%;
+  margin-bottom: var(--space-stack-xs);
+}
+
+.pskeleton--blank {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Indicador giratório parado: um anel com um trecho mais forte. */
+.pspinner {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-border-subtle);
+  border-top-color: var(--color-text-secondary);
+  border-radius: var(--radius-full);
+}
+
+.pempty-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-stack-xs);
+  text-align: center;
+}
+
+.pempty-sample__title {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pempty-sample__text {
+  margin-bottom: var(--space-stack-sm);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.pstate-offline {
+  max-width: 640px;
+}
+
+/* ===== TABELA DE EXEMPLO ===== */
+.ptable-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  padding: var(--space-container-md) var(--space-container-md) var(--space-container-md) 64px;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.ptable-demo__toolbar,
+.ptable-demo__footer,
+.pbulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-xs);
+}
+
+/* Como no header da TableV2: busca à esquerda, filtros à direita. */
+.ptable-demo__toolbar {
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+}
+
+.ptable-demo__search {
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.ptable-demo__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-xs);
+}
+
+.ptable-demo__label {
+  margin-right: var(--space-gap-xs);
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+}
+
+.ptable-demo__push {
+  flex: 1;
+}
+
+.ptable-demo__footer {
+  gap: var(--space-gap-sm);
+  white-space: nowrap;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.ptable-demo__select,
+.ptable-demo__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: var(--space-inset-xs);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+
+.ptable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-primary);
+}
+
+.ptable th,
+.ptable td {
+  padding: var(--space-inset-xs) var(--space-inset-sm);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ptable thead th {
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-secondary);
+}
+
+.ptable .ptable__check {
+  width: 40px;
+  padding-inline: 0;
+}
+
+.ptable .ptable__num {
+  text-align: right;
+}
+
+.ptable__sorted {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-2xs);
+  color: var(--color-text-primary);
+}
+
+.ptable__link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ptable__row--selected td {
+  background: var(--color-surface-subtle);
+}
+
+/* Nas ações, o marcador fica no meio da altura dos botões. */
+.pform__actions[data-marker]::before,
+.ptable-demo__toolbar [data-marker]::before,
+.ptable-demo__footer[data-marker]::before {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* O marcador da célula fica fora da tabela, na margem do desenho. */
+.ptable [data-marker]::before {
+  top: 50%;
+  left: -40px;
+  transform: translateY(-50%);
+}
+
+.pbulk {
+  padding: var(--space-inset-sm) var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.pbulk__count {
+  margin-right: var(--space-gap-sm);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 1180px) {
+  .panatomy__parts--row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panatomy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panatomy__stage {
+    border-right: none;
+    border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  }
+}
+
+@media (max-width: 760px) {
+  .wclass {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack-md);
+  }
+
+  /* No celular as molduras ocupam a largura toda e mostram só a margem. */
+  .wclass .wframe {
+    width: 100% !important;
+  }
+
+  .wframe__columns > span {
+    display: none;
+  }
+
+  .regions {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .regions > span {
+    min-height: 44px;
+  }
+
+  .regions__content {
+    min-height: 160px;
+  }
+
+  .densities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .density + .density {
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
+    border-left: none;
+  }
+
+  .panatomy__parts--row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pform__row,
+  .pform--grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-stack-xl);
+  }
+
+  .pform__short {
+    width: 100%;
+  }
+
+  .gsample > .ptouch-row {
+    flex-wrap: wrap;
+  }
+
+  /* A tabela de exemplo rola dentro dela; a página não rola de lado. */
+  .ptable-demo {
+    overflow-x: auto;
+  }
+
+  .ptable-demo,
+  .panatomy__stage {
+    padding-left: var(--space-container-md);
+  }
+
+  .ptable-demo__footer {
+    flex-wrap: nowrap;
+    gap: var(--space-gap-xs);
+  }
+
+  [data-marker]::before {
+    display: none;
+  }
+}
+
+/* Tabela de espaços do formulário: a primeira coluna é a mais longa. */
+.pspacing thead th:first-child {
+  width: 44%;
+}
+
+/* ===== MENSAGENS ===== */
+.fsection > :is(.pvariants, .pinline, .pstats) {
+  margin-top: var(--space-stack-lg);
+}
+
+.fsection > :is(.pvariants, .pinline, .pstats) + .rules {
+  margin-top: var(--space-stack-lg);
+}
+
+/* Toast de exemplo: o mesmo desenho do Toast do Giro, superfície invertida, parado. */
+.ptoast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  align-self: center;
+  padding: var(--space-inset-xs) var(--space-inset-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-inverse);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-inverse);
+}
+
+.ptoast svg {
+  color: var(--color-icon-on-inverse-success);
+}
+
+.pvariants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+}
+
+.pvariant {
+  display: grid;
+  gap: var(--space-stack-xs);
+  align-content: start;
+}
+
+.pvariant > code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.pinline {
+  max-width: 360px;
+}
+
+/* ===== NAVEGAÇÃO ===== */
+.pnav {
+  display: grid;
+  gap: 2px;
+  width: 200px;
+  margin-inline: auto;
+  padding: var(--space-inset-xs);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+}
+
+.pnav__item {
+  padding: var(--space-inset-xs) var(--space-inset-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-primary);
+}
+
+.pnav__item--current {
+  background: var(--color-surface-subtle);
+  font-weight: var(--font-weight-label-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ===== VISUALIZAÇÃO DE DADOS ===== */
+.pstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.pstat {
+  display: grid;
+  gap: var(--space-stack-2xs);
+  padding: var(--space-container-md);
+}
+
+.pstat + .pstat {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pstat__label {
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+}
+
+.pstat__value {
+  font-size: var(--font-size-heading-sm);
+  font-weight: var(--font-weight-heading);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.pstat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-2xs);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Barras: trilho invisível, barra fina com canto de 4px só na ponta. */
+.pbars {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+}
+
+.pbars__row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.pbars__track {
+  display: block;
+}
+
+.pbars__bar {
+  display: block;
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.pbars__value {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.pbars__bar--brand { background: var(--color-icon-brand); }
+.pbars__bar--strong { background: var(--color-border-strong); }
+.pbars__bar--success { background: var(--color-text-success); }
+.pbars__bar--alert { background: var(--color-text-alert); }
+.pbars__bar--secondary { background: var(--color-text-secondary); }
+
+.pchart {
+  position: relative;
+  display: grid;
+  gap: var(--space-stack-2xs);
+  width: 100%;
+}
+
+.pchart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pchart__grid {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+}
+
+.pchart__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pchart__line--brand { stroke: var(--color-icon-brand); }
+.pchart__line--strong { stroke: var(--color-border-strong); }
+
+.pchart__dot {
+  fill: var(--color-icon-brand);
+  stroke: var(--color-surface-sunken);
+  stroke-width: 2;
+}
+
+.pchart__axes,
+.pchart__days {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.pmultiples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+  width: 100%;
+}
+
+.pchart__title {
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.pchart__end {
+  justify-self: end;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.pchart--small .pchart__days {
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .pvariants,
+  .pstats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pstat + .pstat {
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
+    border-left: none;
+  }
+}

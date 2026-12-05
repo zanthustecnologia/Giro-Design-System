@@ -10,7 +10,7 @@ const MenuIcon = () => (
 );
 
 /**
- * Menu do celular e de telas médias: os mesmos grupos do topo num Drawer do Giro, cada
+ * Menu do celular e de larguras médias: os mesmos grupos do topo num Drawer do Giro, cada
  * um com o nome em cima e os links embaixo.
  */
 export default function MobileMenu() {
@@ -51,7 +51,21 @@ export default function MobileMenu() {
             group.items ? (
               <section key={group.label} className="mobile-menu__group" aria-label={group.label}>
                 <h2 className="mobile-menu__heading">{group.label}</h2>
-                {group.items.map(item)}
+                {group.sections ? (
+                  <>
+                    {group.lead && item(group.lead)}
+                    {group.sections.map((section) => (
+                      <div key={section.label} className="mobile-menu__section" role="group" aria-label={section.label}>
+                        <h3 className="mobile-menu__subheading" aria-hidden="true">
+                          {section.label}
+                        </h3>
+                        {section.items.map(item)}
+                      </div>
+                    ))}
+                  </>
+                ) : (
+                  group.items.map(item)
+                )}
               </section>
             ) : (
               <div key={group.label} className="mobile-menu__group">

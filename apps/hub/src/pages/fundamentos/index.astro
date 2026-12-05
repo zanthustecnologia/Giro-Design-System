@@ -1,6 +1,6 @@
 ---
 import FoundationLayout from '../../layouts/FoundationLayout.astro';
-import { FOUNDATION_PAGES, foundationHref } from '../../data/foundations';
+import { FOUNDATION_SECTIONS, foundationHref } from '../../data/foundations';
 import { chain, cssVar, resolvedValue, stats } from '../../lib/tokens';
 import '../../styles/token-table.css';
 
@@ -43,7 +43,6 @@ const anatomyPath = ANATOMY.map(([part]) => part).join('.');
 
 const NAMING_EXAMPLES = ['color.text.primary', 'color.interactive.primary.hover', 'space.inset.md', 'button.filled.background.hover'];
 
-const pages = FOUNDATION_PAGES.filter((page) => page.slug !== '');
 ---
 
 <FoundationLayout
@@ -127,18 +126,24 @@ const pages = FOUNDATION_PAGES.filter((page) => page.slug !== '');
       Os valores vêm do pacote <code>@giro-ds/tokens</code>, publicado em CSS, SCSS, JavaScript e Dart.
     </p>
 
-    <ul class="fcards">
-      {pages.map((page) => (
-        <li class:list={['fcard', { 'fcard--soon': !page.ready }]}>
-          {page.ready ? (
-            <a class="fcard__title fcard__link" href={foundationHref(page.slug)}>{page.label}</a>
-          ) : (
-            <span class="fcard__title">{page.label}</span>
-          )}
-          <p class="fcard__text">{page.description}</p>
-          {!page.ready && <p class="fcard__meta">Em breve</p>}
-        </li>
-      ))}
-    </ul>
+    {FOUNDATION_SECTIONS.map((section) => (
+      <>
+        <h3 class="fsection__subtitle" id={`grupo-${section.id}`}>{section.label}</h3>
+        <p class="fsection__text">{section.description}</p>
+        <ul class="fcards" aria-labelledby={`grupo-${section.id}`}>
+          {section.pages.map((page) => (
+            <li class:list={['fcard', { 'fcard--soon': !page.ready }]}>
+              {page.ready ? (
+                <a class="fcard__title fcard__link" href={foundationHref(page.slug)}>{page.label}</a>
+              ) : (
+                <span class="fcard__title">{page.label}</span>
+              )}
+              <p class="fcard__text">{page.description}</p>
+              {!page.ready && <p class="fcard__meta">Em breve</p>}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
   </section>
 </FoundationLayout>

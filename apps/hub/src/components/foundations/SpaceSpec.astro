@@ -1,0 +1,71 @@
+---
+/**
+ * Diagrama de especificação de espaço (Espaçamento na prática). Blocos de conteúdo em
+ * linha e, entre eles, o espaço hachurado com a altura real do token; o nome e o valor
+ * ficam na coluna da direita. Os valores vêm do pacote de tokens.
+ * - field: um campo com o rótulo (o espaço entre os dois é do próprio componente).
+ * - fields / actions: dois campos ou dois botões lado a lado, com o gap informado.
+ */
+import { resolvedValue } from '../../lib/tokens';
+
+type Block = 'title' | 'text' | 'label' | 'field' | 'fields' | 'actions';
+type Row = { block: Block; gap?: string } | { space: string };
+
+interface Props {
+  rows: Row[];
+  /** Mostra o nome do token ao lado de cada espaço (padrão: sim). */
+  tags?: boolean;
+}
+
+const { rows, tags = true } = Astro.props;
+
+const cssVar = (token: string) => `var(--space-${token.replace('.', '-')})`;
+const px = (token: string) => resolvedValue(`space.${token}`);
+---
+
+<div class:list={['sspec', { 'sspec--tags': tags }]}>
+  {rows.map((row) =>
+    'space' in row ? (
+      <>
+        <span class="sspec__space" style={`height: ${cssVar(row.space)}`} />
+        {tags && (
+          <span class="sspec__tag">
+            <span>{row.space}</span> {px(row.space)}
+          </span>
+        )}
+      </>
+    ) : (
+      <>
+        <span class:list={['sspec__block', `sspec__block--${row.block}`]}>
+          {row.block === 'field' && (
+            <span class="sspec__field">
+              <span class="sspec__field-label" />
+              <span class="sspec__field-box" />
+            </span>
+          )}
+          {row.block === 'fields' && (
+            <>
+              <span class="sspec__field">
+                <span class="sspec__field-label" />
+                <span class="sspec__field-box" />
+              </span>
+              <span class="sspec__hgap" style={`width: ${cssVar(row.gap ?? 'gap.md')}`} />
+              <span class="sspec__field">
+                <span class="sspec__field-label" />
+                <span class="sspec__field-box" />
+              </span>
+            </>
+          )}
+          {row.block === 'actions' && (
+            <>
+              <span class="sspec__button" />
+              <span class="sspec__hgap" style={`width: ${cssVar(row.gap ?? 'gap.md')}`} />
+              <span class="sspec__button sspec__button--primary" />
+            </>
+          )}
+        </span>
+        {tags && <span />}
+      </>
+    ),
+  )}
+</div>

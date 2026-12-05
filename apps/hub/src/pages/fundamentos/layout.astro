@@ -1,0 +1,206 @@
+---
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { resolvedValue } from '../../lib/tokens';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+const px = (token: string) => resolvedValue(`space.${token}`);
+const cssVar = (token: string) => `var(--space-${token.replace('.', '-')})`;
+
+// Larguras de referência. O Giro ainda não tem tokens de breakpoint; margem e espaço entre colunas são tokens.
+const CLASSES = [
+  { name: 'Compacta', range: 'até 599px', where: 'Celular', columns: 4, margin: 'container.sm', gap: 'gap.md', width: 26 },
+  { name: 'Média', range: '600 a 1023px', where: 'Tablet, janela reduzida', columns: 8, margin: 'container.md', gap: 'gap.md', width: 52 },
+  { name: 'Expandida', range: '1024 a 1439px', where: 'Terminal com toque (1024 × 768 e 1366 × 768), notebook', columns: 12, margin: 'container.lg', gap: 'gap.lg', width: 78 },
+  { name: 'Grande', range: '1440px ou mais', where: 'Monitor de escritório', columns: 12, margin: 'container.lg', gap: 'gap.lg', width: 100 },
+];
+
+const REGIONS = [
+  { name: 'Cabeçalho', text: 'Nome do produto, busca global e conta. Altura fixa, sempre no topo.' },
+  { name: 'Navegação', text: 'As seções do produto. Fixa à esquerda na classe expandida; num Drawer nas menores.' },
+  { name: 'Conteúdo', text: 'Título da página, ações da página e o trabalho em si. É a única região que rola.' },
+  { name: 'Painel', text: 'Detalhe ou edição sem sair da lista. Opcional; vira Drawer nas classes menores.' },
+];
+
+const ADAPT = [
+  { element: 'Navegação', small: 'Num Drawer, aberto pelo botão de menu.', large: 'Fixa à esquerda.' },
+  { element: 'Campos lado a lado', small: 'Um por linha, com a largura toda.', large: `Lado a lado, com ${px('gap.md')} entre eles.` },
+  { element: 'Ações do formulário', small: 'Empilhadas, com a largura toda; a principal por último, perto do polegar.', large: 'Numa linha, no fim do formulário, com a principal à direita.' },
+  { element: 'Tabela', small: 'Cada linha vira um card com os três ou quatro dados principais.', large: 'Tabela completa, com cabeçalho fixo ao rolar.' },
+  { element: 'Painel lateral', small: 'Drawer com a largura toda.', large: 'Ao lado do conteúdo, sem cobrir a lista.' },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Estrutura',
+    [
+      'Regiões claras: cabeçalho, navegação, conteúdo e, se preciso, painel.',
+      'Só o conteúdo rola; cabeçalho e navegação ficam no lugar.',
+      'Formulário e texto corrido com largura máxima.',
+    ],
+  ],
+  [
+    'Larguras',
+    [
+      'Testado na menor e na maior largura em que o produto roda.',
+      'Margem e espaço entre colunas pelos tokens de cada classe.',
+      'Nenhuma rolagem horizontal na página, só dentro de tabelas.',
+    ],
+  ],
+  [
+    'Acessibilidade',
+    [
+      'Com 200% de zoom, nada se perde nem se sobrepõe.',
+      'A ordem de leitura continua a mesma quando o layout muda.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="layout"
+  intro="O layout divide a página em regiões e se adapta à largura da janela. Esta página mostra as larguras de referência, a grade e as margens, do celular ao monitor."
+>
+  <section class="fsection" aria-labelledby="classes">
+    <h2 class="fsection__title" id="classes">Classes de largura</h2>
+    <p class="fsection__text">
+      Em vez de projetar para cada aparelho, projete para quatro faixas de largura. Cada faixa tem um número de colunas,
+      uma margem e um espaço entre colunas.
+    </p>
+    <ul class="wclasses">
+      {CLASSES.map((item) => (
+        <li class="wclass">
+          <span class="wclass__stage" aria-hidden="true">
+            <span
+              class="wframe"
+              style={`width: ${item.width}%; padding-inline: ${cssVar(item.margin)}; --wframe-gap: ${cssVar(item.gap)}`}
+            >
+              <span class="wframe__columns" style={`grid-template-columns: repeat(${item.columns}, minmax(0, 1fr))`}>
+                {Array.from({ length: item.columns }, () => <span />)}
+              </span>
+            </span>
+          </span>
+          <span class="wclass__info">
+            <span class="wclass__name">{item.name}</span>
+            <span class="wclass__range">{item.range}</span>
+            <span class="wclass__where">{item.where}</span>
+            <span class="wclass__specs">
+              <span>{item.columns} colunas</span>
+              <span>margem <code>{item.margin}</code> {px(item.margin)}</span>
+              <span>entre colunas <code>{item.gap}</code> {px(item.gap)}</span>
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="a11y-caption">Molduras em proporção aproximada; margens e espaços com o valor real dos tokens.</p>
+    <ul class="rules">
+      <li>O Giro ainda não tem tokens de largura. Use estas faixas como referência nas media queries.</li>
+      <li>A faixa depende da largura da janela, não do aparelho: um monitor com a janela pela metade usa a classe média.</li>
+      <li>Projete para a menor e a maior largura em que o produto roda, e confira as do meio.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="regioes">
+    <h2 class="fsection__title" id="regioes">Regiões da página</h2>
+    <p class="fsection__text">
+      Toda página de um produto tem as mesmas regiões, no mesmo lugar. A pessoa aprende uma vez e acha tudo nas outras
+      páginas.
+    </p>
+    <div class="regions" aria-hidden="true">
+      <span class="regions__header"><span>Cabeçalho</span></span>
+      <span class="regions__nav"><span>Navegação</span></span>
+      <span class="regions__content">
+        <span>Conteúdo</span>
+        <span class="regions__bar regions__bar--title" />
+        <span class="regions__bar" />
+        <span class="regions__block" />
+      </span>
+      <span class="regions__panel"><span>Painel</span></span>
+    </div>
+    <ol class="a11y-principles">
+      {REGIONS.map((item, index) => (
+        <li class="a11y-principle">
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{item.name}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+    <ul class="rules">
+      <li>Cada região é um marco de navegação: <code>header</code>, <code>nav</code>, <code>main</code> e <code>aside</code>. Veja <a href="/fundamentos/acessibilidade#estrutura">Estrutura</a>.</li>
+      <li>Só o conteúdo rola. Cabeçalho e navegação ficam no lugar, para a pessoa nunca perder o caminho.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="largura-do-conteudo">
+    <h2 class="fsection__title" id="largura-do-conteudo">Largura do conteúdo</h2>
+    <p class="fsection__text">
+      Mais largura não é melhor para tudo. Texto e formulário esticados até a borda obrigam o olho a viajar; tabela e
+      painel aproveitam o espaço.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Formulário com a largura do monitor: o rótulo fica longe do fim do campo, e o CEP ocupa o mesmo que o endereço.">
+        <span class="wform wform--stretched">
+          <span class="wform__field" />
+          <span class="wform__field" />
+          <span class="wform__field" />
+        </span>
+      </DoDont>
+      <DoDont good text="Formulário com até 640px, à esquerda do conteúdo. A largura de cada campo sugere o tamanho da resposta.">
+        <span class="wform">
+          <span class="wform__field" />
+          <span class="wform__row">
+            <span class="wform__field wform__field--short" />
+            <span class="wform__field" />
+          </span>
+          <span class="wform__field wform__field--medium" />
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Texto corrido com até 75 caracteres por linha.</li>
+      <li>Formulário com até 640px de largura, alinhado à esquerda com o título. Veja <a href="/fundamentos/formularios">Formulários</a>.</li>
+      <li>Tabelas, painéis de indicadores e listas usam a largura toda do conteúdo.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="adaptar">
+    <h2 class="fsection__title" id="adaptar">Do celular ao monitor</h2>
+    <p class="fsection__text">
+      Quando a largura muda, o conteúdo se reorganiza, mas não some. A pessoa faz a mesma tarefa em qualquer classe.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Elemento</th>
+          <th scope="col">Compacta e média</th>
+          <th scope="col">Expandida e grande</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ADAPT.map((row) => (
+          <tr>
+            <th scope="row">{row.element}</th>
+            <td data-label="Compacta e média">{row.small}</td>
+            <td data-label="Expandida e grande">{row.large}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>Nada de rolagem horizontal na página. Ela só vale dentro de uma tabela larga, com a primeira coluna fixa.</li>
+      <li>A ordem de leitura não muda: o que vem primeiro no monitor vem primeiro no celular.</li>
+      <li>Com 200% de zoom, o layout passa para a classe de baixo e continua inteiro (WCAG 1.4.10).</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma página.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

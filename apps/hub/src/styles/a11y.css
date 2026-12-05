@@ -1,6 +1,7 @@
 /*
  * Página de Acessibilidade (Fundamentos). Mesma linguagem do Hub: superfícies planas,
  * linha de 1px, monocromático; a cor da marca só onde tem intenção (o foco) ou no hover.
+ * Os cards, o "Evite / Prefira" e o checklist também servem Usabilidade e Escrita.
  */
 
 .fsection > :is(.a11y-principles, .cscale, .dodont, .keyboard, .trap, .touch, .sr-examples, .flow, .structure, .assistive) {
@@ -388,6 +389,20 @@
 
 .dodont__item--do .dodont__label {
   color: var(--color-text-success);
+}
+
+/* A amostra cresce para os dois lados do par terem a mesma altura e o texto ficar na mesma linha. */
+.dodont__item > :is(.gsample, .dodont__code) {
+  flex: 1;
+}
+
+.dodont__code {
+  display: flex;
+  flex-direction: column;
+}
+
+.dodont__code pre {
+  flex: 1;
 }
 
 .dodont__text {
@@ -981,6 +996,14 @@
 .checklist__items {
   --checkbox-label-font-size: var(--font-size-body-sm);
   --checkbox-label-line-height: var(--font-line-height-body-sm);
+}
+
+/*
+ * O Checkbox tem área de toque de 40px com a caixa (22px) no centro: sobram 9px de cada
+ * lado. Puxa o item para a caixa ficar na mesma linha do título do grupo.
+ */
+.checklist__items > li > * {
+  margin-left: -9px;
 }
 
 /* ===== RESPONSIVO ===== */

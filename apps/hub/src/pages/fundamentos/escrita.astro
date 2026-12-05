@@ -1,0 +1,469 @@
+---
+import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
+import { Button, Callout, TextField } from '@giro-ds/react';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+
+// A voz não muda: são as quatro qualidades de todo texto do Giro.
+const VOICE = [
+  {
+    title: 'Clara',
+    text: 'Palavras do dia a dia de quem usa o produto. Termo técnico só quando a pessoa conhece.',
+    not: 'Jargão de sistema e sigla interna.',
+  },
+  {
+    title: 'Direta',
+    text: 'O mais importante vem primeiro, em frases curtas e na voz ativa.',
+    not: 'Rodeios como “Gostaríamos de informar que”.',
+  },
+  {
+    title: 'Respeitosa',
+    text: 'Trata a pessoa como capaz. O problema é da interface, nunca de quem usa.',
+    not: '“Você digitou errado”, “Ops!”.',
+  },
+  {
+    title: 'Confiante',
+    text: 'Diz o que acontece, sem hesitar e sem exagerar.',
+    not: '“Talvez”, “parece que”, “Incrível!”.',
+  },
+];
+
+// O tom muda com a situação.
+const TONE = [
+  { situation: 'Confirmação', tone: 'Breve, sem comemoração.', example: ['Pedido salvo.'] },
+  {
+    situation: 'Erro',
+    tone: 'Calmo. Diz o que houve e mostra a saída.',
+    example: ['Não foi possível salvar o pedido. Confira a conexão e tente de novo.'],
+  },
+  {
+    situation: 'Ação destrutiva',
+    tone: 'Sério. Diz a consequência antes da ação.',
+    example: ['Excluir 3 pedidos?', 'Não é possível desfazer.'],
+  },
+  {
+    situation: 'Aviso',
+    tone: 'Objetivo, com o prazo ou o impacto.',
+    example: ['O certificado digital vence em 15/12/2026. Renove para continuar emitindo notas.'],
+  },
+  {
+    situation: 'Estado vazio',
+    tone: 'Convidativo. Mostra o próximo passo.',
+    example: ['Nenhum produto cadastrado.', 'Cadastrar produto'],
+  },
+  {
+    situation: 'Ajuda',
+    tone: 'Próximo. Explica o porquê quando ele não é óbvio.',
+    example: ['Informe o CNPJ da loja. Ele aparece nas notas fiscais.'],
+  },
+];
+
+const GRAMMAR = [
+  {
+    topic: 'Maiúsculas',
+    rule: 'Só na primeira palavra e em nomes próprios, também em título, botão, menu e rótulo.',
+    good: ['Novo pedido'],
+    bad: ['Novo Pedido'],
+  },
+  {
+    topic: 'Ponto final',
+    rule: 'Sem ponto em rótulo, botão, título, item de menu e chip. Com ponto em frase completa: texto de apoio e mensagens.',
+    good: ['Salvar', 'Pedido salvo.'],
+    bad: ['Salvar.', 'Pedido salvo'],
+  },
+  {
+    topic: 'Exclamação',
+    rule: 'Não use. A mensagem já tem o destaque do componente.',
+    good: ['Pedido salvo.'],
+    bad: ['Pedido salvo com sucesso!'],
+  },
+  {
+    topic: 'Tratamento',
+    rule: 'Fale com a pessoa usando “você”. Nunca “o usuário”.',
+    good: ['Você ainda não tem pedidos.'],
+    bad: ['O usuário não possui pedidos.'],
+  },
+  {
+    topic: 'Verbos',
+    rule: 'Botão no infinitivo. Instrução no imperativo.',
+    good: ['Salvar', 'Informe o CPF.'],
+    bad: ['Salve', 'Informar o CPF.'],
+  },
+  {
+    topic: 'Números',
+    rule: 'Em algarismos, com ponto no milhar e vírgula no decimal.',
+    good: ['3 pedidos', '1.234,56'],
+    bad: ['três pedidos', '1,234.56'],
+  },
+  {
+    topic: 'Moeda',
+    rule: 'R$, um espaço e sempre duas casas decimais.',
+    good: ['R$ 1.234,50'],
+    bad: ['R$1234,5'],
+  },
+  {
+    topic: 'Data',
+    rule: 'dd/mm/aaaa em campos e tabelas; por extenso no texto. Em mensagem que pode ser lida depois, use o dia, não “amanhã”.',
+    good: ['04/12/2026', 'sexta-feira, 4 de dezembro'],
+    bad: ['12/4/26', 'amanhã'],
+  },
+  {
+    topic: 'Hora',
+    rule: '24 horas: 14:30 em campos e tabelas, 14h30 no texto.',
+    good: ['14:30', 'às 14h30'],
+    bad: ['2:30 PM', 'às 14:30hs'],
+  },
+  {
+    topic: 'Abreviações',
+    rule: 'Escreva por extenso. Sigla só quando a pessoa conhece, como CPF, CNPJ e NF-e; as outras vêm por extenso na primeira vez.',
+    good: ['por exemplo'],
+    bad: ['ex.', 'etc.', 'obs.'],
+  },
+  {
+    topic: 'Linguagem inclusiva',
+    rule: 'Prefira a forma neutra quando ela existe e soa natural.',
+    good: ['Boas-vindas', 'Quem compra'],
+    bad: ['Bem-vindo', 'O comprador'],
+  },
+];
+
+// Pares de palavras: o mesmo termo para a mesma ação em todos os produtos.
+const WORDS = [
+  { use: ['Entrar', 'Sair'], when: 'Acessar e deixar a conta.', avoid: ['Logar', 'Deslogar'] },
+  {
+    use: ['Cadastrar', 'Excluir'],
+    when: 'Um registro novo, como produto ou cliente; apagar de vez.',
+    avoid: ['Inserir', 'Deletar'],
+  },
+  {
+    use: ['Adicionar', 'Remover'],
+    when: 'Colocar ou tirar de uma lista, sem apagar o item.',
+    avoid: ['Excluir, quando nada é apagado'],
+  },
+  { use: ['Editar'], when: 'Mudar algo que já existe.', avoid: ['Alterar', 'Modificar'] },
+  { use: ['Salvar', 'Cancelar'], when: 'Guardar a mudança; desistir sem guardar.', avoid: ['Ok', 'Confirmar'] },
+  { use: ['Buscar'], when: 'Procurar por texto.', avoid: ['Pesquisar e Procurar no mesmo produto'] },
+];
+
+const COMPONENTS = [
+  {
+    name: 'Button',
+    rule: 'Verbo no infinitivo, com o objeto quando ajuda. De uma a três palavras.',
+    example: ['Excluir pedido'],
+  },
+  {
+    name: 'TextField',
+    rule: 'Rótulo sempre visível, curto e sem dois-pontos. O texto de apoio explica o formato. O placeholder não substitui o rótulo.',
+    example: ['CNPJ', 'Só os números'],
+  },
+  { name: 'Search', rule: 'Placeholder com o que dá para buscar.', example: ['Buscar por nome ou CPF'] },
+  {
+    name: 'Checkbox e Switch',
+    rule: 'Rótulo afirmativo, que descreve a opção ligada.',
+    example: ['Enviar a nota por e-mail'],
+  },
+  {
+    name: 'Dialog',
+    rule: 'Título com a ação ou a pergunta; o texto diz a consequência; os botões repetem o verbo.',
+    example: ['Excluir 3 pedidos?', 'Excluir', 'Cancelar'],
+  },
+  { name: 'Toast', rule: 'O que aconteceu, numa frase curta.', example: ['Pedido salvo.'] },
+  {
+    name: 'Callout',
+    rule: 'Título com o assunto; texto com o que fazer.',
+    example: ['Certificado perto de vencer', 'Renove em Configurações.'],
+  },
+  { name: 'Tooltip', rule: 'Complemento curto. Nunca a única forma de ver uma informação.', example: ['Copiar código'] },
+  { name: 'Chips', rule: 'Uma ou duas palavras.', example: ['Pago'] },
+];
+
+const EMPTY = [
+  { situation: 'Primeiro uso', example: ['Nenhum produto cadastrado.', 'Cadastrar produto'] },
+  {
+    situation: 'Busca sem resultado',
+    example: ['Nenhum resultado para “arroz 5kg”. Confira a grafia ou busque pelo código.'],
+  },
+  { situation: 'Filtro sem resultado', example: ['Nenhum pedido com esses filtros.', 'Limpar filtros'] },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Voz e tom',
+    [
+      'O mais importante está no começo da frase.',
+      'Frases curtas, na voz ativa, falando com “você”.',
+      'O tom combina com a situação: breve na confirmação, calmo no erro, sério na ação destrutiva.',
+      'Sem jargão, sem “Ops!” e sem exclamação.',
+    ],
+  ],
+  [
+    'Gramática e estilo',
+    [
+      'Maiúscula só na primeira palavra e em nomes próprios.',
+      'Ponto final só em frase completa.',
+      'Número, moeda, data e hora no padrão brasileiro.',
+      'Sem abreviação; sigla só quando a pessoa conhece.',
+      'O mesmo termo para a mesma ação em todo o produto.',
+    ],
+  ],
+  [
+    'Componentes e mensagens',
+    [
+      'Botões com verbo, sem “Ok”, “Sim” ou “Não”.',
+      'Todo campo com rótulo visível; o placeholder não substitui o rótulo.',
+      'Mensagem de erro diz o que houve e como resolver, junto do campo.',
+      'Estado vazio explica o motivo e mostra o próximo passo.',
+      'Imagem que informa tem texto alternativo.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="escrita"
+  intro="O texto também é interface. Escrito com o mesmo cuidado dos componentes, ele mostra o caminho, evita erros e dá ao produto uma voz só, do começo ao fim."
+>
+  <section class="fsection" aria-labelledby="tom-de-voz">
+    <h2 class="fsection__title" id="tom-de-voz">Tom de voz</h2>
+    <p class="fsection__text">
+      A <strong>voz</strong> é a personalidade do texto e é a mesma em todo o produto. O <strong>tom</strong> muda com a
+      situação, como numa conversa: mais leve numa confirmação, mais calmo num erro.
+    </p>
+    <ol class="a11y-principles voice">
+      {VOICE.map((item, index) => (
+        <li class="a11y-principle">
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{item.title}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+          <p class="voice__not"><strong>Não é:</strong> {item.not}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h3 class="fsection__subtitle">O tom em cada situação</h3>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Situação</th>
+          <th scope="col">Tom</th>
+          <th scope="col">Exemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {TONE.map((row) => (
+          <tr>
+            <th scope="row">{row.situation}</th>
+            <td data-label="Tom">{row.tone}</td>
+            <td data-label="Exemplo">{row.example.map((text) => <span class="gex">{text}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fsection" aria-labelledby="gramatica">
+    <h2 class="fsection__title" id="gramatica">Gramática e estilo</h2>
+    <p class="fsection__text">
+      As regras do português do Brasil aplicadas à interface. Valem para o produto, a documentação e o Hub.
+    </p>
+    <table class="gtable gtable--four">
+      <thead>
+        <tr>
+          <th scope="col">Tema</th>
+          <th scope="col">Regra</th>
+          <th scope="col" class="gtable__head gtable__head--do">
+            <Checkmark16Regular aria-hidden="true" />Prefira
+          </th>
+          <th scope="col" class="gtable__head gtable__head--dont">
+            <Dismiss16Regular aria-hidden="true" />Evite
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {GRAMMAR.map((row) => (
+          <tr>
+            <th scope="row">{row.topic}</th>
+            <td data-label="Regra">{row.rule}</td>
+            <td data-label="Prefira" class="gtable__do">{row.good.map((text) => <span class="gex">{text}</span>)}</td>
+            <td data-label="Evite" class="gtable__dont">{row.bad.map((text) => <span class="gex">{text}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h3 class="fsection__subtitle">Escolha de palavras</h3>
+    <p class="fsection__text">
+      Um termo para cada coisa, em todos os produtos. Se uma página diz “cliente”, a seguinte não troca por “consumidor”.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col" class="gtable__head gtable__head--do">
+            <Checkmark16Regular aria-hidden="true" />Use
+          </th>
+          <th scope="col">Para</th>
+          <th scope="col" class="gtable__head gtable__head--dont">
+            <Dismiss16Regular aria-hidden="true" />Evite
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {WORDS.map((row) => (
+          <tr>
+            <th scope="row" class="gtable__do">{row.use.map((text) => <span class="gex">{text}</span>)}</th>
+            <td data-label="Para">{row.when}</td>
+            <td data-label="Evite" class="gtable__dont">{row.avoid.map((text) => <span class="gex">{text}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fsection" aria-labelledby="componentes">
+    <h2 class="fsection__title" id="componentes">Texto nos componentes</h2>
+    <p class="fsection__text">
+      Cada componente tem um lugar para o texto, e cada lugar tem uma regra. A página de cada componente no Storybook
+      traz os detalhes.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Componente</th>
+          <th scope="col">Como escrever</th>
+          <th scope="col">Exemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {COMPONENTS.map((row) => (
+          <tr>
+            <th scope="row"><code>{row.name}</code></th>
+            <td data-label="Como escrever">{row.rule}</td>
+            <td data-label="Exemplo">{row.example.map((text) => <span class="gex">{text}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <div class="dodont">
+      <DoDont
+        good={false}
+        text="“Tem certeza?” com os botões “Sim” e “Não”: a pessoa precisa ler tudo para saber o que cada botão faz."
+      >
+        <div class="gdialog">
+          <p class="gdialog__title">Tem certeza?</p>
+          <p class="gdialog__text">Deseja continuar com esta operação?</p>
+          <div class="gsample__row">
+            <Button variant="outlined" size="sm">Não</Button>
+            <Button variant="filled" size="sm">Sim</Button>
+          </div>
+        </div>
+      </DoDont>
+      <DoDont
+        good
+        text="“Excluir 3 pedidos?”, a consequência no texto e os botões “Cancelar” e “Excluir”: cada um diz o que faz."
+      >
+        <div class="gdialog">
+          <p class="gdialog__title">Excluir 3 pedidos?</p>
+          <p class="gdialog__text">Os pedidos saem do relatório de vendas. Não é possível desfazer.</p>
+          <div class="gsample__row">
+            <Button variant="outlined" size="sm">Cancelar</Button>
+            <Button variant="filled" size="sm">Excluir</Button>
+          </div>
+        </div>
+      </DoDont>
+    </div>
+
+    <div class="dodont">
+      <DoDont good={false} text="Só o placeholder “Digite o CNPJ”: ele some ao digitar, e a pessoa perde a referência.">
+        <TextField placeholder="Digite o CNPJ" />
+      </DoDont>
+      <DoDont good text="Rótulo “CNPJ”, sempre visível, e o formato no texto de apoio: “Só os números”.">
+        <TextField label="CNPJ" helperText="Só os números" />
+      </DoDont>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="erros">
+    <h2 class="fsection__title" id="erros">Mensagens de erro</h2>
+    <p class="fsection__text">
+      A mensagem diz <strong>o que aconteceu</strong> e <strong>o que fazer</strong>, perto de onde está o problema.
+    </p>
+    <ul class="rules">
+      <li>Diga o que aconteceu em linguagem simples. Se um código ajuda o suporte, ele vem no fim, nunca sozinho.</li>
+      <li>Diga como resolver, ou o que o sistema vai fazer por conta própria.</li>
+      <li>Não culpe a pessoa. Evite “Ops!”, “Erro!” e “Inválido” sozinhos.</li>
+      <li>Erro de um campo aparece no campo, com o <code>errorMessage</code> do TextField. Erro geral vai num Callout, no topo do conteúdo.</li>
+      <li>Mantenha o que a pessoa já digitou.</li>
+    </ul>
+    <div class="dodont">
+      <DoDont good={false} text="“Campo inválido” não diz o que está errado nem como corrigir.">
+        <TextField label="CNPJ" value="1234567800019" error errorMessage="Campo inválido" />
+      </DoDont>
+      <DoDont good text="“Informe os 14 números do CNPJ” diz o problema e a correção de uma vez.">
+        <TextField label="CNPJ" value="1234567800019" error errorMessage="Informe os 14 números do CNPJ" />
+      </DoDont>
+    </div>
+    <div class="dodont">
+      <DoDont good={false} text="“Erro 500: falha na requisição” fala a língua do sistema e não diz o que acontece com a nota.">
+        <Callout variant="alert" text="Erro 500: falha na requisição." />
+      </DoDont>
+      <DoDont
+        good
+        text="O título diz o que não deu certo, e o texto diz o que o sistema vai fazer: a pessoa sabe que não perdeu a venda."
+      >
+        <Callout
+          variant="alert"
+          title="Não foi possível emitir a nota"
+          text="A Sefaz não respondeu. A nota fica pendente e é enviada de novo em 5 minutos."
+        />
+      </DoDont>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="estados-vazios">
+    <h2 class="fsection__title" id="estados-vazios">Estados vazios</h2>
+    <p class="fsection__text">
+      Um estado vazio diz por que não há conteúdo e qual é o próximo passo. A ação, quando existe, é um botão com o verbo.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Situação</th>
+          <th scope="col">Texto e ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {EMPTY.map((row) => (
+          <tr>
+            <th scope="row">{row.situation}</th>
+            <td data-label="Texto e ação">{row.example.map((text) => <span class="gex">{text}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fsection" aria-labelledby="texto-alternativo">
+    <h2 class="fsection__title" id="texto-alternativo">Texto alternativo</h2>
+    <p class="fsection__text">
+      O texto alternativo é lido pelo leitor de tela no lugar da imagem. Quando usar e como marcar estão em
+      <a class="flink" href="/fundamentos/acessibilidade#imagens">Acessibilidade</a>; aqui, como escrever.
+    </p>
+    <ul class="rules">
+      <li>Descreva o sentido da imagem no contexto, não cada detalhe.</li>
+      <li>Seja breve: até cerca de 140 caracteres.</li>
+      <li>Não comece com “Imagem de”: o leitor de tela já avisa que é uma imagem.</li>
+      <li>Não repita a legenda ou o texto ao lado.</li>
+      <li>Em gráfico, diga a conclusão, não cada valor: “Vendas de dezembro 20% acima de novembro”.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma página ou um componente.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

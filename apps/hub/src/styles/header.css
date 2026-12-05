@@ -129,10 +129,47 @@
   list-style: none;
 }
 
+/* @deprecated Fundamentos usa colunas por grupo (.navmenu__sections). */
 .navmenu__list--columns {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   /* Com descrições, cada coluna tem a largura de um menu de uma coluna. */
   width: 580px;
+}
+
+/*
+ * Fundamentos: a visão geral no alto e uma coluna por grupo, cada uma com um título.
+ * Cada coluna tem a largura de um menu de uma coluna; uma linha de 1px separa a abertura.
+ */
+.navmenu__grouped {
+  width: 960px;
+  max-width: calc(100vw - 48px);
+}
+
+.navmenu__lead {
+  padding-bottom: var(--space-inset-xs);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.navmenu__lead .navmenu__link {
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-gap-sm);
+}
+
+.navmenu__sections {
+  display: grid;
+  /* Uma coluna por grupo, todas com a mesma largura. */
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding-top: var(--space-inset-xs);
+}
+
+.navmenu__heading {
+  margin: 0;
+  padding: var(--space-inset-sm) var(--space-inset-sm) var(--space-inset-xs);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-secondary);
 }
 
 .navmenu__link {
@@ -183,7 +220,7 @@
   gap: var(--space-gap-xs);
 }
 
-/* Menu do celular e de telas médias: só aparece até 1100px. */
+/* Menu do celular e de larguras médias: só aparece até 1100px. */
 .header__mobile {
   display: none;
 }
@@ -211,6 +248,19 @@
   color: var(--color-text-secondary);
 }
 
+/* Grupos dentro de um item (Fundamentos: Estilos, Temas e tokens, Diretrizes). */
+.mobile-menu__section {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu__subheading {
+  margin: var(--space-stack-sm) 0 var(--space-stack-xs);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+}
+
 .mobile-menu a:not([class*='button']) {
   display: flex;
   align-items: center;
@@ -226,7 +276,7 @@
 
 /*
  * Texto maior (botão Aa): o topo tem largura máxima, então em 125% e 150% o menu não
- * cabe em nenhuma tela e fica sempre no Drawer.
+ * cabe em nenhuma largura e fica sempre no Drawer.
  */
 html[data-text-size] .header__nav {
   display: none;
@@ -240,7 +290,7 @@ html[data-text-size] .header__actions {
   margin-left: auto;
 }
 
-/* Telas médias: as seções não cabem no topo; vão para o menu. */
+/* Larguras médias: as seções não cabem no topo; vão para o menu. */
 @media (max-width: 1100px) {
   .header__nav {
     display: none;

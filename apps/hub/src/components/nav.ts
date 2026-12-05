@@ -1,6 +1,6 @@
 /** Menu do topo e do celular (fonte única). */
 import { DOCS, FIGMA, GITHUB, HUB } from './links';
-import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
+import { FOUNDATION_OVERVIEW, FOUNDATION_SECTIONS, foundationHref, type FoundationPage } from '../data/foundations';
 
 export interface NavLink {
   label: string;
@@ -10,14 +10,39 @@ export interface NavLink {
   external?: boolean;
 }
 
+/** Uma coluna com título dentro do Popover (ex.: Estilos, em Fundamentos). */
+export interface NavSection {
+  label: string;
+  items: NavLink[];
+}
+
 /** Um item do topo: um link direto (`href`) ou um grupo que abre num Popover (`items`). */
 export interface NavGroup {
   label: string;
   href?: string;
+  /** Todos os links do grupo (marca o grupo atual e monta o menu do celular). */
   items?: NavLink[];
-  /** Duas colunas no Popover (listas longas, como Fundamentos). */
+  /** Link de abertura, acima das colunas (ex.: a visão geral de Fundamentos). */
+  lead?: NavLink;
+  /** Colunas com título no Popover, para listas longas. Os links também ficam em `items`. */
+  sections?: NavSection[];
+  /**
+   * @deprecated Use `sections`: Fundamentos passou a ter colunas por grupo. O HeaderNav
+   * ainda entende duas colunas sem título.
+   */
   columns?: 2;
 }
+
+const foundationLink = (page: FoundationPage): NavLink => ({
+  label: page.label,
+  href: foundationHref(page.slug),
+  description: page.description,
+});
+
+const foundationSections: NavSection[] = FOUNDATION_SECTIONS.map((section) => ({
+  label: section.label,
+  items: section.pages.filter((page) => page.ready).map(foundationLink),
+}));
 
 /**
  * Tudo o que existe no Hub, em grupos. Só o que é de rodapé fica fora daqui: npm e
@@ -35,12 +60,9 @@ export const NAV_MENU: NavGroup[] = [
   },
   {
     label: 'Fundamentos',
-    columns: 2,
-    items: FOUNDATION_PAGES.filter((page) => page.ready).map((page) => ({
-      label: page.label,
-      href: foundationHref(page.slug),
-      description: page.description,
-    })),
+    lead: foundationLink(FOUNDATION_OVERVIEW),
+    sections: foundationSections,
+    items: [foundationLink(FOUNDATION_OVERVIEW), ...foundationSections.flatMap((section) => section.items)],
   },
   {
     label: 'Componentes',

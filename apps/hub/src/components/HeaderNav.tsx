@@ -75,7 +75,8 @@ const Group = ({ group, pathname, hover }: { group: NavGroup; pathname: string; 
   return (
     <Popover
       side="bottom"
-      align="start"
+      // O menu em colunas (Fundamentos) abre centralizado no item, para caber no header.
+      align={group.sections ? 'center' : 'start'}
       sideOffset={10}
       className="navmenu"
       open={isOpen}
@@ -106,11 +107,35 @@ const Group = ({ group, pathname, hover }: { group: NavGroup; pathname: string; 
       }
       content={
         <nav aria-label={group.label} onPointerEnter={onEnter} onPointerLeave={onLeave}>
-          <ul className={`navmenu__list${group.columns === 2 ? ' navmenu__list--columns' : ''}`}>
-            {group.items.map((link) => (
-              <MenuLink key={link.href} link={link} pathname={pathname} />
-            ))}
-          </ul>
+          {group.sections ? (
+            <div className="navmenu__grouped">
+              {group.lead && (
+                <ul className="navmenu__list navmenu__lead">
+                  <MenuLink link={group.lead} pathname={pathname} />
+                </ul>
+              )}
+              <div className="navmenu__sections">
+                {group.sections.map((section) => (
+                  <section key={section.label} className="navmenu__section" aria-label={section.label}>
+                    <p className="navmenu__heading" aria-hidden="true">
+                      {section.label}
+                    </p>
+                    <ul className="navmenu__list">
+                      {section.items.map((link) => (
+                        <MenuLink key={link.href} link={link} pathname={pathname} />
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <ul className={`navmenu__list${group.columns === 2 ? ' navmenu__list--columns' : ''}`}>
+              {group.items.map((link) => (
+                <MenuLink key={link.href} link={link} pathname={pathname} />
+              ))}
+            </ul>
+          )}
         </nav>
       }
     />

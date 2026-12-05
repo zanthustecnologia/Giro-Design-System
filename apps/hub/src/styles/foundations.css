@@ -40,6 +40,15 @@
   color: var(--color-text-primary);
 }
 
+/* Título de cada grupo (Estilos, Temas e tokens, Diretrizes), acima do trilho. */
+.fnav__group {
+  margin: var(--space-stack-lg) 0 var(--space-stack-xs);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
 /* Trilho de 1px; a página atual ganha o trecho na cor do texto. */
 .fnav__list {
   list-style: none;

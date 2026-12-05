@@ -1,0 +1,307 @@
+---
+import { Button } from '@giro-ds/react';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+
+// Trechos entre crases viram <code> (nomes de componente e de propriedade).
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
+
+// As cinco qualidades da usabilidade (Nielsen Norman Group).
+const QUALITIES = [
+  { title: 'Aprendizado', text: 'Na primeira vez, a pessoa entende a interface e conclui a tarefa.' },
+  { title: 'Eficiência', text: 'Quem já conhece faz a tarefa em poucos passos.' },
+  { title: 'Memorização', text: 'Depois de um tempo sem usar, a pessoa lembra como se faz.' },
+  { title: 'Erros', text: 'A interface evita o erro, e quando ele acontece a correção é fácil.' },
+  { title: 'Satisfação', text: 'Usar é agradável, e o produto passa confiança.' },
+];
+
+const HIERARCHY = [
+  {
+    resource: 'Tipografia',
+    rule: 'Um título principal por página. O papel do texto diz a importância: título, corpo e rótulo, não um tamanho solto.',
+    tokens: ['font.size.heading', 'font.size.title', 'font.size.body', 'font.size.label'],
+    href: '/fundamentos/tipografia',
+    page: 'Tipografia',
+  },
+  {
+    resource: 'Espaço',
+    rule: 'Pouco espaço dentro de um grupo, mais espaço entre grupos. A distância mostra o que anda junto.',
+    tokens: ['space.stack', 'space.gap', 'space.container'],
+    href: '/fundamentos/espacamento',
+    page: 'Espaçamento',
+  },
+  {
+    resource: 'Superfície e borda',
+    rule: 'O que é relacionado fica no mesmo container. Uma linha de 1px separa sem pesar.',
+    tokens: ['color.surface', 'color.border.subtle'],
+    href: '/fundamentos/forma',
+    page: 'Forma e elevação',
+  },
+  {
+    resource: 'Cor',
+    rule: 'A cor da marca fica na ação principal e no item selecionado. Sucesso e alerta só quando têm esse sentido.',
+    tokens: ['color.interactive.primary', 'color.text.success', 'color.text.alert'],
+    href: '/fundamentos/cores',
+    page: 'Cores',
+  },
+];
+
+const GOALS = [
+  {
+    name: 'Principal',
+    weight: 100,
+    text: 'O que a pessoa veio fazer. Recebe o destaque e o caminho mais curto.',
+    example: 'Finalizar a venda.',
+  },
+  {
+    name: 'Secundário',
+    weight: 55,
+    text: 'Ajuda no objetivo, mas não é obrigatório. Fica visível, sem competir.',
+    example: 'Aplicar um desconto, trocar a forma de pagamento.',
+  },
+  {
+    name: 'Terciário',
+    weight: 20,
+    text: 'Raro ou de consulta. Fica num Menu, numa aba ou em outra página.',
+    example: 'Reimprimir o comprovante, ver o histórico.',
+  },
+];
+
+const FEEDBACK = [
+  { situation: 'Ação em andamento', component: 'Button', how: 'Com `loading`: o botão mostra que está trabalhando e não aceita um segundo clique.' },
+  { situation: 'Ação concluída', component: 'Toast', how: 'Uma frase curta, que some sozinha: “Pedido salvo.”' },
+  { situation: 'Problema num campo', component: 'TextField', how: 'Com `errorMessage`, junto do campo, dizendo como corrigir.' },
+  { situation: 'Aviso geral', component: 'Callout', how: 'No topo do conteúdo, com o assunto e o que fazer.' },
+  { situation: 'Decisão sem volta', component: 'Dialog', how: 'Pede a confirmação e diz a consequência antes da ação.' },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Estrutura',
+    [
+      'O objetivo principal está claro, e o resto não compete com ele.',
+      'Um único Button filled por área, no fim da leitura.',
+      'Grupos separados por espaço e superfície, não por cor.',
+      'Um título principal, com os outros textos no papel certo.',
+    ],
+  ],
+  [
+    'Interação',
+    [
+      'Toda ação tem resposta: carregamento, Toast, erro no campo ou Callout.',
+      'Escolher no lugar de digitar sempre que a lista de valores é conhecida.',
+      'Validação ao sair do campo ou ao enviar, mantendo o que foi digitado.',
+      'Confirmação só para a ação destrutiva que não dá para desfazer.',
+      'A tarefa principal funciona só com o teclado, com foco no primeiro campo.',
+    ],
+  ],
+  [
+    'Teste',
+    [
+      'Tarefa real testada com pelo menos cinco pessoas que usam o produto.',
+      'Teste no ambiente real: equipamento, luz e ritmo da loja.',
+      'Problemas de componente enviados ao Giro como feedback.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="usabilidade"
+  intro="Usabilidade é a facilidade de concluir uma tarefa: entender a interface, saber o que fazer e não errar no caminho. Os componentes do Giro já resolvem parte disso; o resto depende de como cada fluxo é montado."
+>
+  <section class="fsection" aria-labelledby="qualidades">
+    <h2 class="fsection__title" id="qualidades">Cinco qualidades</h2>
+    <p class="fsection__text">
+      A Nielsen Norman Group mede a usabilidade por cinco qualidades. Elas servem como roteiro para revisar um fluxo.
+    </p>
+    <ol class="a11y-principles a11y-principles--five">
+      {QUALITIES.map((item, index) => (
+        <li class="a11y-principle">
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{item.title}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="fsection__text">
+      Usabilidade e <a class="flink" href="/fundamentos/acessibilidade">acessibilidade</a> andam juntas. A acessibilidade
+      garante que todas as pessoas consigam usar; a usabilidade, que o uso seja fácil. Uma interface acessível e confusa
+      continua difícil para todo mundo.
+    </p>
+  </section>
+
+  <section class="fsection" aria-labelledby="objetivo">
+    <h2 class="fsection__title" id="objetivo">Objetivo principal</h2>
+    <p class="fsection__text">
+      Antes de desenhar, defina o que a pessoa veio fazer. O destaque de cada elemento segue o peso do objetivo dele.
+    </p>
+    <ol class="goals">
+      {GOALS.map((goal) => (
+        <li class="goal">
+          <span class="goal__bar" aria-hidden="true"><span style={`width: ${goal.weight}%`} /></span>
+          <h3 class="goal__name">{goal.name}</h3>
+          <p class="goal__text">{goal.text}</p>
+          <p class="goal__example"><span>Numa venda</span>{goal.example}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="acao-principal">
+    <h2 class="fsection__title" id="acao-principal">Uma ação principal</h2>
+    <p class="fsection__text">
+      Cada página ou área tem uma ação principal: a que leva ao objetivo. Ela é o único <code>Button</code>
+      <code>filled</code>, o único com a cor da marca. As outras usam <code>outlined</code> ou <code>text</code>.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Três botões preenchidos: “Cancelar”, “Imprimir” e “Salvar pedido” disputam a atenção, e a pessoa para para decidir.">
+        <div class="gsample__row">
+          <Button variant="filled" size="sm">Cancelar</Button>
+          <Button variant="filled" size="sm">Imprimir</Button>
+          <Button variant="filled" size="sm">Salvar pedido</Button>
+        </div>
+      </DoDont>
+      <DoDont good text="“Salvar pedido” preenchido e por último; “Imprimir” em outlined e “Cancelar” em text. O olho vai direto para a ação principal.">
+        <div class="gsample__row">
+          <Button variant="text" size="sm">Cancelar</Button>
+          <Button variant="outlined" size="sm">Imprimir</Button>
+          <Button variant="filled" size="sm">Salvar pedido</Button>
+        </div>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Um <code>Button filled</code> por área, também dentro de Modal e Dialog.</li>
+      <li>A ação principal fica no fim da leitura: à direita, depois das secundárias.</li>
+      <li>Ação rara ou perigosa não ganha destaque ao lado da principal; vai para um <code>Menu</code>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="hierarquia">
+    <h2 class="fsection__title" id="hierarquia">Hierarquia</h2>
+    <p class="fsection__text">
+      A pessoa olha antes de ler. Tamanho, peso, espaço e superfície mostram o que importa mais; a cor vem por último.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Recurso</th>
+          <th scope="col">Como usar</th>
+          <th scope="col">Tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        {HIERARCHY.map((row) => (
+          <tr>
+            <th scope="row"><a class="flink" href={row.href}>{row.resource}</a></th>
+            <td data-label="Como usar">{row.rule}</td>
+            <td data-label="Tokens" class="gtable__tokens">{row.tokens.map((token) => <code>{token}</code>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fsection" aria-labelledby="erros">
+    <h2 class="fsection__title" id="erros">Prevenir e corrigir erros</h2>
+    <p class="fsection__text">
+      O melhor erro é o que não acontece. Quando acontece, a pessoa precisa entender e corrigir sem perder o que já fez.
+    </p>
+    <ul class="rules">
+      <li>
+        Rótulo e texto de apoio claros evitam a maior parte dos erros. Veja como escrever em
+        <a class="flink" href="/fundamentos/escrita">Escrita</a>.
+      </li>
+      <li>Prefira escolher a digitar: <code>Select</code>, <code>Radio</code>, <code>DatePicker</code> e <code>Quantity</code> só aceitam valores válidos.</li>
+      <li>Valide ao sair do campo ou ao enviar, não a cada tecla.</li>
+      <li>Não desabilite o botão de enviar sem dizer o porquê. Deixe enviar e mostre o que falta, campo a campo.</li>
+      <li>Depois do erro, mantenha o que foi digitado e leve o foco ao primeiro campo com problema.</li>
+      <li>
+        Confirme com <code>Dialog</code> só a ação destrutiva que não dá para desfazer. Confirmação em tudo vira clique
+        automático.
+      </li>
+      <li>
+        Os padrões completos estão em <a href="/fundamentos/formularios">Formulários</a> e
+        <a href="/fundamentos/acoes-destrutivas">Ações destrutivas</a>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="retorno">
+    <h2 class="fsection__title" id="retorno">Toda ação tem resposta</h2>
+    <p class="fsection__text">
+      A pessoa nunca fica sem saber se deu certo. Cada situação tem um componente para responder.
+    </p>
+    <table class="gtable gtable--short-mid">
+      <thead>
+        <tr>
+          <th scope="col">Situação</th>
+          <th scope="col">Componente</th>
+          <th scope="col">Como</th>
+        </tr>
+      </thead>
+      <tbody>
+        {FEEDBACK.map((row) => (
+          <tr>
+            <th scope="row">{row.situation}</th>
+            <td data-label="Componente"><code>{row.component}</code></td>
+            <td data-label="Como">{parts(row.how).map(({ part, code }) => (code ? <code>{part}</code> : part))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>
+        Movimento chama atenção: use só para mostrar uma mudança de estado, com as durações de
+        <a class="flink" href="/fundamentos/movimento">Movimento</a>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="eficiencia">
+    <h2 class="fsection__title" id="eficiencia">Eficiência no uso diário</h2>
+    <p class="fsection__text">
+      Na loja, a mesma tarefa se repete centenas de vezes por dia, muitas vezes com fila. Cada passo a menos conta.
+    </p>
+    <ul class="rules">
+      <li>Ao abrir um formulário, o foco já está no primeiro campo. <kbd class="key">Enter</kbd> conclui o formulário.</li>
+      <li>
+        A tarefa principal funciona só com o teclado, com atalhos para as ações mais frequentes, mostrados na interface. Veja
+        <a class="flink" href="/fundamentos/acessibilidade#teclado">Teclado</a>.
+      </li>
+      <li>Campos já vêm com o valor mais comum preenchido.</li>
+      <li><code>Search</code> aceita mais de um critério, como nome ou código.</li>
+      <li>
+        Em equipamento com toque, alvos de 44px ou mais e o <code>VirtualKeyboard</code> quando não há teclado físico. Veja
+        <a class="flink" href="/fundamentos/acessibilidade#toque">Área de toque</a>.
+      </li>
+      <li>Para comparar muitos itens, uma tabela (<code>TableV2</code>) em vez de cards.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="teste">
+    <h2 class="fsection__title" id="teste">Teste com quem usa</h2>
+    <p class="fsection__text">
+      Teste cedo e com pessoas reais, fazendo tarefas reais. Ajustar um protótipo custa menos que ajustar um produto.
+    </p>
+    <ul class="rules">
+      <li>Cinco pessoas já mostram a maior parte dos problemas de um fluxo.</li>
+      <li>Peça uma tarefa (“Cadastre um produto”), não uma opinião (“O que achou?”).</li>
+      <li>Observe onde a pessoa hesita, volta ou erra. Isso vale mais do que o que ela diz.</li>
+      <li>Teste no ambiente real: o equipamento, a luz e o ritmo da loja.</li>
+      <li>
+        Problema que vem de um componente vira feedback para o Giro. Veja
+        <a class="flink" href="/contribua">Contribua</a>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma página ou um fluxo.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

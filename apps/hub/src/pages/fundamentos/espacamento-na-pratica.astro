@@ -1,0 +1,280 @@
+---
+import { Code } from 'astro:components';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import SpaceSpec from '../../components/foundations/SpaceSpec.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { resolvedValue } from '../../lib/tokens';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/spacing-practice.css';
+
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
+const px = (token: string) => resolvedValue(`space.${token}`);
+
+const QUESTIONS = [
+  {
+    title: 'Dentro ou entre?',
+    text: 'Espaço dentro de um elemento é inset (componentes) ou container (cards, modais, drawers). Espaço entre elementos é gap ou stack.',
+  },
+  {
+    title: 'Em que direção?',
+    text: 'Blocos empilhados na vertical usam stack. Elementos lado a lado ou numa grade usam gap.',
+  },
+  {
+    title: 'Quão relacionados?',
+    text: 'Quanto mais relacionados, menor o espaço. A cada nível de agrupamento, o espaço sobe na escala.',
+  },
+];
+
+// O mesmo formulário nos dois exemplos; só o espaço muda.
+const CRAMPED = [
+  { block: 'title' }, { space: 'stack.md' }, { block: 'text' }, { space: 'stack.xs' },
+  { block: 'field' }, { space: 'stack.2xs' }, { block: 'fields', gap: 'gap.2xs' }, { space: 'stack.md' },
+  { block: 'field' }, { space: 'stack.xs' },
+  { block: 'actions', gap: 'gap.2xs' },
+] as const;
+
+const FORM = [
+  { block: 'title' }, { space: 'stack.xs' }, { block: 'text' }, { space: 'stack.xl' },
+  { block: 'field' }, { space: 'stack.xl' }, { block: 'fields' }, { space: 'stack.xl' },
+  { block: 'field' }, { space: 'stack.xl' },
+  { block: 'actions' },
+] as const;
+
+const VERTICAL = [
+  { relation: 'Partes da mesma informação', token: 'stack.2xs', example: 'Valor e a legenda logo abaixo; nome e cargo.' },
+  { relation: 'Título e o texto que o completa', token: 'stack.xs', example: 'Título do card e a descrição.' },
+  { relation: 'Título de grupo e o conteúdo', token: 'stack.sm', example: '“Endereço” e o primeiro campo.' },
+  { relation: 'Itens de uma lista', token: 'stack.md', example: 'Parágrafos; itens de uma lista simples.' },
+  { relation: 'Linhas de um formulário', token: 'stack.xl', example: 'Um campo e o de baixo; o último campo e as ações.' },
+  { relation: 'Seções da página', token: 'stack.2xl', example: 'Uma seção e a seguinte.' },
+];
+
+const HORIZONTAL = [
+  { relation: 'Partes de um mesmo item: ícone e texto, valor e unidade', token: 'gap.xs', demo: 'tight' },
+  { relation: 'Componentes lado a lado: campos, botões e filtros', token: 'gap.md', demo: 'fields' },
+  { relation: 'Cards numa grade', token: 'gap.lg', demo: 'cards' },
+  { relation: 'Colunas da página: conteúdo e lateral', token: 'gap.xl', demo: 'columns' },
+];
+
+const MARGIN_BAD = `.card {
+  margin-bottom: 16px;
+}`;
+const MARGIN_GOOD = `.cards {
+  display: grid;
+  gap: var(--space-gap-lg);
+}`;
+const SCALE_BAD = `.panel {
+  padding: 13px 18px;
+  gap: 22px;
+}`;
+const SCALE_GOOD = `.panel {
+  padding: var(--space-container-sm);
+  gap: var(--space-stack-xl);
+}`;
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Agrupar',
+    [
+      'Dentro de um grupo, o espaço é menor do que entre grupos.',
+      'Formulário com 32px entre as linhas e 16px entre componentes lado a lado.',
+      'O conteúdo nunca encosta na borda de um card, modal ou drawer.',
+    ],
+  ],
+  [
+    'Escolher o token',
+    [
+      'A família certa: inset, container, gap ou stack.',
+      'A mesma relação usa o mesmo token em todo o produto.',
+      'Numa grade, o gap é igual na horizontal e na vertical.',
+      'Tudo alinhado pela borda visível, à esquerda.',
+    ],
+  ],
+  [
+    'Código',
+    [
+      'Só tokens semânticos de espaço, sem px nem a escala do core.',
+      'Componente sem margem externa; o pai posiciona com gap.',
+      'Padding dos componentes do Giro sem sobrescrever.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="espacamento-na-pratica"
+  intro="Espaço também é informação: ele mostra o que anda junto e o que fica separado. Esta página mostra como escolher o token certo, na vertical e na horizontal. Os valores de cada token estão em Espaçamento e tamanho."
+>
+  <section class="fsection" aria-labelledby="tres-perguntas">
+    <h2 class="fsection__title" id="tres-perguntas">Três perguntas</h2>
+    <p class="fsection__text">
+      Antes de pensar no número, responda a três perguntas. Elas levam à família e ao tamanho do token.
+    </p>
+    <ol class="a11y-principles a11y-principles--three">
+      {QUESTIONS.map((item, index) => (
+        <li class="a11y-principle">
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{item.title}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="proximidade">
+    <h2 class="fsection__title" id="proximidade">Proximidade</h2>
+    <p class="fsection__text">
+      A pessoa entende como grupo o que está perto. Por isso o que anda junto fica perto, e o resto ganha espaço, sempre
+      o mesmo. Os dois exemplos têm o mesmo formulário; só o espaço muda.
+    </p>
+    <div class="dodont">
+      <DoDont
+        good={false}
+        text={`Campos quase colados e cada linha com um espaço diferente (${px('stack.2xs')}, ${px('stack.xs')}, ${px('stack.md')}). O formulário fica apertado e sem ordem.`}
+      >
+        <SpaceSpec rows={[...CRAMPED]} />
+      </DoDont>
+      <DoDont
+        good
+        text={`${px('stack.xs')} entre título e texto, que andam juntos. Daí em diante, ${px('stack.xl')} entre todas as linhas e ${px('gap.md')} entre os componentes lado a lado.`}
+      >
+        <SpaceSpec rows={[...FORM]} />
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Num formulário, use <code>stack.xl</code> ({px('stack.xl')}) entre uma linha e a outra, e o mesmo valor até as ações.</li>
+      <li>Lado a lado, use <code>gap.md</code> ({px('gap.md')}) entre componentes: campos, botões e filtros.</li>
+      <li>O espaço se repete: se uma linha tem {px('stack.xl')}, todas têm. Um valor diferente faz a pessoa procurar um grupo que não existe.</li>
+      <li>Linha divisória não substitui espaço. Primeiro o espaço; a linha de 1px só quando o espaço não basta.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="vertical">
+    <h2 class="fsection__title" id="vertical">Na vertical</h2>
+    <p class="fsection__text">
+      Blocos empilhados usam <code>stack</code>. Cada relação tem um degrau, e o mesmo degrau vale em todo o produto.
+    </p>
+    <ol class="ladder">
+      {VERTICAL.map((row) => (
+        <li class="ladder__row">
+          <span class="ladder__bar" style={`height: var(--space-${row.token.replace('.', '-')})`} aria-hidden="true" />
+          <code class="ladder__token">{row.token}</code>
+          <span class="ladder__value">{px(row.token)}</span>
+          <span class="ladder__relation">{row.relation}</span>
+          <span class="ladder__example">{row.example}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="horizontal">
+    <h2 class="fsection__title" id="horizontal">Na horizontal</h2>
+    <p class="fsection__text">
+      Elementos lado a lado e grades usam <code>gap</code>. Quanto maior e mais independente o elemento, maior o espaço
+      entre eles.
+    </p>
+    <ul class="hspec">
+      {HORIZONTAL.map((row) => (
+        <li class="hspec__row">
+          <span class:list={['hspec__demo', `hspec__demo--${row.demo}`]} style={`gap: var(--space-${row.token.replace('.', '-')})`} aria-hidden="true">
+            <span class="hspec__item" />
+            <span class="hspec__item" />
+            {row.demo !== 'columns' && row.demo !== 'tight' && <span class="hspec__item" />}
+          </span>
+          <span class="hspec__info">
+            <code class="ladder__token">{row.token}</code>
+            <span class="ladder__value">{px(row.token)}</span>
+            <span class="hspec__relation">{row.relation}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <ul class="rules">
+      <li>Numa grade, o espaço horizontal e o vertical são iguais: <code>gap</code> com um valor só.</li>
+      <li>Itens lado a lado se alinham pelo topo ou pela linha do texto, nunca soltos no meio.</li>
+      <li>Ícone ao lado de texto fica centralizado com a primeira linha.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="dentro">
+    <h2 class="fsection__title" id="dentro">Dentro dos blocos</h2>
+    <p class="fsection__text">
+      O espaço de dentro separa o conteúdo da borda. Componentes pequenos usam <code>inset</code>; cards, modais e
+      drawers, <code>container</code>.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text={`Padding de ${px('inset.2xs')}: o texto encosta na borda, e o card parece apertado e sem acabamento.`}>
+        <span class="inner-demo" style="padding: var(--space-inset-2xs)">
+          <span class="inner-demo__content">
+            <span class="sspec__block sspec__block--title" />
+            <span class="sspec__block sspec__block--text" />
+          </span>
+        </span>
+      </DoDont>
+      <DoDont good text={`container.sm (${px('container.sm')}) nos quatro lados. Dentro, os itens ficam mais perto entre si do que da borda.`}>
+        <span class="inner-demo" style="padding: var(--space-container-sm)">
+          <span class="inner-demo__content">
+            <span class="sspec__block sspec__block--title" />
+            <span class="sspec__block sspec__block--text" />
+          </span>
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Padding igual nos quatro lados. Mais espaço em cima que nos lados só quando há um título fixo.</li>
+      <li>O espaço entre os itens de dentro é menor que o padding: assim o conteúdo lê como um grupo só.</li>
+      <li>Os componentes do Giro já trazem o espaço interno certo. Não sobrescreva o padding de Button, TextField ou Chips.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="alinhamento">
+    <h2 class="fsection__title" id="alinhamento">Alinhamento</h2>
+    <p class="fsection__text">
+      Espaço consistente só funciona com alinhamento. Sem uma linha em comum, até o espaço certo parece aleatório.
+    </p>
+    <ul class="rules">
+      <li>Título, texto, campos e botões começam na mesma linha à esquerda.</li>
+      <li>
+        Alinhe pela borda visível, não pela caixa do componente. A área de toque de um Checkbox ou de um botão só com ícone
+        é maior que o desenho, e essa sobra não conta.
+      </li>
+      <li>Em tabelas, número alinha à direita e texto à esquerda, com o título da coluna no mesmo lado.</li>
+      <li>Conteúdo da página fica dentro das margens do layout; nada encosta na borda da janela.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="codigo">
+    <h2 class="fsection__title" id="codigo">No código</h2>
+    <p class="fsection__text">
+      O espaço fica num lugar só: no pai, com <code>gap</code>. Assim ele não soma, não some e muda num ponto só.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} kind="code" text="Margem no componente: cada lugar que o usa herda o espaço, e o último item da lista ganha uma sobra.">
+        <Code code={MARGIN_BAD} lang="css" themes={CODE_THEMES} defaultColor={false} />
+      </DoDont>
+      <DoDont good kind="code" text="O pai define o espaço entre os filhos com gap; o componente não tem margem externa.">
+        <Code code={MARGIN_GOOD} lang="css" themes={CODE_THEMES} defaultColor={false} />
+      </DoDont>
+    </div>
+    <div class="dodont">
+      <DoDont good={false} kind="code" text="Valores fora da escala de 4px viram exceções que ninguém repete igual.">
+        <Code code={SCALE_BAD} lang="css" themes={CODE_THEMES} defaultColor={false} />
+      </DoDont>
+      <DoDont good kind="code" text="Tokens semânticos dizem a intenção e mudam junto com o sistema.">
+        <Code code={SCALE_GOOD} lang="css" themes={CODE_THEMES} defaultColor={false} />
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Use os tokens semânticos (<code>--space-*</code>), nunca px nem a escala do core (<code>--spacing-16</code>).</li>
+      <li>Prefira <code>gap</code> em flex e grid a margens entre irmãos.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma página ou um componente.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>
