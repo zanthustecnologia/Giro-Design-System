@@ -2,8 +2,8 @@
  * generate.ts — Auto-generates src/data/components.generated.ts from .types.ts source files
  * Run: pnpm --filter @giro-ds/mcp generate
  */
-import { Project, JSDocableNode, PropertySignature } from 'ts-morph';
-import { collectProps } from './lib/collect-props.js';
+import { Project, JSDocableNode, Node, PropertySignature } from 'ts-morph';
+import { collectProps, type Prop, type Shape } from './lib/collect-props.js';
 import * as path from 'path';
 import * as fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -25,14 +25,30 @@ interface PropEntry {
   deprecated?: string;
 }
 
+interface TypeEntry {
+  name: string;
+  description: string;
+  props: PropEntry[];
+}
+
 interface ComponentEntry {
   name: string;
   description: string;
   category: string;
   props: PropEntry[];
+  /** Inherited types that are not listed prop by prop, as written (`React.HTMLAttributes<HTMLDivElement>`). */
+  extends: string[];
+  /** Types the props refer to by name (items, nested props), with their fields. */
+  types: TypeEntry[];
   examples: string[];
   keywords: string[];
 }
+
+/** One project for every component, so imports (BaseProps, ScalableProps…) resolve. */
+const project = new Project({
+  tsConfigFilePath: path.resolve(__dirname, '../../react/tsconfig.json'),
+  skipAddingFilesFromTsConfig: true,
+});
 
 function extractJsDocComment(node: JSDocableNode): string {
   const docs = node.getJsDocs();
@@ -76,20 +92,8 @@ function deriveKeywords(name: string, description: string): string[] {
   return [...new Set(words)];
 }
 
-function parseComponent(typesFile: string, componentName: string): ComponentEntry | null {
-  const project = new Project({ skipAddingFilesFromTsConfig: true });
-  project.addSourceFileAtPath(typesFile);
-  const sourceFile = project.getSourceFile(typesFile)!;
-
-  const declaration = sourceFile.getInterface(`${componentName}Props`)
-    ?? sourceFile.getTypeAlias(`${componentName}Props`);
-  if (!declaration) return null;
-
-  const collected = collectProps(declaration);
-  const description = extractJsDocComment(declaration);
-  const examples = [...new Set(collected.docs.flatMap(extractExamples))];
-
-  const props: PropEntry[] = [...collected.props].map(([name, entry]) => {
+function toPropEntries(collected: Map<string, Prop>): PropEntry[] {
+  return [...collected].map(([name, entry]) => {
     const prop = entry.declarations.find(p => getTypeText(p) !== 'never') ?? entry.declarations[0];
     const propDescription = extractJsDocComment(prop as unknown as JSDocableNode);
     const typeText = entry.type;
@@ -118,12 +122,64 @@ function parseComponent(typesFile: string, componentName: string): ComponentEntr
       ...(deprecated && { deprecated }),
     };
   });
+}
+
+/** The props type the component is declared with (`React.FC<RadioGroupProps>`), or `<Name>Props`. */
+function propsTypeName(componentDir: string, componentName: string): string {
+  const files = [`${componentName}.tsx`, ...fs.readdirSync(componentDir).filter(f => f.endsWith('.tsx'))]
+    .map(f => path.join(componentDir, f))
+    .filter(f => fs.existsSync(f) && !/\.(test|stories)\./.test(f));
+  for (const file of files) {
+    const source = fs.readFileSync(file, 'utf8');
+    const match = source.match(/\bFC<\s*(\w+Props)\b/) ?? source.match(/forwardRef<[^>]*?,\s*(\w+Props)\b/);
+    if (match) return match[1];
+  }
+  return `${componentName}Props`;
+}
+
+/** Every type the props refer to by name, and the types those refer to, with their fields. */
+function describeShapes(start: Map<string, Prop>, opaque: string[]): TypeEntry[] {
+  const types = new Map<string, TypeEntry>();
+  const queue: Shape[] = [...start.values()].flatMap(p => p.shapes);
+  while (queue.length) {
+    const shape = queue.shift()!;
+    const name = shape.getName();
+    if (types.has(name)) continue;
+    const collected = collectProps(shape);
+    opaque.push(...collected.opaque.map(prop => `${name}.${prop}`));
+    types.set(name, {
+      name,
+      description: Node.isJSDocable(shape) ? extractJsDocComment(shape) : '',
+      props: toPropEntries(collected.props),
+    });
+    queue.push(...[...collected.props.values()].flatMap(p => p.shapes));
+  }
+  return [...types.values()];
+}
+
+function parseComponent(typesFile: string, componentName: string): ComponentEntry | null {
+  const sourceFile = project.addSourceFileAtPath(typesFile);
+  project.resolveSourceFileDependencies();
+
+  const typeName = propsTypeName(path.dirname(typesFile), componentName);
+  const declaration = sourceFile.getInterface(typeName) ?? sourceFile.getTypeAlias(typeName);
+  if (!declaration) return null;
+
+  const collected = collectProps(declaration);
+  const description = extractJsDocComment(declaration);
+  const examples = [...new Set(collected.docs.flatMap(extractExamples))];
+  const opaque = [...collected.opaque];
+  const types = describeShapes(collected.props, opaque);
+  // An AI reading a bare type name would guess its values: fail instead.
+  if (opaque.length) throw new Error(`type without values or fields: ${opaque.join('; ')}`);
 
   return {
     name: componentName,
     description,
     category: 'Components',
-    props,
+    props: toPropEntries(collected.props),
+    extends: collected.external,
+    types,
     examples,
     keywords: deriveKeywords(componentName, description),
   };
@@ -157,7 +213,7 @@ function main() {
         console.log(`✅ ${componentName} — ${entry.props.length} props`);
       } else {
         failed = true;
-        console.warn(`⚠️  ${componentName} — declaration ${componentName}Props not found`);
+        console.warn(`⚠️  ${componentName} — props declaration not found`);
       }
     } catch (err) {
       failed = true;

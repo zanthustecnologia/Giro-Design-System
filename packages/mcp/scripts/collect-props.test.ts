@@ -14,7 +14,7 @@ test('unions include branch-only props without making them globally required', (
   assert.equal(props.get('id')?.required, true);
   assert.equal(props.get('mode')?.required, true);
   assert.equal(props.get('value')?.required, false);
-  assert.equal(props.get('value')?.type, '(string) | (number)');
+  assert.equal(props.get('value')?.type, 'string | number');
   assert.equal(props.get('onlyA')?.required, false);
   assert.equal(props.get('onlyA')?.type, 'number');
 });
@@ -48,4 +48,51 @@ test('all five previously skipped components have generated props', () => {
   assert.ok(button.props.find(p => p.name === 'iconOnly')?.type.includes('true'));
   assert.ok(button.props.find(p => p.name === 'iconOnly')?.type.includes('false'));
   assert.equal(button.props.find(p => p.name === 'iconOnly')?.defaultValue, 'false');
+});
+
+test('imported project types are followed and their aliases expanded to values', () => {
+  const project = new Project({ useInMemoryFileSystem: true });
+  project.createSourceFile('common.ts', `
+    export type Size = 'sm' | 'lg';
+    export type Scale = 1 | 1.5 | 2;
+    export interface BaseProps { id?: string; disabled?: boolean; }
+    export interface ScalableProps extends BaseProps { scale?: Scale; }
+    export interface ItemProps { label: string; size?: Size; }
+  `);
+  const source = project.createSourceFile('props.ts', `
+    import { Size, ScalableProps, ItemProps as Item } from './common';
+    type Tone = 'neutral' | 'brand' | 'color';
+    type Later<T> = T | null;
+    interface Props extends Omit<ScalableProps, 'disabled'>, Omit<HTMLAttributes, 'title'> {
+      size?: Size;
+      sizes?: Size[];
+      tone?: Exclude<Tone, 'color'>;
+      items: Item[];
+      later?: Later<string>;
+    }
+  `);
+  const { props, external, opaque } = collectProps(source.getInterfaceOrThrow('Props'));
+  assert.equal(props.get('id')?.type, 'string');
+  assert.equal(props.get('scale')?.type, '1 | 1.5 | 2');
+  assert.equal(props.has('disabled'), false);
+  assert.equal(props.get('size')?.type, "'sm' | 'lg'");
+  assert.equal(props.get('sizes')?.type, "('sm' | 'lg')[]");
+  assert.equal(props.get('tone')?.type, "'neutral' | 'brand'");
+  assert.equal(props.get('items')?.type, 'ItemProps[]');
+  assert.deepEqual(props.get('items')?.shapes.map(s => s.getName()), ['ItemProps']);
+  assert.deepEqual(external, ["Omit<HTMLAttributes, 'title'>"]);
+  assert.deepEqual(opaque, ['later: Later<string>']);
+});
+
+test('generated metadata names every value and inherited prop', () => {
+  const button = COMPONENTS.find(c => c.name === 'Button')!;
+  assert.equal(button.props.find(p => p.name === 'variant')?.type, "'filled' | 'outlined' | 'text'");
+  assert.ok(button.props.find(p => p.name === 'disabled'), 'disabled from BaseProps');
+  assert.ok(button.props.find(p => p.name === 'scale'), 'scale from ScalableProps');
+  // Radio is declared as React.FC<RadioGroupProps>: its props are the group's.
+  const radio = COMPONENTS.find(c => c.name === 'Radio')!;
+  assert.ok(radio.props.find(p => p.name === 'items'));
+  assert.ok(radio.types?.find(t => t.name === 'RadioProps'));
+  const select = COMPONENTS.find(c => c.name === 'Select')!;
+  assert.ok(select.types?.find(t => t.name === 'SelectItemProps')?.props.length);
 });

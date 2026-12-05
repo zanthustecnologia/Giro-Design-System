@@ -9,6 +9,18 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
         "name": "icon",
         "type": "React.ReactNode",
         "required": false,
@@ -16,7 +28,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "size",
-        "type": "Size",
+        "type": "'sm' | 'lg'",
         "required": false,
         "defaultValue": "'lg'",
         "description": "Tamanho do avatar: 'sm' (32px) ou 'lg' (44px)."
@@ -32,14 +44,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "string",
         "required": false,
         "description": "Texto alternativo exibido no fallback (ex.: iniciais). Limitado a no máximo 2 caracteres"
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "// Avatar com ícone\n<Avatar icon={<UserIcon />} size=\"lg\" />\n\n// Avatar com imagem\n<Avatar src=\"https://example.com/avatar.jpg\" icon={<UserIcon />} size=\"sm\" />"
     ],
@@ -54,6 +62,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Badge",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
       {
         "name": "children",
         "type": "ReactNode",
@@ -77,14 +103,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "boolean",
         "required": false,
         "description": "Quando `true`, aplica a variante de cor do Filter (fundo azul em vez do padrão vermelho)"
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "// Modo overlay: badge flutua sobre o children\n<Badge badgeValue={5}>\n  <IconButton icon={<BellIcon />} />\n</Badge>",
       "// Modo inline: badge standalone ao lado de outros elementos\n<Badge badgeValue=\"+3\" aria-label=\"3 novos itens\" />"
@@ -114,13 +136,13 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "variant",
-        "type": "Variant",
+        "type": "'filled' | 'outlined' | 'text'",
         "required": false,
         "description": "Variante visual do botão"
       },
       {
         "name": "iconPosition",
-        "type": "Position",
+        "type": "'right' | 'left' | 'both'",
         "required": false,
         "description": "Posição do ícone em relação ao texto"
       },
@@ -162,7 +184,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "size",
-        "type": "Size",
+        "type": "'sm' | 'lg'",
         "required": false,
         "description": "Tamanho do botão"
       },
@@ -197,6 +219,30 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Handler de clique; tipado em HTMLElement para ser compatível com todos os modos"
       },
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
+      {
         "name": "tooltipSide",
         "type": "'top' | 'bottom' | 'left' | 'right'",
         "required": false,
@@ -216,7 +262,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "iconOnly",
-        "type": "(true) | (false)",
+        "type": "true | false",
         "required": false,
         "defaultValue": "false",
         "description": "Exibe apenas o ícone, sem texto. Requer obrigatoriamente a prop `icon`."
@@ -228,6 +274,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Ícone exibido no botão — obrigatório quando `iconOnly` é true"
       }
     ],
+    "extends": [
+      "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof ButtonOwnProps>",
+      "Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof ButtonOwnProps>",
+      "Omit<React.HTMLAttributes<HTMLElement>, keyof ButtonOwnProps>"
+    ],
+    "types": [],
     "examples": [
       "<Button variant=\"filled\" size=\"lg\" onClick={handleClick}>\n  Clique aqui\n</Button>",
       "<Button\n  variant=\"outlined\"\n  icon={<Icon />}\n  iconPosition=\"left\"\n  loading={isLoading}\n>\n  Salvar\n</Button>"
@@ -243,6 +295,30 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
       {
         "name": "mode",
         "type": "'single' | 'range'",
@@ -338,13 +414,13 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "format",
-        "type": "DateFormat",
+        "type": "'dd/mm/yyyy' | 'mm/dd/yyyy' | (string & {})",
         "required": false,
         "description": "Formato de exibição da data."
       },
       {
         "name": "locale",
-        "type": "Locale",
+        "type": "'pt-br' | 'en-us'",
         "required": false,
         "defaultValue": "'pt-br'",
         "description": "Idioma da interface — aceita os códigos internos do design system."
@@ -368,6 +444,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Substitui os `classNames` padrão do react-day-picker."
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [],
     "keywords": [
       "calendar"
@@ -379,8 +457,20 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
         "name": "variant",
-        "type": "Exclude<TextVariant, 'color'>",
+        "type": "'neutral' | 'brand' | 'success' | 'alert'",
         "required": false,
         "description": "Variante semântica do callout"
       },
@@ -425,14 +515,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "string",
         "required": false,
         "description": "Nome do token de cor do texto e ícone (sem `--`). Sobrescreve a cor padrão."
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
       }
     ],
+    "extends": [
+      "Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>"
+    ],
+    "types": [],
     "examples": [
       "<Callout\n  variant=\"success\"\n  title=\"Sucesso!\"\n  text=\"Operação realizada com sucesso\"\n  icon={<CheckIcon />}\n/>",
       "<Callout\n  variant=\"alert\"\n  title=\"Atenção\"\n  text=\"Verifique os campos obrigatórios\"\n  dismiss\n  onDismiss={() => setVisible(false)}\n/>"
@@ -468,11 +556,13 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "borderRadius",
-        "type": "CardBorderRadius",
+        "type": "4 | 8 | 12 | 16 | 24 | 'none' | 'pill' | 'circular'",
         "required": false,
         "description": "Raio das bordas do card, baseado nos tokens de border-radius do design system. O padrão é 8 (8px)"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<Card>\n  <h1>Conteúdo da página</h1>\n  <p>Texto dentro do card</p>\n</Card>"
     ],
@@ -487,6 +577,36 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Checkbox",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
       {
         "name": "label",
         "type": "React.ReactNode",
@@ -518,6 +638,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Estado indeterminado (usado em selecionar todos com seleção parcial)"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<Checkbox \n  label=\"Aceito os termos\"\n  checked={accepted}\n  onCheckedChange={setAccepted}\n/>",
       "<Checkbox \n  label=\"Selecionar todos\"\n  indeterminate={someSelected}\n  onCheckedChange={handleSelectAll}\n  disabled={isLoading}\n/>"
@@ -534,8 +656,38 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
+      {
         "name": "variant",
-        "type": "Exclude<TextVariant, 'color'>",
+        "type": "'neutral' | 'brand' | 'success' | 'alert'",
         "required": false,
         "description": "Variante semântica do chip. Define o preset de cor de fundo."
       },
@@ -570,6 +722,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Ícone posicionado à direita do texto"
       }
     ],
+    "extends": [
+      "Omit<React.HTMLAttributes<HTMLDivElement>, 'color'>"
+    ],
+    "types": [],
     "examples": [
       "<Chips variant=\"success\" leftIcon={<CheckIcon />}>\n  Ativo\n</Chips>",
       "<Chips\n  backgroundColor=\"color-brand-secondary-medium\"\n  textColor=\"color-brand-secondary-dark\"\n>\n  Alerta\n</Chips>"
@@ -598,6 +754,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Classe CSS customizada aplicada ao elemento raiz do container"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<Container>\n  <h1>Conteúdo da página</h1>\n  <p>Texto dentro do container</p>\n</Container>"
     ],
@@ -613,20 +771,50 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
+      {
         "name": "locale",
-        "type": "Locale",
+        "type": "'pt-br' | 'en-us'",
         "required": false,
         "description": "Idioma para formatação da data"
       },
       {
         "name": "calendarSide",
-        "type": "Side",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "description": "Posição do calendário em relação ao campo"
       },
       {
         "name": "calendarAlign",
-        "type": "Exclude<Align, 'center'>",
+        "type": "'start' | 'end'",
         "required": false,
         "description": "Alinhamento do calendário em relação ao campo"
       },
@@ -697,6 +885,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "ID para testes automatizados"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<DatePicker \n  label=\"Data de nascimento\"\n  value={birthDate}\n  onChange={setBirthDate}\n  locale=\"pt-br\"\n/>",
       "<DatePicker \n  label=\"Data de início\"\n  required\n  helperText=\"Selecione a data de início do projeto\"\n  minDate={new Date()}\n  calendarSide=\"right\"\n  error={errorMessage}\n/>"
@@ -712,6 +902,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Dialog",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
       {
         "name": "show",
         "type": "boolean",
@@ -753,14 +961,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "() => void",
         "required": false,
         "description": "Função chamada ao executar a ação secundária"
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
       }
     ],
+    "extends": [
+      "React.HTMLAttributes<HTMLDivElement>"
+    ],
+    "types": [],
     "examples": [
       "<Dialog\n  title=\"Confirmar ação\"\n  bodyContent=\"Tem certeza que deseja continuar?\"\n  textPrimaryAction=\"Confirmar\"\n  textSecondaryAction=\"Cancelar\"\n/>"
     ],
@@ -775,6 +981,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Drawer",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
       {
         "name": "children",
         "type": "ReactNode",
@@ -836,18 +1060,14 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Define se o drawer fecha ao pressionar ESC"
       },
       {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
-      },
-      {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
         "description": "Conteúdo fixo exibido abaixo da área rolável, sem acompanhar o scroll"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<Drawer \n  isOpen={isDrawerOpen}\n  onClose={handleClose}\n  title=\"Menu\"\n>\n  <nav>\n    <a href=\"/home\">Home</a>\n    <a href=\"/about\">Sobre</a>\n  </nav>\n</Drawer>",
       "<Drawer \n  isOpen={showDrawer}\n  onClose={() => setShowDrawer(false)}\n  title=\"Configurações\"\n  customWidth=\"400px\"\n  closeOnOverlayClick={true}\n  closeOnEscape={true}\n>\n  <Settings />\n</Drawer>"
@@ -948,6 +1168,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Texto de instrução exibido na zona vazia"
       }
     ],
+    "extends": [
+      "Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'accept' | 'multiple'>"
+    ],
+    "types": [],
     "examples": [],
     "keywords": [
       "fileupload"
@@ -959,6 +1183,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "BaseProps['className']",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
         "name": "items",
         "type": "FilterItem[]",
         "required": false,
@@ -966,7 +1208,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "type",
-        "type": "FilterTypes",
+        "type": "'single' | 'multiple' | 'calendar'",
         "required": false,
         "description": "Tipo do filtro (dropdown ou calendário)"
       },
@@ -1008,7 +1250,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "variant",
-        "type": "Variant",
+        "type": "'filled' | 'outlined' | 'text'",
         "required": false,
         "description": "Variante visual do botão"
       },
@@ -1026,13 +1268,13 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "side",
-        "type": "Side",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "description": "Posição do popover em relação ao botão"
       },
       {
         "name": "align",
-        "type": "Exclude<Align, 'center'>",
+        "type": "'start' | 'end'",
         "required": false,
         "description": "Alinhamento do popover em relação ao botão"
       },
@@ -1068,15 +1310,9 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "locale",
-        "type": "Locale",
+        "type": "'pt-br' | 'en-us'",
         "required": false,
         "description": "Idioma do calendário"
-      },
-      {
-        "name": "className",
-        "type": "BaseProps['className']",
-        "required": false,
-        "description": "Classe CSS opcional"
       },
       {
         "name": "mode",
@@ -1127,6 +1363,69 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Callback ao limpar no modo combined: () => void"
       }
     ],
+    "extends": [],
+    "types": [
+      {
+        "name": "BaseProps",
+        "description": "Props base compartilhadas por todos os componentes do design system",
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": "Identificador único do elemento HTML"
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": "Classes CSS adicionais a serem aplicadas ao componente"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Quando `true`, desabilita interações com o componente"
+          }
+        ]
+      },
+      {
+        "name": "FilterItem",
+        "description": "",
+        "props": [
+          {
+            "name": "id",
+            "type": "BaseProps['id']",
+            "required": false,
+            "description": "Identificador único do item (usado em `selectedIds` e `onApplyFilter`)"
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": "Texto principal exibido no item"
+          },
+          {
+            "name": "subText",
+            "type": "string",
+            "required": false,
+            "description": "Texto secundário exibido abaixo do texto principal"
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Ícone exibido à esquerda do texto"
+          },
+          {
+            "name": "disabled",
+            "type": "BaseProps['disabled']",
+            "required": false,
+            "description": "Desabilita o item, impedindo sua seleção"
+          }
+        ]
+      }
+    ],
     "examples": [
       "<Filter \n  items={filterItems}\n  type=\"multiple\"\n  placeholder=\"Filtrar por categoria\"\n  onApplyFilter={(ids) => handleFilter(ids)}\n  buttonText=\"Filtros\"\n/>",
       "<Filter \n  type=\"calendar\"\n  selectedDate={selectedDate}\n  onDateSelect={handleDateSelect}\n  minDate={new Date('2024-01-01')}\n  locale=\"pt-br\"\n  icon={<CalendarIcon />}\n/>"
@@ -1143,8 +1442,26 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
         "name": "variant",
-        "type": "ListItemVariant",
+        "type": "'text' | 'checkbox' | 'icon'",
         "required": false,
         "description": "Variante do item da lista"
       },
@@ -1198,7 +1515,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "scale",
-        "type": "Scale",
+        "type": "1 | 1.5 | 2",
         "required": false,
         "description": "Escala visual do componente (1, 1.5 ou 2)"
       },
@@ -1227,6 +1544,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Callback executado quando o estado de expansão muda"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<ListItem \n  variant=\"text\"\n  text=\"Item da lista\"\n  subText=\"Descrição do item\"\n  onClick={handleClick}\n/>",
       "<ListItem \n  variant=\"checkbox\"\n  text=\"Aceitar termos\"\n  checked={isChecked}\n  onChange={setIsChecked}\n  disabled={false}\n/>"
@@ -1242,6 +1561,36 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Menu",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
       {
         "name": "items",
         "type": "MenuItemProps[]",
@@ -1332,6 +1681,57 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Callback executado quando o menu abre/fecha: (open) => void"
       }
     ],
+    "extends": [],
+    "types": [
+      {
+        "name": "MenuItemProps",
+        "description": "Representa um item do menu (suporta subitens aninhados)",
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": "ID único do item"
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": false,
+            "description": "Texto principal do item"
+          },
+          {
+            "name": "subText",
+            "type": "string",
+            "required": false,
+            "description": "Texto secundário/descrição do item"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Estado desabilitado do item"
+          },
+          {
+            "name": "icon",
+            "type": "React.ReactNode",
+            "required": false,
+            "description": "Ícone do item"
+          },
+          {
+            "name": "children",
+            "type": "MenuItemProps[]",
+            "required": false,
+            "description": "Subitens do menu (para menus aninhados)"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "Valor do item"
+          }
+        ]
+      }
+    ],
     "examples": [
       "<Menu \n  items={[\n    { id: '1', text: 'Perfil', icon: <UserIcon /> },\n    { id: '2', text: 'Configurações', icon: <SettingsIcon /> }\n  ]}\n  onItemSelect={(item) => handleSelect(item)}\n>\n  <Button>Menu</Button>\n</Menu>",
       "<Menu \n  items={menuItems}\n  type=\"icon\"\n  search={true}\n  enableInfiniteScroll={true}\n  onScrollEnd={loadMore}\n  maxHeight=\"400px\"\n  align=\"end\"\n/>"
@@ -1347,6 +1747,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Modal",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
       {
         "name": "isOpen",
         "type": "boolean",
@@ -1412,14 +1830,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "boolean",
         "required": false,
         "description": "Define se o modal ocupa toda a tela. Tem prioridade sobre customWidth"
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<Modal\n  isOpen={isModalOpen}\n  onClose={() => setIsModalOpen(false)}\n  title=\"Título do Modal\"\n>\n  <p>Conteúdo do modal</p>\n</Modal>",
       "<Modal\n  isOpen={showModal}\n  onClose={handleClose}\n  title=\"Confirmar ação\"\n  closeOnOverlayClick={false}\n>\n  <MyForm />\n</Modal>"
@@ -1449,14 +1863,14 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "align",
-        "type": "Align",
+        "type": "'start' | 'center' | 'end'",
         "required": false,
         "defaultValue": "'center'",
         "description": "Alinhamento do popover em relação ao trigger no eixo perpendicular ao `side`."
       },
       {
         "name": "side",
-        "type": "Side",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "defaultValue": "'bottom'",
         "description": "Lado em que o popover aparece em relação ao trigger."
@@ -1510,6 +1924,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Classe CSS opcional"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [],
     "keywords": [
       "popover"
@@ -1520,6 +1936,36 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Quantity",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
       {
         "name": "value",
         "type": "number",
@@ -1540,7 +1986,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "size",
-        "type": "Size",
+        "type": "'sm' | 'lg'",
         "required": false,
         "description": "Tamanho do componente"
       },
@@ -1599,6 +2045,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Aria label para a entrada de quantidade. Padrão: 'Quantidade'"
       }
     ],
+    "extends": [
+      "Omit<React.HTMLAttributes<HTMLDivElement>, 'size' | 'onChange'>"
+    ],
+    "types": [],
     "examples": [
       "<Quantity \n  value={quantity}\n  onChange={setQuantity}\n  size=\"lg\"\n/>",
       "<Quantity \n  value={1}\n  decimal={true}\n  decimalPlaces={2}\n  valueIncrement={0.5}\n  disabled={false}\n/>"
@@ -1611,47 +2061,126 @@ export const COMPONENTS: ComponentMetadata[] = [
   },
   {
     "name": "Radio",
-    "description": "Props de um item individual de rádio",
+    "description": "Props do componente RadioGroup",
     "category": "Components",
     "props": [
       {
         "name": "id",
-        "type": "string | number",
-        "required": false,
-        "description": "ID único do elemento"
-      },
-      {
-        "name": "value",
         "type": "string",
-        "required": true,
-        "description": "Valor do radio button"
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "required": true,
-        "description": "Label exibida ao lado do radio button"
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
         "required": false,
-        "description": "Estado desabilitado do item"
+        "description": "Identificador único do elemento HTML"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "Classe CSS opcional"
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
+      {
+        "name": "items",
+        "type": "RadioProps[]",
+        "required": true,
+        "description": "Array de itens de rádio"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Callback executado quando o valor muda: (value) => void"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": "Valor inicial selecionado"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Nome do grupo de radio buttons"
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "description": "Label acessível para leitores de tela"
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "description": "Orientação do layout dos radio buttons"
       }
     ],
-    "examples": [],
+    "extends": [
+      "Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'dir'>"
+    ],
+    "types": [
+      {
+        "name": "RadioProps",
+        "description": "Props de um item individual de rádio",
+        "props": [
+          {
+            "name": "id",
+            "type": "string | number",
+            "required": false,
+            "description": "ID único do elemento"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "Valor do radio button"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Label exibida ao lado do radio button"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Estado desabilitado do item"
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": "Classe CSS opcional"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      "<RadioGroup \n  items={[\n    { value: 'option1', label: 'Opção 1' },\n    { value: 'option2', label: 'Opção 2' }\n  ]}\n  onValueChange={(value) => setSelected(value)}\n  defaultValue=\"option1\"\n/>",
+      "<RadioGroup \n  items={options}\n  onValueChange={handleChange}\n  name=\"preference\"\n  orientation=\"horizontal\"\n  ariaLabel=\"Selecione sua preferência\"\n/>"
+    ],
     "keywords": [
       "radio",
       "props",
-      "item",
-      "individual",
-      "rádio"
+      "componente",
+      "radiogroup"
     ]
   },
   {
@@ -1659,6 +2188,36 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
       {
         "name": "placeholder",
         "type": "string",
@@ -1733,11 +2292,15 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "virtualKeyboard",
-        "type": "VirtualKeyboardType",
+        "type": "'default' | 'numeric'",
         "required": false,
         "description": "Tipo do teclado virtual (padrão: undefined = desabilitado)"
       }
     ],
+    "extends": [
+      "Omit<ComponentPropsWithoutRef<'input'>, 'value' | 'defaultValue' | 'onChange' | 'onClick' | 'onMouseDown'>"
+    ],
+    "types": [],
     "examples": [
       "<Search \n  placeholder=\"Buscar...\"\n  value={searchTerm}\n  onChange={(e) => setSearchTerm(e.target.value)}\n  onClear={() => setSearchTerm('')}\n/>",
       "<Search \n  placeholder=\"Pesquisar produtos\"\n  disabled={isLoading}\n  onKeyDown={(e) => e.key === 'Enter' && handleSearch()}\n  onFocus={handleFocus}\n/>"
@@ -1751,6 +2314,36 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props completas do Select, incluindo a configuração de tooltip.\r\n\r\nO tooltip é ativado automaticamente quando `tooltipText` é informado,\r\ne as props `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
       {
         "name": "items",
         "type": "SelectItemProps[]",
@@ -1771,7 +2364,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "variant",
-        "type": "SelectVariant",
+        "type": "'text' | 'icon' | 'checkbox'",
         "required": true,
         "description": "Variante visual do select"
       },
@@ -1909,6 +2502,81 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Texto do tooltip exibido no hover"
       }
     ],
+    "extends": [],
+    "types": [
+      {
+        "name": "SelectItemProps",
+        "description": "Representa um item do select",
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": "Identificador único do elemento HTML"
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "description": "Classes CSS adicionais a serem aplicadas ao componente"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Quando `true`, desabilita interações com o componente"
+          },
+          {
+            "name": "scale",
+            "type": "1 | 1.5 | 2",
+            "required": false,
+            "description": "Escala visual do componente"
+          },
+          {
+            "name": "style",
+            "type": "React.CSSProperties",
+            "required": false,
+            "description": "Estilos CSS inline adicionais"
+          },
+          {
+            "name": "text",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Texto principal do item"
+          },
+          {
+            "name": "subTitle",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Subtítulo ou descrição do item"
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Ícone do item"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "Valor do item"
+          },
+          {
+            "name": "selected",
+            "type": "boolean",
+            "required": false,
+            "description": "Define se o item está selecionado"
+          },
+          {
+            "name": "children",
+            "type": "SelectItemProps[]",
+            "required": false,
+            "description": "Subitens do select (para selects aninhados)"
+          }
+        ]
+      }
+    ],
     "examples": [
       "<Select \n  items={[\n    { value: '1', text: 'Opção 1' },\n    { value: '2', text: 'Opção 2' }\n  ]}\n  variant=\"text\"\n  placeholder=\"Selecione uma opção\"\n  onValueChange={(value) => console.log(value)}\n/>",
       "<Select \n  items={options}\n  variant=\"checkbox\"\n  multiple={true}\n  search={true}\n  label=\"Selecione múltiplas opções\"\n  helperText=\"Você pode selecionar mais de uma\"\n  required={true}\n/>"
@@ -1938,6 +2606,36 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente Switch",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
       {
         "name": "defaultChecked",
         "type": "boolean",
@@ -1969,6 +2667,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Estado atual (modo controlado)"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<Switch \n  checked={isEnabled}\n  onCheckedChange={setIsEnabled}\n/>",
       "<Switch \n  defaultChecked={true}\n  disabled={isLoading}\n  onCheckedChange={(checked) => console.log(checked)}\n  name=\"notifications\"\n/>"
@@ -2058,9 +2758,408 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "onRow",
-        "type": "(row: T, index: number) => {\r\n    onClick?: () => void;\r\n    onDoubleClick?: () => void;\r\n    className?: string;\r\n  }",
+        "type": "(row: T, index: number) => { onClick?: () => void; onDoubleClick?: () => void; className?: string; }",
         "required": false,
         "description": "Eventos e classe aplicados por linha"
+      }
+    ],
+    "extends": [],
+    "types": [
+      {
+        "name": "TableV2RowSelectionProps",
+        "description": "Props de configuração de seleção de linhas do TableV2.",
+        "props": [
+          {
+            "name": "selectedRowKeys",
+            "type": "(string | number)[]",
+            "required": false,
+            "description": "Keys das linhas selecionadas (modo controlado).\r\nQuando fornecido, o componente não gerencia o estado de seleção internamente —\r\no pai é responsável por atualizar este array via `onRowChange`."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean | ((row: T, index: number) => boolean)",
+            "required": false,
+            "description": "Desabilita a seleção de uma linha específica.\r\nPode ser um booleano global ou uma função chamada por linha."
+          },
+          {
+            "name": "onRowChange",
+            "type": "(selectedRows: T[], selectedKeys: (string | number)[]) => void",
+            "required": false,
+            "description": "Callback chamado quando a seleção de linhas muda.\r\nRecebe os dados das linhas selecionadas e suas keys (índices)."
+          },
+          {
+            "name": "disableSelectAll",
+            "type": "boolean",
+            "required": false,
+            "description": "Desabilita o checkbox \"selecionar todos\""
+          }
+        ]
+      },
+      {
+        "name": "TableV2BulkActionsProps",
+        "description": "Props da barra de ações em massa do TableV2.\r\nExibida quando há linhas selecionadas.",
+        "props": [
+          {
+            "name": "label",
+            "type": "(count: number, selectedRows: T[]) => ReactNode",
+            "required": false,
+            "description": "Função que retorna o label da barra de ações em massa.\r\nRecebe a contagem de itens selecionados e os itens originais.\r\nSe não fornecido, exibe \"{count} itens selecionados\"."
+          },
+          {
+            "name": "actions",
+            "type": "BulkAction[]",
+            "required": true,
+            "description": "Lista de ações disponíveis quando há itens selecionados"
+          },
+          {
+            "name": "onClear",
+            "type": "() => void",
+            "required": false,
+            "description": "Callback chamado ao clicar no botão de limpar seleção (X)"
+          }
+        ]
+      },
+      {
+        "name": "TableV2HeaderProps",
+        "description": "Props do cabeçalho do TableV2, com busca global e filtros.",
+        "props": [
+          {
+            "name": "searchPlaceholder",
+            "type": "string",
+            "required": false,
+            "description": "Placeholder do campo de busca global"
+          },
+          {
+            "name": "filterItems",
+            "type": "FilterItem[]",
+            "required": false,
+            "description": "Items de filtro (Status, Data de início, etc.)"
+          },
+          {
+            "name": "virtualKeyboard",
+            "type": "'default' | 'numeric'",
+            "required": false,
+            "description": "Habilita o teclado virtual"
+          },
+          {
+            "name": "searchMode",
+            "type": "'instant' | 'on-enter'",
+            "required": false,
+            "description": "Modo de busca: 'instant' chama onSearchChange a cada tecla; 'on-enter' chama apenas ao pressionar Enter (padrão)"
+          },
+          {
+            "name": "searchValue",
+            "type": "string",
+            "required": false,
+            "description": "Valor controlado do campo de busca.\r\nPermite que o pai redefina o texto exibido no campo (ex: ao limpar filtros)."
+          },
+          {
+            "name": "onSearchChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": "Callback chamado quando o valor da busca é confirmado.\r\nA presença deste callback é o que exibe o campo de busca —\r\nquando não fornecido, o campo de busca não é renderizado.\r\nA paginação é automaticamente resetada para a página 1 ao buscar."
+          },
+          {
+            "name": "viewToggle",
+            "type": "TableV2ViewToggleProps<T>",
+            "required": false,
+            "description": "Quando presente, exibe um ToggleButton de 2 vistas (iconOnly) ao lado do Search.\r\nUse `views` para que o TableV2 alterne internamente entre colunas e dados.\r\nUse `onValueChange` se preferir controlar externamente."
+          }
+        ]
+      },
+      {
+        "name": "TableV2FooterProps",
+        "description": "Props do rodapé do TableV2, com controles de paginação.",
+        "props": [
+          {
+            "name": "totalItems",
+            "type": "number",
+            "required": true,
+            "description": "Total de itens (para calcular número de páginas)"
+          },
+          {
+            "name": "defaultPageSize",
+            "type": "number",
+            "required": false,
+            "description": "Itens por página inicial (padrão: 10)"
+          },
+          {
+            "name": "pageSizeOptions",
+            "type": "number[]",
+            "required": false,
+            "description": "Opções do seletor de itens por página"
+          },
+          {
+            "name": "onPageChange",
+            "type": "(page: number) => void",
+            "required": false,
+            "description": "Callback chamado quando a página muda"
+          },
+          {
+            "name": "onPageSizeChange",
+            "type": "(pageSize: number) => void",
+            "required": false,
+            "description": "Callback chamado quando o tamanho da página muda"
+          },
+          {
+            "name": "currentPage",
+            "type": "number",
+            "required": false,
+            "description": "Página atual (1-based) para controle externo da paginação.\r\nQuando fornecido, sincroniza o estado interno com este valor,\r\npermitindo que o pai redefina a página — por exemplo, ao aplicar\r\num filtro externo que deva redefinir para a página 1.\r\nFunciona tanto no modo client-side quanto no modo `manualPagination`."
+          }
+        ]
+      },
+      {
+        "name": "BulkAction",
+        "description": "Definição de uma ação em massa disponível na barra de seleção.",
+        "props": [
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Label do botão de ação"
+          },
+          {
+            "name": "onClick",
+            "type": "() => void",
+            "required": true,
+            "description": "Callback ao clicar no botão"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Desabilita o botão"
+          },
+          {
+            "name": "variant",
+            "type": "'filled' | 'outlined' | 'text'",
+            "required": false,
+            "description": "Variante visual do botão (padrão: 'outlined')"
+          }
+        ]
+      },
+      {
+        "name": "FilterItem",
+        "description": "Union type representando um item de filtro da tabela.\r\nPode ser do tipo multiple/single, calendário ou combined (Drawer).",
+        "props": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": "Identificador único do filtro"
+          },
+          {
+            "name": "buttonText",
+            "type": "string | ReactNode",
+            "required": true,
+            "description": "Texto ou nó exibido no botão que abre o filtro"
+          },
+          {
+            "name": "icon",
+            "type": "ReactElement",
+            "required": false,
+            "description": "Ícone exibido no botão do filtro"
+          },
+          {
+            "name": "side",
+            "type": "'top' | 'right' | 'bottom' | 'left'",
+            "required": false,
+            "description": "Lado em que o dropdown do filtro será exibido"
+          },
+          {
+            "name": "align",
+            "type": "'start' | 'end'",
+            "required": false,
+            "description": "Alinhamento do dropdown do filtro"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Desabilita o botão do filtro"
+          },
+          {
+            "name": "onToggle",
+            "type": "(isOpen: boolean) => void",
+            "required": false,
+            "description": "Callback chamado quando o estado de abertura do filtro muda"
+          },
+          {
+            "name": "type",
+            "type": "('multiple' | 'single') | 'calendar' | 'combined'",
+            "required": true,
+            "description": "Tipo do filtro"
+          },
+          {
+            "name": "items",
+            "type": "FilterItem[]",
+            "required": false,
+            "description": "Lista de itens disponíveis para seleção"
+          },
+          {
+            "name": "selectedIds",
+            "type": "string[]",
+            "required": false,
+            "description": "IDs dos itens atualmente selecionados"
+          },
+          {
+            "name": "onSelectionChange",
+            "type": "(selectedIds: string[]) => void",
+            "required": false,
+            "description": "Callback chamado quando a seleção muda"
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "required": false,
+            "description": "Placeholder do campo de busca interno do filtro"
+          },
+          {
+            "name": "enableSearch",
+            "type": "boolean",
+            "required": false,
+            "description": "Habilita campo de busca dentro do dropdown"
+          },
+          {
+            "name": "selectedDate",
+            "type": "Date | null",
+            "required": false,
+            "description": "Data atualmente selecionada"
+          },
+          {
+            "name": "onDateSelect",
+            "type": "(date: Date) => void",
+            "required": false,
+            "description": "Callback chamado quando uma data é selecionada"
+          },
+          {
+            "name": "onClear",
+            "type": "() => void",
+            "required": false,
+            "description": "Callback chamado ao limpar a data selecionada"
+          },
+          {
+            "name": "minDate",
+            "type": "Date",
+            "required": false,
+            "description": "Data mínima permitida para seleção"
+          },
+          {
+            "name": "maxDate",
+            "type": "Date",
+            "required": false,
+            "description": "Data máxima permitida para seleção"
+          },
+          {
+            "name": "locale",
+            "type": "'pt-br' | 'en-us'",
+            "required": false,
+            "description": "Locale utilizado para formatar datas no calendário"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "description": "Título do painel lateral (padrão: 'Filtrar')"
+          },
+          {
+            "name": "drawerWidth",
+            "type": "string",
+            "required": false,
+            "description": "Largura do painel lateral (ex: '400px', '50vw')"
+          },
+          {
+            "name": "activeCount",
+            "type": "number",
+            "required": false,
+            "description": "Número de filtros ativos exibido como badge no botão"
+          },
+          {
+            "name": "drawerHeaderContent",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Conteúdo customizado no cabeçalho do Drawer"
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Conteúdo do painel lateral"
+          },
+          {
+            "name": "onApply",
+            "type": "() => void",
+            "required": false,
+            "description": "Callback ao clicar em Aplicar"
+          },
+          {
+            "name": "variant",
+            "type": "'filled' | 'outlined' | 'text'",
+            "required": false,
+            "description": "Variante visual do botão (padrão: 'outlined')"
+          }
+        ]
+      },
+      {
+        "name": "TableV2ViewToggleProps",
+        "description": "Props do ToggleButton de alternância de vistas no cabeçalho do TableV2.",
+        "props": [
+          {
+            "name": "items",
+            "type": "[ViewToggleItem, ViewToggleItem]",
+            "required": true,
+            "description": "Exatamente 2 itens icon-only para alternar entre as vistas"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "description": "Valor controlado do item selecionado"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string",
+            "required": false,
+            "description": "Valor selecionado inicial (não controlado)"
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string) => void",
+            "required": false,
+            "description": "Callback chamado quando a vista selecionada muda"
+          },
+          {
+            "name": "views",
+            "type": "Record<string, { columns: ColumnDef<T, any>[]; data: T[] }>",
+            "required": false,
+            "description": "Mapa de vistas: cada chave corresponde ao `value` de um item do toggle.\r\nQuando presente, o TableV2 alterna internamente entre as colunas e dados de cada vista."
+          }
+        ]
+      },
+      {
+        "name": "ViewToggleItem",
+        "description": "Item de um ToggleButton de vista da tabela.",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "Valor único do item"
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": true,
+            "description": "Ícone exibido no botão (iconOnly)"
+          },
+          {
+            "name": "tooltipText",
+            "type": "string",
+            "required": false,
+            "description": "Texto do tooltip exibido no hover"
+          }
+        ]
       }
     ],
     "examples": [
@@ -2139,19 +3238,19 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "virtualKeyboard",
-        "type": "VirtualKeyboardType",
+        "type": "'default' | 'numeric'",
         "required": false,
         "description": "Tipo do teclado virtual (padrão: undefined = desabilitado)"
       },
       {
         "name": "tooltipSide",
-        "type": "Side",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "description": "Lado em que o tooltip será exibido"
       },
       {
         "name": "tooltipAlign",
-        "type": "Align",
+        "type": "'start' | 'center' | 'end'",
         "required": false,
         "description": "Alinhamento do tooltip"
       },
@@ -2162,6 +3261,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Texto do tooltip exibido no hover"
       }
     ],
+    "extends": [
+      "Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'onChange' | 'value'>"
+    ],
+    "types": [],
     "examples": [],
     "keywords": [
       "textarea",
@@ -2189,6 +3292,36 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
+      {
         "name": "value",
         "type": "string | number",
         "required": false,
@@ -2208,7 +3341,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "type",
-        "type": "TextFieldType",
+        "type": "'text' | 'email' | 'password' | 'number' | 'tel' | 'url'",
         "required": false,
         "description": "Tipo do input"
       },
@@ -2238,7 +3371,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "virtualKeyboard",
-        "type": "VirtualKeyboardType",
+        "type": "'default' | 'numeric'",
         "required": false,
         "description": "Tipo do teclado virtual (padrão: undefined = desabilitado)"
       },
@@ -2256,13 +3389,13 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "tooltipSide",
-        "type": "Side",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "description": "Lado em que o tooltip será exibido"
       },
       {
         "name": "tooltipAlign",
-        "type": "Align",
+        "type": "'start' | 'center' | 'end'",
         "required": false,
         "description": "Alinhamento do tooltip"
       },
@@ -2273,6 +3406,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Texto do tooltip exibido no hover"
       }
     ],
+    "extends": [
+      "Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'type'>"
+    ],
+    "types": [],
     "examples": [
       "<TextField \n  label=\"Email\"\n  type=\"email\"\n  value={email}\n  onChange={setEmail}\n  placeholder=\"Digite seu email\"\n/>",
       "<TextField \n  label=\"Senha\"\n  type=\"password\"\n  required\n  helperText=\"Mínimo 8 caracteres\"\n  errorMessage={error}\n  tooltipText=\"Deve conter letras e números\"\n  icon={<LockIcon />}\n/>"
@@ -2302,6 +3439,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "description": "Props do componente individual de notificação `Toast`.\r\n\r\nEstende {@link BaseProps} e os atributos nativos do `Toast.Root` do Radix UI,\r\nexcluindo as propriedades controladas internamente (`open`, `onOpenChange`,\r\n`duration`, `className`).",
     "category": "Components",
     "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
       {
         "name": "title",
         "type": "string",
@@ -2341,14 +3496,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "required": false,
         "defaultValue": "'Info'",
         "description": "Tipo do ícone exibido automaticamente no toast.\r\n\r\n- `'Info'` → ícone informativo (`Info20Filled`)\r\n- `'Success'` → ícone de sucesso (`CheckmarkCircle20Filled`)\r\n- `'Alert'` → ícone de alerta/erro (`Warning20Filled`)\r\n\r\nIgnorado quando a prop `icon` for fornecida."
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
       }
     ],
+    "extends": [
+      "Omit<React.ComponentPropsWithoutRef<typeof Toast.Root>, 'open' | 'onOpenChange' | 'duration' | 'className'>"
+    ],
+    "types": [],
     "examples": [
       "showToast({\n  title: 'Sucesso!',\n  iconType: 'Success',\n  duration: 3000,\n});"
     ],
@@ -2381,14 +3534,44 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
+        "name": "scale",
+        "type": "1 | 1.5 | 2",
+        "required": false,
+        "description": "Escala visual do componente"
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos CSS inline adicionais"
+      },
+      {
         "name": "mode",
-        "type": "ToggleButtonMode",
+        "type": "'simple' | 'combined'",
         "required": false,
         "description": "Modo do componente: `'simple'` (toggle único, padrão) ou `'combined'` (grupo de toggles)"
       },
       {
         "name": "size",
-        "type": "Size",
+        "type": "'sm' | 'lg'",
         "required": false,
         "description": "Tamanho do componente: `'lg'` (padrão) ou `'sm'`"
       },
@@ -2448,19 +3631,19 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "selectionType",
-        "type": "('single') | ('multiple')",
+        "type": "'single' | 'multiple'",
         "required": false,
         "description": ""
       },
       {
         "name": "value",
-        "type": "(string) | (string[])",
+        "type": "string | string[]",
         "required": false,
         "description": "Valor do Toggle selecionado controlado"
       },
       {
         "name": "defaultValue",
-        "type": "(string) | (string[])",
+        "type": "string | string[]",
         "required": false,
         "description": "Valor do Toggle selecionado padrão (não controlado)"
       },
@@ -2489,6 +3672,51 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Texto do tooltip exibido no hover"
       }
     ],
+    "extends": [],
+    "types": [
+      {
+        "name": "ToggleGroupItem",
+        "description": "Item de um ToggleGroup",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "Valor único do item (usado em `value` e `onValueChange`)"
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Conteúdo textual ou nó React exibido no item"
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Ícone exibido à esquerda do label"
+          },
+          {
+            "name": "iconOnly",
+            "type": "boolean",
+            "required": false,
+            "description": "Exibe somente o ícone, sem label"
+          },
+          {
+            "name": "expandOnSelect",
+            "type": "boolean",
+            "required": false,
+            "description": "Exibe somente o ícone quando não selecionado; ícone + label quando selecionado"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Desabilita o item, impedindo sua seleção"
+          }
+        ]
+      }
+    ],
     "examples": [
       "// Toggle único (modo simple — padrão)\n<ToggleButton mode=\"simple\" onPressedChange={(pressed) => console.log(pressed)}>\n  Negrito\n</ToggleButton>",
       "// Grupo de toggles (modo combined)\n<ToggleButton\n  mode=\"combined\"\n  type=\"single\"\n  items={[\n    { value: 'left', label: 'Esquerda' },\n    { value: 'center', label: 'Centro' },\n    { value: 'right', label: 'Direita' },\n  ]}\n  onValueChange={(value) => console.log(value)}\n/>"
@@ -2505,6 +3733,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classe CSS opcional"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
         "name": "text",
         "type": "React.ReactNode",
         "required": true,
@@ -2512,14 +3758,14 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "side",
-        "type": "Side",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "defaultValue": "'top'",
         "description": "Lado em que o tooltip aparece em relação ao elemento filho."
       },
       {
         "name": "align",
-        "type": "Align",
+        "type": "'start' | 'center' | 'end'",
         "required": false,
         "defaultValue": "'center'",
         "description": "Alinhamento do tooltip em relação ao elemento filho."
@@ -2547,14 +3793,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "React.ReactNode",
         "required": true,
         "description": "Elemento que dispara o tooltip ao hover"
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "description": "Classe CSS opcional"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [],
     "keywords": [
       "tooltip"
@@ -2566,6 +3808,24 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Quando `true`, desabilita interações com o componente"
+      },
+      {
         "name": "length",
         "type": "number",
         "required": false,
@@ -2573,7 +3833,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "validationType",
-        "type": "OTPValidationType",
+        "type": "'numeric' | 'alphanumeric' | 'alpha'",
         "required": false,
         "description": "Tipo de validação aceita pelo campo (padrão: 'numeric')"
       },
@@ -2638,6 +3898,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Define o campo como somente leitura"
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "<VerificationCode\n  length={6}\n  validationType=\"numeric\"\n  onValueChange={(v) => console.log(v)}\n/>",
       "<VerificationCode\n  length={4}\n  name=\"otp\"\n  autoSubmit\n  onAutoSubmit={(v) => handleVerify(v)}\n  hasError={!!error}\n  errorMessage=\"Código inválido\"\n/>"
@@ -2654,8 +3916,20 @@ export const COMPONENTS: ComponentMetadata[] = [
     "category": "Components",
     "props": [
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "Identificador único do elemento HTML"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Classes CSS adicionais a serem aplicadas ao componente"
+      },
+      {
         "name": "variant",
-        "type": "VirtualKeyboardVariant",
+        "type": "'native' | 'fixed'",
         "required": false,
         "defaultValue": "'native'",
         "description": "Modo de exibição do teclado.\r\n- `native`: comporta-se como teclado nativo (acionamento por foco — futuramente implementado).\r\n- `fixed`: teclado fixo na tela com um TextField próprio acima."
@@ -2668,7 +3942,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "type",
-        "type": "VirtualKeyboardType",
+        "type": "'default' | 'numeric'",
         "required": false,
         "description": "Tipo do teclado (padrão: \"default\")"
       },
@@ -2692,7 +3966,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "onTypeChange",
-        "type": "(type: VirtualKeyboardType) => void",
+        "type": "(type: ('default' | 'numeric')) => void",
         "required": false,
         "description": "Callback executado sempre que o `type` do teclado muda.\r\nÚtil para que o consumidor saiba o tipo atual e possa reagir à mudança\r\n(ex.: buscar dados diferentes, ajustar layout, etc.).\r\n\r\nSempre dispara na montagem inicial, servindo como fallback para consulta do tipo atual."
       },
@@ -2772,6 +4046,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Ref para o campo de input que aciona o teclado no modo `native`.\r\nO teclado aparece ao focar no elemento referenciado e some ao perder o foco.\r\nSe omitido no modo `native`, o teclado permanece sempre visível."
       }
     ],
+    "extends": [],
+    "types": [],
     "examples": [
       "// Modo fixed: teclado sempre visível com TextField próprio\n<VirtualKeyboard\n  variant=\"fixed\"\n  type=\"default\"\n  onChange={(value) => setValue(value)}\n/>",
       "// Modo native: teclado gerenciado externamente (futuramente acionado por foco)\n<VirtualKeyboard\n  variant=\"native\"\n  type=\"numeric\"\n  value={pin}\n  onChange={setPin}\n  maxLength={4}\n/>"
