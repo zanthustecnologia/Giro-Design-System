@@ -1,3 +1,4 @@
+import { GUIDELINES } from '../../../../../packages/mcp/src/data/guidelines';
 import {
   AI_COMPONENTS,
   AI_FILES,
@@ -36,6 +37,12 @@ export function GET() {
     })
     .join('\n');
 
+  // As diretrizes executáveis: as mesmas que o Usar com IA e o Giro MCP conferem.
+  const guidelines = GUIDELINES.map(
+    (rule) =>
+      `- **${rule.title}.** ${rule.rule} Evite \`${rule.avoid}\`; prefira \`${rule.prefer}\`. [${rule.page.title}](${SITE}${rule.page.path})`,
+  ).join('\n');
+
   const text = `# Giro Design System: instruções para IA
 
 > Fonte oficial: ${SITE} · \`@giro-ds/react\` ${VERSIONS.react} · \`@giro-ds/tokens\` ${VERSIONS.tokens}
@@ -47,6 +54,12 @@ ${BEHAVIOR.map((rule, index) => `${index + 1}. ${rule}`).join('\n')}
 ## Regras de código
 
 ${CODE_RULES.map((rule) => `- ${rule}`).join('\n')}
+
+## Regras conferidas no código
+
+O código que você gerar vai ser conferido com estas regras. Siga todas.
+
+${guidelines}
 
 ## Componentes que existem (${AI_COMPONENTS.length})
 

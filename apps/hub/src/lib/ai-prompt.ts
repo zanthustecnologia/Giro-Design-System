@@ -3,9 +3,13 @@
  * (que roda no navegador) não carregar os componentes e os tokens: só os endereços e o
  * pedido. lib/ai.ts reexporta daqui.
  */
+import { HUB_SITE } from '../../../../packages/mcp/src/data/guidelines';
 
-/** Endereço público do Hub. Os links do markdown saem absolutos: a IA lê fora do site. */
-export const SITE = 'https://giro.zanthusonline.com.br';
+/**
+ * Endereço público do Hub. Os links do markdown saem absolutos: a IA lê fora do site. Vem do
+ * Giro MCP, que aponta as mesmas diretrizes.
+ */
+export const SITE = HUB_SITE;
 
 export const AI_FILES = {
   instructions: '/ai/instrucoes.md',

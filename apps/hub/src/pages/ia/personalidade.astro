@@ -154,7 +154,7 @@ const SAYS: { moment: string; lines: string[] }[] = [
   { moment: 'Não achou', lines: [VOICE.whole] },
   { moment: 'Pediram o que não existe', lines: [`${VOICE.missing(['abas'])} ${VOICE.found(['Navegação'])}`] },
   { moment: 'A tarefa cita a IA', lines: [VOICE.assistant('Copilot', 'text')] },
-  { moment: 'Colaram código', lines: [VOICE.reviewed({ imports: 1, props: 0, required: 0, deprecated: 2, tokens: 3 })] },
+  { moment: 'Colaram código', lines: [VOICE.reviewed({ imports: 1, props: 0, required: 0, deprecated: 2, tokens: 3, guidelines: 1 })] },
   { moment: 'Um controle em foco', lines: [VOICE.explain.text] },
   { moment: 'Copiando', lines: [VOICE.working] },
   { moment: 'Copiado', lines: [VOICE.ready] },
@@ -196,8 +196,8 @@ const KNOWS = [
   },
   {
     what: 'Confere o código',
-    how: 'Com as conferências do Giro MCP: imports, props, props obrigatórias e obsoletas, e valores fixos no lugar de tokens.',
-    example: ['<Menu enableApiSearch>', '“prop obsoleta”'],
+    how: 'Com as conferências do Giro MCP: imports, props obrigatórias e obsoletas, valores fixos no lugar de tokens e as diretrizes que o código mostra, como o texto dos botões.',
+    example: ['<Button>Ok</Button>', '“diretriz não seguida”'],
   },
 ];
 

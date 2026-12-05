@@ -24,7 +24,7 @@ export function GET() {
       markdown: componentMarkdown(component),
       exports: [component.name, ...component.alsoExports],
       props: component.props
-        .filter((prop) => !deprecated(prop.description))
+        .filter((prop) => !('deprecated' in prop && prop.deprecated) && !deprecated(prop.description))
         .map((prop) => ({ name: prop.name, description: firstLine(prop.description) })),
       flutter: component.flutter && { status: component.flutter.status, widget: component.flutter.widget },
     })),

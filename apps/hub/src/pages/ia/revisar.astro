@@ -3,31 +3,31 @@ import { Button } from '@giro-ds/react';
 import { Code } from 'astro:components';
 import SectionLayout from '../../layouts/SectionLayout.astro';
 import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
+import { GUIDELINES } from '../../../../../packages/mcp/src/data/guidelines';
 import '../../styles/start.css';
 import '../../styles/contribute.css';
 import '../../styles/ai.css';
 import '../../styles/ai-hub.css';
 
 /*
- * Revise o que a IA gera: o que as ferramentas conferem (a mesma auditoria no Usar com IA e
- * no Giro MCP, packages/mcp/src/lib/usage-audit.ts) e o que fica com quem revisa.
+ * Revise o que a IA gera: o que as ferramentas conferem (as diretrizes executáveis,
+ * packages/mcp/src/data/guidelines.ts, as mesmas no Usar com IA e no Giro MCP) e o que fica
+ * com quem revisa.
  */
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
 
-/** Um trecho com dois erros que a conferência acha: falta `variant` e `onChange` não existe. */
+/**
+ * Um trecho com três erros que a conferência acha: falta `variant`, `onChange` não existe e o
+ * placeholder está no lugar do rótulo.
+ */
 const SAMPLE = `import { Select } from '@giro-ds/react';
 
 export function StorePicker({ stores, onPick }) {
   return <Select items={stores} search placeholder="Loja" onChange={onPick} />;
 }`;
 
-const CHECKED = [
-  ['Import inexistente', 'um nome que o @giro-ds/react não exporta.'],
-  ['Prop inválida', 'uma prop que o componente não tem, mesmo que o código compile.'],
-  ['Prop obrigatória faltando', 'como o variant do Select.'],
-  ['Prop obsoleta', 'uma prop marcada para sair, com a substituta.'],
-  ['Valor sem token', 'hex, px fixo, token core ou legado no CSS.'],
-];
+/** O que a conferência acha: as diretrizes executáveis, a mesma lista do Giro MCP. */
+const CHECKED = GUIDELINES;
 
 const YOURS = [
   { text: 'Teste nos temas claro e escuro. O que continuar claro no escuro usa valor fixo ou token antigo.', href: '/fundamentos/temas', link: 'Temas' },
@@ -47,13 +47,16 @@ const YOURS = [
     <p class="aitext">
       Cole o código que a IA gerou no <strong>Usar com IA</strong>, no canto da página: ele confere na hora e monta o pedido de
       correção para colar de volta na IA. No editor, o Giro MCP faz o mesmo com <code>review-giro-usage</code>,
-      <code>review-giro-css</code> e <code>review-giro-file</code>. As regras são as mesmas nos dois. Ela acha:
+      <code>review-giro-css</code> e <code>review-giro-file</code>. As regras são as mesmas nos dois, e cada uma está na
+      diretriz que ela aplica:
     </p>
     <dl class="cmap">
-      {CHECKED.map(([term, text]) => (
+      {CHECKED.map((rule) => (
         <div class="cmap__row">
-          <dt>{term}</dt>
-          <dd>{text}</dd>
+          <dt>{rule.title}</dt>
+          <dd>
+            {rule.rule} <a class="start-link" href={rule.page.path}>{rule.page.title}</a>
+          </dd>
         </div>
       ))}
     </dl>

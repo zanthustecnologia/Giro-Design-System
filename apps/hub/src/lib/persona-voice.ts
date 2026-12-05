@@ -33,13 +33,14 @@ export const VOICE = {
       : `${name} lê páginas na web: mudei para Link.`,
   /** A pessoa colou código: ela confere com o Giro. */
   reviewing: 'Isso é código. Estou conferindo com o Giro…',
-  reviewed: (counts: { imports: number; props: number; required: number; deprecated: number; tokens: number }) => {
+  reviewed: (counts: { imports: number; props: number; required: number; deprecated: number; tokens: number; guidelines: number }) => {
     const parts = [
       plural(counts.imports, 'import inexistente', 'imports inexistentes'),
       plural(counts.props, 'prop inválida', 'props inválidas'),
       plural(counts.required, 'prop obrigatória faltando', 'props obrigatórias faltando'),
       plural(counts.deprecated, 'prop obsoleta', 'props obsoletas'),
       plural(counts.tokens, 'valor sem token', 'valores sem token'),
+      plural(counts.guidelines, 'diretriz não seguida', 'diretrizes não seguidas'),
     ].filter(Boolean);
     return parts.length
       ? `Conferi: ${listNames(parts)}. Copie para a IA corrigir.`
