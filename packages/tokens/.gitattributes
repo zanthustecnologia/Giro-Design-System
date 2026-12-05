@@ -1,0 +1,3 @@
+# Gerados pelo build (Style Dictionary), que grava LF: assim o build não deixa o arquivo
+# "modificado" no Windows, onde o checkout trocaria por CRLF.
+build/** text eol=lf
