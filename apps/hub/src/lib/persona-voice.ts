@@ -5,14 +5,18 @@
  *
  * Como ela fala: em primeira pessoa, em frases curtas, dizendo o que faz e o próximo passo.
  * Sem "talvez", sem desculpas, sem exclamação (só no cumprimento).
+ *
+ * O que ela diz da conferência do código vem do Giro MCP (packages/mcp/src/data/voice.ts):
+ * no editor, ela diz o mesmo.
  */
+import {
+  listNames,
+  noGiro,
+  reviewed,
+  type ReviewCounts,
+} from '../../../../packages/mcp/src/data/voice';
 
-/** "A, B e C". */
-export const listNames = (names: string[]) =>
-  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
-
-/** "1 prop obsoleta", "2 props obsoletas"; zero não diz nada. */
-const plural = (count: number, one: string, many: string) => (count === 0 ? '' : `${count} ${count === 1 ? one : many}`);
+export { listNames };
 
 /** Uma descrição do código no meio da frase: "Estado de carregamento." → "estado de carregamento". */
 const sentence = (text: string) => (text.charAt(0).toLowerCase() + text.slice(1)).replace(/[.\s]+$/, '');
@@ -33,19 +37,10 @@ export const VOICE = {
       : `${name} lê páginas na web: mudei para Link.`,
   /** A pessoa colou código: ela confere com o Giro. */
   reviewing: 'Isso é código. Estou conferindo com o Giro…',
-  reviewed: (counts: { imports: number; props: number; required: number; deprecated: number; tokens: number; guidelines: number }) => {
-    const parts = [
-      plural(counts.imports, 'import inexistente', 'imports inexistentes'),
-      plural(counts.props, 'prop inválida', 'props inválidas'),
-      plural(counts.required, 'prop obrigatória faltando', 'props obrigatórias faltando'),
-      plural(counts.deprecated, 'prop obsoleta', 'props obsoletas'),
-      plural(counts.tokens, 'valor sem token', 'valores sem token'),
-      plural(counts.guidelines, 'diretriz não seguida', 'diretrizes não seguidas'),
-    ].filter(Boolean);
-    return parts.length
-      ? `Conferi: ${listNames(parts)}. Copie para a IA corrigir.`
-      : 'Conferi o código e está tudo no Giro. Se quiser, copie para a IA revisar o resto.';
-  },
+  reviewed: (counts: ReviewCounts) =>
+    Object.values(counts).some(Boolean)
+      ? `${reviewed(counts)} Copie para a IA corrigir.`
+      : `${reviewed(counts)} Se quiser, copie para a IA revisar o resto.`,
   /** Respostas diretas (lib/ai-intent.ts): ela responde antes de preparar o texto. */
   token: (tokens: { name: string; description: string }[]) =>
     tokens.length > 1
@@ -70,7 +65,7 @@ export const VOICE = {
   /** Abriu com um trecho selecionado na página e ainda sem tarefa. */
   excerpt: 'Levo junto o trecho que você selecionou. Me diga o que fazer com ele.',
   changelog: (version: string) => `A versão atual é a ${version}. O que mudou em cada versão está no Changelog.`,
-  noGiro: 'Não achei componentes do Giro neste código. Copie e cole na IA para ela refazer com o Giro.',
+  noGiro: `${noGiro} Copie e cole na IA para ela refazer com o Giro.`,
   working: 'Montando o texto…',
   ready: 'Pronto. Cole na conversa da IA.',
   readyPage: (title: string) => `Pronto: ${title}. Cole na conversa da IA.`,

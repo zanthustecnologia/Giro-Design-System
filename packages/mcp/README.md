@@ -20,6 +20,8 @@ Model Context Protocol (MCP) server for Giro Design System — enables AI tools 
 | `get-giro-system-prompt` | Returns a system prompt that makes any AI aware of Giro DS |
 | `get-giro-changelog` | Lists deprecated APIs with version, affected prop and suggested replacement |
 
+The three review tools open with a one-line summary in Portuguese (`Conferi: 1 import inexistente e 2 props obsoletas.`). It is the same sentence the "Usar com IA" console on the Hub says for the same code: both come from `src/data/voice.ts`.
+
 ## Usage
 
 ### VS Code (GitHub Copilot)

@@ -8,6 +8,7 @@ import { auditUsage, type UsageFinding } from '../lib/usage-audit.js';
 import { auditGuidelines, type GuidelineFinding } from '../lib/guideline-audit.js';
 import { guideline, HUB_SITE } from '../data/guidelines.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
+import { autoFixed, noGiro, reviewCounts, reviewed } from '../data/voice.js';
 import type { PropDeprecation } from '../data/migration.js';
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
@@ -72,7 +73,8 @@ export async function handleReviewUsage({
 }): Promise<ToolResult> {
   const { components: used, findings } = auditUsage(code);
   const issues = findings.map(usageIssue);
-  const guidelineIssues = auditGuidelines(code).map(guidelineIssue);
+  const guidelineFindings = auditGuidelines(code);
+  const guidelineIssues = guidelineFindings.map(guidelineIssue);
   const suggestions: string[] = [];
 
   if (used.length === 0) {
@@ -80,7 +82,7 @@ export async function handleReviewUsage({
       content: [
         {
           type: 'text',
-          text: `No Giro DS components detected in the provided code.\n\nAvailable components: ${COMPONENT_NAMES.join(', ')}`,
+          text: `${noGiro}\n\nNo Giro DS components detected in the provided code.\n\nAvailable components: ${COMPONENT_NAMES.join(', ')}`,
         },
       ],
     };
@@ -111,7 +113,7 @@ export async function handleReviewUsage({
     content: [
       {
         type: 'text',
-        text: `# Giro DS Usage Review\n\n**Detected components:**\n${detectedList}${issueSection}${guidelineSection}${suggestionSection}`,
+        text: `# Giro DS Usage Review\n\n${reviewed(reviewCounts(findings, 0, guidelineFindings.length))}\n\n**Detected components:**\n${detectedList}${issueSection}${guidelineSection}${suggestionSection}`,
       },
     ],
   };
@@ -125,7 +127,7 @@ export async function handleReviewCss({ code }: { code: string }): Promise<ToolR
       content: [
         {
           type: 'text',
-          text: '✅ No hardcoded values, legacy or core tokens found.',
+          text: `${reviewed(reviewCounts([], 0, 0))}\n\n✅ No hardcoded values, legacy or core tokens found.`,
         },
       ],
     };
@@ -135,7 +137,7 @@ export async function handleReviewCss({ code }: { code: string }): Promise<ToolR
     content: [
       {
         type: 'text',
-        text: `# Giro DS CSS Audit\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nUse semantic tokens, picked by role: \`var(--color-text-primary)\`, \`var(--space-inset-md)\`. They follow the dark theme and the product brand.`,
+        text: `# Giro DS CSS Audit\n\n${reviewed(reviewCounts([], issues.length, 0))}\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nUse semantic tokens, picked by role: \`var(--color-text-primary)\`, \`var(--space-inset-md)\`. They follow the dark theme and the product brand.`,
       },
     ],
   };
@@ -218,8 +220,10 @@ export async function handleReviewFile({
 
   // 2. Detect component usage issues on the FIXED code so already-corrected props aren't re-reported
   const codeToAnalyze = fixedCode;
-  const usageIssues = auditUsage(codeToAnalyze).findings.map(usageIssuePt);
-  const guidelineIssues = auditGuidelines(codeToAnalyze).map(guidelineIssue);
+  const usageFindings = auditUsage(codeToAnalyze).findings;
+  const usageIssues = usageFindings.map(usageIssuePt);
+  const guidelineFindings = auditGuidelines(codeToAnalyze);
+  const guidelineIssues = guidelineFindings.map(guidelineIssue);
 
   // 3. Detect CSS issues (on original — values haven't been auto-fixed)
   const cssIssues = auditCss(originalCode);
@@ -233,6 +237,15 @@ export async function handleReviewFile({
   if (remainingIssues > 0) summaryParts.push(`${remainingIssues} requer(em) atenção manual`);
   if (!hasChanges && remainingIssues === 0) summaryParts.push('nenhum problema encontrado');
   const summaryLine = summaryParts.join(' · ');
+  // A voz da personalidade (data/voice.ts), a mesma do console do Hub.
+  const voice = [
+    remainingIssues > 0 || !hasChanges
+      ? reviewed(reviewCounts(usageFindings, cssIssues.length, guidelineFindings.length))
+      : '',
+    hasChanges ? autoFixed(appliedFixes.length) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const autoFixSection = hasChanges
     ? `\n\n## Corrigido automaticamente\n\n${appliedFixes.map((f) => `- ${f}`).join('\n')}`
@@ -263,7 +276,7 @@ export async function handleReviewFile({
     : '';
 
   const text =
-    `# Giro DS — Review: ${fileName}\n\n**${summaryLine}**` +
+    `# Giro DS — Review: ${fileName}\n\n${voice}\n\n**${summaryLine}**` +
     autoFixSection +
     usageSection +
     guidelineSection +

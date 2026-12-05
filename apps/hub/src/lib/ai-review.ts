@@ -8,20 +8,13 @@
  * lib/ai-intent.ts): ele traz as props de todos os componentes e todos os tokens.
  */
 import { guideline } from '../../../../packages/mcp/src/data/guidelines';
+import { reviewCounts, type ReviewCounts } from '../../../../packages/mcp/src/data/voice';
 import { auditCss } from '../../../../packages/mcp/src/lib/css-audit';
 import { auditGuidelines, type GuidelineFinding } from '../../../../packages/mcp/src/lib/guideline-audit';
 import { auditUsage, type UsageFinding } from '../../../../packages/mcp/src/lib/usage-audit';
 
-/** O que a conferência achou, por tipo: a personalidade resume com estes números. */
-export interface ReviewCounts {
-  imports: number;
-  props: number;
-  required: number;
-  deprecated: number;
-  tokens: number;
-  /** Diretrizes executáveis não seguidas: texto de botão, rótulo, nome acessível. */
-  guidelines: number;
-}
+/** O que a conferência achou, por tipo: a personalidade resume com estes números (os mesmos do Giro MCP). */
+export type { ReviewCounts };
 
 export interface CodeReview {
   /** Componentes do Giro usados no código. */
@@ -58,18 +51,10 @@ export function reviewCode(code: string, exported: string[]): CodeReview {
   const usage = auditUsage(code, names.size ? names : undefined);
   const css = auditCss(code);
   const guidelines = auditGuidelines(code);
-  const count = (kind: UsageFinding['kind']) => usage.findings.filter((finding) => finding.kind === kind).length;
   return {
     components: usage.components,
     // As linhas de CSS vêm do MCP com um ícone na frente; no texto copiado, sem ele.
     lines: [...usage.findings.map(line), ...guidelines.map(guidelineLine), ...css.map((issue) => issue.replace(/^\S+\s+/, ''))],
-    counts: {
-      imports: count('unknown-import'),
-      props: count('unknown-prop'),
-      required: count('missing-prop'),
-      deprecated: count('deprecated-prop'),
-      tokens: css.length,
-      guidelines: guidelines.length,
-    },
+    counts: reviewCounts(usage.findings, css.length, guidelines.length),
   };
 }
