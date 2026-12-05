@@ -17,7 +17,7 @@ const ANATOMY = [
   { name: 'Título e descrição', text: 'O que o formulário faz e, se preciso, onde o dado vai aparecer.' },
   { name: 'Grupo', text: 'Campos do mesmo assunto, com um título curto. Só quando há mais de um grupo.' },
   { name: 'Campo', text: 'Rótulo, campo e texto de apoio. O TextField já traz os três.' },
-  { name: 'Ações', text: 'No fim, com a principal por último. O rótulo diz o resultado.' },
+  { name: 'Ações', text: 'Botões (Button) no fim, com o principal por último. O rótulo diz o resultado.' },
 ];
 
 const SPACING = [
@@ -226,11 +226,11 @@ const CHECKLIST: [string, string[]][] = [
   <section class="fsection" aria-labelledby="acoes">
     <h2 class="fsection__title" id="acoes">Ações</h2>
     <p class="fsection__text">
-      As ações fecham o formulário. A principal é a única <code>filled</code> e fica por último, à direita.
+      As ações fecham o formulário. São botões (<code>Button</code>): o principal é o único <code>filled</code> e fica por último, à direita.
     </p>
     <ul class="rules">
       <li>O rótulo diz o resultado: “Salvar cliente”, não “OK” nem “Enviar”.</li>
-      <li>Durante o envio, o botão fica com <code>loading</code> e não aceita um segundo clique.</li>
+      <li>Durante o envio, o <code>Button</code> fica com <code>loading</code> e não aceita um segundo clique.</li>
       <li>Em formulário longo, as ações ficam numa barra fixa no fim da área, sempre visíveis.</li>
       <li>Cancelar com dados alterados pergunta antes de descartar. Veja <a href="/fundamentos/acoes-destrutivas">Ações destrutivas</a>.</li>
       <li>Depois de salvar, um <code>Toast</code> confirma: “Cliente salvo.”</li>
