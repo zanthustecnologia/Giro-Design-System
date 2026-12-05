@@ -92,40 +92,9 @@
   scrollbar-gutter: stable;
 }
 
-/*
- * Barra de rolagem discreta: fina, sem setas, longe dos cantos arredondados; fica
- * mais forte com o mouse sobre ela. O Chrome ignora os ::-webkit-* se
- * scrollbar-width/color estiverem definidos, por isso esses ficam só para o Firefox.
- */
-.pg-brand::-webkit-scrollbar {
-  width: 10px;
-}
-
-.pg-brand::-webkit-scrollbar-button {
-  display: none;
-}
-
+/* A barra de rolagem vem do global.css; aqui o trilho só fica longe dos cantos arredondados. */
 .pg-brand::-webkit-scrollbar-track {
   margin: var(--radius-lg) 0;
-  background: transparent;
-}
-
-.pg-brand::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: var(--radius-full);
-  background-color: var(--color-border-default);
-  background-clip: padding-box;
-}
-
-.pg-brand::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-border-strong);
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .pg-brand {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-border-strong) transparent;
-  }
 }
 
 .pg-brandHead {
