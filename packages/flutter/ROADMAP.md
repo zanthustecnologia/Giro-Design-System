@@ -22,14 +22,18 @@ Um Giro só, em duas plataformas. Ao final:
 
 ## A arquitetura
 
-O pacote segue 4 camadas. Elas continuam; o que muda é o que cada uma guarda.
+O pacote segue 4 camadas. Um lugar para valores (a camada 1), os outros para regras.
 
 | Camada | Arquivo | Regra |
 | --- | --- | --- |
-| 1. Tokens | `lib/tokens/` | Gerada pelo Style Dictionary, dos mesmos JSON do React. Ninguém edita à mão. |
-| 2. Tokens do componente | `<componente>_tokens.dart` | Liga o componente aos papéis do Giro (`interactive.primary.hover`, `text.disabled`). Único lugar com valores do componente. |
-| 3. Tema | `giro_theme.dart` | `applyGiroTheme()` leva a camada 2 aos temas do Material. Todo widget nativo herda o Giro. |
-| 4. Componente próprio | `giro_<componente>.dart` | Só quando a API do Material não expressa a regra do Giro. Não define valores: lê da camada 2. |
+| 1. Tokens | `lib/tokens/` | Gerada dos mesmos JSON do React (`GiroToken`, `GiroColorScheme`, `Giro<Componente>Spec`). Ninguém edita à mão. **Único lugar com valores.** |
+| 2. Tema do componente | `<componente>_theme.dart` | Como o Material aplica o Giro: liga cada token do Spec a uma propriedade do tema do Material (`minimumSize ← lgHeight`, `hovered ← filledBackgroundHover`). Só regras, sem números nem cores. |
+| 3. Tema | `giro_theme.dart` | `applyGiroTheme()` junta os temas dos componentes, com o esquema de cores claro ou escuro e a marca. Todo widget nativo herda o Giro. |
+| 4. Componente próprio | `giro_<componente>.dart` | Só quando a API do Material não expressa a regra do Giro. Lê do Spec, nunca define valores. |
+
+**Valor que falta no Giro entra no JSON dos tokens**, não no Dart: o React ganha junto e o teste contra o CSS passa a conferir. A exceção é uma adaptação só do Flutter (como a área de toque mínima do Material), que fica no tema do componente com nome e um comentário dizendo por quê.
+
+Até a geração Aicher, a camada 2 era `<componente>_tokens.dart` e guardava os valores do componente, porque o Dart só recebia os tokens primitivos. Com os tokens de componente gerados, esses arquivos viraram cópia do Spec e saem no passo 3.
 
 **Material primeiro.** Componente próprio só quando a API nativa não expressa a regra (largura e ações do Dialog, variantes do Select, altura e erro do TextField). Sem componente próprio quando o nativo já basta (Checkbox, Radio, Switch) ou quando um componente único confundiria a API (os cinco Chips). A API e o comportamento nativos ficam preservados.
 
@@ -41,9 +45,9 @@ A arquitetura e a filosofia estão certas. O código ainda não as segue por int
 
 ### Recria lógica
 
-- Valores fora da camada 2: o TextField e o Select usam cores, tamanho de fonte e espaços direto no componente (12 pontos).
+- Valores soltos no componente: o TextField e o Select usam cores, tamanho de fonte e espaços direto no componente (12 pontos).
 - TextField e Select copiam a mesma estrutura de campo: rótulo com asterisco, ajuda, erro, bordas e fundo desabilitado. `select_tokens` e `text_field_tokens` têm os mesmos valores.
-- A camada 2 redefine à mão o que os tokens de componente do Giro já definem (`packages/tokens/src/components`), sobre as cores legadas. Por isso o hover do botão saiu com outro valor (`#4F83FB`, contraste de 3,52:1; no React, `#3032D6`, 8,23:1).
+- A camada 2 (`<componente>_tokens.dart`) redefine à mão o que os tokens de componente do Giro já definem (`packages/tokens/src/components`), sobre as cores legadas. Por isso o hover do botão saiu com outro valor (`#4F83FB`, contraste de 3,52:1; no React, `#3032D6`, 8,23:1).
 - Dois conjuntos de tokens públicos: `GiroTokens` (gerado) e `GiroColors`, `GiroSpacing`, `GiroTypography`, `GiroShadows` (à mão, com sombras próprias). Nenhum componente usa o segundo.
 - Cada componente aplica a Figtree com `GoogleFonts.getFont`. Sem `textTheme`, um `Text` comum não sai em Figtree.
 
@@ -95,17 +99,20 @@ Médio.
 
 **Pronto quando:** os widgets do Material aparecem com a cor e a fonte do Giro, nos temas claro e escuro do Widgetbook.
 
-### 3. Camada 2 lendo papéis
+### 3. Tema de cada componente a partir do Spec
 
 Médio. Componente por componente: Button, TextField, Select, Dialog, Chip, Checkbox, Radio, Switch.
 
-- Cada `<componente>_tokens.dart` passa a ler do tema e dos tokens de componente gerados, em vez de guardar cores legadas.
-- Os componentes próprios deixam de ter valores soltos: tudo vem da camada 2.
+- Cada componente ganha o `<componente>_theme.dart`, que monta o tema do Material a partir do `Giro<Componente>Spec` e do `GiroColorScheme`. O `applyGiroTheme` passa a juntar esses temas.
+- Os componentes próprios leem do Spec: nenhum valor solto.
+- Valor que o Flutter usa e o Giro não define entra no JSON dos tokens (por exemplo, a altura do campo, hoje fixa no `GiroTextField`).
 - O hover passa a ser `interactive.primary.hover` (tom 600), igual ao React.
-- Um teste acusa cor ou medida solta nos componentes próprios (`Color(`, `GiroTokens.`, números de fonte ou de espaço).
-- Sem uso dentro do pacote, o `GiroTokens` legado ganha `@Deprecated`, apontando para o `GiroToken` e o `GiroColorScheme`.
+- Os `<componente>_tokens.dart` (`GiroButtonTokens` e os outros) continuam exportados, passam a ler do Spec e ganham `@Deprecated`, apontando para o Spec. Nenhum arquivo do pacote os usa mais.
+- Sem uso dentro do pacote, o `GiroTokens` legado também ganha `@Deprecated`, apontando para o `GiroToken` e o `GiroColorScheme`.
+- Um teste acusa cor ou medida solta nos temas e nos componentes próprios (`Color(`, `GiroTokens.`, números de fonte ou de espaço). As exceções do Flutter ficam numa lista no próprio teste, cada uma com o motivo.
+- Os READMEs dos componentes passam a descrever as camadas novas.
 
-**Pronto quando:** os componentes funcionam no claro, no escuro e com outra marca, e o teste não acha nenhum valor solto.
+**Pronto quando:** os componentes funcionam no claro, no escuro e com outra marca, os `_tokens.dart` só repassam o Spec, e o teste não acha nenhum valor solto.
 
 ### 4. Uma peça para todos os campos
 
@@ -162,7 +169,7 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 ## Ordem
 
 ```text
-0 (base) ──► 1 (camada 1) ──► 2 (tema) ──► 3 (camada 2) ──► 4 (campos) ──► 6 (paridade)
+0 (base) ──► 1 (camada 1) ──► 2 (tema) ──► 3 (temas dos componentes) ──► 4 (campos) ──► 6 (paridade)
 5 (acessibilidade) e 7 (limpeza): independentes
 8 (integração): cada parte logo depois do passo de que depende
 ```
