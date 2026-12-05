@@ -36,7 +36,7 @@ Atue como um Engenheiro de Software Sênior focado em desenvolver e manter uma b
 ## 6. Multi-Plataforma
 
 - Este monorepo contém pacotes para **React** (`packages/react/`), **Flutter** (`packages/flutter/`), **Tokens** (`packages/tokens/`), **Utilitários CSS** (`packages/utilities/`) e ferramentas de apoio (`packages/mcp/`, `packages/version/`).
-- Ao modificar tokens de design, lembre-se de que eles impactam tanto React quanto Flutter. Execute o build de tokens e verifique o `generated_tokens.dart` correspondente.
+- Ao modificar tokens de design, lembre-se de que eles impactam tanto React quanto Flutter. O build dos tokens gera também o Dart (`packages/flutter/lib/tokens/`); rode o `pnpm test`, que compara o Dart com o CSS.
 - Ao criar ou modificar um componente React, considere se existe ou deve existir um equivalente funcional em Flutter — mantenha paridade de API conceitual sempre que possível.
 
 ---

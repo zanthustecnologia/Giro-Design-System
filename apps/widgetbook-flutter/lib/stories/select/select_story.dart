@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -6,52 +6,52 @@ import 'package:widgetbook/widgetbook.dart';
 const double _width = 480;
 
 final _items = [
-  GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
-  GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),
-  GiroSelectItem(value: 'mg', label: 'Minas Gerais'),
-  GiroSelectItem(value: 'rs', label: 'Rio Grande do Sul'),
-  GiroSelectItem(value: 'ba', label: 'Bahia'),
+  const GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
+  const GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),
+  const GiroSelectItem(value: 'mg', label: 'Minas Gerais'),
+  const GiroSelectItem(value: 'rs', label: 'Rio Grande do Sul'),
+  const GiroSelectItem(value: 'ba', label: 'Bahia'),
 ];
 
 final _itemsWithIcon = [
-  GiroSelectItem(
+  const GiroSelectItem(
     value: 'sp',
     label: 'Sao Paulo',
     subTitle: 'Sudeste',
-    icon: const Icon(FluentIcons.location_16_regular),
+    icon: Icon(FluentIcons.location_16_regular),
   ),
-  GiroSelectItem(
+  const GiroSelectItem(
     value: 'rj',
     label: 'Rio de Janeiro',
     subTitle: 'Sudeste',
-    icon: const Icon(FluentIcons.location_16_regular),
+    icon: Icon(FluentIcons.location_16_regular),
   ),
-  GiroSelectItem(
+  const GiroSelectItem(
     value: 'mg',
     label: 'Minas Gerais',
     subTitle: 'Sudeste',
-    icon: const Icon(FluentIcons.location_16_regular),
+    icon: Icon(FluentIcons.location_16_regular),
   ),
-  GiroSelectItem(
+  const GiroSelectItem(
     value: 'rs',
     label: 'Rio Grande do Sul',
     subTitle: 'Sul',
-    icon: const Icon(FluentIcons.location_16_regular),
+    icon: Icon(FluentIcons.location_16_regular),
   ),
-  GiroSelectItem(
+  const GiroSelectItem(
     value: 'ba',
     label: 'Bahia',
     subTitle: 'Nordeste',
-    icon: const Icon(FluentIcons.location_16_regular),
+    icon: Icon(FluentIcons.location_16_regular),
   ),
 ];
 
 final _checkboxItems = [
-  GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
-  GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),
-  GiroSelectItem(value: 'mg', label: 'Minas Gerais'),
-  GiroSelectItem(value: 'rs', label: 'Rio Grande do Sul'),
-  GiroSelectItem(value: 'ba', label: 'Bahia'),
+  const GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
+  const GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),
+  const GiroSelectItem(value: 'mg', label: 'Minas Gerais'),
+  const GiroSelectItem(value: 'rs', label: 'Rio Grande do Sul'),
+  const GiroSelectItem(value: 'ba', label: 'Bahia'),
 ];
 
 Widget _wrap(Widget child) {
@@ -94,7 +94,7 @@ WidgetbookComponent selectStory() {
             label: 'Enabled',
             initialValue: true,
           );
-          final variant = context.knobs.list<GiroSelectVariant>(
+          final variant = context.knobs.object.dropdown<GiroSelectVariant>(
             label: 'Variant',
             options: GiroSelectVariant.values,
             labelBuilder: (v) => v.name,

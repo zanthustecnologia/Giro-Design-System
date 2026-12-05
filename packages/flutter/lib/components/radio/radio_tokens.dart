@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../tokens/generated_tokens.dart';
+import '../../src/legacy_tokens.dart';
 
 class GiroRadioTokens {
   GiroRadioTokens._();
@@ -15,28 +15,28 @@ class GiroRadioTokens {
   static const double borderWidth = 2.0;
 
   // Colors — circle border
-  static const Color borderColor = GiroTokens.colorNeutralLowDark;
-  static const Color checkedBorderColor = GiroTokens.colorBrandPrimaryDefault;
-  static const Color disabledBorderColor = GiroTokens.colorNeutralLowLight;
+  static const Color borderColor = GiroLegacyTokens.colorNeutralLowDark;
+  static const Color checkedBorderColor = GiroLegacyTokens.colorBrandPrimaryDefault;
+  static const Color disabledBorderColor = GiroLegacyTokens.colorNeutralLowLight;
 
   // Colors — fill dot (indicator)
-  static const Color fillColor = GiroTokens.colorBrandPrimaryDefault;
-  static const Color disabledFillColor = GiroTokens.colorNeutralLowLight;
+  static const Color fillColor = GiroLegacyTokens.colorBrandPrimaryDefault;
+  static const Color disabledFillColor = GiroLegacyTokens.colorNeutralLowLight;
 
   // Colors — label
-  static const Color labelColor = GiroTokens.colorNeutralLowDefault;
-  static const Color labelDisabledColor = GiroTokens.colorNeutralLowLight;
+  static const Color labelColor = GiroLegacyTokens.colorNeutralLowDefault;
+  static const Color labelDisabledColor = GiroLegacyTokens.colorNeutralLowLight;
 
   // Colors — overlay (touch area)
-  static const Color overlayHoverColor = GiroTokens.colorNeutralHighMedium;
-  static const Color overlayPressColor = GiroTokens.colorNeutralHighDark;
-  static const Color overlayFocusColor = GiroTokens.colorNeutralHighDark;
+  static const Color overlayHoverColor = GiroLegacyTokens.colorNeutralHighMedium;
+  static const Color overlayPressColor = GiroLegacyTokens.colorNeutralHighDark;
+  static const Color overlayFocusColor = GiroLegacyTokens.colorNeutralHighDark;
 
   // Gap between radio and label
-  static const double labelGap = GiroTokens.spacing8;
+  static const double labelGap = GiroLegacyTokens.spacing8;
 
   // Typography (label)
-  static const String fontFamily = GiroTokens.fontFamilyPrimary;
-  static const double fontSize = GiroTokens.fontSize16;
+  static const String fontFamily = GiroLegacyTokens.fontFamilyPrimary;
+  static const double fontSize = GiroLegacyTokens.fontSize16;
   static const FontWeight fontWeight = FontWeight.w400;
 }

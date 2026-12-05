@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 /// Tokens semânticos do Giro que não mudam com o tema nem com a marca: espaço,
 /// tamanho, raio, borda, tipografia, movimento, opacidade e sombra.
 ///
-/// O nome é o do CSS em camelCase: `--space-inset-sm` → `GiroToken.spaceInsetSm`.
+/// O nome é o do CSS em camelCase: `--space-inset-sm` → `GiroTokens.spaceInsetSm`.
 /// Medidas em pixels lógicos; `fontLetterSpacing*` em em (multiplique pelo tamanho
 /// da fonte); `fontLineHeight*` em pixels (divida pelo tamanho da fonte para o
 /// `TextStyle.height`).
-abstract final class GiroToken {
+///
+/// A família tipográfica não está aqui: ela é da marca e vem do tema (`textTheme`).
+abstract final class GiroTokens {
   /// `--border-width-default`
   static const double borderWidthDefault = 1.0;
 
@@ -193,12 +195,6 @@ abstract final class GiroToken {
 
   /// `--space-stack-2xl`
   static const double spaceStack2xl = 40.0;
-
-  /// `--font-family-body`
-  static const String fontFamilyBody = 'Figtree';
-
-  /// `--font-family-heading`
-  static const String fontFamilyHeading = 'Figtree';
 
   /// `--font-letter-spacing-label`
   static const double fontLetterSpacingLabel = 0.02;

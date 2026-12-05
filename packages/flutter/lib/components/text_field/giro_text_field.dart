@@ -1,22 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import '../../tokens/generated_tokens.dart';
+import '../../src/legacy_tokens.dart';
 import 'text_field_tokens.dart';
 
 class GiroTextField extends StatefulWidget {
-  final String? label;
-  final String? hintText;
-  final String? errorText;
-  final String? helperText;
-  final bool required;
-  final TextEditingController? controller;
-  final ValueChanged<String>? onChanged;
-  final TextInputType? keyboardType;
-  final bool obscureText;
-  final bool enabled;
-  final Widget? suffixIcon;
-
   const GiroTextField({
     super.key,
     this.label,
@@ -31,6 +19,18 @@ class GiroTextField extends StatefulWidget {
     this.enabled = true,
     this.suffixIcon,
   });
+
+  final String? label;
+  final String? hintText;
+  final String? errorText;
+  final String? helperText;
+  final bool required;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
+  final TextInputType? keyboardType;
+  final bool obscureText;
+  final bool enabled;
+  final Widget? suffixIcon;
 
   @override
   State<GiroTextField> createState() => _GiroTextFieldState();
@@ -142,7 +142,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
                 fontSize: GiroTextFieldTokens.labelFontSize,
                 fontWeight: GiroTextFieldTokens.labelFontWeight,
                 color: !widget.enabled
-                    ? GiroTokens.colorNeutralLowLight
+                    ? GiroLegacyTokens.colorNeutralLowLight
                     : isError
                         ? GiroTextFieldTokens.borderColorError
                         : GiroTextFieldTokens.labelColor,
@@ -178,14 +178,14 @@ class _GiroTextFieldState extends State<GiroTextField> {
               fontSize: GiroTextFieldTokens.inputFontSize,
               color: widget.enabled 
                   ? GiroTextFieldTokens.inputColor 
-                  : GiroTokens.colorNeutralLowLight,
+                  : GiroLegacyTokens.colorNeutralLowLight,
             ),
             decoration: InputDecoration(
               hintText: widget.hintText,
               filled: true,
               fillColor: widget.enabled
                   ? GiroTextFieldTokens.backgroundColor
-                  : GiroTokens.colorNeutralHighLight,
+                  : GiroLegacyTokens.colorNeutralHighLight,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: GiroTextFieldTokens.paddingHorizontal,
                 vertical: 0,
@@ -198,7 +198,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
               disabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(GiroTextFieldTokens.borderRadius),
                 borderSide: const BorderSide(
-                  color: GiroTokens.colorNeutralHighDark,
+                  color: GiroLegacyTokens.colorNeutralHighDark,
                   width: GiroTextFieldTokens.borderWidth,
                 ),
               ),
@@ -215,7 +215,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
                color: widget.errorText != null
                    ? GiroTextFieldTokens.borderColorError
                    : !widget.enabled
-                       ? GiroTokens.colorNeutralLowLight
+                       ? GiroLegacyTokens.colorNeutralLowLight
                        : GiroTextFieldTokens.helperTextColor,
                fontSize: 14,
              ),

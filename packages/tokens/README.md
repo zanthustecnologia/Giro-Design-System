@@ -98,7 +98,7 @@ O build gera os tokens do Flutter dos mesmos JSON e copia para o `flutter_giro` 
 
 | CSS | Dart |
 | --- | --- |
-| `--space-inset-sm` | `GiroToken.spaceInsetSm` |
+| `--space-inset-sm` | `GiroTokens.spaceInsetSm` |
 | `--color-text-brand` | `GiroColorScheme.of(context).textBrand` |
 | `--color-brand-primary-500` (core) | `GiroPalette().brandPrimary500` |
 | `--button-filled-background-default` | `GiroButtonSpec.of(context).filledBackgroundDefault` |

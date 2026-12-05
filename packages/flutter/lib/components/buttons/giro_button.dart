@@ -9,18 +9,6 @@ enum GiroButtonVariant {
 }
 
 class GiroButton extends StatelessWidget {
-  final GiroButtonVariant variant; // 'filled' | 'outlined' | 'text'
-  final GiroSize size; // 'lg' | 'sm'
-  final GiroPosition iconPosition; // 'left' | 'right' | 'none'
-
-  final VoidCallback? onPressed;
-  final String text;
-  final Widget? icon;
-
-  final bool iconOnly;
-  final bool fullWidth;
-  final bool disable;
-
   // Construtor BASE
   const GiroButton({
     required this.text,
@@ -126,6 +114,18 @@ class GiroButton extends StatelessWidget {
   bool get _hasIcon =>
       icon != null && !iconOnly && iconPosition != GiroPosition.none;
   bool get _iconRight => iconPosition == GiroPosition.right;
+
+  final GiroButtonVariant variant; // 'filled' | 'outlined' | 'text'
+  final GiroSize size; // 'lg' | 'sm'
+  final GiroPosition iconPosition; // 'left' | 'right' | 'none'
+
+  final VoidCallback? onPressed;
+  final String text;
+  final Widget? icon;
+
+  final bool iconOnly;
+  final bool fullWidth;
+  final bool disable;
 
   @override
   Widget build(BuildContext context) {

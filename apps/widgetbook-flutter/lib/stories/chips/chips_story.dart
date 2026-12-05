@@ -56,8 +56,9 @@ WidgetbookComponent chipsStory() {
       WidgetbookUseCase(
         name: 'Default',
         builder: (context) {
+          final spec = GiroChipsSpec.of(context);
           final label = context.knobs.string(label: 'Label', initialValue: 'Etiqueta');
-          final variant = context.knobs.list<String>(
+          final variant = context.knobs.object.dropdown<String>(
             label: 'Variant',
             options: ['neutral', 'brand', 'success', 'alert'],
             initialOption: 'neutral',
@@ -67,27 +68,27 @@ WidgetbookComponent chipsStory() {
           final showRightIcon = context.knobs.boolean(label: 'Right Icon', initialValue: false);
 
           final bg = switch (variant) {
-            'brand'   => GiroTokens.colorBrandPrimaryLight,
-            'success' => GiroTokens.colorFeedbackSuccessLight,
-            'alert'   => GiroTokens.colorFeedbackAlertLight,
-            _         => GiroChipTokens.backgroundColor,
+            'brand'   => spec.backgroundBrand,
+            'success' => spec.backgroundSuccess,
+            'alert'   => spec.backgroundAlert,
+            _         => spec.backgroundDefault,
           };
 
           final fg = disabled
-              ? GiroChipTokens.disabledLabelColor
-              : GiroChipTokens.labelColor;
+              ? spec.colorDisabled
+              : spec.colorDefault;
 
-          final effectiveBg = disabled ? GiroChipTokens.disabledColor : bg;
+          final effectiveBg = disabled ? spec.backgroundDisabled : bg;
 
           return Center(
             child: Chip(
               label: Text(label, style: TextStyle(color: fg)),
               backgroundColor: effectiveBg,
               avatar: showLeftIcon
-                  ? Icon(FluentIcons.tag_16_regular, size: GiroChipTokens.iconSize, color: fg)
+                  ? Icon(FluentIcons.tag_16_regular, size: GiroChipsSpec.iconSize, color: fg)
                   : null,
               deleteIcon: showRightIcon
-                  ? Icon(FluentIcons.dismiss_16_regular, size: GiroChipTokens.iconSize, color: fg)
+                  ? Icon(FluentIcons.dismiss_16_regular, size: GiroChipsSpec.iconSize, color: fg)
                   : null,
               onDeleted: showRightIcon ? () {} : null,
             ),
@@ -174,6 +175,7 @@ WidgetbookComponent chipsStory() {
       WidgetbookUseCase(
         name: 'Todas as variantes',
         builder: (context) {
+          final spec = GiroChipsSpec.of(context);
           Widget chip(String label, Color bg) => Chip(
                 label: Text(label),
                 backgroundColor: bg,
@@ -185,11 +187,11 @@ WidgetbookComponent chipsStory() {
               runSpacing: 12,
               alignment: WrapAlignment.center,
               children: [
-                chip('Neutral', GiroChipTokens.backgroundColor),
-                chip('Brand', GiroTokens.colorBrandPrimaryLight),
-                chip('Success', GiroTokens.colorFeedbackSuccessLight),
-                chip('Alert', GiroTokens.colorFeedbackAlertLight),
-                chip('Disabled', GiroChipTokens.disabledColor),
+                chip('Neutral', spec.backgroundDefault),
+                chip('Brand', spec.backgroundBrand),
+                chip('Success', spec.backgroundSuccess),
+                chip('Alert', spec.backgroundAlert),
+                chip('Disabled', spec.backgroundDisabled),
               ],
             ),
           );

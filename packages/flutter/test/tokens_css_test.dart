@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_giro/tokens/giro_css_values.dart';
-import 'package:flutter_giro/tokens/giro_token.dart';
+import 'package:flutter_giro/tokens/giro_tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Os tokens do Dart e o CSS saem do mesmo JSON, por geradores diferentes. Este teste lê o
@@ -77,7 +77,9 @@ void _expectSame(String name, Object dart, String css) {
 
 void main() {
   test('todo token do CSS tem um token no Dart, e vice-versa', () {
-    final css = {..._core.keys.where((k) => k.startsWith('--color-')), ..._semantic.keys, ..._components.keys};
+    // A família tipográfica é da marca: no Flutter vem do tema (textTheme), não de um token.
+    final css = {..._core.keys.where((k) => k.startsWith('--color-')), ..._semantic.keys, ..._components.keys}
+      ..removeWhere((name) => name.contains('font-family'));
     final dart = giroCssValues(const GiroPalette(), GiroColorScheme.light()).keys.toSet();
 
     expect(css.difference(dart), isEmpty, reason: 'no CSS e não no Dart');

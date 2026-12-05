@@ -1,4 +1,4 @@
-import 'package:flutter_giro/flutter_giro.dart';
+import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 WidgetbookComponent dividersStory() {
@@ -8,17 +8,17 @@ WidgetbookComponent dividersStory() {
       WidgetbookUseCase(
         name: 'Horizontal',
         builder: (context) {
-          return Center(
+          return const Center(
             child: SizedBox(
               width: 300,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const ListTile(title: Text('Item 1')),
-                  const Divider(),
-                  const ListTile(title: Text('Item 2')),
-                  const Divider(),
-                  const ListTile(title: Text('Item 3')),
+                  ListTile(title: Text('Item 1')),
+                  Divider(),
+                  ListTile(title: Text('Item 2')),
+                  Divider(),
+                  ListTile(title: Text('Item 3')),
                 ],
               ),
             ),

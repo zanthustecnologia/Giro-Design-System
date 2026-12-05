@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 Widget _wrap(Widget child) {
@@ -74,9 +73,9 @@ WidgetbookComponent switchStory() {
       WidgetbookUseCase(
         name: 'Desabilitado',
         builder: (context) => _wrap(
-          Column(
+          const Column(
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               _SwitchStateful(disabled: true),
               SizedBox(height: 16),
               _SwitchStateful(initialValue: true, disabled: true),

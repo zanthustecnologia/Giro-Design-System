@@ -1,7 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import '../../tokens/generated_tokens.dart';
+import '../../src/legacy_tokens.dart';
 import 'select_tokens.dart';
 
 enum GiroSelectVariant { text, icon, checkbox }
@@ -113,7 +113,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
               child: ListView.separated(
                 shrinkWrap: true,
                 itemCount: widget.items.length,
-                separatorBuilder: (_, __) =>
+                separatorBuilder: (_, _) =>
                     const SizedBox(height: GiroSelectTokens.itemSpacing),
                 itemBuilder: (_, index) {
                   final item = widget.items[index];
@@ -171,7 +171,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                   child: ListView.separated(
                     shrinkWrap: true,
                     itemCount: widget.items.length,
-                    separatorBuilder: (_, __) =>
+                    separatorBuilder: (_, _) =>
                         const SizedBox(height: GiroSelectTokens.itemSpacing),
                     itemBuilder: (_, index) {
                       final item = widget.items[index];
@@ -349,7 +349,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                 fontSize: GiroSelectTokens.labelFontSize,
                 fontWeight: GiroSelectTokens.labelFontWeight,
                 color: !widget.enabled
-                    ? GiroTokens.colorNeutralLowLight
+                    ? GiroLegacyTokens.colorNeutralLowLight
                     : isError
                         ? GiroSelectTokens.borderColorError
                         : GiroSelectTokens.labelColor,
@@ -386,7 +386,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                   filled: true,
                   fillColor: widget.enabled
                       ? GiroSelectTokens.backgroundColor
-                      : GiroTokens.colorNeutralHighLight,
+                      : GiroLegacyTokens.colorNeutralHighLight,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: GiroSelectTokens.paddingHorizontal,
                     vertical: 0,
@@ -405,7 +405,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                             : FluentIcons.chevron_down_16_regular,
                         color: widget.enabled
                             ? GiroSelectTokens.inputColor
-                            : GiroTokens.colorNeutralLowLight,
+                            : GiroLegacyTokens.colorNeutralLowLight,
                       ),
                     ),
                   ),
@@ -423,7 +423,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                     borderRadius:
                         BorderRadius.circular(GiroSelectTokens.borderRadius),
                     borderSide: const BorderSide(
-                      color: GiroTokens.colorNeutralHighDark,
+                      color: GiroLegacyTokens.colorNeutralHighDark,
                       width: GiroSelectTokens.borderWidth,
                     ),
                   ),
@@ -445,7 +445,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                           fontSize: GiroSelectTokens.inputFontSize,
                           color: widget.enabled
                               ? GiroSelectTokens.inputColor
-                              : GiroTokens.colorNeutralLowLight,
+                              : GiroLegacyTokens.colorNeutralLowLight,
                         ),
                       )
                     : null,
@@ -466,7 +466,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
               color: widget.errorText != null
                   ? GiroSelectTokens.borderColorError
                   : !widget.enabled
-                      ? GiroTokens.colorNeutralLowLight
+                      ? GiroLegacyTokens.colorNeutralLowLight
                       : GiroSelectTokens.helperTextColor,
               fontSize: GiroSelectTokens.subTextFontSize,
             ),

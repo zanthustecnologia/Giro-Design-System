@@ -123,9 +123,9 @@ WidgetbookComponent textFieldStory() {
       WidgetbookUseCase(
         name: 'Todas as variantes',
         builder: (context) => _wrap(
-          Column(
+          const Column(
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               GiroTextField(
                 label: 'Default',
                 hintText: 'Placeholder',

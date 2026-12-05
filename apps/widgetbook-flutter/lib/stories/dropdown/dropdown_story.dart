@@ -1,4 +1,4 @@
-import 'package:flutter_giro/flutter_giro.dart';
+import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 WidgetbookComponent dropdownStory() {
@@ -32,7 +32,7 @@ WidgetbookComponent dropdownStory() {
                   labelText: 'Select Option',
                   border: OutlineInputBorder(),
                 ),
-                value: 'one',
+                initialValue: 'one',
                 items: const [
                   DropdownMenuItem(value: 'one', child: Text('Option One')),
                   DropdownMenuItem(value: 'two', child: Text('Option Two')),

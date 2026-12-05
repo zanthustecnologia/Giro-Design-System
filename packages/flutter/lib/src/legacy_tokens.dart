@@ -1,13 +1,12 @@
-//
-// dart/tokens.dart
-//
-
-// Do not edit directly, this file was auto-generated.
+// Cópia congelada dos tokens antigos (eram gerados como GiroTokens). Fica fora da API
+// pública e só serve aos componentes que ainda não leem os tokens gerados
+// (lib/tokens/giro_tokens.dart e giro_specs.dart). Sai no passo "tema de cada componente"
+// do ROADMAP, quando ninguém mais a usar. Não use em código novo.
 
 import 'dart:ui';
 
-class GiroTokens {
-  GiroTokens._();
+class GiroLegacyTokens {
+  GiroLegacyTokens._();
   static const double borderRadius4 = 4.0;
   static const double borderRadius8 = 8.0;
   static const double borderRadius12 = 12.0;

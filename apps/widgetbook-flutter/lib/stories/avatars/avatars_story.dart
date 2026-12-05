@@ -1,4 +1,4 @@
-import 'package:flutter_giro/flutter_giro.dart';
+import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 WidgetbookComponent avatarsStory() {
@@ -32,11 +32,11 @@ WidgetbookComponent avatarsStory() {
       WidgetbookUseCase(
         name: 'Different Sizes',
         builder: (context) {
-          return Center(
+          return const Center(
             child: Wrap(
               spacing: 16,
               alignment: WrapAlignment.center,
-              children: const [
+              children: [
                 CircleAvatar(radius: 16, child: Text('S')),
                 CircleAvatar(radius: 24, child: Text('M')),
                 CircleAvatar(radius: 32, child: Text('L')),

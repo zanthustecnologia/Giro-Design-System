@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 Widget _wrap(Widget child) {
@@ -37,17 +36,17 @@ class _RadioGroupStatefulState extends State<_RadioGroupStateful> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: List.generate(widget.count, (i) {
-        return Radio<int>(
-          value: i,
-          groupValue: _selected,
-          onChanged: widget.disabled
-              ? null
-              : (v) => setState(() => _selected = v),
-        );
-      }),
+    // O RadioGroup guarda o valor do grupo (Flutter 3.32+); cada Radio só diz o próprio valor.
+    return RadioGroup<int>(
+      groupValue: _selected,
+      onChanged: (v) => setState(() => _selected = v),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(
+          widget.count,
+          (i) => Radio<int>(value: i, enabled: !widget.disabled),
+        ),
+      ),
     );
   }
 }

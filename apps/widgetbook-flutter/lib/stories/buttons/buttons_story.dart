@@ -1,6 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import 'package:flutter_giro/types/giro_types.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 WidgetbookComponent buttonsStory() {
@@ -13,7 +13,7 @@ WidgetbookComponent buttonsStory() {
           final text =
               context.knobs.string(label: 'Text', initialValue: 'Button');
 
-          final variant = context.knobs.list<GiroButtonVariant>(
+          final variant = context.knobs.object.dropdown<GiroButtonVariant>(
             label: 'Variant',
             options: GiroButtonVariant.values,
             initialOption: GiroButtonVariant.filled,
@@ -21,7 +21,7 @@ WidgetbookComponent buttonsStory() {
                 value.name, // Retorna apenas 'filled' | 'outlined' | 'text'
           );
 
-          final size = context.knobs.list<GiroSize>(
+          final size = context.knobs.object.dropdown<GiroSize>(
             label: 'Size',
             options: [GiroSize.lg, GiroSize.sm],
             initialOption: GiroSize.lg,
@@ -33,7 +33,7 @@ WidgetbookComponent buttonsStory() {
           final disabled =
               context.knobs.boolean(label: 'Disabled', initialValue: false);
 
-          final iconPosition = context.knobs.list<GiroPosition>(
+          final iconPosition = context.knobs.object.dropdown<GiroPosition>(
             label: 'Icon Position',
             options: [GiroPosition.none, GiroPosition.left, GiroPosition.right],
             initialOption: GiroPosition.none,
@@ -78,7 +78,7 @@ WidgetbookComponent buttonsStory() {
                 FilledButton(onPressed: () {}, child: const Text('Filled')),
                 OutlinedButton(onPressed: () {}, child: const Text('Outlined')),
                 TextButton(onPressed: () {}, child: const Text('Text')),
-                FilledButton(onPressed: null, child: const Text('Disabled')),
+                const FilledButton(onPressed: null, child: Text('Disabled')),
               ],
             ),
           );

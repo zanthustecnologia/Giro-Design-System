@@ -144,16 +144,12 @@ class WidgetbookApp extends StatelessWidget {
             ),
           ],
         ),
-        DeviceFrameAddon(
-          devices: [
-            Devices.ios.iPhone13,
-            Devices.android.samsungGalaxyS20,
-            Devices.windows.wideMonitor,
-          ],
-        ),
-        TextScaleAddon(
-          scales: const [1.0, 1.5, 2.0],
-        ),
+        ViewportAddon([
+          IosViewports.iPhone13,
+          AndroidViewports.samsungGalaxyS20,
+          WindowsViewports.desktop,
+        ]),
+        TextScaleAddon(min: 1.0, max: 2.0),
       ],
       appBuilder: (context, child) {
         return Scaffold(

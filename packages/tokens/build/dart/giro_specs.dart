@@ -3,7 +3,7 @@
 
 import 'package:flutter/material.dart';
 
-import 'giro_token.dart';
+import 'giro_tokens.dart';
 
 /// Tokens do componente (`--avatar-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
@@ -21,31 +21,28 @@ class GiroAvatarSpec {
   Color get color => colors.textPrimary;
 
   /// `--avatar-radius`
-  static const double radius = GiroToken.radiusRound;
+  static const double radius = GiroTokens.radiusRound;
 
   /// `--avatar-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightLabel;
-
-  /// `--avatar-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightLabel;
 
   /// `--avatar-sm-size`
-  static const double smSize = GiroToken.sizeComponentSm;
+  static const double smSize = GiroTokens.sizeComponentSm;
 
   /// `--avatar-sm-font-size`
-  static const double smFontSize = GiroToken.fontSizeLabelSm;
+  static const double smFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--avatar-sm-icon-size`
-  static const double smIconSize = GiroToken.sizeIconSm;
+  static const double smIconSize = GiroTokens.sizeIconSm;
 
   /// `--avatar-lg-size`
-  static const double lgSize = GiroToken.sizeComponentLg;
+  static const double lgSize = GiroTokens.sizeComponentLg;
 
   /// `--avatar-lg-font-size`
-  static const double lgFontSize = GiroToken.fontSizeBodyLg;
+  static const double lgFontSize = GiroTokens.fontSizeBodyLg;
 
   /// `--avatar-lg-icon-size`
-  static const double lgIconSize = GiroToken.sizeIconLg;
+  static const double lgIconSize = GiroTokens.sizeIconLg;
 }
 
 /// Tokens do componente (`--badge-*`). As cores vêm do [GiroColorScheme]
@@ -73,25 +70,22 @@ class GiroBadgeSpec {
   Color get border => colors.surfaceDefault;
 
   /// `--badge-border-width`
-  static const double borderWidth = GiroToken.borderWidthMedium;
+  static const double borderWidth = GiroTokens.borderWidthMedium;
 
   /// `--badge-radius`
-  static const double radius = GiroToken.radiusFull;
-
-  /// `--badge-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double radius = GiroTokens.radiusFull;
 
   /// `--badge-font-size`
-  static const double fontSize = GiroToken.fontSizeLabelSm;
+  static const double fontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--badge-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight fontWeight = GiroTokens.fontWeightLabel;
 
   /// `--badge-padding-inline`
-  static const double paddingInline = GiroToken.spaceInset2xs;
+  static const double paddingInline = GiroTokens.spaceInset2xs;
 
   /// `--badge-status-gap`
-  static const double statusGap = GiroToken.spaceGapXs;
+  static const double statusGap = GiroTokens.spaceGapXs;
 }
 
 /// Tokens do componente (`--button-*`). As cores vêm do [GiroColorScheme]
@@ -173,79 +167,76 @@ class GiroButtonSpec {
   Color get focusOutlineColor => colors.focusRingDefault;
 
   /// `--button-outlined-border-width`
-  static const double outlinedBorderWidth = GiroToken.borderWidthDefault;
+  static const double outlinedBorderWidth = GiroTokens.borderWidthDefault;
 
   /// `--button-ghost-lg-padding-inline`
-  static const double ghostLgPaddingInline = GiroToken.spaceInsetSm;
+  static const double ghostLgPaddingInline = GiroTokens.spaceInsetSm;
 
   /// `--button-ghost-sm-padding-inline`
-  static const double ghostSmPaddingInline = GiroToken.spaceInsetXs;
+  static const double ghostSmPaddingInline = GiroTokens.spaceInsetXs;
 
   /// `--button-ghost-sm-padding-inline-icon`
-  static const double ghostSmPaddingInlineIcon = GiroToken.spaceInset2xs;
+  static const double ghostSmPaddingInlineIcon = GiroTokens.spaceInset2xs;
 
   /// `--button-text-lg-padding-inline`
-  static const double textLgPaddingInline = GiroToken.spaceInset2xs;
+  static const double textLgPaddingInline = GiroTokens.spaceInset2xs;
 
   /// `--button-text-sm-padding-inline`
-  static const double textSmPaddingInline = GiroToken.spaceInset2xs;
+  static const double textSmPaddingInline = GiroTokens.spaceInset2xs;
 
   /// `--button-text-sm-padding-inline-icon`
-  static const double textSmPaddingInlineIcon = GiroToken.spaceInset2xs;
+  static const double textSmPaddingInlineIcon = GiroTokens.spaceInset2xs;
 
   /// `--button-focus-outline-width`
-  static const double focusOutlineWidth = GiroToken.borderWidthStrong;
+  static const double focusOutlineWidth = GiroTokens.borderWidthStrong;
 
   /// `--button-focus-outline-offset`
-  static const double focusOutlineOffset = GiroToken.borderWidthMedium;
+  static const double focusOutlineOffset = GiroTokens.borderWidthMedium;
 
   /// `--button-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--button-radius`
-  static const double radius = GiroToken.radiusSm;
-
-  /// `--button-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--button-font-size`
-  static const double fontSize = GiroToken.fontSizeLabelMd;
+  static const double fontSize = GiroTokens.fontSizeLabelMd;
 
   /// `--button-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight fontWeight = GiroTokens.fontWeightLabel;
 
   /// `--button-icon-size`
-  static const double iconSize = GiroToken.sizeIconSm;
+  static const double iconSize = GiroTokens.sizeIconSm;
 
   /// `--button-lg-height`
-  static const double lgHeight = GiroToken.sizeComponentLg;
+  static const double lgHeight = GiroTokens.sizeComponentLg;
 
   /// `--button-lg-padding-inline`
-  static const double lgPaddingInline = GiroToken.spaceInsetLg;
+  static const double lgPaddingInline = GiroTokens.spaceInsetLg;
 
   /// `--button-lg-min-width`
   static const double lgMinWidth = 92.0;
 
   /// `--button-lg-padding-inline-icon`
-  static const double lgPaddingInlineIcon = GiroToken.spaceInsetMd;
+  static const double lgPaddingInlineIcon = GiroTokens.spaceInsetMd;
 
   /// `--button-lg-icon-size`
-  static const double lgIconSize = GiroToken.sizeComponentLg;
+  static const double lgIconSize = GiroTokens.sizeComponentLg;
 
   /// `--button-sm-height`
-  static const double smHeight = GiroToken.sizeComponentMd;
+  static const double smHeight = GiroTokens.sizeComponentMd;
 
   /// `--button-sm-padding-inline`
-  static const double smPaddingInline = GiroToken.spaceInsetMd;
+  static const double smPaddingInline = GiroTokens.spaceInsetMd;
 
   /// `--button-sm-min-width`
   static const double smMinWidth = 76.0;
 
   /// `--button-sm-padding-inline-icon`
-  static const double smPaddingInlineIcon = GiroToken.spaceInsetXs;
+  static const double smPaddingInlineIcon = GiroTokens.spaceInsetXs;
 
   /// `--button-sm-icon-size`
-  static const double smIconSize = GiroToken.sizeComponentMd;
+  static const double smIconSize = GiroTokens.sizeComponentMd;
 }
 
 /// Tokens do componente (`--calendar-*`). As cores vêm do [GiroColorScheme]
@@ -282,61 +273,58 @@ class GiroCalendarSpec {
   Color get hoverBackground => colors.surfaceSunken;
 
   /// `--calendar-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--calendar-padding`
-  static const double padding = GiroToken.spaceInsetLg;
-
-  /// `--calendar-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double padding = GiroTokens.spaceInsetLg;
 
   /// `--calendar-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightBody;
 
   /// `--calendar-weekday-font-weight`
-  static const FontWeight weekdayFontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight weekdayFontWeight = GiroTokens.fontWeightLabel;
 
   /// `--calendar-weekday-font-size`
-  static const double weekdayFontSize = GiroToken.fontSizeLabelSm;
+  static const double weekdayFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--calendar-day-size`
-  static const double daySize = GiroToken.sizeComponentMd;
+  static const double daySize = GiroTokens.sizeComponentMd;
 
   /// `--calendar-day-radius`
-  static const double dayRadius = GiroToken.radiusRound;
+  static const double dayRadius = GiroTokens.radiusRound;
 
   /// `--calendar-day-border-width`
-  static const double dayBorderWidth = GiroToken.borderWidthMedium;
+  static const double dayBorderWidth = GiroTokens.borderWidthMedium;
 
   /// `--calendar-day-font-size`
-  static const double dayFontSize = GiroToken.fontSizeLabelSm;
+  static const double dayFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--calendar-caption-font-size`
-  static const double captionFontSize = GiroToken.fontSizeLabelLg;
+  static const double captionFontSize = GiroTokens.fontSizeLabelLg;
 
   /// `--calendar-nav-size`
-  static const double navSize = GiroToken.sizeIconSm;
+  static const double navSize = GiroTokens.sizeIconSm;
 
   /// `--calendar-cell-radius`
-  static const double cellRadius = GiroToken.radiusFull;
+  static const double cellRadius = GiroTokens.radiusFull;
 
   /// `--calendar-cell-font-size`
-  static const double cellFontSize = GiroToken.fontSizeLabelMd;
+  static const double cellFontSize = GiroTokens.fontSizeLabelMd;
 
   /// `--calendar-gap-xs`
-  static const double gapXs = GiroToken.spaceGap2xs;
+  static const double gapXs = GiroTokens.spaceGap2xs;
 
   /// `--calendar-gap-sm`
-  static const double gapSm = GiroToken.spaceGapXs;
+  static const double gapSm = GiroTokens.spaceGapXs;
 
   /// `--calendar-gap-md`
-  static const double gapMd = GiroToken.spaceGapMd;
+  static const double gapMd = GiroTokens.spaceGapMd;
 
   /// `--calendar-gap-lg`
-  static const double gapLg = GiroToken.spaceGapLg;
+  static const double gapLg = GiroTokens.spaceGapLg;
 
   /// `--calendar-gap-xl`
-  static const double gapXl = GiroToken.spaceGapXl;
+  static const double gapXl = GiroTokens.spaceGapXl;
 }
 
 /// Tokens do componente (`--callout-*`). As cores vêm do [GiroColorScheme]
@@ -367,46 +355,40 @@ class GiroCalloutSpec {
   Color get focusOutlineColor => colors.focusRingDefault;
 
   /// `--callout-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--callout-min-height`
-  static const double minHeight = GiroToken.sizeComponentXl;
+  static const double minHeight = GiroTokens.sizeComponentXl;
 
   /// `--callout-padding`
-  static const double padding = GiroToken.spaceInsetMd;
+  static const double padding = GiroTokens.spaceInsetMd;
 
   /// `--callout-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--callout-icon-size`
-  static const double iconSize = GiroToken.sizeIconLg;
+  static const double iconSize = GiroTokens.sizeIconLg;
 
   /// `--callout-icon-gap`
-  static const double iconGap = GiroToken.spaceGapMd;
-
-  /// `--callout-title-font-family`
-  static const String titleFontFamily = GiroToken.fontFamilyHeading;
+  static const double iconGap = GiroTokens.spaceGapMd;
 
   /// `--callout-title-font-size`
-  static const double titleFontSize = GiroToken.fontSizeTitleSm;
+  static const double titleFontSize = GiroTokens.fontSizeTitleSm;
 
   /// `--callout-title-font-weight`
-  static const FontWeight titleFontWeight = GiroToken.fontWeightTitleStrong;
-
-  /// `--callout-text-font-family`
-  static const String textFontFamily = GiroToken.fontFamilyBody;
+  static const FontWeight titleFontWeight = GiroTokens.fontWeightTitleStrong;
 
   /// `--callout-text-font-size`
-  static const double textFontSize = GiroToken.fontSizeBodyMd;
+  static const double textFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--callout-text-font-weight`
-  static const FontWeight textFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight textFontWeight = GiroTokens.fontWeightBody;
 
   /// `--callout-dismiss-radius`
-  static const double dismissRadius = GiroToken.radiusXs;
+  static const double dismissRadius = GiroTokens.radiusXs;
 
   /// `--callout-focus-outline-width`
-  static const double focusOutlineWidth = GiroToken.borderWidthFocus;
+  static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
 }
 
 /// Tokens do componente (`--card-*`). As cores vêm do [GiroColorScheme]
@@ -425,13 +407,13 @@ class GiroCardSpec {
   Color get borderHover => colors.borderBrand;
 
   /// `--card-padding`
-  static const double padding = GiroToken.spaceContainerSm;
+  static const double padding = GiroTokens.spaceContainerSm;
 
   /// `--card-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--card-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 }
 
 /// Tokens do componente (`--checkbox-*`). As cores vêm do [GiroColorScheme]
@@ -474,31 +456,28 @@ class GiroCheckboxSpec {
   Color get labelColorDisabled => colors.textDisabled;
 
   /// `--checkbox-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--checkbox-radius`
-  static const double radius = GiroToken.radiusXs;
+  static const double radius = GiroTokens.radiusXs;
 
   /// `--checkbox-border-width`
-  static const double borderWidth = GiroToken.borderWidthMedium;
+  static const double borderWidth = GiroTokens.borderWidthMedium;
 
   /// `--checkbox-icon-size`
-  static const double iconSize = GiroToken.sizeIconXs;
+  static const double iconSize = GiroTokens.sizeIconXs;
 
   /// `--checkbox-wrapper-radius`
-  static const double wrapperRadius = GiroToken.radiusRound;
-
-  /// `--checkbox-label-font-family`
-  static const String labelFontFamily = GiroToken.fontFamilyBody;
+  static const double wrapperRadius = GiroTokens.radiusRound;
 
   /// `--checkbox-label-font-size`
-  static const double labelFontSize = GiroToken.fontSizeBodyMd;
+  static const double labelFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--checkbox-label-font-weight`
-  static const FontWeight labelFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight labelFontWeight = GiroTokens.fontWeightBody;
 
   /// `--checkbox-label-line-height`
-  static const double labelLineHeight = GiroToken.fontLineHeightBodyMd;
+  static const double labelLineHeight = GiroTokens.fontLineHeightBodyMd;
 }
 
 /// Tokens do componente (`--chips-*`). As cores vêm do [GiroColorScheme]
@@ -532,28 +511,25 @@ class GiroChipsSpec {
   Color get colorDisabled => colors.textDisabled;
 
   /// `--chips-padding-block`
-  static const double paddingBlock = GiroToken.spaceInsetXs;
+  static const double paddingBlock = GiroTokens.spaceInsetXs;
 
   /// `--chips-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--chips-radius`
-  static const double radius = GiroToken.radiusFull;
-
-  /// `--chips-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double radius = GiroTokens.radiusFull;
 
   /// `--chips-font-size`
-  static const double fontSize = GiroToken.fontSizeLabelMd;
+  static const double fontSize = GiroTokens.fontSizeLabelMd;
 
   /// `--chips-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight fontWeight = GiroTokens.fontWeightLabel;
 
   /// `--chips-icon-size`
-  static const double iconSize = GiroToken.sizeIconSm;
+  static const double iconSize = GiroTokens.sizeIconSm;
 
   /// `--chips-icon-padding-inline`
-  static const double iconPaddingInline = GiroToken.spaceInsetXs;
+  static const double iconPaddingInline = GiroTokens.spaceInsetXs;
 }
 
 /// Tokens do componente (`--container-*`). As cores vêm do [GiroColorScheme]
@@ -566,13 +542,13 @@ class GiroContainerSpec {
   final GiroColorScheme colors;
 
   /// `--container-padding-sm`
-  static const double paddingSm = GiroToken.spaceContainerSm;
+  static const double paddingSm = GiroTokens.spaceContainerSm;
 
   /// `--container-padding-md`
-  static const double paddingMd = GiroToken.spaceContainerLg;
+  static const double paddingMd = GiroTokens.spaceContainerLg;
 
   /// `--container-padding-lg`
-  static const double paddingLg = GiroToken.spaceContainer2xl;
+  static const double paddingLg = GiroTokens.spaceContainer2xl;
 }
 
 /// Tokens do componente (`--date-picker-*`). As cores vêm do [GiroColorScheme]
@@ -585,7 +561,7 @@ class GiroDatePickerSpec {
   final GiroColorScheme colors;
 
   /// `--date-picker-margin-bottom`
-  static const double marginBottom = GiroToken.spaceStackXs;
+  static const double marginBottom = GiroTokens.spaceStackXs;
 }
 
 /// Tokens do componente (`--dialog-*`). As cores vêm do [GiroColorScheme]
@@ -613,40 +589,34 @@ class GiroDialogSpec {
   Color get descriptionColor => colors.textSecondary;
 
   /// `--dialog-padding`
-  static const double padding = GiroToken.spaceContainerMd;
+  static const double padding = GiroTokens.spaceContainerMd;
 
   /// `--dialog-radius`
-  static const double radius = GiroToken.radiusLg;
+  static const double radius = GiroTokens.radiusLg;
 
   /// `--dialog-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--dialog-gap`
-  static const double gap = GiroToken.spaceGapMd;
+  static const double gap = GiroTokens.spaceGapMd;
 
   /// `--dialog-title-margin-bottom`
-  static const double titleMarginBottom = GiroToken.spaceStackMd;
-
-  /// `--dialog-title-font-family`
-  static const String titleFontFamily = GiroToken.fontFamilyHeading;
+  static const double titleMarginBottom = GiroTokens.spaceStackMd;
 
   /// `--dialog-title-font-size`
-  static const double titleFontSize = GiroToken.fontSizeTitleMd;
+  static const double titleFontSize = GiroTokens.fontSizeTitleMd;
 
   /// `--dialog-title-font-weight`
-  static const FontWeight titleFontWeight = GiroToken.fontWeightTitleStrong;
+  static const FontWeight titleFontWeight = GiroTokens.fontWeightTitleStrong;
 
   /// `--dialog-description-margin-bottom`
-  static const double descriptionMarginBottom = GiroToken.spaceStackXl;
-
-  /// `--dialog-description-font-family`
-  static const String descriptionFontFamily = GiroToken.fontFamilyBody;
+  static const double descriptionMarginBottom = GiroTokens.spaceStackXl;
 
   /// `--dialog-description-font-size`
-  static const double descriptionFontSize = GiroToken.fontSizeBodyMd;
+  static const double descriptionFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--dialog-description-font-weight`
-  static const FontWeight descriptionFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight descriptionFontWeight = GiroTokens.fontWeightBody;
 }
 
 /// Tokens do componente (`--drawer-*`). As cores vêm do [GiroColorScheme]
@@ -677,28 +647,25 @@ class GiroDrawerSpec {
   Color get contentColor => colors.textPrimary;
 
   /// `--drawer-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
-
-  /// `--drawer-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--drawer-padding`
-  static const double padding = GiroToken.spaceContainerMd;
+  static const double padding = GiroTokens.spaceContainerMd;
 
   /// `--drawer-header-gap`
-  static const double headerGap = GiroToken.spaceGapXs;
+  static const double headerGap = GiroTokens.spaceGapXs;
 
   /// `--drawer-title-font-size`
-  static const double titleFontSize = GiroToken.fontSizeTitleLg;
+  static const double titleFontSize = GiroTokens.fontSizeTitleLg;
 
   /// `--drawer-title-font-weight`
-  static const FontWeight titleFontWeight = GiroToken.fontWeightTitleStrong;
+  static const FontWeight titleFontWeight = GiroTokens.fontWeightTitleStrong;
 
   /// `--drawer-content-font-size`
-  static const double contentFontSize = GiroToken.fontSizeBodyMd;
+  static const double contentFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--drawer-content-font-weight`
-  static const FontWeight contentFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight contentFontWeight = GiroTokens.fontWeightBody;
 }
 
 /// Tokens do componente (`--file-upload-*`). As cores vêm do [GiroColorScheme]
@@ -773,68 +740,65 @@ class GiroFileUploadSpec {
   /// `--file-upload-helper-error-color`
   Color get helperErrorColor => colors.textAlert;
 
-  /// `--file-upload-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--file-upload-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--file-upload-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--file-upload-padding-block`
-  static const double paddingBlock = GiroToken.spaceInsetLg;
+  static const double paddingBlock = GiroTokens.spaceInsetLg;
 
   /// `--file-upload-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--file-upload-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--file-upload-focus-outline-width`
-  static const double focusOutlineWidth = GiroToken.borderWidthFocus;
+  static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
 
   /// `--file-upload-focus-outline-offset`
-  static const double focusOutlineOffset = GiroToken.borderWidthMedium;
+  static const double focusOutlineOffset = GiroTokens.borderWidthMedium;
 
   /// `--file-upload-icon-padding`
-  static const double iconPadding = GiroToken.spaceInsetSm;
+  static const double iconPadding = GiroTokens.spaceInsetSm;
 
   /// `--file-upload-icon-gap`
-  static const double iconGap = GiroToken.spaceGapSm;
+  static const double iconGap = GiroTokens.spaceGapSm;
 
   /// `--file-upload-text-font-size`
-  static const double textFontSize = GiroToken.fontSizeLabelMd;
+  static const double textFontSize = GiroTokens.fontSizeLabelMd;
 
   /// `--file-upload-text-font-weight`
-  static const FontWeight textFontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight textFontWeight = GiroTokens.fontWeightLabel;
 
   /// `--file-upload-alert-icon-padding`
-  static const double alertIconPadding = GiroToken.spaceInsetXs;
+  static const double alertIconPadding = GiroTokens.spaceInsetXs;
 
   /// `--file-upload-thumb-padding`
-  static const double thumbPadding = GiroToken.spaceInsetXs;
+  static const double thumbPadding = GiroTokens.spaceInsetXs;
 
   /// `--file-upload-thumb-name-font-size`
-  static const double thumbNameFontSize = GiroToken.fontSizeLabelSm;
+  static const double thumbNameFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--file-upload-thumb-name-font-weight`
-  static const FontWeight thumbNameFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight thumbNameFontWeight = GiroTokens.fontWeightBody;
 
   /// `--file-upload-remove-offset`
-  static const double removeOffset = GiroToken.spaceInsetXs;
+  static const double removeOffset = GiroTokens.spaceInsetXs;
 
   /// `--file-upload-remove-padding`
-  static const double removePadding = GiroToken.spaceInset2xs;
+  static const double removePadding = GiroTokens.spaceInset2xs;
 
   /// `--file-upload-helper-font-size`
-  static const double helperFontSize = GiroToken.fontSizeLabelSm;
+  static const double helperFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--file-upload-helper-font-weight`
-  static const FontWeight helperFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight helperFontWeight = GiroTokens.fontWeightBody;
 
   /// `--file-upload-helper-padding-top`
-  static const double helperPaddingTop = GiroToken.spaceStackXs;
+  static const double helperPaddingTop = GiroTokens.spaceStackXs;
 }
 
 /// Tokens do componente (`--filter-*`). As cores vêm do [GiroColorScheme]
@@ -874,58 +838,55 @@ class GiroFilterSpec {
   Color get feedbackColor => colors.textPlaceholder;
 
   /// `--filter-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--filter-padding`
-  static const double padding = GiroToken.spaceInsetMd;
-
-  /// `--filter-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double padding = GiroTokens.spaceInsetMd;
 
   /// `--filter-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--filter-search-padding`
-  static const double searchPadding = GiroToken.spaceInsetXs;
+  static const double searchPadding = GiroTokens.spaceInsetXs;
 
   /// `--filter-search-padding-top`
-  static const double searchPaddingTop = GiroToken.spaceInsetMd;
+  static const double searchPaddingTop = GiroTokens.spaceInsetMd;
 
   /// `--filter-list-gap`
-  static const double listGap = GiroToken.spaceGapXs;
+  static const double listGap = GiroTokens.spaceGapXs;
 
   /// `--filter-item-gap`
-  static const double itemGap = GiroToken.spaceGapXs;
+  static const double itemGap = GiroTokens.spaceGapXs;
 
   /// `--filter-item-padding-inline`
-  static const double itemPaddingInline = GiroToken.spaceInsetXs;
+  static const double itemPaddingInline = GiroTokens.spaceInsetXs;
 
   /// `--filter-item-font-size`
-  static const double itemFontSize = GiroToken.fontSizeBodyMd;
+  static const double itemFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--filter-item-font-weight`
-  static const FontWeight itemFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight itemFontWeight = GiroTokens.fontWeightBody;
 
   /// `--filter-focus-outline-width`
-  static const double focusOutlineWidth = GiroToken.borderWidthFocus;
+  static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
 
   /// `--filter-feedback-font-size`
-  static const double feedbackFontSize = GiroToken.fontSizeBodySm;
+  static const double feedbackFontSize = GiroTokens.fontSizeBodySm;
 
   /// `--filter-feedback-padding-block`
-  static const double feedbackPaddingBlock = GiroToken.spaceInsetSm;
+  static const double feedbackPaddingBlock = GiroTokens.spaceInsetSm;
 
   /// `--filter-body-gap`
-  static const double bodyGap = GiroToken.spaceGapLg;
+  static const double bodyGap = GiroTokens.spaceGapLg;
 
   /// `--filter-footer-gap`
-  static const double footerGap = GiroToken.spaceGapMd;
+  static const double footerGap = GiroTokens.spaceGapMd;
 
   /// `--filter-footer-padding-block`
-  static const double footerPaddingBlock = GiroToken.spaceInsetMd;
+  static const double footerPaddingBlock = GiroTokens.spaceInsetMd;
 
   /// `--filter-footer-padding-inline`
-  static const double footerPaddingInline = GiroToken.spaceInsetLg;
+  static const double footerPaddingInline = GiroTokens.spaceInsetLg;
 }
 
 /// Tokens do componente (`--label-*`). As cores vêm do [GiroColorScheme]
@@ -959,19 +920,16 @@ class GiroLabelSpec {
   Color get iconDisabled => colors.iconDisabled;
 
   /// `--label-gap`
-  static const double gap = GiroToken.spaceGap2xs;
+  static const double gap = GiroTokens.spaceGap2xs;
 
   /// `--label-margin-bottom`
-  static const double marginBottom = GiroToken.spaceStack2xs;
-
-  /// `--label-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double marginBottom = GiroTokens.spaceStack2xs;
 
   /// `--label-font-size`
-  static const double fontSize = GiroToken.fontSizeBodySm;
+  static const double fontSize = GiroTokens.fontSizeBodySm;
 
   /// `--label-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightBody;
 }
 
 /// Tokens do componente (`--list-item-*`). As cores vêm do [GiroColorScheme]
@@ -992,38 +950,35 @@ class GiroListItemSpec {
   /// `--list-item-background-hover`
   Color get backgroundHover => colors.surfaceSunken;
 
-  /// `--list-item-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--list-item-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightBody;
 
   /// `--list-item-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--list-item-spacing`
-  static const double spacing = GiroToken.spaceStackMd;
+  static const double spacing = GiroTokens.spaceStackMd;
 
   /// `--list-item-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--list-item-checkbox-padding-start`
-  static const double checkboxPaddingStart = GiroToken.spaceInsetXs;
+  static const double checkboxPaddingStart = GiroTokens.spaceInsetXs;
 
   /// `--list-item-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--list-item-text-gap`
-  static const double textGap = GiroToken.spaceGap2xs;
+  static const double textGap = GiroTokens.spaceGap2xs;
 
   /// `--list-item-title-font-size`
-  static const double titleFontSize = GiroToken.fontSizeBodyMd;
+  static const double titleFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--list-item-subtext-font-size`
-  static const double subtextFontSize = GiroToken.fontSizeBodySm;
+  static const double subtextFontSize = GiroTokens.fontSizeBodySm;
 
   /// `--list-item-children-indent`
-  static const double childrenIndent = GiroToken.spaceInsetMd;
+  static const double childrenIndent = GiroTokens.spaceInsetMd;
 }
 
 /// Tokens do componente (`--menu-*`). As cores vêm do [GiroColorScheme]
@@ -1066,46 +1021,43 @@ class GiroMenuSpec {
   Color get feedbackColor => colors.textPlaceholder;
 
   /// `--menu-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--menu-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--menu-gap`
-  static const double gap = GiroToken.spaceGapMd;
+  static const double gap = GiroTokens.spaceGapMd;
 
   /// `--menu-padding`
-  static const double padding = GiroToken.spaceInsetMd;
-
-  /// `--menu-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double padding = GiroTokens.spaceInsetMd;
 
   /// `--menu-scrollbar-radius`
-  static const double scrollbarRadius = GiroToken.radiusFull;
+  static const double scrollbarRadius = GiroTokens.radiusFull;
 
   /// `--menu-item-font-size`
-  static const double itemFontSize = GiroToken.fontSizeBodyMd;
+  static const double itemFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--menu-item-font-weight`
-  static const FontWeight itemFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight itemFontWeight = GiroTokens.fontWeightBody;
 
   /// `--menu-item-gap`
-  static const double itemGap = GiroToken.spaceGapXs;
+  static const double itemGap = GiroTokens.spaceGapXs;
 
   /// `--menu-item-text-gap`
-  static const double itemTextGap = GiroToken.spaceGap2xs;
+  static const double itemTextGap = GiroTokens.spaceGap2xs;
 
   /// `--menu-item-padding-inline`
-  static const double itemPaddingInline = GiroToken.spaceInsetMd;
+  static const double itemPaddingInline = GiroTokens.spaceInsetMd;
 
   /// `--menu-subtext-font-size`
-  static const double subtextFontSize = GiroToken.fontSizeBodySm;
+  static const double subtextFontSize = GiroTokens.fontSizeBodySm;
 
   /// `--menu-feedback-padding-block`
-  static const double feedbackPaddingBlock = GiroToken.spaceInsetSm;
+  static const double feedbackPaddingBlock = GiroTokens.spaceInsetSm;
 
   /// `--menu-search-margin`
-  static const double searchMargin = GiroToken.spaceStackXs;
+  static const double searchMargin = GiroTokens.spaceStackXs;
 }
 
 /// Tokens do componente (`--modal-*`). As cores vêm do [GiroColorScheme]
@@ -1136,40 +1088,34 @@ class GiroModalSpec {
   Color get bodyColor => colors.textSecondary;
 
   /// `--modal-radius`
-  static const double radius = GiroToken.radiusLg;
+  static const double radius = GiroTokens.radiusLg;
 
   /// `--modal-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--modal-gutter`
-  static const double gutter = GiroToken.spaceContainerLg;
+  static const double gutter = GiroTokens.spaceContainerLg;
 
   /// `--modal-padding`
-  static const double padding = GiroToken.spaceContainerMd;
+  static const double padding = GiroTokens.spaceContainerMd;
 
   /// `--modal-header-gap`
-  static const double headerGap = GiroToken.spaceGapXs;
-
-  /// `--modal-title-font-family`
-  static const String titleFontFamily = GiroToken.fontFamilyHeading;
+  static const double headerGap = GiroTokens.spaceGapXs;
 
   /// `--modal-title-font-size`
-  static const double titleFontSize = GiroToken.fontSizeTitleMd;
+  static const double titleFontSize = GiroTokens.fontSizeTitleMd;
 
   /// `--modal-title-font-weight`
-  static const FontWeight titleFontWeight = GiroToken.fontWeightTitleStrong;
+  static const FontWeight titleFontWeight = GiroTokens.fontWeightTitleStrong;
 
   /// `--modal-body-padding-block`
-  static const double bodyPaddingBlock = GiroToken.spaceContainerSm;
-
-  /// `--modal-body-font-family`
-  static const String bodyFontFamily = GiroToken.fontFamilyBody;
+  static const double bodyPaddingBlock = GiroTokens.spaceContainerSm;
 
   /// `--modal-body-font-size`
-  static const double bodyFontSize = GiroToken.fontSizeBodyMd;
+  static const double bodyFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--modal-body-font-weight`
-  static const FontWeight bodyFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight bodyFontWeight = GiroTokens.fontWeightBody;
 }
 
 /// Tokens do componente (`--popover-*`). As cores vêm do [GiroColorScheme]
@@ -1188,10 +1134,10 @@ class GiroPopoverSpec {
   Color get closeBackground => colors.surfaceDefault;
 
   /// `--popover-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--popover-close-radius`
-  static const double closeRadius = GiroToken.radiusRound;
+  static const double closeRadius = GiroTokens.radiusRound;
 }
 
 /// Tokens do componente (`--quantity-*`). As cores vêm do [GiroColorScheme]
@@ -1216,34 +1162,31 @@ class GiroQuantitySpec {
   Color get focusOutlineColor => colors.focusRingDefault;
 
   /// `--quantity-gap-sm`
-  static const double gapSm = GiroToken.spaceGap2xs;
+  static const double gapSm = GiroTokens.spaceGap2xs;
 
   /// `--quantity-gap-lg`
-  static const double gapLg = GiroToken.spaceGapXs;
-
-  /// `--quantity-input-font-family`
-  static const String inputFontFamily = GiroToken.fontFamilyBody;
+  static const double gapLg = GiroTokens.spaceGapXs;
 
   /// `--quantity-input-font-weight`
-  static const FontWeight inputFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight inputFontWeight = GiroTokens.fontWeightBody;
 
   /// `--quantity-input-padding-inline`
-  static const double inputPaddingInline = GiroToken.spaceInsetXs;
+  static const double inputPaddingInline = GiroTokens.spaceInsetXs;
 
   /// `--quantity-input-font-size-sm`
-  static const double inputFontSizeSm = GiroToken.fontSizeBodySm;
+  static const double inputFontSizeSm = GiroTokens.fontSizeBodySm;
 
   /// `--quantity-input-font-size-lg`
-  static const double inputFontSizeLg = GiroToken.fontSizeBodyMd;
+  static const double inputFontSizeLg = GiroTokens.fontSizeBodyMd;
 
   /// `--quantity-focus-outline-width`
-  static const double focusOutlineWidth = GiroToken.borderWidthFocus;
+  static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
 
   /// `--quantity-focus-outline-offset`
-  static const double focusOutlineOffset = GiroToken.spaceInset2xs;
+  static const double focusOutlineOffset = GiroTokens.spaceInset2xs;
 
   /// `--quantity-focus-radius`
-  static const double focusRadius = GiroToken.radiusXs;
+  static const double focusRadius = GiroTokens.radiusXs;
 }
 
 /// Tokens do componente (`--radio-*`). As cores vêm do [GiroColorScheme]
@@ -1283,37 +1226,34 @@ class GiroRadioSpec {
   Color get labelColorDisabled => colors.textDisabled;
 
   /// `--radio-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--radio-radius`
-  static const double radius = GiroToken.radiusMd;
+  static const double radius = GiroTokens.radiusMd;
 
   /// `--radio-border-width`
-  static const double borderWidth = GiroToken.borderWidthMedium;
+  static const double borderWidth = GiroTokens.borderWidthMedium;
 
   /// `--radio-padding`
-  static const double padding = GiroToken.spaceInsetXs;
+  static const double padding = GiroTokens.spaceInsetXs;
 
   /// `--radio-indicator-radius`
-  static const double indicatorRadius = GiroToken.radiusRound;
+  static const double indicatorRadius = GiroTokens.radiusRound;
 
   /// `--radio-wrapper-radius`
-  static const double wrapperRadius = GiroToken.radiusRound;
+  static const double wrapperRadius = GiroTokens.radiusRound;
 
   /// `--radio-focus-outline-offset`
-  static const double focusOutlineOffset = GiroToken.borderWidthMedium;
+  static const double focusOutlineOffset = GiroTokens.borderWidthMedium;
 
   /// `--radio-label-gap`
-  static const double labelGap = GiroToken.spaceGapXs;
-
-  /// `--radio-label-font-family`
-  static const String labelFontFamily = GiroToken.fontFamilyBody;
+  static const double labelGap = GiroTokens.spaceGapXs;
 
   /// `--radio-label-font-size`
-  static const double labelFontSize = GiroToken.fontSizeBodyMd;
+  static const double labelFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--radio-label-font-weight`
-  static const FontWeight labelFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight labelFontWeight = GiroTokens.fontWeightBody;
 }
 
 /// Tokens do componente (`--search-*`). As cores vêm do [GiroColorScheme]
@@ -1358,41 +1298,38 @@ class GiroSearchSpec {
   /// `--search-clear-background-hover`
   Color get clearBackgroundHover => colors.surfaceSunken;
 
-  /// `--search-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--search-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightBody;
 
   /// `--search-font-size`
-  static const double fontSize = GiroToken.fontSizeBodyMd;
+  static const double fontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--search-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--search-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--search-gap`
-  static const double gap = GiroToken.spaceGapMd;
+  static const double gap = GiroTokens.spaceGapMd;
 
   /// `--search-border-width-default`
-  static const double borderWidthDefault = GiroToken.borderWidthDefault;
+  static const double borderWidthDefault = GiroTokens.borderWidthDefault;
 
   /// `--search-border-width-focus`
-  static const double borderWidthFocus = GiroToken.borderWidthMedium;
+  static const double borderWidthFocus = GiroTokens.borderWidthMedium;
 
   /// `--search-icon-size`
-  static const double iconSize = GiroToken.sizeIconSm;
+  static const double iconSize = GiroTokens.sizeIconSm;
 
   /// `--search-icon-offset`
-  static const double iconOffset = GiroToken.spaceInsetMd;
+  static const double iconOffset = GiroTokens.spaceInsetMd;
 
   /// `--search-clear-input-padding`
-  static const double clearInputPadding = GiroToken.spaceInsetXl;
+  static const double clearInputPadding = GiroTokens.spaceInsetXl;
 
   /// `--search-clear-radius`
-  static const double clearRadius = GiroToken.radiusRound;
+  static const double clearRadius = GiroTokens.radiusRound;
 }
 
 /// Tokens do componente (`--select-*`). As cores vêm do [GiroColorScheme]
@@ -1458,62 +1395,59 @@ class GiroSelectSpec {
   /// `--select-feedback-color`
   Color get feedbackColor => colors.textPlaceholder;
 
-  /// `--select-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--select-font-size`
-  static const double fontSize = GiroToken.fontSizeBodyMd;
+  static const double fontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--select-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightBody;
 
   /// `--select-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--select-border-width-default`
-  static const double borderWidthDefault = GiroToken.borderWidthDefault;
+  static const double borderWidthDefault = GiroTokens.borderWidthDefault;
 
   /// `--select-border-width-focus`
-  static const double borderWidthFocus = GiroToken.borderWidthMedium;
+  static const double borderWidthFocus = GiroTokens.borderWidthMedium;
 
   /// `--select-trigger-padding`
-  static const double triggerPadding = GiroToken.spaceInsetMd;
+  static const double triggerPadding = GiroTokens.spaceInsetMd;
 
   /// `--select-icon-offset`
-  static const double iconOffset = GiroToken.spaceInsetMd;
+  static const double iconOffset = GiroTokens.spaceInsetMd;
 
   /// `--select-icon-gap`
-  static const double iconGap = GiroToken.spaceGapMd;
+  static const double iconGap = GiroTokens.spaceGapMd;
 
   /// `--select-content-padding`
-  static const double contentPadding = GiroToken.spaceInsetMd;
+  static const double contentPadding = GiroTokens.spaceInsetMd;
 
   /// `--select-item-spacing`
-  static const double itemSpacing = GiroToken.spaceStackMd;
+  static const double itemSpacing = GiroTokens.spaceStackMd;
 
   /// `--select-item-gap`
-  static const double itemGap = GiroToken.spaceGap2xs;
+  static const double itemGap = GiroTokens.spaceGap2xs;
 
   /// `--select-item-text-gap`
-  static const double itemTextGap = GiroToken.spaceGap2xs;
+  static const double itemTextGap = GiroTokens.spaceGap2xs;
 
   /// `--select-item-padding-inline`
-  static const double itemPaddingInline = GiroToken.spaceInsetMd;
+  static const double itemPaddingInline = GiroTokens.spaceInsetMd;
 
   /// `--select-subtitle-font-size`
-  static const double subtitleFontSize = GiroToken.fontSizeBodySm;
+  static const double subtitleFontSize = GiroTokens.fontSizeBodySm;
 
   /// `--select-helper-font-size`
-  static const double helperFontSize = GiroToken.fontSizeLabelSm;
+  static const double helperFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--select-helper-padding-top`
-  static const double helperPaddingTop = GiroToken.spaceStackXs;
+  static const double helperPaddingTop = GiroTokens.spaceStackXs;
 
   /// `--select-feedback-padding-block`
-  static const double feedbackPaddingBlock = GiroToken.spaceInsetSm;
+  static const double feedbackPaddingBlock = GiroTokens.spaceInsetSm;
 
   /// `--select-chevron-gap`
-  static const double chevronGap = GiroToken.spaceGapXs;
+  static const double chevronGap = GiroTokens.spaceGapXs;
 }
 
 /// Tokens do componente (`--switch-*`). As cores vêm do [GiroColorScheme]
@@ -1556,19 +1490,19 @@ class GiroSwitchSpec {
   Color get focusOutlineColor => colors.focusRingDefault;
 
   /// `--switch-radius`
-  static const double radius = GiroToken.radiusFull;
+  static const double radius = GiroTokens.radiusFull;
 
   /// `--switch-padding`
-  static const double padding = GiroToken.spaceInset2xs;
+  static const double padding = GiroTokens.spaceInset2xs;
 
   /// `--switch-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--switch-thumb-radius`
-  static const double thumbRadius = GiroToken.radiusRound;
+  static const double thumbRadius = GiroTokens.radiusRound;
 
   /// `--switch-focus-outline-width`
-  static const double focusOutlineWidth = GiroToken.borderWidthFocus;
+  static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
 }
 
 /// Tokens do componente (`--table-*`). As cores vêm do [GiroColorScheme]
@@ -1634,119 +1568,116 @@ class GiroTableSpec {
   /// `--table-empty-icon-color`
   Color get emptyIconColor => colors.iconBrand;
 
-  /// `--table-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--table-font-size`
-  static const double fontSize = GiroToken.fontSizeBodyMd;
+  static const double fontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--table-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--table-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--table-head-font-weight`
-  static const FontWeight headFontWeight = GiroToken.fontWeightLabelStrong;
+  static const FontWeight headFontWeight = GiroTokens.fontWeightLabelStrong;
 
   /// `--table-cell-padding-block`
-  static const double cellPaddingBlock = GiroToken.spaceInsetXs;
+  static const double cellPaddingBlock = GiroTokens.spaceInsetXs;
 
   /// `--table-cell-padding-inline`
-  static const double cellPaddingInline = GiroToken.spaceInsetMd;
+  static const double cellPaddingInline = GiroTokens.spaceInsetMd;
 
   /// `--table-cell-content-gap`
-  static const double cellContentGap = GiroToken.spaceGapXs;
+  static const double cellContentGap = GiroTokens.spaceGapXs;
 
   /// `--table-sort-gap`
-  static const double sortGap = GiroToken.spaceGap2xs;
+  static const double sortGap = GiroTokens.spaceGap2xs;
 
   /// `--table-bulk-gap`
-  static const double bulkGap = GiroToken.spaceGapMd;
+  static const double bulkGap = GiroTokens.spaceGapMd;
 
   /// `--table-bulk-margin-bottom`
-  static const double bulkMarginBottom = GiroToken.spaceStackLg;
+  static const double bulkMarginBottom = GiroTokens.spaceStackLg;
 
   /// `--table-bulk-info-gap`
-  static const double bulkInfoGap = GiroToken.spaceGapSm;
+  static const double bulkInfoGap = GiroTokens.spaceGapSm;
 
   /// `--table-bulk-clear-padding`
-  static const double bulkClearPadding = GiroToken.spaceInset2xs;
+  static const double bulkClearPadding = GiroTokens.spaceInset2xs;
 
   /// `--table-bulk-buttons-gap`
-  static const double bulkButtonsGap = GiroToken.spaceGapXs;
+  static const double bulkButtonsGap = GiroTokens.spaceGapXs;
 
   /// `--table-bulk-label-font-size`
-  static const double bulkLabelFontSize = GiroToken.fontSizeLabelLg;
+  static const double bulkLabelFontSize = GiroTokens.fontSizeLabelLg;
 
   /// `--table-bulk-label-font-weight`
-  static const FontWeight bulkLabelFontWeight = GiroToken.fontWeightLabelStrong;
+  static const FontWeight bulkLabelFontWeight = GiroTokens.fontWeightLabelStrong;
 
   /// `--table-header-padding-block`
-  static const double headerPaddingBlock = GiroToken.spaceInsetSm;
+  static const double headerPaddingBlock = GiroTokens.spaceInsetSm;
 
   /// `--table-header-padding-inline`
-  static const double headerPaddingInline = GiroToken.spaceInsetLg;
+  static const double headerPaddingInline = GiroTokens.spaceInsetLg;
 
   /// `--table-header-gap`
-  static const double headerGap = GiroToken.spaceGapMd;
+  static const double headerGap = GiroTokens.spaceGapMd;
 
   /// `--table-filter-label-font-size`
-  static const double filterLabelFontSize = GiroToken.fontSizeLabelLg;
+  static const double filterLabelFontSize = GiroTokens.fontSizeLabelLg;
 
   /// `--table-filter-label-font-weight`
-  static const FontWeight filterLabelFontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight filterLabelFontWeight = GiroTokens.fontWeightLabel;
 
   /// `--table-pagination-font-size`
-  static const double paginationFontSize = GiroToken.fontSizeLabelSm;
+  static const double paginationFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--table-pagination-gap`
-  static const double paginationGap = GiroToken.spaceGapXs;
+  static const double paginationGap = GiroTokens.spaceGapXs;
 
   /// `--table-pagination-padding-inline`
-  static const double paginationPaddingInline = GiroToken.spaceInsetXs;
+  static const double paginationPaddingInline = GiroTokens.spaceInsetXs;
 
   /// `--table-pagination-info-offset`
-  static const double paginationInfoOffset = GiroToken.spaceGapLg;
+  static const double paginationInfoOffset = GiroTokens.spaceGapLg;
 
   /// `--table-pagination-controls-gap`
-  static const double paginationControlsGap = GiroToken.spaceGapMd;
+  static const double paginationControlsGap = GiroTokens.spaceGapMd;
 
   /// `--table-pagination-controls-padding-end`
-  static const double paginationControlsPaddingEnd = GiroToken.spaceInsetMd;
+  static const double paginationControlsPaddingEnd = GiroTokens.spaceInsetMd;
 
   /// `--table-pagination-select-padding-block`
-  static const double paginationSelectPaddingBlock = GiroToken.spaceInset2xs;
+  static const double paginationSelectPaddingBlock = GiroTokens.spaceInset2xs;
 
   /// `--table-pagination-select-padding-inline`
-  static const double paginationSelectPaddingInline = GiroToken.spaceInsetXs;
+  static const double paginationSelectPaddingInline = GiroTokens.spaceInsetXs;
 
   /// `--table-pagination-button-radius`
-  static const double paginationButtonRadius = GiroToken.radiusXs;
+  static const double paginationButtonRadius = GiroTokens.radiusXs;
 
   /// `--table-empty-padding`
-  static const double emptyPadding = GiroToken.spaceContainerLg;
+  static const double emptyPadding = GiroTokens.spaceContainerLg;
 
   /// `--table-empty-icon-radius`
-  static const double emptyIconRadius = GiroToken.radiusRound;
+  static const double emptyIconRadius = GiroTokens.radiusRound;
 
   /// `--table-empty-gap`
-  static const double emptyGap = GiroToken.spaceGapXs;
+  static const double emptyGap = GiroTokens.spaceGapXs;
 
   /// `--table-empty-title-margin`
-  static const double emptyTitleMargin = GiroToken.spaceStackXl;
+  static const double emptyTitleMargin = GiroTokens.spaceStackXl;
 
   /// `--table-empty-title-font-size`
-  static const double emptyTitleFontSize = GiroToken.fontSizeTitleLg;
+  static const double emptyTitleFontSize = GiroTokens.fontSizeTitleLg;
 
   /// `--table-empty-title-font-weight`
-  static const FontWeight emptyTitleFontWeight = GiroToken.fontWeightTitleStrong;
+  static const FontWeight emptyTitleFontWeight = GiroTokens.fontWeightTitleStrong;
 
   /// `--table-empty-caption-font-size`
-  static const double emptyCaptionFontSize = GiroToken.fontSizeTitleMd;
+  static const double emptyCaptionFontSize = GiroTokens.fontSizeTitleMd;
 
   /// `--table-empty-caption-font-weight`
-  static const FontWeight emptyCaptionFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight emptyCaptionFontWeight = GiroTokens.fontWeightBody;
 }
 
 /// Tokens do componente (`--text-area-*`). As cores vêm do [GiroColorScheme]
@@ -1791,35 +1722,32 @@ class GiroTextAreaSpec {
   /// `--text-area-helper-color-error`
   Color get helperColorError => colors.textAlert;
 
-  /// `--text-area-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--text-area-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightBody;
 
   /// `--text-area-font-size`
-  static const double fontSize = GiroToken.fontSizeBodyMd;
+  static const double fontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--text-area-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--text-area-padding-block`
-  static const double paddingBlock = GiroToken.spaceInsetSm;
+  static const double paddingBlock = GiroTokens.spaceInsetSm;
 
   /// `--text-area-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--text-area-border-width-default`
-  static const double borderWidthDefault = GiroToken.borderWidthDefault;
+  static const double borderWidthDefault = GiroTokens.borderWidthDefault;
 
   /// `--text-area-border-width-focus`
-  static const double borderWidthFocus = GiroToken.borderWidthMedium;
+  static const double borderWidthFocus = GiroTokens.borderWidthMedium;
 
   /// `--text-area-helper-font-size`
-  static const double helperFontSize = GiroToken.fontSizeLabelSm;
+  static const double helperFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--text-area-helper-padding-top`
-  static const double helperPaddingTop = GiroToken.spaceStackXs;
+  static const double helperPaddingTop = GiroTokens.spaceStackXs;
 }
 
 /// Tokens do componente (`--text-field-*`). As cores vêm do [GiroColorScheme]
@@ -1879,41 +1807,38 @@ class GiroTextFieldSpec {
   /// `--text-field-helper-color-error`
   Color get helperColorError => colors.textAlert;
 
-  /// `--text-field-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--text-field-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightBody;
+  static const FontWeight fontWeight = GiroTokens.fontWeightBody;
 
   /// `--text-field-font-size`
-  static const double fontSize = GiroToken.fontSizeBodyMd;
+  static const double fontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--text-field-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--text-field-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--text-field-border-width-default`
-  static const double borderWidthDefault = GiroToken.borderWidthDefault;
+  static const double borderWidthDefault = GiroTokens.borderWidthDefault;
 
   /// `--text-field-border-width-focus`
-  static const double borderWidthFocus = GiroToken.borderWidthMedium;
+  static const double borderWidthFocus = GiroTokens.borderWidthMedium;
 
   /// `--text-field-icon-size`
-  static const double iconSize = GiroToken.sizeIconSm;
+  static const double iconSize = GiroTokens.sizeIconSm;
 
   /// `--text-field-icon-offset`
-  static const double iconOffset = GiroToken.spaceInsetMd;
+  static const double iconOffset = GiroTokens.spaceInsetMd;
 
   /// `--text-field-clear-radius`
-  static const double clearRadius = GiroToken.radiusRound;
+  static const double clearRadius = GiroTokens.radiusRound;
 
   /// `--text-field-helper-font-size`
-  static const double helperFontSize = GiroToken.fontSizeLabelSm;
+  static const double helperFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--text-field-helper-padding-top`
-  static const double helperPaddingTop = GiroToken.spaceStackXs;
+  static const double helperPaddingTop = GiroTokens.spaceStackXs;
 }
 
 /// Tokens do componente (`--toast-*`). As cores vêm do [GiroColorScheme]
@@ -1944,43 +1869,40 @@ class GiroToastSpec {
   Color get iconAlert => colors.iconOnInverseAlert;
 
   /// `--toast-viewport-gap`
-  static const double viewportGap = GiroToken.spaceGapMd;
+  static const double viewportGap = GiroTokens.spaceGapMd;
 
   /// `--toast-viewport-padding-lg`
-  static const double viewportPaddingLg = GiroToken.spaceContainer2xl;
+  static const double viewportPaddingLg = GiroTokens.spaceContainer2xl;
 
   /// `--toast-viewport-padding-md`
-  static const double viewportPaddingMd = GiroToken.spaceContainerLg;
+  static const double viewportPaddingMd = GiroTokens.spaceContainerLg;
 
   /// `--toast-viewport-padding-sm`
-  static const double viewportPaddingSm = GiroToken.spaceContainerSm;
+  static const double viewportPaddingSm = GiroTokens.spaceContainerSm;
 
   /// `--toast-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--toast-min-height`
-  static const double minHeight = GiroToken.sizeComponentXl;
+  static const double minHeight = GiroTokens.sizeComponentXl;
 
   /// `--toast-padding-block`
-  static const double paddingBlock = GiroToken.spaceInsetXs;
+  static const double paddingBlock = GiroTokens.spaceInsetXs;
 
   /// `--toast-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
-
-  /// `--toast-title-font-family`
-  static const String titleFontFamily = GiroToken.fontFamilyBody;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--toast-title-font-size`
-  static const double titleFontSize = GiroToken.fontSizeBodyMd;
+  static const double titleFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--toast-title-font-weight`
-  static const FontWeight titleFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight titleFontWeight = GiroTokens.fontWeightBody;
 
   /// `--toast-title-gap`
-  static const double titleGap = GiroToken.spaceGapLg;
+  static const double titleGap = GiroTokens.spaceGapLg;
 
   /// `--toast-icon-gap`
-  static const double iconGap = GiroToken.spaceGapMd;
+  static const double iconGap = GiroTokens.spaceGapMd;
 }
 
 /// Tokens do componente (`--toggle-button-*`). As cores vêm do [GiroColorScheme]
@@ -2044,46 +1966,43 @@ class GiroToggleButtonSpec {
   Color get focusOutlineColor => colors.borderDefault;
 
   /// `--toggle-button-off-border-width`
-  static const double offBorderWidth = GiroToken.borderWidthDefault;
+  static const double offBorderWidth = GiroTokens.borderWidthDefault;
 
   /// `--toggle-button-focus-outline-width`
-  static const double focusOutlineWidth = GiroToken.borderWidthStrong;
+  static const double focusOutlineWidth = GiroTokens.borderWidthStrong;
 
   /// `--toggle-button-focus-outline-offset`
-  static const double focusOutlineOffset = GiroToken.borderWidthMedium;
+  static const double focusOutlineOffset = GiroTokens.borderWidthMedium;
 
   /// `--toggle-button-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--toggle-button-radius`
-  static const double radius = GiroToken.radiusSm;
-
-  /// `--toggle-button-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
+  static const double radius = GiroTokens.radiusSm;
 
   /// `--toggle-button-font-size`
-  static const double fontSize = GiroToken.fontSizeLabelMd;
+  static const double fontSize = GiroTokens.fontSizeLabelMd;
 
   /// `--toggle-button-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight fontWeight = GiroTokens.fontWeightLabel;
 
   /// `--toggle-button-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--toggle-button-icon-size`
-  static const double iconSize = GiroToken.sizeIconSm;
+  static const double iconSize = GiroTokens.sizeIconSm;
 
   /// `--toggle-button-lg-height`
-  static const double lgHeight = GiroToken.sizeComponentLg;
+  static const double lgHeight = GiroTokens.sizeComponentLg;
 
   /// `--toggle-button-lg-padding-inline-with-icon`
-  static const double lgPaddingInlineWithIcon = GiroToken.spaceInsetMd;
+  static const double lgPaddingInlineWithIcon = GiroTokens.spaceInsetMd;
 
   /// `--toggle-button-sm-height`
-  static const double smHeight = GiroToken.sizeComponentMd;
+  static const double smHeight = GiroTokens.sizeComponentMd;
 
   /// `--toggle-button-sm-padding-inline-with-icon`
-  static const double smPaddingInlineWithIcon = GiroToken.spaceInsetXs;
+  static const double smPaddingInlineWithIcon = GiroTokens.spaceInsetXs;
 }
 
 /// Tokens do componente (`--tooltip-*`). As cores vêm do [GiroColorScheme]
@@ -2101,20 +2020,17 @@ class GiroTooltipSpec {
   /// `--tooltip-color`
   Color get color => colors.textInverse;
 
-  /// `--tooltip-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--tooltip-font-size`
-  static const double fontSize = GiroToken.fontSizeBodySm;
+  static const double fontSize = GiroTokens.fontSizeBodySm;
 
   /// `--tooltip-padding-block`
-  static const double paddingBlock = GiroToken.spaceInsetSm;
+  static const double paddingBlock = GiroTokens.spaceInsetSm;
 
   /// `--tooltip-padding-inline`
-  static const double paddingInline = GiroToken.spaceInsetMd;
+  static const double paddingInline = GiroTokens.spaceInsetMd;
 
   /// `--tooltip-radius`
-  static const double radius = GiroToken.radiusSm;
+  static const double radius = GiroTokens.radiusSm;
 }
 
 /// Tokens do componente (`--verification-code-*`). As cores vêm do [GiroColorScheme]
@@ -2150,32 +2066,29 @@ class GiroVerificationCodeSpec {
   /// `--verification-code-error-color`
   Color get errorColor => colors.textAlert;
 
-  /// `--verification-code-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--verification-code-gap`
-  static const double gap = GiroToken.spaceGapXs;
+  static const double gap = GiroTokens.spaceGapXs;
 
   /// `--verification-code-input-radius`
-  static const double inputRadius = GiroToken.radiusSm;
+  static const double inputRadius = GiroTokens.radiusSm;
 
   /// `--verification-code-input-font-size`
-  static const double inputFontSize = GiroToken.fontSizeBodyMd;
+  static const double inputFontSize = GiroTokens.fontSizeBodyMd;
 
   /// `--verification-code-input-border-width-default`
-  static const double inputBorderWidthDefault = GiroToken.borderWidthDefault;
+  static const double inputBorderWidthDefault = GiroTokens.borderWidthDefault;
 
   /// `--verification-code-input-border-width-focus`
-  static const double inputBorderWidthFocus = GiroToken.borderWidthMedium;
+  static const double inputBorderWidthFocus = GiroTokens.borderWidthMedium;
 
   /// `--verification-code-error-margin-top`
-  static const double errorMarginTop = GiroToken.spaceStackXs;
+  static const double errorMarginTop = GiroTokens.spaceStackXs;
 
   /// `--verification-code-error-font-size`
-  static const double errorFontSize = GiroToken.fontSizeLabelSm;
+  static const double errorFontSize = GiroTokens.fontSizeLabelSm;
 
   /// `--verification-code-error-font-weight`
-  static const FontWeight errorFontWeight = GiroToken.fontWeightBody;
+  static const FontWeight errorFontWeight = GiroTokens.fontWeightBody;
 }
 
 /// Tokens do componente (`--virtual-keyboard-*`). As cores vêm do [GiroColorScheme]
@@ -2217,54 +2130,51 @@ class GiroVirtualKeyboardSpec {
   /// `--virtual-keyboard-option-focus-outline-color`
   Color get optionFocusOutlineColor => colors.focusRingDefault;
 
-  /// `--virtual-keyboard-font-family`
-  static const String fontFamily = GiroToken.fontFamilyBody;
-
   /// `--virtual-keyboard-font-weight`
-  static const FontWeight fontWeight = GiroToken.fontWeightLabel;
+  static const FontWeight fontWeight = GiroTokens.fontWeightLabel;
 
   /// `--virtual-keyboard-padding`
-  static const double padding = GiroToken.spaceInset2xs;
+  static const double padding = GiroTokens.spaceInset2xs;
 
   /// `--virtual-keyboard-border-width`
-  static const double borderWidth = GiroToken.borderWidthDefault;
+  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--virtual-keyboard-fixed-radius`
-  static const double fixedRadius = GiroToken.radiusMd;
+  static const double fixedRadius = GiroTokens.radiusMd;
 
   /// `--virtual-keyboard-field-padding`
-  static const double fieldPadding = GiroToken.spaceInsetXs;
+  static const double fieldPadding = GiroTokens.spaceInsetXs;
 
   /// `--virtual-keyboard-key-radius`
-  static const double keyRadius = GiroToken.radiusSm;
+  static const double keyRadius = GiroTokens.radiusSm;
 
   /// `--virtual-keyboard-key-radius-compact`
-  static const double keyRadiusCompact = GiroToken.radiusXs;
+  static const double keyRadiusCompact = GiroTokens.radiusXs;
 
   /// `--virtual-keyboard-key-margin`
-  static const double keyMargin = GiroToken.spaceGap2xs;
+  static const double keyMargin = GiroTokens.spaceGap2xs;
 
   /// `--virtual-keyboard-key-gap`
-  static const double keyGap = GiroToken.spaceGap2xs;
+  static const double keyGap = GiroTokens.spaceGap2xs;
 
   /// `--virtual-keyboard-popup-radius`
-  static const double popupRadius = GiroToken.radiusSm;
+  static const double popupRadius = GiroTokens.radiusSm;
 
   /// `--virtual-keyboard-popup-padding`
-  static const double popupPadding = GiroToken.spaceInset2xs;
+  static const double popupPadding = GiroTokens.spaceInset2xs;
 
   /// `--virtual-keyboard-popup-gap`
-  static const double popupGap = GiroToken.spaceGap2xs;
+  static const double popupGap = GiroTokens.spaceGap2xs;
 
   /// `--virtual-keyboard-option-padding-inline`
-  static const double optionPaddingInline = GiroToken.spaceInsetXs;
+  static const double optionPaddingInline = GiroTokens.spaceInsetXs;
 
   /// `--virtual-keyboard-option-padding-inline-compact`
-  static const double optionPaddingInlineCompact = GiroToken.spaceInset2xs;
+  static const double optionPaddingInlineCompact = GiroTokens.spaceInset2xs;
 
   /// `--virtual-keyboard-option-radius`
-  static const double optionRadius = GiroToken.radiusSm;
+  static const double optionRadius = GiroTokens.radiusSm;
 
   /// `--virtual-keyboard-option-focus-outline-width`
-  static const double optionFocusOutlineWidth = GiroToken.borderWidthFocus;
+  static const double optionFocusOutlineWidth = GiroTokens.borderWidthFocus;
 }

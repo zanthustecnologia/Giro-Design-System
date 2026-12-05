@@ -12,8 +12,7 @@
     "MIGRATION.md"
   ],
   "scripts": {
-    "build": "node ./config/style-dictionary.config.js && node ./scripts/validate-dart-tokens.mjs && node ./scripts/build-dart.mjs",
-    "validate:dart": "node ./scripts/validate-dart-tokens.mjs"
+    "build": "node ./config/style-dictionary.config.js && node ./scripts/build-dart.mjs"
   },
   "devDependencies": {
     "style-dictionary": "^4.4.0"

@@ -2,7 +2,7 @@
 // src/themes/dark e src/components) e copia o resultado para packages/flutter/lib/tokens.
 //
 // O nome no Dart é o do CSS em camelCase, sem o "--":
-//   --space-inset-sm                    → GiroToken.spaceInsetSm
+//   --space-inset-sm                    → GiroTokens.spaceInsetSm
 //   --color-text-brand                  → GiroColorScheme.of(context).textBrand
 //   --color-brand-primary-500 (core)    → GiroPalette().brandPrimary500
 //   --button-filled-background-default  → GiroButtonSpec.of(context).filledBackgroundDefault
@@ -43,7 +43,10 @@ function load(dir) {
 const core = load('core');
 const semantic = load('semantic');
 const darkOverrides = load('themes/dark');
-const components = load('components');
+// A família tipográfica faz parte da marca do produto: no Flutter ela vem do tema (textTheme),
+// não de uma constante. Por isso os tokens de família ficam fora do Dart.
+const brandFont = (token) => token.type === 'fontFamily';
+const components = new Map([...load('components')].filter(([, token]) => !brandFont(token)));
 
 for (const key of darkOverrides.keys()) {
   if (!semantic.has(key)) fail(`o tema escuro troca ${key}, que não existe no semântico`);
@@ -169,7 +172,7 @@ function paletteExpr(token, theme, seen = []) {
   return core.get(ref) === target ? `p.${colorName(target)}` : paletteExpr(target, theme, [...seen, ref]);
 }
 
-/** Token de componente → expressão Dart (papel de cor, GiroToken, outro token do componente ou literal). */
+/** Token de componente → expressão Dart (papel de cor, GiroTokens, outro token do componente ou literal). */
 function specExpr(token) {
   const ref = refOf(token.value);
   if (!ref) return literal(token, token.value);
@@ -185,7 +188,7 @@ function specExpr(token) {
     if (target.type === 'color') fail(`${cssName(token)} aponta para a cor core {${ref}}: componente usa papel semântico`);
     return literal(token, resolve(target, semantic).value);
   }
-  return target.type === 'color' ? `colors.${colorName(target)}` : `GiroToken.${tokenName(target)}`;
+  return target.type === 'color' ? `colors.${colorName(target)}` : `GiroTokens.${tokenName(target)}`;
 }
 
 // ─── Dart ────────────────────────────────────────────────────────────────────
@@ -205,20 +208,22 @@ const doc = (token, indent = '  ') => {
 const isColor = (t) => t.type === 'color';
 const coreColors = [...core.values()].filter(isColor);
 const semanticColors = [...semantic.values()].filter(isColor);
-const semanticOther = [...semantic.values()].filter((t) => !isColor(t));
+const semanticOther = [...semantic.values()].filter((t) => !isColor(t) && !brandFont(t));
 
-const giroToken = [
+const giroTokens = [
   ...HEADER,
   "import 'package:flutter/material.dart';",
   '',
   '/// Tokens semânticos do Giro que não mudam com o tema nem com a marca: espaço,',
   '/// tamanho, raio, borda, tipografia, movimento, opacidade e sombra.',
   '///',
-  '/// O nome é o do CSS em camelCase: `--space-inset-sm` → `GiroToken.spaceInsetSm`.',
+  '/// O nome é o do CSS em camelCase: `--space-inset-sm` → `GiroTokens.spaceInsetSm`.',
   '/// Medidas em pixels lógicos; `fontLetterSpacing*` em em (multiplique pelo tamanho',
   '/// da fonte); `fontLineHeight*` em pixels (divida pelo tamanho da fonte para o',
   '/// `TextStyle.height`).',
-  'abstract final class GiroToken {',
+  '///',
+  '/// A família tipográfica não está aqui: ela é da marca e vem do tema (`textTheme`).',
+  'abstract final class GiroTokens {',
   semanticOther.map((t) => `${doc(t)}\n  static const ${dartType(t)} ${tokenName(t)} = ${literal(t, resolve(t, semantic).value)};`).join('\n\n'),
   '}',
   '',
@@ -300,7 +305,7 @@ const giroSpecs = [
   ...HEADER,
   "import 'package:flutter/material.dart';",
   '',
-  "import 'giro_token.dart';",
+  "import 'giro_tokens.dart';",
   '',
   ...[...byComponent].flatMap(([component, tokens]) => {
     const cls = specClass(component);
@@ -329,14 +334,14 @@ const giroCssValues = [
   "import 'package:flutter/material.dart';",
   '',
   "import 'giro_specs.dart';",
-  "import 'giro_token.dart';",
+  "import 'giro_tokens.dart';",
   '',
   '/// Cada token Dart com o nome dele no CSS, para o teste que compara o Dart com o CSS.',
   '@visibleForTesting',
   'Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {',
   coreColors.map((t) => `      '${cssName(t)}': p.${colorName(t)},`).join('\n'),
   semanticColors.map((t) => `      '${cssName(t)}': colors.${colorName(t)},`).join('\n'),
-  semanticOther.map((t) => `      '${cssName(t)}': GiroToken.${tokenName(t)},`).join('\n'),
+  semanticOther.map((t) => `      '${cssName(t)}': GiroTokens.${tokenName(t)},`).join('\n'),
   [...components.values()]
     .map((t) => `      '${cssName(t)}': ${isColor(t) ? `${specClass(componentOf(t))}(colors)` : specClass(componentOf(t))}.${specName(t)},`)
     .join('\n'),
@@ -354,7 +359,7 @@ const giroCssValues = [
 // ─── Escrita ─────────────────────────────────────────────────────────────────
 
 const files = {
-  'giro_token.dart': giroToken,
+  'giro_tokens.dart': giroTokens,
   'giro_specs.dart': giroSpecs,
   'giro_css_values.dart': giroCssValues,
 };
@@ -362,12 +367,11 @@ const files = {
 mkdirSync(OUT, { recursive: true });
 for (const [name, content] of Object.entries(files)) writeFileSync(join(OUT, name), content);
 
-// O pacote Flutter recebe a cópia: os tokens legados (GiroTokens) e os novos.
-cpSync(join(OUT, 'tokens.dart'), join(FLUTTER, 'generated_tokens.dart'));
+// O pacote Flutter recebe a cópia.
 for (const name of Object.keys(files)) cpSync(join(OUT, name), join(FLUTTER, name));
 
 console.log(
-  `Dart: ${semanticOther.length} GiroToken, ${coreColors.length} cores na paleta, ${semanticColors.length} papéis de cor, ${components.size} tokens em ${byComponent.size} componentes.`,
+  `Dart: ${semanticOther.length} GiroTokens, ${coreColors.length} cores na paleta, ${semanticColors.length} papéis de cor, ${components.size} tokens em ${byComponent.size} componentes.`,
 );
 
 function fail(message) {

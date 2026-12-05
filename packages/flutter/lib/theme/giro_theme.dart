@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../tokens/generated_tokens.dart';
+import '../src/legacy_tokens.dart';
 import '../components/buttons/button_tokens.dart';
 import '../components/checkbox/checkbox_tokens.dart';
 import '../components/chips/chip_tokens.dart';
@@ -21,7 +21,7 @@ ButtonStyle _baseStyle({
   return ButtonStyle(
     textStyle: WidgetStateProperty.all(
       GoogleFonts.getFont(
-        GiroTokens.fontFamilyPrimary,
+        GiroLegacyTokens.fontFamilyPrimary,
         fontSize: GiroButtonTokens.fontSize,
         fontWeight: GiroButtonTokens.fontWeightMedium,
         height: 1.0, // Important for vertical alignment
@@ -47,10 +47,12 @@ ButtonStyle _baseStyle({
     }),
 
     overlayColor: WidgetStateProperty.resolveWith((states) {
-      if (states.contains(WidgetState.hovered))
+      if (states.contains(WidgetState.hovered)) {
         return hoverBg.withValues(alpha: 0.12);
-      if (states.contains(WidgetState.pressed))
+      }
+      if (states.contains(WidgetState.pressed)) {
         return pressedBg.withValues(alpha: 0.16);
+      }
       return null;
     }),
 
@@ -77,35 +79,35 @@ ThemeData applyGiroTheme(ThemeData base) {
   return base.copyWith(
     filledButtonTheme: FilledButtonThemeData(
       style: _baseStyle(
-        fg: GiroTokens.colorNeutralHighLight,
-        bg: GiroTokens.colorBrandPrimaryDefault,
-        hoverBg: GiroTokens.colorBrandPrimaryMedium,
-        pressedBg: GiroTokens.colorBrandPrimaryDark,
-        disabledBg: GiroTokens.colorNeutralHighLight,
-        disabledFg: GiroTokens.colorNeutralLowLight,
+        fg: GiroLegacyTokens.colorNeutralHighLight,
+        bg: GiroLegacyTokens.colorBrandPrimaryDefault,
+        hoverBg: GiroLegacyTokens.colorBrandPrimaryMedium,
+        pressedBg: GiroLegacyTokens.colorBrandPrimaryDark,
+        disabledBg: GiroLegacyTokens.colorNeutralHighLight,
+        disabledFg: GiroLegacyTokens.colorNeutralLowLight,
       ),
     ),
 
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: _baseStyle(
-        fg: GiroTokens.colorBrandPrimaryDefault,
-        bg: GiroTokens.colorNeutralHighDefault,
-        hoverBg: GiroTokens.colorNeutralHighMedium,
-        pressedBg: GiroTokens.colorNeutralHighDark,
-        disabledBg: GiroTokens.colorNeutralHighDefault,
-        disabledFg: GiroTokens.colorNeutralHighDark,
+        fg: GiroLegacyTokens.colorBrandPrimaryDefault,
+        bg: GiroLegacyTokens.colorNeutralHighDefault,
+        hoverBg: GiroLegacyTokens.colorNeutralHighMedium,
+        pressedBg: GiroLegacyTokens.colorNeutralHighDark,
+        disabledBg: GiroLegacyTokens.colorNeutralHighDefault,
+        disabledFg: GiroLegacyTokens.colorNeutralHighDark,
         side: GiroButtonTokens.outlinedBorder,
       ),
     ),
 
     textButtonTheme: TextButtonThemeData(
       style: _baseStyle(
-        fg: GiroTokens.colorBrandPrimaryDefault,
+        fg: GiroLegacyTokens.colorBrandPrimaryDefault,
         bg: Colors.transparent,
-        hoverBg: GiroTokens.colorNeutralHighMedium,
-        pressedBg: GiroTokens.colorNeutralHighDark,
+        hoverBg: GiroLegacyTokens.colorNeutralHighMedium,
+        pressedBg: GiroLegacyTokens.colorNeutralHighDark,
         disabledBg: Colors.transparent,
-        disabledFg: GiroTokens.colorNeutralHighDark,
+        disabledFg: GiroLegacyTokens.colorNeutralHighDark,
       ).copyWith(
         backgroundColor: WidgetStateProperty.all(Colors.transparent),
       ),
@@ -150,14 +152,14 @@ ThemeData applyGiroTheme(ThemeData base) {
         ),
       ),
       hintStyle: GoogleFonts.getFont(
-        GiroTokens.fontFamilyPrimary,
+        GiroLegacyTokens.fontFamilyPrimary,
         color: GiroTextFieldTokens.placeholderColor,
         fontSize: GiroTextFieldTokens.inputFontSize,
       ),
     ),
 
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: GiroTokens.colorNeutralHighDefault,
+      backgroundColor: GiroLegacyTokens.colorNeutralHighDefault,
     ),
 
     dialogTheme: DialogThemeData(
