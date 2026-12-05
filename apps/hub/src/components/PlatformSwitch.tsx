@@ -1,24 +1,30 @@
 import { ToggleButton } from '@giro-ds/react';
 import { useEffect, useState } from 'react';
 
+import { readPlatform, rememberPlatform } from '../lib/ai-pin';
+
 const PLATFORMS = [
   { value: 'react', label: 'React' },
   { value: 'flutter', label: 'Flutter' },
-];
-const DEFAULT = PLATFORMS[0].value;
+] as const;
+type Platform = (typeof PLATFORMS)[number]['value'];
+const DEFAULT: Platform = PLATFORMS[0].value;
 const PARAM = 'plataforma';
+const isPlatform = (value: string | null): value is Platform => PLATFORMS.some((item) => item.value === value);
 
 /**
  * Troca a plataforma do Comece aqui com o ToggleButton do Giro. Os passos de cada
  * plataforma já estão na página (`[data-start-platform]`); aqui só mostra um e esconde o
  * outro, e guarda a escolha na URL (`?plataforma=flutter`) para o link ser compartilhável.
+ * A escolha também fica lembrada (lib/ai-pin.ts): o Usar com IA passa a falar dessa plataforma.
  */
 export default function PlatformSwitch() {
-  const [platform, setPlatform] = useState(DEFAULT);
+  const [platform, setPlatform] = useState<Platform>(DEFAULT);
 
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get(PARAM);
-    if (fromUrl && PLATFORMS.some((item) => item.value === fromUrl)) setPlatform(fromUrl);
+    const chosen = isPlatform(fromUrl) ? fromUrl : readPlatform();
+    if (chosen) setPlatform(chosen);
   }, []);
 
   useEffect(() => {
@@ -36,9 +42,13 @@ export default function PlatformSwitch() {
       mode="combined"
       selectionType="single"
       requireSelection
-      items={PLATFORMS}
+      items={[...PLATFORMS]}
       value={platform}
-      onValueChange={(value) => value && setPlatform(value)}
+      onValueChange={(value) => {
+        if (!isPlatform(value)) return;
+        setPlatform(value);
+        rememberPlatform(value);
+      }}
     />
   );
 }

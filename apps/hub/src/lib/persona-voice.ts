@@ -62,6 +62,13 @@ export const VOICE = {
       material: `O Giro ainda não tem o ${component} no Flutter. Use o ${widget} do Material, sem o visual do Giro.`,
       missing: `O ${component} ainda não existe no Flutter.`,
     })[status],
+  /** A tarefa cita a plataforma: ela lembra e diz o que muda. */
+  platform: (platform: 'react' | 'flutter') =>
+    platform === 'flutter'
+      ? 'Você está no Flutter: digo o widget de cada componente e aviso a IA.'
+      : 'Você está no React: volto às props do @giro-ds/react.',
+  /** Abriu com um trecho selecionado na página e ainda sem tarefa. */
+  excerpt: 'Levo junto o trecho que você selecionou. Me diga o que fazer com ele.',
   changelog: (version: string) => `A versão atual é a ${version}. O que mudou em cada versão está no Changelog.`,
   noGiro: 'Não achei componentes do Giro neste código. Copie e cole na IA para ela refazer com o Giro.',
   working: 'Montando o texto…',
@@ -80,6 +87,7 @@ export const VOICE = {
     tokens: 'Todos os tokens do Giro, com os valores. Abra para ler.',
     focus: (title: string) => `Abra para ver o que a IA recebe sobre ${title}.`,
     answer: 'Isto vem do código do Giro e vai junto no texto copiado, para a IA usar o mesmo.',
+    excerpt: 'O trecho que você selecionou vai junto no texto, como contexto. Tire no ×, se não quiser.',
     pin: (where: string) => `Fixe o Giro ${where} uma vez, e toda conversa nova já segue o Giro, sem colar nada.`,
   },
   /** O Giro fixado na IA da pessoa ficou para trás (lib/ai-pin.ts). */

@@ -232,6 +232,45 @@ body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock 
   outline-offset: 1px;
 }
 
+/* O trecho que a pessoa selecionou na página: vai junto, acima da tarefa. */
+.aiconsole__excerpt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 2px 4px;
+  margin: 8px 8px 0;
+  padding: 6px 4px 8px 12px;
+  border-left: var(--border-width-focus) solid var(--color-border-brand);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-subtle);
+  animation: aiconsole-found var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__excerpt figcaption {
+  grid-column: 1;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__excerpt blockquote {
+  grid-column: 1;
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-primary);
+  white-space: pre-line;
+}
+
+.aiconsole__excerpt > :last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
 .aiconsole__input {
   width: 100%;
   min-height: 72px;

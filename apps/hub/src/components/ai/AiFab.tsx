@@ -3,8 +3,18 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import Persona, { type PersonaSignal } from './Persona';
 import Typed from './Typed';
-import { answerLines, intentEntries, looksLikeCode, readAssistant, readContext, readTask, type AiIndexEntry } from '../../lib/ai-intent';
-import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned } from '../../lib/ai-pin';
+import {
+  answerLines,
+  intentEntries,
+  looksLikeCode,
+  platformOf,
+  readAssistant,
+  readContext,
+  readTask,
+  type AiIndexEntry,
+  type Platform,
+} from '../../lib/ai-intent';
+import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '../../lib/ai-pin';
 import { AI_FILES, SITE, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
 import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
 import { readMs, VOICE } from '../../lib/persona-voice';
@@ -65,6 +75,9 @@ const PinIcon = () => (
   </svg>
 );
 
+/** Tamanho máximo do trecho selecionado que vai junto (caracteres). */
+const EXCERPT_MAX = 1200;
+
 /** Duração da saída (a do --motion-duration-collapse), para desmontar depois da animação. */
 const CLOSE_MS = 180;
 
@@ -105,6 +118,11 @@ export default function AiFab({ versions, page }: AiFabProps) {
   const [mac, setMac] = useState(false);
   // A IA da pessoa: a última citada numa tarefa ou escolhida em /ia/fixar (lib/ai-pin.ts).
   const [remembered, setRemembered] = useState<string | null>(null);
+  // A plataforma lembrada (lib/ai-pin.ts): no Flutter, ela diz o widget de cada componente.
+  const [platform, setPlatform] = useState<Platform | undefined>(undefined);
+  // O trecho que a pessoa selecionou na página antes de abrir: vai junto como contexto.
+  const [excerpt, setExcerpt] = useState('');
+  const selection = useRef('');
   const signal = useRef<PersonaSignal>({ impulse: 0 });
   const moodTimer = useRef<number | undefined>(undefined);
   const fab = useRef<HTMLButtonElement>(null);
@@ -164,6 +182,16 @@ export default function AiFab({ versions, page }: AiFabProps) {
     } catch {
       /* sem armazenamento: sem memória */
     }
+    setPlatform(readPlatform());
+  }, []);
+  // O clique que abre o console tira a seleção da página: guarda o trecho antes de cada clique.
+  useEffect(() => {
+    const keep = (event: PointerEvent) => {
+      if (panel.current?.contains(event.target as Node)) return;
+      selection.current = window.getSelection()?.toString().trim() ?? '';
+    };
+    document.addEventListener('pointerdown', keep, true);
+    return () => document.removeEventListener('pointerdown', keep, true);
   }, []);
   useEffect(
     () => () => {
@@ -188,6 +216,9 @@ export default function AiFab({ versions, page }: AiFabProps) {
   // Ao abrir: foco no campo, o índice do Giro para ler a tarefa; Esc e clique fora fecham.
   useEffect(() => {
     if (!open) return;
+    // Pelo teclado não há clique: vale a seleção de agora.
+    const selected = window.getSelection()?.toString().trim() || selection.current;
+    setExcerpt(selected.length >= 3 ? selected.slice(0, EXCERPT_MAX) : '');
     field.current?.focus();
     // A apresentação completa só na primeira vez da sessão.
     if (!sessionStorage.getItem(INTRO_KEY)) {
@@ -224,7 +255,12 @@ export default function AiFab({ versions, page }: AiFabProps) {
   // Código colado: ela confere em vez de ler a tarefa.
   const isCode = useMemo(() => looksLikeCode(task), [task]);
   // A leitura da tarefa (lib/ai-intent.ts): o foco e o que o Giro não tem.
-  const reading = useMemo(() => readTask(isCode ? '' : task, entries, context), [isCode, task, entries, context]);
+  // A plataforma citada na tarefa vale sobre a lembrada.
+  const said = isCode ? undefined : platformOf(task);
+  const reading = useMemo(
+    () => readTask(isCode ? '' : task, entries, context, platform),
+    [isCode, task, entries, context, platform],
+  );
   const gaps = reading.gaps;
   const [review, setReview] = useState<CodeReview | null>(null);
   useEffect(() => {
@@ -285,6 +321,16 @@ export default function AiFab({ versions, page }: AiFabProps) {
     // O tempo de digitar a frase e de ler.
     noticeTimer.current = window.setTimeout(() => setNotice(''), readMs(line) + 2500);
   }, [assistant, mode]);
+  // A tarefa cita a plataforma: ela lembra para as próximas e diz o que muda. Só na troca.
+  useEffect(() => {
+    if (!said || said === platform) return;
+    setPlatform(said);
+    rememberPlatform(said);
+    const line = VOICE.platform(said);
+    setNotice(line);
+    window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(''), readMs(line) + 2500);
+  }, [said, platform]);
   useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
   // Ao abrir: se o Giro fixado na IA da pessoa ficou para trás, ela avisa (uma vez por sessão).
   useEffect(() => {
@@ -347,16 +393,21 @@ export default function AiFab({ versions, page }: AiFabProps) {
 
   // No código colado, a tarefa é corrigir o que a conferência achou.
   const promptTask = isCode ? reviewTask(task, review?.lines ?? []) : task;
+  // O que vai em todo texto copiado, além da tarefa: a plataforma e o trecho selecionado.
+  const extra = {
+    platform,
+    excerpt: excerpt ? { text: excerpt, page: page?.title } : undefined,
+  };
   const buildPrompt = async () => {
-    if (mode === 'link') return aiPrompt({ task: promptTask, mode, focus, missing, answers });
+    if (mode === 'link') return aiPrompt({ task: promptTask, mode, focus, missing, answers, ...extra });
     const [text, ...pages] = await Promise.all([load(AI_FILES.instructions), ...focus.map((item) => load(item.markdown))]);
-    return aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions: text, appendix: pages });
+    return aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions: text, appendix: pages, ...extra });
   };
 
   const copyPrompt = () => copy(buildPrompt, VOICE.ready);
   const copyPage = () => page && copy(() => load(page.markdown), VOICE.readyPage(page.title));
 
-  const prompt = aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions, appendix });
+  const prompt = aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions, appendix, ...extra });
   const current = MODES.find((entry) => entry.value === mode) ?? MODES[0];
   const size = mode === 'text' && !instructions ? '…' : tokensOf(prompt);
   // O trabalho manda; depois "encontrou", a fala dela, a escuta, a busca e a atenção.
@@ -385,10 +436,13 @@ export default function AiFab({ versions, page }: AiFabProps) {
     pin: VOICE.explain.pin(pin?.where ?? 'na sua IA'),
     ...Object.fromEntries(focus.map((item) => [`focus:${item.title}`, VOICE.explain.focus(item.title)])),
     answer: VOICE.explain.answer,
+    excerpt: VOICE.explain.excerpt,
   };
 
-  // Numa diretriz, o pedido final da apresentação diz onde a pessoa está.
-  const ask = intro === INTRO.length - 1 && context ? VOICE.here(context.title) : INTRO[intro];
+  // O pedido final da apresentação: com um trecho selecionado, o que fazer com ele; numa
+  // diretriz, onde a pessoa está.
+  const last = intro === INTRO.length - 1;
+  const ask = last && excerpt ? VOICE.excerpt : last && context ? VOICE.here(context.title) : INTRO[intro];
   // O que ela encontrou; antes, o que o Giro não tem.
   const reviewed = () => {
     if (!review) return VOICE.reviewing;
@@ -497,6 +551,23 @@ export default function AiFab({ versions, page }: AiFabProps) {
 
             <div className="aiconsole__body">
               <div className="aiconsole__composer">
+                {excerpt && (
+                  <figure className="aiconsole__excerpt" {...explains('excerpt')}>
+                    <figcaption>Trecho selecionado{page ? ` em ${page.title}` : ''}</figcaption>
+                    <blockquote>{excerpt}</blockquote>
+                    <Button
+                      variant="text"
+                      size="sm"
+                      iconOnly
+                      icon={<CloseIcon />}
+                      ariaLabel="Tirar o trecho selecionado"
+                      onClick={() => {
+                        setExcerpt('');
+                        field.current?.focus();
+                      }}
+                    />
+                  </figure>
+                )}
                 <textarea
                   ref={field}
                   className="aiconsole__input"

@@ -19,7 +19,25 @@ export const PIN_PAGE = aiHubHref('fixar');
 export const PIN_LIMIT = 1500;
 
 /** Onde a pessoa guarda o que escolheu e o que fixou (lido pelo "Usar com IA"). */
-export const PIN_STORAGE = { assistant: 'giro-ai-assistant', pinned: 'giro-ai-pinned' };
+export const PIN_STORAGE = { assistant: 'giro-ai-assistant', pinned: 'giro-ai-pinned', platform: 'giro-ai-platform' };
+
+/** A plataforma lembrada: a citada numa tarefa ou a escolhida no Comece aqui. */
+export function readPlatform(): 'react' | 'flutter' | undefined {
+  try {
+    const stored = localStorage.getItem(PIN_STORAGE.platform);
+    return stored === 'react' || stored === 'flutter' ? stored : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function rememberPlatform(platform: 'react' | 'flutter') {
+  try {
+    localStorage.setItem(PIN_STORAGE.platform, platform);
+  } catch {
+    /* sem armazenamento: só nesta visita */
+  }
+}
 
 /** O que fica guardado quando a pessoa copia o texto fixo. */
 export interface Pinned {

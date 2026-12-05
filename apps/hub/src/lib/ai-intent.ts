@@ -504,7 +504,7 @@ export interface AiReading {
  * aberta e as diretrizes das lacunas), o que o Giro não tem e as respostas diretas. O console
  * e a avaliação (scripts/ai-eval.ts) usam esta função, então a nota mede o que a pessoa vê.
  */
-export function readTask(task: string, entries: AiIndexEntry[], context?: AiIndexEntry): AiReading {
+export function readTask(task: string, entries: AiIndexEntry[], context?: AiIndexEntry, platform?: Platform): AiReading {
   const gaps = readGaps(task, entries);
   const tokens = readTokens(task, entries);
   const main = mainComponent(task, entries);
@@ -526,7 +526,34 @@ export function readTask(task: string, entries: AiIndexEntry[], context?: AiInde
       if (entry && !focus.some((item) => item.markdown === entry.markdown)) focus.push({ title: entry.title, markdown: entry.markdown });
     }
   }
+  // No Flutter (citado ou lembrado), cada componente do foco diz o widget que serve.
+  if ((platformOf(task) ?? platform) === 'flutter') {
+    for (const item of focus) {
+      const entry = entries.find((candidate) => candidate.kind === 'component' && candidate.markdown === item.markdown);
+      if (!entry?.flutter || facts.some((fact) => fact.kind === 'flutter' && fact.component === entry.title)) continue;
+      facts.push({
+        id: `flutter:${entry.title}:${entry.flutter.status}`,
+        kind: 'flutter',
+        component: entry.title,
+        status: entry.flutter.status,
+        widget: entry.flutter.widget,
+        href: HUB.components,
+      });
+    }
+  }
   return { focus, gaps, tokens, props, facts };
+}
+
+/* ---------- A plataforma ---------- */
+
+export type Platform = 'react' | 'flutter';
+
+/** A plataforma citada na tarefa ("no Flutter", "em React"), se houver. */
+export function platformOf(task: string): Platform | undefined {
+  const said = words(task);
+  if (['flutter', 'dart', 'widget', 'widgets'].some((word) => said.has(word))) return 'flutter';
+  if (['react', 'tsx', 'jsx', 'nextjs'].some((word) => said.has(word))) return 'react';
+  return undefined;
 }
 
 /** Mesmo nome na resposta e no texto: o widget do Flutter por situação. */
