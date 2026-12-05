@@ -12,7 +12,7 @@
     "MIGRATION.md"
   ],
   "scripts": {
-    "build": "node ./config/style-dictionary.config.js && node ./scripts/validate-dart-tokens.mjs && node -e \"require('fs').cpSync('build/dart/tokens.dart', '../flutter/lib/tokens/generated_tokens.dart')\"",
+    "build": "node ./config/style-dictionary.config.js && node ./scripts/validate-dart-tokens.mjs && node ./scripts/build-dart.mjs",
     "validate:dart": "node ./scripts/validate-dart-tokens.mjs"
   },
   "devDependencies": {

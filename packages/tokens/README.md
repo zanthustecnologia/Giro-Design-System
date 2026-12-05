@@ -92,6 +92,22 @@ const styles = {
 }
 ```
 
+### 4. Flutter (Dart)
+
+O build gera os tokens do Flutter dos mesmos JSON e copia para o `flutter_giro` (`packages/flutter/lib/tokens/`). O nome é o do CSS em camelCase, sem o `--`:
+
+| CSS | Dart |
+| --- | --- |
+| `--space-inset-sm` | `GiroToken.spaceInsetSm` |
+| `--color-text-brand` | `GiroColorScheme.of(context).textBrand` |
+| `--color-brand-primary-500` (core) | `GiroPalette().brandPrimary500` |
+| `--button-filled-background-default` | `GiroButtonSpec.of(context).filledBackgroundDefault` |
+| `--button-lg-min-width` | `GiroButtonSpec.lgMinWidth` |
+
+O que muda com o tema ou a marca (cor) é lido do tema; o resto é constante. `GiroColorScheme.light(paleta)` e `GiroColorScheme.dark(paleta)` seguem as mesmas referências do CSS: a marca do produto troca só a `GiroPalette`, como no contrato de marca abaixo. O teste `packages/flutter/test/tokens_css_test.dart` confere cada token do Dart com o CSS gerado, no claro, no escuro e com a marca trocada.
+
+O gerador é `scripts/build-dart.mjs`. Ele recusa o que o Dart não representaria igual ao CSS, como um componente que aponta direto para uma cor core.
+
 ## 🏷️ Marca do produto (whitelabel)
 
 O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente tokens core**: a escala da marca, a família tipográfica e, se precisar, as escalas de feedback. Tokens semânticos, de componente e o tema escuro acompanham sozinhos.

@@ -1,0 +1,6 @@
+# Cópias geradas pelo build dos tokens, que grava LF: assim o build não deixa os arquivos
+# "modificados" no Windows, onde o checkout trocaria por CRLF.
+lib/tokens/generated_tokens.dart text eol=lf
+lib/tokens/giro_token.dart text eol=lf
+lib/tokens/giro_specs.dart text eol=lf
+lib/tokens/giro_css_values.dart text eol=lf

@@ -73,15 +73,16 @@ Pequeno, sem mudança visual. **Feito.**
 
 ### 1. Camada 1 completa e gerada
 
-Grande. É a base de tudo o que vem depois.
+Grande. É a base de tudo o que vem depois. **Feito.**
 
-- Gerar pelo Style Dictionary, a partir dos mesmos JSON do React:
-  - medidas (espaço, raio, tamanho, borda, tipografia) como constantes;
-  - cores semânticas como `ThemeExtension`, uma instância clara e uma escura;
-  - tokens de componente (`button`, `checkbox`, `textField`…), que apontam para os papéis semânticos.
-- Cópia para `packages/flutter/lib/tokens/` automática no build dos tokens.
-- Um teste compara valores do Dart com os do CSS.
-- O `GiroTokens` legado continua, marcado como depreciado.
+- `packages/tokens/scripts/build-dart.mjs` gera, dos mesmos JSON do React, com o nome do CSS em camelCase:
+  - `GiroToken`: medidas, tipografia, movimento, opacidade e sombra, como constantes;
+  - `GiroPalette`: as cores core, que a marca do produto troca;
+  - `GiroColorScheme`: os papéis de cor como `ThemeExtension`, `light(paleta)` e `dark(paleta)`, apontando para a paleta como o CSS aponta para o core;
+  - `Giro<Componente>Spec`: os tokens de componente, com as cores lidas do esquema.
+- O build dos tokens copia tudo para `packages/flutter/lib/tokens/`.
+- `test/tokens_css_test.dart` compara cada token do Dart com o CSS gerado, no claro, no escuro e com todas as cores da marca trocadas.
+- O `GiroTokens` legado continua. A marca de depreciado fica para o fim do passo 3, quando os componentes do pacote deixarem de usá-lo.
 
 **Pronto quando:** os tokens do Dart saem do build, claro e escuro, e o teste confirma que batem com o CSS.
 
@@ -102,6 +103,7 @@ Médio. Componente por componente: Button, TextField, Select, Dialog, Chip, Chec
 - Os componentes próprios deixam de ter valores soltos: tudo vem da camada 2.
 - O hover passa a ser `interactive.primary.hover` (tom 600), igual ao React.
 - Um teste acusa cor ou medida solta nos componentes próprios (`Color(`, `GiroTokens.`, números de fonte ou de espaço).
+- Sem uso dentro do pacote, o `GiroTokens` legado ganha `@Deprecated`, apontando para o `GiroToken` e o `GiroColorScheme`.
 
 **Pronto quando:** os componentes funcionam no claro, no escuro e com outra marca, e o teste não acha nenhum valor solto.
 
