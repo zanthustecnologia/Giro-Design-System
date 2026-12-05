@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../../src/giro_font.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import '../../src/legacy_tokens.dart';
 import 'text_field_tokens.dart';
@@ -137,8 +137,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
           RichText(
             text: TextSpan(
               text: widget.label!,
-              style: GoogleFonts.getFont(
-                GiroTextFieldTokens.fontFamily,
+              style: giroFont(context).copyWith(
                 fontSize: GiroTextFieldTokens.labelFontSize,
                 fontWeight: GiroTextFieldTokens.labelFontWeight,
                 color: !widget.enabled
@@ -151,8 +150,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
                 if (widget.required)
                   TextSpan(
                     text: ' *',
-                    style: GoogleFonts.getFont(
-                      GiroTextFieldTokens.fontFamily,
+                    style: giroFont(context).copyWith(
                       color: isError 
                           ? GiroTextFieldTokens.borderColorError 
                           : GiroTextFieldTokens.requiredAsteriskColor,
@@ -173,8 +171,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
             keyboardType: widget.keyboardType,
             obscureText: widget.obscureText,
             enabled: widget.enabled,
-            style: GoogleFonts.getFont(
-              GiroTextFieldTokens.fontFamily,
+            style: giroFont(context).copyWith(
               fontSize: GiroTextFieldTokens.inputFontSize,
               color: widget.enabled 
                   ? GiroTextFieldTokens.inputColor 
@@ -210,8 +207,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
            SizedBox(height: widget.errorText != null ? 4 : 8),
            Text(
              widget.errorText ?? widget.helperText!,
-             style: GoogleFonts.getFont(
-               GiroTextFieldTokens.fontFamily,
+             style: giroFont(context).copyWith(
                color: widget.errorText != null
                    ? GiroTextFieldTokens.borderColorError
                    : !widget.enabled

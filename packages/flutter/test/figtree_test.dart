@@ -1,32 +1,23 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-// A Figtree vai no pacote (pubspec.yaml, fonts/). O google_fonts procura nos
-// assets um arquivo terminado em Figtree-<Peso>.ttf antes de tentar baixar.
-final _weights = {
-  FontWeight.w400: 'Regular',
-  FontWeight.w500: 'Medium',
-  FontWeight.w600: 'SemiBold',
-  FontWeight.w700: 'Bold',
-};
+// A Figtree vai no pacote (pubspec.yaml, `fonts:`), com os pesos que o Giro usa. No app, a
+// família fica registrada como packages/flutter_giro/Figtree; aqui, no próprio pacote, como Figtree.
+const _weights = [400, 500, 600, 700];
 
 void main() {
-  testWidgets('cada peso da Figtree está nos assets do pacote', (tester) async {
-    final manifest = (await tester.runAsync(() => AssetManifest.loadFromAssetBundle(rootBundle)))!;
-    final assets = manifest.listAssets();
+  test('a Figtree está declarada com cada peso, e cada arquivo existe', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List<dynamic>;
+    final family = manifest.cast<Map<String, dynamic>>().firstWhere((f) => f['family'] == 'Figtree');
+    final fonts = (family['fonts'] as List<dynamic>).cast<Map<String, dynamic>>();
 
-    for (final name in _weights.values) {
-      expect(assets.where((a) => a.endsWith('Figtree-$name.ttf')), isNotEmpty, reason: 'falta Figtree-$name.ttf');
+    expect(fonts.map((f) => f['weight']), unorderedEquals(_weights));
+    for (final font in fonts) {
+      final data = await rootBundle.load(font['asset'] as String);
+      expect(data.lengthInBytes, greaterThan(0), reason: '${font['asset']} vazio');
     }
-  });
-
-  testWidgets('a Figtree carrega sem baixar', (tester) async {
-    GoogleFonts.config.allowRuntimeFetching = false;
-
-    final styles = [for (final weight in _weights.keys) GoogleFonts.getFont('Figtree', fontWeight: weight)];
-
-    // Sem o arquivo, o carregamento não termina: o prazo transforma isso em falha.
-    await tester.runAsync(() => GoogleFonts.pendingFonts(styles).timeout(const Duration(seconds: 10)));
   });
 }

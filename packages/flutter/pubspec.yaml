@@ -11,17 +11,16 @@ topics:
   - material3
   - widgets
 
-# O mínimo é o do google_fonts 8 (Flutter 3.38, Dart 3.10). O código também usa
-# WidgetState, Color.withValues e DialogThemeData, de versões anteriores a essa.
+# O mínimo vem do código: o curinga `_` (Dart 3.7), WidgetState, Color.withValues e
+# DialogThemeData (Flutter 3.29).
 environment:
-  sdk: ^3.10.0
-  flutter: '>=3.38.0'
+  sdk: ^3.7.0
+  flutter: '>=3.29.0'
 
 dependencies:
   fluentui_system_icons: ^1.1.273
   flutter:
     sdk: flutter
-  google_fonts: ^8.2.1
   intl: ^0.20.3
 
 dev_dependencies:
@@ -31,11 +30,17 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # A Figtree vai no pacote: o google_fonts acha estes arquivos pelo nome
-  # (Figtree-<Peso>.ttf) antes de tentar baixar, e o app funciona sem rede.
-  # São os mesmos arquivos que o google_fonts baixaria. Licença em fonts/OFL.txt.
-  assets:
-    - fonts/Figtree-Regular.ttf
-    - fonts/Figtree-Medium.ttf
-    - fonts/Figtree-SemiBold.ttf
-    - fonts/Figtree-Bold.ttf
+  # A Figtree, fonte do Giro, vai no pacote: o app funciona sem rede e sem baixar nada.
+  # O tema usa `TextStyle(fontFamily: 'Figtree', package: 'flutter_giro')`. Uma marca com
+  # outra fonte declara a dela no pubspec do app. Licença em fonts/OFL.txt.
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: fonts/Figtree-Regular.ttf
+          weight: 400
+        - asset: fonts/Figtree-Medium.ttf
+          weight: 500
+        - asset: fonts/Figtree-SemiBold.ttf
+          weight: 600
+        - asset: fonts/Figtree-Bold.ttf
+          weight: 700

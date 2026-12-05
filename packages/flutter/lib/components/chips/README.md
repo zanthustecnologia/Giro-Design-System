@@ -70,7 +70,7 @@ fontSize   = GiroTokens.fontSize14 (14.0)
 fontWeight = FontWeight.w500 (medium)
 ```
 
-No tema, a tipografia e aplicada via `GoogleFonts.getFont('Figtree', ...)` tanto no `labelStyle` (estado nao selecionado) quanto no `secondaryLabelStyle` (estado selecionado, usado por `ChoiceChip` e `FilterChip`).
+No tema, a tipografia usa a fonte da marca (a do `textTheme`, Figtree por padrão) tanto no `labelStyle` (estado nao selecionado) quanto no `secondaryLabelStyle` (estado selecionado, usado por `ChoiceChip` e `FilterChip`).
 
 **Icon**
 

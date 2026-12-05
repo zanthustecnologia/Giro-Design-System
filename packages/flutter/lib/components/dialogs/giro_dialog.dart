@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../../src/giro_font.dart';
 import '../buttons/giro_button.dart';
 import '../../types/giro_types.dart';
 import 'dialog_tokens.dart';
@@ -53,8 +53,7 @@ class GiroDialog extends StatelessWidget {
               if (title != null) ...[
                 Text(
                   title!,
-                  style: GoogleFonts.getFont(
-                    GiroDialogTokens.fontFamily,
+                  style: giroFont(context).copyWith(
                     fontSize: GiroDialogTokens.titleFontSize,
                     fontWeight: GiroDialogTokens.titleFontWeight,
                     color: GiroDialogTokens.titleColor,
@@ -67,8 +66,7 @@ class GiroDialog extends StatelessWidget {
                   child: SingleChildScrollView(
                     child: Text(
                       bodyContent!,
-                      style: GoogleFonts.getFont(
-                        GiroDialogTokens.fontFamily,
+                      style: giroFont(context).copyWith(
                         fontSize: GiroDialogTokens.descriptionFontSize,
                         fontWeight: GiroDialogTokens.descriptionFontWeight,
                         color: GiroDialogTokens.descriptionColor,

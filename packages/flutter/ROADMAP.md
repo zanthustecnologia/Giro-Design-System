@@ -51,7 +51,7 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 - TextField e Select copiam a mesma estrutura de campo: rótulo com asterisco, ajuda, erro, bordas e fundo desabilitado.
 - Os `<componente>_tokens.dart` redefinem à mão o que os tokens de componente do Giro já definem, sobre as cores legadas. Por isso o hover do botão saiu com outro valor (`#4F83FB`, contraste de 3,52:1; no React, `#3032D6`, 8,23:1).
 - ~~Dois conjuntos de tokens públicos (`GiroTokens` gerado e `GiroColors`, `GiroSpacing`… à mão).~~ Passos 1 e 2.
-- Cada componente aplica a Figtree com `GoogleFonts.getFont`. Sem `textTheme`, um `Text` comum não sai em Figtree.
+- ~~Cada componente aplica a Figtree com `GoogleFonts.getFont`. Sem `textTheme`, um `Text` comum não sai em Figtree.~~ Passo 3.
 
 ### Gera bug
 
@@ -88,17 +88,16 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 - Os `<componente>_tokens.dart` saíram da API pública.
 - Widgetbook: sem o tema que não era usado, sem APIs depreciadas (o Radio usa o `RadioGroup`), sem nenhum aviso no analyzer.
 
-### 3. Tema e marca
+### 3. Tema e marca — feito
 
-Médio. Primeiro passo com mudança visível.
+- **Tema:** `applyGiroTheme(base, {brand, keepColorScheme})` registra o `GiroColorScheme` (claro ou escuro pelo `brightness` da base, sem duplicar se aplicado de novo), define o `colorScheme` do Material a partir dos papéis do Giro e o `textTheme` com os 15 estilos dos tokens (display, heading → headline, title, body, label), na fonte da marca. Com `keepColorScheme: true`, o `colorScheme` e o fundo do Scaffold ficam os do app.
+- **Fonte nativa:** a Figtree é uma família do pacote (`fonts:` no `pubspec.yaml`, pesos 400 a 700) e o `google_fonts` saiu, também do Widgetbook. O mínimo agora é o que o código exige: Dart 3.7 e Flutter 3.29 (o curinga `_` e o `DialogThemeData`). Ainda não foi compilado nessa versão.
+- **Contrato da marca, numa fonte só:** `packages/tokens/src/brand/contract.json` (tokens que a marca troca, papel de cada tom, pares de contraste, mínimo, versão, fonte). O build gera `build/brand/contract.json` (com os valores resolvidos), lido pelo Hub, e o `giro_brand.dart`. O `brand.ts` do Hub não repete mais nenhum valor e se comporta igual (conferido antes e depois).
+- **Marca no Flutter:** `GiroBrand` e `GiroBrandDark` gerados. `giroBrandContrastIssues(brand)` faz a mesma conferência do Playground (o produto pode travar a marca num teste); em debug, `applyGiroTheme` avisa no console os pares reprovados, uma vez por marca e tema.
+- **Independente da web:** o Playground de temas exporta o `giro_brand.dart` ao lado do `brand.css`, com o mesmo cabeçalho (versões e avisos de contraste). Conferido: a marca exportada compila e o Flutter reprova os mesmos pares que o Hub, com as mesmas razões.
+- **Widgetbook:** temas Giro claro e escuro e uma marca de exemplo (a Roxo do Playground) nos dois.
 
-- **Tema:** `applyGiroTheme` registra o `GiroColorScheme` (claro ou escuro pelo `brightness` da base) e define o `colorScheme` e o `textTheme` do Material a partir dele: nenhum widget do Material fica roxo, e todo texto sai na fonte da marca.
-- **Fonte nativa:** a Figtree passa a ser declarada no `pubspec.yaml` como família do pacote, e o `google_fonts` sai das dependências. O mínimo do Flutter volta a ser o que o código exige (a conferir).
-- **Contrato da marca, numa fonte só:** a definição (tokens que a marca troca, pares que precisam de 4,5:1, versão) sai de `apps/hub/src/lib/brand.ts` e vira um JSON no `@giro-ds/tokens`. O Hub passa a ler dele.
-- **Marca no Flutter:** o gerador cria o `GiroBrand` (só os tokens do contrato, mais a família tipográfica) e o `GiroBrandDark`. `applyGiroTheme(base, brand: …)`. Em depuração, o tema confere os pares de contraste do contrato.
-- **Independente da web:** o Playground de temas exporta o `giro_brand.dart` ao lado do `brand.css`. Para a mesma marca nas duas plataformas, exporte os dois da mesma configuração. O produto inclui os arquivos da fonte da marca no app.
-
-**Pronto quando:** os widgets do Material aparecem com a cor e a fonte do Giro, no claro, no escuro e com outra marca, no Widgetbook; e o teste contra o CSS cobre a marca com outra fonte.
+Os temas dos componentes ainda usam os valores antigos, só do claro: no escuro e com outra marca, só os widgets que leem o `colorScheme` e o `textTheme` mudam. É o passo 4.
 
 ### 4. Tema de cada componente a partir do Spec
 
@@ -166,7 +165,5 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 
 ## Decisões pendentes
 
-1. Passo 3: confirmar a marca como proposta (contrato no `@giro-ds/tokens`, `GiroBrand` gerado, `giro_brand.dart` exportado pelo Playground).
-2. Passo 3: parâmetro opcional para o produto manter o próprio `colorScheme`.
-3. Passo 7: ordem dos componentes, pelo uso nos produtos.
-4. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).
+1. Passo 7: ordem dos componentes, pelo uso nos produtos.
+2. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).

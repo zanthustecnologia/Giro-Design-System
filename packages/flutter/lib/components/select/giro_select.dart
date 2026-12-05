@@ -1,5 +1,5 @@
 ﻿import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../../src/giro_font.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import '../../src/legacy_tokens.dart';
 import 'select_tokens.dart';
@@ -221,8 +221,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                                   children: [
                                     Text(
                                       item.label,
-                                      style: GoogleFonts.getFont(
-                                        GiroSelectTokens.fontFamily,
+                                      style: giroFont(context).copyWith(
                                         fontSize:
                                             GiroSelectTokens.inputFontSize,
                                         color: GiroSelectTokens.itemTextColor,
@@ -231,8 +230,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                                     if (item.subTitle != null)
                                       Text(
                                         item.subTitle!,
-                                        style: GoogleFonts.getFont(
-                                          GiroSelectTokens.fontFamily,
+                                        style: giroFont(context).copyWith(
                                           fontSize:
                                               GiroSelectTokens.subTextFontSize,
                                           color:
@@ -262,14 +260,12 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
         ? GiroSelectTokens.itemSelectedTextColor
         : GiroSelectTokens.itemTextColor;
 
-    final labelStyle = GoogleFonts.getFont(
-      GiroSelectTokens.fontFamily,
+    final labelStyle = giroFont(context).copyWith(
       fontSize: GiroSelectTokens.inputFontSize,
       color: textColor,
     );
 
-    final subTitleStyle = GoogleFonts.getFont(
-      GiroSelectTokens.fontFamily,
+    final subTitleStyle = giroFont(context).copyWith(
       fontSize: GiroSelectTokens.subTextFontSize,
       color: isSelected
           ? GiroSelectTokens.itemSelectedTextColor
@@ -344,8 +340,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
           RichText(
             text: TextSpan(
               text: widget.label!,
-              style: GoogleFonts.getFont(
-                GiroSelectTokens.fontFamily,
+              style: giroFont(context).copyWith(
                 fontSize: GiroSelectTokens.labelFontSize,
                 fontWeight: GiroSelectTokens.labelFontWeight,
                 color: !widget.enabled
@@ -358,8 +353,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                 if (widget.required)
                   TextSpan(
                     text: ' *',
-                    style: GoogleFonts.getFont(
-                      GiroSelectTokens.fontFamily,
+                    style: giroFont(context).copyWith(
                       color: isError
                           ? GiroSelectTokens.borderColorError
                           : GiroSelectTokens.requiredAsteriskColor,
@@ -440,8 +434,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                         triggerLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.getFont(
-                          GiroSelectTokens.fontFamily,
+                        style: giroFont(context).copyWith(
                           fontSize: GiroSelectTokens.inputFontSize,
                           color: widget.enabled
                               ? GiroSelectTokens.inputColor
@@ -461,8 +454,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
           ),
           Text(
             widget.errorText ?? widget.helperText!,
-            style: GoogleFonts.getFont(
-              GiroSelectTokens.fontFamily,
+            style: giroFont(context).copyWith(
               color: widget.errorText != null
                   ? GiroSelectTokens.borderColorError
                   : !widget.enabled

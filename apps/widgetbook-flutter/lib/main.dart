@@ -135,12 +135,20 @@ class WidgetbookApp extends StatelessWidget {
         MaterialThemeAddon(
           themes: [
             WidgetbookTheme(
-              name: 'Giro Light',
+              name: 'Giro claro',
               data: applyGiroTheme(ThemeData.light()),
             ),
             WidgetbookTheme(
-              name: 'Giro Dark',
+              name: 'Giro escuro',
               data: applyGiroTheme(ThemeData.dark()),
+            ),
+            WidgetbookTheme(
+              name: 'Marca de exemplo claro',
+              data: applyGiroTheme(ThemeData.light(), brand: _exampleBrand),
+            ),
+            WidgetbookTheme(
+              name: 'Marca de exemplo escuro',
+              data: applyGiroTheme(ThemeData.dark(), brand: _exampleBrand),
             ),
           ],
         ),
@@ -161,3 +169,14 @@ class WidgetbookApp extends StatelessWidget {
     );
   }
 }
+
+/// Marca de exemplo (a "Roxo" do Playground de temas do Hub, que passa no contraste): mostra
+/// os componentes seguindo a marca do produto.
+const _exampleBrand = GiroBrand(
+  brandPrimary100: Color(0xFFEDE9FE),
+  brandPrimary300: Color(0xFFA78BFA),
+  brandPrimary500: Color(0xFF7C3AED),
+  brandPrimary600: Color(0xFF6B28D2),
+  brandPrimary700: Color(0xFF4C1D95),
+  brandPrimaryOn: Color(0xFFFFFFFF),
+);

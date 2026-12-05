@@ -108,9 +108,13 @@ O que muda com o tema ou a marca (cor) é lido do tema; o resto é constante. `G
 
 O gerador é `scripts/build-dart.mjs`. Ele recusa o que o Dart não representaria igual ao CSS, como um componente que aponta direto para uma cor core.
 
+A marca do produto no Flutter é um `GiroBrand` (gerado do contrato de marca, abaixo), passado para o tema: `applyGiroTheme(ThemeData.light(), brand: appBrand)`.
+
 ## 🏷️ Marca do produto (whitelabel)
 
 O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente tokens core**: a escala da marca, a família tipográfica e, se precisar, as escalas de feedback. Tokens semânticos, de componente e o tema escuro acompanham sozinhos.
+
+O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contraste e a versão) fica em `src/brand/contract.json`. Dele saem o `build/brand/contract.json`, lido pelo Playground de temas do Hub, e o `GiroBrand` do Flutter.
 
 **Versão do contrato: 3.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. Os arquivos das versões 1 e 2 continuam valendo. Quando a lista de tokens abaixo mudar, a versão sobe.
 
@@ -209,6 +213,7 @@ Use o painel **Marca do produto** na página **Playground de temas** do Hub (`/t
 5. Confira a amostra nos temas claro e escuro e o contraste.
 6. Baixe os arquivos em **Exportar**:
    - `brand.css`: vai para o produto, importado logo depois do Giro. O cabeçalho traz a versão do contrato, a versão do `@giro-ds/tokens` e, se houver, os avisos de contraste. Com fonte do Google Fonts, o próprio arquivo já faz o `@import` dela.
+   - `giro_brand.dart`: a mesma marca no Flutter (um `GiroBrand`), com o mesmo cabeçalho. Passe para o `applyGiroTheme` nos dois temas. Com outra fonte, declare os arquivos dela no `pubspec.yaml` do app.
    - `brand.json`: guarda a configuração. Use **Importar brand.json** para reabrir a marca e ajustar depois.
 
 ```css

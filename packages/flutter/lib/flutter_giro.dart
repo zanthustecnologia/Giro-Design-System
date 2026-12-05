@@ -10,6 +10,7 @@ export 'tokens/tokens.dart';
 
 // Tema do Giro para os widgets do Material.
 export 'theme/giro_theme.dart';
+export 'theme/giro_brand_contrast.dart' show GiroBrandContrastIssue, giroBrandContrastIssues;
 
 // Componentes do Giro.
 export 'components/buttons/giro_button.dart';
