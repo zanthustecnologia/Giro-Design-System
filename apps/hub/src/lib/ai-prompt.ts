@@ -29,7 +29,8 @@ export interface AiFocus {
  * foco; se não conseguir abrir um link, diz isso em vez de supor. No modo texto, vão junto
  * as instruções (`instructions`) e as páginas do foco inteiras (`appendix`), para a IA que
  * não abre links ter as props de cada componente da tarefa. `missing` é o que a tarefa pede e
- * o Giro não tem: a IA é avisada para não inventar e perguntar.
+ * o Giro não tem: a IA é avisada para não inventar e perguntar. `answers` são as respostas diretas
+ * que o console já achou (o token, a prop, a situação no Flutter), para a IA usar as mesmas.
  */
 export function aiPrompt({
   task,
@@ -38,6 +39,7 @@ export function aiPrompt({
   focus = [],
   appendix = [],
   missing = [],
+  answers = [],
 }: {
   task: string;
   mode: AiMode;
@@ -45,6 +47,7 @@ export function aiPrompt({
   focus?: AiFocus[];
   appendix?: string[];
   missing?: string[];
+  answers?: string[];
 }) {
   const goal = task.trim() ? `Tarefa: ${task.trim()}` : 'Aguarde a minha tarefa.';
   const start = focus.length
@@ -53,6 +56,7 @@ export function aiPrompt({
   const gaps = missing.length
     ? [`O Giro não tem: ${missing.join(', ')}. Não crie esses componentes; se a tarefa precisar deles, me diga e proponha uma saída com o que existe no Giro.`]
     : [];
+  const known = answers.length ? ['', 'O Giro já responde:', ...answers.map((line) => `- ${line}`)] : [];
   if (mode === 'link') {
     return [
       'Siga o Giro Design System em tudo o que gerar nesta conversa.',
@@ -60,6 +64,7 @@ export function aiPrompt({
       'Use só os componentes, as props e os tokens que estão lá e nas páginas indicadas. Não invente nenhum.',
       ...gaps,
       `Se não conseguir abrir um link, me diga e peça o arquivo completo (${SITE}${AI_FILES.everything}). Não suponha o conteúdo.`,
+      ...known,
       ...start,
       '',
       goal,
@@ -69,6 +74,7 @@ export function aiPrompt({
     'Siga o Giro Design System em tudo o que gerar nesta conversa, conforme as instruções abaixo.',
     focus.length ? `As páginas de ${focus.map((page) => page.title).join(', ')} vão completas no fim.` : '',
     ...gaps,
+    ...known,
     '',
     goal,
     '',

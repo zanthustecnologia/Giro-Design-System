@@ -14,7 +14,7 @@ import { COMPONENTS as GENERATED } from '../../../../packages/mcp/src/data/compo
 import reactPackage from '../../../../packages/react/package.json';
 import tokensPackage from '../../../../packages/tokens/package.json';
 import { DOCS, HUB } from '../components/links';
-import { CATALOG } from '../data/components';
+import { CATALOG, type CatalogEntry } from '../data/components';
 import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
 import { FOUNDATION_GROUPS, FOUNDATION_PAGES, foundationHref } from '../data/foundations';
 
@@ -83,6 +83,8 @@ export interface AiComponent {
   /** Página do contrato de tokens no Hub, quando o componente tem um. */
   tokensPath?: string;
   storybook?: string;
+  /** Situação no Flutter (catálogo de componentes). */
+  flutter?: CatalogEntry['flutter'];
 }
 
 /** Exports que acompanham um componente e precisam aparecer na página dele. */
@@ -109,6 +111,7 @@ export const AI_COMPONENTS: AiComponent[] = GENERATED.map((component) => {
     types: component.types ?? [],
     tokensPath: contract?.href,
     storybook: storybookId ? `/storybook/?path=/docs/components-${storybookId}--docs` : undefined,
+    flutter: catalog?.flutter,
   };
 }).sort((a, b) => a.name.localeCompare(b.name));
 

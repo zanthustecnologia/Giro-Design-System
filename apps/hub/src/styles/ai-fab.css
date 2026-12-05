@@ -300,6 +300,51 @@ body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock 
   outline-offset: 2px;
 }
 
+/* Respostas diretas: o token, a prop, a situação no Flutter, o que mudou. */
+.aiconsole__answers {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0 12px 8px;
+  list-style: none;
+}
+
+.aiconsole__answers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+  animation: aiconsole-found var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__answers code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-primary);
+}
+
+.aiconsole__answers span {
+  flex: 1 1 12ch;
+}
+
+.aiconsole__answers a {
+  color: var(--color-text-brand);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+}
+
+.aiconsole__answers a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
 /* Abaixo do campo: para quais IAs serve o modo e o tamanho do texto. */
 .aiconsole__meta {
   display: flex;

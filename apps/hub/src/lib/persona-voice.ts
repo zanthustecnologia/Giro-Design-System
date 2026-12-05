@@ -14,6 +14,9 @@ export const listNames = (names: string[]) =>
 /** "1 prop obsoleta", "2 props obsoletas"; zero não diz nada. */
 const plural = (count: number, one: string, many: string) => (count === 0 ? '' : `${count} ${count === 1 ? one : many}`);
 
+/** Uma descrição do código no meio da frase: "Estado de carregamento." → "estado de carregamento". */
+const sentence = (text: string) => (text.charAt(0).toLowerCase() + text.slice(1)).replace(/[.\s]+$/, '');
+
 export const VOICE = {
   /** A apresentação, na primeira vez da sessão. A última frase fica. */
   intro: ['Olá!', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Me diga o que você vai criar.'],
@@ -42,6 +45,23 @@ export const VOICE = {
       ? `Conferi: ${listNames(parts)}. Copie para a IA corrigir.`
       : 'Conferi o código e está tudo no Giro. Se quiser, copie para a IA revisar o resto.';
   },
+  /** Respostas diretas (lib/ai-intent.ts): ela responde antes de preparar o texto. */
+  token: (tokens: { name: string; description: string }[]) =>
+    tokens.length > 1
+      ? `Use ${listNames(tokens.map((token) => token.name))}, pelo papel de cada um.`
+      : `Use ${tokens[0].name}: ${sentence(tokens[0].description)}.`,
+  prop: (component: string, props: { name: string; description: string }[]) =>
+    props.length > 1
+      ? `No ${component}, veja as props ${listNames(props.map((prop) => prop.name))}.`
+      : `No ${component}, use a prop ${props[0].name}: ${sentence(props[0].description)}.`,
+  flutter: (component: string, status: 'giro' | 'theme' | 'material' | 'missing', widget?: string) =>
+    ({
+      giro: `No Flutter, o ${component} é o ${widget}, do Giro.`,
+      theme: `No Flutter, use o ${widget} do Material: o tema do Giro dá o visual.`,
+      material: `O Giro ainda não tem o ${component} no Flutter. Use o ${widget} do Material, sem o visual do Giro.`,
+      missing: `O ${component} ainda não existe no Flutter.`,
+    })[status],
+  changelog: (version: string) => `A versão atual é a ${version}. O que mudou em cada versão está no Changelog.`,
   noGiro: 'Não achei componentes do Giro neste código. Copie e cole na IA para ela refazer com o Giro.',
   working: 'Montando o texto…',
   ready: 'Pronto. Cole na conversa da IA.',
@@ -58,6 +78,7 @@ export const VOICE = {
     instructions: 'As regras que eu passo para a IA usar o Giro. Abra para ler.',
     tokens: 'Todos os tokens do Giro, com os valores. Abra para ler.',
     focus: (title: string) => `Abra para ver o que a IA recebe sobre ${title}.`,
+    answer: 'Isto vem do código do Giro e vai junto no texto copiado, para a IA usar o mesmo.',
     pin: (where: string) => `Fixe o Giro ${where} uma vez, e toda conversa nova já segue o Giro, sem colar nada.`,
   },
   /** O Giro fixado na IA da pessoa ficou para trás (lib/ai-pin.ts). */

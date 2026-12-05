@@ -3,9 +3,9 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import Persona, { type PersonaSignal } from './Persona';
 import Typed from './Typed';
-import { intentEntries, looksLikeCode, readAssistant, readContext, readTask, type AiIndexEntry } from '../../lib/ai-intent';
+import { answerLines, intentEntries, looksLikeCode, readAssistant, readContext, readTask, type AiIndexEntry } from '../../lib/ai-intent';
 import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned } from '../../lib/ai-pin';
-import { AI_FILES, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
+import { AI_FILES, SITE, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
 import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
@@ -253,6 +253,10 @@ export default function AiFab({ versions, page }: AiFabProps) {
     return reading.focus;
   }, [isCode, review, entries, reading]);
   const missing = gaps.map((gap) => gap.label);
+  // As respostas diretas (o token, a prop, a situação no Flutter, o que mudou): ela responde
+  // na hora e as leva no texto copiado. No código colado, nenhuma.
+  const direct = useMemo(() => (isCode ? { tokens: [], props: [], facts: [] } : reading), [isCode, reading]);
+  const answers = useMemo(() => answerLines(direct, SITE), [direct]);
 
   // A tarefa cita a IA: o modo segue a IA e ela diz por quê. Só na troca, para a pessoa
   // poder voltar o modo à mão.
@@ -296,13 +300,13 @@ export default function AiFab({ versions, page }: AiFabProps) {
   // O guia para fixar o Giro: o da IA citada na tarefa ou o da lembrada.
   const pin = assistant ? pinGuideFor(assistant.name) : pinGuide(remembered);
   useEffect(() => {
-    const keys = new Set(focus.map((item) => item.markdown));
+    const keys = new Set([...focus.map((item) => item.markdown), ...answers]);
     if ([...keys].some((key) => !found.current.has(key))) {
       stir(0.6);
       react('found');
     }
     found.current = keys;
-  }, [focus]);
+  }, [focus, answers]);
 
   // No modo Texto, as instruções e as páginas do foco vão inteiras: baixa antes, para o
   // tamanho mostrado ser o do texto copiado.
@@ -344,15 +348,15 @@ export default function AiFab({ versions, page }: AiFabProps) {
   // No código colado, a tarefa é corrigir o que a conferência achou.
   const promptTask = isCode ? reviewTask(task, review?.lines ?? []) : task;
   const buildPrompt = async () => {
-    if (mode === 'link') return aiPrompt({ task: promptTask, mode, focus, missing });
+    if (mode === 'link') return aiPrompt({ task: promptTask, mode, focus, missing, answers });
     const [text, ...pages] = await Promise.all([load(AI_FILES.instructions), ...focus.map((item) => load(item.markdown))]);
-    return aiPrompt({ task: promptTask, mode, focus, missing, instructions: text, appendix: pages });
+    return aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions: text, appendix: pages });
   };
 
   const copyPrompt = () => copy(buildPrompt, VOICE.ready);
   const copyPage = () => page && copy(() => load(page.markdown), VOICE.readyPage(page.title));
 
-  const prompt = aiPrompt({ task: promptTask, mode, focus, missing, instructions, appendix });
+  const prompt = aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions, appendix });
   const current = MODES.find((entry) => entry.value === mode) ?? MODES[0];
   const size = mode === 'text' && !instructions ? '…' : tokensOf(prompt);
   // O trabalho manda; depois "encontrou", a fala dela, a escuta, a busca e a atenção.
@@ -380,6 +384,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
     tokens: VOICE.explain.tokens,
     pin: VOICE.explain.pin(pin?.where ?? 'na sua IA'),
     ...Object.fromEntries(focus.map((item) => [`focus:${item.title}`, VOICE.explain.focus(item.title)])),
+    answer: VOICE.explain.answer,
   };
 
   // Numa diretriz, o pedido final da apresentação diz onde a pessoa está.
@@ -390,11 +395,23 @@ export default function AiFab({ versions, page }: AiFabProps) {
     const total = Object.values(review.counts).reduce((sum, count) => sum + count, 0);
     return review.components.length || total ? VOICE.reviewed(review.counts) : VOICE.noGiro;
   };
+  // A resposta direta vem primeiro: a situação no Flutter, o token, a prop, o que mudou.
+  const flutter = direct.facts.find((fact) => fact.kind === 'flutter');
+  const replied = flutter?.kind === 'flutter'
+    ? VOICE.flutter(flutter.component, flutter.status, flutter.widget)
+    : direct.tokens.length
+      ? VOICE.token(direct.tokens)
+      : direct.props.length
+        ? VOICE.prop(direct.props[0].component, direct.props)
+        : direct.facts.length
+          ? VOICE.changelog(versions.react)
+          : '';
   const answer = isCode
     ? reviewed()
     : [
         missing.length ? VOICE.missing(missing) : '',
-        focus.length ? VOICE.found(focus.map((item) => item.title)) : missing.length ? '' : VOICE.whole,
+        replied,
+        focus.length && !replied ? VOICE.found(focus.map((item) => item.title)) : missing.length || replied ? '' : VOICE.whole,
       ]
         .filter(Boolean)
         .join(' ');
@@ -501,6 +518,35 @@ export default function AiFab({ versions, page }: AiFabProps) {
                     }
                   }}
                 />
+                {answers.length > 0 && (
+                  <ul className="aiconsole__answers" aria-label="Respostas do Giro" {...explains('answer')}>
+                    {direct.tokens.map((token) => (
+                      <li key={token.name}>
+                        <code>{token.name}</code>
+                        <span>{token.description}</span>
+                        {token.page && <a href={token.page.markdown.replace(/.md$/, '')}>{token.page.title}</a>}
+                      </li>
+                    ))}
+                    {direct.props.map((prop) => (
+                      <li key={`${prop.component}.${prop.name}`}>
+                        <code>{prop.name}</code>
+                        <span>
+                          {prop.component}: {prop.description}
+                        </span>
+                      </li>
+                    ))}
+                    {direct.facts.map((fact) => (
+                      <li key={fact.id}>
+                        <span>
+                          {fact.kind === 'flutter'
+                            ? VOICE.flutter(fact.component, fact.status, fact.widget)
+                            : `@giro-ds/react ${versions.react} · @giro-ds/tokens ${versions.tokens}`}
+                        </span>
+                        <a href={fact.href}>{fact.kind === 'flutter' ? 'Catálogo' : 'Changelog'}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {focus.length > 0 && (
                   <ul className="aiconsole__focus" aria-label="Foco da tarefa">
                     {focus.map((item) => (

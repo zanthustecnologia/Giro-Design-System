@@ -37,11 +37,14 @@ const asSet = (expectation: Expectation = {}) =>
 
 /** O que ela responde hoje: a leitura do console. */
 function answer(question: Question): Expectation {
-  const { focus, gaps } = readTask(question.q, entries);
+  const { focus, gaps, tokens, props, facts } = readTask(question.q, entries);
   return {
     components: focus.filter((item) => kindOf.get(item.markdown) === 'component').map((item) => item.title),
     pages: focus.filter((item) => kindOf.get(item.markdown) === 'page').map((item) => item.title),
     gaps: gaps.map((gap) => gap.label),
+    tokens: tokens.map((token) => token.name),
+    props: props.map((prop) => `${prop.component}.${prop.name}`),
+    answers: facts.map((fact) => fact.id),
   };
 }
 
