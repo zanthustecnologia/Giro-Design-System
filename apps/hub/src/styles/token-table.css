@@ -56,7 +56,7 @@
   color: var(--color-text-secondary);
 }
 
-/* Copiar: aparece no hover da linha ou no foco; sempre visível em telas de toque. */
+/* Copiar: aparece no hover da linha ou no foco; sempre visível em dispositivos de toque. */
 .tcopy {
   display: inline-grid;
   flex-shrink: 0;

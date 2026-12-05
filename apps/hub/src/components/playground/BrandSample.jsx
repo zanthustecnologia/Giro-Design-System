@@ -23,7 +23,7 @@ const SCHEMES = [
   ['dark', 'Escuro'],
 ];
 
-/** Uma tela pequena com o que a marca pinta: título, campo, seleção, chip e botões. */
+/** Um exemplo pequeno com o que a marca pinta: título, campo, seleção, chip e botões. */
 function Sample({ scheme, label }) {
   return (
     <figure className="pg-scheme" data-scheme={scheme}>

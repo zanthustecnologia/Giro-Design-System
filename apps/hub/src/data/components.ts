@@ -58,7 +58,7 @@ export const CATALOG: CatalogEntry[] = [
   { name: 'ToggleButton', summary: 'Botão que alterna entre ligado e desligado, sozinho ou em grupo.', storybook: 'ToggleButton', flutter: { status: 'material', widget: 'SegmentedButton' } },
   { name: 'Tooltip', summary: 'Texto de apoio que aparece ao passar o mouse ou focar um elemento.', storybook: 'Tooltip', flutter: { status: 'material', widget: 'Tooltip', widgetbook: `${WB}/data-display/tooltips/basic` } },
   { name: 'VerificationCode', summary: 'Campo para códigos de uso único, com uma casa por caractere.', storybook: 'VerificationCode', flutter: { status: 'missing' } },
-  { name: 'VirtualKeyboard', summary: 'Teclado na tela para totens, terminais e caixas.', storybook: 'VirtualKeyboard', flutter: { status: 'missing' } },
+  { name: 'VirtualKeyboard', summary: 'Teclado virtual para totens, terminais e caixas.', storybook: 'VirtualKeyboard', flutter: { status: 'missing' } },
 ];
 
 /** Widgets do Material que só existem no Flutter e ainda não têm versão do Giro. */

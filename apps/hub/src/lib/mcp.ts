@@ -52,7 +52,7 @@ const GROUPS: { title: string; tools: Record<string, string> }[] = [
   {
     title: 'Gerar',
     tools: {
-      'generate-giro-component': 'Gera o JSX/TSX de uma tela a partir de uma descrição.',
+      'generate-giro-component': 'Gera o JSX/TSX de uma interface a partir de uma descrição.',
       'get-giro-system-prompt': 'Um prompt de sistema que apresenta o Giro a qualquer assistente.',
     },
   },

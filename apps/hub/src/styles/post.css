@@ -1,5 +1,5 @@
 /*
- * Página do artigo: coluna de leitura de 720px e índice lateral em telas largas.
+ * Página do artigo: coluna de leitura de 720px e índice lateral em janelas largas.
  */
 .section {
   padding: calc(70px + 16px + 48px) 0 var(--space-container-2xl);
@@ -383,7 +383,7 @@ a.post-header__author:hover {
   outline-offset: 2px;
 }
 
-/* Telas de toque não têm hover: o botão fica sempre visível. */
+/* Dispositivos de toque não têm hover: o botão fica sempre visível. */
 @media (hover: none) {
   .code-block__copy {
     opacity: 1;

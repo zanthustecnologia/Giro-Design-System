@@ -19,7 +19,7 @@ export interface Principle {
   description: string;
   /** Como o princípio aparece no Giro, com o link para a página que mostra. */
   practice: PrinciplePractice[];
-  /** Pergunta para revisar uma proposta de componente, token ou tela. */
+  /** Pergunta para revisar uma proposta de componente, token ou fluxo. */
   question: string;
 }
 
@@ -29,7 +29,7 @@ export const PRINCIPLES_STATEMENT =
   'Feito para movimentar negócios, cada procura, cada escolha, cada retorno faz parte desse movimento.';
 
 export const PRINCIPLES_USAGE =
-  'Cada princípio vira compromissos que você confere no próprio Hub. Na dúvida sobre um componente, um token ou uma tela, faça a pergunta de cada princípio.';
+  'Cada princípio vira compromissos que você confere no próprio Hub. Na dúvida sobre um componente, um token ou um fluxo, faça a pergunta de cada princípio.';
 
 export const PRINCIPLES: Principle[] = [
   {
@@ -73,7 +73,7 @@ export const PRINCIPLES: Principle[] = [
         href: '/componentes#nomes',
       },
       {
-        text: 'O produto usa token semântico, nunca valor fixo. A mesma tela funciona no claro, no escuro e com a marca de cada produto.',
+        text: 'O produto usa token semântico, nunca valor fixo. A mesma interface funciona no claro, no escuro e com a marca de cada produto.',
         label: 'Cores',
         href: '/fundamentos/cores',
       },

@@ -654,7 +654,7 @@
   }
 
 
-  /* minmax(0, …): com o texto ampliado, uma palavra longa não alarga o card além da tela. */
+  /* minmax(0, …): com o texto ampliado, uma palavra longa não alarga o card além da janela. */
   .bento {
     grid-template-columns: minmax(0, 1fr);
   }
