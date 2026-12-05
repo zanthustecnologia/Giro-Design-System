@@ -108,9 +108,22 @@
 /* Conteúdo do Popover: a lista de páginas do grupo. */
 .navmenu {
   --popover-background: var(--color-surface-default);
+  /* Acima do dock do canto (Usar com IA), como o header. O Radix leva o valor ao invólucro. */
+  z-index: 100;
   min-width: 280px;
   padding: var(--space-inset-xs);
   border: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/*
+ * Numa janela baixa, a lista rola por dentro em vez de passar da borda. A altura livre vem do
+ * Radix; sai o padding do menu e uma folga embaixo. A rolagem fica na lista, não no .navmenu,
+ * para não cortar a ponte do mouse (abaixo).
+ */
+.navmenu > nav > * {
+  max-height: calc(var(--radix-popover-content-available-height, 100dvh) - 2 * var(--space-inset-xs) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /*
