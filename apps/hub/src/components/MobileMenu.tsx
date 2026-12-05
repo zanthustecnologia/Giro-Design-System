@@ -1,7 +1,7 @@
 import { Button, Drawer } from '@giro-ds/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { FEEDBACK_URL, NAV_LINKS } from './nav';
+import { FEEDBACK_URL, NAV_GITHUB, NAV_MENU, currentOf, type NavLink } from './nav';
 
 const MenuIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -9,9 +9,28 @@ const MenuIcon = () => (
   </svg>
 );
 
-/** Menu do celular (abaixo de 640px): os links do header num Drawer do Giro. */
+/**
+ * Menu do celular e de telas médias: os mesmos grupos do topo num Drawer do Giro, cada
+ * um com o nome em cima e os links embaixo.
+ */
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const [pathname, setPathname] = useState('');
+
+  useEffect(() => setPathname(window.location.pathname), []);
+
+  const item = (link: NavLink) => (
+    <a
+      key={link.href}
+      href={link.href}
+      aria-current={pathname && currentOf(link.href, pathname) === 'page' ? 'page' : undefined}
+      {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      onClick={() => setOpen(false)}
+    >
+      <span>{link.label}</span>
+      {link.external && <span className="sr-only">(abre em nova aba)</span>}
+    </a>
+  );
 
   return (
     <>
@@ -27,18 +46,20 @@ export default function MobileMenu() {
           </Button>
         }
       >
-        <nav className="mobile-menu" aria-label="Links principais">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              onClick={() => setOpen(false)}
-            >
-              <span>{link.label}</span>
-              {link.external && <span className="sr-only">(abre em nova aba)</span>}
-            </a>
-          ))}
+        <nav className="mobile-menu" aria-label="Menu principal">
+          {NAV_MENU.map((group) =>
+            group.items ? (
+              <section key={group.label} className="mobile-menu__group" aria-label={group.label}>
+                <h2 className="mobile-menu__heading">{group.label}</h2>
+                {group.items.map(item)}
+              </section>
+            ) : (
+              <div key={group.label} className="mobile-menu__group">
+                {item({ label: group.label, href: group.href ?? '/' })}
+              </div>
+            ),
+          )}
+          <div className="mobile-menu__group">{item(NAV_GITHUB)}</div>
         </nav>
       </Drawer>
     </>

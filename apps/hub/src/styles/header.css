@@ -33,6 +33,7 @@
 
 .header__logo {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   color: var(--color-text-primary);
   text-decoration: none;
@@ -43,11 +44,137 @@
   height: 28px;
 }
 
-/* Links: Button terciário (variant="text") do Giro; o botão já traz o próprio respiro. */
+/*
+ * Seções, à direita: Button terciário (variant="text") do Giro, em cinza para não competir
+ * com o Feedback. O grupo da página atual fica com o texto principal e sublinhado de 2px.
+ * Cada grupo abre num Popover do Giro (HeaderNav.tsx); o Blog é link direto.
+ */
 .header__nav {
   display: flex;
   align-items: center;
-  gap: var(--space-gap-md);
+  gap: var(--space-gap-xs);
+  margin-left: auto;
+}
+
+/* Linha vertical de 1px entre as seções e as ferramentas. */
+.header__nav::after {
+  content: '';
+  width: var(--border-width-default);
+  height: 20px;
+  margin: 0 var(--space-gap-sm);
+  background: var(--color-border-default);
+}
+
+.header .header__section {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.header .header__section:hover,
+.header .header__section[data-state='open'] {
+  color: var(--color-text-primary);
+}
+
+/*
+ * Grupo aberto: o Button do Giro desenha o contorno de foco quando o Popover abre; no menu
+ * ele pesa, então aqui o aberto é só o texto principal e a seta virada. O foco pelo teclado
+ * (:focus-visible) continua com o contorno.
+ */
+.header .header__section[data-state='open']:not(:focus-visible) {
+  outline: none;
+}
+
+.header .header__section svg {
+  transition: transform 0.2s ease;
+}
+
+.header .header__section[data-state='open'] svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .header__section svg {
+    transition: none;
+  }
+}
+
+.header .header__section[data-current] {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Conteúdo do Popover: a lista de páginas do grupo. */
+.navmenu {
+  --popover-background: var(--color-surface-default);
+  min-width: 280px;
+  padding: var(--space-inset-xs);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/*
+ * Ponte invisível sobre o vão entre o item do topo e o Popover: a lista sobe até o item
+ * (margem negativa) e devolve o espaço (padding). O mouse atravessa sem o menu fechar.
+ */
+.navmenu > nav {
+  margin-top: calc(-1 * (10px + var(--space-inset-xs)));
+  padding-top: calc(10px + var(--space-inset-xs));
+}
+
+.navmenu__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navmenu__list--columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Com descrições, cada coluna tem a largura de um menu de uma coluna. */
+  width: 580px;
+}
+
+.navmenu__link {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-inset-sm);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.navmenu__link:hover {
+  background: var(--color-surface-subtle);
+}
+
+.navmenu__link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: -2px;
+}
+
+.navmenu__label {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+}
+
+.navmenu__text {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.navmenu__link[aria-current] .navmenu__label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* GitHub (ícone) e o Feedback. */
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
 }
 
 .header__actions {
@@ -56,25 +183,76 @@
   gap: var(--space-gap-xs);
 }
 
-/* Menu do celular: só aparece abaixo de 640px. */
+/* Menu do celular e de telas médias: só aparece até 1100px. */
 .header__mobile {
   display: none;
 }
 
+/* Os mesmos grupos do topo, cada um com o nome em cima. */
 .mobile-menu {
   display: flex;
   flex-direction: column;
-  gap: var(--space-stack-xs);
+}
+
+.mobile-menu__group {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-stack-sm) 0;
+}
+
+.mobile-menu__group + .mobile-menu__group {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.mobile-menu__heading {
+  margin: 0 0 var(--space-stack-xs);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-secondary);
 }
 
 .mobile-menu a:not([class*='button']) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-inset-sm) 0;
-  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  padding: var(--space-inset-xs) 0;
   font-size: var(--font-size-body-md);
   color: var(--color-text-primary);
+}
+
+.mobile-menu a[aria-current] {
+  font-weight: var(--font-weight-label-strong);
+}
+
+/*
+ * Texto maior (botão Aa): o topo tem largura máxima, então em 125% e 150% o menu não
+ * cabe em nenhuma tela e fica sempre no Drawer.
+ */
+html[data-text-size] .header__nav {
+  display: none;
+}
+
+html[data-text-size] .header__mobile {
+  display: flex;
+}
+
+html[data-text-size] .header__actions {
+  margin-left: auto;
+}
+
+/* Telas médias: as seções não cabem no topo; vão para o menu. */
+@media (max-width: 1100px) {
+  .header__nav {
+    display: none;
+  }
+
+  .header__mobile {
+    display: flex;
+  }
+
+  .header__actions {
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 640px) {
@@ -88,11 +266,7 @@
     padding: 0 var(--space-inset-md);
   }
 
-  .header__nav {
+  .header__tools {
     display: none;
-  }
-
-  .header__mobile {
-    display: flex;
   }
 }

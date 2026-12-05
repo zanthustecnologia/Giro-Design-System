@@ -12,7 +12,9 @@ import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu';
 import TextSizeToggle from '../components/TextSizeToggle';
 import ThemeToggle from '../components/ThemeToggle';
-import { FEEDBACK_URL, NAV_LINKS } from '../components/nav';
+import HeaderNav from '../components/HeaderNav';
+import HeaderTools from '../components/HeaderTools';
+import { FEEDBACK_URL } from '../components/nav';
 
 interface Props {
   title?: string;
@@ -90,16 +92,13 @@ const logo = logoSvg
         <div class="header__inner">
           <a href="/" class="header__logo" set:html={logo}></a>
 
+          <HeaderNav client:load pathname={Astro.url.pathname} />
+
           <div class="header__actions">
-            <nav class="header__nav" aria-label="Links principais">
-              {NAV_LINKS.map((link) => (
-                <Button href={link.href} external={link.external} variant="text" size="sm">
-                  {link.label}
-                  {link.external && <span class="sr-only"> (abre em nova aba)</span>}
-                </Button>
-              ))}
+            <div class="header__tools">
+              <HeaderTools />
               <Button href={FEEDBACK_URL} external variant="filled" size="sm">Feedback</Button>
-            </nav>
+            </div>
             <TextSizeToggle client:only="react" />
             <ThemeToggle client:only="react" />
             <div class="header__mobile">
