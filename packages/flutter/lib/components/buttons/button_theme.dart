@@ -103,5 +103,7 @@ ButtonStyle _base(
     maximumSize: const WidgetStatePropertyAll(Size(double.infinity, GiroButtonSpec.lgHeight)),
     padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: padding)),
     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    // A altura é a do token: no web e no desktop a densidade compacta do Material tiraria 8 px.
+    visualDensity: VisualDensity.standard,
   );
 }

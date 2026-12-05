@@ -106,6 +106,15 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 - **Valor solto:** `test/no_loose_values_test.dart` acusa cor literal, cor do Material e número no código escrito à mão. Exceções, com o motivo: a largura em que o diálogo fica compacto e a altura máxima dele (media query e `vh` no CSS) e a constante da fórmula de contraste.
 - **Testes dos temas:** `test/component_themes_test.dart` confere as cores dos Specs no claro, no escuro e com outra marca, desenha cada componente nos três temas, e confere que os componentes do Giro saem com o Giro sem o tema. Ele achou um erro antigo: com rótulo longo ou texto grande, os botões do GiroDialog estouravam a largura. Agora eles se empilham (`OverflowBar`).
 - **Diferenças do Flutter, registradas:** o foco do botão é uma borda por fora, sem o afastamento do CSS; o do switch é o halo do Material.
+- **Revisão visual de todos os casos do Widgetbook** (claro, escuro, marca de exemplo e os overlays): achou e corrigiu
+  - a tipografia: cada papel do Material recebia o passo do Giro de mesmo nome, um passo maior (o cabeçalho do seletor de data saía com 40 px em negrito e quebrava). Agora cada papel recebe o passo de tamanho mais próximo (tabela em `lib/theme/README.md`), com teste;
+  - a Figtree nos campos: o `giroFont` copiava a família já prefixada (`packages/flutter_giro/Figtree`), o `Text` somava o pacote de novo e a fonte caía no Roboto. Teste novo confere a família no texto desenhado;
+  - a altura dos botões no web e no desktop: a densidade compacta tirava 8 px (36 em vez de 44). O estilo fixa a densidade padrão, com teste;
+  - cores que o `copyWith` não tira do esquema (`canvasColor`, `cardColor`, `dividerColor`): o BottomNavigationBar saía rosado, com o fundo do Material;
+  - o `ElevatedButton` (sem variante no Giro) agora usa o estilo do secundário; a terciária, que o Material usa no AM/PM do seletor de hora, é a marca (saía na secundária, verde);
+  - seletores de data e hora com tema próprio, do `GiroCalendarSpec` e do `GiroDialogSpec` (`lib/components/date_picker/`);
+  - no Widgetbook, o SnackBar saía no rodapé da ferramenta, com o tema dela: o caso de uso tem o próprio `ScaffoldMessenger`.
+- **Ainda com o visual do Material** (próximo passo, a partir do `GiroMenuSpec`): `MenuAnchor`, `PopupMenuButton` e `DropdownButton`, que funcionam e seguem as cores do tema, mas sem a borda e o raio do menu do Giro.
 
 ### 5. Uma peça para todos os campos
 

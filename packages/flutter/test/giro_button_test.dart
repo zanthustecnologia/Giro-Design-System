@@ -24,4 +24,32 @@ void main() {
 
     semantics.dispose();
   });
+
+  _heights();
+}
+
+void _heights() {
+  testWidgets(
+    'GiroButton tem a altura do token, com e sem texto, também no web e no desktop',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: applyGiroTheme(ThemeData.light()),
+          home: Scaffold(
+            body: Column(children: [
+              GiroButton(text: 'Salvar', onPressed: () {}),
+              GiroButton(text: 'Adicionar', icon: const Icon(Icons.add), iconOnly: true, onPressed: () {}),
+              GiroButton(text: 'Salvar', size: GiroSize.sm, onPressed: () {}),
+            ]),
+          ),
+        ),
+      );
+
+      final sizes = tester.widgetList(find.byType(FilledButton)).map((b) => tester.getSize(find.byWidget(b))).toList();
+      expect(sizes[0].height, GiroButtonSpec.lgHeight);
+      expect(sizes[1], const Size.square(GiroButtonSpec.lgIconSize));
+      expect(sizes[2].height, GiroButtonSpec.smHeight);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.windows),
+  );
 }

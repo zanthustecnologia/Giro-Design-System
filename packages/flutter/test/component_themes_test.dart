@@ -57,6 +57,20 @@ void main() {
         expect(theme.dialogTheme.backgroundColor, GiroDialogSpec(colors).background);
       });
 
+      test('seletores de data e hora: o calendário do Giro na caixa do diálogo', () {
+        final calendar = GiroCalendarSpec(colors);
+
+        expect(theme.datePickerTheme.backgroundColor, calendar.background);
+        expect(theme.datePickerTheme.dayBackgroundColor!.resolve({WidgetState.selected}), calendar.selectedBackground);
+        expect(theme.datePickerTheme.todayForegroundColor!.resolve({}), calendar.todayColor);
+        expect(theme.datePickerTheme.rangeSelectionBackgroundColor, calendar.rangeBackground);
+        expect(theme.datePickerTheme.headerHeadlineStyle!.fontSize, GiroDialogSpec.titleFontSize);
+        expect(theme.timePickerTheme.backgroundColor, calendar.background);
+        expect(theme.timePickerTheme.dialHandColor, calendar.selectedBackground);
+        // O Material pinta o AM/PM escolhido com a terciária, que o Giro não tem: vai a marca.
+        expect(theme.colorScheme.tertiaryContainer, colors.surfaceBrandSubtle);
+      });
+
       testWidgets('os componentes do Giro e do Material desenham sem erro', (tester) async {
         tester.view.physicalSize = const Size(1200, 2400);
         addTearDown(tester.view.reset);
