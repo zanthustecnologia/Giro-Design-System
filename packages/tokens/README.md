@@ -94,9 +94,9 @@ const styles = {
 
 ## 🏷️ Marca do produto (whitelabel)
 
-O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente os tokens core de marca** (cores e família tipográfica); tokens semânticos, de componente e o tema escuro acompanham sozinhos.
+O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente tokens core**: a escala da marca, a família tipográfica e, se precisar, as escalas de feedback. Tokens semânticos, de componente e o tema escuro acompanham sozinhos.
 
-**Versão do contrato: 2** (cores e família tipográfica). A versão 2 incluiu o tom `600`, usado no hover. Quando a lista de tokens abaixo mudar, a versão sobe e os arquivos de marca precisam ser gerados de novo.
+**Versão do contrato: 3.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. Os arquivos das versões 1 e 2 continuam valendo. Quando a lista de tokens abaixo mudar, a versão sobe.
 
 ```css
 @import '@giro-ds/tokens/build/css/giro-tokens.css';
@@ -131,24 +131,67 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
 | `on` | Texto e ícone sobre a cor (botão, chip, switch) |
 | `--font-family-primary` | Família tipográfica de todos os componentes (opcional; padrão Figtree) |
 
+### Cores de feedback (opcional)
+
+Quando a marca é verde ou vermelha, a mensagem de sucesso ou de alerta pode parecer uma ação da marca. Nesse caso, o produto troca também a escala de feedback. Sobrescreva a escala inteira; o que ficar de fora continua com o valor do Giro.
+
+| Token | Papel |
+| --- | --- |
+| `--color-feedback-success-100` | Fundo suave de sucesso (callout, chip) |
+| `--color-feedback-success-300` | Texto, ícone e borda de sucesso no tema escuro |
+| `--color-feedback-success-500` | Fundo de destaque de sucesso; borda no tema claro |
+| `--color-feedback-success-700` | Tom escuro |
+| `--color-feedback-success-800` | Texto e ícone de sucesso no tema claro |
+| `--color-feedback-success-900` | Fundo suave de sucesso no tema escuro |
+| `--color-feedback-alert-100` | Fundo suave de alerta (callout, chip) |
+| `--color-feedback-alert-300` | Texto, ícone, borda e ação de alerta no tema escuro |
+| `--color-feedback-alert-500` | Ação de alerta e borda no tema claro |
+| `--color-feedback-alert-700` | Texto e ícone de alerta no tema claro; fundo de destaque (badge) e fundo suave no escuro |
+
+O texto sobre essas cores é fixo e fica fora do contrato: escuro sobre o `success-500` e branco sobre o `alert-700`. A cor escolhida precisa de 4,5:1 com eles.
+
+### Tema escuro com cores próprias (opcional)
+
+Por padrão, os mesmos valores valem nos dois temas: o tema escuro só troca qual tom cada papel usa. Quando isso não basta (uma marca preta, por exemplo, some no fundo escuro), o produto acrescenta um segundo bloco, só com o que muda no escuro:
+
+```css
+:root {
+  --color-brand-primary-500: #111119;
+  /* … os outros tons da marca */
+}
+
+[data-theme="dark"] {
+  --color-brand-primary-300: #E4E4EA;
+  --color-brand-primary-500: #E8E8EE;
+  --color-brand-primary-600: #D4D4DA;
+  --color-brand-primary-700: #A2A2A6;
+  --color-brand-primary-on: #111119;
+}
+```
+
+O bloco do escuro aceita os mesmos tokens do contrato (marca e feedback) e vem sempre depois do `:root`.
+
 ### Regras
 
-- Sobrescreva em `:root`. Os tokens semânticos e de componente são resolvidos em `:root`; sobrescrever em `body` ou num wrapper não tem efeito.
-- Sobrescreva só a lista acima. Não sobrescreva tokens semânticos (`--color-interactive-*`, `--color-text-brand` etc.) nem de componente: eles deixariam de seguir o tema escuro.
+- Sobrescreva em `:root` (e, se precisar, em `[data-theme="dark"]`, no mesmo elemento `<html>`). Os tokens semânticos e de componente são resolvidos ali; sobrescrever em `body` ou num wrapper não tem efeito.
+- Sobrescreva só os tokens deste contrato. Não sobrescreva tokens semânticos (`--color-interactive-*`, `--color-text-brand` etc.) nem de componente: eles deixariam de seguir o tema escuro.
 - Os 5 tons precisam respeitar a ordem de claridade: `100` mais claro → `700` mais escuro.
 - `on` precisa de contraste mínimo de 4,5:1 sobre `500`, `600` e `700`, os fundos em que ele aparece. Para marcas claras, use um `on` escuro.
 - O `300` precisa de 4,5:1 sobre o fundo do tema escuro, porque vira texto de marca.
+- O texto principal precisa de 4,5:1 sobre os fundos suaves: o `100` no claro e o `700` no escuro (na marca e no alerta) ou o `900` (no sucesso).
 - Os nomes legados de cor (`--color-brand-primary-default` etc.) não fazem parte do contrato.
 - A fonte precisa ter os pesos 400, 500 e 700, e o produto é responsável por carregá-la (Google Fonts ou `@font-face` próprio).
 
 ### Gerar o arquivo da marca
 
-Use a página **Temas e marca** do Hub (`/temas`; no repositório, `pnpm hub`), botão **Marca**:
+Use o painel **Marca do produto** na página **Playground de temas** do Hub (`/temas`; no repositório, `pnpm hub`):
 
-1. Informe a cor principal (`500`) de cada escala e clique em **Gerar a partir do 500**; ajuste os tons se precisar. Um `brand.json` do contrato 1 ganha o `600` gerado a partir do `500` ao ser importado.
-2. Se quiser, escolha a família tipográfica (lista do Google Fonts ou nome livre; desmarque o Google Fonts se o produto hospeda a fonte).
-3. Confira os componentes nos temas claro e escuro e o painel de contraste.
-4. Baixe os arquivos:
+1. Escolha uma cor pronta para cada escala ou informe a cor principal (`500`); o Giro gera os outros tons. Em **Ajustar tons**, troque um tom à mão. Um `brand.json` do contrato 1 ganha o `600` gerado a partir do `500` ao ser importado.
+2. Se a marca colidir com sucesso ou alerta, troque em **Cores de feedback**.
+3. Se o tema escuro precisar de outros valores, ative **Escuro com cores próprias** e ajuste a aba **Escuro**.
+4. Se quiser, escolha a família tipográfica (lista do Google Fonts ou nome livre; desmarque o Google Fonts se o produto hospeda a fonte).
+5. Confira a amostra nos temas claro e escuro e o contraste.
+6. Baixe os arquivos em **Exportar**:
    - `brand.css`: vai para o produto, importado logo depois do Giro. O cabeçalho traz a versão do contrato, a versão do `@giro-ds/tokens` e, se houver, os avisos de contraste. Com fonte do Google Fonts, o próprio arquivo já faz o `@import` dela.
    - `brand.json`: guarda a configuração. Use **Importar brand.json** para reabrir a marca e ajustar depois.
 
