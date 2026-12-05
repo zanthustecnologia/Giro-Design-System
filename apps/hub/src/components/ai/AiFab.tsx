@@ -141,6 +141,23 @@ export default function AiFab({ versions, page }: AiFabProps) {
   };
 
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
+  // Qualquer botão com data-ai-open abre o console; com data-ai-task, já com a tarefa escrita
+  // (os exemplos das páginas de Giro e IA).
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const opener = (event.target as Element | null)?.closest?.<HTMLElement>('[data-ai-open]');
+      if (!opener) return;
+      event.preventDefault();
+      const example = opener.dataset.aiTask;
+      if (example !== undefined) {
+        setTask(example);
+        setIntro(INTRO.length - 1);
+      }
+      setPhase('open');
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
   useEffect(() => {
     try {
       setRemembered(localStorage.getItem(PIN_STORAGE.assistant));
@@ -189,7 +206,9 @@ export default function AiFab({ versions, page }: AiFabProps) {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && close();
     const onPointer = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (!panel.current?.contains(target) && !fab.current?.contains(target)) close();
+      // Um botão que abre o console (data-ai-open) troca a tarefa: não fecha.
+      const opener = (target as Element).closest?.('[data-ai-open]');
+      if (!panel.current?.contains(target) && !fab.current?.contains(target) && !opener) close();
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);

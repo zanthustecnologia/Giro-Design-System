@@ -1,9 +1,9 @@
 ---
 import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
-import Breadcrumb from '../../components/Breadcrumb.astro';
 import PersonaLab from '../../components/ai/PersonaLab';
 import DoDont from '../../components/foundations/DoDont.astro';
-import Layout from '../../layouts/Layout.astro';
+import { AI_HUB_SECTION } from '../../data/ai-hub';
+import SectionLayout from '../../layouts/SectionLayout.astro';
 import { ASSISTANTS, GAPS } from '../../lib/ai-intent';
 import {
   PERSONA_CALM,
@@ -20,8 +20,6 @@ import {
   type PersonaState,
 } from '../../lib/persona';
 import { VOICE } from '../../lib/persona-voice';
-import '../../styles/page.css';
-import '../../styles/foundations.css';
 import '../../styles/a11y.css';
 import '../../styles/guidance.css';
 import '../../styles/patterns.css';
@@ -243,20 +241,13 @@ const ACCESSIBILITY = [
 ];
 ---
 
-<Layout
-  title="Personalidade do Giro para IA — Giro Design System"
-  description="A marca, os estados, o movimento, a voz e o que a personalidade do Giro para IA sabe."
+<SectionLayout
+  section={AI_HUB_SECTION}
+  slug="personalidade"
+  title="A personalidade do Giro para IA"
+  intro="Ela prepara o Giro para a IA que a pessoa usa: lê a tarefa, encontra os componentes e as diretrizes que se aplicam e monta o texto para colar na conversa. É uma marca simples e um vocabulário de estados com nome, todos a mesma geometria em outra pose. Por isso ela é reconhecida, desenhada e replicada igual em qualquer lugar."
 >
-  <main class="doc pdoc">
-    <header class="doc-intro">
-      <Breadcrumb parents={[{ label: 'Giro e IA', href: '/ia' }]} current="Personalidade" />
-      <h1 class="doc-title">A personalidade do Giro para IA</h1>
-      <p class="doc-text">
-        Ela prepara o Giro para a IA que a pessoa usa: lê a tarefa, encontra os componentes e as diretrizes que se aplicam e
-        monta o texto para colar na conversa. É uma marca simples e um vocabulário de estados com nome, todos a mesma geometria
-        em outra pose. Por isso ela é reconhecida, desenhada e replicada igual em qualquer lugar.
-      </p>
-    </header>
+  <div class="pdoc">
 
     <section class="fsection" aria-labelledby="ao-vivo">
       <h2 class="fsection__title" id="ao-vivo">Ao vivo</h2>
@@ -567,8 +558,8 @@ const ACCESSIBILITY = [
         </tbody>
       </table>
     </section>
-  </main>
-</Layout>
+  </div>
+</SectionLayout>
 
 <script>
   import { personaSvg, type PersonaState } from '../../lib/persona';

@@ -63,6 +63,25 @@ export const VOICE = {
   /** O Giro fixado na IA da pessoa ficou para trás (lib/ai-pin.ts). */
   stale: (where: string, from: string, to: string) =>
     `O Giro mudou desde que você o fixou ${where} (${from} → ${to}). Troque o arquivo no projeto da IA.`,
+  /** Na visão geral de Giro e IA: ela recebe a pessoa e apresenta os caminhos. A última frase fica. */
+  hub: [
+    'Olá! Eu sou a personalidade do Giro para IA.',
+    'Eu levo o Giro para a sua IA, e ela cria só com o que existe nele.',
+    'Escolha um caminho e eu conto como ele funciona.',
+  ],
+  /** Cada caminho, quando a pessoa passa por ele (data/ai-hub.ts, grupo "Leve o Giro para a IA"). */
+  paths: {
+    'usar-com-ia': 'Para qualquer chat, sem instalar nada. Você escreve a tarefa, eu encontro o que se aplica e você cola na IA.',
+    fixar: 'Para quem usa sempre a mesma IA. Fixe o Giro uma vez, e toda conversa nova já segue o Giro.',
+    mcp: 'Para o editor de código. A IA consulta o Giro sozinha e confere o que escreveu.',
+  } as Record<string, string>,
+  /** Na página Usar com IA: ela se apresenta e convida a experimentar. A última frase fica. */
+  usePage: [
+    'Eu fico no canto de todas as páginas, no botão Usar com IA.',
+    'Escolha um exemplo e eu abro o console com ele.',
+  ],
+  /** O botão que abre o console com uma tarefa de exemplo. */
+  tryTask: (task: string) => `Abro o console com "${task}" para você ver o que eu encontro.`,
 };
 
 /** Tempo de leitura depois de digitar uma frase da apresentação, antes da próxima. */

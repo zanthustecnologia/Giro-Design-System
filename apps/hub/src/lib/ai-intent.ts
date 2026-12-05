@@ -62,7 +62,7 @@ const ALSO_KNOWN_AS: Record<string, string> = {
   Formulários: 'cadastro cadastrar',
   'Tabelas e filtros': 'listagem',
   'Fixe o Giro na sua IA': 'fixar fixo gem gems',
-  'Giro e IA': 'assistente assistentes mcp',
+  'Giro e IA': 'assistente assistentes',
 };
 
 const normalize = (text: string) =>

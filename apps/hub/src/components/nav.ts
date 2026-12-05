@@ -1,5 +1,6 @@
 /** Menu do topo e do celular (fonte única). */
 import { DOCS, FIGMA, GITHUB, HUB } from './links';
+import { AI_HUB_OVERVIEW, AI_HUB_SECTIONS, aiHubHref } from '../data/ai-hub';
 import { FOUNDATION_OVERVIEW, FOUNDATION_SECTIONS, foundationHref, type FoundationPage } from '../data/foundations';
 
 export interface NavLink {
@@ -44,6 +45,17 @@ const foundationSections: NavSection[] = FOUNDATION_SECTIONS.map((section) => ({
   items: section.pages.filter((page) => page.ready).map(foundationLink),
 }));
 
+const aiHubLink = (page: { slug: string; label: string; description: string }): NavLink => ({
+  label: page.label,
+  href: aiHubHref(page.slug),
+  description: page.description,
+});
+
+const aiHubSections: NavSection[] = AI_HUB_SECTIONS.map((section) => ({
+  label: section.label,
+  items: section.pages.filter((page) => page.ready).map(aiHubLink),
+}));
+
 /**
  * Tudo o que existe no Hub, em grupos. Só o que é de rodapé fica fora daqui: npm e
  * GitHub (este também como ícone no topo).
@@ -74,10 +86,15 @@ export const NAV_MENU: NavGroup[] = [
     ],
   },
   {
+    label: 'IA',
+    lead: aiHubLink(AI_HUB_OVERVIEW),
+    sections: aiHubSections,
+    items: [aiHubLink(AI_HUB_OVERVIEW), ...aiHubSections.flatMap((section) => section.items)],
+  },
+  {
     label: 'Recursos',
     items: [
       { label: 'Playground de temas', href: '/temas', description: 'Crie e teste o tema de um produto.' },
-      { label: 'Giro e IA', href: HUB.ai, description: 'O Giro dentro do assistente de código.' },
       { label: 'Changelog', href: HUB.changelog, description: 'O que mudou em cada versão.' },
       { label: 'Gerações', href: HUB.generations, description: 'Os grandes ciclos do Giro.' },
     ],

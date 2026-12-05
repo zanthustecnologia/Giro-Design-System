@@ -7,7 +7,6 @@
  * do HTML no fim do build (integrations/ai-context.mjs), que também confere se nada
  * falta e se nenhum link leva a um arquivo que não existe.
  */
-import { PIN_PAGE } from './ai-pin';
 import { AI_FILES, SITE } from './ai-prompt';
 import { components as tokenContracts } from './componentTokens';
 import { cssVar, describe, resolvedValue, tokens } from './tokens';
@@ -16,6 +15,7 @@ import reactPackage from '../../../../packages/react/package.json';
 import tokensPackage from '../../../../packages/tokens/package.json';
 import { DOCS, HUB } from '../components/links';
 import { CATALOG } from '../data/components';
+import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
 import { FOUNDATION_GROUPS, FOUNDATION_PAGES, foundationHref } from '../data/foundations';
 
 export { AI_FILES, SITE };
@@ -58,8 +58,12 @@ export const AI_PAGES: AiPage[] = [
     group: 'Tokens de componente',
   })),
   { path: HUB.components, title: 'Catálogo de componentes', description: 'Nome oficial e situação de cada componente no React e no Flutter.', group: 'Componentes' },
-  { path: HUB.ai, title: 'Giro e IA', description: 'O Giro MCP e como revisar o que a IA gera.', group: 'Comece aqui' },
-  { path: PIN_PAGE, title: 'Fixe o Giro na sua IA', description: 'Como deixar o Giro fixo nas instruções da IA que você usa, para toda conversa seguir o Giro.', group: 'Comece aqui' },
+  ...AI_HUB_PAGES.filter((page) => page.ready).map((page) => ({
+    path: aiHubHref(page.slug),
+    title: page.slug ? page.label : AI_HUB_TITLE,
+    description: page.description,
+    group: AI_HUB_TITLE,
+  })),
   { path: HUB.contribute, title: 'Contribua', description: 'Como pedir um componente ou uma mudança no Giro.', group: 'Comece aqui' },
 ];
 

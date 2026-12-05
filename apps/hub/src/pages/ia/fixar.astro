@@ -1,14 +1,13 @@
 ---
 import { Button } from '@giro-ds/react';
 import { Code } from 'astro:components';
-import Breadcrumb from '../../components/Breadcrumb.astro';
 import PinSwitch from '../../components/ai/PinSwitch';
 import { HUB } from '../../components/links';
-import Layout from '../../layouts/Layout.astro';
+import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
+import SectionLayout from '../../layouts/SectionLayout.astro';
 import { AI_FILES, VERSIONS } from '../../lib/ai';
 import { inline } from '../../lib/ai-address';
 import { PIN_GUIDES, PIN_LIMIT, PIN_STORAGE, pinText } from '../../lib/ai-pin';
-import '../../styles/page.css';
 import '../../styles/start.css';
 import '../../styles/contribute.css';
 import '../../styles/ai.css';
@@ -25,19 +24,11 @@ const PIN_TEXT = pinText(VERSIONS);
 const TEST = 'Crie um formulário de login com e-mail e senha.';
 ---
 
-<Layout
-  title="Fixe o Giro na sua IA — Giro Design System"
-  description="Cole o texto fixo e o arquivo do Giro uma vez no ChatGPT, no Claude, no Gemini, no Copilot ou no editor, e toda conversa já segue o Giro."
+<SectionLayout
+  section={AI_HUB_SECTION}
+  slug="fixar"
+  intro="Colar o endereço do Giro na conversa vale só para aquela conversa. Fixe uma vez, nas instruções da IA que você usa, e toda conversa nova já segue o Giro."
 >
-  <main class="doc">
-    <header class="doc-intro">
-      <Breadcrumb parents={[{ label: 'Giro e IA', href: HUB.ai }]} current="Fixe o Giro na sua IA" />
-      <h1 class="doc-title">Fixe o Giro na sua IA</h1>
-      <p class="doc-text">
-        Colar o endereço do Giro na conversa não basta: a IA esquece na próxima. Fixe uma vez, nas instruções da IA que
-        você usa, e toda conversa nova já segue o Giro.
-      </p>
-    </header>
 
     <section class="csection" aria-labelledby="texto-fixo">
       <h2 class="start-heading" id="texto-fixo">1. O texto fixo</h2>
@@ -85,7 +76,7 @@ const TEST = 'Crie um formulário de login com e-mail e senha.';
           </ol>
           {guide.id === 'editor' && (
             <p class="aitext">
-              Como conectar o MCP em cada editor: <a class="start-link" href={`${HUB.ai}#giro-mcp`}>Giro MCP</a>.
+              Como conectar o MCP em cada editor: <a class="start-link" href={aiHubHref('mcp')}>Giro MCP</a>.
             </p>
           )}
           {guide.fallback && <p class="start-note">{guide.fallback}</p>}
@@ -115,8 +106,7 @@ const TEST = 'Crie um formulário de login com e-mail e senha.';
         <a class="start-link" href={HUB.changelog}>changelog</a>.
       </p>
     </section>
-  </main>
-</Layout>
+</SectionLayout>
 
 <script define:vars={{ text: PIN_TEXT, react: VERSIONS.react, storage: PIN_STORAGE }}>
   // Guarda o que foi fixado e em qual IA: o "Usar com IA" avisa quando o Giro mudar.

@@ -1,4 +1,5 @@
 import { DOCS, GITHUB, HUB } from '../components/links';
+import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
 import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
 import { AI_FILES, CODE_RULES } from '../lib/ai';
 import { components } from '../lib/componentTokens';
@@ -31,8 +32,13 @@ ${CODE_RULES.map((rule) => `- ${rule}`).join('\n')}
 ## Comece aqui
 
 ${link('Comece aqui', HUB.start, 'instalação em React ou Flutter e o primeiro componente')}
-${link('Giro e IA', HUB.ai, 'o Giro MCP, as instruções para assistentes e a revisão do que a IA gera')}
 ${link('Guia de migração dos tokens', `${GITHUB}/blob/developer/packages/tokens/MIGRATION.md`, 'de tokens legados para semânticos, com instruções para assistentes de IA')}
+
+## ${AI_HUB_TITLE}
+
+${AI_HUB_PAGES.filter((page) => page.ready)
+  .map((page) => link(page.slug ? page.label : AI_HUB_TITLE, aiHubHref(page.slug), page.description))
+  .join('\n')}
 
 ## Fundamentos
 

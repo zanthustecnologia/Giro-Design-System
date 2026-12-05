@@ -1,0 +1,90 @@
+---
+import { Button } from '@giro-ds/react';
+import { Code } from 'astro:components';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
+import '../../styles/start.css';
+import '../../styles/contribute.css';
+import '../../styles/ai.css';
+import '../../styles/ai-hub.css';
+
+/*
+ * Revise o que a IA gera: o que as ferramentas conferem (a mesma auditoria no Usar com IA e
+ * no Giro MCP, packages/mcp/src/lib/usage-audit.ts) e o que fica com quem revisa.
+ */
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+/** Um trecho com dois erros que a conferência acha: falta `variant` e `onChange` não existe. */
+const SAMPLE = `import { Select } from '@giro-ds/react';
+
+export function StorePicker({ stores, onPick }) {
+  return <Select items={stores} search placeholder="Loja" onChange={onPick} />;
+}`;
+
+const CHECKED = [
+  ['Import inexistente', 'um nome que o @giro-ds/react não exporta.'],
+  ['Prop inválida', 'uma prop que o componente não tem, mesmo que o código compile.'],
+  ['Prop obrigatória faltando', 'como o variant do Select.'],
+  ['Prop obsoleta', 'uma prop marcada para sair, com a substituta.'],
+  ['Valor sem token', 'hex, px fixo, token core ou legado no CSS.'],
+];
+
+const YOURS = [
+  { text: 'Teste nos temas claro e escuro. O que continuar claro no escuro usa valor fixo ou token antigo.', href: '/fundamentos/temas', link: 'Temas' },
+  { text: 'Confira os estados: vazio, carregando, erro e desabilitado.', href: '/fundamentos/estados', link: 'Estados' },
+  { text: 'Leia os textos: a IA escreve de um jeito genérico.', href: '/fundamentos/escrita', link: 'Escrita' },
+  {
+    text: 'Passe pelo checklist de acessibilidade: teclado, foco visível, nome acessível e contraste não vêm garantidos no código gerado.',
+    href: '/fundamentos/acessibilidade#checklist',
+    link: 'Acessibilidade',
+  },
+];
+---
+
+<SectionLayout section={AI_HUB_SECTION} slug="revisar">
+  <section class="csection" aria-labelledby="conferencia">
+    <h2 class="start-heading" id="conferencia">A conferência automática</h2>
+    <p class="aitext">
+      Cole o código que a IA gerou no <strong>Usar com IA</strong>, no canto da página: ele confere na hora e monta o pedido de
+      correção para colar de volta na IA. No editor, o Giro MCP faz o mesmo com <code>review-giro-usage</code>,
+      <code>review-giro-css</code> e <code>review-giro-file</code>. As regras são as mesmas nos dois. Ela acha:
+    </p>
+    <dl class="cmap">
+      {CHECKED.map(([term, text]) => (
+        <div class="cmap__row">
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 class="aisub">Experimente</h3>
+    <div class="scode aihub__code">
+      <Code code={SAMPLE} lang="tsx" themes={CODE_THEMES} defaultColor={false} />
+    </div>
+    <div class="aihub__tries">
+      <Button size="sm" variant="outlined" data-ai-open data-ai-task={SAMPLE}>Conferir no Usar com IA</Button>
+    </div>
+  </section>
+
+  <section class="csection" aria-labelledby="com-voce">
+    <h2 class="start-heading" id="com-voce">O que fica com quem revisa</h2>
+    <p class="aitext">A conferência vê o código, não a interface. Isto continua sendo de quem desenvolve:</p>
+    <ul class="creview">
+      {YOURS.map((item) => (
+        <li>
+          {item.text} <a class="start-link" href={item.href}>{item.link}</a>.
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="csection" aria-labelledby="antes">
+    <h2 class="start-heading" id="antes">Menos para revisar</h2>
+    <p class="aitext">
+      Quanto mais a IA sabe do Giro, menos ela inventa. Fixe o Giro na IA que você usa
+      (<a class="start-link" href={aiHubHref('fixar')}>Fixe o Giro na sua IA</a>) e descreva bem a tarefa
+      (<a class="start-link" href={aiHubHref('pedidos')}>Peça à IA</a>).
+    </p>
+  </section>
+</SectionLayout>

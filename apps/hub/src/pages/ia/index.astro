@@ -1,212 +1,90 @@
 ---
-import { Code } from 'astro:components';
-import Breadcrumb from '../components/Breadcrumb.astro';
-import { DOCS } from '../components/links';
-import Layout from '../layouts/Layout.astro';
-import { mcpVersion, toolCount, toolGroups } from '../lib/mcp';
-import '../styles/page.css';
-import '../styles/start.css';
-import '../styles/contribute.css';
-import '../styles/ai.css';
+import { ArrowRight16Regular } from '@fluentui/react-icons';
+import PersonaGuide from '../../components/ai/PersonaGuide';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import { AI_HUB_OLD_ANCHORS, AI_HUB_SECTION, AI_HUB_SECTIONS, aiHubHref } from '../../data/ai-hub';
+import { VOICE } from '../../lib/persona-voice';
+import '../../styles/start.css';
+import '../../styles/ai-hub.css';
 
 /*
- * Giro e IA: como usar o Giro com assistentes de código. Hoje: o Giro MCP, as instruções
- * para assistentes e a revisão do que a IA gera. A página cresce com o tema; o MCP é uma
- * parte dela.
+ * Giro e IA: a visão geral do sub-hub de IA (data/ai-hub.ts). A personalidade recebe a pessoa
+ * e apresenta os caminhos; passar por um caminho faz ela contar como ele funciona.
  */
-const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
-
-const NPX = `{
-  "servers": {
-    "giro-ds": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@giro-ds/mcp"]
-    }
-  }
-}`;
-
-const CURSOR = `{
-  "mcpServers": {
-    "giro-ds": {
-      "command": "npx",
-      "args": ["-y", "@giro-ds/mcp"]
-    }
-  }
-}`;
-
-const CLIENTS: { title: string; text: string; code: string; lang: 'bash' | 'json' }[] = [
-  {
-    title: 'VS Code com Copilot',
-    text: 'Instale o pacote no projeto: ele cria o .vscode/mcp.json sozinho. Recarregue o VS Code e ative o servidor no painel MCP do chat, no modo Agent.',
-    code: `npm install -D @giro-ds/mcp`,
-    lang: 'bash',
-  },
-  {
-    title: 'VS Code sem instalar',
-    text: 'Crie o .vscode/mcp.json à mão. O npx baixa o servidor na primeira vez.',
-    code: NPX,
-    lang: 'json',
-  },
-  {
-    title: 'Claude Code',
-    text: 'Um comando no terminal, na pasta do projeto. No Windows, o npx precisa passar pelo cmd.',
-    code: `claude mcp add giro-ds -- npx -y @giro-ds/mcp
-
-# Windows
-claude mcp add giro-ds -- cmd /c npx -y @giro-ds/mcp`,
-    lang: 'bash',
-  },
-  {
-    title: 'Cursor',
-    text: 'Em ~/.cursor/mcp.json. O Claude Desktop usa o mesmo formato, no claude_desktop_config.json.',
-    code: CURSOR,
-    lang: 'json',
-  },
-];
-
-const PROMPTS = [
-  'Qual componente uso para uma notificação de sucesso?',
-  'Quais são as props do Drawer?',
-  'Crie um formulário de login com TextField e Button.',
-  'Revise este componente: estou usando o Select do jeito certo?',
-  'Este CSS tem valores fixos que deveriam ser tokens?',
-  'Quais props do Dialog foram descontinuadas?',
-];
-
-const MIGRATE = `Migre o CSS de src/ para os tokens semânticos do Giro.
-Siga a seção "Instruções para assistentes de IA" de
-node_modules/@giro-ds/tokens/MIGRATION.md.`;
-
-const REVIEW = [
-  'Confira as props no Storybook. Uma prop que não está lá não existe, mesmo que o código compile.',
-  'Peça ao assistente para rodar o review-giro-usage e o review-giro-css no que ele gerou.',
-  'Teste a interface nos temas claro e escuro. O que continuar claro no escuro usa valor fixo ou token antigo.',
-];
+const [paths, work] = ['levar', 'trabalhar'].map((id) => AI_HUB_SECTIONS.find((section) => section.id === id)!);
 ---
 
-<Layout
-  title="Giro e IA — Giro Design System"
-  description="Como usar o Giro com assistentes de código: o Giro MCP, as instruções para assistentes e a revisão do que a IA gera."
+<SectionLayout
+  section={AI_HUB_SECTION}
+  slug=""
+  title="Giro e IA"
+  intro="O Giro é feito para ser usado com IA. Com ele, qualquer assistente, do chat ao editor de código, cria só com os componentes, as props e os tokens que existem, e diz quando o Giro não tem o que a tarefa pede."
 >
-  <main class="doc">
-    <header class="doc-intro">
-      <Breadcrumb current="Giro e IA" />
-      <h1 class="doc-title">Giro e IA</h1>
-      <p class="doc-text">
-        Sem contexto, um assistente de código inventa props, variantes e cores. Com o Giro conectado, ele consulta os
-        componentes, as props e os tokens reais antes de escrever.
-      </p>
-    </header>
+  <div slot="intro" class="aihub__guide">
+    <PersonaGuide client:only="react" lines={VOICE.hub} />
+  </div>
 
-    <ul class="aipillars" aria-label="O que o assistente ganha">
-      <li class="aipillar">
-        <strong>Componentes que existem</strong>
-        <span>Busca o componente certo pela descrição, em vez de recriar um botão ou um modal.</span>
-      </li>
-      <li class="aipillar">
-        <strong>Props e valores reais</strong>
-        <span>Lê as props, os tipos e os exemplos direto do código do @giro-ds/react.</span>
-      </li>
-      <li class="aipillar">
-        <strong>Revisão no mesmo lugar</strong>
-        <span>Confere o código gerado e aponta props inválidas e valores fixos.</span>
-      </li>
-    </ul>
-
-    <section class="csection" aria-labelledby="giro-mcp">
-      <h2 class="start-heading" id="giro-mcp">Giro MCP</h2>
-      <p class="aitext">
-        O <a class="start-link" href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer"
-          >Model Context Protocol</a
-        > é o padrão aberto que liga assistentes a fontes de dados. O <code>@giro-ds/mcp</code>
-        {mcpVersion && <span class="aitext__version">({mcpVersion})</span>} é o servidor do Giro: funciona com qualquer
-        cliente compatível.
-      </p>
-
-      <h3 class="aisub">Conecte</h3>
-      <div class="aiclients">
-        {CLIENTS.map((client) => (
-          <div class="aiclient">
-            <div class="aiclient__text">
-              <h4 class="aiclient__title">{client.title}</h4>
-              <p class="aiclient__desc">{client.text}</p>
-            </div>
-            <div class="scode">
-              <Code code={client.code} lang={client.lang} themes={CODE_THEMES} defaultColor={false} />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <h3 class="aisub">Pergunte em linguagem natural</h3>
-      <p class="aitext">O assistente escolhe a ferramenta. Quanto mais contexto na pergunta, melhor o resultado.</p>
-      <ul class="aiprompts">
-        {PROMPTS.map((prompt) => <li>{prompt}</li>)}
-      </ul>
-
-      <h3 class="aisub">As {toolCount} ferramentas</h3>
-      <div class="aitools">
-        {toolGroups.map((group) => (
-          <section class="aitools__group" aria-label={group.title}>
-            <p class="aitools__title">{group.title}</p>
-            <dl class="cmap">
-              {group.tools.map((tool) => (
-                <div class="cmap__row">
-                  <dt>{tool.name}</dt>
-                  <dd>{tool.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        ))}
-      </div>
-
-      <p class="start-note">
-        <strong>Hoje o MCP cobre o React.</strong> Os componentes do Flutter ainda não estão nele. Os tokens que ele sugere
-        são os semânticos, os mesmos dos <a class="start-link" href="/fundamentos">Fundamentos</a>.
-      </p>
-    </section>
-
-    <section class="csection" aria-labelledby="instrucoes">
-      <h2 class="start-heading" id="instrucoes">Instruções para assistentes</h2>
-      <p class="aitext">
-        Partes da documentação já vêm escritas para IA. O guia de migração dos tokens tem uma seção só para assistentes,
-        e ela vai junto no pacote <code>@giro-ds/tokens</code>. Aponte o assistente para o arquivo:
-      </p>
-      <div class="scode aiprompt-code">
-        <Code code={MIGRATE} lang="text" themes={CODE_THEMES} defaultColor={false} />
-      </div>
-      <p class="aitext">
-        Num chat, como ChatGPT, Claude, Gemini ou Copilot, fixe o Giro nas instruções da IA uma vez, e toda conversa já
-        segue o Giro: <a class="start-link" href="/ia/fixar">Fixe o Giro na sua IA</a>. O
-        <a class="start-link" href={DOCS.migration}>guia de migração</a> completo está no Storybook.
-      </p>
-    </section>
-
-    <section class="csection" aria-labelledby="giro-para-ia">
-      <h2 class="start-heading" id="giro-para-ia">Giro para IA</h2>
-      <p class="aitext">
-        O botão <strong>Usar com IA</strong>, no canto de todas as páginas, leva o Giro para qualquer chat, sem instalar nada.
-        Escreva o que vai criar: ela encontra os componentes e as diretrizes que se aplicam e monta o texto para colar na
-        conversa. Cole o código que a IA gerou, e ela confere com as mesmas regras do Giro MCP.
-      </p>
-      <p class="aitext">
-        Os estados, o movimento, a voz e o que ela sabe estão na
-        <a class="start-link" href="/ia/personalidade">personalidade do Giro para IA</a>.
-      </p>
-    </section>
-
-    <section class="csection" aria-labelledby="revise">
-      <h2 class="start-heading" id="revise">Revise o que a IA gera</h2>
-      <p class="aitext">O assistente acelera, mas a revisão continua sendo de quem desenvolve.</p>
-      <ul class="creview">
-        {REVIEW.map((item) => <li>{item}</li>)}
+  <section class="fsection" aria-labelledby="caminhos">
+    <h2 class="fsection__title" id="caminhos">{paths.label}</h2>
+    <p class="fsection__text">
+      Os três levam o mesmo Giro: as regras, os componentes com as props e os tokens. Escolha pelo lugar onde você usa a IA.
+    </p>
+    <ul class="aihub__paths">
+      {paths.pages.map((page) => (
         <li>
-          Passe pelo <a class="start-link" href="/fundamentos/acessibilidade#checklist">checklist de acessibilidade</a>:
-          teclado, foco visível, nome acessível e contraste não vêm garantidos no código gerado.
+          <a class="aipath" href={aiHubHref(page.slug)} data-persona-say={VOICE.paths[page.slug]}>
+            <span class="aipath__audience">{page.audience}</span>
+            <strong class="aipath__title">{page.label}</strong>
+            <span class="aipath__text">{page.description}</span>
+            <ArrowRight16Regular className="aipath__icon" aria-hidden="true" />
+          </a>
         </li>
-      </ul>
-    </section>
-  </main>
-</Layout>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="endereco">
+    <h2 class="fsection__title" id="endereco">Qualquer endereço do Giro serve</h2>
+    <p class="fsection__text">
+      Cole o endereço de qualquer página do Hub numa IA que lê páginas na web. Cada página diz, em texto, onde estão as
+      regras do Giro e a versão dela em markdown. A página inicial e o Storybook trazem as regras e a lista de componentes
+      no próprio HTML. Para a IA seguir o Giro em toda conversa, e não só naquela, fixe o Giro nela.
+    </p>
+    <p class="fsection__text">
+      Os arquivos estão em <a class="start-link" href={aiHubHref('arquivos')}>Arquivos para IA</a>.
+    </p>
+  </section>
+
+  <section class="fsection" aria-labelledby="trabalhe">
+    <h2 class="fsection__title" id="trabalhe">{work.label}</h2>
+    <p class="fsection__text">{work.description}</p>
+    <ul class="start-next__list aihub__work">
+      {work.pages.map((page) => (
+        <li>
+          <a class="snext" href={aiHubHref(page.slug)}>
+            <span class="snext__text">
+              <strong>{page.label}</strong>
+              <span>{page.description}</span>
+            </span>
+            <ArrowRight16Regular className="snext__icon" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="personalidade">
+    <h2 class="fsection__title" id="personalidade">A personalidade</h2>
+    <p class="fsection__text">
+      Quem leva o Giro até a IA é a personalidade do Giro para IA: o anel no botão Usar com IA, no canto de todas as páginas.
+      Ela ouve a tarefa, encontra o que se aplica, avisa o que o Giro não tem e confere o código que a IA gera. A marca, os
+      estados, o movimento e a voz dela estão em <a class="start-link" href={aiHubHref('personalidade')}>Personalidade</a>.
+    </p>
+  </section>
+</SectionLayout>
+
+<!-- Links antigos para as seções da página única (/ia#giro-mcp…) seguem para a página nova. -->
+<script is:inline define:vars={{ anchors: AI_HUB_OLD_ANCHORS }}>
+  var target = anchors[location.hash.slice(1)];
+  if (target) location.replace(target);
+</script>

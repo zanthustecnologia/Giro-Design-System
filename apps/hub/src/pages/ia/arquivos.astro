@@ -1,0 +1,68 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
+import { AI_COMPONENTS, AI_FILES, AI_PAGES, componentMarkdown, pageMarkdown, VERSIONS } from '../../lib/ai';
+import '../../styles/start.css';
+import '../../styles/contribute.css';
+import '../../styles/ai.css';
+import '../../styles/ai-hub.css';
+
+/*
+ * Arquivos para IA: o que o Hub publica em texto para assistentes (lib/ai.ts, pages/ai/ e
+ * integrations/ai-context.mjs). Os exemplos vêm das mesmas listas, então os links existem.
+ */
+const component = AI_COMPONENTS.find((item) => item.name === 'Button') ?? AI_COMPONENTS[0];
+const page = AI_PAGES.find((item) => item.path === '/fundamentos/cores') ?? AI_PAGES[0];
+
+const FILES = [
+  { href: AI_FILES.instructions, text: 'As regras de código, todos os componentes com um resumo, os tokens por categoria e o mapa das páginas. Curto: o ponto de partida.' },
+  { href: '/llms.txt', text: 'O mapa da documentação no formato llms.txt, com as regras no topo.' },
+  { href: AI_FILES.tokens, text: 'Todos os tokens semânticos, com o valor no tema claro e no escuro e onde usar cada um.' },
+  { href: componentMarkdown(component), text: `Um arquivo por componente (${AI_COMPONENTS.length}): as props lidas do código, os tipos e os atributos nativos aceitos.` },
+  { href: pageMarkdown(page.path), text: `Cada página do Hub (${AI_PAGES.length}) em markdown: o mesmo endereço, com .md no fim.` },
+  { href: AI_FILES.everything, text: 'Tudo isso num arquivo só, para anexar numa IA que não abre links.' },
+  { href: '/ai/fixar.md', text: 'O texto fixo, para as instruções da IA ou para salvar no projeto.' },
+  { href: AI_FILES.index, text: 'O índice para ferramentas: páginas, componentes, as relações entre diretrizes e componentes e o que o pacote exporta.' },
+];
+---
+
+<SectionLayout section={AI_HUB_SECTION} slug="arquivos">
+  <section class="csection" aria-labelledby="arquivos">
+    <h2 class="start-heading" id="arquivos">Os arquivos</h2>
+    <dl class="cmap aihub__files">
+      {FILES.map((file) => (
+        <div class="cmap__row">
+          <dt>
+            <a class="start-link" href={file.href}><code>{file.href}</code></a>
+          </dt>
+          <dd>{file.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="aitext">
+      Saem do código e das páginas a cada publicação do Hub: as props são as do <code>@giro-ds/react {VERSIONS.react}</code>,
+      e o build confere se nenhum link leva a um arquivo que não existe.
+    </p>
+  </section>
+
+  <section class="csection" aria-labelledby="no-html">
+    <h2 class="start-heading" id="no-html">No HTML de cada página</h2>
+    <p class="aitext">
+      Uma IA que recebe só um endereço lê o HTML, sem rodar JavaScript. Por isso cada página traz, no texto do rodapé, onde
+      estão as regras, o mapa e a versão dela em markdown, e aponta para os dois no cabeçalho
+      (<code>&lt;link rel="alternate"&gt;</code>). A página inicial e o <code>/storybook</code> trazem as regras de código e
+      a lista de componentes no próprio HTML.
+    </p>
+    <p class="aitext">
+      Links antigos do Storybook (<code>/?path=…</code> e <code>/iframe.html</code>) seguem para o <code>/storybook</code>.
+    </p>
+  </section>
+
+  <section class="csection" aria-labelledby="usar">
+    <h2 class="start-heading" id="usar">Para levar à IA</h2>
+    <p class="aitext">
+      Não precisa escolher os arquivos à mão: o <a class="start-link" href={aiHubHref('usar-com-ia')}>Usar com IA</a> junta
+      os que a tarefa pede, e o <a class="start-link" href={aiHubHref('fixar')}>texto fixo</a> aponta a IA para eles.
+    </p>
+  </section>
+</SectionLayout>

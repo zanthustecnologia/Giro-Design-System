@@ -1,0 +1,111 @@
+---
+import { Button } from '@giro-ds/react';
+import { Code } from 'astro:components';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
+import '../../styles/start.css';
+import '../../styles/contribute.css';
+import '../../styles/ai.css';
+import '../../styles/ai-hub.css';
+
+/*
+ * Peça à IA: como descrever a tarefa e exemplos por objetivo. Os pedidos de criar abrem no
+ * Usar com IA (data-ai-open), que junta o que se aplica do Giro.
+ */
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+const INCLUDE = [
+  ['O objetivo', 'o que a pessoa faz ali, não só o nome da página.'],
+  ['Os dados', 'os campos, as colunas e de onde vêm.'],
+  ['Os estados', 'vazio, carregando, erro e sucesso.'],
+  ['As ações', 'o que salva, o que exclui, o que pede confirmação.'],
+  ['A plataforma', 'React ou Flutter.'],
+];
+
+const VAGUE = 'Faça a lista de pedidos.';
+const CLEAR =
+  'Lista de pedidos em React, com busca e filtro por status. Cada linha: número, cliente, data, valor e status. Mostre o estado vazio e o de carregamento. Excluir pede confirmação.';
+
+const EXAMPLES: { title: string; text: string; prompt: string; open?: boolean }[] = [
+  {
+    title: 'Criar',
+    text: 'Descreva a tarefa. No Usar com IA, ela junta os componentes e as diretrizes que se aplicam.',
+    prompt: CLEAR,
+    open: true,
+  },
+  {
+    title: 'Perguntar',
+    text: 'Peça a escolha e o porquê: a IA compara as opções do Giro em vez de inventar uma.',
+    prompt: 'Qual componente do Giro uso para avisar que o pedido foi salvo? Diga quando usar cada opção.',
+  },
+  {
+    title: 'Revisar',
+    text: 'Peça a lista antes da mudança: fica mais fácil conferir. Ou cole o código no Usar com IA, que confere sozinho.',
+    prompt: `Revise este código com o Giro: confira se cada componente e cada prop existem e se o CSS usa só tokens semânticos. Liste o que mudar antes de mudar.
+
+[cole o código]`,
+  },
+  {
+    title: 'Migrar os tokens',
+    text: 'O guia de migração tem uma seção para assistentes, que vai junto no pacote @giro-ds/tokens.',
+    prompt: `Migre o CSS de src/ para os tokens semânticos do Giro.
+Siga a seção "Instruções para assistentes de IA" de
+node_modules/@giro-ds/tokens/MIGRATION.md.`,
+  },
+];
+---
+
+<SectionLayout section={AI_HUB_SECTION} slug="pedidos">
+  <section class="csection" aria-labelledby="descreva">
+    <h2 class="start-heading" id="descreva">Descreva a tarefa</h2>
+    <p class="aitext">A IA preenche o que você não diz, e é aí que ela inventa. Diga:</p>
+    <dl class="cmap">
+      {INCLUDE.map(([term, text]) => (
+        <div class="cmap__row">
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 class="aisub">Vago</h3>
+    <div class="scode aihub__code">
+      <Code code={VAGUE} lang="text" themes={CODE_THEMES} defaultColor={false} />
+    </div>
+    <h3 class="aisub">Claro</h3>
+    <div class="scode aihub__code">
+      <Code code={CLEAR} lang="text" themes={CODE_THEMES} defaultColor={false} />
+    </div>
+    <p class="aitext">
+      Não precisa dizer quais componentes usar: com o Giro fixado ou pelo Usar com IA, a IA sabe o que existe. Se o Giro
+      não tiver o que a tarefa pede, ela diz e propõe uma saída.
+    </p>
+  </section>
+
+  <section class="csection" aria-labelledby="exemplos">
+    <h2 class="start-heading" id="exemplos">Exemplos por objetivo</h2>
+    {EXAMPLES.map((example) => (
+      <div class="aihub__example">
+        <h3 class="aisub">{example.title}</h3>
+        <p class="aitext">{example.text}</p>
+        <div class="scode aihub__code">
+          <Code code={example.prompt} lang="text" themes={CODE_THEMES} defaultColor={false} />
+        </div>
+        {example.open && (
+          <div class="aihub__tries">
+            <Button size="sm" variant="outlined" data-ai-open data-ai-task={example.prompt}>
+              Abrir no Usar com IA
+            </Button>
+          </div>
+        )}
+      </div>
+    ))}
+  </section>
+
+  <section class="csection" aria-labelledby="depois">
+    <h2 class="start-heading" id="depois">Depois</h2>
+    <p class="aitext">
+      O que a IA gerou ainda precisa de revisão: veja <a class="start-link" href={aiHubHref('revisar')}>Revise o que a IA gera</a>.
+    </p>
+  </section>
+</SectionLayout>
