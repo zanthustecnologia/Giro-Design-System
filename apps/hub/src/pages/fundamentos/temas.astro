@@ -50,6 +50,28 @@ const BRAND_GOOD = `:root {
   --color-brand-primary-600: #D94C00;
 }`;
 
+const BRAND_DARK_CSS = `:root {
+  --color-brand-primary-500: #111119;
+  /* … os outros tons da marca */
+}
+
+/* Só o que muda no escuro */
+[data-theme="dark"] {
+  --color-brand-primary-300: #E4E4EA;
+  --color-brand-primary-500: #E8E8EE;
+  --color-brand-primary-on: #111119;
+}`;
+
+const BRAND_FEEDBACK_CSS = `:root {
+  /* Marca verde: o sucesso vai para o petróleo */
+  --color-feedback-success-100: #B8D8D3;
+  --color-feedback-success-300: #66B0A6;
+  --color-feedback-success-500: #0D9488;
+  --color-feedback-success-700: #0C6D64;
+  --color-feedback-success-800: #044942;
+  --color-feedback-success-900: #062D29;
+}`;
+
 const IMPORT = `@import '@giro-ds/tokens/build/css/giro-tokens.css';
 @import './brand.css';`;
 
@@ -61,9 +83,11 @@ const ON_OPTIONS = [
 ].map((option) => ({ ...option, ratio: contrast(option.color, LIGHT_BRAND) }));
 
 const STEPS = [
-  'Informe a cor principal (500) de cada escala e gere os outros tons a partir dela. Ajuste se precisar.',
+  'Escolha uma cor pronta ou informe a cor principal (500) de cada escala; o Giro gera os outros tons. Ajuste se precisar.',
+  'Se a marca colidir com sucesso ou alerta, troque em Cores de feedback.',
+  'Se o escuro precisar de outros valores, ative Escuro com cores próprias e ajuste a aba Escuro.',
   'Se quiser, escolha a família tipográfica (Google Fonts ou o nome de uma fonte que o produto já carrega).',
-  'Confira os componentes nos temas claro e escuro e o painel de contraste.',
+  'Confira a amostra nos temas claro e escuro e o contraste.',
   'Baixe o brand.css, que vai para o produto, e o brand.json, que guarda a marca para ajustar depois.',
 ];
 ---
@@ -137,15 +161,38 @@ const STEPS = [
       <Code code={BRAND_CSS} lang="css" themes={CODE_THEMES} defaultColor={false} />
     </div>
     <p class="a11y-note">
-      <strong>Contrato versão 2.</strong> A versão 2 incluiu o tom <code>600</code>, do hover. Quando a lista de tokens do contrato mudar, a versão sobe e o arquivo da marca
-      precisa ser gerado de novo. O cabeçalho do brand.css indica a versão.
+      <strong>Contrato versão 3.</strong> A versão 2 incluiu o tom <code>600</code>, do hover. A versão 3 incluiu as cores de
+      feedback e o bloco opcional do tema escuro; arquivos das versões anteriores continuam valendo. O cabeçalho do brand.css
+      indica a versão.
     </p>
+
+    <h3 class="fsection__subtitle">Cores de feedback</h3>
+    <p class="fsection__text">
+      Marca verde ou vermelha se confunde com sucesso ou alerta: a mensagem parece uma ação. Nesse caso, o produto troca também a
+      escala de feedback, inteira. O texto sobre essas cores é fixo (escuro sobre o sucesso, branco sobre o alerta), então a cor
+      escolhida precisa de 4,5:1 com ele.
+    </p>
+    <div class="tcode">
+      <Code code={BRAND_FEEDBACK_CSS} lang="css" themes={CODE_THEMES} defaultColor={false} />
+    </div>
+
+    <h3 class="fsection__subtitle">Tema escuro com cores próprias</h3>
+    <p class="fsection__text">
+      Por padrão, os mesmos valores valem nos dois temas: o escuro só troca qual tom cada papel usa. Uma marca preta, por
+      exemplo, some no fundo escuro. Nesse caso, um segundo bloco traz só o que muda no escuro.
+    </p>
+    <div class="tcode">
+      <Code code={BRAND_DARK_CSS} lang="css" themes={CODE_THEMES} defaultColor={false} />
+    </div>
   </section>
 
   <section class="fsection" aria-labelledby="regras">
     <h2 class="fsection__title" id="regras">Regras da marca</h2>
     <ul class="rules rules--flush">
-      <li>Sobrescreva em <code>:root</code>, depois do import do Giro. Em <code>body</code> ou num wrapper não tem efeito.</li>
+      <li>
+        Sobrescreva em <code>:root</code> (e, se precisar, em <code>[data-theme="dark"]</code>), depois do import do Giro. Em
+        <code>body</code> ou num wrapper não tem efeito.
+      </li>
       <li>
         Sobrescreva só o contrato. Tokens semânticos e de componente sobrescritos deixam de seguir o tema escuro.
       </li>
@@ -155,6 +202,10 @@ const STEPS = [
         em que ele aparece.
       </li>
       <li>O <code>300</code> tem pelo menos 4,5:1 sobre o fundo do tema escuro, porque vira texto de marca.</li>
+      <li>
+        O texto principal tem pelo menos 4,5:1 sobre os fundos suaves de chip e callout: o <code>100</code> no claro e o
+        <code>700</code> no escuro.
+      </li>
       <li>A fonte precisa dos pesos 400, 500 e 700, e o produto é quem carrega a fonte.</li>
     </ul>
     <div class="dodont">
@@ -197,7 +248,7 @@ const STEPS = [
     <h2 class="fsection__title" id="gerar">Gerar o brand.css</h2>
     <p class="fsection__text">
       O <a class="flink" href="/temas">Playground de temas e marca</a> monta a escala a partir da cor principal, confere o contraste e
-      baixa o arquivo. No playground, clique em <strong>Marca</strong>:
+      baixa o arquivo. No playground, use o painel <strong>Marca do produto</strong>:
     </p>
     <div class="tgenerate">
       <ol class="steps">

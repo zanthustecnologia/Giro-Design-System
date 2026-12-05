@@ -27,15 +27,16 @@ O card **Componentes React** da home abre a página **Components/Visão geral** 
 
 ## Temas e marca (`/temas`)
 
-Todos os componentes do `@giro-ds/react` nos temas claro e escuro, mais o gerador da **marca de um produto whitelabel**. O tema é o do Hub (botão no header). O código fica em `src/components/playground`.
+O gerador da **marca de um produto whitelabel**, num painel ao lado de uma amostra nos temas claro e escuro, e todos os componentes do `@giro-ds/react` no tema do Hub (botão no header). O código fica em `src/components/playground`; a lógica da marca, em `src/lib/brand.ts`.
 
 Para gerar a marca de um produto:
 
-1. Clique em **Marca**.
-2. Para cada escala (primária e secundária), informe a cor principal (`500`) e clique em **Gerar a partir do 500**. A página calcula os tons `100`, `300` e `700` e escolhe a cor `on` (texto sobre a cor) pelo contraste. Ajuste os campos se precisar.
-3. Opcional: escolha a família tipográfica (lista do Google Fonts ou nome livre; desmarque o Google Fonts se o produto hospeda a fonte).
-4. Confira o painel de contraste e clique em **Aplicar** para ver todos os componentes com a marca, nos dois temas. A marca aplicada vale só nesta página e fica salva no navegador.
-5. Em **Exportar**, baixe o `brand.css` (o produto importa logo depois do Giro) e, se quiser, o `brand.json`, para reabrir a marca com **Importar brand.json** e ajustar depois.
+1. No painel **Marca do produto**, escolha uma cor pronta para cada escala (primária e secundária) ou informe a cor principal (`500`). A página calcula os tons `100`, `300`, `600` e `700` e escolhe a cor `on` (texto sobre a cor) pelo contraste. Em **Ajustar tons**, troque um tom à mão se precisar.
+2. Se a marca colidir com sucesso ou alerta (marca verde ou vermelha), troque em **Cores de feedback**; o painel avisa quando a matiz está perto.
+3. Se o tema escuro precisar de outros valores (uma marca preta, por exemplo), ative **Escuro com cores próprias** e ajuste a aba **Escuro**. O painel sugere isso quando a marca perde contraste no escuro.
+4. Opcional: escolha a família tipográfica (lista do Google Fonts ou nome livre; desmarque o Google Fonts se o produto hospeda a fonte).
+5. Confira o contraste (a linha abaixo da fonte abre os pares). Não há botão de aplicar: cada mudança válida já vale no Hub inteiro e fica salva no navegador. Fora do playground, um aviso no canto inferior direito mostra o tema customizado; o **X** volta para a marca do Giro.
+6. Em **Exportar**, baixe o `brand.css` (o produto importa logo depois do Giro) e, se quiser, o `brand.json`, para reabrir a marca com **Importar brand.json** e ajustar depois.
 
 ```css
 @import '@giro-ds/tokens/build/css/giro-tokens.css';

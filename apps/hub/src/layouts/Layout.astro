@@ -4,9 +4,11 @@ import '@giro-ds/react/dist/styles.css';
 import '../styles/global.css';
 import '../styles/header.css';
 import '../styles/text-size.css';
+import '../styles/brand-fab.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
+import BrandFab from '../components/BrandFab';
 import Cursor from '../components/Cursor.astro';
 import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu';
@@ -37,6 +39,8 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// No playground de temas, o painel da marca já faz o papel do aviso.
+const isPlayground = Astro.url.pathname.replace(/\/$/, '') === '/temas';
 const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 
 // Logo no HTML: o texto usa currentColor para acompanhar o tema.
@@ -82,6 +86,40 @@ const logo = logoSvg
           // Tamanho do texto escolhido no botão "Aa" (125 ou 150; 100 é o normal).
           var size = localStorage.getItem('giro-hub-text-size');
           if (size === '125' || size === '150') document.documentElement.dataset.textSize = size;
+          // Marca do produto criada no Playground de temas (lib/brand.ts): vale no Hub inteiro.
+          // O CSS já vem pronto, com o bloco do claro e, se houver, o do escuro.
+          var brand = JSON.parse(localStorage.getItem('giro-playground-brand') || 'null');
+          var css = localStorage.getItem('giro-playground-brand-css');
+          if (brand && brand.primary && brand.secondary) {
+            var root = document.documentElement.style;
+            var family = brand.font && String(brand.font.family || '').trim();
+            var validFamily = family && family !== 'Figtree' && /^[A-Za-z0-9][A-Za-z0-9 -]*$/.test(family);
+            if (css) {
+              var style = document.createElement('style');
+              style.id = 'giro-brand';
+              style.textContent = css;
+              document.head.appendChild(style);
+            } else {
+              // Marca salva antes do CSS pronto: só a escala da marca, nos dois temas.
+              var hex = /^#[0-9a-f]{6}$/i;
+              ['primary', 'secondary'].forEach(function (scale) {
+                ['100', '300', '500', '600', '700', 'on'].forEach(function (step) {
+                  var value = brand[scale][step];
+                  if (hex.test(value || '')) root.setProperty('--color-brand-' + scale + '-' + step, value);
+                });
+              });
+              if (validFamily) root.setProperty('--font-family-primary', '"' + family + '", sans-serif');
+            }
+            if (validFamily) {
+              if (brand.font.googleFonts !== false) {
+                var link = document.createElement('link');
+                link.id = 'brand-font';
+                link.rel = 'stylesheet';
+                link.href = 'https://fonts.googleapis.com/css2?family=' + family.replace(/ /g, '+') + ':wght@400;500;700&display=swap';
+                document.head.appendChild(link);
+              }
+            }
+          }
         } catch (e) {}
       })();
     </script>
@@ -115,6 +153,9 @@ const logo = logoSvg
 
     <!-- Fora da casca isolada (.page): fica acima do header e dos portais. -->
     <Cursor />
+
+    <!-- Marca de um produto ativa: aviso no canto (no playground, o painel já mostra). -->
+    {!isPlayground && <BrandFab client:only="react" />}
 
     <script>
       const header = document.querySelector('.header');

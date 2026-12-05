@@ -2,8 +2,6 @@ import {
   Add16Regular,
   Alert20Regular,
   ArrowDownload16Regular,
-  ArrowUpload16Regular,
-  Copy16Regular,
   Delete16Regular,
   Edit16Regular,
   Filter16Regular,
@@ -11,7 +9,6 @@ import {
   Info16Regular,
   MoreHorizontal16Regular,
   Person20Regular,
-  Sparkle16Regular,
   Star16Regular,
   TextBulletListLtr16Regular,
   UsbPlug20Regular,
@@ -52,9 +49,11 @@ import {
   createTableColumnHelper,
   useToast,
 } from '@giro-ds/react';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
-import tokensPkg from '../../../../../packages/tokens/package.json';
+import { applyBrand, isValidBrand, readBrand } from '../../lib/brand';
+import BrandPanel from './BrandPanel';
+import BrandSample from './BrandSample';
 
 /* ------------------------------------------------------------------ */
 /* Estrutura da página                                                 */
@@ -100,776 +99,6 @@ function Variant({ name, children, column = false }) {
         {children}
       </div>
     </div>
-  );
-}
-
-// Mesma chave do antigo apps/theme-playground: quem já gerou uma marca não a perde.
-const BRAND_KEY = 'giro-playground-brand';
-
-/* ------------------------------------------------------------------ */
-/* Marca (whitelabel): o produto sobrescreve só a escala core da marca */
-/* ------------------------------------------------------------------ */
-
-/** Versão do contrato de marca (README do @giro-ds/tokens). Mudou a lista de tokens → nova versão. */
-const BRAND_CONTRACT_VERSION = 2;
-
-const SCALES = [
-  ['primary', 'Primária'],
-  ['secondary', 'Secundária'],
-];
-
-const STEPS = [
-  ['100', 'Fundo suave'],
-  ['300', 'Tom claro (marca no escuro)'],
-  ['500', 'Principal'],
-  ['600', 'Hover'],
-  ['700', 'Pressionado / tom escuro'],
-  ['on', 'Conteúdo (texto e ícone) sobre a cor'],
-];
-
-/** Família padrão do Giro (já carregada pelo index.html). */
-const GIRO_FONT = { family: 'Figtree', googleFonts: true };
-
-/** Fontes do Google Fonts com os 3 pesos usados pelo Giro (400, 500 e 700). */
-const FONT_OPTIONS = [
-  'Figtree',
-  'Inter',
-  'Roboto',
-  'Open Sans',
-  'Montserrat',
-  'Poppins',
-  'Nunito Sans',
-  'DM Sans',
-  'Work Sans',
-  'IBM Plex Sans',
-  'Source Sans 3',
-  'Manrope',
-  'Rubik',
-];
-const FONT_OTHER = '__other__';
-const FONT_WEIGHTS = '400;500;700';
-const FONT_NAME = /^[A-Za-z0-9][A-Za-z0-9 -]*$/;
-
-const GIRO_BRAND = {
-  primary: {
-    100: '#CADAFF',
-    300: '#4F83FB',
-    500: '#3B45F2',
-    600: '#3032D6',
-    700: '#0D1874',
-    on: '#FFFFFF',
-  },
-  secondary: {
-    100: '#EEFFD8',
-    300: '#D3FF9A',
-    500: '#8CD92A',
-    600: '#7FC721',
-    700: '#549500',
-    on: '#111119',
-  },
-  font: GIRO_FONT,
-};
-
-const PRESETS = {
-  Giro: GIRO_BRAND.primary,
-  Laranja: {
-    100: '#FFE3CC',
-    300: '#FF8A3D',
-    500: '#F25C05',
-    600: '#D94C00',
-    700: '#A63B00',
-    on: '#FFFFFF',
-  },
-  Verde: {
-    100: '#D1FAE5',
-    300: '#34D399',
-    500: '#059669',
-    600: '#008359',
-    700: '#065F46',
-    on: '#FFFFFF',
-  },
-  Roxo: {
-    100: '#EDE9FE',
-    300: '#A78BFA',
-    500: '#7C3AED',
-    600: '#6B28D2',
-    700: '#4C1D95',
-    on: '#FFFFFF',
-  },
-  Amarelo: {
-    100: '#FFF6CC',
-    300: '#FFD84D',
-    500: '#F2C200',
-    600: '#DCAF00',
-    700: '#996F00',
-    on: '#111119',
-  },
-};
-
-/** Fundos de página dos dois temas (background.default) e candidatos a "on". */
-const PAGE_BACKGROUND = { light: '#FFFFFF', dark: '#111119' };
-const ON_CANDIDATES = ['#FFFFFF', '#111119'];
-const MIN_CONTRAST = 4.5;
-
-const HEX = /^#[0-9a-f]{6}$/i;
-const cssVar = (scale, step) => `--color-brand-${scale}-${step}`;
-const cloneBrand = (brand) => ({
-  primary: { ...brand.primary },
-  secondary: { ...brand.secondary },
-  font: { ...GIRO_FONT, ...brand.font },
-});
-const allSteps = (fn) =>
-  SCALES.every(([scale]) => STEPS.every(([step]) => fn(scale, step)));
-const isValidFont = (font) => FONT_NAME.test(font?.family?.trim() ?? '');
-const isValidBrand = (brand) =>
-  Boolean(brand?.primary && brand?.secondary) &&
-  allSteps((scale, step) => HEX.test(brand[scale][step] ?? '')) &&
-  isValidFont(brand.font ?? GIRO_FONT);
-const isDefaultFont = (font) => font.family.trim() === GIRO_FONT.family;
-const fontStack = (font) => `"${font.family.trim()}", sans-serif`;
-const googleFontsUrl = (font) =>
-  `https://fonts.googleapis.com/css2?family=${font.family.trim().replace(/ /g, '+')}:wght@${FONT_WEIGHTS}&display=swap`;
-
-function isDefaultBrand(brand) {
-  return (
-    allSteps(
-      (scale, step) =>
-        brand[scale][step].toUpperCase() === GIRO_BRAND[scale][step]
-    ) && isDefaultFont(brand.font)
-  );
-}
-
-function readBrand() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(BRAND_KEY));
-    if (stored?.primary && stored?.secondary) {
-      // Marca salva no contrato 1 (sem 600): o hover vem do 500 dela, não do Giro.
-      const upgraded = upgradeBrand(stored);
-      return {
-        primary: { ...GIRO_BRAND.primary, ...upgraded.primary },
-        secondary: { ...GIRO_BRAND.secondary, ...upgraded.secondary },
-        font: upgraded.font,
-      };
-    }
-  } catch {
-    /* sem storage ou valor inválido */
-  }
-  return cloneBrand(GIRO_BRAND);
-}
-
-/** Carrega a fonte do Google Fonts no playground (o produto faz isso pelo brand.css). */
-function loadFont(font, onError) {
-  const id = 'brand-font';
-  document.getElementById(id)?.remove();
-  if (isDefaultFont(font) || !font.googleFonts) return;
-  const link = document.createElement('link');
-  link.id = id;
-  link.rel = 'stylesheet';
-  link.href = googleFontsUrl(font);
-  link.onerror = onError;
-  document.head.appendChild(link);
-}
-
-/** Aplica no :root (o <html>) — o único lugar onde a sobrescrita funciona. */
-function applyBrand(brand, onFontError) {
-  const root = document.documentElement;
-  const isDefault = isDefaultBrand(brand);
-  SCALES.forEach(([scale]) =>
-    STEPS.forEach(([step]) => {
-      if (isDefault) root.style.removeProperty(cssVar(scale, step));
-      else root.style.setProperty(cssVar(scale, step), brand[scale][step]);
-    })
-  );
-  if (isDefaultFont(brand.font))
-    root.style.removeProperty('--font-family-primary');
-  else root.style.setProperty('--font-family-primary', fontStack(brand.font));
-  loadFont(brand.font, onFontError);
-  try {
-    if (isDefault) localStorage.removeItem(BRAND_KEY);
-    else localStorage.setItem(BRAND_KEY, JSON.stringify(brand));
-  } catch {
-    /* sem storage: a marca só não persiste no F5 */
-  }
-}
-
-/* ---------- Cor: contraste WCAG 2.x ---------- */
-
-function luminance(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(a, b) {
-  const [x, y] = [luminance(a), luminance(b)];
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}
-
-const formatRatio = (ratio) => `${ratio.toFixed(2).replace('.', ',')}:1`;
-
-/** Pares que a marca precisa sustentar (mínimo 4,5:1 — texto normal). */
-function contrastChecks(scale, colors) {
-  const checks = [
-    ['Botão (on sobre 500)', colors.on, colors[500]],
-    ['Hover (on sobre 600)', colors.on, colors[600]],
-    ['Pressionado (on sobre 700)', colors.on, colors[700]],
-  ];
-  if (scale === 'primary') {
-    checks.push(
-      [
-        'Texto de marca no claro (500 sobre fundo)',
-        colors[500],
-        PAGE_BACKGROUND.light,
-      ],
-      [
-        'Texto de marca no escuro (300 sobre fundo)',
-        colors[300],
-        PAGE_BACKGROUND.dark,
-      ]
-    );
-  }
-  return checks.map(([label, fg, bg]) => ({
-    label,
-    fg,
-    bg,
-    ratio: contrast(fg, bg),
-  }));
-}
-
-/** Todos os pares reprovados da marca, com o nome da escala. */
-function failedChecks(brand) {
-  return SCALES.flatMap(([scale, title]) =>
-    contrastChecks(scale, brand[scale])
-      .filter(({ ratio }) => ratio < MIN_CONTRAST)
-      .map((check) => ({ ...check, scaleTitle: title }))
-  );
-}
-
-/* ---------- Cor: geração da escala em OKLCH ---------- */
-
-const toLinear = (c) =>
-  c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-const toGamma = (c) =>
-  c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
-
-function hexToOklch(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) =>
-    toLinear(parseInt(hex.slice(i, i + 2), 16) / 255)
-  );
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
-  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-  return { L, C: Math.hypot(A, B), H: Math.atan2(B, A) };
-}
-
-/** OKLCH → sRGB linear; devolve null se cair fora do gamut. */
-function oklchToRgb({ L, C, H }) {
-  const A = C * Math.cos(H);
-  const B = C * Math.sin(H);
-  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
-  const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
-  const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
-  const rgb = [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ];
-  return rgb.every((c) => c >= -0.0001 && c <= 1.0001) ? rgb : null;
-}
-
-/** Reduz o croma até a cor caber no sRGB. */
-function oklchToHex(color) {
-  let { C } = color;
-  let rgb = oklchToRgb({ ...color, C });
-  while (!rgb && C > 0) {
-    C = Math.max(0, C - 0.005);
-    rgb = oklchToRgb({ ...color, C });
-  }
-  return `#${rgb
-    .map((c) =>
-      Math.round(
-        Math.min(1, Math.max(0, toGamma(Math.min(1, Math.max(0, c))))) * 255
-      )
-    )
-    .map((n) => n.toString(16).padStart(2, '0'))
-    .join('')}`.toUpperCase();
-}
-
-/** "on" com o maior contraste sobre o 500 (a cor do botão). */
-function pickOn(colors) {
-  return ON_CANDIDATES.reduce((best, on) =>
-    contrast(on, colors[500]) > contrast(best, colors[500]) ? on : best
-  );
-}
-
-/** Hover: um pouco mais escuro que o 500, para o "on" manter o contraste. */
-function hoverTone(base) {
-  const { L, C, H } = hexToOklch(base);
-  return oklchToHex({ L: Math.max(L - 0.06, 0.24), C: C * 0.95, H });
-}
-
-/** Gera 100/300/600/700 e o "on" a partir do 500, mantendo matiz e croma da marca. */
-function generateScale(base) {
-  const { L, C, H } = hexToOklch(base);
-  const colors = {
-    100: oklchToHex({ L: 0.94, C: Math.min(C * 0.35, 0.06), H }),
-    300: oklchToHex({ L: Math.min(L + 0.12, 0.92), C: C * 0.95, H }),
-    500: base.toUpperCase(),
-    600: hoverTone(base),
-    700: oklchToHex({ L: Math.max(L - 0.22, 0.24), C: C * 0.85, H }),
-  };
-  return { ...colors, on: pickOn(colors) };
-}
-
-/** Marca do contrato 1 (sem o 600): gera o hover a partir do 500 da própria marca. */
-function upgradeBrand(brand) {
-  const next = cloneBrand(brand);
-  SCALES.forEach(([scale]) => {
-    if (!HEX.test(next[scale][600] ?? '') && HEX.test(next[scale][500] ?? ''))
-      next[scale][600] = hoverTone(next[scale][500]);
-  });
-  return next;
-}
-
-/* ---------- Arquivos ---------- */
-
-function fileHeader(brand) {
-  const failed = failedChecks(brand);
-  const lines = [
-    'Marca do produto — gerado pelo Giro Theme Playground',
-    `Contrato de marca v${BRAND_CONTRACT_VERSION} · @giro-ds/tokens ${tokensPkg.version} · ${new Date().toISOString().slice(0, 10)}`,
-    'Importe depois de @giro-ds/tokens/build/css/giro-tokens.css',
-  ];
-  if (!isDefaultFont(brand.font) && !brand.font.googleFonts) {
-    lines.push(
-      '',
-      `Fonte "${brand.font.family.trim()}": o produto carrega os arquivos (@font-face) com os pesos 400, 500 e 700.`
-    );
-  }
-  if (failed.length) {
-    lines.push(
-      '',
-      `AVISO: ${failed.length} par(es) abaixo de 4,5:1 de contraste:`
-    );
-    failed.forEach(({ scaleTitle, label, ratio }) =>
-      lines.push(`- ${scaleTitle}: ${label} — ${formatRatio(ratio)}`)
-    );
-  }
-  return `/*\n${lines.map((line) => ` * ${line}`.trimEnd()).join('\n')}\n */\n`;
-}
-
-/** CSS que o produto importa, depois do Giro. */
-function brandCss(brand) {
-  const blocks = SCALES.map(([scale]) =>
-    STEPS.map(
-      ([step]) => `  ${cssVar(scale, step)}: ${brand[scale][step]};`
-    ).join('\n')
-  );
-  const customFont = !isDefaultFont(brand.font);
-  if (customFont)
-    blocks.push(`  --font-family-primary: ${fontStack(brand.font)};`);
-  const fontImport =
-    customFont && brand.font.googleFonts
-      ? `@import url('${googleFontsUrl(brand.font)}');\n\n`
-      : '';
-  return `${fileHeader(brand)}${fontImport}:root {\n${blocks.join('\n\n')}\n}\n`;
-}
-
-/** Configuração que reabre no playground para edição. */
-function brandJson(brand) {
-  return `${JSON.stringify(
-    {
-      contract: BRAND_CONTRACT_VERSION,
-      giroTokens: tokensPkg.version,
-      generatedAt: new Date().toISOString(),
-      brand: cloneBrand(brand),
-    },
-    null,
-    2
-  )}\n`;
-}
-
-function downloadFile(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
-/* ---------- Interface ---------- */
-
-function ContrastPanel({ scale, colors }) {
-  const valid = STEPS.every(([step]) => HEX.test(colors[step]));
-  if (!valid) return null;
-
-  return (
-    <div className="pg-contrastPanel">
-      <span className="pg-contrastTitle">Contraste (mínimo 4,5:1)</span>
-      {contrastChecks(scale, colors).map(({ label, fg, bg, ratio }) => (
-        <div key={label} className="pg-contrastRow">
-          <span
-            className="pg-contrastSample"
-            style={{ color: fg, background: bg }}
-          >
-            Aa
-          </span>
-          <span className="pg-contrastLabel">{label}</span>
-          <span className="pg-contrastRatio">{formatRatio(ratio)}</span>
-          <Chips variant={ratio >= MIN_CONTRAST ? 'success' : 'alert'}>
-            {ratio >= MIN_CONTRAST ? 'ok' : 'baixo'}
-          </Chips>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ColorRow({ scale, step, role, value, onChange }) {
-  const valid = HEX.test(value);
-  return (
-    <div className="pg-colorRow">
-      <input
-        type="color"
-        className="pg-colorSwatch"
-        aria-label={`${scale} ${step}`}
-        value={valid ? value.toLowerCase() : '#000000'}
-        onChange={(event) => onChange(event.target.value.toUpperCase())}
-      />
-      <div className="pg-colorInfo">
-        <code>{cssVar(scale, step)}</code>
-        <span>{role}</span>
-      </div>
-      <TextField
-        aria-label={`Hex ${scale} ${step}`}
-        value={value}
-        onChange={(next) => onChange(next.trim())}
-        error={!valid}
-        errorMessage="Use #RRGGBB"
-        maxLength={7}
-      />
-    </div>
-  );
-}
-
-function FontFields({ font, onChange }) {
-  const isListed = FONT_OPTIONS.includes(font.family);
-  const [other, setOther] = useState(!isListed);
-
-  useEffect(() => {
-    if (!FONT_OPTIONS.includes(font.family)) setOther(true);
-  }, [font.family]);
-
-  const valid = isValidFont(font);
-  const previewFont = valid ? fontStack(font) : undefined;
-
-  const [notFound, setNotFound] = useState(false);
-
-  // Prévia: carrega a família escolhida sem aplicar na página
-  // (com atraso, para não pedir uma fonte a cada letra digitada).
-  useEffect(() => {
-    setNotFound(false);
-    if (!valid || isDefaultFont(font) || !font.googleFonts) return undefined;
-    let link;
-    const timer = setTimeout(() => {
-      link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = googleFontsUrl(font);
-      link.onerror = () => setNotFound(true);
-      document.head.appendChild(link);
-    }, 600);
-    return () => {
-      clearTimeout(timer);
-      link?.remove();
-    };
-  }, [font, valid]);
-
-  return (
-    <fieldset className="pg-colorGroup">
-      <legend>Tipografia</legend>
-      <div className="pg-fontRow">
-        <Select
-          variant="text"
-          label="Família tipográfica"
-          items={[
-            ...FONT_OPTIONS.map((name) => ({ text: name, value: name })),
-            {
-              text: 'Outra (Google Fonts ou fonte própria)',
-              value: FONT_OTHER,
-            },
-          ]}
-          value={other ? FONT_OTHER : font.family}
-          onValueChange={(value) => {
-            if (value === FONT_OTHER) {
-              setOther(true);
-              return;
-            }
-            setOther(false);
-            onChange({ family: value, googleFonts: true });
-          }}
-        />
-        {other && (
-          <TextField
-            label="Nome da família"
-            placeholder="Ex.: Lexend"
-            value={font.family}
-            onChange={(value) => onChange({ ...font, family: value })}
-            error={!valid}
-            errorMessage="Use letras, números, espaços ou hífen"
-          />
-        )}
-      </div>
-      {!isDefaultFont(font) && (
-        <Checkbox
-          label="Carregar do Google Fonts (desmarque se o produto hospeda a fonte)"
-          checked={font.googleFonts}
-          onCheckedChange={(checked) =>
-            onChange({ ...font, googleFonts: checked })
-          }
-        />
-      )}
-      {notFound && (
-        <Callout
-          variant="alert"
-          text={`"${font.family.trim()}" não foi encontrada no Google Fonts com os pesos 400, 500 e 700. Confira o nome ou desmarque o Google Fonts se o produto hospeda a fonte.`}
-        />
-      )}
-      <div className="pg-fontPreview" style={{ fontFamily: previewFont }}>
-        <span style={{ fontWeight: 700 }}>Reprocessar movimentos</span>
-        <span style={{ fontWeight: 500 }}>Loja Centro · 18/11/2026 12:59</span>
-        <span style={{ fontWeight: 400 }}>
-          Aa Bb Cc Çç Ãã 0123456789 — o rato roeu a roupa do rei de Roma.
-        </span>
-      </div>
-      <p className="pg-modalHint">
-        Variável: <code>--font-family-primary</code>. Pesos usados pelo Giro:
-        400, 500 e 700.
-      </p>
-    </fieldset>
-  );
-}
-
-function BrandModal({ isOpen, applied, onClose, onApply }) {
-  const { showToast } = useToast();
-  const fileInputRef = useRef(null);
-  const [draft, setDraft] = useState(() => cloneBrand(applied));
-
-  useEffect(() => {
-    if (isOpen) setDraft(cloneBrand(applied));
-  }, [isOpen, applied]);
-
-  const setColor = (scale, step, value) =>
-    setDraft((current) => ({
-      ...current,
-      [scale]: { ...current[scale], [step]: value },
-    }));
-
-  const allValid = isValidBrand(draft);
-  const failed = allValid ? failedChecks(draft) : [];
-
-  const generate = (scale) => {
-    if (!HEX.test(draft[scale][500])) return;
-    setDraft((current) => ({
-      ...current,
-      [scale]: generateScale(current[scale][500]),
-    }));
-  };
-
-  const copyCss = async () => {
-    try {
-      await navigator.clipboard.writeText(brandCss(draft));
-      showToast({ title: 'CSS da marca copiado.', iconType: 'Success' });
-    } catch {
-      showToast({
-        title: 'Não foi possível copiar. Use o bloco "Ver CSS".',
-        iconType: 'Alert',
-      });
-    }
-  };
-
-  const importJson = async (event) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-    try {
-      const data = JSON.parse(await file.text());
-      const raw = data?.brand ?? data;
-      if (!raw?.primary || !raw?.secondary) throw new Error('formato');
-      const brand = upgradeBrand(raw);
-      if (!isValidBrand(brand)) throw new Error('formato');
-      setDraft(cloneBrand(brand));
-      const note =
-        data?.contract && data.contract !== BRAND_CONTRACT_VERSION
-          ? ` Arquivo do contrato v${data.contract}; revise antes de baixar.`
-          : '';
-      showToast({
-        title: `Marca importada de ${file.name}.${note}`,
-        iconType: note ? 'Alert' : 'Success',
-      });
-    } catch {
-      showToast({
-        title: 'Arquivo inválido: use um brand.json baixado do playground.',
-        iconType: 'Alert',
-      });
-    }
-  };
-
-  return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="Marca do produto"
-      customWidth="720px"
-      customHeight="min(85vh, 880px)"
-      footer={
-        <div className="pg-modalFooter">
-          <Button
-            variant="text"
-            onClick={() => setDraft(cloneBrand(GIRO_BRAND))}
-          >
-            Restaurar padrão
-          </Button>
-          <div className="pg-modalFooterActions">
-            <Button variant="outlined" onClick={onClose}>
-              Cancelar
-            </Button>
-            <Button disabled={!allValid} onClick={() => onApply(draft)}>
-              Aplicar
-            </Button>
-          </div>
-        </div>
-      }
-    >
-      <div className="pg-stack">
-        <p className="pg-modalHint">
-          Configure a marca, confira nos dois temas e baixe o arquivo. O produto
-          só importa o <code>brand.css</code> depois do Giro.
-        </p>
-
-        <div className="pg-presetRow">
-          <span>Predefinições da primária:</span>
-          {Object.entries(PRESETS).map(([name, scale]) => (
-            <Button
-              key={name}
-              size="sm"
-              variant="outlined"
-              onClick={() =>
-                setDraft((current) => ({ ...current, primary: { ...scale } }))
-              }
-            >
-              {name}
-            </Button>
-          ))}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,application/json"
-            hidden
-            onChange={importJson}
-          />
-          <Button
-            size="sm"
-            variant="text"
-            icon={<ArrowUpload16Regular />}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            Importar brand.json
-          </Button>
-        </div>
-
-        {SCALES.map(([scale, title]) => (
-          <fieldset key={scale} className="pg-colorGroup">
-            <legend>{title}</legend>
-            <div className="pg-colorGroupActions">
-              <span>Informe o 500 e gere o resto da escala:</span>
-              <Button
-                size="sm"
-                variant="outlined"
-                icon={<Sparkle16Regular />}
-                disabled={!HEX.test(draft[scale][500])}
-                onClick={() => generate(scale)}
-              >
-                Gerar a partir do 500
-              </Button>
-            </div>
-            {STEPS.map(([step, role]) => (
-              <ColorRow
-                key={step}
-                scale={scale}
-                step={step}
-                role={role}
-                value={draft[scale][step]}
-                onChange={(value) => setColor(scale, step, value)}
-              />
-            ))}
-            <ContrastPanel scale={scale} colors={draft[scale]} />
-          </fieldset>
-        ))}
-
-        <FontFields
-          font={draft.font}
-          onChange={(font) => setDraft((current) => ({ ...current, font }))}
-        />
-
-        <fieldset className="pg-colorGroup">
-          <legend>Exportar</legend>
-          {failed.length > 0 && (
-            <Callout
-              variant="alert"
-              title={`${failed.length} par(es) abaixo de 4,5:1`}
-              text="Você pode baixar mesmo assim; o aviso vai como comentário no topo do arquivo."
-            />
-          )}
-          <div className="pg-exportActions">
-            <Button
-              icon={<ArrowDownload16Regular />}
-              disabled={!allValid}
-              onClick={() =>
-                downloadFile('brand.css', brandCss(draft), 'text/css')
-              }
-            >
-              Baixar brand.css
-            </Button>
-            <Button
-              variant="outlined"
-              icon={<ArrowDownload16Regular />}
-              disabled={!allValid}
-              onClick={() =>
-                downloadFile('brand.json', brandJson(draft), 'application/json')
-              }
-            >
-              Baixar brand.json
-            </Button>
-            <Button
-              variant="text"
-              icon={<Copy16Regular />}
-              disabled={!allValid}
-              onClick={copyCss}
-            >
-              Copiar CSS
-            </Button>
-          </div>
-          <p className="pg-modalHint">
-            <code>brand.css</code> vai para o produto. <code>brand.json</code>{' '}
-            guarda a configuração para reabrir aqui e ajustar depois.
-          </p>
-          {allValid && (
-            <details className="pg-cssPreview">
-              <summary>Ver CSS</summary>
-              <pre>{brandCss(draft)}</pre>
-            </details>
-          )}
-        </fieldset>
-      </div>
-    </Modal>
   );
 }
 
@@ -1194,18 +423,21 @@ const SECTIONS = [
 ];
 
 /**
- * Página /temas do Hub: todos os componentes do Giro nos temas claro e escuro e o gerador
- * de marca whitelabel (brand.css). O tema é o do Hub (botão no header); a marca aplicada
- * vale só nesta página e fica salva no navegador.
+ * Página /temas do Hub: a marca do produto num painel ao lado (cada mudança já vale no Hub
+ * inteiro e fica salva no navegador), uma amostra nos temas claro e escuro lado a lado e
+ * todos os componentes do Giro no tema do Hub.
  */
 /** children: a trilha de navegação do Hub (Breadcrumb.astro), no topo da introdução. */
 export default function Playground({ children }) {
   const [brand, setBrand] = useState(readBrand);
-  const [brandOpen, setBrandOpen] = useState(false);
+  const [fontError, setFontError] = useState(false);
   const [quantity, setQuantity] = useState(2);
 
+  // Salva sozinho: cada mudança válida já é aplicada (a inválida espera a correção).
   useEffect(() => {
-    applyBrand(brand);
+    if (!isValidBrand(brand)) return;
+    setFontError(false);
+    applyBrand(brand, () => setFontError(true));
   }, [brand]);
 
   const [range, setRange] = useState({
@@ -1214,53 +446,48 @@ export default function Playground({ children }) {
   });
   const [single, setSingle] = useState(new Date(2026, 10, 18));
 
+  const goTo = (name) => {
+    document.getElementById(name)?.scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', `#${name}`);
+  };
+
   return (
     <ToastProvider maxToasts={5}>
-      <BrandModal
-        isOpen={brandOpen}
-        applied={brand}
-        onClose={() => setBrandOpen(false)}
-        onApply={(next) => {
-          setBrand(cloneBrand(next));
-          setBrandOpen(false);
-        }}
-      />
-
       <main className="pg">
         <header className="pg-intro">
           {children}
           <h1 className="pg-title">Playground de temas e marca</h1>
           <p className="pg-text">
-            Todos os componentes do Giro nos temas claro e escuro. Troque o tema no header e gere a marca do seu
-            produto em <strong>Marca</strong>: o Giro monta a escala de cores, confere o contraste e entrega o
-            brand.css. As regras de tema e de marca estão em{' '}
+            Monte a marca do seu produto no painel: escolha as cores e a fonte, e o Giro gera os tons, confere o
+            contraste e entrega o brand.css. A marca fica salva neste navegador e vale no Hub inteiro. As regras estão
+            em{' '}
             <a className="pg-link" href="/fundamentos/temas">
               Fundamentos: Temas e marca
             </a>
             .
           </p>
-          <div className="pg-topBarActions">
-            <Button variant="outlined" size="sm" onClick={() => setBrandOpen(true)}>
-              <span className="pg-brandDots" aria-hidden="true">
-                <i style={{ background: brand.primary[500] }} />
-                <i style={{ background: brand.secondary[500] }} />
-              </span>
-              Marca
-            </Button>
-            {!isDefaultBrand(brand) && <Chips variant="brand">Marca personalizada</Chips>}
-          </div>
         </header>
 
         <div className="pg-layout">
-          <nav className="pg-index" aria-label="Componentes">
-            {SECTIONS.map((name) => (
-              <a key={name} href={`#${name}`}>
-                {name}
-              </a>
-            ))}
-          </nav>
+          <BrandPanel brand={brand} fontError={fontError} onChange={setBrand} />
 
-            <div className="pg-content">
+          <div className="pg-content">
+            <BrandSample brand={brand} />
+
+            <div className="pg-jump">
+              <h2 className="pg-jumpTitle">Componentes</h2>
+              <div className="pg-jumpField">
+                <Select
+                  variant="text"
+                  search
+                  aria-label="Ir para o componente"
+                  placeholder="Ir para o componente"
+                  items={SECTIONS.map((name) => ({ text: name, value: name }))}
+                  onValueChange={goTo}
+                />
+              </div>
+            </div>
+
               <Section name="Avatar">
                 <Variant name="Ícone">
                   <Avatar size="sm" icon={<Person20Regular />} />

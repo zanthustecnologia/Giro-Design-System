@@ -104,6 +104,15 @@ a.fnav__link:focus-visible {
   color: var(--color-text-primary);
 }
 
+/* Subtítulo dentro de uma seção (ex.: Temas e marca → Cores de feedback). */
+.fsection__subtitle {
+  margin-top: var(--space-container-md);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
 .fsection__text {
   max-width: 620px;
   margin-top: var(--space-stack-sm);

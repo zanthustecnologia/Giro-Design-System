@@ -1,7 +1,7 @@
 /*
  * Página /temas (playground de temas e marca). Classes com prefixo pg- para não colidir
  * com o Hub. Só tokens semânticos nas cores, para acompanhar tema e marca.
- * Modal de marca e popovers vão para o fim do <body> (portais): suas classes não podem
+ * Popovers, menus e toasts vão para o fim do <body> (portais): suas classes não podem
  * depender de .pg como ancestral.
  */
 
@@ -62,70 +62,475 @@
   outline-offset: 2px;
 }
 
-.pg-topBarActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: var(--space-stack-lg);
-}
 
-.pg-brandDots {
-  display: inline-flex;
-  margin-right: 6px;
-}
-
-.pg-brandDots i {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border-default);
-}
-
-.pg-brandDots i + i {
-  margin-left: -4px;
-}
-
+/* ===== LAYOUT: painel da marca à esquerda, amostra e vitrine à direita ===== */
 .pg-layout {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: var(--space-gap-lg);
-}
-
-/* Índice lateral: gruda abaixo do header fixo do Hub (16 + 70 + respiro). */
-.pg-index {
-  position: sticky;
-  top: 102px;
-  align-self: start;
-  max-height: calc(100vh - 118px);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-container-md) 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border-strong) transparent;
-}
-
-.pg-index a {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: var(--font-size-label-md);
-  color: var(--color-text-secondary);
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.pg-index a:hover {
-  background: var(--color-surface-sunken);
-  color: var(--color-text-primary);
-}
-
-.pg-index a:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
-  outline-offset: -2px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--space-container-lg);
+  align-items: start;
 }
 
 .pg-content {
   min-width: 0;
+  padding-top: var(--space-container-md);
+}
+
+/* ===== PAINEL DA MARCA ===== */
+/* Gruda abaixo do header fixo do Hub (16 + 70 + respiro) e rola por dentro. */
+.pg-brand {
+  position: sticky;
+  top: 102px;
+  max-height: calc(100vh - 118px);
+  overflow-y: auto;
+  margin-top: var(--space-container-md);
+  padding: var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  /* Reserva o espaço da barra: o conteúdo não pula quando ela aparece. */
+  scrollbar-gutter: stable;
+}
+
+/*
+ * Barra de rolagem discreta: fina, sem setas, longe dos cantos arredondados; fica
+ * mais forte com o mouse sobre ela. O Chrome ignora os ::-webkit-* se
+ * scrollbar-width/color estiverem definidos, por isso esses ficam só para o Firefox.
+ */
+.pg-brand::-webkit-scrollbar {
+  width: 10px;
+}
+
+.pg-brand::-webkit-scrollbar-button {
+  display: none;
+}
+
+.pg-brand::-webkit-scrollbar-track {
+  margin: var(--radius-lg) 0;
+  background: transparent;
+}
+
+.pg-brand::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-default);
+  background-clip: padding-box;
+}
+
+.pg-brand::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-border-strong);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .pg-brand {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+}
+
+.pg-brandHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-brandTitleGroup {
+  flex: 1;
+  min-width: 0;
+}
+
+.pg-brandTitle {
+  margin: 0;
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pg-brandStatus {
+  margin: 2px 0 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Só no celular, onde o painel recolhe. */
+.pg-brand .pg-brandToggle {
+  display: none;
+}
+
+.pg-brandDots {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.pg-brandDots i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+
+.pg-brandDots i + i {
+  margin-left: -5px;
+}
+
+.pg-brandBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-lg);
+  margin-top: var(--space-stack-lg);
+  padding-top: var(--space-stack-lg);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pg-fieldTitle {
+  padding: 0;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* A legenda do fieldset não entra no gap do flex: a margem faz o mesmo respiro. */
+legend.pg-fieldTitle {
+  margin-bottom: 12px;
+}
+
+/* Cores prontas: círculos; a escolhida ganha o anel. */
+.pg-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pg-swatch {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+  cursor: pointer;
+}
+
+.pg-swatch[aria-pressed='true'],
+.pg-swatch[data-active] {
+  outline: var(--border-width-medium) solid var(--color-border-strong);
+  outline-offset: 2px;
+}
+
+.pg-swatch:focus-visible,
+.pg-swatch:has(input:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* "Outra cor": o seletor nativo, num círculo com o círculo cromático. */
+.pg-swatch--custom {
+  background: conic-gradient(#f25c05, #f2c200, #8cd92a, #059669, #3b45f2, #7c3aed, #f25c05);
+  overflow: hidden;
+}
+
+.pg-swatch--custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pg-scaleStrip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+
+.pg-scaleStrip li {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+}
+
+/* Disclosures ("Ajustar tons", contraste): uma linha de texto com chevron. */
+.pg-disclosure summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  list-style: none;
+  border-radius: var(--radius-xs);
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.pg-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.pg-disclosure summary:hover {
+  color: var(--color-text-primary);
+}
+
+.pg-disclosure summary:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+.pg-disclosure summary svg {
+  transition: transform 0.15s ease;
+}
+
+.pg-disclosure[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.pg-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pg-stepRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: 10px;
+}
+
+.pg-stepSwatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  background: none;
+  cursor: pointer;
+}
+
+.pg-stepInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.pg-stepInfo strong {
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Contraste: um ponto de estado e a frase; abre com os pares. */
+.pg-contrastStatus {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-surface-alert-default);
+}
+
+.pg-contrastStatus[data-ok] {
+  background: var(--color-surface-success-default);
+}
+
+.pg-contrast > summary {
+  color: var(--color-text-primary);
+}
+
+.pg-contrastGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pg-contrastTitle {
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.pg-contrastRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-body-sm);
+}
+
+.pg-contrastSample {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+  font-weight: 600;
+}
+
+.pg-contrastLabel {
+  color: var(--color-text-secondary);
+}
+
+.pg-contrastRatio {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.pg-contrastRatio[data-low] {
+  font-weight: 600;
+  color: var(--color-text-alert);
+}
+
+.pg-contrast > p {
+  margin-top: 12px;
+}
+
+.pg-brandActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-hint {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Tema escuro com cores próprias: interruptor, aviso e as abas Claro | Escuro. */
+.pg-themeMode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pg-switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pg-switchRow .pg-hint {
+  margin-top: 2px;
+}
+
+/* Cores de feedback: recolhidas por padrão; abrem sozinhas quando mudam ou colidem. */
+.pg-feedback > summary {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.pg-feedbackBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-lg);
+  margin-top: 12px;
+}
+
+/* ===== AMOSTRA: a marca nos dois temas, lado a lado ===== */
+.pg-sample {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+}
+
+.pg-scheme {
+  margin: 0;
+  padding: var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-default);
+  color: var(--color-text-primary);
+  color-scheme: light;
+}
+
+.pg-scheme[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+.pg-schemeLabel {
+  margin-bottom: var(--space-stack-md);
+  font-size: var(--font-size-label-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.pg-schemeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pg-schemeTitle {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+}
+
+.pg-schemeText {
+  margin: 4px 0 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.pg-schemeBrand {
+  color: var(--color-text-brand);
+  font-weight: 500;
+}
+
+.pg-schemeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ===== ÍNDICE: um Select com busca no lugar da lista lateral ===== */
+.pg-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-container-lg);
+  padding-bottom: var(--space-stack-md);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pg-jumpTitle {
+  margin: 0;
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pg-jumpField {
+  width: 260px;
 }
 
 /* ===== VITRINE DE COMPONENTES ===== */
@@ -203,174 +608,32 @@
   color: var(--color-text-alert);
 }
 
-/* ===== MODAL DE MARCA (portal) ===== */
-.pg-modalHint {
-  margin: 0;
-  font-size: var(--font-size-label-md);
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-}
-
-.pg-presetRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--font-size-label-md);
-  color: var(--color-text-secondary);
-}
-
-.pg-colorGroup {
-  margin: 0;
-  padding: 12px 16px 16px;
-  border: 1px solid var(--color-border-default);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pg-colorGroup legend {
-  padding: 0 6px;
-  font-weight: 600;
-}
-
-.pg-colorRow {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 150px;
-  align-items: center;
-  gap: 12px;
-}
-
-.pg-colorSwatch {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--color-border-default);
-  border-radius: 8px;
-  background: none;
-  cursor: pointer;
-}
-
-.pg-colorInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  font-size: calc(13px * var(--hub-text-scale, 1));
-  color: var(--color-text-secondary);
-}
-
-.pg-colorInfo code {
-  color: var(--color-text-primary);
-  overflow-wrap: anywhere;
-}
-
-.pg-fontRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  align-items: start;
-}
-
-.pg-fontPreview {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  background: var(--color-surface-subtle);
-  font-size: var(--font-size-body-md);
-}
-
-.pg-colorGroupActions,
-.pg-exportActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.pg-colorGroupActions {
-  justify-content: space-between;
-  font-size: calc(13px * var(--hub-text-scale, 1));
-  color: var(--color-text-secondary);
-}
-
-.pg-contrastPanel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.pg-contrastTitle {
-  font-size: calc(13px * var(--hub-text-scale, 1));
-  font-weight: 600;
-  color: var(--color-text-secondary);
-}
-
-.pg-contrastRow {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 12px;
-  font-size: calc(13px * var(--hub-text-scale, 1));
-}
-
-.pg-contrastSample {
-  display: grid;
-  place-items: center;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px solid var(--color-border-subtle);
-  font-weight: 600;
-}
-
-.pg-contrastLabel {
-  color: var(--color-text-secondary);
-}
-
-.pg-contrastRatio {
-  font-variant-numeric: tabular-nums;
-}
-
-.pg-cssPreview summary {
-  cursor: pointer;
-  font-size: var(--font-size-label-md);
-  color: var(--color-text-secondary);
-}
-
-.pg-cssPreview pre {
-  margin: 8px 0 0;
-  padding: 12px 16px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: calc(13px * var(--hub-text-scale, 1));
-  background: var(--color-surface-sunken);
-  color: var(--color-text-primary);
-}
-
-.pg-modalFooter {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.pg-modalFooterActions {
-  display: flex;
-  gap: 8px;
-}
-
+/* Celular e tablet: o painel vira uma seção recolhível acima da amostra. */
 @media (max-width: 960px) {
   .pg-layout {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  .pg-index {
+  .pg-brand {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .pg-brand .pg-brandToggle {
+    display: inline-flex;
+  }
+
+  .pg-brand .pg-brandToggle svg {
+    transition: transform 0.15s ease;
+  }
+
+  .pg-brand[data-expanded] .pg-brandToggle svg {
+    transform: rotate(180deg);
+  }
+
+  .pg-brand:not([data-expanded]) .pg-brandBody {
     display: none;
   }
 }
@@ -379,5 +642,20 @@
   .pg {
     --intro-gap: var(--space-container-lg);
     padding: calc(var(--hub-gutter-mobile) + 72px + var(--intro-gap)) var(--hub-gutter-mobile) var(--space-container-xl);
+  }
+
+  .pg-sample {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-jumpField {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-disclosure summary svg,
+  .pg-brand .pg-brandToggle svg {
+    transition: none;
   }
 }
