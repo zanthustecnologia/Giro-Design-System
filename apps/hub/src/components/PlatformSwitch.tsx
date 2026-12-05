@@ -31,9 +31,10 @@ export default function PlatformSwitch() {
     document.querySelectorAll<HTMLElement>('[data-start-platform]').forEach((panel) => {
       panel.hidden = panel.dataset.startPlatform !== platform;
     });
+    // Sempre na URL, também o React: sem ela, quem abre o link veria a plataforma lembrada no
+    // navegador dele, não a de quem compartilhou.
     const url = new URL(window.location.href);
-    if (platform === DEFAULT) url.searchParams.delete(PARAM);
-    else url.searchParams.set(PARAM, platform);
+    url.searchParams.set(PARAM, platform);
     window.history.replaceState(null, '', url);
   }, [platform]);
 

@@ -9,7 +9,7 @@
  */
 import { guideline } from '../../../../packages/mcp/src/data/guidelines';
 import { reviewCounts, type ReviewCounts } from '../../../../packages/mcp/src/data/voice';
-import { auditCss } from '../../../../packages/mcp/src/lib/css-audit';
+import { auditCssFindings } from '../../../../packages/mcp/src/lib/css-audit';
 import { auditGuidelines, type GuidelineFinding } from '../../../../packages/mcp/src/lib/guideline-audit';
 import { auditUsage, type UsageFinding } from '../../../../packages/mcp/src/lib/usage-audit';
 
@@ -47,12 +47,12 @@ const guidelineLine = (finding: GuidelineFinding) => {
 /** Os imports são conferidos com tudo o que o @giro-ds/react exporta (gerado pelo Giro MCP). */
 export function reviewCode(code: string): CodeReview {
   const usage = auditUsage(code);
-  const css = auditCss(code);
+  const css = auditCssFindings(code);
   const guidelines = auditGuidelines(code);
   return {
     components: usage.components,
     // As linhas de CSS vêm do MCP com um ícone na frente; no texto copiado, sem ele.
-    lines: [...usage.findings.map(line), ...guidelines.map(guidelineLine), ...css.map((issue) => issue.replace(/^\S+\s+/, ''))],
-    counts: reviewCounts(usage.findings, css.length, guidelines.length),
+    lines: [...usage.findings.map(line), ...guidelines.map(guidelineLine), ...css.map((issue) => issue.text.replace(/^\S+\s+/, ''))],
+    counts: reviewCounts(usage.findings, css, guidelines.length),
   };
 }

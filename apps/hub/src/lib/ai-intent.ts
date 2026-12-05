@@ -82,7 +82,8 @@ const ALSO_KNOWN_AS: Record<string, string> = {
   'Ações destrutivas': 'excluir exclusão apagar remover descartar',
   Formulários: 'cadastro cadastrar login entrar',
   'Tabelas e filtros': 'listagem',
-  'Vazio, carregando e erro': 'vazia vazio nenhum nada não',
+  // Sem "não" e "nada": quase toda frase tem um ("o select não abre").
+  'Vazio, carregando e erro': 'vazia vazio nenhum',
   'Fixe o Giro na sua IA': 'fixar fixo gem gems',
   'Giro e IA': 'assistente assistentes',
 };
@@ -310,7 +311,17 @@ const TOKEN_TERMS: [string, string][] = [
   ['empilhado', 'stack'],
 ];
 
-const TOKEN_PARTS = new Map(TOKEN_TERMS.flatMap(([portuguese, parts]) => portuguese.split(' ').map((word) => [stem(word), parts.split(' ')] as const)));
+// Duas palavras com o mesmo radical ("interno" e "interativo") somam as partes: uma não apaga a outra.
+const TOKEN_PARTS = new Map<string, string[]>();
+for (const [portuguese, parts] of TOKEN_TERMS) {
+  for (const word of portuguese.split(' ')) {
+    const key = stem(word);
+    TOKEN_PARTS.set(key, [...new Set([...(TOKEN_PARTS.get(key) ?? []), ...parts.split(' ')])]);
+  }
+}
+
+/** As partes que o contrato de tokens de cada componente já define (fundo, texto, borda…). */
+const CONTRACT_PARTS = new Set(['color', 'background', 'surface', 'text', 'icon', 'border']);
 
 /** Palavras que fazem da tarefa uma pergunta sobre token. */
 const TOKEN_ASK = new Set(
@@ -330,7 +341,7 @@ const TOKEN_PAGES: Record<string, string> = {
 };
 
 /** O token que a pergunta pede, pelo papel ("cor do texto de erro" → `--color-text-alert`). */
-export function readTokens(task: string, entries: AiIndexEntry[]) {
+export function readTokens(task: string, entries: AiIndexEntry[], { described = false } = {}) {
   if (![...words(task)].some((word) => TOKEN_ASK.has(word))) return [];
   const asked = stems(task);
   const scored = entries
@@ -339,15 +350,24 @@ export function readTokens(task: string, entries: AiIndexEntry[]) {
       const parts = new Set(entry.names.split(' '));
       const text = new Set(stems(entry.text));
       let points = 0;
+      let inText = 0;
+      let specific = false;
       for (const word of asked) {
         const mapped = TOKEN_PARTS.get(word) ?? [];
-        points += mapped.some((part) => parts.has(part)) || parts.has(word) ? 3 : text.has(word) ? 1 : 0;
+        const named = mapped.some((part) => parts.has(part)) || parts.has(word);
+        if (mapped.some((part) => parts.has(part) && !CONTRACT_PARTS.has(part))) specific = true;
+        // Só o assunto conta ("modal"), não os termos de token ("fundo", "cor").
+        if (!named && text.has(word) && !TOKEN_PARTS.has(word) && !TOKEN_ASK.has(word)) inText += 1;
+        points += named ? 3 : text.has(word) ? 1 : 0;
       }
       // Cada parte do nome que a pergunta não pediu pesa um pouco: `--color-text-alert` ganha de
       // `--color-text-on-alert` em "cor do texto de erro".
-      return { entry, score: points - parts.size / 10 };
+      return { entry, score: points - parts.size / 10, inText, specific };
     })
-    .filter((item) => item.score > 0)
+    // `described`: a tarefa cita um componente. Vale o token cuja descrição fala do assunto
+    // ("sombra de um modal") ou pedido por um termo próprio ("escurecimento" → scrim). Só cor,
+    // fundo, texto ou borda não: isso o contrato do componente responde ("fundo do botão").
+    .filter((item) => item.score > 0 && (!described || item.inText > 0 || item.specific))
     // No empate, o `-default` e o nome mais curto: o token de uso geral.
     .sort(
       (a, b) =>
@@ -431,7 +451,13 @@ export type AiFact =
   | { id: string; kind: 'changelog'; href: string };
 
 /** Palavras de quem quer saber o que mudou. */
-const CHANGES = new Set(['mudou', 'mudaram', 'mudanca', 'mudancas', 'novidade', 'novidades', 'changelog', 'lancamento', 'atualizacao']);
+const CHANGES = new Set(['mudou', 'mudaram', 'changelog']);
+/**
+ * Palavras que também são assunto de tarefa ("formulário de lançamento de notas"): só valem
+ * junto com o Giro ou a versão.
+ */
+const CHANGES_WEAK = new Set(['mudanca', 'mudancas', 'novidade', 'novidades', 'lancamento', 'atualizacao']);
+const ABOUT_GIRO = new Set(['giro', 'versao', 'versoes']);
 
 /** Fatos que a pergunta pede: a situação de um componente no Flutter, onde está o que mudou. */
 export function readFacts(task: string, main: AiIndexEntry | undefined): AiFact[] {
@@ -447,7 +473,10 @@ export function readFacts(task: string, main: AiIndexEntry | undefined): AiFact[
       href: HUB.components,
     });
   }
-  if ([...said].some((word) => CHANGES.has(word))) facts.push({ id: 'changelog', kind: 'changelog', href: HUB.changelog });
+  const asksChanges =
+    [...said].some((word) => CHANGES.has(word)) ||
+    ([...said].some((word) => CHANGES_WEAK.has(word)) && [...said].some((word) => ABOUT_GIRO.has(word)));
+  if (asksChanges) facts.push({ id: 'changelog', kind: 'changelog', href: HUB.changelog });
   return facts;
 }
 
@@ -506,8 +535,14 @@ export interface AiReading {
  */
 export function readTask(task: string, entries: AiIndexEntry[], context?: AiIndexEntry, platform?: Platform): AiReading {
   const gaps = readGaps(task, entries);
-  const tokens = readTokens(task, entries);
   const main = mainComponent(task, entries);
+  // "A cor de fundo do botão" é do Button: a página dele traz o contrato de tokens, e um token
+  // geral (`--color-background-default`) responderia errado. Com um componente citado pelo nome
+  // ou pelo apelido inteiro, só vale o token que fala dele. Pelo radical não: "texto" lembra a
+  // TextArea, mas "cor do texto de erro" pede um token.
+  const said = words(task);
+  const called = main && [...wordsOf(main.title), ...wordsOf(ALSO_KNOWN_AS[main.title] ?? '')].some((word) => said.has(word));
+  const tokens = readTokens(task, entries, { described: Boolean(called) });
   const props = main && !tokens.length && isQuestion(task) ? readProps(task, main) : [];
   const facts = readFacts(task, main);
   let focus = readIntent(task, entries);
@@ -551,7 +586,8 @@ export type Platform = 'react' | 'flutter';
 /** A plataforma citada na tarefa ("no Flutter", "em React"), se houver. */
 export function platformOf(task: string): Platform | undefined {
   const said = words(task);
-  if (['flutter', 'dart', 'widget', 'widgets'].some((word) => said.has(word))) return 'flutter';
+  // "Widget" sozinho não: na web também se diz "widget de busca".
+  if (['flutter', 'dart'].some((word) => said.has(word))) return 'flutter';
   if (['react', 'tsx', 'jsx', 'nextjs'].some((word) => said.has(word))) return 'react';
   return undefined;
 }
@@ -567,7 +603,7 @@ const FLUTTER_LINE: Record<NonNullable<AiIndexEntry['flutter']>['status'], (comp
 /** As respostas diretas em texto, para irem junto no pedido à IA (lib/ai-prompt.ts). */
 export function answerLines({ tokens, props, facts }: Pick<AiReading, 'tokens' | 'props' | 'facts'>, site = '') {
   return [
-    ...tokens.map((token) => `Token ${token.name}: ${token.description}`),
+    ...tokens.map((token) => `Token ${token.name}${token.description ? `: ${token.description}` : '.'}`),
     ...props.map((prop) => `Prop ${prop.name} do ${prop.component}: ${prop.description}`),
     ...facts.map((fact) =>
       fact.kind === 'flutter' ? FLUTTER_LINE[fact.status](fact.component, fact.widget) : `O que mudou em cada versão: ${site}${fact.href}`,

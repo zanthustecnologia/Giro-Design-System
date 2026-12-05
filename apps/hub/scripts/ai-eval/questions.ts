@@ -40,6 +40,8 @@ export const QUESTIONS: Question[] = [
   /* ---------- Criar: a pessoa descreve o que vai fazer ---------- */
   { q: 'Tela de login com e-mail e senha', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
   { q: 'Cadastro de cliente com nome, CPF e telefone', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'], pages: ['Formulários'] }, ok: { components: ['Button'] } },
+  // "Lançamento" também é palavra de quem pergunta o que mudou: aqui é o assunto da tarefa.
+  { q: 'Formulário de lançamento de notas fiscais', who: 'produto', kind: 'criar', expect: { components: ['TextField'], pages: ['Formulários'] }, ok: { components: ['Button'] } },
   {
     q: 'Listagem de pedidos com filtro por status e busca',
     who: 'desenvolvimento',
@@ -95,6 +97,10 @@ export const QUESTIONS: Question[] = [
   { q: 'Cor do texto secundário', who: 'design', kind: 'token', expect: { tokens: ['--color-text-secondary'] } },
   { q: 'Raio de borda totalmente redondo', who: 'design', kind: 'token', expect: { tokens: ['--radius-full'] }, ok: { tokens: ['--radius-round'] } },
   { q: 'Cor do fundo de escurecimento atrás do modal', who: 'desenvolvimento', kind: 'token', expect: { tokens: ['--color-scrim'] }, ok: { tokens: ['--opacity-scrim'] } },
+  // "Interativo" e "interno" têm o mesmo radical: um não pode apagar o outro.
+  { q: 'Cor interativa primária', who: 'design', kind: 'token', expect: { tokens: ['--color-interactive-primary-default'] } },
+  // A cor de um componente está no contrato dele, não num token geral.
+  { q: 'Qual a cor de fundo do botão?', who: 'design', kind: 'token', expect: { components: ['Button'] }, ok: { pages: ['Cores', 'Formulários'] } },
 
   /* ---------- Como uso? ---------- */
   { q: 'Como mostro o erro num TextField?', who: 'desenvolvimento', kind: 'como', expect: { components: ['TextField'], props: ['TextField.errorMessage'] }, ok: { props: ['TextField.error'] } },
@@ -108,6 +114,7 @@ export const QUESTIONS: Question[] = [
 
   /* ---------- O que mudou? ---------- */
   { q: 'O que mudou na última versão?', who: 'desenvolvimento', kind: 'versao', expect: { answers: ['changelog'] } },
+  { q: 'Quais as novidades do Giro?', who: 'produto', kind: 'versao', expect: { answers: ['changelog'] } },
 
   /* ---------- Por onde começo? ---------- */
   { q: 'Por onde começo a usar o Giro?', who: 'chegando', kind: 'comecar', expect: { pages: ['Comece aqui'] } },

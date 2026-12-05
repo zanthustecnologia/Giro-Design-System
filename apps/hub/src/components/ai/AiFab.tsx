@@ -77,6 +77,8 @@ const PinIcon = () => (
 
 /** Tamanho máximo do trecho selecionado que vai junto (caracteres). */
 const EXCERPT_MAX = 1200;
+/** Do clique ao console aberto: a seleção guardada no clique só vale dentro deste tempo. */
+const KEPT_MS = 1500;
 
 /** Duração da saída (a do --motion-duration-collapse), para desmontar depois da animação. */
 const CLOSE_MS = 180;
@@ -120,7 +122,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
   const [platform, setPlatform] = useState<Platform | undefined>(undefined);
   // O trecho que a pessoa selecionou na página antes de abrir: vai junto como contexto.
   const [excerpt, setExcerpt] = useState('');
-  const selection = useRef('');
+  const selection = useRef({ text: '', at: 0 });
   const signal = useRef<PersonaSignal>({ impulse: 0 });
   const moodTimer = useRef<number | undefined>(undefined);
   const fab = useRef<HTMLButtonElement>(null);
@@ -186,7 +188,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
   useEffect(() => {
     const keep = (event: PointerEvent) => {
       if (panel.current?.contains(event.target as Node)) return;
-      selection.current = window.getSelection()?.toString().trim() ?? '';
+      selection.current = { text: window.getSelection()?.toString().trim() ?? '', at: Date.now() };
     };
     document.addEventListener('pointerdown', keep, true);
     return () => document.removeEventListener('pointerdown', keep, true);
@@ -214,8 +216,11 @@ export default function AiFab({ versions, page }: AiFabProps) {
   // Ao abrir: foco no campo, o índice do Giro para ler a tarefa; Esc e clique fora fecham.
   useEffect(() => {
     if (!open) return;
-    // Pelo teclado não há clique: vale a seleção de agora.
-    const selected = window.getSelection()?.toString().trim() || selection.current;
+    // Vale a seleção de agora; a guardada, só se o clique que abriu acabou de tirá-la. Uma
+    // seleção desfeita antes (clique em outro lugar e atalho depois) não volta.
+    const kept = Date.now() - selection.current.at < KEPT_MS ? selection.current.text : '';
+    selection.current = { text: '', at: 0 };
+    const selected = window.getSelection()?.toString().trim() || kept;
     setExcerpt(selected.length >= 3 ? selected.slice(0, EXCERPT_MAX) : '');
     field.current?.focus();
     // A apresentação completa só na primeira vez da sessão.
@@ -446,14 +451,16 @@ export default function AiFab({ versions, page }: AiFabProps) {
     return review.components.length || total ? VOICE.reviewed(review.counts) : VOICE.noGiro;
   };
   // A resposta direta vem primeiro: a situação no Flutter, o token, a prop, o que mudou.
-  const flutter = direct.facts.find((fact) => fact.kind === 'flutter');
+  // A situação no Flutter só é a resposta quando a pergunta é sobre um componente no Flutter.
+  // Com a plataforma lembrada e vários achados, ela diz o que achou e os widgets ficam na lista.
+  const flutter = said === 'flutter' && focus.length <= 1 ? direct.facts.find((fact) => fact.kind === 'flutter') : undefined;
   const replied = flutter?.kind === 'flutter'
     ? VOICE.flutter(flutter.component, flutter.status, flutter.widget)
     : direct.tokens.length
       ? VOICE.token(direct.tokens)
       : direct.props.length
         ? VOICE.prop(direct.props[0].component, direct.props)
-        : direct.facts.length
+        : direct.facts.some((fact) => fact.kind === 'changelog')
           ? VOICE.changelog(versions.react)
           : '';
   const answer = isCode

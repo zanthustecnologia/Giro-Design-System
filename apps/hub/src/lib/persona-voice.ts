@@ -45,7 +45,9 @@ export const VOICE = {
   token: (tokens: { name: string; description: string }[]) =>
     tokens.length > 1
       ? `Use ${listNames(tokens.map((token) => token.name))}, pelo papel de cada um.`
-      : `Use ${tokens[0].name}: ${sentence(tokens[0].description)}.`,
+      : tokens[0].description
+        ? `Use ${tokens[0].name}: ${sentence(tokens[0].description)}.`
+        : `Use ${tokens[0].name}.`,
   prop: (component: string, props: { name: string; description: string }[]) =>
     props.length > 1
       ? `No ${component}, veja as props ${listNames(props.map((prop) => prop.name))}.`
