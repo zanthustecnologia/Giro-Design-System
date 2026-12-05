@@ -3,3 +3,4 @@
 lib/tokens/giro_tokens.dart text eol=lf
 lib/tokens/giro_specs.dart text eol=lf
 lib/tokens/giro_css_values.dart text eol=lf
+lib/tokens/giro_brand.dart text eol=lf

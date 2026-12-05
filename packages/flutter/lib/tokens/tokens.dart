@@ -5,3 +5,6 @@ export 'giro_tokens.dart';
 
 // Tokens de cada componente (Giro<Componente>Spec).
 export 'giro_specs.dart';
+
+// Marca do produto (GiroBrand), pelo contrato de marca.
+export 'giro_brand.dart' show GiroBrand, GiroBrandDark;

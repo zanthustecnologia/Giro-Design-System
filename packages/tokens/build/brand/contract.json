@@ -1,0 +1,372 @@
+{
+  "$description": "Gerado por packages/tokens/scripts/build-brand.mjs a partir de src/brand/contract.json. Não edite.",
+  "version": 3,
+  "minContrast": 4.5,
+  "font": {
+    "cssVar": "--font-family-primary",
+    "family": "Figtree",
+    "weights": [
+      400,
+      500,
+      700
+    ]
+  },
+  "background": {
+    "light": "#FFFFFF",
+    "dark": "#111119"
+  },
+  "scales": [
+    {
+      "id": "primary",
+      "title": "Primária",
+      "kind": "brand",
+      "steps": [
+        {
+          "step": "100",
+          "role": "Fundo suave",
+          "cssVar": "--color-brand-primary-100",
+          "dart": "brandPrimary100",
+          "giro": "#CADAFF"
+        },
+        {
+          "step": "300",
+          "role": "Texto, ícone e borda no escuro",
+          "cssVar": "--color-brand-primary-300",
+          "dart": "brandPrimary300",
+          "giro": "#4F83FB"
+        },
+        {
+          "step": "500",
+          "role": "Principal",
+          "cssVar": "--color-brand-primary-500",
+          "dart": "brandPrimary500",
+          "giro": "#3B45F2"
+        },
+        {
+          "step": "600",
+          "role": "Hover",
+          "cssVar": "--color-brand-primary-600",
+          "dart": "brandPrimary600",
+          "giro": "#3032D6"
+        },
+        {
+          "step": "700",
+          "role": "Pressionado; fundo suave no escuro",
+          "cssVar": "--color-brand-primary-700",
+          "dart": "brandPrimary700",
+          "giro": "#0D1874"
+        },
+        {
+          "step": "on",
+          "role": "Texto e ícone sobre a cor",
+          "cssVar": "--color-brand-primary-on",
+          "dart": "brandPrimaryOn",
+          "giro": "#FFFFFF"
+        }
+      ],
+      "checks": [
+        {
+          "label": "Botão (on sobre 500)",
+          "theme": "both",
+          "fg": "on",
+          "bg": "500"
+        },
+        {
+          "label": "Hover (on sobre 600)",
+          "theme": "both",
+          "fg": "on",
+          "bg": "600"
+        },
+        {
+          "label": "Pressionado (on sobre 700)",
+          "theme": "both",
+          "fg": "on",
+          "bg": "700"
+        },
+        {
+          "label": "Texto de marca (500 sobre o fundo)",
+          "theme": "light",
+          "fg": "500",
+          "bg": {
+            "light": "#FFFFFF",
+            "dark": "#111119"
+          }
+        },
+        {
+          "label": "Texto de marca (300 sobre o fundo)",
+          "theme": "dark",
+          "fg": "300",
+          "bg": {
+            "light": "#FFFFFF",
+            "dark": "#111119"
+          }
+        },
+        {
+          "label": "Chip e aviso (texto sobre o 100)",
+          "theme": "light",
+          "fg": {
+            "light": "#111119",
+            "dark": "#FFFFFF"
+          },
+          "bg": "100"
+        },
+        {
+          "label": "Chip e aviso (texto sobre o 700)",
+          "theme": "dark",
+          "fg": {
+            "light": "#111119",
+            "dark": "#FFFFFF"
+          },
+          "bg": "700"
+        }
+      ]
+    },
+    {
+      "id": "secondary",
+      "title": "Secundária",
+      "kind": "brand",
+      "steps": [
+        {
+          "step": "100",
+          "role": "Fundo suave",
+          "cssVar": "--color-brand-secondary-100",
+          "dart": "brandSecondary100",
+          "giro": "#EEFFD8"
+        },
+        {
+          "step": "300",
+          "role": "Texto, ícone e borda no escuro",
+          "cssVar": "--color-brand-secondary-300",
+          "dart": "brandSecondary300",
+          "giro": "#D3FF9A"
+        },
+        {
+          "step": "500",
+          "role": "Principal",
+          "cssVar": "--color-brand-secondary-500",
+          "dart": "brandSecondary500",
+          "giro": "#8CD92A"
+        },
+        {
+          "step": "600",
+          "role": "Hover",
+          "cssVar": "--color-brand-secondary-600",
+          "dart": "brandSecondary600",
+          "giro": "#7FC721"
+        },
+        {
+          "step": "700",
+          "role": "Pressionado; fundo suave no escuro",
+          "cssVar": "--color-brand-secondary-700",
+          "dart": "brandSecondary700",
+          "giro": "#549500"
+        },
+        {
+          "step": "on",
+          "role": "Texto e ícone sobre a cor",
+          "cssVar": "--color-brand-secondary-on",
+          "dart": "brandSecondaryOn",
+          "giro": "#111119"
+        }
+      ],
+      "checks": [
+        {
+          "label": "Botão (on sobre 500)",
+          "theme": "both",
+          "fg": "on",
+          "bg": "500"
+        },
+        {
+          "label": "Hover (on sobre 600)",
+          "theme": "both",
+          "fg": "on",
+          "bg": "600"
+        },
+        {
+          "label": "Pressionado (on sobre 700)",
+          "theme": "both",
+          "fg": "on",
+          "bg": "700"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "title": "Sucesso",
+      "kind": "feedback",
+      "steps": [
+        {
+          "step": "100",
+          "role": "Fundo suave",
+          "cssVar": "--color-feedback-success-100",
+          "dart": "feedbackSuccess100",
+          "giro": "#C1FAE6"
+        },
+        {
+          "step": "300",
+          "role": "Texto e ícone no escuro",
+          "cssVar": "--color-feedback-success-300",
+          "dart": "feedbackSuccess300",
+          "giro": "#6CF4C3"
+        },
+        {
+          "step": "500",
+          "role": "Fundo de destaque",
+          "cssVar": "--color-feedback-success-500",
+          "dart": "feedbackSuccess500",
+          "giro": "#0AED9B"
+        },
+        {
+          "step": "700",
+          "role": "Tom escuro",
+          "cssVar": "--color-feedback-success-700",
+          "dart": "feedbackSuccess700",
+          "giro": "#0AB16B"
+        },
+        {
+          "step": "800",
+          "role": "Texto e ícone no claro",
+          "cssVar": "--color-feedback-success-800",
+          "dart": "feedbackSuccess800",
+          "giro": "#0C784B"
+        },
+        {
+          "step": "900",
+          "role": "Fundo suave no escuro",
+          "cssVar": "--color-feedback-success-900",
+          "dart": "feedbackSuccess900",
+          "giro": "#0A4D33"
+        }
+      ],
+      "checks": [
+        {
+          "label": "Texto sobre sucesso (escuro sobre 500)",
+          "theme": "both",
+          "fg": {
+            "light": "#111119",
+            "dark": "#111119"
+          },
+          "bg": "500"
+        },
+        {
+          "label": "Texto de sucesso (800 sobre o fundo)",
+          "theme": "light",
+          "fg": "800",
+          "bg": {
+            "light": "#FFFFFF",
+            "dark": "#111119"
+          }
+        },
+        {
+          "label": "Texto de sucesso (300 sobre o fundo)",
+          "theme": "dark",
+          "fg": "300",
+          "bg": {
+            "light": "#FFFFFF",
+            "dark": "#111119"
+          }
+        },
+        {
+          "label": "Chip e aviso (texto sobre o 100)",
+          "theme": "light",
+          "fg": {
+            "light": "#111119",
+            "dark": "#FFFFFF"
+          },
+          "bg": "100"
+        },
+        {
+          "label": "Chip e aviso (texto sobre o 900)",
+          "theme": "dark",
+          "fg": {
+            "light": "#111119",
+            "dark": "#FFFFFF"
+          },
+          "bg": "900"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "title": "Alerta",
+      "kind": "feedback",
+      "steps": [
+        {
+          "step": "100",
+          "role": "Fundo suave",
+          "cssVar": "--color-feedback-alert-100",
+          "dart": "feedbackAlert100",
+          "giro": "#FFC7D8"
+        },
+        {
+          "step": "300",
+          "role": "Texto, ícone e ação no escuro",
+          "cssVar": "--color-feedback-alert-300",
+          "dart": "feedbackAlert300",
+          "giro": "#FF7495"
+        },
+        {
+          "step": "500",
+          "role": "Ação no claro",
+          "cssVar": "--color-feedback-alert-500",
+          "dart": "feedbackAlert500",
+          "giro": "#E81E42"
+        },
+        {
+          "step": "700",
+          "role": "Texto e ícone no claro; fundo de destaque",
+          "cssVar": "--color-feedback-alert-700",
+          "dart": "feedbackAlert700",
+          "giro": "#B4052F"
+        }
+      ],
+      "checks": [
+        {
+          "label": "Texto sobre alerta (branco sobre 700)",
+          "theme": "both",
+          "fg": {
+            "light": "#FFFFFF",
+            "dark": "#FFFFFF"
+          },
+          "bg": "700"
+        },
+        {
+          "label": "Texto de alerta (700 sobre o fundo)",
+          "theme": "light",
+          "fg": "700",
+          "bg": {
+            "light": "#FFFFFF",
+            "dark": "#111119"
+          }
+        },
+        {
+          "label": "Texto de alerta (300 sobre o fundo)",
+          "theme": "dark",
+          "fg": "300",
+          "bg": {
+            "light": "#FFFFFF",
+            "dark": "#111119"
+          }
+        },
+        {
+          "label": "Chip e aviso (texto sobre o 100)",
+          "theme": "light",
+          "fg": {
+            "light": "#111119",
+            "dark": "#FFFFFF"
+          },
+          "bg": "100"
+        },
+        {
+          "label": "Chip e aviso (texto sobre o 700)",
+          "theme": "dark",
+          "fg": {
+            "light": "#111119",
+            "dark": "#FFFFFF"
+          },
+          "bg": "700"
+        }
+      ]
+    }
+  ]
+}

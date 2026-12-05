@@ -323,7 +323,8 @@ abstract final class GiroTokens {
 /// Cores core do Giro. A marca do produto troca estas cores (contrato de marca do
 /// `@giro-ds/tokens`), e os papéis do [GiroColorScheme] acompanham.
 ///
-/// `GiroPalette()` é a marca Giro.
+/// `GiroPalette()` é a marca Giro. Para a marca do produto, use o `GiroBrand`, que troca
+/// só o que o contrato de marca permite e monta a paleta de cada tema.
 @immutable
 class GiroPalette {
   const GiroPalette({
@@ -468,77 +469,6 @@ class GiroPalette {
 
   /// `--color-neutral-900`
   final Color neutral900;
-
-  GiroPalette copyWith({
-    Color? brandPrimary100,
-    Color? brandPrimary300,
-    Color? brandPrimary500,
-    Color? brandPrimary600,
-    Color? brandPrimary700,
-    Color? brandPrimaryOn,
-    Color? brandSecondary100,
-    Color? brandSecondary300,
-    Color? brandSecondary500,
-    Color? brandSecondary600,
-    Color? brandSecondary700,
-    Color? brandSecondaryOn,
-    Color? feedbackAlert100,
-    Color? feedbackAlert300,
-    Color? feedbackAlert500,
-    Color? feedbackAlert700,
-    Color? feedbackSuccess100,
-    Color? feedbackSuccess300,
-    Color? feedbackSuccess500,
-    Color? feedbackSuccess700,
-    Color? feedbackSuccess800,
-    Color? feedbackSuccess900,
-    Color? neutral0,
-    Color? neutral100,
-    Color? neutral200,
-    Color? neutral300,
-    Color? neutral600,
-    Color? neutral700,
-    Color? neutral800,
-    Color? neutral825,
-    Color? neutral850,
-    Color? neutral875,
-    Color? neutral900,
-  }) =>
-      GiroPalette(
-        brandPrimary100: brandPrimary100 ?? this.brandPrimary100,
-        brandPrimary300: brandPrimary300 ?? this.brandPrimary300,
-        brandPrimary500: brandPrimary500 ?? this.brandPrimary500,
-        brandPrimary600: brandPrimary600 ?? this.brandPrimary600,
-        brandPrimary700: brandPrimary700 ?? this.brandPrimary700,
-        brandPrimaryOn: brandPrimaryOn ?? this.brandPrimaryOn,
-        brandSecondary100: brandSecondary100 ?? this.brandSecondary100,
-        brandSecondary300: brandSecondary300 ?? this.brandSecondary300,
-        brandSecondary500: brandSecondary500 ?? this.brandSecondary500,
-        brandSecondary600: brandSecondary600 ?? this.brandSecondary600,
-        brandSecondary700: brandSecondary700 ?? this.brandSecondary700,
-        brandSecondaryOn: brandSecondaryOn ?? this.brandSecondaryOn,
-        feedbackAlert100: feedbackAlert100 ?? this.feedbackAlert100,
-        feedbackAlert300: feedbackAlert300 ?? this.feedbackAlert300,
-        feedbackAlert500: feedbackAlert500 ?? this.feedbackAlert500,
-        feedbackAlert700: feedbackAlert700 ?? this.feedbackAlert700,
-        feedbackSuccess100: feedbackSuccess100 ?? this.feedbackSuccess100,
-        feedbackSuccess300: feedbackSuccess300 ?? this.feedbackSuccess300,
-        feedbackSuccess500: feedbackSuccess500 ?? this.feedbackSuccess500,
-        feedbackSuccess700: feedbackSuccess700 ?? this.feedbackSuccess700,
-        feedbackSuccess800: feedbackSuccess800 ?? this.feedbackSuccess800,
-        feedbackSuccess900: feedbackSuccess900 ?? this.feedbackSuccess900,
-        neutral0: neutral0 ?? this.neutral0,
-        neutral100: neutral100 ?? this.neutral100,
-        neutral200: neutral200 ?? this.neutral200,
-        neutral300: neutral300 ?? this.neutral300,
-        neutral600: neutral600 ?? this.neutral600,
-        neutral700: neutral700 ?? this.neutral700,
-        neutral800: neutral800 ?? this.neutral800,
-        neutral825: neutral825 ?? this.neutral825,
-        neutral850: neutral850 ?? this.neutral850,
-        neutral875: neutral875 ?? this.neutral875,
-        neutral900: neutral900 ?? this.neutral900,
-      );
 }
 
 /// Papéis de cor do Giro (`--color-*` semânticos), claros ou escuros, para a marca dada.

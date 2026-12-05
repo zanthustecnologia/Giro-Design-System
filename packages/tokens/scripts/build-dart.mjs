@@ -11,66 +11,22 @@
 // O que muda com tema ou marca (cor) é lido de uma instância; o resto é constante.
 // As referências continuam referências: o papel de cor aponta para a paleta, como o
 // semântico aponta para o core no CSS. Por isso a marca do produto troca só a paleta.
-import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+import { components as allComponents, camel, colorName, contract, contractTokens, core, cssName, dark, fail, identifier, kebab, refOf, resolve, root, semantic } from './source.mjs';
+
 const OUT = join(root, 'build/dart');
 const FLUTTER = join(root, '../flutter/lib/tokens');
 
-// ─── Leitura ─────────────────────────────────────────────────────────────────
-
-const walk = (dir) =>
-  readdirSync(dir, { withFileTypes: true })
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.json') ? [join(dir, e.name)] : []));
-
-function flatten(node, path, out) {
-  if (node && typeof node === 'object' && 'value' in node) {
-    out.set(path.join('.'), { path, value: node.value, type: node.type, comment: node.comment });
-    return;
-  }
-  for (const key of Object.keys(node)) flatten(node[key], [...path, key], out);
-}
-
-function load(dir) {
-  const out = new Map();
-  for (const file of walk(join(root, 'src', dir))) flatten(JSON.parse(readFileSync(file, 'utf8')), [], out);
-  return out;
-}
-
-const core = load('core');
-const semantic = load('semantic');
-const darkOverrides = load('themes/dark');
 // A família tipográfica faz parte da marca do produto: no Flutter ela vem do tema (textTheme),
-// não de uma constante. Por isso os tokens de família ficam fora do Dart.
+// não de uma constante. Por isso os tokens de família ficam fora das constantes.
 const brandFont = (token) => token.type === 'fontFamily';
-const components = new Map([...load('components')].filter(([, token]) => !brandFont(token)));
-
-for (const key of darkOverrides.keys()) {
-  if (!semantic.has(key)) fail(`o tema escuro troca ${key}, que não existe no semântico`);
-}
-const dark = new Map([...semantic, ...darkOverrides]);
+const components = new Map([...allComponents].filter(([, token]) => !brandFont(token)));
 
 // ─── Nomes ───────────────────────────────────────────────────────────────────
 
-const kebab = (path) => path.map((s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()).join('-');
-const camel = (name) => name.split('-').map((s, i) => (i ? s[0].toUpperCase() + s.slice(1) : s)).join('');
 const pascal = (name) => camel(name)[0].toUpperCase() + camel(name).slice(1);
-
-const RESERVED = new Set(
-  'assert break case catch class const continue default do else enum extends false final finally for if in is new null rethrow return super switch this throw true try var void while with'.split(' '),
-);
-
-function identifier(name, where) {
-  if (!/^[a-z][A-Za-z0-9]*$/.test(name) || RESERVED.has(name)) fail(`${where}: "${name}" não serve como nome no Dart`);
-  return name;
-}
-
-const cssName = (token) => `--${kebab(token.path)}`;
-/** Nome do papel de cor: o do CSS sem o "color-". */
-const colorName = (token) => identifier(camel(kebab(token.path.slice(1))), cssName(token));
 const tokenName = (token) => identifier(camel(kebab(token.path)), cssName(token));
 const componentOf = (token) => token.path[0];
 const specClass = (component) => `Giro${pascal(kebab([component]))}Spec`;
@@ -95,7 +51,6 @@ const DART_TYPE = {
 };
 
 const dartType = (token) => DART_TYPE[token.type] ?? fail(`${cssName(token)}: tipo "${token.type}" sem equivalente no Dart`);
-const refOf = (value) => (typeof value === 'string' ? value.match(/^\{([^}]+)\}$/)?.[1] : undefined);
 const num = (n) => (Number.isInteger(n) ? n.toFixed(1) : String(n));
 
 function color(hex, where) {
@@ -148,15 +103,6 @@ function literal(token, value) {
     default:
       return fail(`${where}: tipo "${token.type}" sem equivalente no Dart`);
   }
-}
-
-/** Valor final de um token, seguindo as referências pelo semântico (no tema dado) e pelo core. */
-function resolve(token, theme, seen = []) {
-  const ref = refOf(token.value);
-  if (!ref) return { token, value: token.value };
-  if (seen.includes(ref)) fail(`referência circular: ${[...seen, ref].join(' → ')}`);
-  const next = theme.get(ref) ?? core.get(ref) ?? fail(`${cssName(token)} aponta para {${ref}}, que não existe`);
-  return resolve(next, theme, [...seen, ref]);
 }
 
 /**
@@ -230,7 +176,8 @@ const giroTokens = [
   '/// Cores core do Giro. A marca do produto troca estas cores (contrato de marca do',
   '/// `@giro-ds/tokens`), e os papéis do [GiroColorScheme] acompanham.',
   '///',
-  '/// `GiroPalette()` é a marca Giro.',
+  '/// `GiroPalette()` é a marca Giro. Para a marca do produto, use o `GiroBrand`, que troca',
+  '/// só o que o contrato de marca permite e monta a paleta de cada tema.',
   '@immutable',
   'class GiroPalette {',
   '  const GiroPalette({',
@@ -238,13 +185,6 @@ const giroTokens = [
   '  });',
   '',
   coreColors.map((t) => `${doc(t)}\n  final Color ${colorName(t)};`).join('\n\n'),
-  '',
-  '  GiroPalette copyWith({',
-  coreColors.map((t) => `    Color? ${colorName(t)},`).join('\n'),
-  '  }) =>',
-  '      GiroPalette(',
-  coreColors.map((t) => `        ${colorName(t)}: ${colorName(t)} ?? this.${colorName(t)},`).join('\n'),
-  '      );',
   '}',
   '',
   '/// Papéis de cor do Giro (`--color-*` semânticos), claros ou escuros, para a marca dada.',
@@ -356,11 +296,110 @@ const giroCssValues = [
   '',
 ].join('\n');
 
+// ─── Marca (contrato) ────────────────────────────────────────────────────────
+
+const fontToken = core.get(contract.font.token) ?? fail(`o contrato da marca cita ${contract.font.token}, que não existe no core`);
+const brandFields = contractTokens.map(({ scale, role, token }) => ({ name: colorName(token), token, scale, role }));
+
+/** Lado de um par de contraste: passo da escala (`500`) ou papel semântico (`{color.text.primary}`). */
+function checkSide(scale, side) {
+  const ref = refOf(side);
+  if (!ref) {
+    const field = brandFields.find((f) => f.scale === scale && f.token.path.at(-1) === side);
+    return `p.${(field ?? fail(`o par de contraste cita o passo ${side}, que a escala ${scale.id} não tem`)).name}`;
+  }
+  const role = semantic.get(ref);
+  if (role?.type !== 'color') fail(`o par de contraste cita {${ref}}, que não é um papel de cor`);
+  return `c.${colorName(role)}`;
+}
+
+const giroBrand = [
+  ...HEADER,
+  "import 'package:flutter/material.dart';",
+  '',
+  "import 'giro_tokens.dart';",
+  '',
+  `/// Marca do produto, pelo contrato de marca do Giro (versão ${contract.version}): os tokens core que o`,
+  '/// produto pode trocar e a família tipográfica. `GiroBrand()` é a marca Giro.',
+  '///',
+  '/// O Playground de temas do Hub exporta um `giro_brand.dart` pronto, com o contraste conferido.',
+  '/// A fonte da marca precisa estar no app (`fonts:` no pubspec.yaml).',
+  '@immutable',
+  'class GiroBrand {',
+  '  const GiroBrand({',
+  brandFields.map(({ name, token }) => `    this.${name} = const ${literal(token, resolve(token, core).value)},`).join('\n'),
+  `    this.fontFamily = ${literal(fontToken, resolve(fontToken, core).value)},`,
+  '    this.dark,',
+  '  });',
+  '',
+  '  /// A marca Giro.',
+  '  static const giro = GiroBrand();',
+  '',
+  '  /// Versão do contrato de marca que esta classe segue.',
+  `  static const contractVersion = ${contract.version};`,
+  '',
+  brandFields.map(({ name, token, scale, role }) => `  /// \`${cssName(token)}\`: ${scale.title}, ${role.toLowerCase()}.\n  final Color ${name};`).join('\n\n'),
+  '',
+  `  /// Família tipográfica (\`${cssName(fontToken)}\`). Precisa dos pesos ${contract.font.weights.join(', ')} e de estar no app.`,
+  '  final String fontFamily;',
+  '',
+  '  /// Valores próprios do tema escuro, só o que muda. Sem ele, o escuro usa os mesmos do claro.',
+  '  final GiroBrandDark? dark;',
+  '',
+  '  /// A paleta do tema: a do Giro com os tokens da marca (no escuro, com os valores próprios dele).',
+  '  GiroPalette palette(Brightness brightness) {',
+  '    final d = brightness == Brightness.dark ? dark : null;',
+  '    return GiroPalette(',
+  brandFields.map(({ name }) => `      ${name}: d?.${name} ?? ${name},`).join('\n'),
+  '    );',
+  '  }',
+  '}',
+  '',
+  '/// Valores da marca só para o tema escuro (bloco `[data-theme="dark"]` do contrato).',
+  '/// O que ficar de fora usa o valor do claro.',
+  '@immutable',
+  'class GiroBrandDark {',
+  '  const GiroBrandDark({',
+  brandFields.map(({ name }) => `    this.${name},`).join('\n'),
+  '  });',
+  '',
+  brandFields.map(({ name, token }) => `  /// \`${cssName(token)}\` no escuro.\n  final Color? ${name};`).join('\n\n'),
+  '}',
+  '',
+  '/// Contraste mínimo de cada par do contrato de marca.',
+  `const giroBrandMinContrast = ${num(contract.minContrast)};`,
+  '',
+  '/// Um par de cores que a marca precisa sustentar. [theme] é `light` ou `dark` (o par só vale',
+  '/// nesse tema) ou `both` (nos dois; no escuro, só se a marca tiver valores próprios). [p] é a',
+  '/// paleta do tema e [c] o esquema de cores dele.',
+  'typedef GiroBrandCheck = ({',
+  '  String scale,',
+  '  String label,',
+  '  String theme,',
+  '  Color Function(GiroPalette p, GiroColorScheme c) foreground,',
+  '  Color Function(GiroPalette p, GiroColorScheme c) background,',
+  '});',
+  '',
+  '/// Os pares do contrato de marca.',
+  'final List<GiroBrandCheck> giroBrandChecks = [',
+  contract.scales
+    .flatMap((scale) =>
+      scale.checks.map(
+        (check) =>
+          `  (scale: '${scale.title}', label: '${check.label}', theme: '${check.theme}', foreground: (p, c) => ${checkSide(scale, check.fg)}, background: (p, c) => ${checkSide(scale, check.bg)}),`,
+      ),
+    )
+    .join('\n'),
+  '];',
+  '',
+].join('\n');
+
 // ─── Escrita ─────────────────────────────────────────────────────────────────
 
 const files = {
   'giro_tokens.dart': giroTokens,
   'giro_specs.dart': giroSpecs,
+  'giro_brand.dart': giroBrand,
   'giro_css_values.dart': giroCssValues,
 };
 
@@ -373,8 +412,3 @@ for (const name of Object.keys(files)) cpSync(join(OUT, name), join(FLUTTER, nam
 console.log(
   `Dart: ${semanticOther.length} GiroTokens, ${coreColors.length} cores na paleta, ${semanticColors.length} papéis de cor, ${components.size} tokens em ${byComponent.size} componentes.`,
 );
-
-function fail(message) {
-  console.error(`build-dart: ${message}`);
-  process.exit(1);
-}
