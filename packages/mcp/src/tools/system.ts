@@ -3,6 +3,7 @@ import type { ToolResult } from '../types.js';
 import { COMPONENTS } from '../data/react/components.js';
 import { TOKENS, TOKEN_CATEGORIES } from '../data/react/tokens.js';
 import { MIGRATION_GUIDE, DEPRECATED_PROPS } from '../data/react/migration.js';
+import { GUIDELINES, guidelineLine } from '../data/guidelines.js';
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
 
@@ -136,6 +137,12 @@ Pick the token by role, not by value:
 - Never use core tokens (\`--color-neutral-900\`, \`--color-brand-primary-500\`, \`--spacing-16\`) or legacy tokens (\`--color-brand-primary-default\`, \`--color-neutral-low-default\`, \`--border-radius-8\`) in product CSS
 - Never override semantic or component tokens. The only allowed override is the product brand contract, in \`:root\`
 - Dark theme: \`document.documentElement.dataset.theme = 'dark'\`
+
+## Guidelines checked in code
+
+The Giro guidelines, in Portuguese like the product UI. \`review-giro-usage\`, \`review-giro-css\` and \`review-giro-file\` check them.
+
+${GUIDELINES.map((entry) => `- ${guidelineLine(entry)}`).join('\n')}
 `;
 
   return { content: [{ type: 'text', text: prompt }] };

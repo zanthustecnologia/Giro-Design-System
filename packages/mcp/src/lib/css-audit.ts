@@ -1,6 +1,13 @@
 import { CORE_TOKEN_NAMES, LEGACY_TOKEN_NAMES, TOKENS } from '../data/react/tokens.js';
 
+import type { GuidelineId } from '../data/guidelines.js';
 import type { DesignToken } from '../types.js';
+
+/** One CSS issue and the guideline it breaks (data/guidelines.ts). */
+export interface CssFinding {
+  guideline: Extract<GuidelineId, 'token-color' | 'token-length' | 'token-semantic'>;
+  text: string;
+}
 
 /**
  * CSS audit shared by review-giro-css and review-giro-file.
@@ -83,19 +90,22 @@ function auditLength(property: string, amount: string, unit: string): string | n
   return `⚠️ \`${property}: ${raw}\` has no close token. Check ${hint}.`;
 }
 
-export function auditCss(code: string): string[] {
-  const issues: string[] = [];
+/** Every CSS issue, with the guideline it breaks. */
+export function auditCssFindings(code: string): CssFinding[] {
+  const issues: CssFinding[] = [];
 
   // 1. Legacy and core tokens
   for (const [, name] of code.matchAll(/var\(\s*(--[\w-]+)/g)) {
     if (LEGACY_TOKEN_NAMES.has(name)) {
-      issues.push(
-        `🔄 \`${name}\` is a legacy token: it does not follow the dark theme or the product brand. Replace it with the semantic token for its role (${MIGRATION_HINT}).`,
-      );
+      issues.push({
+        guideline: 'token-semantic',
+        text: `🔄 \`${name}\` is a legacy token: it does not follow the dark theme or the product brand. Replace it with the semantic token for its role (${MIGRATION_HINT}).`,
+      });
     } else if (CORE_TOKEN_NAMES.has(name)) {
-      issues.push(
-        `🔄 \`${name}\` is a core token. Product CSS uses semantic tokens by role; core tokens are only overridden in \`:root\` for the product brand (${MIGRATION_HINT}).`,
-      );
+      issues.push({
+        guideline: 'token-semantic',
+        text: `🔄 \`${name}\` is a core token. Product CSS uses semantic tokens by role; core tokens are only overridden in \`:root\` for the product brand (${MIGRATION_HINT}).`,
+      });
     }
   }
 
@@ -107,14 +117,19 @@ export function auditCss(code: string): string[] {
     if (property.startsWith('--')) continue;
 
     const color = value.match(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\([^)]*\)/);
-    if (color) issues.push(auditColor(property, color[0]));
+    if (color) issues.push({ guideline: 'token-color', text: auditColor(property, color[0]) });
 
     const length = value.match(/(?:^|[\s'"(,])(\d+(?:\.\d+)?)(px|rem)\b/);
     if (length) {
       const issue = auditLength(property, length[1], length[2]);
-      if (issue) issues.push(issue);
+      if (issue) issues.push({ guideline: 'token-length', text: issue });
     }
   }
 
-  return [...new Set(issues)];
+  return [...new Map(issues.map((issue) => [issue.text, issue])).values()];
+}
+
+/** Every CSS issue, as text (review-giro-css, review-giro-file). */
+export function auditCss(code: string): string[] {
+  return auditCssFindings(code).map((issue) => issue.text);
 }

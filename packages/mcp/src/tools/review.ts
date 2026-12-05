@@ -5,6 +5,8 @@ import type { ToolResult } from '../types.js';
 import { COMPONENTS, COMPONENT_NAMES } from '../data/react/components.js';
 import { auditCss } from '../lib/css-audit.js';
 import { auditUsage, type UsageFinding } from '../lib/usage-audit.js';
+import { auditGuidelines, type GuidelineFinding } from '../lib/guideline-audit.js';
+import { guideline, HUB_SITE } from '../data/guidelines.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
 import type { PropDeprecation } from '../data/migration.js';
 
@@ -56,6 +58,13 @@ function usageIssuePt(finding: UsageFinding): string {
   }
 }
 
+/** A guideline finding: where, the rule and its page. The rules are in Portuguese, like the UI. */
+function guidelineIssue(finding: GuidelineFinding): string {
+  const entry = guideline(finding.guideline);
+  const use = finding.suggestion ? ` → \`${finding.suggestion}\`` : '';
+  return `📐 \`${finding.where}\`${use}: ${entry.title}. ${entry.rule} ${HUB_SITE}${entry.page.path}`;
+}
+
 export async function handleReviewUsage({
   code,
 }: {
@@ -63,6 +72,7 @@ export async function handleReviewUsage({
 }): Promise<ToolResult> {
   const { components: used, findings } = auditUsage(code);
   const issues = findings.map(usageIssue);
+  const guidelineIssues = auditGuidelines(code).map(guidelineIssue);
   const suggestions: string[] = [];
 
   if (used.length === 0) {
@@ -94,12 +104,14 @@ export async function handleReviewUsage({
       : '\n\n## Issues\n\n✅ No issues found.';
   const suggestionSection =
     suggestions.length > 0 ? `\n\n## Suggestions\n\n${suggestions.join('\n')}` : '';
+  const guidelineSection =
+    guidelineIssues.length > 0 ? `\n\n## Guidelines\n\n${guidelineIssues.join('\n')}` : '';
 
   return {
     content: [
       {
         type: 'text',
-        text: `# Giro DS Usage Review\n\n**Detected components:**\n${detectedList}${issueSection}${suggestionSection}`,
+        text: `# Giro DS Usage Review\n\n**Detected components:**\n${detectedList}${issueSection}${guidelineSection}${suggestionSection}`,
       },
     ],
   };
@@ -207,12 +219,13 @@ export async function handleReviewFile({
   // 2. Detect component usage issues on the FIXED code so already-corrected props aren't re-reported
   const codeToAnalyze = fixedCode;
   const usageIssues = auditUsage(codeToAnalyze).findings.map(usageIssuePt);
+  const guidelineIssues = auditGuidelines(codeToAnalyze).map(guidelineIssue);
 
   // 3. Detect CSS issues (on original — values haven't been auto-fixed)
   const cssIssues = auditCss(originalCode);
 
   // ── Build response ──────────────────────────────────────────────────────────
-  const remainingIssues = usageIssues.length + cssIssues.length;
+  const remainingIssues = usageIssues.length + guidelineIssues.length + cssIssues.length;
   const hasChanges = appliedFixes.length > 0;
 
   const summaryParts = [];
@@ -230,13 +243,18 @@ export async function handleReviewFile({
       ? `\n\n## Uso de componentes\n\n${usageIssues.join('\n')}`
       : '';
 
+  const guidelineSection =
+    guidelineIssues.length > 0
+      ? `\n\n## Diretrizes\n\n${guidelineIssues.join('\n')}`
+      : '';
+
   const cssSection =
     cssIssues.length > 0
       ? `\n\n## CSS e tokens\n\n${cssIssues.join('\n')}`
       : '';
 
   const noIssues =
-    !hasChanges && usageIssues.length === 0 && cssIssues.length === 0
+    !hasChanges && remainingIssues === 0
       ? '\n\n✅ Nenhum problema encontrado.'
       : '';
 
@@ -248,6 +266,7 @@ export async function handleReviewFile({
     `# Giro DS — Review: ${fileName}\n\n**${summaryLine}**` +
     autoFixSection +
     usageSection +
+    guidelineSection +
     cssSection +
     noIssues +
     codeSection;
