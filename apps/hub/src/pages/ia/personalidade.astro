@@ -2,7 +2,7 @@
 import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
 import PersonaLab from '../../components/ai/PersonaLab';
 import DoDont from '../../components/foundations/DoDont.astro';
-import { AI_HUB_SECTION } from '../../data/ai-hub';
+import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
 import SectionLayout from '../../layouts/SectionLayout.astro';
 import { ASSISTANTS, GAPS } from '../../lib/ai-intent';
 import {
@@ -149,10 +149,14 @@ const VOICE_RULES = [
 
 const SAYS: { moment: string; lines: string[] }[] = [
   { moment: 'Primeira vez na sessão', lines: VOICE.intro },
+  { moment: 'Na visão geral de Giro e IA', lines: VOICE.hub },
   { moment: 'Numa diretriz', lines: [VOICE.here('Formulários')] },
   { moment: 'Achou no Giro', lines: [VOICE.found(['Dialog', 'Ações destrutivas'])] },
   { moment: 'Não achou', lines: [VOICE.whole] },
   { moment: 'Pediram o que não existe', lines: [`${VOICE.missing(['abas'])} ${VOICE.found(['Navegação'])}`] },
+  { moment: 'Perguntaram um token', lines: [VOICE.token([{ name: '--color-text-alert', description: 'Texto contextual de alerta' }])] },
+  { moment: 'Perguntaram uma prop', lines: [VOICE.prop('Button', [{ name: 'loading', description: 'Estado de carregamento (exibe spinner)' }])] },
+  { moment: 'Perguntaram do Flutter', lines: [VOICE.flutter('Calendar', 'missing')] },
   { moment: 'A tarefa cita a IA', lines: [VOICE.assistant('Copilot', 'text')] },
   { moment: 'Colaram código', lines: [VOICE.reviewed({ imports: 1, props: 0, required: 0, deprecated: 2, tokens: 3, guidelines: 1 })] },
   { moment: 'Um controle em foco', lines: [VOICE.explain.text] },
@@ -190,6 +194,11 @@ const KNOWS = [
     example: ['“no Copilot”', 'Texto'],
   },
   {
+    what: 'Lembra a sua IA',
+    how: 'A IA citada numa tarefa ou escolhida em Fixar fica guardada neste navegador, e o atalho Fixar abre o guia dela. Se o Giro mudou desde que você fixou, ela avisa.',
+    example: ['“no Gemini”', 'Fixar no Gemini'],
+  },
+  {
     what: 'Diz o que o Giro não tem',
     how: 'Avisa a pessoa e manda a IA não inventar. Se uma diretriz trata do assunto, ela entra no foco.',
     example: ['“abas”', 'aviso e Navegação'],
@@ -201,10 +210,28 @@ const KNOWS = [
   },
 ];
 
+/* ---------- Onde ela está ---------- */
+
+const PLACES = [
+  { where: 'Em todas as páginas do Hub', what: 'O botão Usar com IA, no canto, abre o console: a tarefa, as respostas e o texto para a IA.' },
+  { where: 'Em Giro e IA', what: 'Ela recebe a pessoa, apresenta os caminhos e conta como cada um funciona.', href: aiHubHref('') },
+  {
+    where: 'Nas diretrizes',
+    what: 'As regras de “Conferido no código” são as que ela confere no código que a IA gera.',
+    href: '/fundamentos/escrita#conferido',
+  },
+  {
+    where: 'No editor',
+    what: 'O Giro MCP confere com as mesmas regras e entrega a mesma lista à IA, ainda sem a voz dela.',
+    href: aiHubHref('mcp'),
+  },
+];
+
 const LIMITS = [
   'Ela não é uma IA. Lê palavras, não frases: “sem tabela” também encontra a TableV2.',
   'Só sabe o que está no Hub. Uma diretriz que não foi escrita não entra no foco.',
-  'A conferência de código vê a API dos componentes e os tokens. Diretrizes, textos e estados continuam com quem revisa.',
+  'A conferência vê a API dos componentes, os tokens e as diretrizes que o código mostra, como o texto dos botões e o rótulo dos campos. Estados, fluxo e o tom das mensagens continuam com quem revisa.',
+  'Ela confere só o texto escrito no código. O que vem de variável ou de tradução fica de fora: melhor deixar passar do que apontar errado.',
   'Componentes que aceitam os atributos do HTML, como Button e TextField, não têm as props desconhecidas apontadas: onClick e disabled são válidos ali.',
 ];
 
@@ -213,7 +240,7 @@ const LIMITS = [
 const SIZES = [
   { size: 28, where: 'O botão do canto, em todas as páginas.' },
   { size: 48, where: 'O console aberto, ao lado da fala.' },
-  { size: 88, where: 'A grade de estados desta página.' },
+  { size: 88, where: 'A recepção de Giro e IA e a grade de estados desta página.' },
   { size: 168, where: 'Destaque, como o laboratório desta página.' },
 ];
 
@@ -250,7 +277,7 @@ const ACCESSIBILITY = [
   section={AI_HUB_SECTION}
   slug="personalidade"
   title="A personalidade do Giro para IA"
-  intro="Ela prepara o Giro para a IA que a pessoa usa: lê a tarefa, encontra os componentes e as diretrizes que se aplicam e monta o texto para colar na conversa. É uma marca simples e um vocabulário de estados com nome, todos a mesma geometria em outra pose. Por isso ela é reconhecida, desenhada e replicada igual em qualquer lugar."
+  intro="Ela prepara o Giro para a IA que a pessoa usa: lê a tarefa, encontra os componentes e as diretrizes que se aplicam, responde o que dá para responder na hora e monta o texto para colar na conversa. Depois, confere o código que a IA devolve. É uma marca simples e um vocabulário de estados com nome, todos a mesma geometria em outra pose. Por isso ela é reconhecida, desenhada e replicada igual em qualquer lugar."
 >
   <div class="pdoc">
 
@@ -258,6 +285,28 @@ const ACCESSIBILITY = [
       <h2 class="fsection__title" id="ao-vivo">Ao vivo</h2>
       <p class="fsection__text">Escolha um estado ou veja uma conversa inteira, do console aberto até o texto copiado.</p>
       <PersonaLab client:only="react" />
+    </section>
+
+    <section class="fsection" aria-labelledby="onde">
+      <h2 class="fsection__title" id="onde">Onde ela está</h2>
+      <table class="gtable gtable--two">
+        <thead>
+          <tr>
+            <th scope="col">Onde</th>
+            <th scope="col">O que ela faz</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            PLACES.map((place) => (
+              <tr>
+                <th scope="row">{place.href ? <a class="flink" href={place.href}>{place.where}</a> : place.where}</th>
+                <td data-label="O que ela faz">{place.what}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
     </section>
 
     <section class="fsection" aria-labelledby="marca">
