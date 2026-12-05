@@ -18,7 +18,7 @@
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	width: 400px;
+	width: var(--dialog-width, 400px);
 	max-height: 50vh;
 	padding: var(--dialog-padding, var(--spacing-24));
 	border-radius: var(--dialog-radius, var(--border-radius-16));
@@ -57,7 +57,7 @@
 
 @media (max-width: 1024px) {
   .DialogContent {
-    width: 312px;
+    width: var(--dialog-width-compact, 312px);
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);

@@ -17,6 +17,7 @@
       }
     },
     "wrapper": {
+      "size":   { "value": "40px",           "type": "dimension" },
       "radius": { "value": "{radius.round}", "type": "borderRadius" },
       "background": {
         "hover":   { "value": "{color.surface.sunken}",  "type": "color" },

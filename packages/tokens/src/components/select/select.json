@@ -6,6 +6,7 @@
     "fontFamily": { "value": "{font.family.body}",      "type": "fontFamily" },
     "fontSize":   { "value": "{font.size.body.md}",     "type": "fontSize" },
     "fontWeight": { "value": "{font.weight.body}",      "type": "fontWeight" },
+    "height":     { "value": "{size.component.lg}",     "type": "dimension" },
     "radius":     { "value": "{radius.sm}",             "type": "borderRadius" },
     "background": { "value": "{color.surface.default}", "type": "color" },
     "borderWidth": {

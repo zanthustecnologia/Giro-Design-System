@@ -3,6 +3,7 @@
     "fontFamily":    { "value": "{font.family.body}",      "type": "fontFamily" },
     "fontWeight":    { "value": "{font.weight.body}",      "type": "fontWeight" },
     "fontSize":      { "value": "{font.size.body.md}",     "type": "fontSize" },
+    "height":        { "value": "{size.component.lg}",     "type": "dimension" },
     "radius":        { "value": "{radius.sm}",             "type": "borderRadius" },
     "paddingInline": { "value": "{space.inset.md}",        "type": "dimension" },
     "background":    { "value": "{color.surface.default}", "type": "color" },

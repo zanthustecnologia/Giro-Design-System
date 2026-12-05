@@ -2,6 +2,8 @@
   "dialog": {
     "overlay": { "value": "{color.scrim}", "type": "color" },
     "background":  { "value": "{color.surface.default}", "type": "color" },
+    "width":        { "value": "400px",                  "type": "dimension" },
+    "widthCompact": { "value": "312px",                  "type": "dimension" },
     "padding":     { "value": "{space.container.md}",    "type": "dimension" },
     "radius":      { "value": "{radius.lg}",             "type": "borderRadius" },
     "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },

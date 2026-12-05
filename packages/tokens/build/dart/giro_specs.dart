@@ -467,6 +467,9 @@ class GiroCheckboxSpec {
   /// `--checkbox-icon-size`
   static const double iconSize = GiroTokens.sizeIconXs;
 
+  /// `--checkbox-wrapper-size`
+  static const double wrapperSize = 40.0;
+
   /// `--checkbox-wrapper-radius`
   static const double wrapperRadius = GiroTokens.radiusRound;
 
@@ -587,6 +590,12 @@ class GiroDialogSpec {
 
   /// `--dialog-description-color`
   Color get descriptionColor => colors.textSecondary;
+
+  /// `--dialog-width`
+  static const double width = 400.0;
+
+  /// `--dialog-width-compact`
+  static const double widthCompact = 312.0;
 
   /// `--dialog-padding`
   static const double padding = GiroTokens.spaceContainerMd;
@@ -1240,6 +1249,9 @@ class GiroRadioSpec {
   /// `--radio-indicator-radius`
   static const double indicatorRadius = GiroTokens.radiusRound;
 
+  /// `--radio-wrapper-size`
+  static const double wrapperSize = 40.0;
+
   /// `--radio-wrapper-radius`
   static const double wrapperRadius = GiroTokens.radiusRound;
 
@@ -1400,6 +1412,9 @@ class GiroSelectSpec {
 
   /// `--select-font-weight`
   static const FontWeight fontWeight = GiroTokens.fontWeightBody;
+
+  /// `--select-height`
+  static const double height = GiroTokens.sizeComponentLg;
 
   /// `--select-radius`
   static const double radius = GiroTokens.radiusSm;
@@ -1812,6 +1827,9 @@ class GiroTextFieldSpec {
 
   /// `--text-field-font-size`
   static const double fontSize = GiroTokens.fontSizeBodyMd;
+
+  /// `--text-field-height`
+  static const double height = GiroTokens.sizeComponentLg;
 
   /// `--text-field-radius`
   static const double radius = GiroTokens.radiusSm;

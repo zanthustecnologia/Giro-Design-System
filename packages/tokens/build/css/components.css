@@ -135,6 +135,7 @@
   --checkbox-border-disabled: var(--color-interactive-primary-disabled);
   --checkbox-background-checked: var(--color-interactive-primary-default);
   --checkbox-background-disabled: var(--color-interactive-primary-disabled);
+  --checkbox-wrapper-size: 40px;
   --checkbox-wrapper-radius: var(--radius-round);
   --checkbox-wrapper-background-hover: var(--color-surface-sunken);
   --checkbox-wrapper-background-pressed: var(--color-surface-pressed);
@@ -165,6 +166,8 @@
   --date-picker-margin-bottom: var(--space-stack-xs);
   --dialog-overlay: var(--color-scrim);
   --dialog-background: var(--color-surface-default);
+  --dialog-width: 400px;
+  --dialog-width-compact: 312px;
   --dialog-padding: var(--space-container-md);
   --dialog-radius: var(--radius-lg);
   --dialog-border-width: var(--border-width-default);
@@ -359,6 +362,7 @@
   --radio-indicator-radius: var(--radius-round);
   --radio-indicator-background-default: var(--color-interactive-primary-default);
   --radio-indicator-background-disabled: var(--color-interactive-primary-disabled);
+  --radio-wrapper-size: 40px;
   --radio-wrapper-radius: var(--radius-round);
   --radio-wrapper-background-hover: var(--color-surface-sunken);
   --radio-wrapper-background-pressed: var(--color-surface-pressed);
@@ -396,6 +400,7 @@
   --select-font-family: var(--font-family-body);
   --select-font-size: var(--font-size-body-md);
   --select-font-weight: var(--font-weight-body);
+  --select-height: var(--size-component-lg);
   --select-radius: var(--radius-sm);
   --select-background: var(--color-surface-default);
   --select-border-width-default: var(--border-width-default);
@@ -524,6 +529,7 @@
   --text-field-font-family: var(--font-family-body);
   --text-field-font-weight: var(--font-weight-body);
   --text-field-font-size: var(--font-size-body-md);
+  --text-field-height: var(--size-component-lg);
   --text-field-radius: var(--radius-sm);
   --text-field-padding-inline: var(--space-inset-md);
   --text-field-background: var(--color-surface-default);
