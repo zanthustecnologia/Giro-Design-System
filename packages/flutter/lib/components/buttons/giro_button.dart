@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../src/giro_font.dart';
+import '../../tokens/giro_specs.dart';
 import '../../types/giro_types.dart';
-import 'button_tokens.dart';
+import 'button_theme.dart';
 
 enum GiroButtonVariant {
   filled,
@@ -129,123 +131,59 @@ class GiroButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height =
-        _isLg ? GiroButtonTokens.heightLg : GiroButtonTokens.heightSm;
-    final tokenMinWidth =
-        _isLg ? GiroButtonTokens.minWidthLg : GiroButtonTokens.minWidthSm;
-    final effectiveMinWidth = iconOnly ? height : tokenMinWidth;
+    final spec = GiroButtonSpec.of(context);
+    final font = giroFont(context);
+    final height = _isLg ? GiroButtonSpec.lgHeight : GiroButtonSpec.smHeight;
+    final square = _isLg ? GiroButtonSpec.lgIconSize : GiroButtonSpec.smIconSize;
+    final minWidth = iconOnly ? square : (_isLg ? GiroButtonSpec.lgMinWidth : GiroButtonSpec.smMinWidth);
 
-    final padX =
-        _getHorizontalPadding(variant: variant, isLg: _isLg, hasIcon: _hasIcon);
-
-    final style = ButtonStyle(
-      minimumSize: WidgetStateProperty.all(Size(effectiveMinWidth, height)),
-      fixedSize:
-          iconOnly ? WidgetStateProperty.all(Size(height, height)) : null,
-      padding: WidgetStateProperty.all(
-        iconOnly ? EdgeInsets.zero : EdgeInsets.symmetric(horizontal: padX),
-      ),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    final local = ButtonStyle(
+      minimumSize: WidgetStatePropertyAll(Size(minWidth, height)),
+      maximumSize: WidgetStatePropertyAll(Size(double.infinity, height)),
+      fixedSize: iconOnly ? WidgetStatePropertyAll(Size(square, square)) : null,
+      padding: WidgetStatePropertyAll(iconOnly ? EdgeInsets.zero : _padding()),
     );
+    final onTap = disable ? null : onPressed;
+    final child = _buildChild();
 
-    final composedChild = _buildChild(isLg: _isLg);
-
-    Widget button;
-
-    switch (variant) {
-      case GiroButtonVariant.outlined:
-        button = OutlinedButton(
-          onPressed: disable ? null : onPressed,
-          style: style,
-          child: composedChild,
-        );
-        break;
-      case GiroButtonVariant.text:
-        button = TextButton(
-          onPressed: disable ? null : onPressed,
-          style: style,
-          child: composedChild,
-        );
-        break;
-      case GiroButtonVariant.filled:
-        button = FilledButton(
-          onPressed: disable ? null : onPressed,
-          style: style,
-          child: composedChild,
-        );
-        break;
-    }
-
-    if (fullWidth) {
-      return SizedBox(width: double.infinity, height: height, child: button);
-    }
-
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        minWidth: effectiveMinWidth,
-        minHeight: height,
-        maxHeight: height,
-      ),
-      child: button,
-    );
-  }
-
-  double _getHorizontalPadding({
-    required GiroButtonVariant variant,
-    required bool isLg,
-    required bool hasIcon,
-  }) {
-    final double base = switch (variant) {
-      GiroButtonVariant.text => isLg
-          ? GiroButtonTokens.paddingTextXLg
-          : GiroButtonTokens.paddingTextXSm,
-      _ => isLg ? GiroButtonTokens.paddingXLg : GiroButtonTokens.paddingXSm,
+    final Widget button = switch (variant) {
+      GiroButtonVariant.filled =>
+        FilledButton(onPressed: onTap, style: local.merge(giroFilledButtonStyle(spec, font)), child: child),
+      GiroButtonVariant.outlined =>
+        OutlinedButton(onPressed: onTap, style: local.merge(giroOutlinedButtonStyle(spec, font)), child: child),
+      GiroButtonVariant.text =>
+        TextButton(onPressed: onTap, style: local.merge(giroTextButtonStyle(spec, font)), child: child),
     };
 
-    return base;
+    if (fullWidth) return SizedBox(width: double.infinity, height: height, child: button);
+    return button;
   }
 
-  Widget _buildChild({required bool isLg}) {
+  /// Espaço interno de cada lado. Com ícone, o lado do ícone é menor (como no React).
+  EdgeInsetsDirectional _padding() {
+    final (double side, double iconSide) = switch ((variant, _isLg)) {
+      (GiroButtonVariant.text, true) => (GiroButtonSpec.textLgPaddingInline, GiroButtonSpec.textLgPaddingInline),
+      (GiroButtonVariant.text, false) => (GiroButtonSpec.textSmPaddingInline, GiroButtonSpec.textSmPaddingInlineIcon),
+      (_, true) => (GiroButtonSpec.lgPaddingInline, GiroButtonSpec.lgPaddingInlineIcon),
+      (_, false) => (GiroButtonSpec.smPaddingInline, GiroButtonSpec.smPaddingInlineIcon),
+    };
+    if (!_hasIcon) return EdgeInsetsDirectional.symmetric(horizontal: side);
+    return _iconRight
+        ? EdgeInsetsDirectional.only(start: side, end: iconSide)
+        : EdgeInsetsDirectional.only(start: iconSide, end: side);
+  }
+
+  Widget _buildChild() {
     if (iconOnly && icon != null) {
-      final box =
-          isLg ? GiroButtonTokens.iconOnlyLg : GiroButtonTokens.iconOnlySm;
       // Só ícone: o text vira o nome acessível do botão (leitores de tela).
-      return Semantics(
-        label: text,
-        child: SizedBox(
-          width: box,
-          height: box,
-          child: Center(
-            child: IconTheme.merge(
-              data: const IconThemeData(size: GiroButtonTokens.iconSize),
-              child: icon!,
-            ),
-          ),
-        ),
-      );
+      return Semantics(label: text, child: icon);
     }
+    if (!_hasIcon) return Text(text);
 
-    if (icon == null || iconPosition == GiroPosition.none) return Text(text);
-
+    const gap = SizedBox(width: GiroButtonSpec.gap);
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: [
-        if (!_iconRight) ...[
-          IconTheme.merge(
-            data: const IconThemeData(size: GiroButtonTokens.iconSize),
-            child: icon!,
-          ),
-          const SizedBox(width: GiroButtonTokens.iconGap),
-        ],
-        Text(text),
-        if (_iconRight) ...[
-          const SizedBox(width: GiroButtonTokens.iconGap),
-          IconTheme.merge(
-            data: const IconThemeData(size: GiroButtonTokens.iconSize),
-            child: icon!,
-          ),
-        ],
-      ],
+      children: _iconRight ? [Text(text), gap, icon!] : [icon!, gap, Text(text)],
     );
   }
 }

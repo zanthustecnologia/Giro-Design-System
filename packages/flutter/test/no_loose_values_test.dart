@@ -1,0 +1,51 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+// Cor e medida vêm dos tokens (lib/tokens, gerados). Este teste acusa valor solto no código
+// escrito à mão: cor literal, cor do Material e número. Comentários ficam de fora.
+//
+// Números permitidos em qualquer lugar: 0 e 1 (nada, um, proporção inteira) e 2 (metade).
+// Outras exceções ficam aqui, cada uma com o motivo.
+const _exceptions = {
+  'lib/theme/giro_brand_contrast.dart': {
+    '0.05': 'constante da fórmula de contraste da WCAG 2.x, não é medida de interface',
+  },
+  'lib/components/dialogs/giro_dialog.dart': {
+    '1024': 'largura em que o diálogo fica compacto: media query no CSS, que não lê token',
+    '0.5': 'altura máxima de metade da tela: 50vh no CSS, que não vira token',
+  },
+};
+
+final _color = RegExp(r'Color\(0x|Colors\.(?!transparent\b)\w+');
+final _number = RegExp(r"(?<![\w.$'])\d+(\.\d+)?(?![\w'])");
+const _allowed = {'0', '0.0', '1', '1.0', '2'};
+
+void main() {
+  test('o código escrito à mão não tem cor nem medida solta', () {
+    final found = <String>[];
+    final files = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))
+        .map((f) => f.path.replaceAll(r'\', '/'))
+        .where((path) => !path.startsWith('lib/tokens/'));
+
+    for (final path in files) {
+      final allowed = _exceptions[path] ?? const {};
+      final lines = File(path).readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        final code = lines[i].split('//').first;
+        for (final m in _color.allMatches(code)) {
+          found.add('$path:${i + 1}: ${m[0]}');
+        }
+        for (final m in _number.allMatches(code)) {
+          if (_allowed.contains(m[0]) || allowed.containsKey(m[0])) continue;
+          found.add('$path:${i + 1}: ${m[0]}');
+        }
+      }
+    }
+
+    expect(found, isEmpty, reason: 'Use um token (ou registre a exceção com o motivo):\n${found.join('\n')}');
+  });
+}

@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const _purple = GiroBrand(
+  brandPrimary100: Color(0xFFEDE9FE),
+  brandPrimary300: Color(0xFFA78BFA),
+  brandPrimary500: Color(0xFF7C3AED),
+  brandPrimary600: Color(0xFF6B28D2),
+  brandPrimary700: Color(0xFF4C1D95),
+);
+
+/// Os três temas que todo componente precisa seguir.
+final _themes = {
+  'claro': applyGiroTheme(ThemeData.light()),
+  'escuro': applyGiroTheme(ThemeData.dark()),
+  'outra marca': applyGiroTheme(ThemeData.light(), brand: _purple),
+};
+
+GiroColorScheme _colors(ThemeData theme) => theme.extension<GiroColorScheme>()!;
+
+Widget _app(ThemeData theme, Widget child) => MaterialApp(
+      theme: theme,
+      home: Scaffold(body: SingleChildScrollView(child: child)),
+    );
+
+void main() {
+  for (final MapEntry(key: name, value: theme) in _themes.entries) {
+    group('tema $name', () {
+      final colors = _colors(theme);
+
+      test('botões do Material: cores do GiroButtonSpec, hover no tom 600', () {
+        final spec = GiroButtonSpec(colors);
+        final filled = theme.filledButtonTheme.style!;
+
+        expect(filled.backgroundColor!.resolve({}), spec.filledBackgroundDefault);
+        expect(filled.backgroundColor!.resolve({WidgetState.hovered}), colors.interactivePrimaryHover);
+        expect(filled.foregroundColor!.resolve({}), spec.filledColorDefault);
+        expect(theme.outlinedButtonTheme.style!.side!.resolve({})!.color, spec.outlinedBorderDefault);
+        expect(theme.textButtonTheme.style!.foregroundColor!.resolve({}), spec.textColorDefault);
+      });
+
+      test('campos, seleção e diálogo: cores dos Specs', () {
+        final field = GiroTextFieldSpec(colors);
+        final border = theme.inputDecorationTheme.border! as WidgetStateProperty<InputBorder?>;
+
+        expect(theme.inputDecorationTheme.fillColor, field.background);
+        expect(border.resolve({})!.borderSide.color, field.borderDefault);
+        expect(border.resolve({WidgetState.hovered})!.borderSide.color, field.borderHover);
+        expect(border.resolve({WidgetState.focused})!.borderSide.width, GiroTextFieldSpec.borderWidthFocus);
+        expect(border.resolve({WidgetState.error})!.borderSide.color, field.borderError);
+
+        expect(theme.checkboxTheme.fillColor!.resolve({WidgetState.selected}), GiroCheckboxSpec(colors).backgroundChecked);
+        expect(theme.radioTheme.fillColor!.resolve({WidgetState.selected}), GiroRadioSpec(colors).indicatorBackgroundDefault);
+        expect(theme.switchTheme.trackColor!.resolve({WidgetState.selected}), GiroSwitchSpec(colors).backgroundChecked);
+        expect(theme.chipTheme.selectedColor, GiroChipsSpec(colors).backgroundBrand);
+        expect(theme.dialogTheme.backgroundColor, GiroDialogSpec(colors).background);
+      });
+
+      testWidgets('os componentes do Giro e do Material desenham sem erro', (tester) async {
+        tester.view.physicalSize = const Size(1200, 2400);
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(_app(theme, const _Showcase()));
+        expect(tester.takeException(), isNull);
+
+        final button = tester.widget<FilledButton>(find.byType(FilledButton).first);
+        expect(button.style!.backgroundColor!.resolve({}), GiroButtonSpec(colors).filledBackgroundDefault);
+
+        final decorator = tester.widget<InputDecorator>(find.byType(InputDecorator).first);
+        expect(decorator.decoration.fillColor, GiroTextFieldSpec(colors).background);
+
+        await tester.tap(find.text('Abrir diálogo'));
+        await tester.pumpAndSettle();
+        expect(find.text('Descartar alterações?'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    });
+  }
+
+  testWidgets('sem o applyGiroTheme, os componentes do Giro ainda saem com o Giro', (tester) async {
+    await tester.pumpWidget(_app(ThemeData.dark(), const _Showcase()));
+
+    final dark = GiroColorScheme.dark();
+    final button = tester.widget<FilledButton>(find.byType(FilledButton).first);
+    expect(button.style!.backgroundColor!.resolve({}), GiroButtonSpec(dark).filledBackgroundDefault);
+    final decorator = tester.widget<InputDecorator>(find.byType(InputDecorator).first);
+    expect(decorator.decoration.fillColor, GiroTextFieldSpec(dark).background);
+  });
+
+  testWidgets('campo com erro: borda e texto de erro do Spec, sem mudar a altura', (tester) async {
+    final theme = _themes['escuro']!;
+    await tester.pumpWidget(_app(theme, const GiroTextField(label: 'E-mail', errorText: 'E-mail inválido')));
+
+    final field = GiroTextFieldSpec(_colors(theme));
+    final decorator = tester.widget<InputDecorator>(find.byType(InputDecorator));
+    expect(decorator.decoration.errorText, isNull);
+    expect(decorator.decoration.error, isNotNull);
+    expect(tester.getSize(find.byType(TextField)).height, GiroTextFieldSpec.height);
+    expect(tester.widget<Text>(find.text('E-mail inválido')).style!.color, field.helperColorError);
+  });
+}
+
+/// Uma tela com cada componente do Giro e os widgets do Material que o tema cobre.
+class _Showcase extends StatelessWidget {
+  const _Showcase();
+
+  @override
+  Widget build(BuildContext context) {
+    return Builder(
+      builder: (context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GiroButton.filled(text: 'Salvar', onPressed: () {}),
+          GiroButton.outlined(text: 'Cancelar', onPressed: () {}, icon: const Icon(Icons.close)),
+          GiroButton.text(text: 'Ver mais', onPressed: () {}, size: GiroSize.sm),
+          GiroButton(text: 'Adicionar', onPressed: () {}, icon: const Icon(Icons.add), iconOnly: true),
+          const GiroButton.filled(text: 'Desabilitado', onPressed: null, disable: true),
+          const GiroTextField(label: 'Nome', hintText: 'Digite o nome', helperText: 'Como no documento', required: true),
+          const GiroTextField(label: 'Bloqueado', enabled: false),
+          const GiroSelect<int>(
+            label: 'Tipo',
+            hintText: 'Escolha',
+            items: [GiroSelectItem(value: 1, label: 'Um', subTitle: 'O primeiro')],
+            initialSelections: [1],
+          ),
+          const GiroSelect<int>(label: 'Com erro', errorText: 'Obrigatório', items: []),
+          Checkbox(value: true, onChanged: (_) {}),
+          Switch(value: true, onChanged: (_) {}),
+          RadioGroup<int>(groupValue: 1, onChanged: (_) {}, child: const Radio<int>(value: 1)),
+          const Wrap(children: [Chip(label: Text('Chip')), FilterChip(label: Text('Filtro'), selected: true, onSelected: null)]),
+          const TextField(decoration: InputDecoration(hintText: 'Campo do Material')),
+          OutlinedButton(
+            onPressed: () => showGiroDialog<void>(
+              context: context,
+              title: 'Descartar alterações?',
+              bodyContent: 'As alterações não salvas se perdem.',
+              textPrimaryAction: 'Descartar',
+              textSecondaryAction: 'Voltar',
+            ),
+            child: const Text('Abrir diálogo'),
+          ),
+        ],
+      ),
+    );
+  }
+}

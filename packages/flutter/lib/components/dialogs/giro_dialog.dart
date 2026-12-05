@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import '../../src/giro_font.dart';
 import '../buttons/giro_button.dart';
 import '../../types/giro_types.dart';
-import 'dialog_tokens.dart';
+import '../../tokens/giro_specs.dart';
+import 'dialog_theme.dart';
 
 /// Dialog do Design System: título + descrição + até 2 ações (primária/secundária).
 ///
 /// Reflete as regras do Dialog React: ação secundária (outlined) só aparece
 /// quando [textSecondaryAction] é informado; a primária (filled) é sempre exibida.
-/// Para casos fora desse padrão, use os widgets nativos re-exportados em
-/// `dialogs.dart` (AlertDialog, SimpleDialog).
+/// Para casos fora desse padrão, use o AlertDialog ou o SimpleDialog do Material: o
+/// applyGiroTheme aplica neles o mesmo tema.
 class GiroDialog extends StatelessWidget {
   const GiroDialog({
     required this.textPrimaryAction,
@@ -33,68 +34,48 @@ class GiroDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenSize = MediaQuery.sizeOf(context);
-    final dialogWidth = screenSize.width <= GiroDialogTokens.compactBreakpoint
-        ? GiroDialogTokens.widthCompact
-        : GiroDialogTokens.width;
+    final spec = GiroDialogSpec.of(context);
+    final font = giroFont(context);
+    final screen = MediaQuery.sizeOf(context);
+    final width = screen.width <= _compactBreakpoint ? GiroDialogSpec.widthCompact : GiroDialogSpec.width;
 
     return Dialog(
+      backgroundColor: spec.background,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(GiroDialogSpec.radius)),
+        side: BorderSide(color: spec.border, width: GiroDialogSpec.borderWidth),
+      ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: dialogWidth,
-          maxHeight: screenSize.height * GiroDialogTokens.maxHeightFactor,
-        ),
+        constraints: BoxConstraints(maxWidth: width, maxHeight: screen.height * _maxHeightFactor),
         child: Padding(
-          padding: const EdgeInsets.all(GiroDialogTokens.padding),
+          padding: const EdgeInsets.all(GiroDialogSpec.padding),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (title != null) ...[
-                Text(
-                  title!,
-                  style: giroFont(context).copyWith(
-                    fontSize: GiroDialogTokens.titleFontSize,
-                    fontWeight: GiroDialogTokens.titleFontWeight,
-                    color: GiroDialogTokens.titleColor,
-                  ),
-                ),
-                const SizedBox(height: GiroDialogTokens.titleGap),
+                Text(title!, style: giroDialogTitleStyle(spec, font)),
+                const SizedBox(height: GiroDialogSpec.titleMarginBottom),
               ],
               if (bodyContent != null) ...[
                 Flexible(
                   child: SingleChildScrollView(
-                    child: Text(
-                      bodyContent!,
-                      style: giroFont(context).copyWith(
-                        fontSize: GiroDialogTokens.descriptionFontSize,
-                        fontWeight: GiroDialogTokens.descriptionFontWeight,
-                        color: GiroDialogTokens.descriptionColor,
-                        height: GiroDialogTokens.descriptionLineHeight,
-                      ),
-                    ),
+                    child: Text(bodyContent!, style: giroDialogDescriptionStyle(spec, font)),
                   ),
                 ),
-                const SizedBox(height: GiroDialogTokens.descriptionGap),
+                const SizedBox(height: GiroDialogSpec.descriptionMarginBottom),
               ],
-              Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.end,
+              // Lado a lado; sem espaço (texto grande, rótulo longo), um sobre o outro.
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                overflowAlignment: OverflowBarAlignment.end,
+                spacing: GiroDialogSpec.gap,
+                overflowSpacing: GiroDialogSpec.gap,
                 children: [
-                  if (_hasSecondaryAction) ...[
-                    GiroButton.outlined(
-                      text: textSecondaryAction!,
-                      size: GiroSize.lg,
-                      onPressed: onSecondaryAction,
-                    ),
-                    const SizedBox(width: GiroDialogTokens.actionsGap),
-                  ],
-                  GiroButton.filled(
-                    text: textPrimaryAction,
-                    size: GiroSize.lg,
-                    onPressed: onPrimaryAction,
-                  ),
+                  if (_hasSecondaryAction)
+                    GiroButton.outlined(text: textSecondaryAction!, size: GiroSize.lg, onPressed: onSecondaryAction),
+                  GiroButton.filled(text: textPrimaryAction, size: GiroSize.lg, onPressed: onPrimaryAction),
                 ],
               ),
             ],
@@ -104,6 +85,11 @@ class GiroDialog extends StatelessWidget {
     );
   }
 }
+
+// Como no React: até 1024 px de largura, o diálogo compacto; altura até metade da tela.
+// Exceções do Flutter: o CSS usa esses valores em media query e em vh, que não viram token.
+const double _compactBreakpoint = 1024;
+const double _maxHeightFactor = 0.5;
 
 /// Exibe o [GiroDialog] via `showDialog`, aplicando o overlay do Design System.
 Future<T?> showGiroDialog<T>({
@@ -119,8 +105,7 @@ Future<T?> showGiroDialog<T>({
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierColor: GiroDialogTokens.overlayColor
-        .withValues(alpha: GiroDialogTokens.overlayOpacity),
+    barrierColor: giroDialogBarrier(GiroDialogSpec.of(context)),
     builder: (dialogContext) => GiroDialog(
       title: title,
       bodyContent: bodyContent,

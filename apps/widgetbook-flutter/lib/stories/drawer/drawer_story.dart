@@ -14,11 +14,11 @@ class _DrawerState extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            const DrawerHeader(
+            DrawerHeader(
               decoration: BoxDecoration(
-                color: Colors.blue,
+                color: Theme.of(context).colorScheme.primaryContainer,
               ),
-              child: Column(
+              child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -29,11 +29,9 @@ class _DrawerState extends StatelessWidget {
                   SizedBox(height: 8),
                   Text(
                     'User Name',
-                    style: TextStyle(color: Colors.white, fontSize: 18),
                   ),
                   Text(
                     'user@example.com',
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),

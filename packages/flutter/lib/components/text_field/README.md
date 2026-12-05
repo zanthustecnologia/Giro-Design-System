@@ -1,15 +1,10 @@
 # GiroTextField
 
-Componente de campo de texto do design system Giro, seguindo a arquitetura de 4 camadas.
+Campo de texto do Giro: rótulo, campo, ajuda ou erro, e o botão de limpar.
 
-## Arquitetura
+## Tokens e tema
 
-```
-generated_tokens.dart   → Camada 1: tokens gerados pelo Style Dictionary
-text_field_tokens.dart  → Camada 2: tokens semânticos do componente
-giro_theme.dart         → Camada 3: inputDecorationTheme aplicado globalmente
-giro_text_field.dart    → Camada 4: wrapper StatefulWidget
-```
+Os valores vêm do `GiroTextFieldSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `lib/src/giro_field.dart` (`giroInputDecorationTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -39,59 +34,38 @@ GiroTextField(
 | `enabled` | `bool` | `true` | Estado habilitado/desabilitado |
 | `suffixIcon` | `Widget?` | `null` | Ícone à direita (substituído pelo X quando há texto) |
 
-## Tokens (`GiroTextFieldTokens`)
-
-| Token | Valor | Fonte |
-|-------|-------|-------|
-| `height` | `44.0` | Especificação |
-| `borderRadius` | `GiroTokens.borderRadius8` | `8.0` |
-| `borderWidth` | `1.0` | `GiroTokens.borderWidth1` |
-| `paddingHorizontal` | `GiroTokens.spacing16` | `16.0` |
-| `labelGap` | `GiroTokens.spacing4` | `4.0` |
-| `labelFontSize` | `GiroTokens.fontSize12` | `12.0` |
-| `inputFontSize` | `GiroTokens.fontSize16` | `16.0` |
-| `labelFontWeight` | `FontWeight.w400` | Regular |
-| `labelColor` | `colorNeutralLowDefault` | — |
-| `inputColor` | `colorNeutralLowDefault` | — |
-| `placeholderColor` | `colorNeutralLowMedium` | — |
-| `helperTextColor` | `colorNeutralLowMedium` | — |
-| `requiredAsteriskColor` | `colorBrandPrimaryDefault` | — |
-| `backgroundColor` | `colorNeutralHighDefault` | Branco |
-| `borderColorDefault` | `colorNeutralHighDark` | — |
-| `borderColorFocus` | `colorBrandPrimaryDefault` | — |
-| `borderColorError` | `colorFeedbackAlertDefault` | — |
-
 ## Estados
 
 | Estado | Comportamento |
 |--------|---------------|
-| **Default** | Borda `colorNeutralHighDark`, fundo branco |
-| **Focus** | Borda `colorBrandPrimaryDefault` (azul), definido via `inputDecorationTheme` na Camada 3 |
-| **Error** | Borda `colorFeedbackAlertDefault` (vermelho), `errorText` renderizado externamente para preservar a altura de 44px |
-| **Disabled** | Borda `colorNeutralHighDark`, fundo `colorNeutralHighLight`, texto `colorNeutralLowLight` |
+| **Padrão** | Borda `borderDefault`, fundo `background` |
+| **Hover** | Borda `borderHover` |
+| **Foco** | Borda `borderFocus`, na largura `borderWidthFocus` |
+| **Erro** | Borda `borderError`; a mensagem fica abaixo do campo, que mantém a altura `GiroTextFieldSpec.height` |
+| **Desabilitado** | Borda `borderDisabled`, texto `colorDisabled` |
 
 ## Comportamento do Botão de Limpar (X)
 
 O botão de limpar aparece automaticamente quando o campo está **em foco** e **possui texto**. Usa `FluentIcons.dismiss_16_regular`.
 
-- Ícone: 16px
-- Padding direito: `8px` (para equilibrar visualmente dentro do campo)
+- Ícone: `GiroTextFieldSpec.iconSize`
+- Afastado da borda por `GiroTextFieldSpec.iconOffset`
 - Quando visível, substitui o `suffixIcon` passado externamente
 
 ## Ícone de Sufixo
 
 Quando `suffixIcon` é fornecido e não há botão de limpar ativo:
 
-- Tamanho forçado para `16px` via `IconTheme`
-- Padding direito: `16px` (alinhado ao `paddingHorizontal` do campo)
+- Tamanho `GiroTextFieldSpec.iconSize`, via `IconTheme`
+- Afastado da borda por `GiroTextFieldSpec.iconOffset`
 
 ## Decisões de Implementação
 
 ### `errorText` renderizado externamente
-O Flutter nativo ao receber `errorText` no `InputDecoration` altera a altura do campo para acomodar a mensagem. Para preservar a altura fixa de 44px, o `errorText` é renderizado fora do `TextField`, abaixo do `SizedBox`.
+Com `errorText` no `InputDecoration`, o Flutter aumenta o campo para caber a mensagem. Para manter a altura do Giro, o campo recebe só o estado de erro (`error` vazio, que pinta a borda e o ícone) e a mensagem vai abaixo dele.
 
 ### `contentPadding: vertical: 0`
-O Flutter usa padding vertical padrão que empurra o texto para baixo dentro do campo. `vertical: 0` força a centralização dentro do `SizedBox` de 44px.
+O Flutter usa padding vertical padrão que empurra o texto para baixo dentro do campo. `vertical: 0` centraliza o texto na altura do campo.
 
 ### `suffixIcon` vs `suffix`
 O componente usa `suffixIcon` (fora do `contentPadding`) para o botão X e ícones externos. A abordagem com `suffix` (inline com o texto) foi testada mas causou quebra de layout.
@@ -117,9 +91,3 @@ Stories em `apps/widgetbook-flutter/lib/stories/text_field/text_field_story.dart
 | Desabilitado | Estado `enabled: false` |
 | Com Ícone de Sufixo | `suffixIcon` com `FluentIcons.mail_16_regular` |
 | Todas as variantes | Todas as variantes empilhadas |
-
-## Manutenção
-
-- Novos tokens devem ser adicionados em `text_field_tokens.dart` referenciando `GiroTokens.*`
-- Alterações visuais de borda/fundo em foco devem ser feitas em `giro_theme.dart` → `inputDecorationTheme`
-- Novos estados (hover, loading) devem seguir o mesmo padrão de delegação para tokens

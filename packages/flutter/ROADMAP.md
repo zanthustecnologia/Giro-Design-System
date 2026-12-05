@@ -47,16 +47,16 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 
 ### Recria lógica
 
-- Valores soltos no componente: o TextField e o Select usam cores, tamanho de fonte e espaços direto no componente (12 pontos).
-- TextField e Select copiam a mesma estrutura de campo: rótulo com asterisco, ajuda, erro, bordas e fundo desabilitado.
-- Os `<componente>_tokens.dart` redefinem à mão o que os tokens de componente do Giro já definem, sobre as cores legadas. Por isso o hover do botão saiu com outro valor (`#4F83FB`, contraste de 3,52:1; no React, `#3032D6`, 8,23:1).
+- ~~Valores soltos no componente: o TextField e o Select usam cores, tamanho de fonte e espaços direto no componente (12 pontos).~~ Passo 4.
+- TextField e Select copiam a mesma estrutura de campo. O rótulo, a ajuda e a decoração já são peças comuns (passo 4); falta o campo em si (passo 5).
+- ~~Os `<componente>_tokens.dart` redefinem à mão o que os tokens de componente do Giro já definem, sobre as cores legadas. Por isso o hover do botão saiu com outro valor (`#4F83FB`, contraste de 3,52:1; no React, `#3032D6`, 8,23:1).~~ Passo 4.
 - ~~Dois conjuntos de tokens públicos (`GiroTokens` gerado e `GiroColors`, `GiroSpacing`… à mão).~~ Passos 1 e 2.
 - ~~Cada componente aplica a Figtree com `GoogleFonts.getFont`. Sem `textTheme`, um `Text` comum não sai em Figtree.~~ Passo 3.
 
 ### Gera bug
 
-- As cores são constantes claras: um tema escuro (o Widgetbook já oferece um) mistura fundo escuro com componente claro.
-- O `applyGiroTheme` não define `colorScheme`: uns 30 widgets do Material saem com o roxo padrão.
+- ~~As cores são constantes claras: um tema escuro (o Widgetbook já oferece um) mistura fundo escuro com componente claro.~~ Passo 4.
+- ~~O `applyGiroTheme` não define `colorScheme`: uns 30 widgets do Material saem com o roxo padrão.~~ Passo 3.
 - ~~A Figtree é baixada quando o app roda.~~ Passo 0.
 - ~~O `pubspec.yaml` aceita Flutter 3.0, mas o código usa APIs do Flutter 3.27.~~ Passo 0.
 - GiroSelect: não aceita controle de fora (limpar o formulário não limpa o campo) e não se anuncia como campo ao leitor de tela.
@@ -97,19 +97,15 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 - **Independente da web:** o Playground de temas exporta o `giro_brand.dart` ao lado do `brand.css`, com o mesmo cabeçalho (versões e avisos de contraste). Conferido: a marca exportada compila e o Flutter reprova os mesmos pares que o Hub, com as mesmas razões.
 - **Widgetbook:** temas Giro claro e escuro e uma marca de exemplo (a Roxo do Playground) nos dois.
 
-Os temas dos componentes ainda usam os valores antigos, só do claro: no escuro e com outra marca, só os widgets que leem o `colorScheme` e o `textTheme` mudam. É o passo 4.
+### 4. Tema de cada componente a partir do Spec — feito
 
-### 4. Tema de cada componente a partir do Spec
-
-Médio. Componente por componente: Button, TextField, Select, Dialog, Chip, Checkbox, Radio, Switch.
-
-- Cada componente ganha o `<componente>_theme.dart`, que monta o tema do Material a partir do `Giro<Componente>Spec` e do `GiroColorScheme`. O `applyGiroTheme` passa a juntar esses temas.
-- Os componentes próprios leem do Spec. Os `<componente>_tokens.dart` e a cópia interna dos tokens antigos são apagados.
-- Valor que o Flutter usa e o Giro não define entra no JSON dos tokens (por exemplo, a altura do campo, hoje fixa no `GiroTextField`).
-- O hover passa a ser `interactive.primary.hover` (tom 600), igual ao React.
-- Um teste acusa cor ou medida solta nos temas e nos componentes próprios (`Color(`, números de fonte ou de espaço). As exceções do Flutter ficam numa lista no próprio teste, cada uma com o motivo.
-
-**Pronto quando:** os componentes funcionam no claro, no escuro e com outra marca, e o teste não acha nenhum valor solto.
+- **Temas a partir do Spec:** `button_theme.dart`, `checkbox_theme.dart`, `chips_theme.dart`, `dialog_theme.dart`, `radio_theme.dart`, `switch_theme.dart` e, para os campos, `lib/src/giro_field.dart`. O `applyGiroTheme` junta esses temas: todo widget do Material segue o tema claro ou escuro e a marca. O hover do botão é o tom 600 (`interactive.primary.hover`), como no React.
+- **Os componentes do Giro usam o mesmo estilo:** o GiroButton, o GiroTextField, o GiroSelect e o GiroDialog montam o estilo pela mesma função do tema, lida do Spec do contexto. Saem com o Giro mesmo sem o `applyGiroTheme`. Os campos usam o rótulo do `GiroLabelSpec` (14 px, como no React) e marcam o erro sem mudar a altura.
+- **Apagados:** os oito `<componente>_tokens.dart` e a cópia interna dos tokens antigos (`lib/src/legacy_tokens.dart`).
+- **Tokens novos (no CSS e no Dart):** `--text-field-height`, `--select-height`, `--dialog-width`, `--dialog-width-compact`, `--checkbox-wrapper-size` e `--radio-wrapper-size`. O React passou a ler esses valores (antes fixos no SCSS), sem mudança visual. Tamanhos que o Material fixa (a caixa do checkbox, o trilho do switch) não viraram token: ninguém os leria.
+- **Valor solto:** `test/no_loose_values_test.dart` acusa cor literal, cor do Material e número no código escrito à mão. Exceções, com o motivo: a largura em que o diálogo fica compacto e a altura máxima dele (media query e `vh` no CSS) e a constante da fórmula de contraste.
+- **Testes dos temas:** `test/component_themes_test.dart` confere as cores dos Specs no claro, no escuro e com outra marca, desenha cada componente nos três temas, e confere que os componentes do Giro saem com o Giro sem o tema. Ele achou um erro antigo: com rótulo longo ou texto grande, os botões do GiroDialog estouravam a largura. Agora eles se empilham (`OverflowBar`).
+- **Diferenças do Flutter, registradas:** o foco do botão é uma borda por fora, sem o afastamento do CSS; o do switch é o halo do Material.
 
 ### 5. Uma peça para todos os campos
 
@@ -165,5 +161,6 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 
 ## Decisões pendentes
 
-1. Passo 7: ordem dos componentes, pelo uso nos produtos.
-2. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).
+1. Véu do diálogo: o Flutter usa o token `opacity.scrim` (0,48); o React usa 0,3, fixo no SCSS. Alinhar o React ao token (muda o visual dele) ou criar um token com 0,3.
+2. Passo 7: ordem dos componentes, pelo uso nos produtos.
+3. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).

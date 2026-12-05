@@ -1,0 +1,197 @@
+import 'package:flutter/material.dart';
+
+import '../tokens/giro_specs.dart';
+import '../tokens/giro_tokens.dart';
+import 'giro_font.dart';
+
+/// O que um campo (TextField, Select) precisa do Spec dele: cores, bordas e texto.
+typedef GiroFieldStyle = ({
+  double height,
+  Color background,
+  Color borderDefault,
+  Color borderHover,
+  Color borderFocus,
+  Color borderError,
+  Color borderDisabled,
+  double borderWidth,
+  double borderWidthFocus,
+  double radius,
+  double paddingInline,
+  Color color,
+  Color placeholder,
+  Color disabled,
+  Color icon,
+  Color iconError,
+  Color iconDisabled,
+  double iconSize,
+  double iconOffset,
+  double fontSize,
+  FontWeight fontWeight,
+  double helperFontSize,
+  double helperPaddingTop,
+  Color helperColor,
+  Color errorColor,
+});
+
+GiroFieldStyle giroTextFieldStyle(GiroTextFieldSpec s) => (
+      height: GiroTextFieldSpec.height,
+      background: s.background,
+      borderDefault: s.borderDefault,
+      borderHover: s.borderHover,
+      borderFocus: s.borderFocus,
+      borderError: s.borderError,
+      borderDisabled: s.borderDisabled,
+      borderWidth: GiroTextFieldSpec.borderWidthDefault,
+      borderWidthFocus: GiroTextFieldSpec.borderWidthFocus,
+      radius: GiroTextFieldSpec.radius,
+      paddingInline: GiroTextFieldSpec.paddingInline,
+      color: s.colorDefault,
+      placeholder: s.colorPlaceholder,
+      disabled: s.colorDisabled,
+      icon: s.colorDefault,
+      iconError: s.iconColorError,
+      iconDisabled: s.iconColorDisabled,
+      iconSize: GiroTextFieldSpec.iconSize,
+      iconOffset: GiroTextFieldSpec.iconOffset,
+      fontSize: GiroTextFieldSpec.fontSize,
+      fontWeight: GiroTextFieldSpec.fontWeight,
+      helperFontSize: GiroTextFieldSpec.helperFontSize,
+      helperPaddingTop: GiroTextFieldSpec.helperPaddingTop,
+      helperColor: s.helperColorDefault,
+      errorColor: s.helperColorError,
+    );
+
+GiroFieldStyle giroSelectStyle(GiroSelectSpec s) => (
+      height: GiroSelectSpec.height,
+      background: s.background,
+      borderDefault: s.borderDefault,
+      borderHover: s.borderHover,
+      borderFocus: s.borderFocus,
+      borderError: s.borderError,
+      borderDisabled: s.borderDisabled,
+      borderWidth: GiroSelectSpec.borderWidthDefault,
+      borderWidthFocus: GiroSelectSpec.borderWidthFocus,
+      radius: GiroSelectSpec.radius,
+      paddingInline: GiroSelectSpec.triggerPadding,
+      color: s.colorDefault,
+      placeholder: s.colorPlaceholder,
+      disabled: s.colorDisabled,
+      icon: s.iconColor,
+      iconError: s.iconColorError,
+      iconDisabled: s.iconColorDisabled,
+      // O Select não tem token de tamanho do ícone: usa o ícone pequeno do Giro, como o React.
+      iconSize: GiroTokens.sizeIconSm,
+      iconOffset: GiroSelectSpec.iconOffset,
+      fontSize: GiroSelectSpec.fontSize,
+      fontWeight: GiroSelectSpec.fontWeight,
+      helperFontSize: GiroSelectSpec.helperFontSize,
+      helperPaddingTop: GiroSelectSpec.helperPaddingTop,
+      helperColor: s.helperColor,
+      errorColor: s.errorColor,
+    );
+
+/// O texto digitado ou escolhido no campo.
+TextStyle giroFieldTextStyle(GiroFieldStyle f, TextStyle font, {required bool enabled}) =>
+    font.copyWith(fontSize: f.fontSize, fontWeight: f.fontWeight, color: enabled ? f.color : f.disabled);
+
+/// A decoração dos campos: o tema dos campos do Material (applyGiroTheme) e a base do
+/// GiroTextField e do GiroSelect. A borda acompanha o estado: hover, foco, erro, desabilitado.
+InputDecorationTheme giroInputDecorationTheme(GiroFieldStyle f, TextStyle font) {
+  OutlineInputBorder outline(Color color, double width) => OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(f.radius)),
+        borderSide: BorderSide(color: color, width: width),
+      );
+  final iconColor = WidgetStateColor.resolveWith((states) {
+    if (states.contains(WidgetState.disabled)) return f.iconDisabled;
+    if (states.contains(WidgetState.error)) return f.iconError;
+    return f.icon;
+  });
+
+  return InputDecorationTheme(
+    filled: true,
+    fillColor: f.background,
+    hoverColor: Colors.transparent,
+    contentPadding: EdgeInsets.symmetric(horizontal: f.paddingInline),
+    hintStyle: font.copyWith(fontSize: f.fontSize, fontWeight: f.fontWeight, color: f.placeholder),
+    helperStyle: font.copyWith(fontSize: f.helperFontSize, color: f.helperColor),
+    errorStyle: font.copyWith(fontSize: f.helperFontSize, color: f.errorColor),
+    prefixIconColor: iconColor,
+    suffixIconColor: iconColor,
+    border: WidgetStateInputBorder.resolveWith((states) {
+      final focused = states.contains(WidgetState.focused);
+      final width = focused ? f.borderWidthFocus : f.borderWidth;
+      if (states.contains(WidgetState.disabled)) return outline(f.borderDisabled, f.borderWidth);
+      if (states.contains(WidgetState.error)) return outline(f.borderError, width);
+      if (focused) return outline(f.borderFocus, width);
+      if (states.contains(WidgetState.hovered)) return outline(f.borderHover, width);
+      return outline(f.borderDefault, width);
+    }),
+  );
+}
+
+/// Rótulo do campo (GiroLabelSpec), com o asterisco de obrigatório.
+class GiroFieldLabel extends StatelessWidget {
+  const GiroFieldLabel({
+    required this.text,
+    required this.required,
+    required this.error,
+    required this.enabled,
+    super.key,
+  });
+
+  final String text;
+  final bool required;
+  final bool error;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = GiroLabelSpec.of(context);
+    final color = !enabled
+        ? s.colorDisabled
+        : error
+            ? s.colorError
+            : s.colorDefault;
+    final style = giroFont(context).copyWith(
+      fontSize: GiroLabelSpec.fontSize,
+      fontWeight: GiroLabelSpec.fontWeight,
+      color: color,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: GiroLabelSpec.marginBottom),
+      child: Text.rich(
+        TextSpan(
+          text: text,
+          children: [
+            if (required)
+              TextSpan(text: ' *', style: style.copyWith(color: enabled && !error ? s.colorRequired : color)),
+          ],
+        ),
+        style: style,
+      ),
+    );
+  }
+}
+
+/// Texto de ajuda ou de erro abaixo do campo.
+class GiroFieldHelper extends StatelessWidget {
+  const GiroFieldHelper({required this.field, required this.text, required this.error, super.key});
+
+  final GiroFieldStyle field;
+  final String text;
+  final bool error;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(top: field.helperPaddingTop),
+      child: Text(
+        text,
+        style: giroFont(context).copyWith(
+          fontSize: field.helperFontSize,
+          color: error ? field.errorColor : field.helperColor,
+        ),
+      ),
+    );
+  }
+}

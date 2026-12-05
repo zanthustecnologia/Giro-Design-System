@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../src/giro_font.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import '../../src/legacy_tokens.dart';
-import 'text_field_tokens.dart';
+import '../../src/giro_field.dart';
+import '../../tokens/giro_specs.dart';
 
 class GiroTextField extends StatefulWidget {
   const GiroTextField({
@@ -99,71 +99,29 @@ class _GiroTextFieldState extends State<GiroTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final field = giroTextFieldStyle(GiroTextFieldSpec.of(context));
+    final font = giroFont(context);
     final isError = widget.errorText != null;
-    final errorBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(GiroTextFieldTokens.borderRadius),
-      borderSide: const BorderSide(
-        color: GiroTextFieldTokens.borderColorError,
-        width: GiroTextFieldTokens.borderWidth,
-      ),
-    );
 
-    final showClearButton = _hasFocus && _hasText;
-
-    Widget? effectiveSuffixIcon;
-    if (showClearButton) {
-      effectiveSuffixIcon = Padding(
-        padding: const EdgeInsets.only(right: 8),
-        child: IconButton(
-          icon: const Icon(FluentIcons.dismiss_16_regular, size: 16),
-          onPressed: _clearText,
-        ),
+    Widget? suffix;
+    if (_hasFocus && _hasText) {
+      suffix = IconButton(
+        icon: Icon(FluentIcons.dismiss_16_regular, size: field.iconSize),
+        tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+        onPressed: _clearText,
       );
     } else if (widget.suffixIcon != null) {
-      effectiveSuffixIcon = Padding(
-        padding: const EdgeInsets.only(right: 16),
-        child: IconTheme(
-          data: const IconThemeData(size: 16),
-          child: widget.suffixIcon!,
-        ),
-      );
+      suffix = IconTheme.merge(data: IconThemeData(size: field.iconSize), child: widget.suffixIcon!);
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (widget.label != null) ...[
-          RichText(
-            text: TextSpan(
-              text: widget.label!,
-              style: giroFont(context).copyWith(
-                fontSize: GiroTextFieldTokens.labelFontSize,
-                fontWeight: GiroTextFieldTokens.labelFontWeight,
-                color: !widget.enabled
-                    ? GiroLegacyTokens.colorNeutralLowLight
-                    : isError
-                        ? GiroTextFieldTokens.borderColorError
-                        : GiroTextFieldTokens.labelColor,
-              ),
-              children: [
-                if (widget.required)
-                  TextSpan(
-                    text: ' *',
-                    style: giroFont(context).copyWith(
-                      color: isError 
-                          ? GiroTextFieldTokens.borderColorError 
-                          : GiroTextFieldTokens.requiredAsteriskColor,
-                      fontSize: GiroTextFieldTokens.labelFontSize,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: GiroTextFieldTokens.labelGap),
-        ],
+        if (widget.label != null)
+          GiroFieldLabel(text: widget.label!, required: widget.required, error: isError, enabled: widget.enabled),
         SizedBox(
-          height: GiroTextFieldTokens.height, // Força 44px de altura
+          height: field.height,
           child: TextField(
             controller: _controller,
             focusNode: _focusNode,
@@ -171,52 +129,20 @@ class _GiroTextFieldState extends State<GiroTextField> {
             keyboardType: widget.keyboardType,
             obscureText: widget.obscureText,
             enabled: widget.enabled,
-            style: giroFont(context).copyWith(
-              fontSize: GiroTextFieldTokens.inputFontSize,
-              color: widget.enabled 
-                  ? GiroTextFieldTokens.inputColor 
-                  : GiroLegacyTokens.colorNeutralLowLight,
-            ),
+            style: giroFieldTextStyle(field, font, enabled: widget.enabled),
             decoration: InputDecoration(
               hintText: widget.hintText,
-              filled: true,
-              fillColor: widget.enabled
-                  ? GiroTextFieldTokens.backgroundColor
-                  : GiroLegacyTokens.colorNeutralHighLight,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: GiroTextFieldTokens.paddingHorizontal,
-                vertical: 0,
-              ),
-              // Não passamos errorText aqui para evitar que o layout nativo mude a altura
-              suffixIcon: effectiveSuffixIcon,
-              // Sobrescrevemos as bordas manualmente se houver erro
-              enabledBorder: isError ? errorBorder : null,
-              focusedBorder: isError ? errorBorder : null,
-              disabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(GiroTextFieldTokens.borderRadius),
-                borderSide: const BorderSide(
-                  color: GiroLegacyTokens.colorNeutralHighDark,
-                  width: GiroTextFieldTokens.borderWidth,
-                ),
-              ),
-            ),
+              // O erro aparece abaixo (GiroFieldHelper): aqui ele só marca o estado, sem mudar a altura.
+              error: isError ? const SizedBox.shrink() : null,
+              suffixIcon: suffix == null
+                  ? null
+                  : Padding(padding: EdgeInsetsDirectional.only(end: field.iconOffset), child: suffix),
+              suffixIconConstraints: BoxConstraints(minHeight: field.height),
+            ).applyDefaults(giroInputDecorationTheme(field, font)),
           ),
         ),
-        // Mensagem de erro ou helper text renderizados externamente
-        if (widget.errorText != null || widget.helperText != null) ...[
-           SizedBox(height: widget.errorText != null ? 4 : 8),
-           Text(
-             widget.errorText ?? widget.helperText!,
-             style: giroFont(context).copyWith(
-               color: widget.errorText != null
-                   ? GiroTextFieldTokens.borderColorError
-                   : !widget.enabled
-                       ? GiroLegacyTokens.colorNeutralLowLight
-                       : GiroTextFieldTokens.helperTextColor,
-               fontSize: 14,
-             ),
-           ),
-        ]
+        if (widget.errorText != null || widget.helperText != null)
+          GiroFieldHelper(field: field, text: widget.errorText ?? widget.helperText!, error: isError),
       ],
     );
   }

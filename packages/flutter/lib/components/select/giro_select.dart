@@ -1,8 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../../src/giro_font.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import '../../src/legacy_tokens.dart';
-import 'select_tokens.dart';
+import '../../src/giro_field.dart';
+import '../../tokens/giro_specs.dart';
+import '../../tokens/giro_tokens.dart';
 
 enum GiroSelectVariant { text, icon, checkbox }
 
@@ -88,382 +89,192 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (ctx) => widget.variant == GiroSelectVariant.checkbox
-          ? _buildCheckboxSheet(ctx)
-          : _buildSingleSheet(ctx),
+      builder: (ctx) => widget.variant == GiroSelectVariant.checkbox ? _buildCheckboxSheet(ctx) : _buildSingleSheet(ctx),
     ).whenComplete(() {
       if (mounted) setState(() => _isOpen = false);
     });
   }
 
-  Widget _buildSingleSheet(BuildContext ctx) {
+  /// A lista de opções na folha inferior.
+  Widget _sheet(BuildContext ctx, {required int count, required IndexedWidgetBuilder item}) {
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.only(
-          left: GiroSelectTokens.sheetPaddingHorizontal,
-          right: GiroSelectTokens.sheetPaddingHorizontal,
-          top: GiroSelectTokens.sheetPaddingTop,
-          bottom: GiroSelectTokens.sheetPaddingBottom +
-              MediaQuery.of(ctx).viewInsets.bottom,
+          left: GiroSelectSpec.contentPadding,
+          right: GiroSelectSpec.contentPadding,
+          bottom: GiroSelectSpec.contentPadding + MediaQuery.viewInsetsOf(ctx).bottom,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: ListView.separated(
-                shrinkWrap: true,
-                itemCount: widget.items.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: GiroSelectTokens.itemSpacing),
-                itemBuilder: (_, index) {
-                  final item = widget.items[index];
-                  final isSelected = _selectedValues.contains(item.value);
-                  return InkWell(
-                    onTap: () {
-                      Navigator.pop(ctx);
-                      setState(() => _selectedValues = [item.value]);
-                      widget.onSelected?.call([item.value]);
-                    },
-                    borderRadius:
-                        BorderRadius.circular(GiroSelectTokens.borderRadius),
-                    child: Container(
-                      height: GiroSelectTokens.itemHeight,
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? GiroSelectTokens.itemSelectedColor
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(
-                            GiroSelectTokens.borderRadius),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: GiroSelectTokens.sheetPaddingHorizontal,
-                      ),
-                      alignment: Alignment.centerLeft,
-                      child: _buildItemContent(item, isSelected),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
+        child: ListView.separated(
+          shrinkWrap: true,
+          itemCount: count,
+          separatorBuilder: (_, _) => const SizedBox(height: GiroSelectSpec.itemSpacing),
+          itemBuilder: item,
         ),
       ),
+    );
+  }
+
+  /// Uma opção: [leading] (ícone ou checkbox), o rótulo e o subtítulo.
+  Widget _option(
+    BuildContext ctx, {
+    required GiroSelectItem<T> item,
+    required bool selected,
+    required VoidCallback onTap,
+    Widget? leading,
+  }) {
+    final spec = GiroSelectSpec.of(ctx);
+    final font = giroFont(ctx);
+    final radius = BorderRadius.circular(GiroSelectSpec.radius);
+    return Material(
+      color: selected ? spec.itemBackgroundHover : Colors.transparent,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        hoverColor: spec.itemBackgroundHover,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: GiroSelectSpec.height),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: GiroSelectSpec.itemPaddingInline),
+            child: Row(
+              children: [
+                if (leading != null) ...[
+                  IconTheme.merge(data: IconThemeData(size: GiroTokens.sizeIconMd, color: spec.iconColor), child: leading),
+                  const SizedBox(width: GiroSelectSpec.itemGap),
+                ],
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.label,
+                        style: font.copyWith(
+                          fontSize: GiroSelectSpec.fontSize,
+                          fontWeight: GiroSelectSpec.fontWeight,
+                          color: spec.colorDefault,
+                        ),
+                      ),
+                      if (item.subTitle != null) ...[
+                        const SizedBox(height: GiroSelectSpec.itemTextGap),
+                        Text(
+                          item.subTitle!,
+                          style: font.copyWith(fontSize: GiroSelectSpec.subtitleFontSize, color: spec.subtitleColor),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSingleSheet(BuildContext ctx) {
+    return _sheet(
+      ctx,
+      count: widget.items.length,
+      item: (_, index) {
+        final item = widget.items[index];
+        return _option(
+          ctx,
+          item: item,
+          selected: _selectedValues.contains(item.value),
+          leading: widget.variant == GiroSelectVariant.icon ? item.icon : null,
+          onTap: () {
+            Navigator.pop(ctx);
+            setState(() => _selectedValues = [item.value]);
+            widget.onSelected?.call([item.value]);
+          },
+        );
+      },
     );
   }
 
   Widget _buildCheckboxSheet(BuildContext ctx) {
     final localSelected = List<T>.from(_selectedValues);
     return StatefulBuilder(
-      builder: (ctx, setSheetState) {
-        return SafeArea(
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: GiroSelectTokens.sheetPaddingHorizontal,
-              right: GiroSelectTokens.sheetPaddingHorizontal,
-              top: GiroSelectTokens.sheetPaddingTop,
-              bottom: GiroSelectTokens.sheetPaddingBottom +
-                  MediaQuery.of(ctx).viewInsets.bottom,
+      builder: (ctx, setSheetState) => _sheet(
+        ctx,
+        count: widget.items.length,
+        item: (_, index) {
+          final item = widget.items[index];
+          final checked = localSelected.contains(item.value);
+          return _option(
+            ctx,
+            item: item,
+            selected: false,
+            leading: IgnorePointer(
+              child: Checkbox(value: checked, onChanged: (_) {}),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: widget.items.length,
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(height: GiroSelectTokens.itemSpacing),
-                    itemBuilder: (_, index) {
-                      final item = widget.items[index];
-                      final isChecked = localSelected.contains(item.value);
-                      return InkWell(
-                        onTap: () {
-                          setSheetState(() {
-                            if (isChecked) {
-                              localSelected.remove(item.value);
-                            } else {
-                              localSelected.add(item.value);
-                            }
-                          });
-                          setState(
-                            () => _selectedValues = List<T>.from(localSelected),
-                          );
-                          widget.onSelected?.call(List<T>.from(localSelected));
-                        },
-                        borderRadius: BorderRadius.circular(
-                          GiroSelectTokens.borderRadius,
-                        ),
-                        child: Container(
-                          height: GiroSelectTokens.itemHeight,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: GiroSelectTokens.sheetPaddingHorizontal,
-                          ),
-                          child: Row(
-                            children: [
-                              IgnorePointer(
-                                child: Checkbox(
-                                  value: isChecked,
-                                  onChanged: (_) {},
-                                  activeColor:
-                                      GiroSelectTokens.itemSelectedTextColor,
-                                  materialTapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  visualDensity: VisualDensity.compact,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: GiroSelectTokens.itemIconGap,
-                              ),
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      item.label,
-                                      style: giroFont(context).copyWith(
-                                        fontSize:
-                                            GiroSelectTokens.inputFontSize,
-                                        color: GiroSelectTokens.itemTextColor,
-                                      ),
-                                    ),
-                                    if (item.subTitle != null)
-                                      Text(
-                                        item.subTitle!,
-                                        style: giroFont(context).copyWith(
-                                          fontSize:
-                                              GiroSelectTokens.subTextFontSize,
-                                          color:
-                                              GiroSelectTokens.helperTextColor,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+            onTap: () {
+              setSheetState(() => checked ? localSelected.remove(item.value) : localSelected.add(item.value));
+              setState(() => _selectedValues = List<T>.from(localSelected));
+              widget.onSelected?.call(List<T>.from(localSelected));
+            },
+          );
+        },
+      ),
     );
-  }
-
-  Widget _buildItemContent(GiroSelectItem<T> item, bool isSelected) {
-    final textColor = isSelected
-        ? GiroSelectTokens.itemSelectedTextColor
-        : GiroSelectTokens.itemTextColor;
-
-    final labelStyle = giroFont(context).copyWith(
-      fontSize: GiroSelectTokens.inputFontSize,
-      color: textColor,
-    );
-
-    final subTitleStyle = giroFont(context).copyWith(
-      fontSize: GiroSelectTokens.subTextFontSize,
-      color: isSelected
-          ? GiroSelectTokens.itemSelectedTextColor
-          : GiroSelectTokens.helperTextColor,
-    );
-
-    if (widget.variant == GiroSelectVariant.icon && item.icon != null) {
-      return Row(
-        children: [
-          IconTheme(
-            data: IconThemeData(
-              size: GiroSelectTokens.itemIconSize,
-              color: textColor,
-            ),
-            child: item.icon!,
-          ),
-          const SizedBox(width: GiroSelectTokens.itemIconGap),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(item.label, style: labelStyle),
-                if (item.subTitle != null)
-                  Text(item.subTitle!, style: subTitleStyle),
-              ],
-            ),
-          ),
-        ],
-      );
-    }
-
-    if (item.subTitle != null) {
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(item.label, style: labelStyle),
-          Text(item.subTitle!, style: subTitleStyle),
-        ],
-      );
-    }
-
-    return Text(item.label, style: labelStyle);
   }
 
   @override
   Widget build(BuildContext context) {
+    final field = giroSelectStyle(GiroSelectSpec.of(context));
+    final font = giroFont(context);
     final isError = widget.errorText != null;
-
-    final defaultBorderSide = BorderSide(
-      color: isError
-          ? GiroSelectTokens.borderColorError
-          : GiroSelectTokens.borderColorDefault,
-      width: GiroSelectTokens.borderWidth,
-    );
-
-    final focusedBorderSide = BorderSide(
-      color: isError
-          ? GiroSelectTokens.borderColorError
-          : GiroSelectTokens.borderColorFocus,
-      width: GiroSelectTokens.borderWidth,
-    );
-
     final triggerLabel = _triggerLabel;
+    final radius = BorderRadius.circular(field.radius);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (widget.label != null) ...[
-          RichText(
-            text: TextSpan(
-              text: widget.label!,
-              style: giroFont(context).copyWith(
-                fontSize: GiroSelectTokens.labelFontSize,
-                fontWeight: GiroSelectTokens.labelFontWeight,
-                color: !widget.enabled
-                    ? GiroLegacyTokens.colorNeutralLowLight
-                    : isError
-                        ? GiroSelectTokens.borderColorError
-                        : GiroSelectTokens.labelColor,
-              ),
-              children: [
-                if (widget.required)
-                  TextSpan(
-                    text: ' *',
-                    style: giroFont(context).copyWith(
-                      color: isError
-                          ? GiroSelectTokens.borderColorError
-                          : GiroSelectTokens.requiredAsteriskColor,
-                      fontSize: GiroSelectTokens.labelFontSize,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: GiroSelectTokens.labelGap),
-        ],
+        if (widget.label != null)
+          GiroFieldLabel(text: widget.label!, required: widget.required, error: isError, enabled: widget.enabled),
         SizedBox(
-          height: GiroSelectTokens.height,
+          height: field.height,
           width: widget.width,
           child: Material(
             color: Colors.transparent,
             child: InkWell(
               onTap: widget.enabled ? _openSheet : null,
-              borderRadius:
-                  BorderRadius.circular(GiroSelectTokens.borderRadius),
+              borderRadius: radius,
+              hoverColor: Colors.transparent,
               child: InputDecorator(
                 decoration: InputDecoration(
                   hintText: triggerLabel == null ? widget.hintText : null,
-                  filled: true,
-                  fillColor: widget.enabled
-                      ? GiroSelectTokens.backgroundColor
-                      : GiroLegacyTokens.colorNeutralHighLight,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: GiroSelectTokens.paddingHorizontal,
-                    vertical: 0,
-                  ),
+                  enabled: widget.enabled,
+                  // O erro aparece abaixo (GiroFieldHelper): aqui ele só marca o estado.
+                  error: isError ? const SizedBox.shrink() : null,
                   suffixIcon: Padding(
-                    padding: const EdgeInsets.only(
-                      right: GiroSelectTokens.suffixIconPaddingRight,
-                    ),
-                    child: IconTheme(
-                      data: const IconThemeData(
-                        size: GiroSelectTokens.suffixIconSize,
-                      ),
-                      child: Icon(
-                        _isOpen
-                            ? FluentIcons.chevron_up_16_regular
-                            : FluentIcons.chevron_down_16_regular,
-                        color: widget.enabled
-                            ? GiroSelectTokens.inputColor
-                            : GiroLegacyTokens.colorNeutralLowLight,
-                      ),
+                    padding: EdgeInsetsDirectional.only(end: field.iconOffset),
+                    child: Icon(
+                      _isOpen ? FluentIcons.chevron_up_16_regular : FluentIcons.chevron_down_16_regular,
+                      size: field.iconSize,
                     ),
                   ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(GiroSelectTokens.borderRadius),
-                    borderSide: defaultBorderSide,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(GiroSelectTokens.borderRadius),
-                    borderSide: focusedBorderSide,
-                  ),
-                  disabledBorder: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(GiroSelectTokens.borderRadius),
-                    borderSide: const BorderSide(
-                      color: GiroLegacyTokens.colorNeutralHighDark,
-                      width: GiroSelectTokens.borderWidth,
-                    ),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(GiroSelectTokens.borderRadius),
-                    borderSide: defaultBorderSide,
-                  ),
-                ),
+                  suffixIconConstraints: BoxConstraints(minHeight: field.height),
+                ).applyDefaults(giroInputDecorationTheme(field, font)),
                 isFocused: _isOpen,
                 isEmpty: triggerLabel == null,
-                child: triggerLabel != null
-                    ? Text(
+                child: triggerLabel == null
+                    ? null
+                    : Text(
                         triggerLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: giroFont(context).copyWith(
-                          fontSize: GiroSelectTokens.inputFontSize,
-                          color: widget.enabled
-                              ? GiroSelectTokens.inputColor
-                              : GiroLegacyTokens.colorNeutralLowLight,
-                        ),
-                      )
-                    : null,
+                        style: giroFieldTextStyle(field, font, enabled: widget.enabled),
+                      ),
               ),
             ),
           ),
         ),
-        if (widget.errorText != null || widget.helperText != null) ...[
-          SizedBox(
-            height: widget.errorText != null
-                ? GiroSelectTokens.errorTextGap
-                : GiroSelectTokens.helperTextGap,
-          ),
-          Text(
-            widget.errorText ?? widget.helperText!,
-            style: giroFont(context).copyWith(
-              color: widget.errorText != null
-                  ? GiroSelectTokens.borderColorError
-                  : !widget.enabled
-                      ? GiroLegacyTokens.colorNeutralLowLight
-                      : GiroSelectTokens.helperTextColor,
-              fontSize: GiroSelectTokens.subTextFontSize,
-            ),
-          ),
-        ],
+        if (widget.errorText != null || widget.helperText != null)
+          GiroFieldHelper(field: field, text: widget.errorText ?? widget.helperText!, error: isError),
       ],
     );
   }

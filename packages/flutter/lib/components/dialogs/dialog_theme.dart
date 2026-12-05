@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+
+import '../../tokens/giro_specs.dart';
+import '../../tokens/giro_tokens.dart';
+
+/// O véu atrás do diálogo: o `scrim` do Giro na opacidade de véu.
+Color giroDialogBarrier(GiroDialogSpec s) => s.overlay.withValues(alpha: GiroTokens.opacityScrim);
+
+/// O tema dos diálogos (AlertDialog, Dialog, GiroDialog), a partir do GiroDialogSpec.
+DialogThemeData giroDialogTheme(GiroDialogSpec s, TextStyle font) => DialogThemeData(
+      backgroundColor: s.background,
+      surfaceTintColor: Colors.transparent,
+      barrierColor: giroDialogBarrier(s),
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(GiroDialogSpec.radius)),
+        side: BorderSide(color: s.border, width: GiroDialogSpec.borderWidth),
+      ),
+      titleTextStyle: giroDialogTitleStyle(s, font),
+      contentTextStyle: giroDialogDescriptionStyle(s, font),
+    );
+
+TextStyle giroDialogTitleStyle(GiroDialogSpec s, TextStyle font) => font.copyWith(
+      fontSize: GiroDialogSpec.titleFontSize,
+      fontWeight: GiroDialogSpec.titleFontWeight,
+      color: s.titleColor,
+    );
+
+TextStyle giroDialogDescriptionStyle(GiroDialogSpec s, TextStyle font) => font.copyWith(
+      fontSize: GiroDialogSpec.descriptionFontSize,
+      fontWeight: GiroDialogSpec.descriptionFontWeight,
+      height: GiroTokens.fontLineHeightBodyMd / GiroDialogSpec.descriptionFontSize,
+      color: s.descriptionColor,
+    );

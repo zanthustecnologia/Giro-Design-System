@@ -4,25 +4,12 @@
 
 Este diretorio contem a implementacao do componente `GiroSelect` para o Giro Design System no Flutter. O componente e um campo de selecao que abre um `ModalBottomSheet` nativo do Flutter ao ser tocado, exibindo a lista de opcoes. Suporta selecao unica e multipla, com tres variantes visuais para os itens da lista.
 
-A implementacao segue a arquitetura de 4 camadas padrao do pacote `flutter_giro`.
 
 ---
 
-## Arquitetura
+## Tokens e tema
 
-**Camada 1 - generated_tokens.dart**
-Tokens brutos auto-gerados pelo Style Dictionary. Nao deve ser editado manualmente.
-
-**Camada 2 - select_tokens.dart** (este diretorio)
-Mapeamento semantico dos tokens brutos para o contexto especifico do Select. E a unica camada a ser editada quando as especificacoes visuais mudarem.
-
-**Camada 3 - giro_theme.dart**
-Adiciona `BottomSheetThemeData` com `backgroundColor: GiroTokens.colorNeutralHighDefault` para garantir que o sheet herde a cor de fundo correta do tema.
-
-**Camada 4 - giro_select.dart** (este diretorio)
-Widget `GiroSelect<T>` com o enum `GiroSelectVariant` e a classe `GiroSelectItem<T>`.
-
----
+Os valores vêm do `GiroSelectSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `lib/src/giro_field.dart` (`giroInputDecorationTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## API
 
@@ -84,16 +71,15 @@ Widget principal do componente.
 - Na variante `text` e `icon` (selecao unica): exibe o `label` do item selecionado.
 - Na variante `checkbox` (multipla selecao): exibe os labels de todos os itens selecionados separados por virgula. Se o texto ultrapassar a largura do campo, e truncado com `...`.
 - O icone chevron aponta para cima quando o sheet esta aberto e para baixo quando fechado.
-- Borda muda para azul (brand primary) quando o sheet esta aberto.
-- Borda muda para vermelho quando `errorText` esta preenchido.
+- A borda fica `borderFocus` com o sheet aberto e `borderError` com `errorText`.
 
 ### BottomSheet
 
 - Abre com `showModalBottomSheet`, com `showDragHandle: true` (indicador de arraste visivel).
 - Fecha automaticamente ao selecionar um item nas variantes `text` e `icon`.
 - Na variante `checkbox`, o sheet permanece aberto para permitir multipla selecao. O usuario fecha arrastando para baixo ou tocando fora.
-- Cada item tem altura fixa de 44px.
-- O item selecionado e destacado com fundo `colorBrandPrimaryLight` e texto `colorBrandPrimaryDefault`.
+- Cada item tem no mínimo `GiroSelectSpec.height` de altura, separado do próximo por `itemSpacing`.
+- O item selecionado fica com o fundo `itemBackgroundHover`.
 - O sheet respeita o `viewInsets.bottom` (teclado virtual), caso alguma interacao futura exija isso.
 
 ---
@@ -197,56 +183,6 @@ GiroSelect<String>(
   ],
 )
 ```
-
----
-
-## Tokens (select_tokens.dart)
-
-### Dimensoes e espacamento
-
-| Token                    | Valor                            | Descricao                                      |
-|--------------------------|----------------------------------|------------------------------------------------|
-| `height`                 | `44.0`                           | Altura do campo trigger.                       |
-| `borderRadius`           | `GiroTokens.borderRadius8`       | Arredondamento das bordas.                     |
-| `borderWidth`            | `1.0`                            | Espessura da borda.                            |
-| `paddingHorizontal`      | `GiroTokens.spacing16`           | Padding interno horizontal do campo.           |
-| `labelGap`               | `GiroTokens.spacing4`            | Espaco entre o label e o campo.                |
-| `itemHeight`             | `44.0`                           | Altura de cada item no sheet.                  |
-| `itemSpacing`            | `GiroTokens.spacing16`           | Espaco entre items no sheet.                   |
-| `itemIconSize`           | `20.0`                           | Tamanho do icone do item (variante `icon`).    |
-| `itemIconGap`            | `GiroTokens.spacing8`            | Espaco entre icone e texto do item.            |
-| `sheetPaddingHorizontal` | `GiroTokens.spacing16`           | Padding horizontal interno do sheet.           |
-| `sheetPaddingTop`        | `0.0`                            | Padding superior do sheet (drag handle ja adiciona espaco). |
-| `sheetPaddingBottom`     | `GiroTokens.spacing16`           | Padding inferior do sheet.                     |
-| `suffixIconSize`         | `16.0`                           | Tamanho do chevron (icone de seta).            |
-| `suffixIconPaddingRight` | `GiroTokens.spacing16`           | Distancia do chevron ate a borda direita.      |
-
-### Tipografia
-
-| Token             | Valor                        | Descricao                         |
-|-------------------|------------------------------|-----------------------------------|
-| `fontFamily`      | `GiroTokens.fontFamilyPrimary` | Familia tipografica (Figtree).  |
-| `labelFontSize`   | `GiroTokens.fontSize12`      | Tamanho do label flutuante.       |
-| `inputFontSize`   | `GiroTokens.fontSize16`      | Tamanho do texto selecionado.     |
-| `subTextFontSize` | `GiroTokens.fontSize14`      | Tamanho do subTitle do item.      |
-| `labelFontWeight` | `FontWeight.w400`            | Peso do label.                    |
-
-### Cores
-
-| Token                    | Valor                                  | Descricao                                      |
-|--------------------------|----------------------------------------|------------------------------------------------|
-| `labelColor`             | `colorNeutralLowDefault`               | Cor do label flutuante.                        |
-| `inputColor`             | `colorNeutralLowDefault`               | Cor do texto selecionado.                      |
-| `placeholderColor`       | `colorNeutralLowMedium`                | Cor do hintText.                               |
-| `helperTextColor`        | `colorNeutralLowMedium`                | Cor do helperText e subTitle.                  |
-| `requiredAsteriskColor`  | `colorBrandPrimaryDefault`             | Cor do asterisco de campo obrigatorio.         |
-| `backgroundColor`        | `colorNeutralHighDefault`              | Fundo do campo trigger.                        |
-| `borderColorDefault`     | `colorNeutralHighDark`                 | Borda no estado normal.                        |
-| `borderColorFocus`       | `colorBrandPrimaryDefault`             | Borda quando o sheet esta aberto.              |
-| `borderColorError`       | `colorFeedbackAlertDefault`            | Borda quando ha erro.                          |
-| `itemSelectedColor`      | `colorBrandPrimaryLight`               | Fundo do item selecionado no sheet.            |
-| `itemSelectedTextColor`  | `colorBrandPrimaryDefault`             | Cor do texto/checkbox do item selecionado.     |
-| `itemTextColor`          | `colorNeutralLowDefault`               | Cor do texto do item nao selecionado.          |
 
 ---
 
