@@ -4,6 +4,7 @@ import { resolve, extname, basename } from 'path';
 import type { ToolResult } from '../types.js';
 import { COMPONENTS, COMPONENT_NAMES } from '../data/react/components.js';
 import { auditCss } from '../lib/css-audit.js';
+import { auditUsage, type UsageFinding } from '../lib/usage-audit.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
 import type { PropDeprecation } from '../data/migration.js';
 
@@ -21,19 +22,50 @@ export const reviewCssSchema = {
 
 // ── Handlers ─────────────────────────────────────────────────────────────────
 
+/** A usage finding in English (review-giro-usage). */
+function usageIssue(finding: UsageFinding): string {
+  switch (finding.kind) {
+    case 'unknown-import':
+      return `❌ \`${finding.name}\` is not exported by @giro-ds/react.`;
+    case 'unknown-prop':
+      return `❌ \`<${finding.component}>\`: prop \`${finding.prop}\` is not in the component API. Known props: ${finding.known.join(', ')}`;
+    case 'missing-prop':
+      return `⚠️ \`<${finding.component}>\`: required prop \`${finding.prop}\` (${finding.type}) appears to be missing.`;
+    case 'deprecated-prop': {
+      const since = finding.since ? ` since ${finding.since}` : '';
+      const use = finding.replacement ? ` Use \`${finding.replacement}\`.` : '';
+      return `🔄 \`<${finding.component}>\`: prop \`${finding.prop}\` is deprecated${since}.${use} ${finding.note}`;
+    }
+  }
+}
+
+/** A usage finding in Portuguese (review-giro-file). */
+function usageIssuePt(finding: UsageFinding): string {
+  switch (finding.kind) {
+    case 'unknown-import':
+      return `❌ \`${finding.name}\` não é exportado pelo @giro-ds/react`;
+    case 'unknown-prop':
+      return `❌ \`<${finding.component}>\`: prop \`${finding.prop}\` não existe na API`;
+    case 'missing-prop':
+      return `⚠️ \`<${finding.component}>\`: prop obrigatória \`${finding.prop}\` (${finding.type}) parece ausente`;
+    case 'deprecated-prop': {
+      const since = finding.since ? ` desde ${finding.since}` : '';
+      const use = finding.replacement ? `; use \`${finding.replacement}\`` : '';
+      return `🔄 \`<${finding.component}>\`: prop \`${finding.prop}\` obsoleta${since}${use}`;
+    }
+  }
+}
+
 export async function handleReviewUsage({
   code,
 }: {
   code: string;
 }): Promise<ToolResult> {
-  const issues: string[] = [];
+  const { components: used, findings } = auditUsage(code);
+  const issues = findings.map(usageIssue);
   const suggestions: string[] = [];
 
-  const usedComponents = COMPONENTS.filter((c) =>
-    new RegExp(`<${c.name}[\\s/>]`).test(code),
-  );
-
-  if (usedComponents.length === 0) {
+  if (used.length === 0) {
     return {
       content: [
         {
@@ -44,53 +76,18 @@ export async function handleReviewUsage({
     };
   }
 
-  for (const c of usedComponents) {
-    const knownPropNames = new Set(c.props.map((p) => p.name));
-    const requiredProps = c.props.filter((p) => p.required);
-
-    const componentRegex = new RegExp(`<${c.name}([^>]*)`, 'g');
-    const componentMatches = [...code.matchAll(componentRegex)];
-
-    for (const match of componentMatches) {
-      const propsStr = match[1] ?? '';
-
-      const usedPropNames = [...propsStr.matchAll(/(\w+)=/g)].map((m) => m[1]);
-      for (const propName of usedPropNames) {
-        if (
-          !knownPropNames.has(propName) &&
-          propName !== 'className' &&
-          propName !== 'style' &&
-          propName !== 'ref' &&
-          propName !== 'key'
-        ) {
-          issues.push(
-            `❌ \`<${c.name}>\`: prop \`${propName}\` is not in the component API. Known props: ${[...knownPropNames].join(', ')}`,
-          );
-        }
-      }
-
-      for (const req of requiredProps) {
-        if (!propsStr.includes(req.name)) {
-          issues.push(
-            `⚠️ \`<${c.name}>\`: required prop \`${req.name}\` (${req.type}) appears to be missing.`,
-          );
-        }
-      }
-    }
-
-    if (c.name === 'Button' && /style=\{/.test(code)) {
-      suggestions.push(
-        `💡 \`<Button>\`: avoid inline \`style\` prop — use \`variant\`, \`size\`, and token-based className instead.`,
-      );
-    }
-    if (c.name === 'TextField' && /onChange.*setState/.test(code)) {
-      suggestions.push(
-        `💡 \`<TextField>\`: consider using \`useForm\` or controlled patterns recommended by the design system.`,
-      );
-    }
+  if (used.includes('Button') && /style=\{/.test(code)) {
+    suggestions.push(
+      `💡 \`<Button>\`: avoid inline \`style\` prop — use \`variant\`, \`size\`, and token-based className instead.`,
+    );
+  }
+  if (used.includes('TextField') && /onChange.*setState/.test(code)) {
+    suggestions.push(
+      `💡 \`<TextField>\`: consider using \`useForm\` or controlled patterns recommended by the design system.`,
+    );
   }
 
-  const detectedList = usedComponents.map((c) => `- \`<${c.name}>\``).join('\n');
+  const detectedList = used.map((name) => `- \`<${name}>\``).join('\n');
   const issueSection =
     issues.length > 0
       ? `\n\n## Issues\n\n${issues.join('\n')}`
@@ -209,33 +206,7 @@ export async function handleReviewFile({
 
   // 2. Detect component usage issues on the FIXED code so already-corrected props aren't re-reported
   const codeToAnalyze = fixedCode;
-  const usageIssues: string[] = [];
-  const usedComponents = COMPONENTS.filter((c) =>
-    new RegExp(`<${c.name}[\\s/>]`).test(codeToAnalyze),
-  );
-
-  for (const c of usedComponents) {
-    const knownProps = new Set(c.props.map((p) => p.name));
-    const requiredProps = c.props.filter((p) => p.required);
-    const matches = [...codeToAnalyze.matchAll(new RegExp(`<${c.name}([^>]*)`, 'g'))];
-
-    for (const match of matches) {
-      const propsStr = match[1] ?? '';
-      const usedPropNames = [...propsStr.matchAll(/(\w+)=/g)].map((m) => m[1]);
-
-      for (const propName of usedPropNames) {
-        if (!knownProps.has(propName) && !['className', 'style', 'ref', 'key', 'id'].includes(propName)) {
-          usageIssues.push(`❌ \`<${c.name}>\`: prop \`${propName}\` não existe na API`);
-        }
-      }
-
-      for (const req of requiredProps) {
-        if (!propsStr.includes(req.name)) {
-          usageIssues.push(`⚠️ \`<${c.name}>\`: prop obrigatória \`${req.name}\` (${req.type}) parece ausente`);
-        }
-      }
-    }
-  }
+  const usageIssues = auditUsage(codeToAnalyze).findings.map(usageIssuePt);
 
   // 3. Detect CSS issues (on original — values haven't been auto-fixed)
   const cssIssues = auditCss(originalCode);
