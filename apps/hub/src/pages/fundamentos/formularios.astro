@@ -1,0 +1,258 @@
+---
+import { Button, TextField } from '@giro-ds/react';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { resolvedValue } from '../../lib/tokens';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+const px = (token: string) => resolvedValue(`space.${token}`);
+
+// Trechos entre crases viram <code>.
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
+
+const ANATOMY = [
+  { name: 'Título e descrição', text: 'O que o formulário faz e, se preciso, onde o dado vai aparecer.' },
+  { name: 'Grupo', text: 'Campos do mesmo assunto, com um título curto. Só quando há mais de um grupo.' },
+  { name: 'Campo', text: 'Rótulo, campo e texto de apoio. O TextField já traz os três.' },
+  { name: 'Ações', text: 'No fim, com a principal por último. O rótulo diz o resultado.' },
+];
+
+const SPACING = [
+  { between: 'Título e descrição', token: 'stack.xs' },
+  { between: 'Título de grupo e o primeiro campo', token: 'stack.sm' },
+  { between: 'Uma linha de campos e a seguinte', token: 'stack.xl' },
+  { between: 'Campos lado a lado', token: 'gap.md' },
+  { between: 'Um grupo e o seguinte', token: 'stack.2xl' },
+  { between: 'O último campo e as ações', token: 'stack.xl' },
+];
+
+const VALIDATION = [
+  { moment: 'Enquanto digita', what: 'Nenhum erro. Só a máscara e o limite de caracteres.' },
+  { moment: 'Ao sair do campo', what: 'Valida aquele campo e mostra o erro com `errorMessage`, junto dele.' },
+  { moment: 'Ao corrigir', what: 'O erro some assim que o valor fica válido, sem esperar a pessoa sair do campo.' },
+  { moment: 'Ao enviar', what: 'Valida tudo e leva o foco ao primeiro campo com problema. Com vários erros, um `Callout` no topo diz quantos.' },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Layout',
+    [
+      'Uma coluna, com campos curtos e relacionados lado a lado.',
+      `${px('stack.xl')} entre as linhas e ${px('gap.md')} entre campos lado a lado.`,
+      'Largura máxima de 640px, alinhada com o título.',
+    ],
+  ],
+  [
+    'Campos',
+    [
+      'Rótulo visível em todos os campos; placeholder não é rótulo.',
+      'Formato esperado no texto de apoio.',
+      'Só a minoria marcada: obrigatórios ou opcionais.',
+    ],
+  ],
+  [
+    'Envio',
+    [
+      'Validação ao sair do campo e ao enviar, não a cada tecla.',
+      'Botão de enviar habilitado; os erros aparecem campo a campo.',
+      'O que foi digitado continua lá depois do erro.',
+      'Enter envia e o foco começa no primeiro campo.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="formularios"
+  intro="Formulário é onde a pessoa mais trabalha e mais erra. Este padrão junta layout, espaço, rótulos, validação e ações num caminho só, com os componentes do Giro."
+>
+  <section class="fsection" aria-labelledby="anatomia">
+    <h2 class="fsection__title" id="anatomia">Anatomia</h2>
+    <p class="fsection__text">
+      Todo formulário tem as mesmas quatro partes, na mesma ordem. O espaço entre elas mostra o que anda junto.
+    </p>
+    <div class="panatomy">
+      <div class="panatomy__stage" inert aria-hidden="true">
+        <div class="pform">
+          <div class="pform__part pform__head" data-marker="1">
+            <p class="pform__title">Novo cliente</p>
+            <p class="pform__text">Os dados aparecem na nota fiscal.</p>
+          </div>
+          <div class="pform__group">
+            <p class="pform__group-title" data-marker="2">Dados pessoais</p>
+            <div class="pform__part" data-marker="3"><TextField label="Nome completo" /></div>
+            <div class="pform__row">
+              <TextField label="CPF" helperText="Só os números" />
+              <TextField label="Telefone" />
+            </div>
+          </div>
+          <div class="pform__group">
+            <p class="pform__group-title">Endereço</p>
+            <div class="pform__short"><TextField label="CEP" /></div>
+          </div>
+          <div class="pform__part pform__actions" data-marker="4">
+            <Button variant="text" size="sm">Cancelar</Button>
+            <Button variant="filled" size="sm">Salvar cliente</Button>
+          </div>
+        </div>
+      </div>
+      <ol class="panatomy__parts">
+        {ANATOMY.map((item, index) => (
+          <li>
+            <span class="panatomy__index">{index + 1}</span>
+            <span>
+              <strong>{item.name}</strong>
+              {item.text}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="layout">
+    <h2 class="fsection__title" id="layout">Layout e espaço</h2>
+    <p class="fsection__text">
+      Uma coluna é o caminho mais rápido: o olho desce numa linha só. Campos curtos e relacionados podem ficar lado a
+      lado.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Duas colunas soltas: o olho vai em zigue-zague, e a pessoa pula campos sem perceber.">
+        <div class="pform pform--grid">
+          <TextField label="Nome completo" />
+          <TextField label="CEP" />
+          <TextField label="Telefone" />
+          <TextField label="CPF" />
+        </div>
+      </DoDont>
+      <DoDont good text="Uma coluna, na ordem em que a pessoa responde. CPF e telefone, curtos e do mesmo assunto, ficam lado a lado.">
+        <div class="pform">
+          <TextField label="Nome completo" />
+          <div class="pform__row">
+            <TextField label="CPF" />
+            <TextField label="Telefone" />
+          </div>
+        </div>
+      </DoDont>
+    </div>
+    <table class="gtable gtable--short-mid pspacing">
+      <thead>
+        <tr>
+          <th scope="col">Entre</th>
+          <th scope="col">Token</th>
+          <th scope="col">Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SPACING.map((row) => (
+          <tr>
+            <th scope="row">{row.between}</th>
+            <td data-label="Token"><code>{row.token}</code></td>
+            <td data-label="Valor">{px(row.token)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>Formulário com até 640px de largura. A largura de cada campo sugere o tamanho da resposta: CEP é curto, endereço é longo.</li>
+      <li>A ordem segue a do documento ou da conversa com o cliente, não a do banco de dados.</li>
+      <li>Mais de dez campos? Divida em grupos com título, e em etapas só quando cada etapa faz sentido sozinha.</li>
+      <li>A explicação desses valores está em <a href="/fundamentos/espacamento-na-pratica">Espaçamento na prática</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="rotulos">
+    <h2 class="fsection__title" id="rotulos">Rótulos e textos de apoio</h2>
+    <p class="fsection__text">
+      O rótulo diz o que preencher; o texto de apoio, como. Os dois ficam visíveis o tempo todo, também depois de digitar.
+    </p>
+    <ul class="rules">
+      <li>Todo campo tem <code>label</code>. Placeholder some ao digitar e não substitui o rótulo.</li>
+      <li>O formato esperado vai no <code>helperText</code>: “Só os números”, “dd/mm/aaaa”.</li>
+      <li>Marque a minoria. Se quase tudo é obrigatório, marque só os opcionais com “(opcional)”, e vice-versa.</li>
+      <li>Prefira escolher a digitar: <code>Select</code>, <code>Radio</code>, <code>DatePicker</code> e <code>Quantity</code> só aceitam valores válidos.</li>
+      <li>Como escrever rótulos e mensagens está em <a href="/fundamentos/escrita#componentes">Escrita</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="validacao">
+    <h2 class="fsection__title" id="validacao">Validação</h2>
+    <p class="fsection__text">
+      Erro na hora certa ajuda; erro cedo demais atrapalha. Ninguém quer ouvir que o CPF está errado no segundo número.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Momento</th>
+          <th scope="col">O que acontece</th>
+        </tr>
+      </thead>
+      <tbody>
+        {VALIDATION.map((row) => (
+          <tr>
+            <th scope="row">{row.moment}</th>
+            <td data-label="O que acontece">{parts(row.what).map(({ part, code }) => (code ? <code>{part}</code> : part))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="dodont">
+      <DoDont good={false} text="Botão desabilitado até tudo estar certo. A pessoa não sabe o que falta e procura o erro sozinha.">
+        <div class="pform">
+          <TextField label="Nome completo" />
+          <div class="pform__actions">
+            <Button variant="filled" size="sm" disabled>Salvar cliente</Button>
+          </div>
+        </div>
+      </DoDont>
+      <DoDont good text="Botão sempre habilitado. Ao enviar, o erro aparece no campo e diz como corrigir.">
+        <div class="pform">
+          <TextField label="Nome completo" error errorMessage="Informe o nome completo" />
+          <div class="pform__actions">
+            <Button variant="filled" size="sm">Salvar cliente</Button>
+          </div>
+        </div>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Depois do erro, mantenha tudo o que foi digitado, inclusive nos campos certos.</li>
+      <li>Validação que depende do servidor (CPF já cadastrado) também aparece no campo, não só num aviso geral.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="acoes">
+    <h2 class="fsection__title" id="acoes">Ações</h2>
+    <p class="fsection__text">
+      As ações fecham o formulário. A principal é a única <code>filled</code> e fica por último, à direita.
+    </p>
+    <ul class="rules">
+      <li>O rótulo diz o resultado: “Salvar cliente”, não “OK” nem “Enviar”.</li>
+      <li>Durante o envio, o botão fica com <code>loading</code> e não aceita um segundo clique.</li>
+      <li>Em formulário longo, as ações ficam numa barra fixa no fim da área, sempre visíveis.</li>
+      <li>Cancelar com dados alterados pergunta antes de descartar. Veja <a href="/fundamentos/acoes-destrutivas">Ações destrutivas</a>.</li>
+      <li>Depois de salvar, um <code>Toast</code> confirma: “Cliente salvo.”</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="teclado">
+    <h2 class="fsection__title" id="teclado">Teclado</h2>
+    <p class="fsection__text">
+      Na digitação rápida e no cadastro em série, o formulário inteiro precisa funcionar sem tirar a mão do teclado.
+    </p>
+    <ul class="rules">
+      <li>Ao abrir, o foco já está no primeiro campo.</li>
+      <li><kbd class="key">Tab</kbd> segue a ordem visual, de cima para baixo e da esquerda para a direita.</li>
+      <li><kbd class="key">Enter</kbd> envia o formulário; em <code>TextArea</code>, quebra a linha.</li>
+      <li><kbd class="key">Esc</kbd> fecha o formulário em Modal ou Drawer, com a mesma regra do cancelar.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar um formulário.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

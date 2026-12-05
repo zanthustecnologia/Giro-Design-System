@@ -32,6 +32,7 @@ export const FOUNDATION_GROUPS: FoundationGroup[] = [
     description: 'As camadas de tokens, os temas e a marca de cada produto.',
   },
   { id: 'diretrizes', label: 'Diretrizes', description: 'Como projetar, além do visual.' },
+  { id: 'padroes', label: 'Padrões', description: 'Componentes combinados para tarefas que se repetem.' },
 ];
 
 export const FOUNDATION_PAGES: FoundationPage[] = [
@@ -144,6 +145,55 @@ export const FOUNDATION_PAGES: FoundationPage[] = [
     label: 'Escrita',
     description: 'Tom de voz, gramática e estilo, e como escrever botões, campos e mensagens.',
     group: 'diretrizes',
+    ready: true,
+  },
+  {
+    slug: 'navegacao',
+    label: 'Navegação',
+    description: 'Menu, níveis, Drawer, Modal ou página, abas e etapas: onde estou e como volto.',
+    group: 'padroes',
+    ready: true,
+  },
+  {
+    slug: 'formularios',
+    label: 'Formulários',
+    description: 'Layout, rótulos, validação e ações de um formulário, do primeiro campo ao envio.',
+    group: 'padroes',
+    ready: true,
+  },
+  {
+    slug: 'mensagens',
+    label: 'Mensagens e notificações',
+    description: 'Quando usar Toast, Callout, Dialog, Badge ou o erro no campo.',
+    group: 'padroes',
+    ready: true,
+  },
+  {
+    slug: 'estados',
+    label: 'Vazio, carregando e erro',
+    description: 'O que mostrar enquanto carrega, quando não há nada e quando algo falha.',
+    group: 'padroes',
+    ready: true,
+  },
+  {
+    slug: 'tabelas-e-filtros',
+    label: 'Tabelas e filtros',
+    description: 'Colunas, busca, filtros, seleção e ações em lote para encontrar e agir sobre registros.',
+    group: 'padroes',
+    ready: true,
+  },
+  {
+    slug: 'visualizacao-de-dados',
+    label: 'Visualização de dados',
+    description: 'Forma, cor e rótulos de gráficos e números em destaque nos painéis.',
+    group: 'padroes',
+    ready: true,
+  },
+  {
+    slug: 'acoes-destrutivas',
+    label: 'Ações destrutivas',
+    description: 'Quando desfazer, quando confirmar e como escrever e posicionar a confirmação.',
+    group: 'padroes',
     ready: true,
   },
 ];

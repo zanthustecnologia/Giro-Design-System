@@ -1,0 +1,243 @@
+---
+import { Button, Callout } from '@giro-ds/react';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+// Trechos entre crases viram <code>.
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
+
+const STATES = [
+  { title: 'Carregando', text: 'O conteúdo está a caminho. A pessoa precisa saber que algo está acontecendo.' },
+  { title: 'Vazio', text: 'Não há nada para mostrar. A pessoa precisa saber por quê e o que fazer.' },
+  { title: 'Erro', text: 'Algo falhou. A pessoa precisa saber o que houve e como seguir.' },
+  { title: 'Sem conexão', text: 'A rede caiu. A pessoa precisa saber o que continua funcionando.' },
+];
+
+const LOADING = [
+  { wait: 'Menos de 1 segundo', what: 'Nada. Um indicador que aparece e some na hora só faz a página piscar.' },
+  { wait: 'De 1 a 10 segundos', what: 'O formato do conteúdo (esqueleto) numa página ou lista; `loading` no `Button` numa ação.' },
+  { wait: 'Mais de 10 segundos', what: 'O progresso, em etapas ou porcentagem. A pessoa pode continuar trabalhando ou cancelar.' },
+];
+
+const EMPTY = [
+  { kind: 'Primeiro uso', when: 'Nada foi criado ainda.', what: 'O que vai aparecer aqui e o botão para criar o primeiro.' },
+  { kind: 'Sem resultado', when: 'A busca ou o filtro não achou nada.', what: 'O critério usado e como ampliar: “Limpar filtros”.' },
+  { kind: 'Tudo em dia', when: 'A lista esvaziou porque o trabalho acabou.', what: 'Uma confirmação positiva, sem ação.' },
+];
+
+const ERRORS = [
+  { scope: 'Um campo', where: 'Junto do campo, com `errorMessage`.' },
+  { scope: 'Uma ação', where: 'Perto da ação, com um `Callout`. O que a pessoa fez continua lá.' },
+  { scope: 'Uma área', where: 'No lugar do conteúdo da área, com um `Callout` e o botão “Tentar de novo”. O resto da página funciona.' },
+  { scope: 'A página', where: 'No lugar do conteúdo, com o cabeçalho e a navegação no lugar para a pessoa sair dali.' },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Carregando',
+    [
+      'Nada aparece em esperas de menos de 1 segundo.',
+      'Esqueleto com o formato do conteúdo, não a página em branco.',
+      'Espera longa mostra o progresso e deixa cancelar.',
+    ],
+  ],
+  [
+    'Vazio',
+    [
+      'Primeiro uso, sem resultado e tudo em dia têm textos diferentes.',
+      'O vazio diz o motivo e o próximo passo.',
+    ],
+  ],
+  [
+    'Erro e conexão',
+    [
+      'O erro aparece no menor alcance possível.',
+      'Diz o que houve, o que fazer e oferece tentar de novo.',
+      'Sem conexão, o que não depende da rede continua funcionando.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="estados"
+  intro="Toda área que mostra dados passa por mais estados do que o cheio: carregando, vazia, com erro ou sem conexão. Projetar só o estado cheio deixa a pessoa sem saber o que aconteceu."
+>
+  <section class="fsection" aria-labelledby="quatro-estados">
+    <h2 class="fsection__title" id="quatro-estados">Quatro estados</h2>
+    <p class="fsection__text">
+      Para cada lista, tabela ou painel, desenhe os quatro antes de entregar. Cada um responde a uma pergunta da pessoa.
+    </p>
+    <ol class="a11y-principles">
+      {STATES.map((item, index) => (
+        <li class="a11y-principle">
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{item.title}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="carregando">
+    <h2 class="fsection__title" id="carregando">Carregando</h2>
+    <p class="fsection__text">
+      O que mostrar depende de quanto a espera dura. A pessoa tolera esperar quando vê que algo está acontecendo.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Espera</th>
+          <th scope="col">O que mostrar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {LOADING.map((row) => (
+          <tr>
+            <th scope="row">{row.wait}</th>
+            <td data-label="O que mostrar">{parts(row.what).map(({ part, code }) => (code ? <code>{part}</code> : part))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="dodont">
+      <DoDont good={false} text="A página some e um indicador gira no centro. A pessoa não sabe o que vem nem quanto falta.">
+        <span class="pskeleton pskeleton--blank">
+          <span class="pspinner" />
+        </span>
+      </DoDont>
+      <DoDont good text="O esqueleto mostra o formato da tabela: o título e os filtros já estão no lugar, e as linhas chegam em seguida.">
+        <span class="pskeleton">
+          <span class="pskeleton__title">Pedidos</span>
+          <span class="pskeleton__row pskeleton__row--head" />
+          <span class="pskeleton__row" />
+          <span class="pskeleton__row" />
+          <span class="pskeleton__row" />
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Carregue por partes: o que já chegou aparece, e um bloco lento não trava a página inteira.</li>
+      <li>A <code>TableV2</code> já mostra o esqueleto com <code>loading</code>. Fora dela, o Giro ainda não tem um componente de esqueleto: desenhe os blocos com <code>color.surface.subtle</code>.</li>
+      <li>Para o leitor de tela, marque a área com <code>aria-busy</code> enquanto carrega e avise o fim numa região <code>aria-live</code>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="vazio">
+    <h2 class="fsection__title" id="vazio">Vazio</h2>
+    <p class="fsection__text">
+      Vazio não é tudo igual. Uma lista nova, uma busca sem resultado e uma fila zerada pedem respostas diferentes.
+    </p>
+    <table class="gtable gtable--short-mid pempty">
+      <thead>
+        <tr>
+          <th scope="col">Tipo</th>
+          <th scope="col">Quando</th>
+          <th scope="col">O que mostrar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {EMPTY.map((row) => (
+          <tr>
+            <th scope="row">{row.kind}</th>
+            <td data-label="Quando">{row.when}</td>
+            <td data-label="O que mostrar">{row.what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="dodont">
+      <DoDont good={false} text="“Nenhum dado encontrado.” não diz o motivo nem o que fazer, e serve para qualquer lista.">
+        <span class="pempty-sample">
+          <span class="pempty-sample__title">Nenhum dado encontrado.</span>
+        </span>
+      </DoDont>
+      <DoDont good text="Diz o que foi buscado, sugere o que conferir e oferece o caminho de volta.">
+        <span class="pempty-sample">
+          <span class="pempty-sample__title">Nenhum produto para “arroz 5 kg”</span>
+          <span class="pempty-sample__text">Confira a grafia ou busque pelo código de barras.</span>
+          <Button variant="outlined" size="sm">Limpar busca</Button>
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>O vazio ocupa o lugar do conteúdo, com o título da área e as ações da página no lugar.</li>
+      <li>Na <code>TableV2</code>, o vazio vem de <code>emptyTitle</code> e <code>emptyText</code>.</li>
+      <li>Como escrever o texto de cada tipo está em <a href="/fundamentos/escrita#estados-vazios">Escrita</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="erro">
+    <h2 class="fsection__title" id="erro">Erro</h2>
+    <p class="fsection__text">
+      Mostre o erro no menor alcance possível. Se só uma área falhou, o resto da página continua funcionando.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Alcance</th>
+          <th scope="col">Onde e como</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ERRORS.map((row) => (
+          <tr>
+            <th scope="row">{row.scope}</th>
+            <td data-label="Onde e como">{parts(row.where).map(({ part, code }) => (code ? <code>{part}</code> : part))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="dodont">
+      <DoDont good={false} text="Só o código técnico. A pessoa não sabe se o problema é dela, da rede ou do sistema, nem o que fazer.">
+        <Callout variant="alert" text="Erro 504: gateway timeout." />
+      </DoDont>
+      <DoDont good text="Diz o que falhou e o que fazer. O código fica no fim, para o suporte, e o botão tenta de novo.">
+        <Callout
+          variant="alert"
+          title="Não foi possível carregar os pedidos"
+          text="Verifique a conexão e tente de novo. Se continuar, informe o código 504 ao suporte."
+        />
+        <div class="gsample__row">
+          <Button variant="outlined" size="sm">Tentar de novo</Button>
+        </div>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Um erro nunca apaga o que a pessoa fez. O formulário, a venda e os filtros continuam lá.</li>
+      <li><code>Toast</code> some sozinho: não use para erro que pede uma ação.</li>
+      <li>Como escrever a mensagem está em <a href="/fundamentos/escrita#erros">Escrita</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="sem-conexao">
+    <h2 class="fsection__title" id="sem-conexao">Sem conexão</h2>
+    <p class="fsection__text">
+      Uma tarefa como a venda não pode parar porque a rede caiu. O que não depende da rede continua funcionando, e a
+      interface diz o que fica pendente.
+    </p>
+    <div class="pstate-offline" inert aria-hidden="true">
+      <Callout
+        variant="neutral"
+        title="Sem conexão"
+        text="As vendas continuam. As notas ficam guardadas e são enviadas quando a conexão voltar."
+      />
+    </div>
+    <ul class="rules">
+      <li>Avise uma vez, num <code>Callout</code> no topo da área, sem bloquear com <code>Dialog</code>.</li>
+      <li>Diga o que continua funcionando e o que fica pendente, não só que a rede caiu.</li>
+      <li>Quando a conexão voltar, confirme o que foi enviado. Se algo falhar no envio, diga o quê.</li>
+      <li>Ação que precisa da rede fica visível e explica por que não está disponível agora.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma lista, uma tabela ou um painel.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

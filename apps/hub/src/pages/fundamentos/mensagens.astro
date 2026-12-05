@@ -1,0 +1,227 @@
+---
+import { Button, Callout, TextField } from '@giro-ds/react';
+import { CheckmarkCircle20Regular } from '@fluentui/react-icons';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+const CHOOSE = [
+  { component: 'TextField', when: 'Problema num campo.', lasts: 'Até o valor ficar válido.', action: 'Corrigir o campo.' },
+  { component: 'Toast', when: 'Resultado de algo que a pessoa acabou de fazer.', lasts: 'Some sozinho, em 5 segundos.', action: 'Nenhuma.' },
+  { component: 'Callout', when: 'Aviso sobre uma área ou a página inteira.', lasts: 'Até o assunto se resolver ou a pessoa fechar.', action: 'Às vezes.' },
+  { component: 'Dialog', when: 'Decisão sem a qual não dá para seguir.', lasts: 'Até a pessoa responder.', action: 'Sempre.' },
+  { component: 'Badge', when: 'Contagem ou novidade num item.', lasts: 'Até a pessoa ver o que mudou.', action: 'Nenhuma.' },
+  { component: 'Tooltip', when: 'Nome ou explicação curta de um controle.', lasts: 'Enquanto o foco ou o mouse está nele.', action: 'Nenhuma.' },
+];
+
+const VARIANTS = [
+  { variant: 'neutral', title: 'Fechamento às 22h', text: 'O sistema fecha o dia sozinho no horário configurado.' },
+  { variant: 'brand', title: 'Novo relatório', text: 'As vendas por hora agora aparecem no painel.' },
+  { variant: 'success', title: 'Carga concluída', text: 'Os 1.240 produtos estão atualizados.' },
+  { variant: 'alert', title: 'Certificado vence em 5 dias', text: 'Renove para continuar emitindo notas.' },
+] as const;
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Escolher',
+    [
+      'O componente segue o guia: campo, Toast, Callout, Dialog ou Badge.',
+      'Dialog só para decisão que bloqueia o caminho.',
+      'Toast só para resultado, nunca para erro que pede ação.',
+    ],
+  ],
+  [
+    'Cor e texto',
+    [
+      'A variante combina com o sentido: alerta só para problema.',
+      'Cor sempre com ícone e texto, nunca sozinha.',
+      'Título curto e texto com o que fazer.',
+    ],
+  ],
+  [
+    'Volume',
+    [
+      'Uma mensagem por vez no mesmo lugar.',
+      'Nada de mensagem para o que a interface já mostra.',
+      'Leitor de tela anuncia Toast e erro sem roubar o foco.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="mensagens"
+  intro="O Giro tem um componente para cada tipo de mensagem. Escolher o certo decide se a pessoa vê a mensagem, se é interrompida e quanto tempo ela fica. Este guia mostra qual usar em cada caso."
+>
+  <section class="fsection" aria-labelledby="escolher">
+    <h2 class="fsection__title" id="escolher">Qual componente usar</h2>
+    <p class="fsection__text">
+      Três perguntas resolvem quase todos os casos: a mensagem trava o caminho, é o resultado de uma ação ou é sobre um
+      lugar da página?
+    </p>
+    <div class="flow">
+      <p class="flow__node flow__node--question">A pessoa precisa decidir algo para seguir?</p>
+      <div class="flow__branches">
+        <div class="flow__branch">
+          <span class="flow__edge">Sim</span>
+          <p class="flow__node flow__node--answer"><strong>Dialog.</strong> Interrompe e espera a resposta.</p>
+        </div>
+        <div class="flow__branch">
+          <span class="flow__edge">Não</span>
+          <p class="flow__node flow__node--question">É o resultado de algo que deu certo agora?</p>
+          <div class="flow__branches">
+            <div class="flow__branch">
+              <span class="flow__edge">Sim</span>
+              <p class="flow__node flow__node--answer"><strong>Toast.</strong> Confirma e some sozinho.</p>
+            </div>
+            <div class="flow__branch">
+              <span class="flow__edge">Não</span>
+              <p class="flow__node flow__node--answer"><strong>Callout.</strong> Ou o erro no campo, se for de um campo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table class="gtable gtable--four">
+      <thead>
+        <tr>
+          <th scope="col">Componente</th>
+          <th scope="col">Quando</th>
+          <th scope="col">Quanto tempo fica</th>
+          <th scope="col">Pede ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {CHOOSE.map((row) => (
+          <tr>
+            <th scope="row"><code>{row.component}</code></th>
+            <td data-label="Quando">{row.when}</td>
+            <td data-label="Quanto tempo fica">{row.lasts}</td>
+            <td data-label="Pede ação">{row.action}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fsection" aria-labelledby="interromper">
+    <h2 class="fsection__title" id="interromper">Interromper só quando precisa</h2>
+    <p class="fsection__text">
+      Cada interrupção tira a pessoa da tarefa. Uma confirmação que exige um clique para fechar custa mais do que ajuda.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Um Dialog para dizer que deu certo. A pessoa para, lê e clica em OK, centenas de vezes por dia.">
+        <div class="gdialog">
+          <p class="gdialog__title">Sucesso</p>
+          <p class="gdialog__text">Pedido salvo com sucesso!</p>
+          <div class="gsample__row">
+            <Button variant="filled" size="sm">OK</Button>
+          </div>
+        </div>
+      </DoDont>
+      <DoDont good text="Um Toast confirma sem parar ninguém. A pessoa segue para o próximo pedido.">
+        <span class="ptoast">
+          <CheckmarkCircle20Regular aria-hidden="true" />
+          Pedido salvo.
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Não confirme o que a interface já mostra. Se o item apareceu na lista, o Toast é opcional.</li>
+      <li>Confirmação de ação sem volta é outro caso. Veja <a href="/fundamentos/acoes-destrutivas">Ações destrutivas</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="variantes">
+    <h2 class="fsection__title" id="variantes">Variantes e cor</h2>
+    <p class="fsection__text">
+      A variante diz o tipo da mensagem antes da leitura. Por isso cada cor tem um sentido só e aparece só com ele.
+    </p>
+    <div class="pvariants" inert aria-hidden="true">
+      {VARIANTS.map((item) => (
+        <div class="pvariant">
+          <Callout variant={item.variant} title={item.title} text={item.text} />
+          <code>{item.variant}</code>
+        </div>
+      ))}
+    </div>
+    <ul class="rules">
+      <li><code>neutral</code> para informação; <code>brand</code> para novidade do produto, com moderação.</li>
+      <li><code>success</code> só para confirmação; <code>alert</code> só para problema ou risco.</li>
+      <li>A cor nunca está sozinha: o título diz o assunto, e o texto diz o que fazer.</li>
+      <li>Como escrever cada mensagem está em <a href="/fundamentos/escrita#erros">Escrita</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="toast">
+    <h2 class="fsection__title" id="toast">Toast</h2>
+    <p class="fsection__text">
+      O Toast é a resposta rápida a uma ação. Aparece no canto, some sozinho e não tira o foco de onde a pessoa está.
+    </p>
+    <ul class="rules">
+      <li>Uma frase curta, com o resultado: “Pedido salvo.”, “3 itens removidos.”.</li>
+      <li>Some em 5 segundos (o padrão do componente). Mensagem que precisa ficar usa <code>automaticClose={'{false}'}</code> ou vira Callout.</li>
+      <li>Nunca para erro que pede ação: ele some antes de a pessoa agir.</li>
+      <li>Sempre no mesmo canto, um por vez. Vários em fila viram ruído.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="callout">
+    <h2 class="fsection__title" id="callout">Callout</h2>
+    <p class="fsection__text">
+      O Callout fica no lugar a que se refere, até o assunto se resolver. É o aviso que a pessoa precisa ver antes de
+      trabalhar naquela área.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Três avisos empilhados no topo. A pessoa não sabe qual importa e passa a ignorar todos.">
+        <Callout variant="brand" text="Novo relatório disponível." />
+        <Callout variant="neutral" text="Fechamento às 22h." />
+        <Callout variant="alert" text="Certificado vence em 5 dias." />
+      </DoDont>
+      <DoDont good text="Só o aviso que pede ação fica no topo. A novidade vai para o lugar dela, e o horário, para o texto de apoio.">
+        <Callout variant="alert" title="Certificado vence em 5 dias" text="Renove para continuar emitindo notas." />
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>No topo da área a que se refere: aviso de um formulário fica no formulário, não no topo da página.</li>
+      <li>Com <code>dismiss</code> só quando é informativo. Aviso que pede ação fica até o assunto se resolver.</li>
+      <li>Um Callout por área. Se há vários, escolha o mais importante.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="campo-badge">
+    <h2 class="fsection__title" id="campo-badge">No campo e no item</h2>
+    <p class="fsection__text">
+      Mensagem sobre um lugar exato fica nesse lugar. O erro, junto do campo; a contagem, junto do item.
+    </p>
+    <div class="pinline" inert aria-hidden="true">
+      <TextField label="CPF" value="123.456.789-00" error errorMessage="Esse CPF já está cadastrado." />
+    </div>
+    <ul class="rules">
+      <li>Erro de campo usa <code>errorMessage</code>, mesmo quando vem do servidor. Veja <a href="/fundamentos/formularios#validacao">Formulários</a>.</li>
+      <li><code>Badge</code> mostra quantos itens novos ou pendentes há, e some quando a pessoa vê. Acima de 99, “99+”.</li>
+      <li><code>Tooltip</code> nomeia e explica; nunca carrega a única cópia de uma informação.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="acessibilidade">
+    <h2 class="fsection__title" id="acessibilidade">Leitor de tela</h2>
+    <p class="fsection__text">
+      Mensagem que aparece sem a pessoa pedir precisa ser anunciada, sem tirar o foco do que ela está fazendo.
+    </p>
+    <ul class="rules">
+      <li>Toast e erro de campo são anunciados pelos componentes do Giro. Não mova o foco para eles.</li>
+      <li>O <code>Callout</code> já é anunciado: o <code>alert</code> na hora, os outros quando o leitor termina a frase. Por isso <code>alert</code> só para o que é urgente.</li>
+      <li>Dialog leva o foco para dentro e o devolve ao fechar.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma mensagem.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

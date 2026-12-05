@@ -1,0 +1,176 @@
+---
+import { Button } from '@giro-ds/react';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { resolvedValue } from '../../lib/tokens';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+const px = (token: string) => resolvedValue(`space.${token}`);
+
+// Trechos entre crases viram <code>.
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
+
+const LEVELS = [
+  { level: 'Leve', example: 'Remover um filtro, fechar um aviso.', pattern: 'Faz sem perguntar.' },
+  { level: 'Reversível', example: 'Tirar um item da venda antes de finalizar; arquivar um produto.', pattern: 'Faz na hora e mostra como voltar.' },
+  { level: 'Irreversível', example: 'Excluir um cliente; cancelar uma nota fiscal.', pattern: 'Confirma com `Dialog`, dizendo a consequência.' },
+  { level: 'Crítica', example: 'Cancelar uma venda finalizada; excluir em lote.', pattern: '`Dialog` com o número de itens e, se o produto exigir, a autorização de quem tem permissão.' },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Decidir',
+    [
+      'O que dá para desfazer não pede confirmação.',
+      'Confirmação só para o que não tem volta.',
+      'Quando o produto exige autorização, ela vem antes da confirmação.',
+    ],
+  ],
+  [
+    'Dialog',
+    [
+      'O título é a pergunta, com o verbo e o objeto.',
+      'O texto diz a consequência e se dá para desfazer.',
+      'O botão repete o verbo; nunca “Sim” ou “OK”.',
+      'Foco inicial na opção segura; Esc não executa.',
+    ],
+  ],
+  [
+    'Posição',
+    [
+      'A ação destrutiva fica longe da principal.',
+      'No Menu, por último e separada das outras.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="acoes-destrutivas"
+  intro="Excluir, cancelar, estornar: algumas ações não têm volta. O padrão protege sem atrapalhar. Desfaz quando dá, confirma quando não dá e nunca pergunta à toa."
+>
+  <section class="fsection" aria-labelledby="decidir">
+    <h2 class="fsection__title" id="decidir">Desfazer ou confirmar</h2>
+    <p class="fsection__text">
+      Confirmação em tudo vira clique automático, e a pessoa confirma sem ler justamente quando importa. Duas perguntas
+      decidem.
+    </p>
+    <div class="flow">
+      <p class="flow__node flow__node--question">Dá para desfazer?</p>
+      <div class="flow__branches">
+        <div class="flow__branch">
+          <span class="flow__edge">Sim</span>
+          <p class="flow__node flow__node--answer"><strong>Faça na hora.</strong> Diga o resultado num <code>Toast</code> e mostre como voltar.</p>
+        </div>
+        <div class="flow__branch">
+          <span class="flow__edge">Não</span>
+          <p class="flow__node flow__node--question">Perde dados, dinheiro ou afeta outras pessoas?</p>
+          <div class="flow__branches">
+            <div class="flow__branch">
+              <span class="flow__edge">Não</span>
+              <p class="flow__node flow__node--answer"><strong>Faça sem perguntar.</strong> Remover um filtro entra aqui.</p>
+            </div>
+            <div class="flow__branch">
+              <span class="flow__edge">Sim</span>
+              <p class="flow__node flow__node--answer"><strong>Confirme.</strong> Um <code>Dialog</code> com a consequência.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Nível</th>
+          <th scope="col">Exemplo</th>
+          <th scope="col">Padrão</th>
+        </tr>
+      </thead>
+      <tbody>
+        {LEVELS.map((row) => (
+          <tr>
+            <th scope="row">{row.level}</th>
+            <td data-label="Exemplo">{row.example}</td>
+            <td data-label="Padrão">{parts(row.pattern).map(({ part, code }) => (code ? <code>{part}</code> : part))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>Prefira tornar a ação reversível a pedir confirmação: arquivar em vez de excluir, lixeira em vez de apagar.</li>
+      <li>Se o produto exige a autorização de outra pessoa, como um supervisor, ela continua valendo. A confirmação não substitui a permissão.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="dialog">
+    <h2 class="fsection__title" id="dialog">O Dialog de confirmação</h2>
+    <p class="fsection__text">
+      A confirmação só protege se a pessoa entender em um segundo o que vai acontecer. O título e os botões fazem quase
+      todo o trabalho.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="“Cancelar” fecha o diálogo ou cancela a venda? Com a mesma palavra nos dois sentidos, a pessoa erra justo na ação sem volta.">
+        <div class="gdialog">
+          <p class="gdialog__title">Cancelar venda?</p>
+          <p class="gdialog__text">Deseja realmente cancelar?</p>
+          <div class="gsample__row">
+            <Button variant="text" size="sm">Cancelar</Button>
+            <Button variant="filled" size="sm">Confirmar</Button>
+          </div>
+        </div>
+      </DoDont>
+      <DoDont good text="O título diz qual venda; o texto, a consequência. “Voltar” é a saída segura, e o botão repete o verbo da ação.">
+        <div class="gdialog">
+          <p class="gdialog__title">Cancelar a venda 1234?</p>
+          <p class="gdialog__text">Os 12 itens são estornados e o pagamento é devolvido. Não é possível desfazer.</p>
+          <div class="gsample__row">
+            <Button variant="text" size="sm">Voltar</Button>
+            <Button variant="filled" size="sm">Cancelar venda</Button>
+          </div>
+        </div>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>O título é a pergunta, com o verbo e o objeto: “Excluir o cliente Padaria Central?”.</li>
+      <li>O texto diz a consequência e se dá para desfazer. Sem “Tem certeza?”.</li>
+      <li>O botão da ação repete o verbo. Quando a ação é cancelar, a saída segura é “Voltar”.</li>
+      <li>O foco começa na opção segura. <kbd class="key">Esc</kbd> e o clique fora fecham sem executar.</li>
+      <li>No <code>Dialog</code>, o texto dos botões vem de <code>textPrimaryAction</code> e <code>textSecondaryAction</code>.</li>
+      <li>Uma confirmação por ação. Dois diálogos seguidos ensinam a clicar sem ler.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="posicao">
+    <h2 class="fsection__title" id="posicao">Posição</h2>
+    <p class="fsection__text">
+      A ação destrutiva nunca fica onde a mão vai por hábito. A distância evita o erro antes de qualquer confirmação.
+    </p>
+    <ul class="rules">
+      <li>Longe da ação principal, e nunca com o mesmo destaque que ela.</li>
+      <li>Em <code>Menu</code>, por último e separada das outras ações.</li>
+      <li>No toque, pelo menos {px('gap.md')} de distância, ou do outro lado da área. Veja <a href="/fundamentos/toque-e-densidade#alvos">Toque e densidade</a>.</li>
+      <li>Ação na linha da tabela fica no menu da linha, não num ícone solto ao lado do nome.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="descartar">
+    <h2 class="fsection__title" id="descartar">Descartar alterações</h2>
+    <p class="fsection__text">
+      Fechar um formulário também pode apagar trabalho. A regra é a mesma: pergunte só quando há algo a perder.
+    </p>
+    <ul class="rules">
+      <li>Se nada mudou, fecha direto, sem perguntar.</li>
+      <li>Se mudou, um <code>Dialog</code>: “Descartar as alterações?”, com “Continuar editando” e “Descartar”.</li>
+      <li>Em formulário longo, guarde um rascunho e o diálogo nem precisa aparecer.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma ação que apaga, cancela ou estorna.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>
