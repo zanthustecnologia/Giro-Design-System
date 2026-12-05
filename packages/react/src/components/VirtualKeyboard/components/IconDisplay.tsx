@@ -25,6 +25,28 @@ export const ICON_KEY_MAP: Record<string, ElementType> = {
   spaceNumpad:    Spacebar20Regular,
 };
 
+/**
+ * Nome acessível das teclas cujo conteúdo visual é só ícone (ou vazio, como `{space}`).
+ * Aplicado na própria tecla via `buttonAttributes` do react-simple-keyboard, para que
+ * leitores de tela que exploram por toque (VoiceOver/TalkBack) anunciem a função da tecla.
+ */
+export const KEY_ARIA_LABELS: Record<string, string> = {
+  '{bksp}':           'Apagar',
+  '{shift}':          'Shift',
+  '{shiftactivated}': 'Desativar Caps Lock',
+  '{capslock}':       'Caps Lock',
+  '{downkeyboard}':   'Fechar teclado',
+  '{emoticon}':       'Emojis',
+  '{enter}':          'Enter',
+  '{space}':          'Espaço',
+};
+
+export const KEY_BUTTON_ATTRIBUTES = Object.entries(KEY_ARIA_LABELS).map(([buttons, value]) => ({
+  attribute: 'aria-label',
+  value,
+  buttons,
+}));
+
 const SHARED_DISPLAY: Record<string, string> = {
   '{capslock}':       iconSlot('capslock'),
   '{numbers}':        '123',
