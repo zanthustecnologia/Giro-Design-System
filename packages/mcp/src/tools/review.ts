@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'fs';
 import { resolve, extname, basename } from 'path';
 import type { ToolResult } from '../types.js';
 import { COMPONENTS, COMPONENT_NAMES } from '../data/react/components.js';
-import { auditCss } from '../lib/css-audit.js';
+import { auditCssFindings } from '../lib/css-audit.js';
 import { auditUsage, type UsageFinding } from '../lib/usage-audit.js';
 import { auditGuidelines, type GuidelineFinding } from '../lib/guideline-audit.js';
 import { guideline, HUB_SITE } from '../data/guidelines.js';
@@ -114,21 +114,22 @@ export async function handleReviewUsage({
     content: [
       {
         type: 'text',
-        text: `# Giro DS Usage Review\n\n${reviewed(reviewCounts(findings, 0, guidelineFindings.length))}\n\n**Detected components:**\n${detectedList}${issueSection}${guidelineSection}${suggestionSection}`,
+        text: `# Giro DS Usage Review\n\n${reviewed(reviewCounts(findings, [], guidelineFindings.length))}\n\n**Detected components:**\n${detectedList}${issueSection}${guidelineSection}${suggestionSection}`,
       },
     ],
   };
 }
 
 export async function handleReviewCss({ code }: { code: string }): Promise<ToolResult> {
-  const issues = auditCss(code);
+  const findings = auditCssFindings(code);
+  const issues = findings.map((finding) => finding.text);
 
   if (issues.length === 0) {
     return {
       content: [
         {
           type: 'text',
-          text: `${reviewed(reviewCounts([], 0, 0))}\n\n✅ No hardcoded values, legacy or core tokens found.`,
+          text: `${reviewed(reviewCounts([], [], 0))}\n\n✅ No hardcoded values, legacy or core tokens found.`,
         },
       ],
     };
@@ -138,7 +139,7 @@ export async function handleReviewCss({ code }: { code: string }): Promise<ToolR
     content: [
       {
         type: 'text',
-        text: `# Giro DS CSS Audit\n\n${reviewed(reviewCounts([], issues.length, 0))}\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nUse semantic tokens, picked by role: \`var(--color-text-primary)\`, \`var(--space-inset-md)\`. They follow the dark theme and the product brand.`,
+        text: `# Giro DS CSS Audit\n\n${reviewed(reviewCounts([], findings, 0))}\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nUse semantic tokens, picked by role: \`var(--color-text-primary)\`, \`var(--space-inset-md)\`. They follow the dark theme and the product brand.`,
       },
     ],
   };
@@ -227,7 +228,8 @@ export async function handleReviewFile({
   const guidelineIssues = guidelineFindings.map(guidelineIssue);
 
   // 3. Detect CSS issues (on original — values haven't been auto-fixed)
-  const cssIssues = auditCss(originalCode);
+  const cssFindings = auditCssFindings(originalCode);
+  const cssIssues = cssFindings.map((finding) => finding.text);
 
   // ── Build response ──────────────────────────────────────────────────────────
   const remainingIssues = usageIssues.length + guidelineIssues.length + cssIssues.length;
@@ -241,7 +243,7 @@ export async function handleReviewFile({
   // A voz da personalidade (data/voice.ts), a mesma do console do Hub.
   const voice = [
     remainingIssues > 0 || !hasChanges
-      ? reviewed(reviewCounts(usageFindings, cssIssues.length, guidelineFindings.length))
+      ? reviewed(reviewCounts(usageFindings, cssFindings, guidelineFindings.length))
       : '',
     hasChanges ? autoFixed(appliedFixes.length) : '',
   ]
