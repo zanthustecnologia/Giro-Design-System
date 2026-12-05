@@ -208,3 +208,11 @@ export const FOUNDATION_SECTIONS = FOUNDATION_GROUPS.map((group) => ({
   ...group,
   pages: FOUNDATION_PAGES.filter((page) => page.group === group.id),
 }));
+
+/** A seção para o SectionLayout (menu lateral, trilha e "anterior / próximo"). */
+export const FOUNDATION_SECTION = {
+  title: FOUNDATIONS_TITLE,
+  pages: FOUNDATION_PAGES,
+  groups: FOUNDATION_GROUPS,
+  href: foundationHref,
+};
