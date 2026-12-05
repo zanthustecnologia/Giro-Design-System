@@ -2,6 +2,16 @@
 
 O `flutter_giro` (0.5.0) é um tema do Giro sobre o Material 3, com 4 componentes próprios e só os tokens legados. Este plano leva o pacote ao nível do React: tokens semânticos, tema escuro, marca do produto, acessibilidade e os mesmos componentes, sem gerar bug e sem recriar lógica.
 
+## Aonde chegar
+
+Um Giro só, em duas plataformas. Ao final:
+
+- **Única:** uma fonte para cada fato. Tokens, nomes, situação de cada componente e versões saem do mesmo lugar para o React, o Flutter, o Hub e o MCP.
+- **Integrada:** tudo o que o Giro oferece ao React também conhece o Flutter: Hub, console de IA, MCP, changelog e lançamento.
+- **Limpa:** uma API pública de tokens, nenhum valor solto nos componentes, o que perdeu uso marcado como depreciado.
+- **Funcional:** claro, escuro e marca do produto em todos os widgets.
+- **Confiável:** `flutter analyze` e `flutter test` no pipeline, testes que comparam o Dart com o CSS e testes de acessibilidade.
+
 ## Como trabalhar
 
 - **Branch:** `feat/flutter-aicher`, criada a partir da `refactor/hub-tokens-migration`, porque os tokens novos só existem nela.
@@ -52,7 +62,7 @@ A arquitetura e a filosofia estão certas. O código ainda não as segue por int
 
 ### 0. Base do pacote
 
-Pequeno, sem mudança visual.
+Pequeno, sem mudança visual. **Feito.**
 
 - Incluir os arquivos da Figtree no pacote e parar de baixar a fonte quando o app roda.
 - Subir o mínimo do Flutter no `pubspec.yaml` para a versão que o código exige.
@@ -135,21 +145,29 @@ Pequeno, a qualquer momento.
 - Não criar reexportações novas do Material. Registrar a regra no README e depreciar o `export 'package:flutter/material.dart'` mais adiante.
 - Reescrever o README (ainda fala em "Zanthus Flutter Components" e "Material 3 puro") e os `docs/flutter-*.md` (citam `packages/components-flutter` e tokens provisórios). Nos READMEs dos componentes, corrigir o que mudou (o `borderWidth2` já é `2.0`).
 
+### 8. Integração com o resto do Giro
+
+Médio. Cada parte entra assim que o passo de que depende sair.
+
+- **Situação de cada componente no Flutter, numa fonte só** (depois do 0): sai da lista à mão do Hub (`apps/hub/src/data/components.ts`) para um arquivo no pacote, ao lado do código. Um teste confere o arquivo: componente `giro` precisa ser exportado; componente `theme` precisa de tema no `applyGiroTheme`. O Hub e o MCP leem dele.
+- **MCP** (depois do 1): uma pasta `data/flutter`, como a `data/react`. Metadados e exemplos dizem a situação no Flutter e trazem o código em Dart. A revisão de código aceita Dart: acusa cor ou medida solta, `GiroTokens` legado e widget do Material quando existe o do Giro. O `resolve-giro-token` devolve também o nome no Dart.
+- **Console de IA do Hub** (junto com o MCP): revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
+- **Hub** (depois do 2): o texto para fixar o Giro na IA leva a versão do Flutter; as páginas de tokens mostram o nome no Dart; o Widgetbook ganha claro, escuro e marca. Tirar a nota "Flutter ainda sem tema escuro e marca" (Comece aqui) e o `Semantics` do exemplo de Flutter (Acessibilidade).
+- **Lançamento:** o `flutter_giro` entra no mesmo fluxo de versão e changelog dos outros pacotes. Hoje a versão do `pubspec.yaml` e o CHANGELOG são escritos à mão, fora do changesets.
+
+**Pronto quando:** uma mudança de token, de componente ou de versão no Flutter aparece no Hub, no console e no MCP sem ninguém editar nada à mão.
+
 ## Ordem
 
 ```text
 0 (base) ──► 1 (camada 1) ──► 2 (tema) ──► 3 (camada 2) ──► 4 (campos) ──► 6 (paridade)
 5 (acessibilidade) e 7 (limpeza): independentes
+8 (integração): cada parte logo depois do passo de que depende
 ```
-
-## No Hub, quando os passos saírem
-
-- Comece aqui: tirar a nota "Flutter ainda sem tema escuro e marca" depois do passo 2.
-- Acessibilidade: tirar o `Semantics` do exemplo de Flutter (o GiroButton já usa o `text` como nome acessível).
-- Catálogo de componentes: atualizar a situação do Flutter.
 
 ## Decisões pendentes
 
 1. Passo 2: parâmetro opcional para o produto manter o próprio `colorScheme`.
 2. Passo 2: forma de passar a marca (`applyGiroTheme(base, brand: ...)`).
 3. Passo 6: ordem dos componentes, pelo uso nos produtos.
+4. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).
