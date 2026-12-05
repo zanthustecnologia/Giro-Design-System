@@ -1,7 +1,9 @@
-import { COMPONENTS } from '../data/react/components.js';
+import { COMPONENTS, REACT_EXPORTS } from '../data/react/components.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
 
 import type { ComponentMetadata } from '../types.js';
+
+const EXPORTED = new Set(REACT_EXPORTS);
 
 /**
  * Component usage audit shared by review-giro-usage, review-giro-file and the Hub's
@@ -10,7 +12,7 @@ import type { ComponentMetadata } from '../types.js';
  * Returns findings as data; each caller writes them in its own words and language.
  */
 export type UsageFinding =
-  /** Imported from @giro-ds/react but not exported by it (only checked when `exported` is given). */
+  /** Imported from @giro-ds/react but not exported by it. */
   | { kind: 'unknown-import'; name: string }
   /** A prop the component does not declare. */
   | { kind: 'unknown-prop'; component: string; prop: string; known: string[] }
@@ -106,13 +108,12 @@ function deprecationOf(component: ComponentMetadata, prop: string): UsageFinding
  *   (`extends`): for the others, `onClick` or `disabled` are valid and not listed.
  * - Required props are not reported when the tag spreads props (`{...props}`), and
  *   `children` is not required from a tag that has content.
- * - `exported`: every name @giro-ds/react exports; when given, imports are checked too.
+ * - Imports from @giro-ds/react are checked against `exported`, by default every name the
+ *   package exports (generated from its source by scripts/generate.ts).
  */
-export function auditUsage(code: string, exported?: Set<string>): UsageAudit {
+export function auditUsage(code: string, exported: Set<string> = EXPORTED): UsageAudit {
   const findings: UsageFinding[] = [];
-  if (exported) {
-    for (const name of giroImports(code)) if (!exported.has(name)) findings.push({ kind: 'unknown-import', name });
-  }
+  for (const name of giroImports(code)) if (!exported.has(name)) findings.push({ kind: 'unknown-import', name });
 
   const used = COMPONENTS.filter((component) => new RegExp(`<${component.name}[\\s/>]`).test(code));
   for (const component of used) {

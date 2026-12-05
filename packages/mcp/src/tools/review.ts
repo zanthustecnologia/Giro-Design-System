@@ -77,7 +77,8 @@ export async function handleReviewUsage({
   const guidelineIssues = guidelineFindings.map(guidelineIssue);
   const suggestions: string[] = [];
 
-  if (used.length === 0) {
+  // An import that does not exist still counts, even with no component in the JSX.
+  if (used.length === 0 && findings.length === 0) {
     return {
       content: [
         {
@@ -99,7 +100,7 @@ export async function handleReviewUsage({
     );
   }
 
-  const detectedList = used.map((name) => `- \`<${name}>\``).join('\n');
+  const detectedList = used.length ? used.map((name) => `- \`<${name}>\``).join('\n') : '- none';
   const issueSection =
     issues.length > 0
       ? `\n\n## Issues\n\n${issues.join('\n')}`

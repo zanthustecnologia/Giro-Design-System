@@ -12,6 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const COMPONENTS_DIR = path.resolve(__dirname, '../../react/src/components');
 const OUTPUT_FILE = path.resolve(__dirname, '../src/data/components.generated.ts');
+const PACKAGE_INDEX = path.resolve(__dirname, '../../react/src/index.ts');
 
 const SKIP_DIRS = ['.deprecated'];
 
@@ -225,6 +226,16 @@ function main() {
     throw new Error('Component generation failed; refusing to replace metadata with a partial catalogue.');
   }
 
+  // Everything the package entry exports (components, G_ aliases, types, hooks): the review
+  // tools flag an import from @giro-ds/react that is not in this list.
+  const index = project.addSourceFileAtPath(PACKAGE_INDEX);
+  project.resolveSourceFileDependencies();
+  const exported = [...index.getExportedDeclarations().keys()].sort();
+  const missing = entries.filter((entry) => !exported.includes(entry.name));
+  if (missing.length) {
+    throw new Error(`Components not exported by @giro-ds/react: ${missing.map((entry) => entry.name).join(', ')}`);
+  }
+
   const output = `// AUTO-GENERATED — do not edit manually
 // Run: pnpm --filter @giro-ds/mcp generate
 import type { ComponentMetadata } from '../types.js';
@@ -232,10 +243,13 @@ import type { ComponentMetadata } from '../types.js';
 export const COMPONENTS: ComponentMetadata[] = ${JSON.stringify(entries, null, 2)};
 
 export const COMPONENT_NAMES = COMPONENTS.map((c) => c.name);
+
+/** Every name exported by @giro-ds/react (components, G_ aliases, types, hooks). */
+export const REACT_EXPORTS: string[] = ${JSON.stringify(exported)};
 `;
 
   fs.writeFileSync(OUTPUT_FILE, output, 'utf-8');
-  console.log(`\n✨ Generated ${entries.length} components → ${OUTPUT_FILE}`);
+  console.log(`\n✨ Generated ${entries.length} components, ${exported.length} exports → ${OUTPUT_FILE}`);
 }
 
 main();

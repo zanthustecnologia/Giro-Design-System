@@ -44,11 +44,9 @@ const guidelineLine = (finding: GuidelineFinding) => {
   return `${finding.where}: ${rule.title}. ${rule.rule}${swap}`;
 };
 
-/** `exported`: tudo o que o @giro-ds/react exporta (do /ai/index.json). */
-export function reviewCode(code: string, exported: string[]): CodeReview {
-  // Os apelidos `G_Button` valem como `Button`.
-  const names = new Set(exported.flatMap((name) => [name, `G_${name}`]));
-  const usage = auditUsage(code, names.size ? names : undefined);
+/** Os imports são conferidos com tudo o que o @giro-ds/react exporta (gerado pelo Giro MCP). */
+export function reviewCode(code: string): CodeReview {
+  const usage = auditUsage(code);
   const css = auditCss(code);
   const guidelines = auditGuidelines(code);
   return {

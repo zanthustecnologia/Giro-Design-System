@@ -113,8 +113,6 @@ export default function AiFab({ versions, page }: AiFabProps) {
   const [instructions, setInstructions] = useState('');
   const [appendix, setAppendix] = useState<string[]>([]);
   const [entries, setEntries] = useState<AiIndexEntry[]>([]);
-  // Tudo o que o @giro-ds/react exporta, para conferir os imports do código colado.
-  const [exported, setExported] = useState<string[]>([]);
   const [mac, setMac] = useState(false);
   // A IA da pessoa: a última citada numa tarefa ou escolhida em /ia/fixar (lib/ai-pin.ts).
   const [remembered, setRemembered] = useState<string | null>(null);
@@ -228,9 +226,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
     setThinking(true);
     load(AI_FILES.index)
       .then((text) => {
-        const index = JSON.parse(text);
-        setEntries(intentEntries(index));
-        setExported(index.exports ?? []);
+        setEntries(intentEntries(JSON.parse(text)));
       })
       .catch(() => setEntries([]))
       .finally(() => setThinking(false));
@@ -272,13 +268,13 @@ export default function AiFab({ versions, page }: AiFabProps) {
     // A conferência traz as props e os tokens: só carrega quando aparece código.
     setThinking(true);
     import('../../lib/ai-review')
-      .then(({ reviewCode }) => alive && setReview(reviewCode(task, exported)))
+      .then(({ reviewCode }) => alive && setReview(reviewCode(task)))
       .catch(() => alive && setReview(null))
       .finally(() => alive && setThinking(false));
     return () => {
       alive = false;
     };
-  }, [isCode, task, exported]);
+  }, [isCode, task]);
   // O que a tarefa pede, encontrado no índice. Cada achado novo acende o núcleo.
   const focus: AiFocus[] = useMemo(() => {
     if (isCode) {
