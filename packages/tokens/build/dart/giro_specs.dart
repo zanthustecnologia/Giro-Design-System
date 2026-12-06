@@ -974,6 +974,9 @@ class GiroListItemSpec {
   /// `--list-item-radius`
   static const double radius = GiroTokens.radiusSm;
 
+  /// `--list-item-height`
+  static const double height = GiroTokens.sizeComponentLg;
+
   /// `--list-item-spacing`
   static const double spacing = GiroTokens.spaceStackMd;
 

@@ -9,6 +9,7 @@ import '../components/date_picker/date_picker_theme.dart';
 import '../components/chips/chips_theme.dart';
 import '../components/dialogs/dialog_theme.dart';
 import '../components/drawer/drawer_theme.dart';
+import '../components/list_item/list_item_theme.dart';
 import '../components/menu/menu_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/switch/switch_theme.dart';
@@ -112,6 +113,7 @@ ThemeData applyGiroTheme(
     snackBarTheme: giroSnackBarTheme(GiroToastSpec(colors), font),
     badgeTheme: giroBadgeTheme(GiroBadgeSpec(colors), font),
     drawerTheme: giroDrawerTheme(GiroDrawerSpec(colors)),
+    listTileTheme: giroListTileTheme(GiroListItemSpec(colors), font),
   );
 }
 

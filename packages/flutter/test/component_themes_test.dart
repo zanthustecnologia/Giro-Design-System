@@ -199,6 +199,30 @@ void main() {
         expect(tester.getSize(find.byType(Drawer)).width, 400);
       });
 
+      test('list tile: altura, recuo, canto e cores do GiroListItemSpec', () {
+        final tile = theme.listTileTheme;
+
+        expect(tile.minTileHeight, GiroListItemSpec.height);
+        expect(tile.contentPadding, const EdgeInsets.symmetric(horizontal: GiroListItemSpec.paddingInline));
+        expect(tile.horizontalTitleGap, GiroListItemSpec.gap);
+        expect((tile.shape! as RoundedRectangleBorder).borderRadius, BorderRadius.circular(GiroListItemSpec.radius));
+        expect(tile.titleTextStyle!.fontSize, GiroListItemSpec.titleFontSize);
+        expect(tile.subtitleTextStyle!.fontSize, GiroListItemSpec.subtextFontSize);
+      });
+
+      testWidgets('list tile desabilitado: texto na cor de desabilitado do Giro', (tester) async {
+        await tester.pumpWidget(_app(theme, const Column(children: [
+          ListTile(title: Text('Ativo')),
+          ListTile(title: Text('Inativo'), enabled: false),
+        ])));
+        final spec = GiroListItemSpec(colors);
+        Color? colorOf(String text) => tester.widget<RichText>(find.descendant(of: find.text(text), matching: find.byType(RichText))).text.style?.color;
+
+        expect(colorOf('Ativo'), spec.color);
+        expect(colorOf('Inativo'), spec.colorDisabled);
+        expect(tester.getSize(find.byType(ListTile).first).height, GiroListItemSpec.height);
+      });
+
       test('densidade padrão em qualquer plataforma, como o React', () {
         expect(theme.visualDensity, VisualDensity.standard);
       });

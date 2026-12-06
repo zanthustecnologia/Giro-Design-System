@@ -154,6 +154,7 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: Menu, DatePicker, Card, Tooltip.
   - Feito: Badge. O tamanho do número (20 px) e o do ponto (8 px) eram fixos no SCSS do React: viraram `--badge-size` e `--badge-dot-size`, que o React e o Flutter leem.
   - Feito: Drawer. Tema do Drawer do Material e o `GiroDrawer` por cima (título, fechar, conteúdo com rolagem, rodapé; tela inteira até 768 px), como o React. A largura de 400 px, fixa no React, virou `--drawer-width`; o `customWidth` do React deixou de ter padrão e cai no token.
+  - Feito: ListItem (tema do ListTile). A altura de 44 px, fixa no React, virou `--list-item-height`.
   - Feito: Toast. Tema do SnackBar e o `GiroToast` por cima (ícone do tipo, título, fechar com ícone Fluent), como o React; a revisão de Dart do MCP aponta `SnackBar` solto.
 - **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, VirtualKeyboard, Avatar (o `CircleAvatar` não tem tema no `ThemeData`: vira `GiroAvatar`). O TextArea sai do TextField com várias linhas e usa a peça dos campos.
 

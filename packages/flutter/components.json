@@ -69,9 +69,10 @@
       "status": "missing"
     },
     "ListItem": {
-      "status": "material",
+      "status": "theme",
       "widget": "ListTile",
-      "widgetbook": "material-3-components/data-display/listtile/basic"
+      "widgetbook": "material-3-components/data-display/listtile/basic",
+      "readme": "lib/components/list_item/README.md"
     },
     "Menu": {
       "status": "theme",

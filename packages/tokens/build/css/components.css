@@ -286,6 +286,7 @@
   --list-item-font-family: var(--font-family-body);
   --list-item-font-weight: var(--font-weight-body);
   --list-item-radius: var(--radius-sm);
+  --list-item-height: var(--size-component-lg);
   --list-item-background-hover: var(--color-surface-sunken);
   --list-item-spacing: var(--space-stack-md);
   --list-item-padding-inline: var(--space-inset-md);

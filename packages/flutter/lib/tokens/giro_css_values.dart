@@ -480,6 +480,7 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--list-item-color-disabled': GiroListItemSpec(colors).colorDisabled,
       '--list-item-font-weight': GiroListItemSpec.fontWeight,
       '--list-item-radius': GiroListItemSpec.radius,
+      '--list-item-height': GiroListItemSpec.height,
       '--list-item-background-hover': GiroListItemSpec(colors).backgroundHover,
       '--list-item-spacing': GiroListItemSpec.spacing,
       '--list-item-padding-inline': GiroListItemSpec.paddingInline,

@@ -470,6 +470,7 @@
   "listItem.colorDisabled": "GiroListItemSpec.of(context).colorDisabled",
   "listItem.fontWeight": "GiroListItemSpec.fontWeight",
   "listItem.radius": "GiroListItemSpec.radius",
+  "listItem.height": "GiroListItemSpec.height",
   "listItem.backgroundHover": "GiroListItemSpec.of(context).backgroundHover",
   "listItem.spacing": "GiroListItemSpec.spacing",
   "listItem.paddingInline": "GiroListItemSpec.paddingInline",

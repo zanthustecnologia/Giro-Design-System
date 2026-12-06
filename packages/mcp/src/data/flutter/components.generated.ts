@@ -84,9 +84,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "status": "missing"
   },
   "ListItem": {
-    "status": "material",
+    "status": "theme",
     "widget": "ListTile",
-    "widgetbook": "material-3-components/data-display/listtile/basic"
+    "widgetbook": "material-3-components/data-display/listtile/basic",
+    "readme": "lib/components/list_item/README.md",
+    "example": "ListTile(\n  leading: const Icon(FluentIcons.box_24_regular),\n  title: const Text('Pedido 1042'),\n  subtitle: const Text('Entregue em 12/11'),\n  onTap: abrirPedido,\n)\n\n// Desabilitado\nconst ListTile(title: Text('Pedido cancelado'), enabled: false)"
   },
   "Menu": {
     "status": "theme",
