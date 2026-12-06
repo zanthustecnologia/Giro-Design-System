@@ -1,4 +1,4 @@
-import {Meta, StoryObj} from '@storybook/react';
+import {Meta, StoryObj} from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 import { Checkbox } from '@giro-ds/react';
 
@@ -78,7 +78,7 @@ export const Desabilitado: Story = {
 };
 
 export const SelecionarTodos: Story = {
-  render: (args) => {
+  render: () => {
 
     // Estado dos 3 checkboxes individuais
     const [items, setItems] = useState({
