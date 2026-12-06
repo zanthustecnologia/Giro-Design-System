@@ -1,6 +1,7 @@
 import 'package:widgetbook/widgetbook.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 
+import 'docs/home_page.dart';
 import 'docs/usage_story.dart';
 
 import 'stories/avatars/avatars_story.dart';
@@ -83,6 +84,7 @@ class WidgetbookApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Widgetbook.material(
       initialRoute: initialRoute,
+      home: const GiroHomePage(),
       directories: giroDirectories(),
       addons: [
         ThemeAddon<ThemeData>(
