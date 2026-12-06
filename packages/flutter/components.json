@@ -161,6 +161,13 @@
       "widgetbook": "componentes/switch/playground",
       "readme": "lib/src/components/switch/README.md"
     },
+    "TabBar": {
+      "status": "theme",
+      "widget": "TabBar",
+      "flutterOnly": true,
+      "widgetbook": "componentes/tabbar/playground",
+      "readme": "lib/src/components/tab_bar/README.md"
+    },
     "Table": {
       "status": "theme",
       "widget": "DataTable",
@@ -220,7 +227,6 @@
     "NavigationRail",
     "ProgressIndicator",
     "Slider",
-    "TabBar",
     "TimePicker"
   ]
 }

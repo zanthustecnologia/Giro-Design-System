@@ -729,7 +729,6 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--tab-bar-indicator-width': GiroTabBarSpec.indicatorWidth,
       '--tab-bar-label-color': GiroTabBarSpec(colors).labelColor,
       '--tab-bar-label-color-selected': GiroTabBarSpec(colors).labelColorSelected,
-      '--tab-bar-label-color-disabled': GiroTabBarSpec(colors).labelColorDisabled,
       '--tab-bar-label-font-size': GiroTabBarSpec.labelFontSize,
       '--tab-bar-label-font-weight': GiroTabBarSpec.labelFontWeight,
       '--tab-bar-background-hover': GiroTabBarSpec(colors).backgroundHover,

@@ -223,6 +223,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/switch/README.md",
     "example": "bool _ligado = false;\n\nSwitch(\n  value: _ligado,\n  onChanged: (v) => setState(() => _ligado = v),\n)\n\n// Desabilitado\nconst Switch(value: true, onChanged: null)"
   },
+  "TabBar": {
+    "status": "theme",
+    "widget": "TabBar",
+    "flutterOnly": true,
+    "widgetbook": "componentes/tabbar/playground",
+    "readme": "lib/src/components/tab_bar/README.md",
+    "example": "DefaultTabController(\n  length: 3,\n  child: Scaffold(\n    appBar: AppBar(\n      title: const Text('Relatórios'),\n      bottom: const TabBar(\n        tabs: [Tab(text: 'Dia'), Tab(text: 'Semana'), Tab(text: 'Mês')],\n      ),\n    ),\n    body: const TabBarView(children: [RelatorioDia(), RelatorioSemana(), RelatorioMes()]),\n  ),\n)"
+  },
   "Table": {
     "status": "theme",
     "widget": "DataTable",
@@ -298,6 +306,5 @@ export const FLUTTER_ONLY: string[] = [
   "NavigationRail",
   "ProgressIndicator",
   "Slider",
-  "TabBar",
   "TimePicker"
 ];

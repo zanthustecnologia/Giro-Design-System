@@ -1846,9 +1846,6 @@ class GiroTabBarSpec {
   /// `--tab-bar-label-color-selected`
   Color get labelColorSelected => colors.textBrand;
 
-  /// `--tab-bar-label-color-disabled`
-  Color get labelColorDisabled => colors.textDisabled;
-
   /// `--tab-bar-background-hover`
   Color get backgroundHover => colors.surfaceSubtle;
 

@@ -453,6 +453,23 @@ Switch(
 // Desabilitado
 const Switch(value: true, onChanged: null)''',
   ),
+  'TabBar': GiroDoc(
+    widget: 'TabBar',
+    summary: 'Abas que dividem uma página em partes do mesmo assunto.',
+    example: r'''
+DefaultTabController(
+  length: 3,
+  child: Scaffold(
+    appBar: AppBar(
+      title: const Text('Relatórios'),
+      bottom: const TabBar(
+        tabs: [Tab(text: 'Dia'), Tab(text: 'Semana'), Tab(text: 'Mês')],
+      ),
+    ),
+    body: const TabBarView(children: [RelatorioDia(), RelatorioSemana(), RelatorioMes()]),
+  ),
+)''',
+  ),
   'Table': GiroDoc(
     widget: 'DataTable',
     summary: 'Tabela de dados com ordenação e seleção de linhas.',

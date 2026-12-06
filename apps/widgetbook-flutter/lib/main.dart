@@ -28,6 +28,7 @@ import 'stories/snackbar/snackbar_story.dart';
 import 'stories/quantity/quantity_story.dart';
 import 'stories/radio/radio_story.dart';
 import 'stories/switch/switch_story.dart';
+import 'stories/tab_bar/tab_bar_story.dart';
 import 'stories/table/table_story.dart';
 import 'stories/select/select_story.dart';
 import 'stories/text_field/text_field_story.dart';
@@ -69,6 +70,7 @@ List<WidgetbookNode> giroDirectories() => [
           searchStory(),
           selectStory(),
           switchStory(),
+          tabBarStory(),
           tableStory(),
           textAreaStory(),
           textFieldStory(),

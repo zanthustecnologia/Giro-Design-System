@@ -58,6 +58,7 @@ const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'Search', summary: 'Campo de busca com botão para limpar.', storybook: 'Search' },
   { name: 'Select', summary: 'Campo que abre uma lista de opções, com busca e grupos.', storybook: 'Select' },
   { name: 'Switch', summary: 'Liga ou desliga uma opção, com efeito imediato.', storybook: 'Switch' },
+  { name: 'TabBar', summary: 'Abas que dividem uma página em partes do mesmo assunto.' },
   { name: 'Table', summary: 'Tabela de dados com ordenação e seleção de linhas.', storybook: 'TableV2' },
   { name: 'TextArea', summary: 'Campo de texto com várias linhas, para textos longos.', storybook: 'TextArea' },
   { name: 'TextField', summary: 'Campo de texto de uma linha, com validação e ícones.', storybook: 'TextField' },

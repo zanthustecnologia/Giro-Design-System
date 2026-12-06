@@ -548,7 +548,6 @@
   --tab-bar-indicator-width: var(--border-width-medium);
   --tab-bar-label-color: var(--color-text-secondary);
   --tab-bar-label-color-selected: var(--color-text-brand);
-  --tab-bar-label-color-disabled: var(--color-text-disabled);
   --tab-bar-label-font-size: var(--font-size-label-md);
   --tab-bar-label-font-weight: var(--font-weight-label);
   --tab-bar-background-hover: var(--color-surface-subtle);

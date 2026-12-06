@@ -33,6 +33,7 @@ final Map<String, Object? Function(ThemeData)> _themeOf = {
   'SegmentedButton': (t) => t.segmentedButtonTheme,
   'showDatePicker': (t) => t.datePickerTheme,
   'SnackBar': (t) => t.snackBarTheme,
+  'TabBar': (t) => t.tabBarTheme,
   'Switch': (t) => t.switchTheme,
   'Tooltip': (t) => t.tooltipTheme,
 };

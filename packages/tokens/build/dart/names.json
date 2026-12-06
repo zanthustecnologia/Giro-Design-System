@@ -719,7 +719,6 @@
   "tabBar.indicator.width": "GiroTabBarSpec.indicatorWidth",
   "tabBar.label.color": "GiroTabBarSpec.of(context).labelColor",
   "tabBar.label.colorSelected": "GiroTabBarSpec.of(context).labelColorSelected",
-  "tabBar.label.colorDisabled": "GiroTabBarSpec.of(context).labelColorDisabled",
   "tabBar.label.fontSize": "GiroTabBarSpec.labelFontSize",
   "tabBar.label.fontWeight": "GiroTabBarSpec.labelFontWeight",
   "tabBar.backgroundHover": "GiroTabBarSpec.of(context).backgroundHover",

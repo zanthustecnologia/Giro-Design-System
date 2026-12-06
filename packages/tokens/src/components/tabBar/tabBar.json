@@ -14,7 +14,6 @@
     "label": {
       "color":         { "value": "{color.text.secondary}",  "type": "color" },
       "colorSelected": { "value": "{color.text.brand}",      "type": "color" },
-      "colorDisabled": { "value": "{color.text.disabled}",   "type": "color" },
       "fontSize":      { "value": "{font.size.label.md}",    "type": "fontSize" },
       "fontWeight":    { "value": "{font.weight.label}",     "type": "fontWeight" }
     },
