@@ -87,6 +87,18 @@ void main() {
         expect(theme.dropdownMenuTheme.menuStyle!.backgroundColor!.resolve({}), menu.background);
       });
 
+      test('card: borda e canto do GiroCardSpec, sem sombra nem margem, como o React', () {
+        final card = theme.cardTheme;
+        final shape = card.shape! as RoundedRectangleBorder;
+
+        expect(shape.side.color, GiroCardSpec(colors).borderDefault);
+        expect(shape.side.width, GiroCardSpec.borderWidth);
+        expect(shape.borderRadius, BorderRadius.circular(GiroCardSpec.radius));
+        expect(card.elevation, 0);
+        expect(card.margin, EdgeInsets.zero);
+        expect(card.color, colors.surfaceDefault);
+      });
+
       test('densidade padrão em qualquer plataforma, como o React', () {
         expect(theme.visualDensity, VisualDensity.standard);
       });

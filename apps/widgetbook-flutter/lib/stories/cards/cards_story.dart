@@ -1,5 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
+
+/// O conteúdo do card, com o recuo do Giro (o Card do Material não tem padding).
+Widget _content(BuildContext context, String title, String subtitle) => Padding(
+      padding: const EdgeInsets.all(GiroCardSpec.padding),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: GiroTokens.spaceGapXs),
+          Text(subtitle),
+        ],
+      ),
+    );
 
 WidgetbookComponent cardsStory() {
   return WidgetbookComponent(
@@ -8,72 +23,28 @@ WidgetbookComponent cardsStory() {
       WidgetbookUseCase(
         name: 'Card',
         builder: (context) {
-          final title = context.knobs.string(label: 'Title', initialValue: 'Card Title');
-          final subtitle = context.knobs.string(label: 'Subtitle', initialValue: 'Card subtitle');
-          
+          final title = context.knobs.string(label: 'Título', initialValue: 'Pedido 1042');
+          final subtitle = context.knobs.string(label: 'Texto', initialValue: 'Entregue em 12/11');
+
+          return Center(
+            child: SizedBox(
+              width: 300,
+              child: Card(child: _content(context, title, subtitle)),
+            ),
+          );
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'Clicável',
+        builder: (context) {
           return Center(
             child: SizedBox(
               width: 300,
               child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 8),
-                      Text(subtitle),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'Card.filled',
-        builder: (context) {
-          return Center(
-            child: SizedBox(
-              width: 300,
-              child: Card.filled(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Filled Card', style: Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 8),
-                      const Text('This is a filled card variant'),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'Card.outlined',
-        builder: (context) {
-          return Center(
-            child: SizedBox(
-              width: 300,
-              child: Card.outlined(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Outlined Card', style: Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 8),
-                      const Text('This is an outlined card variant'),
-                    ],
-                  ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () {},
+                  child: _content(context, 'Pedido 1042', 'Toque para ver os itens'),
                 ),
               ),
             ),

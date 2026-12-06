@@ -146,12 +146,13 @@ Médio.
 
 ### 7. Paridade com o React
 
-Varia por componente. Depende dos passos 3 e 4. A ordem vem do uso nos produtos (a definir com o time).
+Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "só tema", depois os de construir.
 
 **Nomes:** o nome oficial é o do Figma e do React. No Flutter, o componente do Giro leva o prefixo `Giro` (`Toast` → `GiroToast`, usando o `SnackBar` por baixo). Os widgets do Material não são renomeados.
 
-- **Só tema** (já existem no Material): Toast (SnackBar), Tooltip, Card, ListItem (ListTile), Menu, Table (DataTable), DatePicker, Search (SearchBar), ToggleButton (SegmentedButton).
-- **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, VirtualKeyboard. O TextArea sai do TextField com várias linhas e usa a peça dos campos.
+- **Só tema** (já existem no Material): Toast (SnackBar), Tooltip, Card, ListItem (ListTile), Menu, Table (DataTable), DatePicker, Search (SearchBar), ToggleButton (SegmentedButton), Badge, Drawer.
+  - Feito: Menu, DatePicker, Card.
+- **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, VirtualKeyboard, Avatar (o `CircleAvatar` não tem tema no `ThemeData`: vira `GiroAvatar`). O TextArea sai do TextField com várias linhas e usa a peça dos campos.
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.
 

@@ -31,9 +31,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "status": "missing"
   },
   "Card": {
-    "status": "material",
+    "status": "theme",
     "widget": "Card",
-    "widgetbook": "material-3-components/containment/cards/card"
+    "widgetbook": "material-3-components/containment/cards/card",
+    "readme": "lib/components/card/README.md",
+    "example": "Card(\n  child: Padding(\n    padding: const EdgeInsets.all(GiroCardSpec.padding),\n    child: Text('Pedido 1042'),\n  ),\n)\n\n// Clicável\nCard(\n  clipBehavior: Clip.antiAlias,\n  child: InkWell(\n    onTap: abrirPedido,\n    child: Padding(\n      padding: const EdgeInsets.all(GiroCardSpec.padding),\n      child: Text('Pedido 1042'),\n    ),\n  ),\n)"
   },
   "Checkbox": {
     "status": "theme",

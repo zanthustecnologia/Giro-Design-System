@@ -2,6 +2,7 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/buttons/button_theme.dart';
+import '../components/card/card_theme.dart';
 import '../components/checkbox/checkbox_theme.dart';
 import '../components/date_picker/date_picker_theme.dart';
 import '../components/chips/chips_theme.dart';
@@ -102,6 +103,7 @@ ThemeData applyGiroTheme(
     radioTheme: giroRadioTheme(GiroRadioSpec(colors)),
     switchTheme: giroSwitchTheme(GiroSwitchSpec(colors)),
     chipTheme: giroChipsTheme(GiroChipsSpec(colors), font),
+    cardTheme: giroCardTheme(GiroCardSpec(colors)),
   );
 }
 

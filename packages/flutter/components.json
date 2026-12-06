@@ -23,9 +23,10 @@
       "status": "missing"
     },
     "Card": {
-      "status": "material",
+      "status": "theme",
       "widget": "Card",
-      "widgetbook": "material-3-components/containment/cards/card"
+      "widgetbook": "material-3-components/containment/cards/card",
+      "readme": "lib/components/card/README.md"
     },
     "Checkbox": {
       "status": "theme",
