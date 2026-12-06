@@ -18,6 +18,7 @@ export 'components/buttons/giro_button.dart';
 export 'components/callout/giro_callout.dart';
 export 'components/dialogs/giro_dialog.dart';
 export 'components/drawer/giro_drawer.dart';
+export 'components/file_upload/giro_file_upload.dart';
 export 'components/quantity/giro_quantity.dart';
 export 'components/search/giro_search.dart';
 export 'components/select/giro_select.dart';

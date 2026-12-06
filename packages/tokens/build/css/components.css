@@ -208,6 +208,9 @@
   --file-upload-padding-block: var(--space-inset-lg);
   --file-upload-padding-inline: var(--space-inset-md);
   --file-upload-border-width: var(--border-width-default);
+  --file-upload-min-height: 120px;
+  --file-upload-dragging-opacity: var(--opacity-8);
+  --file-upload-disabled-opacity: 0.5;
   --file-upload-border-default: var(--color-border-default);
   --file-upload-border-hover: var(--color-border-strong);
   --file-upload-border-active: var(--color-border-brand);
@@ -217,6 +220,7 @@
   --file-upload-focus-outline-color: var(--color-focus-ring-default);
   --file-upload-focus-outline-width: var(--border-width-focus);
   --file-upload-focus-outline-offset: var(--border-width-medium);
+  --file-upload-icon-size: var(--size-icon-lg);
   --file-upload-icon-padding: var(--space-inset-sm);
   --file-upload-icon-gap: var(--space-gap-sm);
   --file-upload-icon-background: var(--color-surface-sunken);
@@ -228,12 +232,15 @@
   --file-upload-alert-icon-padding: var(--space-inset-xs);
   --file-upload-alert-icon-background: var(--color-surface-alert-subtle);
   --file-upload-alert-text-color: var(--color-text-alert);
+  --file-upload-thumb-size: 75px;
   --file-upload-thumb-background: var(--color-surface-sunken);
   --file-upload-thumb-padding: var(--space-inset-xs);
   --file-upload-thumb-icon-color: var(--color-icon-secondary);
   --file-upload-thumb-name-font-size: var(--font-size-label-sm);
   --file-upload-thumb-name-font-weight: var(--font-weight-body);
   --file-upload-thumb-name-color: var(--color-text-secondary);
+  --file-upload-remove-size: 20px;
+  --file-upload-remove-icon-size: 12px;
   --file-upload-remove-offset: var(--space-inset-xs);
   --file-upload-remove-padding: var(--space-inset-2xs);
   --file-upload-remove-background: var(--color-surface-inverse-subtle);

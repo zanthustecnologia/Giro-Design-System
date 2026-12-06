@@ -776,11 +776,23 @@ class GiroFileUploadSpec {
   /// `--file-upload-border-width`
   static const double borderWidth = GiroTokens.borderWidthDefault;
 
+  /// `--file-upload-min-height`
+  static const double minHeight = 120.0;
+
+  /// `--file-upload-dragging-opacity`
+  static const double draggingOpacity = 0.08;
+
+  /// `--file-upload-disabled-opacity`
+  static const double disabledOpacity = 0.5;
+
   /// `--file-upload-focus-outline-width`
   static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
 
   /// `--file-upload-focus-outline-offset`
   static const double focusOutlineOffset = GiroTokens.borderWidthMedium;
+
+  /// `--file-upload-icon-size`
+  static const double iconSize = GiroTokens.sizeIconLg;
 
   /// `--file-upload-icon-padding`
   static const double iconPadding = GiroTokens.spaceInsetSm;
@@ -797,6 +809,9 @@ class GiroFileUploadSpec {
   /// `--file-upload-alert-icon-padding`
   static const double alertIconPadding = GiroTokens.spaceInsetXs;
 
+  /// `--file-upload-thumb-size`
+  static const double thumbSize = 75.0;
+
   /// `--file-upload-thumb-padding`
   static const double thumbPadding = GiroTokens.spaceInsetXs;
 
@@ -805,6 +820,12 @@ class GiroFileUploadSpec {
 
   /// `--file-upload-thumb-name-font-weight`
   static const FontWeight thumbNameFontWeight = GiroTokens.fontWeightBody;
+
+  /// `--file-upload-remove-size`
+  static const double removeSize = 20.0;
+
+  /// `--file-upload-remove-icon-size`
+  static const double removeIconSize = 12.0;
 
   /// `--file-upload-remove-offset`
   static const double removeOffset = GiroTokens.spaceInsetXs;

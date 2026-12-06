@@ -84,7 +84,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "Scaffold(\n  endDrawer: GiroDrawer(\n    title: 'Filtros',\n    footer: Padding(\n      padding: const EdgeInsets.all(GiroDrawerSpec.padding),\n      child: GiroButton.filled(text: 'Aplicar', onPressed: aplicar, fullWidth: true),\n    ),\n    child: const Text('Escolha os filtros da lista.'),\n  ),\n  body: lista,\n)\n\n// Abrir, de dentro do Scaffold\nScaffold.of(context).openEndDrawer();"
   },
   "FileUpload": {
-    "status": "missing"
+    "status": "giro",
+    "widget": "GiroFileUpload",
+    "widgetbook": "material-3-components/input/file-upload/default",
+    "readme": "lib/components/file_upload/README.md",
+    "example": "GiroFileUpload(\n  description: 'Toque para escolher as fotos',\n  helperText: 'Até 5 fotos de 2 MB.',\n  accept: const ['image/*'],\n  multiple: true,\n  maxFiles: 5,\n  maxFileSize: 2 * 1024 * 1024,\n  // Com o file_picker: withData traz os bytes para a miniatura.\n  onPick: () async {\n    final r = await FilePicker.platform.pickFiles(allowMultiple: true, withData: true);\n    return [\n      for (final f in r?.files ?? const <PlatformFile>[])\n        GiroFile(name: f.name, size: f.size, bytes: f.bytes, path: f.path),\n    ];\n  },\n  onChanged: (arquivos) => setState(() => _fotos = arquivos),\n)"
   },
   "Filter": {
     "status": "missing"

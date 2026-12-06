@@ -7,6 +7,11 @@
     "paddingBlock":  { "value": "{space.inset.lg}",        "type": "dimension" },
     "paddingInline": { "value": "{space.inset.md}",        "type": "dimension" },
     "borderWidth":   { "value": "{border.width.default}",  "type": "borderWidth" },
+    "minHeight":     { "value": "120px",                   "type": "dimension" },
+    "draggingOpacity": { "value": "{opacity.8}",            "type": "number" },
+    "disabled": {
+      "opacity": { "value": 0.5, "type": "number" }
+    },
     "border": {
       "default":  { "value": "{color.border.default}",  "type": "color" },
       "hover":    { "value": "{color.border.strong}",   "type": "color" },
@@ -21,6 +26,7 @@
       "outlineOffset": { "value": "{border.width.medium}",      "type": "borderWidth" }
     },
     "icon": {
+      "size":       { "value": "{size.icon.lg}",         "type": "dimension" },
       "padding":    { "value": "{space.inset.sm}",       "type": "dimension" },
       "gap":        { "value": "{space.gap.sm}",         "type": "dimension" },
       "background": { "value": "{color.surface.sunken}", "type": "color" },
@@ -38,6 +44,7 @@
       "textColor":      { "value": "{color.text.alert}",           "type": "color" }
     },
     "thumb": {
+      "size":          { "value": "75px",                   "type": "dimension" },
       "background":    { "value": "{color.surface.sunken}",  "type": "color" },
       "padding":       { "value": "{space.inset.xs}",        "type": "dimension" },
       "iconColor":     { "value": "{color.icon.secondary}",  "type": "color" },
@@ -46,6 +53,8 @@
       "nameColor":     { "value": "{color.text.secondary}",  "type": "color" }
     },
     "remove": {
+      "size":       { "value": "20px",                          "type": "dimension" },
+      "iconSize":   { "value": "12px",                          "type": "dimension" },
       "offset":     { "value": "{space.inset.xs}",              "type": "dimension" },
       "padding":    { "value": "{space.inset.2xs}",             "type": "dimension" },
       "background": { "value": "{color.surface.inverseSubtle}", "type": "color" },

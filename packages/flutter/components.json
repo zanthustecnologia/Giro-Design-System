@@ -67,7 +67,10 @@
       "readme": "lib/components/drawer/README.md"
     },
     "FileUpload": {
-      "status": "missing"
+      "status": "giro",
+      "widget": "GiroFileUpload",
+      "widgetbook": "material-3-components/input/file-upload/default",
+      "readme": "lib/components/file_upload/README.md"
     },
     "Filter": {
       "status": "missing"

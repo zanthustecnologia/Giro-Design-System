@@ -28,6 +28,10 @@ const _exceptions = {
   'lib/components/verification_code/giro_verification_code.dart': {
     '6': 'caixas do código no React (length = 6): valor da prop, não token',
   },
+  'lib/components/file_upload/giro_file_upload.dart': {
+    '18': 'caracteres do nome na miniatura no React (truncateFileName, maxChars = 18): regra do componente, não token',
+    '3': 'traço e vão do border dashed dos navegadores (3x a espessura): o CSS não tem token para isso',
+  },
   'lib/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },

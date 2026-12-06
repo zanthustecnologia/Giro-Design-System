@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: center;
   align-self: stretch;
-  min-height: 120px;
+  min-height: var(--file-upload-min-height, 120px);
   padding: var(--file-upload-padding-block, var(--spacing-24)) var(--file-upload-padding-inline, var(--spacing-16));
   border-radius: var(--file-upload-radius, var(--border-radius-8));
   border: var(--file-upload-border-width, var(--border-width-1)) dashed var(--file-upload-border-default, var(--color-neutral-high-dark));
@@ -39,7 +39,7 @@
 
 .dragging {
   border-color: var(--file-upload-border-active, var(--color-brand-primary-default));
-  background-color: color-mix(in srgb, var(--file-upload-dragging-tint, var(--color-brand-primary-default)) 8%, transparent);
+  background-color: color-mix(in srgb, var(--file-upload-dragging-tint, var(--color-brand-primary-default)) calc(var(--file-upload-dragging-opacity, 0.08) * 100%), transparent);
 }
 
 .alert {
@@ -51,7 +51,7 @@
   cursor: not-allowed;
   border-color: var(--file-upload-border-disabled, var(--color-neutral-high-medium));
   background-color: var(--file-upload-background, var(--color-neutral-high-default));
-  opacity: 0.5;
+  opacity: var(--file-upload-disabled-opacity, 0.5);
 }
 
 .emptyState {
@@ -71,8 +71,8 @@
   background: var(--file-upload-icon-background, var(--color-neutral-high-medium));
   color: var(--file-upload-icon-color, var(--color-neutral-low-dark));
   svg {
-    width: 24px;
-    height: 24px;
+    width: var(--file-upload-icon-size, 24px);
+    height: var(--file-upload-icon-size, 24px);
   }
 }
 
@@ -94,8 +94,8 @@
   background: var(--file-upload-alert-icon-background, var(--color-feedback-alert-light));
 
   svg {
-    width: 24px;
-    height: 24px;
+    width: var(--file-upload-icon-size, 24px);
+    height: var(--file-upload-icon-size, 24px);
   }
 }
 
@@ -119,8 +119,8 @@
 
 .thumb {
   position: relative;
-  width: 75px;
-  height: 75px;
+  width: var(--file-upload-thumb-size, 75px);
+  height: var(--file-upload-thumb-size, 75px);
   flex-shrink: 0;
   &:hover .removeButton {
     opacity: 1;
@@ -157,8 +157,8 @@
   padding: var(--file-upload-thumb-padding, var(--spacing-8));
   box-sizing: border-box;
   svg {
-    width: 24px;
-    height: 24px;
+    width: var(--file-upload-icon-size, 24px);
+    height: var(--file-upload-icon-size, 24px);
     color: var(--file-upload-thumb-icon-color, var(--color-neutral-low-dark));
     flex-shrink: 0;
   }
@@ -185,8 +185,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: var(--file-upload-remove-size, 20px);
+  height: var(--file-upload-remove-size, 20px);
   border-radius: 50%;
   border: none;
   background-color: var(--file-upload-remove-background, var(--color-neutral-low-dark));
@@ -198,8 +198,8 @@
   transition: opacity 0.15s ease;
   @include reduced-motion;
   svg {
-    width: 12px;
-    height: 12px;
+    width: var(--file-upload-remove-icon-size, 12px);
+    height: var(--file-upload-remove-icon-size, 12px);
   }
 
   &:focus-visible {
@@ -210,7 +210,7 @@
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: var(--file-upload-disabled-opacity, 0.5);
   }
 }
 
