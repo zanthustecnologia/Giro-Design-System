@@ -118,6 +118,13 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
   - no Widgetbook, o SnackBar saía no rodapé da ferramenta, com o tema dela: o caso de uso tem o próprio `ScaffoldMessenger`.
 - **Véu dos diálogos:** `opacity.scrim` passou a 0,3 (`opacity.30`, novo na escala), o valor do React. O Dialog, o Modal e o Drawer do React leem o token (antes, 0,3 fixo no SCSS), sem mudança visual; o véu do Flutter passou de 0,48 a 0,3.
 - **Menus** (`lib/components/menu`): `MenuAnchor`, `MenuBar`, `DropdownMenu` e `PopupMenuButton` saem com a caixa, os itens e o hover do Menu do React, pelo `GiroMenuSpec`. Ficam de fora o espaço entre os itens do `MenuAnchor`, a altura e a largura do item do `PopupMenuButton` e o `DropdownButton` antigo, que não lê o tema; o README do menu explica cada caso.
+- **Lado a lado com o Storybook** (Button, TextField, Select, Checkbox, Radio, Switch, Chips, Dialog e Menu): botões batem. Corrigidos:
+  - campos: o texto começava 20 px dentro da borda (o vão do rótulo flutuante somava 4 px); agora 17, como no React. Placeholder e ajuda clareiam quando o campo está desabilitado;
+  - densidade: o `applyGiroTheme` fixa a padrão, porque o React não tem densidade. O chip tinha 29 px no desktop e na web; agora 33;
+  - switch ligado e desabilitado: `switch.background.checkedDisabled` passou a `surface.brand.subtle`, o azul claro que o React mostra;
+  - Dialog: no React, `width` é a largura do conteúdo (a caixa tem 450 px; no compacto, 362). O `GiroDialog` faz o mesmo e não usa a margem lateral do Material. Entrelinha da descrição 1,3, como no SCSS;
+  - ícones: o Giro usa os Fluent. O tema troca os padrões do Material que alcança (voltar, fechar, menu lateral, seta do submenu); as histórias passaram a `FluentIcons`; o teste de valor solto barra `Icons.` do Material.
+- **Ainda diferente do React:** a caixa do checkbox (18 px; no React, 22) e o radio (18; no React, 20), medidas fixas do Material. O switch tem 52 × 32 (no React, 54 × 34).
 
 ### 5. Uma peça para todos os campos
 
@@ -175,3 +182,4 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 
 1. Passo 7: ordem dos componentes, pelo uso nos produtos.
 2. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).
+3. Checkbox e radio do tamanho do React: exigem desenho próprio (o Material fixa a caixa em 18 px), contra a regra "Material primeiro".
