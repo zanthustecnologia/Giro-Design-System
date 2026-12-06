@@ -137,7 +137,7 @@ void main() {
     expect(data.hint, 'Vai na nota');
     expect(data.flagsCollection.isTextField, isTrue);
     expect(data.flagsCollection.isMultiline, isTrue);
-    expect(data.validationResult, SemanticsValidationResult.none);
+    expect(data.validationResult, SemanticsValidationResult.valid);
 
     await tester.pumpWidget(_app(const GiroTextArea(label: 'Observação', errorText: 'Escreva a observação')));
     data = _data(tester, find.byType(TextField));

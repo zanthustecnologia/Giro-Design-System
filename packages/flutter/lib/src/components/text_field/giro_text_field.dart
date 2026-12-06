@@ -18,6 +18,8 @@ class GiroTextField extends StatefulWidget {
     this.obscureText = false,
     this.enabled = true,
     this.suffixIcon,
+    this.validator,
+    this.onSaved,
   });
 
   final String? label;
@@ -32,6 +34,13 @@ class GiroTextField extends StatefulWidget {
   final bool enabled;
   final Widget? suffixIcon;
 
+  /// Dentro de um [Form], `validate()` chama com o texto; o que voltar é o erro abaixo do campo
+  /// (`null` é válido). O [errorText], quando vem, tem a preferência.
+  final FormFieldValidator<String>? validator;
+
+  /// Dentro de um [Form], `save()` chama com o texto.
+  final FormFieldSetter<String>? onSaved;
+
   @override
   State<GiroTextField> createState() => _GiroTextFieldState();
 }
@@ -41,14 +50,20 @@ class _GiroTextFieldState extends State<GiroTextField> {
   late FocusNode _focusNode;
   bool _hasFocus = false;
   bool _hasText = false;
+  final _formField = GlobalKey<FormFieldState<String>>();
+
+  /// O texto ao criar o campo: o `reset()` do Form volta para ele.
+  late String _initialText;
+  late String _text;
 
   @override
   void initState() {
     super.initState();
     _controller = widget.controller ?? TextEditingController();
     _focusNode = FocusNode();
-    
+
     _hasText = _controller.text.isNotEmpty;
+    _initialText = _text = _controller.text;
 
     _focusNode.addListener(_handleFocusChange);
     _controller.addListener(_handleTextChange);
@@ -90,6 +105,11 @@ class _GiroTextFieldState extends State<GiroTextField> {
     setState(() {
       _hasText = _controller.text.isNotEmpty;
     });
+    // Só o texto conta para o Form; mudar a seleção não.
+    if (_controller.text != _text) {
+      _text = _controller.text;
+      _formField.currentState?.didChange(_text);
+    }
   }
 
   void _clearText() {
@@ -101,7 +121,21 @@ class _GiroTextFieldState extends State<GiroTextField> {
   Widget build(BuildContext context) {
     final field = giroTextFieldStyle(GiroTextFieldSpec.of(context));
     final font = giroFont(context);
-    final isError = widget.errorText != null;
+    final validator = widget.validator;
+    final onSaved = widget.onSaved;
+
+    return GiroFormField<String>(
+      key: _formField,
+      enabled: widget.enabled,
+      validator: validator == null ? null : (_) => validator(_controller.text),
+      onSaved: onSaved == null ? null : (_) => onSaved(_controller.text),
+      onRestore: () => _controller.text = _initialText,
+      builder: (state) => _build(context, field, font, widget.errorText ?? state.errorText),
+    );
+  }
+
+  Widget _build(BuildContext context, GiroFieldStyle field, TextStyle font, String? errorText) {
+    final isError = errorText != null;
 
     Widget? suffix;
     if (_hasFocus && _hasText) {
@@ -118,7 +152,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
       field: field,
       label: widget.label,
       helperText: widget.helperText,
-      errorText: widget.errorText,
+      errorText: errorText,
       required: widget.required,
       enabled: widget.enabled,
       child: SizedBox(

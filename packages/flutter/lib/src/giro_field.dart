@@ -171,6 +171,39 @@ InputDecorationTheme giroInputDecorationTheme(GiroFieldStyle f, TextStyle font) 
   );
 }
 
+/// Liga um campo do Giro ao [Form] em volta, como o `TextFormField`: `validate()` roda o
+/// `validator` e mostra o erro abaixo do campo, `save()` chama o `onSaved` e `reset()` volta o
+/// campo ao valor inicial e limpa o erro. Fora de um Form, o campo funciona igual.
+///
+/// O campo guarda o próprio valor (o texto do controller, as escolhas do Select): o `validator`
+/// e o `onSaved` que ele passa leem esse valor, e ele chama `didChange` a cada mudança do
+/// usuário, para a validação automática do Form.
+class GiroFormField<T> extends FormField<T> {
+  const GiroFormField({
+    required super.builder,
+    required this.onRestore,
+    super.validator,
+    super.onSaved,
+    super.enabled,
+    super.key,
+  });
+
+  /// Volta o campo ao valor inicial (o texto, as escolhas). Roda antes de o FormField limpar o
+  /// erro, como no TextFormField: a mudança do texto não conta como do usuário.
+  final VoidCallback onRestore;
+
+  @override
+  FormFieldState<T> createState() => _GiroFormFieldState<T>();
+}
+
+class _GiroFormFieldState<T> extends FormFieldState<T> {
+  @override
+  void reset() {
+    (widget as GiroFormField<T>).onRestore();
+    super.reset();
+  }
+}
+
 /// A moldura de todo campo do Giro: rótulo, o campo e a ajuda ou o erro.
 ///
 /// Acessibilidade: o rótulo dá nome ao campo, a ajuda e o erro o descrevem, o campo se marca

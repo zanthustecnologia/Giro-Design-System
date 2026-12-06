@@ -36,6 +36,8 @@ class GiroSelect<T> extends StatefulWidget {
     this.selections = const [],
     this.onSelected,
     this.width,
+    this.validator,
+    this.onSaved,
   });
 
   final GiroSelectVariant variant;
@@ -53,6 +55,13 @@ class GiroSelect<T> extends StatefulWidget {
   final ValueChanged<List<T>>? onSelected;
   final double? width;
 
+  /// Dentro de um [Form], `validate()` chama com as escolhas; o que voltar é o erro abaixo do
+  /// campo (`null` é válido). O [errorText], quando vem, tem a preferência.
+  final FormFieldValidator<List<T>>? validator;
+
+  /// Dentro de um [Form], `save()` chama com as escolhas.
+  final FormFieldSetter<List<T>>? onSaved;
+
   @override
   State<GiroSelect<T>> createState() => _GiroSelectState<T>();
 }
@@ -60,11 +69,22 @@ class GiroSelect<T> extends StatefulWidget {
 class _GiroSelectState<T> extends State<GiroSelect<T>> {
   late List<T> _selectedValues;
   bool _isOpen = false;
+  final _formField = GlobalKey<FormFieldState<List<T>>>();
+
+  /// As escolhas ao criar o campo: o `reset()` do Form volta para elas.
+  late final List<T> _initialValues = List<T>.unmodifiable(widget.selections);
 
   @override
   void initState() {
     super.initState();
     _selectedValues = List<T>.from(widget.selections);
+  }
+
+  /// O usuário mudou a escolha: o campo, o pai e o Form ficam sabendo.
+  void _select(List<T> values) {
+    setState(() => _selectedValues = List<T>.from(values));
+    widget.onSelected?.call(List<T>.from(values));
+    _formField.currentState?.didChange(List<T>.from(values));
   }
 
   @override
@@ -198,8 +218,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
           leading: widget.variant == GiroSelectVariant.icon ? item.icon : null,
           onTap: () {
             Navigator.pop(ctx);
-            setState(() => _selectedValues = [item.value]);
-            widget.onSelected?.call([item.value]);
+            _select([item.value]);
           },
         );
       },
@@ -224,8 +243,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
             ),
             onTap: () {
               setSheetState(() => checked ? localSelected.remove(item.value) : localSelected.add(item.value));
-              setState(() => _selectedValues = List<T>.from(localSelected));
-              widget.onSelected?.call(List<T>.from(localSelected));
+              _select(localSelected);
             },
           );
         },
@@ -237,7 +255,24 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
   Widget build(BuildContext context) {
     final field = giroSelectStyle(GiroSelectSpec.of(context));
     final font = giroFont(context);
-    final isError = widget.errorText != null;
+    final validator = widget.validator;
+    final onSaved = widget.onSaved;
+
+    return GiroFormField<List<T>>(
+      key: _formField,
+      enabled: widget.enabled,
+      validator: validator == null ? null : (_) => validator(List<T>.unmodifiable(_selectedValues)),
+      onSaved: onSaved == null ? null : (_) => onSaved(List<T>.unmodifiable(_selectedValues)),
+      onRestore: () {
+        setState(() => _selectedValues = List<T>.from(_initialValues));
+        widget.onSelected?.call(List<T>.from(_initialValues));
+      },
+      builder: (state) => _build(field, font, widget.errorText ?? state.errorText),
+    );
+  }
+
+  Widget _build(GiroFieldStyle field, TextStyle font, String? errorText) {
+    final isError = errorText != null;
     final triggerLabel = _triggerLabel;
     final radius = BorderRadius.circular(field.radius);
 
@@ -245,7 +280,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
       field: field,
       label: widget.label,
       helperText: widget.helperText,
-      errorText: widget.errorText,
+      errorText: errorText,
       required: widget.required,
       enabled: widget.enabled,
       // Para o leitor de tela, um botão que abre a lista e tem a escolha atual como valor.

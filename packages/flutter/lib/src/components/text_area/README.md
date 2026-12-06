@@ -35,6 +35,8 @@ GiroTextArea(
 | `minLines` | `int?` | — | Linhas mínimas; sem elas, a altura `minHeight` |
 | `maxLines` | `int?` | — | Linhas antes de rolar; sem elas, o campo cresce com o texto |
 | `enabled` | `bool` | `true` | Com `false`, desabilitado |
+| `validator` | `FormFieldValidator<String>?` | — | Num `Form`, valida o texto; o retorno é o erro abaixo do campo |
+| `onSaved` | `FormFieldSetter<String>?` | — | Num `Form`, recebe o texto no `save()` |
 
 Altura mínima `minHeight`, entrelinha `lineHeight`, recuo `paddingBlock` e `paddingInline`.
 
@@ -42,4 +44,4 @@ Altura mínima `minHeight`, entrelinha `lineHeight`, recuo `paddingBlock` e `pad
 
 **Altura.** O campo cresce com o texto até `maxLines`.
 
-**Obrigatório.** A validação fica com o app, que passa o `errorText`, como no `GiroTextField`.
+**Formulário.** Num `Form`, o campo valida com `validator`, salva com `onSaved` e volta ao texto inicial no `reset()`, como o `GiroTextField` (veja "Em um formulário" no README dele). O `errorText` do app tem a preferência.

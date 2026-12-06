@@ -33,6 +33,52 @@ GiroTextField(
 | `obscureText` | `bool` | `false` | Oculta o texto (para senhas — ver limitações) |
 | `enabled` | `bool` | `true` | Estado habilitado/desabilitado |
 | `suffixIcon` | `Widget?` | `null` | Ícone à direita (substituído pelo X quando há texto) |
+| `validator` | `FormFieldValidator<String>?` | `null` | Num `Form`, valida o texto; o retorno é o erro abaixo do campo |
+| `onSaved` | `FormFieldSetter<String>?` | `null` | Num `Form`, recebe o texto no `save()` |
+
+## Em um formulário
+
+Dentro de um `Form`, o campo valida, salva e volta ao valor inicial como o `TextFormField`:
+
+- `validator` recebe o valor e devolve a mensagem de erro (ou `null`, quando vale). `formKey.currentState!.validate()` roda os validadores e mostra o erro abaixo de cada campo;
+- `onSaved` recebe o valor em `formKey.currentState!.save()`;
+- `formKey.currentState!.reset()` volta cada campo ao valor de quando foi criado e limpa o erro.
+
+O `autovalidateMode` do `Form` vale para os campos do Giro. O `errorText`, quando vem do app (um erro do servidor, por exemplo), tem a preferência sobre o do `validator`.
+
+```dart
+final formKey = GlobalKey<FormState>();
+
+Form(
+  key: formKey,
+  autovalidateMode: AutovalidateMode.onUserInteraction,
+  child: Column(
+    children: [
+      GiroTextField(
+        label: 'Nome',
+        required: true,
+        validator: (nome) => (nome ?? '').trim().isEmpty ? 'Preencha o nome.' : null,
+        onSaved: (nome) => cliente.nome = nome!,
+      ),
+      GiroSelect<String>(
+        label: 'Estado',
+        hintText: 'Selecione',
+        required: true,
+        items: estados,
+        validator: (escolha) => (escolha ?? []).isEmpty ? 'Escolha o estado.' : null,
+        onSaved: (escolha) => cliente.estado = escolha!.first,
+      ),
+      GiroTextArea(label: 'Observações', onSaved: (obs) => cliente.obs = obs ?? ''),
+      GiroButton.filled(
+        text: 'Salvar',
+        onPressed: () {
+          if (formKey.currentState!.validate()) formKey.currentState!.save();
+        },
+      ),
+    ],
+  ),
+)
+```
 
 ## Estados
 
@@ -64,7 +110,7 @@ Quando `suffixIcon` é fornecido e não há botão de limpar ativo:
 O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`):
 
 - o rótulo dá nome ao campo, e a ajuda ou o erro o descrevem. O leitor de tela lê tudo num nó só, sem repetir o rótulo e a ajuda visíveis;
-- `required` marca o campo como obrigatório, e `errorText` o marca como inválido;
+- `required` marca o campo como obrigatório, e o erro (`errorText` ou o do `validator`) o marca como inválido;
 - o erro é anunciado quando aparece.
 
 Com o texto a 200%, a linha do campo ainda cabe na altura do token (teste em `test/giro_field_test.dart`).

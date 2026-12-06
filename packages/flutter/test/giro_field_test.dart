@@ -37,7 +37,7 @@ void main() {
     expect(data.hint, 'Usado para o login');
     expect(data.flagsCollection.isTextField, isTrue);
     expect(data.flagsCollection.isRequired, Tristate.isTrue);
-    expect(data.validationResult, SemanticsValidationResult.none);
+    expect(data.validationResult, SemanticsValidationResult.valid);
     // O rótulo e a ajuda visíveis não viram nós à parte.
     expect(find.bySemanticsLabel('E-mail *'), findsNothing);
     expect(find.bySemanticsLabel('Usado para o login'), findsNothing);

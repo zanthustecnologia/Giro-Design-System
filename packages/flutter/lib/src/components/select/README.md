@@ -38,6 +38,8 @@ GiroSelect<String>(
 | `selections` | `List<T>` | `const []` | Valores escolhidos: iniciam o campo e acompanham o pai (outra lista troca a escolha; lista vazia limpa). |
 | `onSelected` | `ValueChanged<List<T>>?` | `null` | Chamado a cada mudança, com a lista inteira de valores. |
 | `width` | `double?` | `null` | Largura fixa. Sem ela, o campo ocupa a largura do pai. |
+| `validator` | `FormFieldValidator<List<T>>?` | `null` | Num `Form`, valida as escolhas; o retorno é o erro abaixo do campo. |
+| `onSaved` | `FormFieldSetter<List<T>>?` | `null` | Num `Form`, recebe as escolhas no `save()`. |
 
 ### GiroSelectVariant
 
@@ -67,7 +69,7 @@ GiroSelect<String>(
 O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`), com estas regras:
 
 - o leitor de tela anuncia um botão, com o rótulo como nome, a escolha atual como valor (ou o `hintText`, sem escolha) e a ajuda como descrição;
-- `required` marca o campo como obrigatório, e `errorText` o marca como inválido;
+- `required` marca o campo como obrigatório, e o erro (`errorText` ou o do `validator`) o marca como inválido;
 - o erro é anunciado quando aparece.
 
 Testes em `test/giro_field_test.dart`.
@@ -114,6 +116,8 @@ GiroSelect<String>(
 ## Notas
 
 **Vários.** A variante `checkbox` é a escolha de vários.
+
+**Formulário.** Num `Form`, o campo valida com `validator`, salva com `onSaved` e volta às escolhas iniciais no `reset()`, avisando o pai pelo `onSelected` (veja "Em um formulário" no README do `GiroTextField`). O `errorText` do app tem a preferência.
 
 **Largura.** O `width` é uma largura fixa.
 
