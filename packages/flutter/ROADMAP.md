@@ -140,11 +140,14 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 Médio.
 
 - GiroButton: `disable` vira `enabled`, a convenção do Flutter (`disabled` no React).
+  - Feito: o nome antigo saiu, sem `@Deprecated` (o pacote não tem consumidores).
 - Um teste de semântica para cada componente próprio.
+  - Feito: Button, Avatar, campos, Select, Quantity e VerificationCode no próprio teste; os outros no `test/semantics_test.dart`. Os testes acharam duas falhas: o título do `GiroDialog` não dava nome à janela (agora é cabeçalho e nomeia a rota, como no `AlertDialog`), e no `GiroFileUpload` os botões de remover se juntavam ao aviso dos arquivos num nó só (agora cada um tem o seu).
+  - Falta: a passada com TalkBack e VoiceOver num aparelho, feita à mão.
 
 **Pronto quando:** os testes passam e uma passada com TalkBack e VoiceOver anuncia nome, estado e erro de cada componente.
 
-### 7. Paridade com o React
+### 7. Paridade com o React — feito
 
 Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "só tema", depois os de construir.
 
@@ -184,6 +187,7 @@ Médio. Cada parte entra assim que o passo de que depende sair.
   - Feito: o `list-giro-tokens` e o `resolve-giro-token` devolvem também o nome no Dart, lido do `build/dart/names.json` que o gerador do Dart escreve.
   - Feito: a pasta `data/flutter`, gerada do `components.json` (`generate:flutter`, que roda no build); o `get-giro-component-metadata` diz a situação no Flutter, o widget e o link do Widgetbook. Um teste do MCP exige situação para todo componente do React.
   - Feito: a revisão de Dart (`lib/dart-audit.ts`): `review-giro-dart` e `review-giro-file` com `.dart` apontam cor e medida soltas (com o nome do token no Dart), ícones do Material, widget do Material quando há o do Giro e `MaterialApp` sem `applyGiroTheme`. As três regras novas (ícones Fluent, tema no app, componente do Giro) entraram nas diretrizes executáveis, e o Hub as mostra nas páginas e nas instruções da IA.
+  - Feito: os widgets do Material que cada componente do Giro substitui moram no `components.json` (`replaces`, só em componente `giro`); a revisão de Dart lê dali, sem lista à mão no MCP.
   - Feito: exemplos em Dart. O `get-giro-component-metadata` e o `get-giro-component-examples` trazem, depois do React, o exemplo da seção "Uso" do README do componente no pacote (o `components.json` aponta o README). Um teste do Flutter exige README com exemplo em Dart para todo componente `giro` ou `theme`; um teste do MCP passa cada exemplo pela revisão de Dart.
 - **Console de IA do Hub:** revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
   - Feito: o "Usar com IA" reconhece código Dart e o confere com a revisão do MCP.
@@ -196,7 +200,7 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 - **Lançamento:** o `flutter_giro` entra no mesmo fluxo de versão e changelog dos outros pacotes. Hoje a versão do `pubspec.yaml` e o CHANGELOG são escritos à mão, fora do changesets.
   - Feito: a versão mora no `package.json` do pacote, que o changesets muda; o `scripts/sync-flutter-version.mjs` (no `pnpm changeset:version`) a copia para o `pubspec.yaml` e data o título no CHANGELOG. O `version_test.dart` barra as duas diferentes. Uma versão do Flutter leva um patch do MCP, como as do React e dos tokens.
   - Feito: o Widgetbook ganhou `package.json`: o analyze e o teste dele rodam no `pnpm lint` e no `pnpm test`, e o build publicado no Hub é o `build-widgetbook`.
-  - Falta: a publicação no pub.dev, e a CI rodar o Flutter (`GIRO_REQUIRE_FLUTTER=1`).
+  - Falta, para depois: a publicação no pub.dev (por enquanto à mão, com `flutter pub publish`) e a CI rodar o Flutter (`GIRO_REQUIRE_FLUTTER=1`). O repositório ainda não tem configuração de CI (`.gitlab-ci.yml` ou workflow do GitHub).
 
 **Pronto quando:** uma mudança de token, de componente ou de versão no Flutter aparece no Hub, no console e no MCP sem ninguém editar nada à mão.
 
@@ -207,8 +211,3 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 6 (acessibilidade): independente
 8 (integração): cada parte logo depois do passo de que depende
 ```
-
-## Decisões pendentes
-
-1. Passo 7: ordem dos componentes, pelo uso nos produtos.
-2. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).
