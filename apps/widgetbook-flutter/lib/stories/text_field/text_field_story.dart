@@ -2,6 +2,8 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import 'form_example.dart';
+
 /// Os tipos de campo e o teclado de cada um. A senha é o `obscureText`.
 const _keyboards = <String, TextInputType>{
   'text': TextInputType.text,
@@ -114,6 +116,10 @@ WidgetbookComponent textFieldStory() {
             ],
           ),
         ),
+      ),
+      WidgetbookUseCase(
+        name: 'Em formulário',
+        builder: (context) => const FormExample(),
       ),
     ],
   );
