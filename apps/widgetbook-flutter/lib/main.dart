@@ -1,6 +1,8 @@
 import 'package:widgetbook/widgetbook.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 
+import 'docs/usage_story.dart';
+
 import 'stories/avatars/avatars_story.dart';
 import 'stories/badges/badges_story.dart';
 import 'stories/buttons/buttons_story.dart';
@@ -34,7 +36,8 @@ void main() {
 }
 
 /// Árvore do Widgetbook. "Componentes" tem os componentes do Giro, com os nomes do catálogo
-/// (`components.json`); a primeira story de cada um é o Playground, com um knob por parâmetro.
+/// (`components.json`). Cada um abre no Playground, com um knob por parâmetro; em seguida vem o Uso,
+/// com o código do README e o link para o Hub.
 List<WidgetbookNode> giroDirectories() => [
       WidgetbookCategory(
         name: 'Componentes',
@@ -66,7 +69,7 @@ List<WidgetbookNode> giroDirectories() => [
           segmentedButtonStory(),
           tooltipsStory(),
           verificationCodeStory(),
-        ],
+        ].map(withUsage).toList(),
       ),
     ];
 

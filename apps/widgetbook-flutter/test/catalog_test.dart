@@ -3,11 +3,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_flutter/generated/catalog.g.dart';
 import 'package:widgetbook_flutter/main.dart';
 
 /// O catálogo (`packages/flutter/components.json`) é a fonte: o Hub e o MCP abrem o Widgetbook pelo
 /// caminho `widgetbook` de cada componente. Este teste garante que o caminho existe e que o
-/// componente abre no Playground.
+/// componente abre no Playground, seguido do Uso.
 void main() {
   final catalog = (jsonDecode(File('../../packages/flutter/components.json').readAsStringSync())
           as Map<String, dynamic>)['components'] as Map<String, dynamic>;
@@ -31,6 +32,11 @@ void main() {
       expect(first?.name, 'Playground');
       expect(info['widgetbook'], first?.path);
       expect(useCases, contains(info['widgetbook']));
+    });
+
+    test('$name tem o Uso logo depois do Playground', () {
+      expect(components[name]?.children?.elementAtOrNull(1)?.name, 'Uso');
+      expect(giroDocs[name]?.widget, info['widget']);
     });
   }
 }

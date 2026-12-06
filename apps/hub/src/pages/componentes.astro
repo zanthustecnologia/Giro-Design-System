@@ -46,6 +46,7 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
         catalog.map((item) => (
           <li
             class="ccard"
+            id={item.name.toLowerCase()}
             data-catalog-item
             data-search={`${item.name} ${item.summary}`}
             data-react="true"
