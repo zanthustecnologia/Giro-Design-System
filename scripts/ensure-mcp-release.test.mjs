@@ -21,6 +21,8 @@ function fixture(t, changeset) {
     mkdirSync(join(root, 'packages', name), { recursive: true });
     writeFileSync(join(root, 'packages', name, 'package.json'), JSON.stringify({ name: `@giro-ds/${name}`, version: '1.0.0' }));
   }
+  mkdirSync(join(root, 'packages', 'flutter'));
+  writeFileSync(join(root, 'packages', 'flutter', 'package.json'), JSON.stringify({ name: 'flutter_giro', version: '1.0.0', private: true }));
   execFileSync('git', ['init', '-b', 'main'], { cwd: root, stdio: 'pipe' });
   execFileSync('git', ['add', '.'], { cwd: root, stdio: 'pipe' });
   execFileSync('git', ['-c', 'user.name=Release Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-m', 'Fixture'], { cwd: root, stdio: 'pipe' });
@@ -40,6 +42,12 @@ for (const source of ['react', 'tokens']) {
     assert.equal(JSON.parse(readFileSync(join(root, 'packages/mcp/package.json'), 'utf8')).version, '1.0.1');
   });
 }
+
+test('flutter_giro release adds an MCP patch', async t => {
+  const root = fixture(t, '"flutter_giro": minor');
+  assert.equal(await ensureMcpRelease(root), true);
+  assert.ok(readFileSync(join(root, '.changeset', 'auto-mcp-sync.md'), 'utf8').includes('flutter_giro@1.1.0'));
+});
 
 test('existing MCP major release is preserved', async t => {
   const root = fixture(t, '"@giro-ds/react": patch\n"@giro-ds/mcp": major');

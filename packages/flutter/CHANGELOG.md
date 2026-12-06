@@ -1,6 +1,4 @@
-﻿# Changelog
-
-All notable changes to flutter_giro, the Giro Design System for Flutter, are documented in this file.
+﻿# flutter_giro
 
 ## [0.5.0] - 2026-11-10
 

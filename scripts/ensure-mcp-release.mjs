@@ -13,7 +13,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export async function ensureMcpRelease(cwd = root) {
   const { releases } = await getReleasePlan(cwd);
   const releasing = releases.filter(release => release.type !== 'none');
-  const sources = releasing.filter(release => ['@giro-ds/react', '@giro-ds/tokens'].includes(release.name));
+  // O MCP leva os metadados do React, os tokens e a situação e os exemplos do Flutter.
+  const sources = releasing.filter(release => ['@giro-ds/react', '@giro-ds/tokens', 'flutter_giro'].includes(release.name));
   if (!sources.length || releasing.some(release => release.name === '@giro-ds/mcp')) return false;
 
   writeFileSync(join(cwd, '.changeset', 'auto-mcp-sync.md'),
