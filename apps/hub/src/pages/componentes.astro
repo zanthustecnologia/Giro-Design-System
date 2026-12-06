@@ -13,6 +13,7 @@ import '../styles/catalog.css';
  * Catálogo de componentes em cards: prévia em desenho de linha, para que serve e se
  * está disponível no React e no Flutter. Os dados ficam em data/components.ts.
  */
+const inReact = catalog.filter((item) => !item.flutterOnly).length;
 const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
 ---
 
@@ -25,8 +26,8 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
       <Breadcrumb current="Componentes" />
       <h1 class="doc-title">Componentes</h1>
       <p class="doc-text">
-        Os {catalog.length} componentes do Giro estão no React; {inFlutter} deles já estão no Flutter com o visual do
-        Giro. As props e os exemplos ficam no Storybook e no Widgetbook.
+        O Giro tem {catalog.length} componentes: {inReact} no React e {inFlutter} no Flutter com o visual do Giro. As
+        props e os exemplos ficam no Storybook e no Widgetbook.
       </p>
     </header>
 
@@ -49,7 +50,7 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
             id={item.name.toLowerCase()}
             data-catalog-item
             data-search={`${item.name} ${item.summary}`}
-            data-react="true"
+            data-react={String(!item.flutterOnly)}
             data-flutter={String(item.flutterAvailable)}
           >
             <div class="ccard__preview">
@@ -59,17 +60,25 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
               <h2 class="ccard__title">{item.name}</h2>
               <p class="ccard__text">{item.summary}</p>
               <ul class="ccard__platforms" aria-label="Disponibilidade">
-                <li class="cavail cavail--yes">
-                  React<span class="sr-only">: disponível</span>
-                </li>
-                <li class={`cavail ${item.flutterAvailable ? 'cavail--yes' : 'cavail--no'}`}>
-                  Flutter<span class="sr-only">: {item.flutterAvailable ? 'disponível' : 'ainda não'}</span>
-                </li>
+                {item.flutterOnly ? (
+                  <li class="cavail cavail--yes">Só no Flutter</li>
+                ) : (
+                  <Fragment>
+                    <li class="cavail cavail--yes">
+                      React<span class="sr-only">: disponível</span>
+                    </li>
+                    <li class={`cavail ${item.flutterAvailable ? 'cavail--yes' : 'cavail--no'}`}>
+                      Flutter<span class="sr-only">: {item.flutterAvailable ? 'disponível' : 'ainda não'}</span>
+                    </li>
+                  </Fragment>
+                )}
               </ul>
               <p class="ccard__links">
-                <a class="start-link" href={item.storybookHref}>
-                  Storybook<span class="sr-only">: {item.name}</span>
-                </a>
+                {item.storybookHref && (
+                  <a class="start-link" href={item.storybookHref}>
+                    Storybook<span class="sr-only">: {item.name}</span>
+                  </a>
+                )}
                 {item.flutterAvailable && item.widgetbookHref && (
                   <a class="start-link" href={item.widgetbookHref}>
                     Widgetbook<span class="sr-only">: {item.name}</span>
@@ -99,7 +108,9 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
     <section class="catsection" aria-labelledby="so-flutter">
       <h2 class="start-heading" id="so-flutter">Só no Flutter</h2>
       <p class="catsection__text">
-        Componentes que só existem no Flutter e que o Giro ainda vai integrar, com tema e documentação próprios. Até lá, ficam fora do catálogo:
+        Alguns componentes do Giro só existem no Flutter, porque são do celular, como o BottomSheet. Eles estão no
+        catálogo acima, marcados com <em>Só no Flutter</em>. Estes widgets também são só do Flutter, e o Giro ainda vai
+        integrá-los, com tema e documentação próprios; até lá, ficam fora do catálogo:
       </p>
       <ul class="cflutter">
         {FLUTTER_ONLY.map((widget) => <li><code>{widget}</code></li>)}

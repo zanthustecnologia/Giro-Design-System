@@ -55,6 +55,22 @@ Badge(
   child: const Icon(FluentIcons.filter_24_regular),
 )''',
   ),
+  'BottomSheet': GiroDoc(
+    widget: 'GiroBottomSheet',
+    summary: 'Folha que sobe da parte de baixo com uma lista, filtros ou um formulário curto.',
+    example: r'''
+final cancelar = await showGiroBottomSheet<bool>(
+  context: context,
+  builder: (context) => GiroBottomSheet(
+    title: 'Cancelar pedido?',
+    actions: [
+      GiroButton.outlined(text: 'Voltar', fullWidth: true, onPressed: () => Navigator.pop(context, false)),
+      GiroButton.filled(text: 'Cancelar', fullWidth: true, onPressed: () => Navigator.pop(context, true)),
+    ],
+    child: const Text('O cliente recebe um aviso por e-mail.'),
+  ),
+);''',
+  ),
   'Button': GiroDoc(
     widget: 'GiroButton',
     summary: 'Aciona uma ação, uma navegação ou uma mudança de estado.',

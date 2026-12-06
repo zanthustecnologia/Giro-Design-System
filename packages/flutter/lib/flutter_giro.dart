@@ -22,6 +22,7 @@ export 'package:flutter/material.dart'
         OutlinedButton,
         PopupMenuButton,
         SearchBar,
+        showModalBottomSheet,
         SimpleDialog,
         SnackBar,
         Stepper,
@@ -39,6 +40,7 @@ export 'src/theme/giro_brand_contrast.dart' show GiroBrandContrastIssue, giroBra
 
 // Componentes do Giro.
 export 'src/components/avatar/giro_avatar.dart';
+export 'src/components/bottom_sheet/giro_bottom_sheet.dart';
 export 'src/components/buttons/giro_button.dart';
 export 'src/components/callout/giro_callout.dart';
 export 'src/components/dialogs/giro_dialog.dart';

@@ -1,6 +1,6 @@
 # GiroSelect
 
-O Select do Giro: um campo que abre a lista de opções numa folha de baixo (`showModalBottomSheet`). Escolha única ou várias, com três aparências de item.
+O Select do Giro: um campo que abre a lista de opções numa folha de baixo (`showGiroBottomSheet`). Escolha única ou várias, com três aparências de item.
 
 ## Tokens e tema
 

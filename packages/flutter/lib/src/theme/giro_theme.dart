@@ -2,6 +2,7 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/badge/badge_theme.dart';
+import '../components/bottom_sheet/bottom_sheet_theme.dart';
 import '../components/buttons/button_theme.dart';
 import '../components/card/card_theme.dart';
 import '../components/checkbox/checkbox_theme.dart';
@@ -101,12 +102,7 @@ ThemeData applyGiroTheme(
       endDrawerButtonIconBuilder: (_) => const Icon(FluentIcons.navigation_24_regular),
     ),
     segmentedButtonTheme: giroSegmentedButtonTheme(GiroToggleButtonSpec(colors), font),
-    bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: colors.surfaceDefault,
-      surfaceTintColor: Colors.transparent,
-      modalBarrierColor: giroDialogBarrier(GiroDialogSpec(colors)),
-      dragHandleColor: colors.borderStrong,
-    ),
+    bottomSheetTheme: giroBottomSheetTheme(GiroBottomSheetSpec(colors)),
     checkboxTheme: giroCheckboxTheme(GiroCheckboxSpec(colors)),
     radioTheme: giroRadioTheme(GiroRadioSpec(colors)),
     switchTheme: giroSwitchTheme(GiroSwitchSpec(colors)),

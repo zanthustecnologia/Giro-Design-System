@@ -5,6 +5,7 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import '../../giro_field.dart';
 import '../../tokens/giro_specs.dart';
 import '../../tokens/giro_tokens.dart';
+import '../bottom_sheet/giro_bottom_sheet.dart';
 
 enum GiroSelectVariant { text, icon, checkbox }
 
@@ -117,24 +118,23 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
   void _openSheet() {
     if (!widget.enabled) return;
     setState(() => _isOpen = true);
-    showModalBottomSheet<void>(
+    showGiroBottomSheet<void>(
       context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
       builder: (ctx) => widget.variant == GiroSelectVariant.checkbox ? _buildCheckboxSheet(ctx) : _buildSingleSheet(ctx),
     ).whenComplete(() {
       if (mounted) setState(() => _isOpen = false);
     });
   }
 
-  /// A lista de opções na folha inferior.
+  /// A lista de opções na folha de baixo do Giro, sem título: fecha pela alça ou tocando fora.
   Widget _sheet(BuildContext ctx, {required int count, required IndexedWidgetBuilder item}) {
-    return SafeArea(
+    return GiroBottomSheet(
+      scrollable: false,
       child: Padding(
-        padding: EdgeInsets.only(
+        padding: const EdgeInsets.only(
           left: GiroSelectSpec.contentPadding,
           right: GiroSelectSpec.contentPadding,
-          bottom: GiroSelectSpec.contentPadding + MediaQuery.viewInsetsOf(ctx).bottom,
+          bottom: GiroSelectSpec.contentPadding,
         ),
         child: ListView.separated(
           shrinkWrap: true,

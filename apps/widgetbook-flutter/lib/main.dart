@@ -6,6 +6,7 @@ import 'docs/usage_story.dart';
 
 import 'stories/avatars/avatars_story.dart';
 import 'stories/badges/badges_story.dart';
+import 'stories/bottom_sheet/bottom_sheet_story.dart';
 import 'stories/buttons/buttons_story.dart';
 import 'stories/callout/callout_story.dart';
 import 'stories/cards/cards_story.dart';
@@ -45,6 +46,7 @@ List<WidgetbookNode> giroDirectories() => [
         children: [
           avatarsStory(),
           badgesStory(),
+          bottomSheetStory(),
           buttonsStory(),
           calloutStory(),
           cardsStory(),

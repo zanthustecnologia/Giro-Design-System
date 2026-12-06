@@ -13,6 +13,14 @@
       "widgetbook": "componentes/badge/playground",
       "readme": "lib/src/components/badge/README.md"
     },
+    "BottomSheet": {
+      "status": "giro",
+      "widget": "GiroBottomSheet",
+      "flutterOnly": true,
+      "replaces": ["showModalBottomSheet"],
+      "widgetbook": "componentes/bottomsheet/playground",
+      "readme": "lib/src/components/bottom_sheet/README.md"
+    },
     "Button": {
       "status": "giro",
       "widget": "GiroButton",
@@ -192,7 +200,6 @@
   "flutterOnly": [
     "AppBar",
     "Autocomplete",
-    "BottomSheet",
     "Divider",
     "NavigationBar",
     "NavigationDrawer",

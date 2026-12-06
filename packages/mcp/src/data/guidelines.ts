@@ -169,7 +169,7 @@ export const GUIDELINES: Guideline[] = [
   {
     id: 'flutter-giro-widget',
     title: 'Componente do Giro no Flutter',
-    rule: 'Importe só o flutter_giro, que reexporta o Material sem os widgets que o Giro substitui ou não usa. Quando o Giro tem o componente (GiroButton, inclusive só com ícone, GiroTextField, GiroSelect, GiroDialog), use-o.',
+    rule: 'Importe só o flutter_giro, que reexporta o Material sem os widgets que o Giro substitui ou não usa. Quando o Giro tem o componente (GiroButton, inclusive só com ícone, GiroTextField, GiroSelect, GiroDialog, a folha de baixo com showGiroBottomSheet), use-o.',
     why: 'O componente do Giro traz as regras do React que o tema não alcança: tamanhos, rótulo, ajuda, erro e acessibilidade.',
     page: { path: '/componentes', title: 'Catálogo de componentes' },
     avoid: "ElevatedButton(onPressed: salvar, child: const Text('Salvar'))",

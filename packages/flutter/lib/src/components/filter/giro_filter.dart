@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../giro_font.dart';
 import '../../tokens/giro_specs.dart';
 import '../badge/badge_theme.dart';
+import '../bottom_sheet/giro_bottom_sheet.dart';
 import '../buttons/button_theme.dart';
 import '../buttons/giro_button.dart';
 import '../checkbox/checkbox_theme.dart';
@@ -285,19 +286,9 @@ class _CombinedFilterState extends State<_CombinedFilter> {
   }
 }
 
-/// Abre o bottom sheet do filtro: acompanha o conteúdo até a fração da janela do token.
-Future<void> _showFilterSheet(BuildContext context, WidgetBuilder builder) {
-  final s = GiroFilterSpec.of(context);
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    backgroundColor: s.background,
-    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * GiroFilterSpec.sheetMaxHeight),
-    builder: builder,
-  );
-}
+/// Abre o bottom sheet do filtro, a folha de baixo do Giro.
+Future<void> _showFilterSheet(BuildContext context, WidgetBuilder builder) =>
+    showGiroBottomSheet<void>(context: context, builder: builder);
 
 /// O botão do filtro: ícone, texto, badge e o ícone do fim, no estilo do GiroButton.
 class _FilterButton extends StatelessWidget {
@@ -367,7 +358,7 @@ class _Sheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final drawer = GiroDrawerSpec.of(context);
+    final sheet = GiroBottomSheetSpec.of(context);
     return Padding(
       // O teclado da busca não cobre a lista nem o rodapé.
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -378,7 +369,7 @@ class _Sheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: GiroFilterSpec.padding),
             child: Row(
-              spacing: GiroDrawerSpec.headerGap,
+              spacing: GiroBottomSheetSpec.headerGap,
               children: [
                 Expanded(
                   child: Semantics(
@@ -386,9 +377,9 @@ class _Sheet extends StatelessWidget {
                     child: Text(
                       title,
                       style: giroFont(context).copyWith(
-                        fontSize: GiroDrawerSpec.titleFontSize,
-                        fontWeight: GiroDrawerSpec.titleFontWeight,
-                        color: drawer.titleColor,
+                        fontSize: GiroBottomSheetSpec.titleFontSize,
+                        fontWeight: GiroBottomSheetSpec.titleFontWeight,
+                        color: sheet.titleColor,
                       ),
                     ),
                   ),

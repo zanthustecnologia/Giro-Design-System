@@ -24,6 +24,17 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/badge/README.md",
     "example": "// Contador sobre o ícone\nBadge(\n  label: const Text('5'),\n  child: const Icon(FluentIcons.alert_24_regular),\n)\n\n// Ponto, sem número\nconst Badge(child: Icon(FluentIcons.mail_24_regular))\n\n// Na cor da marca\nBadge(\n  label: const Text('2'),\n  backgroundColor: GiroBadgeSpec.of(context).backgroundBrand,\n  textColor: GiroBadgeSpec.of(context).colorBrand,\n  child: const Icon(FluentIcons.filter_24_regular),\n)"
   },
+  "BottomSheet": {
+    "status": "giro",
+    "widget": "GiroBottomSheet",
+    "flutterOnly": true,
+    "replaces": [
+      "showModalBottomSheet"
+    ],
+    "widgetbook": "componentes/bottomsheet/playground",
+    "readme": "lib/src/components/bottom_sheet/README.md",
+    "example": "final cancelar = await showGiroBottomSheet<bool>(\n  context: context,\n  builder: (context) => GiroBottomSheet(\n    title: 'Cancelar pedido?',\n    actions: [\n      GiroButton.outlined(text: 'Voltar', fullWidth: true, onPressed: () => Navigator.pop(context, false)),\n      GiroButton.filled(text: 'Cancelar', fullWidth: true, onPressed: () => Navigator.pop(context, true)),\n    ],\n    child: const Text('O cliente recebe um aviso por e-mail.'),\n  ),\n);"
+  },
   "Button": {
     "status": "giro",
     "widget": "GiroButton",
@@ -259,7 +270,6 @@ export const FLUTTER_HIDDEN: string[] = [
 export const FLUTTER_ONLY: string[] = [
   "AppBar",
   "Autocomplete",
-  "BottomSheet",
   "Divider",
   "NavigationBar",
   "NavigationDrawer",

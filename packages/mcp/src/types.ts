@@ -26,6 +26,8 @@ export interface FlutterComponent {
   status: FlutterStatus;
   /** Widget a usar hoje. */
   widget?: string;
+  /** Componente do Giro que só existe no Flutter (sem React nem Storybook). */
+  flutterOnly?: boolean;
   /** Widgets do Material que o componente substitui (em `giro` e `theme`): o flutter_giro não os exporta e a revisão de Dart aponta o uso deles. */
   replaces?: string[];
   /** Caminho do caso de uso no Widgetbook. */

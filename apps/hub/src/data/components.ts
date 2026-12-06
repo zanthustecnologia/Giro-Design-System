@@ -2,7 +2,8 @@
  * Catálogo de componentes (fonte única da página /componentes e do llms.txt).
  *
  * O nome é o oficial: igual no Figma e no React. No Flutter, o componente do Giro leva o
- * prefixo `Giro` (`GiroButton`).
+ * prefixo `Giro` (`GiroButton`). Um componente só do Flutter (`flutterOnly` no components.json) não
+ * tem Storybook.
  *
  * A situação no Flutter vem de `packages/flutter/components.json`, ao lado do código (um teste do
  * pacote confere o arquivo). `giro` (componente próprio) e `theme` (Material com o tema do Giro)
@@ -17,20 +18,23 @@ export interface CatalogEntry {
   name: string;
   /** Uma frase sobre para que serve, para o card. */
   summary: string;
-  /** Título da story no Storybook, sem `Components/`. */
-  storybook: string;
+  /** Título da story no Storybook, sem `Components/`. Não há no componente só do Flutter. */
+  storybook?: string;
   flutter: {
     status: FlutterStatus;
     /** Widget que o produto usa hoje. */
     widget?: string;
     /** Caminho do caso de uso no Widgetbook. */
     widgetbook?: string;
+    /** Componente do Giro que só existe no Flutter. */
+    flutterOnly?: boolean;
   };
 }
 
 const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'Avatar', summary: 'Representa uma pessoa ou entidade com foto, ícone ou iniciais.', storybook: 'Avatar' },
   { name: 'Badge', summary: 'Indicador sobre outro elemento para notificações, contagens ou estados.', storybook: 'Badge' },
+  { name: 'BottomSheet', summary: 'Folha que sobe da parte de baixo com uma lista, filtros ou um formulário curto.' },
   { name: 'Button', summary: 'Aciona uma ação, uma navegação ou uma mudança de estado.', storybook: 'Button' },
   { name: 'Calendar', summary: 'Mostra os dias do mês para escolher uma data ou um intervalo.', storybook: 'Calendar' },
   { name: 'Callout', summary: 'Bloco em destaque para dicas, avisos e informações importantes.', storybook: 'Callout' },
@@ -73,7 +77,15 @@ if (missing.length || extra.length) {
   );
 }
 
+// Só o componente só do Flutter fica sem Storybook.
+const storybookMismatch = ENTRIES.filter((entry) => !entry.storybook !== Boolean(flutter[entry.name].flutterOnly));
+if (storybookMismatch.length) {
+  throw new Error(
+    `Storybook e flutterOnly não batem em: ${storybookMismatch.map((entry) => entry.name).join(', ')}. Só o componente só do Flutter fica sem storybook.`,
+  );
+}
+
 export const CATALOG: CatalogEntry[] = ENTRIES.map((entry) => ({ ...entry, flutter: flutter[entry.name] }));
 
-/** Widgets do Material que só existem no Flutter e ainda não têm versão do Giro. */
+/** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = flutterData.flutterOnly;
