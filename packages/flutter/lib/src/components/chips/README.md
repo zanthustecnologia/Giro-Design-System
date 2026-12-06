@@ -36,6 +36,32 @@ Chip(
 )
 ```
 
+## Selecionável
+
+Para escolher uma opção entre poucas, use o `ChoiceChip`; para ligar e desligar um filtro, o `FilterChip`. Escolhido, o chip tem o fundo `backgroundBrand` e o sinal de marcado.
+
+```dart
+Wrap(
+  spacing: GiroTokens.spaceGapSm,
+  children: [
+    for (final periodo in ['Hoje', 'Semana', 'Mês'])
+      ChoiceChip(
+        label: Text(periodo),
+        selected: escolhido == periodo,
+        onSelected: (_) => setState(() => escolhido = periodo),
+      ),
+  ],
+)
+
+FilterChip(
+  label: const Text('Só com estoque'),
+  selected: comEstoque,
+  onSelected: (value) => setState(() => comEstoque = value),
+)
+```
+
+Com `onSelected: null`, o chip fica desabilitado. O leitor de tela anuncia o chip como botão, selecionado ou não.
+
 ## Ícone de remover
 
 O tema não alcança o ícone de remover: o Material mostra o `Icons.cancel` em todo chip com `onDeleted`. Passe o ícone do Giro no chip:
