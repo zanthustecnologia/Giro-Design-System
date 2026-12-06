@@ -3,6 +3,10 @@
     "padding":     { "value": "{space.container.sm}",   "type": "dimension" },
     "radius":      { "value": "{radius.sm}",            "type": "borderRadius" },
     "borderWidth": { "value": "{border.width.default}", "type": "borderWidth" },
+    "background": {
+      "default": { "value": "{color.surface.default}", "type": "color" },
+      "filled":  { "value": "{color.surface.sunken}",  "type": "color" }
+    },
     "border": {
       "default": { "value": "{color.border.default}", "type": "color" },
       "hover":   { "value": "{color.border.brand}",   "type": "color" }

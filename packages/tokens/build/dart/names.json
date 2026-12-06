@@ -333,6 +333,8 @@
   "card.padding": "GiroCardSpec.padding",
   "card.radius": "GiroCardSpec.radius",
   "card.borderWidth": "GiroCardSpec.borderWidth",
+  "card.background.default": "GiroCardSpec.of(context).backgroundDefault",
+  "card.background.filled": "GiroCardSpec.of(context).backgroundFilled",
   "card.border.default": "GiroCardSpec.of(context).borderDefault",
   "card.border.hover": "GiroCardSpec.of(context).borderHover",
   "checkbox.gap": "GiroCheckboxSpec.gap",

@@ -343,6 +343,8 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--card-padding': GiroCardSpec.padding,
       '--card-radius': GiroCardSpec.radius,
       '--card-border-width': GiroCardSpec.borderWidth,
+      '--card-background-default': GiroCardSpec(colors).backgroundDefault,
+      '--card-background-filled': GiroCardSpec(colors).backgroundFilled,
       '--card-border-default': GiroCardSpec(colors).borderDefault,
       '--card-border-hover': GiroCardSpec(colors).borderHover,
       '--checkbox-gap': GiroCheckboxSpec.gap,

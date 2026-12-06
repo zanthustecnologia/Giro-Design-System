@@ -461,6 +461,12 @@ class GiroCardSpec {
 
   final GiroColorScheme colors;
 
+  /// `--card-background-default`
+  Color get backgroundDefault => colors.surfaceDefault;
+
+  /// `--card-background-filled`
+  Color get backgroundFilled => colors.surfaceSunken;
+
   /// `--card-border-default`
   Color get borderDefault => colors.borderDefault;
 

@@ -141,6 +141,8 @@
   --card-padding: var(--space-container-sm);
   --card-radius: var(--radius-sm);
   --card-border-width: var(--border-width-default);
+  --card-background-default: var(--color-surface-default);
+  --card-background-filled: var(--color-surface-sunken);
   --card-border-default: var(--color-border-default);
   --card-border-hover: var(--color-border-brand);
   --checkbox-gap: var(--space-gap-xs);
