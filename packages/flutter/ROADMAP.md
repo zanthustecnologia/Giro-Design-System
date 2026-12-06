@@ -168,7 +168,7 @@ Médio. Cada parte entra assim que o passo de que depende sair.
   - Feito: exemplos em Dart. O `get-giro-component-metadata` e o `get-giro-component-examples` trazem, depois do React, o exemplo da seção "Uso" do README do componente no pacote (o `components.json` aponta o README). Um teste do Flutter exige README com exemplo em Dart para todo componente `giro` ou `theme`; um teste do MCP passa cada exemplo pela revisão de Dart.
 - **Console de IA do Hub:** revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
   - Feito: o "Usar com IA" reconhece código Dart e o confere com a revisão do MCP.
-  - Feito: oito perguntas de Flutter no `apps/hub/scripts/ai-eval` (uma por situação, uma tarefa em Flutter, um token): 8 de 9 passam. A que falha, "tela de login em Flutter", erra como a mesma tarefa no React: falta o Button.
+  - Feito: oito perguntas de Flutter no `apps/hub/scripts/ai-eval` (uma por situação, uma tarefa em Flutter, um token): as 9 passam. A "tela de login" (no React e no Flutter) não trazia o Button: agora a diretriz Formulários, confirmada pelo TextField, traz o Button junto.
 - **Hub — feito** (depois do 3): o texto para fixar o Giro na IA leva a versão do Flutter; o Widgetbook ganha claro, escuro e marca.
   - Feito: o Widgetbook troca entre claro, escuro e uma marca de exemplo (`apps/widgetbook-flutter/lib/main.dart`).
   - Feito: o texto fixo, o `instrucoes.md` e o "Usar com IA" levam a versão do `flutter_giro` (lida do `pubspec.yaml`), e as regras de código para a IA dizem como usar o Flutter (tema, componentes, tokens, ícones).

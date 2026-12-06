@@ -200,18 +200,38 @@ export function readIntent(task: string, entries: AiIndexEntry[], limits = { com
   const scored = score(task, entries);
   const points = new Map(scored.map((item) => [item.entry, item.score]));
   const component = (name: string) => entries.find((entry) => entry.kind === 'component' && entry.title === name);
-  for (const page of scored.filter((item) => item.entry.kind === 'page' && item.score >= NAMED)) {
-    for (const name of (page.entry.related ?? []).slice(0, RELATED_PER_PAGE)) {
-      const entry = component(name);
-      if (entry && page.score / 2 > (points.get(entry) ?? 0)) points.set(entry, page.score / 2);
+  /**
+   * Os que vêm de uma diretriz confirmada, a que traz também um componente que a tarefa pede por
+   * conta própria (chamado pelo nome e com pelo menos metade dos pontos do melhor): fazem parte
+   * do padrão dela. "Login com e-mail e senha" acha o TextField, e Formulários, que o traz, traz
+   * também o Button. "Contador de notificações no sino" acha o Badge; o Toast, de passagem pela
+   * palavra "notificações", não confirma Mensagens e notificações.
+   */
+  const pulled = new Set<AiIndexEntry>();
+  const top = scored.find((item) => item.entry.kind === 'component')?.score ?? 0;
+  const asked = (entry: AiIndexEntry) => (points.get(entry) ?? 0) >= Math.max(NAMED, top / 2);
+  const namedPages = scored
+    .filter((item) => item.entry.kind === 'page' && item.score >= NAMED)
+    .map((page) => {
+      const related = (page.entry.related ?? [])
+        .slice(0, RELATED_PER_PAGE)
+        .map(component)
+        .filter((entry): entry is AiIndexEntry => Boolean(entry));
+      return { page, related, confirmed: related.some(asked) };
+    });
+  for (const { page, related, confirmed } of namedPages) {
+    for (const entry of related) {
+      if (confirmed) pulled.add(entry);
+      if (page.score / 2 > (points.get(entry) ?? 0)) points.set(entry, page.score / 2);
     }
   }
   const ranked = [...points].map(([entry, value]) => ({ entry, score: value })).sort((a, b) => b.score - a.score);
-  // Fica o que pontua pelo menos metade do melhor achado do mesmo tipo.
+  // Fica o que pontua pelo menos metade do melhor achado do mesmo tipo, e o que uma diretriz
+  // confirmada trouxe.
   const pick = (kind: AiIndexEntry['kind'], limit: number) => {
     const ofKind = ranked.filter((item) => item.entry.kind === kind);
     const floor = Math.max((ofKind[0]?.score ?? 0) / 2, MIN_SCORE);
-    return ofKind.filter((item) => item.score >= floor).slice(0, limit);
+    return ofKind.filter((item) => item.score >= floor || (pulled.has(item.entry) && item.score >= MIN_SCORE)).slice(0, limit);
   };
   const components = pick('component', limits.components);
   const pages = pick('page', limits.pages).map((item) => item.entry);

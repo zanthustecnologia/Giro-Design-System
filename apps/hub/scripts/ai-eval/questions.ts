@@ -39,9 +39,9 @@ export interface Question {
 export const QUESTIONS: Question[] = [
   /* ---------- Criar: a pessoa descreve o que vai fazer ---------- */
   { q: 'Tela de login com e-mail e senha', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
-  { q: 'Cadastro de cliente com nome, CPF e telefone', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'], pages: ['Formulários'] }, ok: { components: ['Button'] } },
+  { q: 'Cadastro de cliente com nome, CPF e telefone', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
   // "Lançamento" também é palavra de quem pergunta o que mudou: aqui é o assunto da tarefa.
-  { q: 'Formulário de lançamento de notas fiscais', who: 'produto', kind: 'criar', expect: { components: ['TextField'], pages: ['Formulários'] }, ok: { components: ['Button'] } },
+  { q: 'Formulário de lançamento de notas fiscais', who: 'produto', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
   {
     q: 'Listagem de pedidos com filtro por status e busca',
     who: 'desenvolvimento',
