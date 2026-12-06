@@ -14,7 +14,8 @@ Model Context Protocol (MCP) server for Giro Design System — enables AI tools 
 | `find-giro-component` | Semantic search for components by description in PT-BR or EN |
 | `review-giro-usage` | Analyzes a JSX/TSX snippet for imports that `@giro-ds/react` does not export, invalid props, missing required props, outdated patterns and the guidelines checked in code (button text, field labels, icon-only button names) |
 | `review-giro-css` | Audits CSS/SCSS or inline `style={{}}` for hardcoded values, legacy tokens and core tokens, suggesting the semantic token for the role |
-| `review-giro-file` | Reviews a whole file (props, deprecated APIs and CSS) and returns a corrected version |
+| `review-giro-dart` | Audits a Dart (Flutter) snippet: hardcoded colors and lengths (with the Dart token name to use), Material icons, Material widgets where Giro has its own, and a `MaterialApp` without `applyGiroTheme` |
+| `review-giro-file` | Reviews a whole file (props, deprecated APIs and CSS; for `.dart`, the Dart rules) and returns a corrected version for React |
 | `resolve-giro-token` | Returns the most suitable tokens for a design intent (e.g. `"error color"`, `"large spacing"`) |
 | `generate-giro-component` | Generates a ready-to-use JSX/TSX snippet from a description in PT-BR or EN |
 | `get-giro-system-prompt` | Returns a system prompt that makes any AI aware of Giro DS |

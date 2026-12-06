@@ -37,11 +37,14 @@ packages/mcp/
       formatter.ts        ← Serialização markdown compartilhada entre tools
       css-audit.ts        ← Auditoria de CSS (valores fixos, tokens legados e core),
                             usada por review-giro-css e review-giro-file
+      dart-audit.ts       ← Auditoria de Dart (Flutter): tokens, ícones, widgets do Giro
+                            e tema, usada por review-giro-dart, review-giro-file e o Hub
     tools/
       components.ts       ← Handlers: list-giro-components, get-giro-component-metadata,
                             get-giro-component-examples, find-giro-component
       tokens.ts           ← Handlers: list-giro-tokens, resolve-giro-token
-      review.ts           ← Handlers: review-giro-usage, review-giro-css, review-giro-file
+      review.ts           ← Handlers: review-giro-usage, review-giro-css, review-giro-dart,
+                            review-giro-file
       generation.ts       ← Handler: generate-giro-component
       system.ts           ← Handlers: giro-migration-guide, get-giro-changelog,
                             get-giro-system-prompt
@@ -112,6 +115,7 @@ dist/index.js (executável publicado no npm)
 | `resolve-giro-token` | `tools/tokens.ts` | Encontra o token ideal para uma intenção |
 | `review-giro-usage` | `tools/review.ts` | Diagnostica props erradas em JSX/TSX |
 | `review-giro-css` | `tools/review.ts` | Audita valores hardcoded no CSS |
+| `review-giro-dart` | `tools/review.ts` | Audita Dart (Flutter): tokens, ícones, widgets do Giro e tema |
 | `generate-giro-component` | `tools/generation.ts` | Gera snippets JSX a partir de descrição |
 | `giro-migration-guide` | `tools/system.ts` | Guia v2→v3→v4 |
 | `get-giro-changelog` | `tools/system.ts` | Lista props depreciadas |

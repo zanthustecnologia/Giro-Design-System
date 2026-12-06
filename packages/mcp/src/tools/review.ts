@@ -4,6 +4,7 @@ import { resolve, extname, basename } from 'path';
 import type { ToolResult } from '../types.js';
 import { COMPONENTS, COMPONENT_NAMES } from '../data/react/components.js';
 import { auditCssFindings } from '../lib/css-audit.js';
+import { auditDart, type DartFinding } from '../lib/dart-audit.js';
 import { auditUsage, type UsageFinding } from '../lib/usage-audit.js';
 import { auditGuidelines, type GuidelineFinding } from '../lib/guideline-audit.js';
 import { guideline, HUB_SITE } from '../data/guidelines.js';
@@ -120,6 +121,33 @@ export async function handleReviewUsage({
   };
 }
 
+// ── review-giro-dart ─────────────────────────────────────────────────────────
+
+export const reviewDartSchema = {
+  code: z.string().describe('Dart (Flutter) code snippet that uses flutter_giro'),
+};
+
+const isTokenFinding = (finding: DartFinding): finding is DartFinding & { guideline: 'token-color' | 'token-length' } =>
+  finding.guideline === 'token-color' || finding.guideline === 'token-length';
+
+/** A Dart finding, with the page of the rule when it is not a token one. */
+function dartIssue(finding: DartFinding): string {
+  if (isTokenFinding(finding)) return finding.text;
+  return `${finding.text} ${HUB_SITE}${guideline(finding.guideline).page.path}`;
+}
+
+/** The Dart review as markdown (review-giro-dart, and review-giro-file on a .dart file). */
+function dartReport(title: string, findings: DartFinding[]): string {
+  const tokens = findings.filter(isTokenFinding);
+  const voice = reviewed(reviewCounts([], tokens, findings.length - tokens.length));
+  if (findings.length === 0) return `# ${title}\n\n${voice}\n\n✅ Nenhum problema encontrado.`;
+  return `# ${title}\n\n${voice}\n\n${findings.map(dartIssue).join('\n')}\n\nNo Flutter, cores de \`GiroColorScheme.of(context)\` e medidas de \`GiroTokens\`: seguem o tema escuro e a marca do produto.`;
+}
+
+export async function handleReviewDart({ code }: { code: string }): Promise<ToolResult> {
+  return { content: [{ type: 'text', text: dartReport('Giro DS — Review Dart', auditDart(code)) }] };
+}
+
 export async function handleReviewCss({ code }: { code: string }): Promise<ToolResult> {
   const findings = auditCssFindings(code);
   const issues = findings.map((finding) => finding.text);
@@ -151,7 +179,7 @@ export const reviewFileSchema = {
   filePath: z
     .string()
     .describe(
-      'Absolute or relative path to a .tsx, .jsx, .ts, .js, .css or .scss file to review and auto-fix',
+      'Absolute or relative path to a .tsx, .jsx, .ts, .js, .css, .scss or .dart file to review (auto-fix only for React)',
     ),
 };
 
@@ -207,7 +235,7 @@ export async function handleReviewFile({
     };
   }
 
-  const allowed = ['.tsx', '.jsx', '.ts', '.js', '.css', '.scss'];
+  const allowed = ['.tsx', '.jsx', '.ts', '.js', '.css', '.scss', '.dart'];
   if (!allowed.includes(extname(absPath))) {
     return {
       content: [{ type: 'text', text: `Extensão não suportada. Arquivos aceitos: ${allowed.join(', ')}` }],
@@ -216,6 +244,11 @@ export async function handleReviewFile({
 
   const originalCode = readFileSync(absPath, 'utf-8');
   const fileName = basename(absPath);
+
+  // Flutter: the Dart review, without auto-fix.
+  if (extname(absPath) === '.dart') {
+    return { content: [{ type: 'text', text: dartReport(`Giro DS — Review: ${fileName}`, auditDart(originalCode)) }] };
+  }
 
   // 1. Auto-fix deprecated props
   const { fixed: fixedCode, appliedFixes } = applyAutoFixes(originalCode, DEPRECATED_PROPS);

@@ -1,15 +1,18 @@
 /**
  * Confere o código que a IA gerou, quando a pessoa cola no painel Giro para IA. Usa as mesmas
- * conferências do Giro MCP (review-giro-usage e review-giro-css), que rodam no navegador:
- * componentes e props do @giro-ds/react, props obsoletas, valores fixos no lugar de tokens e
- * as diretrizes executáveis (packages/mcp/src/data/guidelines.ts), como o texto dos botões.
+ * conferências do Giro MCP (review-giro-usage, review-giro-css e, no Flutter, review-giro-dart),
+ * que rodam no navegador: componentes e props do @giro-ds/react, props obsoletas, valores fixos
+ * no lugar de tokens e as diretrizes executáveis (packages/mcp/src/data/guidelines.ts), como o
+ * texto dos botões, os ícones Fluent e o tema do Giro no Flutter.
  *
  * O painel carrega este módulo só quando a tarefa parece código (`looksLikeCode`, em
  * lib/ai-intent.ts): ele traz as props de todos os componentes e todos os tokens.
  */
 import { guideline } from '../../../../packages/mcp/src/data/guidelines';
 import { reviewCounts, type ReviewCounts } from '../../../../packages/mcp/src/data/voice';
+import { FLUTTER_COMPONENTS } from '../../../../packages/mcp/src/data/flutter/components';
 import { auditCssFindings } from '../../../../packages/mcp/src/lib/css-audit';
+import { auditDart, looksLikeDart, type DartFinding } from '../../../../packages/mcp/src/lib/dart-audit';
 import { auditGuidelines, type GuidelineFinding } from '../../../../packages/mcp/src/lib/guideline-audit';
 import { auditUsage, type UsageFinding } from '../../../../packages/mcp/src/lib/usage-audit';
 
@@ -44,8 +47,29 @@ const guidelineLine = (finding: GuidelineFinding) => {
   return `${finding.where}: ${rule.title}. ${rule.rule}${swap}`;
 };
 
+/** Dart (Flutter): as regras do review-giro-dart do Giro MCP. */
+function reviewDart(code: string): CodeReview {
+  const findings = auditDart(code);
+  const isToken = (finding: DartFinding): finding is DartFinding & { guideline: 'token-color' | 'token-length' } =>
+    finding.guideline === 'token-color' || finding.guideline === 'token-length';
+  const tokens = findings.filter(isToken);
+  const giro = Object.values(FLUTTER_COMPONENTS).flatMap((entry) => (entry.status === 'giro' && entry.widget ? [entry.widget] : []));
+  return {
+    components: giro.filter((widget) => new RegExp(`\\b${widget}\\b`).test(code)),
+    // Sem o ícone na frente; nas diretrizes, a regra junto, como nas do React.
+    lines: findings.map((finding) => {
+      const text = finding.text.replace(/^\S+\s+/, '');
+      if (isToken(finding)) return text;
+      const rule = guideline(finding.guideline);
+      return `${text} ${rule.title}: ${rule.rule}`;
+    }),
+    counts: reviewCounts([], tokens, findings.length - tokens.length),
+  };
+}
+
 /** Os imports são conferidos com tudo o que o @giro-ds/react exporta (gerado pelo Giro MCP). */
 export function reviewCode(code: string): CodeReview {
+  if (looksLikeDart(code)) return reviewDart(code);
   const usage = auditUsage(code);
   const css = auditCssFindings(code);
   const guidelines = auditGuidelines(code);

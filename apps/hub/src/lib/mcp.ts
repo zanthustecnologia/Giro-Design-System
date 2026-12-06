@@ -61,7 +61,8 @@ const GROUPS: { title: string; tools: Record<string, string> }[] = [
     tools: {
       'review-giro-usage': 'Confere um trecho JSX/TSX: props inválidas, obrigatórias ausentes e padrões antigos.',
       'review-giro-css': 'Aponta valores fixos e tokens antigos no CSS e sugere o token do papel.',
-      'review-giro-file': 'Revisa um arquivo inteiro e devolve a versão corrigida.',
+      'review-giro-dart': 'Confere um trecho Dart (Flutter): cor e medida soltas, ícones do Material, widget do Material quando há o do Giro e o tema no MaterialApp.',
+      'review-giro-file': 'Revisa um arquivo inteiro, React ou Dart, e devolve a versão corrigida (no React).',
     },
   },
   {

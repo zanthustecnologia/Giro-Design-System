@@ -23,9 +23,11 @@ import {
 import {
   reviewUsageSchema,
   reviewCssSchema,
+  reviewDartSchema,
   reviewFileSchema,
   handleReviewUsage,
   handleReviewCss,
+  handleReviewDart,
   handleReviewFile,
 } from './tools/review.js';
 import {
@@ -107,8 +109,15 @@ server.tool(
 );
 
 server.tool(
+  'review-giro-dart',
+  'Audits a Dart (Flutter) snippet that uses flutter_giro: hardcoded colors and lengths that should be Giro tokens (with the Dart name to use), Material icons instead of Fluent, Material widgets where Giro has its own (GiroButton, GiroTextField, GiroSelect, GiroDialog) and a MaterialApp without applyGiroTheme.',
+  reviewDartSchema,
+  handleReviewDart,
+);
+
+server.tool(
   'review-giro-file',
-  'Reads a .tsx/.jsx/.ts/.js/.css/.scss file, detects all Giro DS issues (invalid props, missing required props, hardcoded CSS values, deprecated patterns) and returns a corrected version of the file with safe auto-fixes applied.',
+  'Reads a .tsx/.jsx/.ts/.js/.css/.scss/.dart file, detects all Giro DS issues (invalid props, missing required props, hardcoded CSS values, deprecated patterns; for .dart, the review-giro-dart rules) and, for React, returns a corrected version of the file with safe auto-fixes applied.',
   reviewFileSchema,
   handleReviewFile,
 );

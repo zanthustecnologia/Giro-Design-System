@@ -20,7 +20,7 @@
     "generate": "tsx scripts/generate.ts",
     "generate:tokens": "tsx scripts/generate-tokens.ts",
     "generate:flutter": "tsx scripts/generate-flutter.ts",
-    "test": "tsx scripts/generate.ts && tsx scripts/generate-flutter.ts && tsx --test scripts/collect-props.test.ts scripts/flutter-data.test.ts",
+    "test": "tsx scripts/generate.ts && tsx scripts/generate-flutter.ts && tsx --test scripts/collect-props.test.ts scripts/flutter-data.test.ts scripts/dart-audit.test.ts",
     "build": "node scripts/build.mjs",
     "dev": "tsc -p tsconfig.json --watch",
     "start": "node dist/index.js",

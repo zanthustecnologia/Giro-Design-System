@@ -24,7 +24,10 @@ export type GuidelineId =
   | 'token-semantic'
   | 'api-exists'
   | 'api-required'
-  | 'api-deprecated';
+  | 'api-deprecated'
+  | 'flutter-theme'
+  | 'flutter-giro-widget'
+  | 'icons-fluent';
 
 export interface Guideline {
   id: GuidelineId;
@@ -39,6 +42,8 @@ export interface Guideline {
   /** O par de exemplos, em código. */
   avoid: string;
   prefer: string;
+  /** Linguagem dos exemplos, quando é Dart (sem isto: JSX se começa com `<`, senão CSS). */
+  lang?: 'dart';
 }
 
 export const GUIDELINES: Guideline[] = [
@@ -90,7 +95,7 @@ export const GUIDELINES: Guideline[] = [
   {
     id: 'token-color',
     title: 'Cor só por token semântico',
-    rule: 'No CSS do produto, a cor vem do token do papel: texto, fundo, superfície, borda ou ícone. Sem hex, rgb ou hsl.',
+    rule: 'A cor vem do token do papel: texto, fundo, superfície, borda ou ícone. Sem hex, rgb ou hsl no CSS, nem Color(0x…) ou Colors no Flutter.',
     why: 'O token acompanha o tema escuro e a marca do produto. O valor fixo fica igual nos dois.',
     page: { path: '/fundamentos/cores', title: 'Cores' },
     avoid: 'color: #B4052F;',
@@ -99,7 +104,7 @@ export const GUIDELINES: Guideline[] = [
   {
     id: 'token-length',
     title: 'Espaço, raio e tamanho por token',
-    rule: 'Padding, gap, margem, raio e tamanho vêm dos tokens de espaço, raio e tamanho, escolhidos pelo papel.',
+    rule: 'Padding, gap, margem, raio e tamanho vêm dos tokens de espaço, raio e tamanho, escolhidos pelo papel. No Flutter, de GiroTokens.',
     why: 'A escala mantém o mesmo ritmo em todos os produtos e muda num lugar só.',
     page: { path: '/fundamentos/espacamento', title: 'Espaçamento e tamanho' },
     avoid: 'padding: 16px;',
@@ -140,6 +145,36 @@ export const GUIDELINES: Guideline[] = [
     page: { path: '/componentes', title: 'Catálogo de componentes' },
     avoid: '<Select variant="text" enableApiSearch onApiSearch={find} />',
     prefer: '<Select variant="text" onApiSearch={find} />',
+  },
+  {
+    id: 'icons-fluent',
+    title: 'Ícones Fluent',
+    rule: 'Os ícones do Giro são os Fluent, no React e no Flutter (FluentIcons). Sem os ícones do Material.',
+    why: 'Um ícone de outra família destoa do resto da interface.',
+    page: { path: '/fundamentos/icones', title: 'Ícones' },
+    avoid: 'Icon(Icons.delete)',
+    prefer: 'Icon(FluentIcons.delete_24_regular)',
+    lang: 'dart',
+  },
+  {
+    id: 'flutter-theme',
+    title: 'Tema do Giro no app Flutter',
+    rule: 'O MaterialApp recebe o applyGiroTheme no theme e no darkTheme.',
+    why: 'Sem o tema, os widgets do Material saem com o visual do Material, não o do Giro.',
+    page: { path: '/comece-aqui', title: 'Comece aqui' },
+    avoid: 'MaterialApp(theme: ThemeData.light(), home: const Inicio())',
+    prefer: 'MaterialApp(theme: applyGiroTheme(ThemeData.light()), darkTheme: applyGiroTheme(ThemeData.dark()), home: const Inicio())',
+    lang: 'dart',
+  },
+  {
+    id: 'flutter-giro-widget',
+    title: 'Componente do Giro no Flutter',
+    rule: 'Quando o Giro tem o componente no Flutter (GiroButton, GiroTextField, GiroSelect, GiroDialog), use-o no lugar do widget do Material.',
+    why: 'O componente do Giro traz as regras do React que o tema não alcança: tamanhos, rótulo, ajuda, erro e acessibilidade.',
+    page: { path: '/componentes', title: 'Catálogo de componentes' },
+    avoid: "ElevatedButton(onPressed: salvar, child: const Text('Salvar'))",
+    prefer: "GiroButton.filled(text: 'Salvar', onPressed: salvar)",
+    lang: 'dart',
   },
 ];
 

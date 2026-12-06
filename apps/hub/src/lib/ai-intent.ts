@@ -510,10 +510,11 @@ export const readContext = (markdown: string | undefined, entries: AiIndexEntry[
 
 /**
  * A tarefa é código (a pessoa colou o que a IA gerou)? Tags com maiúscula, import/export,
- * ou linhas que terminam em `;`, `{` ou `}`: uma frase em português não faz isso.
+ * linhas que terminam em `;`, `{` ou `}`, ou um widget do Flutter (`Padding(`, `EdgeInsets`):
+ * uma frase em português não faz isso.
  */
 export const looksLikeCode = (text: string) =>
-  /<[A-Z]\w*[\s/>]|^\s*(import|export|const|function|return)\b|[;{}]\s*$/m.test(text);
+  /<[A-Z]\w*[\s/>]|^\s*(import|export|const|function|return|class|@override)\b|[;{}]\s*$|\b(EdgeInsets|BuildContext|MaterialApp)\b|^\s*[A-Z]\w*(\.\w+)?\($/m.test(text);
 
 /* ---------- A leitura inteira ---------- */
 

@@ -18,5 +18,5 @@ const tsx = require.resolve('tsx/cli');
 run(tsx, ['scripts/generate.ts']);
 run(tsx, ['scripts/generate-tokens.ts']);
 run(tsx, ['scripts/generate-flutter.ts']);
-run(tsx, ['--test', 'scripts/collect-props.test.ts', 'scripts/flutter-data.test.ts']);
+run(tsx, ['--test', 'scripts/collect-props.test.ts', 'scripts/flutter-data.test.ts', 'scripts/dart-audit.test.ts']);
 run(require.resolve('typescript/bin/tsc'), ['-p', 'tsconfig.json']);
