@@ -1,12 +1,12 @@
 # GiroButton
 
-O Button do Giro: preenchido, contornado ou só texto, em dois tamanhos, com ícone opcional. É um componente próprio porque o botão do Material não tem o tamanho, o espaço interno e o ícone do Button do React.
+O Button do Giro: preenchido, contornado ou só texto, em dois tamanhos, com ícone opcional. É um componente próprio porque o botão do Material não tem o tamanho, o espaço interno e o ícone do Button do Giro.
 
 Os botões do Material (`FilledButton`, `OutlinedButton`, `TextButton` e `ElevatedButton`) também recebem o estilo do Giro pelo `applyGiroTheme`, mas prefira o `GiroButton`.
 
 ## Tokens e tema
 
-Os valores vêm do `GiroButtonSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. Os estilos são montados em `button_theme.dart` e aplicados também aos botões do Material pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroButtonSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. Os estilos são montados em `button_theme.dart` e aplicados também aos botões do Material pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -35,8 +35,8 @@ GiroButton.outlined(
 | `iconPosition` | `GiroPosition` | `left` | `left`, `right` ou `none`. |
 | `iconOnly` | `bool` | `false` | Só o ícone; o `text` fica como nome acessível. |
 | `fullWidth` | `bool` | `false` | Ocupa a largura do pai. |
-| `enabled` | `bool` | `true` | Com `false`, desabilita, como `onPressed: null` (`disabled` no React). |
+| `enabled` | `bool` | `true` | Com `false`, desabilita, como `onPressed: null`. |
 
-## Diferenças do React
+## Notas
 
-O Flutter ainda não tem `loading`, `tooltipText`, `scale` nem o ícone dos dois lados (`iconPosition: 'both'`). O texto vai em `text`, e não como filho. Link (`href`, `to`) fica com a navegação do app.
+**Link.** Para navegar, chame a navegação do app no `onPressed`.

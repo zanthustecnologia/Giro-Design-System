@@ -1,10 +1,10 @@
 # Drawer
 
-O `GiroDrawer` é o Drawer do React no Flutter: o painel lateral com título, botão de fechar, conteúdo com rolagem e rodapé. O `applyGiroTheme` também dá o tema do Giro a todo `Drawer` do app (por exemplo, o menu de navegação), com a mesma caixa.
+O `GiroDrawer` é o painel lateral do Giro, com título, botão de fechar, conteúdo com rolagem e rodapé. O `applyGiroTheme` também dá o tema do Giro a todo `Drawer` do app (por exemplo, o menu de navegação), com a mesma caixa.
 
 ## Tokens e tema
 
-Os valores vêm do `GiroDrawerSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. A caixa é o tema do Drawer, montado em `drawer_theme.dart` (`giroDrawerTheme`) e aplicado pelo `applyGiroTheme`; o conteúdo é o `giro_drawer.dart`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroDrawerSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. A caixa é o tema do Drawer, montado em `drawer_theme.dart` (`giroDrawerTheme`) e aplicado pelo `applyGiroTheme`; o conteúdo é o `giro_drawer.dart`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -34,14 +34,12 @@ Scaffold.of(context).openEndDrawer();
 | `headerContent` | `Widget?` | — | Algo entre o título e o fechar |
 | `footer` | `Widget?` | — | O rodapé, fixo embaixo |
 | `onClose` | `VoidCallback?` | fecha o drawer | O que o botão de fechar faz |
-| `width` | `double?` | `GiroDrawerSpec.width` | A largura (o `customWidth` do React) |
+| `width` | `double?` | `GiroDrawerSpec.width` | A largura |
 
-## Diferenças do React
+## Notas
 
-**Abrir e fechar.** O React abre com `isOpen`; o Flutter, com o Scaffold (`endDrawer` e `openEndDrawer`). O fechar, o toque no véu e o Esc fecham pelo Scaffold.
+**Abrir e fechar.** Quem abre é o Scaffold (`endDrawer` e `openEndDrawer`). O fechar, o toque no véu e o Esc fecham pelo Scaffold; para saber quando abre e fecha, use o `onEndDrawerChanged` do Scaffold.
 
-**Lado.** Como `endDrawer`, abre pela direita, como o React. Como `drawer`, abre pela esquerda.
+**Lado.** Como `endDrawer`, abre pela direita. Como `drawer`, abre pela esquerda.
 
-**Véu e Esc.** O `closeOnOverlayClick`, o `closeOnEscape`, o `onOverlayClick` e o `onOpen` do React não têm par: o Scaffold sempre fecha o drawer no toque no véu e no Esc. Para saber quando abre e fecha, use o `onEndDrawerChanged` do Scaffold.
-
-**Desabilitado.** O `disabled` do React não tem par: para bloquear o conteúdo, use um `IgnorePointer`.
+**Desabilitado.** Para bloquear o conteúdo, use um `IgnorePointer`.

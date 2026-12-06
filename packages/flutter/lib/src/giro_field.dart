@@ -80,7 +80,7 @@ GiroFieldStyle giroSelectStyle(GiroSelectSpec s) => (
       icon: s.iconColor,
       iconError: s.iconColorError,
       iconDisabled: s.iconColorDisabled,
-      // O Select não tem token de tamanho do ícone: usa o ícone pequeno do Giro, como o React.
+      // O Select não tem token de tamanho do ícone: usa o ícone pequeno do Giro.
       iconSize: GiroTokens.sizeIconSm,
       iconOffset: GiroSelectSpec.iconOffset,
       fontSize: GiroSelectSpec.fontSize,
@@ -144,9 +144,9 @@ InputDecorationTheme giroInputDecorationTheme(GiroFieldStyle f, TextStyle font) 
     filled: true,
     fillColor: f.background,
     hoverColor: Colors.transparent,
-    // No React, a borda fica por fora do recuo do texto.
+    // A borda fica por fora do recuo do texto.
     contentPadding: EdgeInsets.symmetric(horizontal: f.paddingInline + f.borderWidth),
-    // Desabilitado, o placeholder e a ajuda clareiam, como no React.
+    // Desabilitado, o placeholder e a ajuda clareiam.
     hintStyle: WidgetStateTextStyle.resolveWith((states) => font.copyWith(
           fontSize: f.fontSize,
           fontWeight: f.fontWeight,
@@ -173,10 +173,9 @@ InputDecorationTheme giroInputDecorationTheme(GiroFieldStyle f, TextStyle font) 
 
 /// A moldura de todo campo do Giro: rótulo, o campo e a ajuda ou o erro.
 ///
-/// A acessibilidade segue a do React: o rótulo dá nome ao campo (`htmlFor`), a ajuda e o erro
-/// o descrevem (`aria-describedby`), o campo se marca obrigatório e inválido (`aria-required`,
-/// `aria-invalid`) e o erro é anunciado quando aparece (`aria-live`). O rótulo e a ajuda
-/// visíveis ficam fora da árvore de acessibilidade, para não serem lidos duas vezes.
+/// Acessibilidade: o rótulo dá nome ao campo, a ajuda e o erro o descrevem, o campo se marca
+/// obrigatório e inválido e o erro é anunciado quando aparece. O rótulo e a ajuda visíveis ficam
+/// fora da árvore de acessibilidade, para não serem lidos duas vezes.
 class GiroFieldFrame extends StatelessWidget {
   const GiroFieldFrame({
     required this.field,

@@ -46,7 +46,7 @@ class GiroSelect<T> extends StatefulWidget {
   final bool required;
   final bool enabled;
 
-  /// Os valores escolhidos. Como o `value` do React: iniciam o Select e, quando o pai passa outra
+  /// Os valores escolhidos: iniciam o Select e, quando o pai passa outra
   /// lista (outra escolha, ou vazia para limpar o campo), o Select passa a mostrá-la.
   final List<T> selections;
   final List<GiroSelectItem<T>> items;

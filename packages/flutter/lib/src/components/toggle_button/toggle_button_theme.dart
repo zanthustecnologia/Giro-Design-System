@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import '../../tokens/giro_specs.dart';
 
 /// O tema do SegmentedButton do Material, a partir do GiroToggleButtonSpec: o ToggleButton do
-/// React (grupo de botões, um ou mais ligados). Ligado, o segmento tem o fundo da marca;
+/// Giro (grupo de botões, um ou mais ligados). Ligado, o segmento tem o fundo da marca;
 /// desligado, o fundo da superfície e o texto da marca; o hover e o pressionado escurecem o fundo.
 ///
-/// O segmento ligado mostra o ícone de check do Fluent. O React não tem check: para ficar igual,
-/// passe `showSelectedIcon: false` ao SegmentedButton.
+/// O segmento ligado mostra o ícone de check do Fluent. Para o segmento ligado sem check, passe
+/// `showSelectedIcon: false` ao SegmentedButton.
 SegmentedButtonThemeData giroSegmentedButtonTheme(GiroToggleButtonSpec s, TextStyle font) {
   return SegmentedButtonThemeData(
     selectedIcon: const Icon(FluentIcons.checkmark_24_regular),
@@ -28,7 +28,7 @@ SegmentedButtonThemeData giroSegmentedButtonTheme(GiroToggleButtonSpec s, TextSt
         if (states.contains(WidgetState.disabled)) return s.offColorDisabled;
         return states.contains(WidgetState.selected) ? s.onColorDefault : s.offColorDefault;
       }),
-      // O fundo já muda no hover e ao pressionar, como no React: sem a camada do Material.
+      // O fundo já muda no hover e ao pressionar: sem a camada do Material.
       overlayColor: const WidgetStatePropertyAll(Colors.transparent),
       // O SegmentedButton desenha uma borda só, em volta do grupo e entre os segmentos.
       side: WidgetStateProperty.resolveWith(

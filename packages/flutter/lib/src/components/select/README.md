@@ -4,7 +4,7 @@ O Select do Giro: um campo que abre a lista de opções numa folha de baixo (`sh
 
 ## Tokens e tema
 
-Os valores vêm do `GiroSelectSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O campo usa o tema dos campos, montado em `lib/src/giro_field.dart` (`giroInputDecorationTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroSelectSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O campo usa o tema dos campos, montado em `lib/src/giro_field.dart` (`giroInputDecorationTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -35,7 +35,7 @@ GiroSelect<String>(
 | `errorText` | `String?` | `null` | Erro abaixo do campo. Pinta a borda de erro. |
 | `required` | `bool` | `false` | Asterisco no rótulo; o campo se anuncia obrigatório. |
 | `enabled` | `bool` | `true` | Sem `enabled`, o campo não abre a folha. |
-| `selections` | `List<T>` | `const []` | Valores escolhidos. Como o `value` do React: iniciam o campo e acompanham o pai (outra lista troca a escolha; lista vazia limpa). |
+| `selections` | `List<T>` | `const []` | Valores escolhidos: iniciam o campo e acompanham o pai (outra lista troca a escolha; lista vazia limpa). |
 | `onSelected` | `ValueChanged<List<T>>?` | `null` | Chamado a cada mudança, com a lista inteira de valores. |
 | `width` | `double?` | `null` | Largura fixa. Sem ela, o campo ocupa a largura do pai. |
 
@@ -64,11 +64,11 @@ GiroSelect<String>(
 
 ## Acessibilidade
 
-O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`), com as regras do React:
+O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`), com estas regras:
 
 - o leitor de tela anuncia um botão, com o rótulo como nome, a escolha atual como valor (ou o `hintText`, sem escolha) e a ajuda como descrição;
 - `required` marca o campo como obrigatório, e `errorText` o marca como inválido;
-- o erro é anunciado quando aparece (como o `aria-live` do React).
+- o erro é anunciado quando aparece.
 
 Testes em `test/giro_field_test.dart`.
 
@@ -111,18 +111,16 @@ GiroSelect<String>(
 )
 ```
 
-## Diferenças do React
+## Notas
 
-**Nomes.** `placeholder` é `hintText`; `error` e `errorMessage` são um só `errorText`; `value` é `selections`; `disabled` é `enabled: false`. O `maxWidth` do React vira `width`, uma largura fixa.
+**Vários.** A variante `checkbox` é a escolha de vários.
 
-**Vários.** O React tem `multiple`; no Flutter, a variante `checkbox` é a escolha de vários.
-
-**Sem par no Flutter.** A busca na lista (`search`), o `scale`, a dica no rótulo (`tooltipText`, `tooltipSide`, `tooltipAlign`), a lista que carrega aos poucos (`enableInfiniteScroll`, `onScrollEnd`, `hasMore`, `isLoadingMore`) e a busca no servidor (`enableApiSearch`, `onApiSearch`, `isSearching`).
+**Largura.** O `width` é uma largura fixa.
 
 ## Decisões
 
 **Folha de baixo, e não `DropdownButton`.** O `DropdownButton` cobre o campo, é difícil de estilizar e se comporta mal em tela pequena. A folha de baixo é o padrão em celular e deixa o layout e a animação com o Giro.
 
-**Um widget com variante.** Como o Select do React (`SelectVariant`): sempre `GiroSelect`, com `variant:`, em vez de um widget por aparência.
+**Um widget com variante.** Sempre `GiroSelect`, com `variant:`, em vez de um widget por aparência.
 
 **Checkbox sem toque próprio.** O item inteiro recebe o toque; o checkbox fica dentro de um `IgnorePointer` e só mostra o estado. Sem isso, o checkbox ficaria com o toque e o efeito de toque do item não apareceria.

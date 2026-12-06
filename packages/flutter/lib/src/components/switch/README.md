@@ -4,7 +4,7 @@ Tema do `Switch` do Material. Não há componente próprio: o `applyGiroTheme` d
 
 ## Tokens e tema
 
-Os valores vêm do `GiroSwitchSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `switch_theme.dart` (`giroSwitchTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroSwitchSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `switch_theme.dart` (`giroSwitchTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -33,12 +33,12 @@ Para ter rótulo e área de toque juntos, use o `SwitchListTile`, que também re
 | Desabilitado | `backgroundDisabled`; ligado, `backgroundCheckedDisabled` | o do estado |
 | Foco e pressionado | Halo `focusOutlineColor`, na opacidade de pressionado | — |
 
-## Diferenças do React
+## Notas
 
-**Borda só desligado.** Como no React, a borda só aparece com o switch desligado.
+**Borda só desligado.** A borda só aparece com o switch desligado.
 
-**Foco.** O Flutter não tem o `outline` do CSS no switch: o foco aparece como o halo do Material em volta do polegar, na cor do anel de foco do Giro.
+**Foco.** O foco aparece como o halo do Material em volta do polegar, na cor do anel de foco do Giro.
 
-**Tamanho.** O switch tem 52 × 32 (no React, 54 × 34), medida fixa do Material.
+**Tamanho.** O switch tem 52 × 32, medida fixa do Material.
 
-**Sem par no Flutter.** A `scale` (1, 1,5 ou 2) não existe no Flutter. O `name` e o `value` são do formulário HTML; no Flutter, o valor fica no estado do app.
+**Valor.** O valor fica no estado do app (`value` e `onChanged`).

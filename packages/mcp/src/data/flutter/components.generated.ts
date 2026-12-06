@@ -22,7 +22,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "widget": "Badge",
     "widgetbook": "componentes/badge/playground",
     "readme": "lib/src/components/badge/README.md",
-    "example": "// Contador sobre o ícone\nBadge(\n  label: const Text('5'),\n  child: const Icon(FluentIcons.alert_24_regular),\n)\n\n// Ponto, sem número\nconst Badge(child: Icon(FluentIcons.mail_24_regular))\n\n// Na cor da marca, como o filterVariant do React\nBadge(\n  label: const Text('2'),\n  backgroundColor: GiroBadgeSpec.of(context).backgroundBrand,\n  textColor: GiroBadgeSpec.of(context).colorBrand,\n  child: const Icon(FluentIcons.filter_24_regular),\n)"
+    "example": "// Contador sobre o ícone\nBadge(\n  label: const Text('5'),\n  child: const Icon(FluentIcons.alert_24_regular),\n)\n\n// Ponto, sem número\nconst Badge(child: Icon(FluentIcons.mail_24_regular))\n\n// Na cor da marca\nBadge(\n  label: const Text('2'),\n  backgroundColor: GiroBadgeSpec.of(context).backgroundBrand,\n  textColor: GiroBadgeSpec.of(context).colorBrand,\n  child: const Icon(FluentIcons.filter_24_regular),\n)"
   },
   "Button": {
     "status": "giro",
@@ -216,7 +216,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "widget": "SegmentedButton",
     "widgetbook": "componentes/togglebutton/playground",
     "readme": "lib/src/components/toggle_button/README.md",
-    "example": "SegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'lista', label: Text('Lista'), icon: Icon(FluentIcons.list_16_regular)),\n    ButtonSegment(value: 'grade', label: Text('Grade'), icon: Icon(FluentIcons.grid_16_regular)),\n  ],\n  selected: {_modo},\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _modo = s.first),\n)\n\n// Vários ligados ao mesmo tempo (o type=\"multiple\" do React)\nSegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'pix', label: Text('Pix')),\n    ButtonSegment(value: 'cartao', label: Text('Cartão')),\n  ],\n  selected: _formas,\n  multiSelectionEnabled: true,\n  emptySelectionAllowed: true,\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _formas = s),\n)"
+    "example": "SegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'lista', label: Text('Lista'), icon: Icon(FluentIcons.list_16_regular)),\n    ButtonSegment(value: 'grade', label: Text('Grade'), icon: Icon(FluentIcons.grid_16_regular)),\n  ],\n  selected: {_modo},\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _modo = s.first),\n)\n\n// Vários ligados ao mesmo tempo\nSegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'pix', label: Text('Pix')),\n    ButtonSegment(value: 'cartao', label: Text('Cartão')),\n  ],\n  selected: _formas,\n  multiSelectionEnabled: true,\n  emptySelectionAllowed: true,\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _formas = s),\n)"
   },
   "Tooltip": {
     "status": "theme",

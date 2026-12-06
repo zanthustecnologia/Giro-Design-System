@@ -6,10 +6,10 @@ import 'package:flutter/services.dart';
 import '../../giro_font.dart';
 import '../../tokens/giro_specs.dart';
 
-/// O que o código aceita (o `validationType` do React).
+/// O que o código aceita: números, letras e números, ou só letras.
 enum GiroVerificationCodeType { numeric, alphanumeric, alpha }
 
-/// O VerificationCode do Giro: o código de verificação do React, uma caixa por caractere.
+/// O VerificationCode do Giro: o código de verificação, uma caixa por caractere.
 ///
 /// ```dart
 /// GiroVerificationCode(
@@ -48,11 +48,11 @@ class GiroVerificationCode extends StatefulWidget {
   /// Chamado a cada caractere digitado ou apagado.
   final ValueChanged<String>? onChanged;
 
-  /// Chamado quando todas as caixas estão preenchidas (o `onAutoSubmit` do React).
+  /// Chamado quando todas as caixas estão preenchidas.
   final ValueChanged<String>? onCompleted;
 
   /// Com texto, as caixas ficam com a borda de erro e a mensagem aparece embaixo. Com `''`, só a
-  /// borda (o `hasError` sem `errorMessage` do React).
+  /// borda, sem mensagem.
   final String? errorText;
 
   /// Com `false`, as caixas ficam desabilitadas.

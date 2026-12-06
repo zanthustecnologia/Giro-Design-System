@@ -1,10 +1,10 @@
 # Quantity
 
-O `GiroQuantity` é o Quantity do React no Flutter: o número no meio, com os botões de menos e mais (`GiroButton` outlined, só ícone) dos lados. O Material não tem um par direto, então o widget é do Giro.
+O `GiroQuantity` é o campo de quantidade do Giro: o número no meio, com os botões de menos e mais (`GiroButton` outlined, só ícone) dos lados. O Material não tem um par direto, então o widget é do Giro.
 
 ## Tokens
 
-Os valores vêm do `GiroQuantitySpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroQuantitySpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -30,9 +30,9 @@ GiroQuantity(
 | --- | --- | --- | --- |
 | `value` | `double` | `0` | O valor; fora dos limites, fica no limite |
 | `onChanged` | `ValueChanged<double>?` | — | Chamado quando o valor muda (botões, teclado ou digitação) |
-| `min` | `double` | `0` | O menor valor (`minValue` no React) |
-| `max` | `double` | `9999` | O maior valor (`maxValue` no React) |
-| `step` | `double` | `1` | Quanto os botões e as setas somam ou tiram (`valueIncrement` no React) |
+| `min` | `double` | `0` | O menor valor |
+| `max` | `double` | `9999` | O maior valor |
+| `step` | `double` | `1` | Quanto os botões e as setas somam ou tiram |
 | `decimal` | `bool` | `false` | Aceita casas decimais |
 | `decimalPlaces` | `int` | `2` | Casas decimais mostradas |
 | `decimalSeparator` | `String` | `','` | `,` ou `.` |
@@ -43,12 +43,12 @@ GiroQuantity(
 
 No campo: setas para cima e para baixo somam e tiram `step`; Home vai ao mínimo; End, ao máximo (sem decimais); Enter confirma; Esc desfaz o que foi digitado. Ao sair do campo, o número fica no limite e formatado.
 
-## Diferenças do React
+## Notas
 
 **Valor.** O `onChanged` sempre entrega `double`, também sem decimais: use `v.toInt()` quando precisar de inteiro.
 
-**Digitação.** O React troca zeros à esquerda na hora; o Flutter formata ao sair do campo. Um segundo separador decimal é recusado.
+**Digitação.** O valor é formatado ao sair do campo. Um segundo separador decimal é recusado.
 
-**Botões.** O React mostra a dica "Diminuir" e "Aumentar" ao passar o mouse; no Flutter, o nome vai para o leitor de tela.
+**Botões.** "Diminuir" e "Aumentar" são o nome dos botões para o leitor de tela.
 
-**Escala.** O `scale` do React não existe aqui: o tamanho segue o `textScaler` do sistema.
+**Tamanho do texto.** O tamanho segue o `textScaler` do sistema.

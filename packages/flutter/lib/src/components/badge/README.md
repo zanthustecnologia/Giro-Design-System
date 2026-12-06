@@ -4,7 +4,7 @@ Tema do `Badge` do Material. Não há componente próprio: o `applyGiroTheme` d�
 
 ## Tokens e tema
 
-Os valores vêm do `GiroBadgeSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `badge_theme.dart` (`giroBadgeTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroBadgeSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `badge_theme.dart` (`giroBadgeTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -18,7 +18,7 @@ Badge(
 // Ponto, sem número
 const Badge(child: Icon(FluentIcons.mail_24_regular))
 
-// Na cor da marca, como o filterVariant do React
+// Na cor da marca
 Badge(
   label: const Text('2'),
   backgroundColor: GiroBadgeSpec.of(context).backgroundBrand,
@@ -27,7 +27,7 @@ Badge(
 )
 ```
 
-Sem `child`, o Badge fica sozinho, como o modo inline do React. Para o leitor de tela, ponha o texto completo num `Semantics` em volta ("5 notificações"), como o `aria-label` do React.
+Sem `child`, o Badge fica sozinho. Para o leitor de tela, ponha o texto completo num `Semantics` em volta ("5 notificações").
 
 ## Visual
 
@@ -38,12 +38,8 @@ Sem `child`, o Badge fica sozinho, como o modo inline do React. Para o leitor de
 | Ponto sem número | `dotSize` |
 | Texto | `fontSize`, `fontWeight` |
 
-## Diferenças do React
+## Notas
 
-**Contorno.** O React desenha um anel (`border`, `borderWidth`) em volta do badge, na cor da superfície, para separá-lo do ícone. O Badge do Material não tem borda.
+**Posição.** O badge fica no canto de cima, do lado do fim, na posição do Material.
 
-**Posição.** O React desloca o badge 30% para fora do canto de cima; o Flutter usa a posição do Material, também no canto de cima, do lado do fim.
-
-**Valor.** O `badgeValue` do React vira o `label`; sem `label`, o Badge é o ponto. O React mostra `99+` acima de 99 sozinho; no Flutter, use `Badge.count`, que corta no `maxCount`, ou passe o texto pronto.
-
-**Sem par no Flutter.** O `disabled` não tem par; no React, ele também não muda o visual do Badge.
+**Valor.** Sem `label`, o Badge é o ponto. Para números grandes, use `Badge.count`, que corta no `maxCount` (`99+`), ou passe o texto pronto.

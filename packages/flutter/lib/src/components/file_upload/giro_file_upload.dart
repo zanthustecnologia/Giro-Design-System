@@ -75,7 +75,7 @@ String _shortName(String name, int max) {
   return '${name.substring(0, available)}$dots$ext';
 }
 
-/// O FileUpload do Giro: a área de envio de arquivos do React, com as miniaturas dos escolhidos.
+/// O FileUpload do Giro: a área de envio de arquivos, com as miniaturas dos escolhidos.
 ///
 /// O seletor de arquivos fica com o app: [onPick] abre o seletor que o app usa e devolve os
 /// arquivos. O `flutter_giro` não depende de nenhum pacote de arquivos.
@@ -114,7 +114,7 @@ class GiroFileUpload extends StatefulWidget {
   /// Abre o seletor do app e devolve os arquivos escolhidos (lista vazia se a pessoa desistiu).
   final Future<List<GiroFile>> Function() onPick;
 
-  /// Os arquivos, quando o app guarda a lista (o `value` do React). Sem ela, o widget guarda.
+  /// Os arquivos, quando o app guarda a lista. Sem ela, o widget guarda.
   final List<GiroFile>? files;
 
   /// Chamado quando a lista muda: arquivos escolhidos ou removidos.
@@ -129,7 +129,7 @@ class GiroFileUpload extends StatefulWidget {
   /// Com texto, a área fica com erro e a mensagem toma o lugar da ajuda. Com `''`, só o erro.
   final String? errorText;
 
-  /// O texto sob o ícone de erro, na área vazia (o `descriptionErrorMessage` do React).
+  /// O texto sob o ícone de erro, na área vazia.
   final String? descriptionErrorText;
 
   /// Os tipos aceitos, como no `accept` do HTML: `['image/*', '.pdf']`.
@@ -138,10 +138,10 @@ class GiroFileUpload extends StatefulWidget {
   /// Aceita vários arquivos; sem isso, um novo troca o anterior.
   final bool multiple;
 
-  /// O tamanho máximo de cada arquivo, em bytes (o `maxFileSize` do React).
+  /// O tamanho máximo de cada arquivo, em bytes.
   final int? maxFileSize;
 
-  /// Quantos arquivos no máximo, com [multiple] (o `maxFilesQuantity` do React).
+  /// Quantos arquivos no máximo, com [multiple].
   final int? maxFiles;
 
   final bool enabled;
@@ -168,7 +168,7 @@ class _GiroFileUploadState extends State<GiroFileUpload> {
     _add(picked);
   }
 
-  /// As regras do React: tira o que não serve, junta ou troca, corta no máximo e diz o erro
+  /// As regras da escolha: tira o que não serve, junta ou troca, corta no máximo e diz o erro
   /// (tipo antes de tamanho, tamanho antes de quantidade).
   void _add(List<GiroFile> picked) {
     final max = widget.maxFileSize;
@@ -392,7 +392,7 @@ class _ThumbState extends State<_Thumb> {
     final s = widget.spec;
     final file = widget.file;
     final bytes = file.bytes;
-    // Como no React, o remover aparece com o mouse em cima ou com o foco. Sem mouse (toque),
+    // O remover aparece com o mouse em cima ou com o foco. Sem mouse (toque),
     // fica sempre à mostra: não há hover para revelar.
     final mouse = RendererBinding.instance.mouseTracker.mouseIsConnected;
     final showRemove = _hovered || _focused || !mouse;
@@ -426,7 +426,7 @@ class _ThumbState extends State<_Thumb> {
                                       color: s.thumbIconColor,
                                     ),
                                     const SizedBox(height: GiroFileUploadSpec.gap),
-                                    // O nome fica com o espaço que sobra, como o corte do React.
+                                    // O nome fica com o espaço que sobra e é cortado no fim.
                                     Flexible(
                                       child: Text(
                                         _shortName(file.name, GiroFileUpload.nameLength),

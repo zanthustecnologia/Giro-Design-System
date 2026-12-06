@@ -27,12 +27,12 @@ class GiroFilterItem {
   final bool disabled;
 }
 
-/// O que o filtro escolhe: um item, vários itens ou uma data (o `type` do React).
+/// O que o filtro escolhe: um item, vários itens ou uma data.
 enum GiroFilterType { single, multiple, calendar }
 
-/// O Filter do Giro: um botão que abre a escolha do filtro, como o Filter do React.
+/// O Filter do Giro: um botão que abre a escolha do filtro.
 ///
-/// No Flutter, a lista abre num bottom sheet (no React, num Popover) e a data no `showDatePicker`.
+/// A lista abre num bottom sheet e a data no `showDatePicker`.
 ///
 /// ```dart
 /// GiroFilter(
@@ -46,8 +46,7 @@ enum GiroFilterType { single, multiple, calendar }
 /// )
 /// ```
 ///
-/// [GiroFilter.combined] junta vários filtros num bottom sheet com conteúdo livre (no React, o
-/// `mode="combined"`, num Drawer).
+/// [GiroFilter.combined] junta vários filtros num bottom sheet com conteúdo livre.
 abstract class GiroFilter extends StatefulWidget {
   const GiroFilter._({super.key});
 
@@ -91,7 +90,7 @@ abstract class GiroFilter extends StatefulWidget {
     bool enabled,
   }) = _CombinedFilter;
 
-  /// Sem mínimo e máximo, os limites do `showDatePicker` (o calendário do React não tem limite).
+  /// Sem mínimo e máximo, os limites do `showDatePicker`.
   static final DateTime firstDate = DateTime(1900);
   static final DateTime lastDate = DateTime(2100);
 }

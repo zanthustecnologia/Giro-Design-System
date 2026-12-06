@@ -4,10 +4,10 @@ Guia para quem mexe no `flutter_giro` (`packages/flutter`) e no Widgetbook (`app
 
 ## Regras
 
-- **O React é a referência.** Componente que existe nos dois segue o React. Se um token diverge do React, o token passa a ter o valor do React.
+- **Um design system só.** Os tokens são um só (`packages/tokens`): o valor de que o Flutter precisa vai ao JSON dos tokens, nunca fica no código do pacote.
 - **Tema primeiro.** O widget do Material com o tema do Giro (`applyGiroTheme`) é o padrão. Componente próprio (`Giro*`) só quando a API do Material não expressa a regra do Giro.
 - **Sem valor solto.** Cor, medida e raio vêm dos tokens gerados. O teste `no_loose_values_test.dart` barra número e cor soltos no `lib/`.
-- **Ícones Fluent** (`FluentIcons`), como no React. O mesmo teste barra os `Icons.` do Material.
+- **Ícones Fluent** (`FluentIcons`), os do Giro. O mesmo teste barra os `Icons.` do Material.
 - **Sem legado.** O pacote ainda não tem quem o use: o que perde uso é apagado, não depreciado.
 
 ## Pré-requisitos
@@ -42,7 +42,7 @@ apps/widgetbook-flutter/lib/stories/   # um exemplo por componente
 
 ## Tokens
 
-Os tokens do Flutter saem dos mesmos JSON do React (`packages/tokens/src`). O gerador é `packages/tokens/scripts/build-dart.mjs`, que roda junto com o build dos tokens:
+Os tokens do Flutter saem dos JSON do `@giro-ds/tokens` (`packages/tokens/src`), os mesmos de todo o Giro. O gerador é `packages/tokens/scripts/build-dart.mjs`, que roda junto com o build dos tokens:
 
 ```bash
 pnpm --filter @giro-ds/tokens build
@@ -82,7 +82,7 @@ flutter test
 | `no_loose_values_test.dart` | Nenhuma cor, medida ou ícone do Material solto no `lib/` |
 | `tokens_css_test.dart` | Tokens do Dart iguais aos do CSS, no claro, no escuro e com a marca trocada |
 | `giro_theme_test.dart` | Tipografia, cores e marca do `applyGiroTheme` |
-| `component_themes_test.dart` | Medidas e cores dos widgets do Material com o tema, comparadas ao React |
+| `component_themes_test.dart` | Medidas e cores dos widgets do Material com o tema, comparadas aos tokens |
 | `giro_field_test.dart` | Semântica (leitor de tela) e texto grande dos campos |
 | `giro_button_test.dart` | Nome acessível do `GiroButton` |
 | `components_status_test.dart` | A situação de cada componente no `components.json`: `giro` exportado, `theme` com tema no `applyGiroTheme`, `material` sem |
@@ -91,9 +91,9 @@ flutter test
 
 ## Componente novo
 
-1. Tokens do componente no JSON (`packages/tokens/src/components`), com os valores do React. Rode o build dos tokens.
+1. Tokens do componente no JSON (`packages/tokens/src/components`). Rode o build dos tokens.
 2. Se o widget do Material resolve, só o tema: uma função de estilo em `lib/src/components/<nome>/` lendo o `Giro<Componente>Spec`, aplicada no `applyGiroTheme`. Senão, o componente `Giro<Nome>`, exportado em `flutter_giro.dart`.
-3. Teste em `test/`, comparando medidas e cores com o React.
+3. Teste em `test/`, comparando medidas e cores com os tokens.
 4. Exemplo no Widgetbook (`apps/widgetbook-flutter/lib/stories`).
 5. README do componente e a situação no Flutter em `packages/flutter/components.json` (o Hub e o MCP leem dele; o `components_status_test.dart` confere).
 

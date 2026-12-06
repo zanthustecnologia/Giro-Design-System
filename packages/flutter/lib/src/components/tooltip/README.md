@@ -4,7 +4,7 @@ Tema do `Tooltip` do Material. Não há componente próprio: o `applyGiroTheme` 
 
 ## Tokens e tema
 
-Os valores vêm do `GiroTooltipSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `tooltip_theme.dart` (`giroTooltipTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroTooltipSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `tooltip_theme.dart` (`giroTooltipTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -29,12 +29,12 @@ O `IconButton` também recebe o texto direto, em `tooltip: 'Excluir pedido'`, co
 | Recuo | `paddingBlock` em cima e embaixo, `paddingInline` dos lados |
 | Canto | `radius` |
 
-## Diferenças do React
+## Notas
 
-**Posição.** Como no React, o tooltip sai embaixo do elemento (`preferBelow`); com `preferBelow: false`, em cima. Os lados (`side="left"` e `side="right"`) não têm par. O React alinha pelo início (`align="start"`, com `alignOffset`) e afasta 10 px (`sideOffset`); o Flutter centraliza, sem `align` nem `alignOffset`, e mede a distância do centro do elemento (`verticalOffset`).
+**Posição.** O tooltip sai embaixo do elemento (`preferBelow`); com `preferBelow: false`, em cima. Ele fica centralizado no elemento, e a distância é medida do centro dele (`verticalOffset`).
 
-**Espera.** O React abre depois da espera padrão do Radix (700 ms); o Flutter abre logo no hover e, no toque, com o toque longo.
+**Espera.** Abre logo no hover e, no toque, com o toque longo.
 
-**Largura.** O `maxWidth` do React vira `constraints: BoxConstraints(maxWidth: ...)` no widget. O tema não define largura: sem `constraints`, o texto quebra na largura da tela.
+**Largura.** Use `constraints: BoxConstraints(maxWidth: ...)` no widget. O tema não define largura: sem `constraints`, o texto quebra na largura da tela.
 
-**Desabilitado.** O `disabled` do React não tem par: sem tooltip, não envolva o elemento no `Tooltip`.
+**Sem tooltip.** Para não mostrar tooltip, não envolva o elemento no `Tooltip`.

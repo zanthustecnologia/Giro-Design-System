@@ -4,7 +4,7 @@ Tema do `Radio` do Material. Não há componente próprio: o `applyGiroTheme` d�
 
 ## Tokens e tema
 
-Os valores vêm do `GiroRadioSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `radio_theme.dart` (`giroRadioTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroRadioSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `radio_theme.dart` (`giroRadioTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -47,10 +47,10 @@ Para ter rótulo e área de toque juntos, use o `RadioListTile`, que também rec
 
 O `Radio` não tem rótulo. Ao compor com um `Text`, use `GiroRadioSpec.labelFontSize`, `labelFontWeight` e `GiroRadioSpec.of(context).labelColorDefault` (ou `labelColorDisabled`), separados por `GiroRadioSpec.labelGap`.
 
-## Diferenças do React
+## Notas
 
-O círculo tem 18 px (no React, 20), medida fixa do Material. Decidido: fica o `Radio` do Material, sem desenho próprio.
+O círculo tem 18 px, medida fixa do Material. Decidido: fica o `Radio` do Material, sem desenho próprio.
 
-**Grupo.** O React monta o grupo com `items`, `defaultValue`, `name` e `orientation`. No Flutter não há widget de grupo do Giro: o `RadioGroup` guarda a escolha e o app monta os `Radio` numa `Column` ou numa `Row`.
+**Grupo.** Não há widget de grupo do Giro: o `RadioGroup` guarda a escolha e o app monta os `Radio` numa `Column` ou numa `Row`.
 
-**Escala.** O `scale` do React não existe aqui: o tamanho segue o `textScaler` do sistema.
+**Escala.** O tamanho segue o `textScaler` do sistema.

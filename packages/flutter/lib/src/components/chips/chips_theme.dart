@@ -5,7 +5,7 @@ import '../../tokens/giro_specs.dart';
 /// O tema dos chips do Material (Chip, ChoiceChip, FilterChip, InputChip), a partir do
 /// GiroChipsSpec. Selecionado, o chip usa o fundo suave da marca.
 ///
-/// O Flutter não muda o espaço interno conforme o chip tem ícone. Para sair como no React
+/// O Flutter não muda o espaço interno conforme o chip tem ícone. Para sair como o Giro
 /// (o espaço interno de cada lado sem ícone; o espaço do ícone entre ícone e texto), o chip
 /// leva o espaço do ícone e o rótulo leva o resto.
 ChipThemeData giroChipsTheme(GiroChipsSpec s, TextStyle font) {

@@ -1,12 +1,12 @@
 # flutter_giro
 
-O Giro Design System para Flutter. Usa os mesmos tokens do React (`@giro-ds/tokens`) e segue o mesmo visual: um tema que leva o Giro aos widgets do Material 3 e os componentes que o Material não tem.
+O Giro Design System para Flutter. Os tokens são um só (`@giro-ds/tokens`) e o design system é um só: um tema que leva o Giro aos widgets do Material 3 e os componentes do Giro que o Material não tem.
 
 - **Tema:** o `applyGiroTheme` aplica cores, tipografia (Figtree), raios e medidas do Giro aos widgets do Material, no claro e no escuro.
-- **Marca:** a marca do produto entra pelo contrato de marca, o mesmo do React. O contraste é conferido.
+- **Marca:** a marca do produto entra pelo contrato de marca do Giro. O contraste é conferido.
 - **Componentes:** `GiroButton`, `GiroTextField`, `GiroSelect` e `GiroDialog`, onde a API do Material não expressa a regra do Giro.
-- **Tokens:** gerados dos mesmos JSON do React, com o mesmo nome.
-- **Ícones:** os Fluent (`fluentui_system_icons`), como no React.
+- **Tokens:** gerados dos JSON do `@giro-ds/tokens`, com o mesmo nome.
+- **Ícones:** os Fluent (`fluentui_system_icons`), os ícones do Giro.
 
 Documentação, situação de cada componente e exemplos: [giro.zanthusonline.com.br](https://giro.zanthusonline.com.br/comece-aqui) e o [Widgetbook](https://giro.zanthusonline.com.br/widgetbook/).
 

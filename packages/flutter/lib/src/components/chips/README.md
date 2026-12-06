@@ -4,7 +4,7 @@ Tema dos chips do Material: `Chip`, `InputChip`, `ChoiceChip`, `FilterChip` e `A
 
 ## Tokens e tema
 
-Os valores vêm do `GiroChipsSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `chips_theme.dart` (`giroChipsTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroChipsSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `chips_theme.dart` (`giroChipsTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -22,7 +22,7 @@ InputChip(
 
 O tema tem um fundo só (`backgroundColor`) e um fundo de escolhido (`selectedColor`). O tema aplica o `neutral` no fundo e o `brand` nos chips escolhidos. Para `success` e `alert`, passe o fundo no chip:
 
-| Variante do React | Fundo |
+| Variante | Fundo |
 | --- | --- |
 | `neutral` | `backgroundDefault` (do tema) |
 | `brand` | `backgroundBrand` (do tema, no chip escolhido) |
@@ -44,14 +44,12 @@ O tema não alcança o ícone de remover: o Material mostra o `Icons.cancel` em 
 deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),
 ```
 
-É o mesmo ícone do Chips do React. A lista dos widgets com ícone que o tema não troca está em [`lib/src/theme/README.md`](../../theme/README.md#ícones).
+A lista dos widgets com ícone que o tema não troca está em [`lib/src/theme/README.md`](../../theme/README.md#ícones).
 
-## Diferenças do React
+## Notas
 
-**Variante e cores.** O `variant` e o `backgroundColor` do React viram o `backgroundColor` do chip (veja Variantes); o `textColor` vira a cor do `labelStyle` e dos ícones.
+**Cores.** O fundo de cada variante vai no `backgroundColor` do chip (veja Variantes); a cor do texto, no `labelStyle` e na cor dos ícones.
 
-**Ícones.** O `leftIcon` é o `avatar`. O `rightIcon` do React aceita qualquer ícone; no Flutter, o ícone da direita é o de remover (`deleteIcon` com `onDeleted`).
+**Ícones.** O ícone da esquerda é o `avatar`. O da direita é o de remover (`deleteIcon` com `onDeleted`).
 
-**Desabilitado.** O `disabled` do React existe no `InputChip` (`isEnabled: false`) e nos chips de escolha (`onSelected: null`); o `Chip` simples não tem estado desabilitado.
-
-**Sem par no Flutter.** A `scale` (1, 1,5 ou 2) não existe no Flutter.
+**Desabilitado.** O `InputChip` desabilita com `isEnabled: false`, e os chips de escolha com `onSelected: null`; o `Chip` simples não tem estado desabilitado.

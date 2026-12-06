@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../tokens/giro_specs.dart';
 
-/// O tema do Tooltip do Material, a partir do GiroTooltipSpec: a caixa escura do React, com o
+/// O tema do Tooltip do Material, a partir do GiroTooltipSpec: a caixa escura do Giro, com o
 /// texto, o recuo e o canto dos tokens.
 TooltipThemeData giroTooltipTheme(GiroTooltipSpec s, TextStyle font) => TooltipThemeData(
       decoration: BoxDecoration(

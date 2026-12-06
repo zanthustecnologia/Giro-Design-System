@@ -4,7 +4,7 @@ Tema do `Card` do Material. Não há componente próprio: o `applyGiroTheme` dá
 
 ## Tokens e tema
 
-Os valores vêm do `GiroCardSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `card_theme.dart` (`giroCardTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroCardSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `card_theme.dart` (`giroCardTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -38,10 +38,10 @@ Card(
 | Fundo | `surfaceDefault` do tema |
 | Sombra e margem | nenhuma |
 
-## Diferenças do React
+## Notas
 
-**Recuo.** O Card do Material não tem padding: envolva o conteúdo num `Padding` com `GiroCardSpec.padding`, o recuo do `.card` do React.
+**Recuo.** O Card do Material não tem padding: envolva o conteúdo num `Padding` com `GiroCardSpec.padding`.
 
-**Hover.** O `hoverable` do React troca a borda para `borderHover` no hover. O Card do Material não muda com o mouse: no Flutter, o card clicável usa um `InkWell`, que mostra o realce do Material no hover e no toque.
+**Clicável.** O card clicável usa um `InkWell`, que mostra o realce do Material no hover e no toque.
 
-**Canto.** O `borderRadius` do React escolhe outro raio; no Flutter, passe um `shape` ao `Card`, com um raio dos tokens (`GiroTokens.radius*`).
+**Canto.** Para outro raio, passe um `shape` ao `Card`, com um raio dos tokens (`GiroTokens.radius*`).

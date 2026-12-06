@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import '../../giro_font.dart';
 import '../../tokens/giro_specs.dart';
 
-/// A variante do Callout, que escolhe a cor do fundo (o `variant` do React).
+/// A variante do Callout, que escolhe a cor do fundo.
 enum GiroCalloutVariant { neutral, brand, success, alert }
 
 /// O Callout do Giro: uma caixa de aviso no fluxo da página, com ícone, título, texto e botão de
-/// fechar opcionais, como o Callout do React.
+/// fechar opcionais.
 ///
 /// ```dart
 /// GiroCallout(
@@ -45,7 +45,7 @@ class GiroCallout extends StatelessWidget {
   /// O ícone, à esquerda, na cor do texto.
   final IconData? icon;
 
-  /// Chamado no botão de fechar. Com ele, o botão aparece (o `dismiss` e o `onDismiss` do React).
+  /// Chamado no botão de fechar. Com ele, o botão aparece.
   final VoidCallback? onDismiss;
 
   /// Troca a cor do fundo da variante.

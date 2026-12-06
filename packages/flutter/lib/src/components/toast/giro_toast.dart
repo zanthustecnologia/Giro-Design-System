@@ -5,11 +5,11 @@ import '../../giro_font.dart';
 import '../../tokens/giro_specs.dart';
 import '../../tokens/giro_tokens.dart';
 
-/// O tipo do Toast, que escolhe o ícone e a cor dele (o `iconType` do React).
+/// O tipo do Toast, que escolhe o ícone e a cor dele.
 enum GiroToastType { info, success, alert }
 
-/// O Toast do Giro: um [SnackBar] com o ícone do tipo, o título e o botão de fechar, como o
-/// Toast do React. Mostre com o `ScaffoldMessenger`:
+/// O Toast do Giro: um [SnackBar] com o ícone do tipo, o título e o botão de fechar.
+/// Mostre com o `ScaffoldMessenger`:
 ///
 /// ```dart
 /// ScaffoldMessenger.of(context).showSnackBar(
@@ -38,7 +38,7 @@ class GiroToast extends SnackBar {
           ),
         );
 
-  /// O tempo do React (`duration = 5000`).
+  /// O tempo padrão na tela: 5 segundos.
   static const Duration _defaultDuration = Duration(seconds: 5);
 }
 

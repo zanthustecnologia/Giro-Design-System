@@ -38,13 +38,13 @@ Nos componentes, a família vem de `giroFont(context)` (em `lib/src/giro_font.da
 
 ## Densidade
 
-No web e no desktop, o `ThemeData` do Material usa a densidade compacta, que tira 8 px da altura dos botões, chips, itens de lista e botões de ícone. O React não tem densidade, então o `applyGiroTheme` fixa a densidade padrão: o Giro tem o tamanho dos tokens em qualquer plataforma.
+No web e no desktop, o `ThemeData` do Material usa a densidade compacta, que tira 8 px da altura dos botões, chips, itens de lista e botões de ícone. O Giro não tem densidade, então o `applyGiroTheme` fixa a densidade padrão: o Giro tem o tamanho dos tokens em qualquer plataforma.
 
-Os estilos que também valem sem o `applyGiroTheme` fixam a densidade por conta própria: botões e menus usam a padrão (o botão tem `GiroButtonSpec.lgHeight` ou `smHeight`). Checkbox e radio usam a compacta, que dá a área de toque de `wrapperSize` (40 px), a mesma do React.
+Os estilos que também valem sem o `applyGiroTheme` fixam a densidade por conta própria: botões e menus usam a padrão (o botão tem `GiroButtonSpec.lgHeight` ou `smHeight`). Checkbox e radio usam a compacta, que dá a área de toque de `wrapperSize` (40 px).
 
 ## Ícones
 
-Os ícones do Giro são os Fluent (`FluentIcons`, do pacote `fluentui_system_icons`), como no React. Vários widgets do Material trazem um ícone do Material (Google) por padrão.
+Os ícones do Giro são os Fluent (`FluentIcons`, do pacote `fluentui_system_icons`). Vários widgets do Material trazem um ícone do Material (Google) por padrão.
 
 O `applyGiroTheme` troca os que o tema alcança:
 
@@ -60,7 +60,7 @@ Nos outros, o ícone é parâmetro do widget e precisa ser passado no app:
 
 | Widget | Parâmetro | Ícone Fluent |
 | --- | --- | --- |
-| `Chip`, `InputChip` | `deleteIcon` | `dismiss_circle_16_regular` (o do Chips do React) |
+| `Chip`, `InputChip` | `deleteIcon` | `dismiss_circle_16_regular` (o do Chips do Giro) |
 | `PopupMenuButton` | `icon` | `more_vertical_24_regular` |
 | `DropdownButton`, `DropdownButtonFormField` | `icon` | `chevron_down_16_regular` |
 | `DropdownMenu` | `trailingIcon` e `selectedTrailingIcon` | `chevron_down_16_regular` e `chevron_up_16_regular` |

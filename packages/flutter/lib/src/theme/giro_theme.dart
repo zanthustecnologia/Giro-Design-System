@@ -66,7 +66,7 @@ ThemeData applyGiroTheme(
     cardColor: keepColorScheme ? null : colors.surfaceDefault,
     dividerColor: keepColorScheme ? null : colors.borderSubtle,
     textTheme: textTheme,
-    // O React não tem densidade: o Giro tem o tamanho dos tokens em qualquer plataforma. Sem
+    // O Giro não tem densidade: tem o tamanho dos tokens em qualquer plataforma. Sem
     // isto, no desktop e na web o Material encolhe chips, listas e botões de ícone.
     visualDensity: VisualDensity.standard,
     extensions: [

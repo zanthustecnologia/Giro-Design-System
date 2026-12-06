@@ -6,8 +6,8 @@ import '../../tokens/giro_specs.dart';
 import '../../types/giro_types.dart';
 import '../buttons/giro_button.dart';
 
-/// O Drawer do Giro: o painel lateral do React, com título, botão de fechar, conteúdo com
-/// rolagem e rodapé. Use como `endDrawer` do Scaffold, que abre pela direita, como no React:
+/// O Drawer do Giro: o painel lateral, com título, botão de fechar, conteúdo com rolagem e
+/// rodapé. Use como `endDrawer` do Scaffold, que abre pela direita:
 ///
 /// ```dart
 /// Scaffold(
@@ -20,7 +20,7 @@ import '../buttons/giro_button.dart';
 /// // Abrir: Scaffold.of(context).openEndDrawer()
 /// ```
 ///
-/// Até [compactBreakpoint] de largura, ocupa a tela inteira, como no React. A caixa (cor, borda,
+/// Até [compactBreakpoint] de largura, ocupa a tela inteira. A caixa (cor, borda,
 /// véu) vem do tema do Drawer que o `applyGiroTheme` aplica.
 class GiroDrawer extends StatelessWidget {
   const GiroDrawer({
@@ -39,7 +39,7 @@ class GiroDrawer extends StatelessWidget {
   /// O conteúdo, com o recuo do Giro e rolagem.
   final Widget child;
 
-  /// Algo entre o título e o fechar (o `headerContent` do React).
+  /// Algo entre o título e o fechar.
   final Widget? headerContent;
 
   /// O rodapé, fixo embaixo do conteúdo.
@@ -48,10 +48,10 @@ class GiroDrawer extends StatelessWidget {
   /// Chamado no fechar. Sem ele, o botão fecha o drawer aberto pelo Scaffold.
   final VoidCallback? onClose;
 
-  /// A largura (o `customWidth` do React). Sem ela, a do token ([GiroDrawerSpec.width]).
+  /// A largura. Sem ela, a do token ([GiroDrawerSpec.width]).
   final double? width;
 
-  /// Até esta largura de tela, o drawer ocupa a tela inteira (o `max-width: 768px` do React).
+  /// Até esta largura de tela, o drawer ocupa a tela inteira.
   static const double compactBreakpoint = 768;
 
   @override

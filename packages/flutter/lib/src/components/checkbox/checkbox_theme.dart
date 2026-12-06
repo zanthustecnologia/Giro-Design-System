@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../tokens/giro_specs.dart';
 
 /// O tema do Checkbox do Material, a partir do GiroCheckboxSpec. A caixa tem o tamanho do
-/// Material (18 px, o mesmo do React); a área de toque vem da densidade compacta (40 px).
+/// Material (18 px); a área de toque vem da densidade compacta (40 px).
 CheckboxThemeData giroCheckboxTheme(GiroCheckboxSpec s) => CheckboxThemeData(
       fillColor: WidgetStateProperty.resolveWith((states) {
         if (!states.contains(WidgetState.selected)) return Colors.transparent;

@@ -5,10 +5,10 @@ import '../../tokens/giro_specs.dart';
 import '../../tokens/giro_tokens.dart';
 import '../../types/giro_types.dart';
 
-/// Onde o Popover se alinha no lado escolhido (o `align` do React).
+/// Onde o Popover se alinha no lado escolhido.
 enum GiroPopoverAlign { start, center, end }
 
-/// Abre e fecha um [GiroPopover] (o `open` e o `onOpenChange` do React).
+/// Abre e fecha um [GiroPopover].
 class GiroPopoverController extends ChangeNotifier {
   bool _open = false;
 
@@ -25,7 +25,7 @@ class GiroPopoverController extends ChangeNotifier {
   }
 }
 
-/// O Popover do Giro: uma caixa flutuante ao lado de um gatilho, como o Popover do React.
+/// O Popover do Giro: uma caixa flutuante ao lado de um gatilho.
 ///
 /// ```dart
 /// GiroPopover(
@@ -56,7 +56,7 @@ class GiroPopover extends StatefulWidget {
   /// O gatilho; chame `toggle`, `open` ou `close` do controle.
   final Widget Function(BuildContext context, GiroPopoverController popover) builder;
 
-  /// O conteúdo da caixa. O recuo fica com ele, como no React.
+  /// O conteúdo da caixa. O recuo fica com ele.
   final Widget content;
 
   /// Para abrir e fechar de fora. Sem ele, o widget guarda o próprio.
@@ -71,11 +71,11 @@ class GiroPopover extends StatefulWidget {
   /// O alinhamento da caixa nesse lado.
   final GiroPopoverAlign align;
 
-  /// A distância entre o gatilho e a caixa (o `sideOffset` do React, 8 px).
+  /// A distância entre o gatilho e a caixa (8 px).
   final double sideOffset;
 
   /// O gatilho é só a âncora: a caixa abre e fecha pelo controle, não fecha com um toque fora e
-  /// não leva o foco (o `asAnchor` do React).
+  /// não leva o foco.
   final bool asAnchor;
 
   @override

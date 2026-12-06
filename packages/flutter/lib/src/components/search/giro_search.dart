@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../../tokens/giro_specs.dart';
 
-/// Quando o [GiroSearch] chama o `onSearch`: a cada letra ou só no Enter (o `searchMode` do React).
+/// Quando o [GiroSearch] chama o `onSearch`: a cada letra ou só no Enter.
 enum GiroSearchMode { instant, onEnter }
 
-/// O Search do Giro: um [SearchBar] com o ícone de busca, o botão de limpar e o modo de busca do
-/// React.
+/// O Search do Giro: um [SearchBar] com o ícone de busca, o botão de limpar e o modo de busca
+/// ([GiroSearchMode]).
 ///
 /// ```dart
 /// GiroSearch(
@@ -50,7 +50,7 @@ class GiroSearch extends StatefulWidget {
 
   final GiroSearchMode searchMode;
 
-  /// Com `false`, o campo fica desabilitado (o `disabled` do React).
+  /// Com `false`, o campo fica desabilitado.
   final bool enabled;
 
   @override
@@ -94,7 +94,7 @@ class _GiroSearchState extends State<GiroSearch> {
         if (widget.searchMode == GiroSearchMode.onEnter) widget.onSearch?.call(value);
       },
       // O SearchBar repete o recuo dos lados (paddingInline) em volta do texto: entre o ícone e o
-      // texto fica o mesmo espaço, que é o gap do React.
+      // texto fica o mesmo espaço, que é o gap do Search.
       leading: Icon(
         FluentIcons.search_16_regular,
         size: GiroSearchSpec.iconSize,

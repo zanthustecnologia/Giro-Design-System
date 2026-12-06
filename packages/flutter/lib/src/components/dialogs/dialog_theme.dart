@@ -32,6 +32,6 @@ TextStyle giroDialogDescriptionStyle(GiroDialogSpec s, TextStyle font) => font.c
       color: s.descriptionColor,
     );
 
-/// A entrelinha da descrição no React (`line-height: 1.3` no SCSS). Não há token: a escala de
+/// A entrelinha da descrição (1,3). Não há token: a escala de
 /// entrelinha é em px e não tem o valor (20,8 px para 16 px).
 const double _descriptionLineHeight = 1.3;

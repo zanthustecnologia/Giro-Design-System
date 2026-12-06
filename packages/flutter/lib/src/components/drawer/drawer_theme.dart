@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../tokens/giro_specs.dart';
 import '../../tokens/giro_tokens.dart';
 
-/// O tema do Drawer do Material, a partir do GiroDrawerSpec: o painel lateral do React, reto,
+/// O tema do Drawer do Material, a partir do GiroDrawerSpec: o painel lateral do Giro, reto,
 /// com borda, sem sombra, na largura do token, sobre o véu do Giro.
 DrawerThemeData giroDrawerTheme(GiroDrawerSpec s) {
   final shape = RoundedRectangleBorder(side: BorderSide(color: s.border, width: GiroDrawerSpec.borderWidth));

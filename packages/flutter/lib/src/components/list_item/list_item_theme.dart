@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../tokens/giro_specs.dart';
 
-/// O tema do ListTile do Material, a partir do GiroListItemSpec: a linha do ListItem do React,
+/// O tema do ListTile do Material, a partir do GiroListItemSpec: a linha do ListItem do Giro,
 /// com a altura, o recuo, o canto e o texto dos tokens, e a cor de desabilitado.
 ListTileThemeData giroListTileTheme(GiroListItemSpec s, TextStyle font) {
   final color = WidgetStateColor.resolveWith(

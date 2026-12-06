@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../tokens/giro_specs.dart';
 
-/// O tema do Badge do Material, a partir do GiroBadgeSpec: o contador de alerta do React, com o
+/// O tema do Badge do Material, a partir do GiroBadgeSpec: o contador de alerta, com o
 /// tamanho do número e o do ponto sem número.
 BadgeThemeData giroBadgeTheme(GiroBadgeSpec s, TextStyle font) => BadgeThemeData(
       backgroundColor: s.backgroundDefault,

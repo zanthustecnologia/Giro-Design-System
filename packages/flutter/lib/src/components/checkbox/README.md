@@ -4,7 +4,7 @@ Tema do `Checkbox` do Material. Não há componente próprio: o `applyGiroTheme`
 
 ## Tokens e tema
 
-Os valores vêm do `GiroCheckboxSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `checkbox_theme.dart` (`giroCheckboxTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroCheckboxSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `checkbox_theme.dart` (`giroCheckboxTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -44,10 +44,8 @@ Para ter rótulo e área de toque juntos, use o `CheckboxListTile`, que também 
 
 O `Checkbox` não tem rótulo. Ao compor com um `Text`, use `GiroCheckboxSpec.labelFontSize`, `labelFontWeight` e `GiroCheckboxSpec.of(context).labelColorDefault` (ou `labelColorDisabled`), separados por `GiroCheckboxSpec.gap`.
 
-## Diferenças do React
+## Notas
 
-**Tamanho.** A caixa tem 18 px (no React, 22), medida fixa do Material. Decidido: fica o `Checkbox` do Material, sem desenho próprio. A área de toque tem os 40 px do React (`wrapperSize`).
+**Tamanho.** A caixa tem 18 px, medida fixa do Material. Decidido: fica o `Checkbox` do Material, sem desenho próprio. A área de toque tem 40 px (`wrapperSize`).
 
-**Estado.** O `checked` e o `defaultChecked` do React viram o `value`; o `indeterminate` é `value: null` com `tristate: true`. O `label` vira o `title` do `CheckboxListTile`.
-
-**Sem par no Flutter.** A `scale` (1, 1,5 ou 2) não existe no Flutter.
+**Estado.** O estado é o `value`; indeterminado é `value: null` com `tristate: true`. Com rótulo, use o `CheckboxListTile`, com o texto em `title`.

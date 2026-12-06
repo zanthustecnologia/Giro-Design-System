@@ -4,7 +4,7 @@ Tema do `ListTile` do Material. Não há componente próprio: o `applyGiroTheme`
 
 ## Tokens e tema
 
-Os valores vêm do `GiroListItemSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `list_item_theme.dart` (`giroListTileTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroListItemSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `list_item_theme.dart` (`giroListTileTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -20,7 +20,7 @@ ListTile(
 const ListTile(title: Text('Pedido cancelado'), enabled: false)
 ```
 
-Para o espaço entre itens do React (`spacing`), separe os itens com `SizedBox(height: GiroListItemSpec.spacing)`, por exemplo no `separatorBuilder` do `ListView.separated`.
+Para o espaço entre itens, separe os itens com `SizedBox(height: GiroListItemSpec.spacing)`, por exemplo no `separatorBuilder` do `ListView.separated`.
 
 ## Visual
 
@@ -33,12 +33,10 @@ Para o espaço entre itens do React (`spacing`), separe os itens com `SizedBox(h
 | Título e subtítulo | `titleFontSize` e `subtextFontSize`, peso `fontWeight` |
 | Texto e ícone | `color`; desabilitado, `colorDisabled` |
 
-## Diferenças do React
+## Notas
 
-**Hover.** O React pinta o fundo com `backgroundHover` no hover. O tema do ListTile não tem cor de hover: o Flutter mostra o realce translúcido do Material. Para o mesmo fundo, passe `hoverColor: GiroListItemSpec.of(context).backgroundHover` ao `ListTile`.
+**Hover.** O tema do ListTile não tem cor de hover: o `ListTile` mostra o realce translúcido do Material. Para pintar o fundo de hover do Giro, passe `hoverColor: GiroListItemSpec.of(context).backgroundHover` ao `ListTile`.
 
-**Sub-lista.** O React abre filhos com o chevron. No Flutter, use o `ExpansionTile`, que também recebe o tema, com o recuo `childrenIndent` nos filhos.
+**Sub-lista.** Use o `ExpansionTile`, que também recebe o tema, com o recuo `childrenIndent` nos filhos.
 
-**Variantes.** A `variant` do React vira o widget: `text` é o `ListTile`, `icon` é o `ListTile` com `leading` e `checkbox` é o `CheckboxListTile` (com `controlAffinity: ListTileControlAffinity.leading`). `text` e `subText` são `title` e `subtitle`; `checked` é o `value` do `CheckboxListTile`; `disabled` é `enabled: false`. A largura (`customWidth`) fica com o pai, num `SizedBox`.
-
-**Sem par no Flutter.** `scale`.
+**Variantes.** Só texto é o `ListTile`; com ícone, o `ListTile` com `leading`; com checkbox, o `CheckboxListTile` (com `controlAffinity: ListTileControlAffinity.leading`). Desabilitado é `enabled: false`. A largura fica com o pai, num `SizedBox`.

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../tokens/giro_specs.dart';
 
-/// O tema do SearchBar do Material, a partir do GiroSearchSpec: o campo de busca do React, com
+/// O tema do SearchBar do Material, a partir do GiroSearchSpec: o campo de busca do Giro, com
 /// a altura, o canto e a borda de cada estado (hover, foco, desabilitado), sem sombra.
 SearchBarThemeData giroSearchBarTheme(GiroSearchSpec s, TextStyle font) {
   final text = font.copyWith(fontSize: GiroSearchSpec.fontSize, fontWeight: GiroSearchSpec.fontWeight);
@@ -11,7 +11,7 @@ SearchBarThemeData giroSearchBarTheme(GiroSearchSpec s, TextStyle font) {
     backgroundColor: WidgetStatePropertyAll(s.background),
     shadowColor: const WidgetStatePropertyAll(Colors.transparent),
     surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-    // A borda já muda no hover e no foco, como no React: sem a camada do Material por cima.
+    // A borda já muda no hover e no foco: sem a camada do Material por cima.
     overlayColor: const WidgetStatePropertyAll(Colors.transparent),
     side: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.disabled)) {

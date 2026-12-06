@@ -5,7 +5,7 @@ import '../../giro_field.dart';
 import '../../giro_font.dart';
 import '../../tokens/giro_specs.dart';
 
-/// O TextArea do Giro: o campo de várias linhas do React, com a mesma moldura do
+/// O TextArea do Giro: o campo de várias linhas, com a mesma moldura do
 /// [GiroTextField] (rótulo, ajuda, erro) e o contador de caracteres.
 ///
 /// ```dart
@@ -39,7 +39,7 @@ class GiroTextArea extends StatefulWidget {
 
   final String? label;
 
-  /// O texto de exemplo, com o campo vazio (o `placeholder` do React).
+  /// O texto de exemplo, com o campo vazio.
   final String? hintText;
 
   /// A ajuda, abaixo do campo.
@@ -57,7 +57,7 @@ class GiroTextArea extends StatefulWidget {
   /// O máximo de caracteres; o que passar é cortado.
   final int? maxLength;
 
-  /// Mostra "12/200" à direita da ajuda; precisa de [maxLength] (o `charCount` do React).
+  /// Mostra "12/200" à direita da ajuda; precisa de [maxLength].
   final bool showCounter;
 
   /// Linhas mínimas. Sem elas, a altura mínima do token (`minHeight`).
@@ -135,7 +135,7 @@ class _GiroTextAreaState extends State<GiroTextArea> {
             hintText: widget.hintText,
             // O erro aparece abaixo (GiroFieldFrame): aqui ele só marca o estado.
             error: widget.errorText != null ? const SizedBox.shrink() : null,
-            // No React, a borda fica por fora do recuo do texto.
+            // A borda fica por fora do recuo do texto.
             contentPadding: EdgeInsets.symmetric(
               horizontal: GiroTextAreaSpec.paddingInline + inset,
               vertical: GiroTextAreaSpec.paddingBlock + inset,

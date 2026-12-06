@@ -7,7 +7,7 @@ import 'dialog_theme.dart';
 
 /// Dialog do Design System: título + descrição + até 2 ações (primária/secundária).
 ///
-/// Reflete as regras do Dialog React: ação secundária (outlined) só aparece
+/// Regras do Dialog do Giro: ação secundária (outlined) só aparece
 /// quando [textSecondaryAction] é informado; a primária (filled) é sempre exibida.
 /// Para casos fora desse padrão, use o AlertDialog ou o SimpleDialog do Material: o
 /// applyGiroTheme aplica neles o mesmo tema.
@@ -37,13 +37,13 @@ class GiroDialog extends StatelessWidget {
     final spec = GiroDialogSpec.of(context);
     final font = giroFont(context);
     final screen = MediaQuery.sizeOf(context);
-    // No React, a largura e a altura máxima são as do conteúdo: o espaço interno e a borda
+    // A largura e a altura máxima são as do conteúdo: o espaço interno e a borda
     // ficam por fora (400 + 2 × 24 + 2 × 1 = 450 px).
     const chrome = 2 * (GiroDialogSpec.padding + GiroDialogSpec.borderWidth);
     final width = (screen.width <= _compactBreakpoint ? GiroDialogSpec.widthCompact : GiroDialogSpec.width) + chrome;
 
     return Dialog(
-      // Sem a margem do Material (40 px dos lados): como no React, a largura vem só do token.
+      // Sem a margem do Material (40 px dos lados): a largura vem só do token.
       insetPadding: EdgeInsets.zero,
       backgroundColor: spec.background,
       surfaceTintColor: Colors.transparent,
@@ -100,7 +100,7 @@ class GiroDialog extends StatelessWidget {
   }
 }
 
-// Como no React: até 1024 px de largura, o diálogo compacto; altura até metade da tela.
+// Até 1024 px de largura, o diálogo compacto; altura até metade da tela.
 // Exceções do Flutter: o CSS usa esses valores em media query e em vh, que não viram token.
 const double _compactBreakpoint = 1024;
 const double _maxHeightFactor = 0.5;

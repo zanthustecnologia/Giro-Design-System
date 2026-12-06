@@ -7,8 +7,8 @@ import '../../tokens/giro_specs.dart';
 import '../../types/giro_types.dart';
 import '../buttons/giro_button.dart';
 
-/// O Quantity do Giro: o campo de quantidade do React, com os botões de menos e mais em volta
-/// do número.
+/// O Quantity do Giro: o campo de quantidade, com os botões de menos e mais em volta do
+/// número.
 ///
 /// ```dart
 /// GiroQuantity(
@@ -47,13 +47,13 @@ class GiroQuantity extends StatefulWidget {
   /// Chamado quando o valor muda, pelos botões, pelo teclado ou pelo que se digita.
   final ValueChanged<double>? onChanged;
 
-  /// O menor valor (o `minValue` do React).
+  /// O menor valor.
   final double min;
 
-  /// O maior valor (o `maxValue` do React).
+  /// O maior valor.
   final double max;
 
-  /// Quanto os botões e as setas somam ou tiram (o `valueIncrement` do React).
+  /// Quanto os botões e as setas somam ou tiram.
   final double step;
 
   /// Aceita casas decimais.
@@ -188,7 +188,7 @@ class _GiroQuantityState extends State<GiroQuantity> {
     final canDecrease = enabled && _value > widget.min;
     final canIncrease = enabled && _value < widget.max;
 
-    // A largura do campo: o número digitado, ou [inputSize] caracteres (o `size` do input no React).
+    // A largura do campo: o número digitado, ou [inputSize] caracteres.
     final sample = widget.inputSize != null
         ? '0' * widget.inputSize!
         : (_controller.text.isEmpty ? '0' : _controller.text);

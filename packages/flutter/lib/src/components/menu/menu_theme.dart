@@ -4,7 +4,7 @@ import '../../tokens/giro_specs.dart';
 import '../../tokens/giro_tokens.dart';
 
 /// A caixa dos menus do Material (`MenuAnchor`, `MenuBar`, `DropdownMenu`), a partir do
-/// GiroMenuSpec: fundo, borda, raio, espaço interno e largura mínima do Menu do React.
+/// GiroMenuSpec: fundo, borda, raio, espaço interno e largura mínima do Menu do Giro.
 MenuStyle giroMenuStyle(GiroMenuSpec s) => MenuStyle(
       backgroundColor: WidgetStatePropertyAll(s.background),
       surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -18,7 +18,7 @@ MenuStyle giroMenuStyle(GiroMenuSpec s) => MenuStyle(
     );
 
 /// Os itens dos menus do Material (`MenuItemButton`, `SubmenuButton`), como os do Menu do
-/// React: altura, espaço lateral, texto, ícone e o fundo de hover.
+/// Giro: altura, espaço lateral, texto, ícone e o fundo de hover.
 ButtonStyle giroMenuItemStyle(GiroMenuSpec s, TextStyle font) {
   final disabled = WidgetStateProperty.resolveWith<Color?>(
     (states) => states.contains(WidgetState.disabled) ? s.itemColorDisabled : s.itemColor,
@@ -44,12 +44,12 @@ ButtonStyle giroMenuItemStyle(GiroMenuSpec s, TextStyle font) {
       RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(GiroMenuSpec.radius))),
     ),
     visualDensity: VisualDensity.standard,
-    // Com a área de toque do Material, o item cresce para 48 px; o do React tem itemHeight.
+    // Com a área de toque do Material, o item cresce para 48 px; o do Giro tem itemHeight.
     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
   );
 }
 
-/// O menu do `PopupMenuButton`, com a mesma caixa e o mesmo texto do Menu do React.
+/// O menu do `PopupMenuButton`, com a mesma caixa e o mesmo texto do Menu do Giro.
 PopupMenuThemeData giroPopupMenuTheme(GiroMenuSpec s, TextStyle font) => PopupMenuThemeData(
       color: s.background,
       surfaceTintColor: Colors.transparent,
@@ -74,7 +74,7 @@ OutlinedBorder _shape(GiroMenuSpec s) => RoundedRectangleBorder(
       side: BorderSide(color: s.border, width: GiroMenuSpec.borderWidth),
     );
 
-/// A sombra do Menu do React é `shadow.overlay`. O Material não desenha um box-shadow nos
+/// A sombra do Menu do Giro é `shadow.overlay`. O Material não desenha um box-shadow nos
 /// menus, só a sombra da elevação: a elevação usada é a metade do desfoque do token, a que
 /// mais se aproxima dele.
 BoxShadow get _shadow => GiroTokens.shadowOverlay.first;

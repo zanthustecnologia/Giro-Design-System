@@ -4,7 +4,7 @@ import '../../giro_font.dart';
 import '../../tokens/giro_specs.dart';
 import '../../types/giro_types.dart';
 
-/// O Avatar do Giro: o círculo do React com a foto, ou, sem ela, as iniciais ou um ícone.
+/// O Avatar do Giro: o círculo com a foto, ou, sem ela, as iniciais ou um ícone.
 ///
 /// ```dart
 /// GiroAvatar(text: 'AM')
@@ -12,7 +12,7 @@ import '../../types/giro_types.dart';
 /// const GiroAvatar(icon: FluentIcons.person_24_regular)
 /// ```
 ///
-/// Enquanto a foto carrega, ou se ela falhar, aparecem o ícone ou o texto, como no React.
+/// Enquanto a foto carrega, ou se ela falhar, aparecem o ícone ou o texto.
 class GiroAvatar extends StatelessWidget {
   const GiroAvatar({
     this.text,
@@ -29,7 +29,7 @@ class GiroAvatar extends StatelessWidget {
   /// O ícone, no lugar do texto (Fluent).
   final IconData? icon;
 
-  /// A foto (o `src` do React).
+  /// A foto.
   final ImageProvider? image;
 
   /// `GiroSize.lg` ou `GiroSize.sm`.

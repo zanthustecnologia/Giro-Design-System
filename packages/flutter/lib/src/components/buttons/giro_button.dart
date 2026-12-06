@@ -159,7 +159,7 @@ class GiroButton extends StatelessWidget {
     return button;
   }
 
-  /// Espaço interno de cada lado. Com ícone, o lado do ícone é menor (como no React).
+  /// Espaço interno de cada lado. Com ícone, o lado do ícone é menor.
   EdgeInsetsDirectional _padding() {
     final (double side, double iconSide) = switch ((variant, _isLg)) {
       (GiroButtonVariant.text, true) => (GiroButtonSpec.textLgPaddingInline, GiroButtonSpec.textLgPaddingInline),

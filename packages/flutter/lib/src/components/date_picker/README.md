@@ -4,7 +4,7 @@ Tema dos seletores de data e de hora do Material. Não há componente próprio: 
 
 ## Tokens e tema
 
-As cores e medidas vêm do `GiroCalendarSpec` (o calendário) e do `GiroDialogSpec` (a caixa), gerados de `packages/tokens/src/components`, os mesmos tokens do React, e seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `lib/src/components/date_picker/date_picker_theme.dart` (`giroDatePickerTheme` e `giroTimePickerTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+As cores e medidas vêm do `GiroCalendarSpec` (o calendário) e do `GiroDialogSpec` (a caixa), gerados de `packages/tokens/src/components`, e seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `lib/src/components/date_picker/date_picker_theme.dart` (`giroDatePickerTheme` e `giroTimePickerTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -58,10 +58,10 @@ showDatePicker(
 
 As setas de mês e a seta do ano são fixas no Material: ficam com os ícones dele.
 
-## Diferenças do React
+## Notas
 
-**Campo e calendário.** O DatePicker do React é um campo com o calendário embaixo. No Flutter, o calendário abre num diálogo, pelo `showDatePicker`, que devolve a data escolhida (o `onChange` do React).
+**Diálogo.** O calendário abre num diálogo, pelo `showDatePicker`, que devolve a data escolhida.
 
-**Props com par.** O `label` vira o `helpText` (o título do diálogo); o `value` e o `defaultValue`, o `initialDate`; o `minDate` e o `maxDate`, o `firstDate` e o `lastDate`; o `showCalendar: false`, o `initialEntryMode: DatePickerEntryMode.inputOnly`. O `locale` é o idioma do app (`localizationsDelegates` com o `flutter_localizations`) ou o `locale` do `showDatePicker`.
+**Parâmetros.** O `helpText` é o título do diálogo; o `initialDate`, a data de partida; o `firstDate` e o `lastDate`, os limites; o `initialEntryMode: DatePickerEntryMode.inputOnly` abre direto na digitação. O idioma é o do app (`localizationsDelegates` com o `flutter_localizations`) ou o `locale` do `showDatePicker`.
 
-**Sem par.** O campo do React e as props dele (`helperText`, `error`, `required`, `disabled` e `scale`) e a posição do calendário (`calendarSide` e `calendarAlign`): o diálogo abre no centro. Para um campo, monte o `GiroTextField` com um botão que abre o `showDatePicker`.
+**Campo de data.** O diálogo abre no centro. Para um campo, monte o `GiroTextField` com um botão que abre o `showDatePicker`.

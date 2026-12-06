@@ -4,7 +4,7 @@ Campo de texto do Giro: rótulo, campo, ajuda ou erro, e o botão de limpar.
 
 ## Tokens e tema
 
-Os valores vêm do `GiroTextFieldSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `lib/src/giro_field.dart` (`giroInputDecorationTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroTextFieldSpec` (gerado de `packages/tokens/src/components`) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `lib/src/giro_field.dart` (`giroInputDecorationTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -61,7 +61,7 @@ Quando `suffixIcon` é fornecido e não há botão de limpar ativo:
 
 ## Acessibilidade
 
-O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`), com as mesmas regras do React (`htmlFor`, `aria-describedby`, `aria-required`, `aria-invalid` e `aria-live`):
+O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`):
 
 - o rótulo dá nome ao campo, e a ajuda ou o erro o descrevem. O leitor de tela lê tudo num nó só, sem repetir o rótulo e a ajuda visíveis;
 - `required` marca o campo como obrigatório, e `errorText` o marca como inválido;
@@ -75,7 +75,7 @@ Com o texto a 200%, a linha do campo ainda cabe na altura do token (teste em `te
 Com `errorText` no `InputDecoration`, o Flutter aumenta o campo para caber a mensagem. Para manter a altura do Giro, o campo recebe só o estado de erro (`error` vazio, que pinta a borda e o ícone) e a mensagem vai abaixo dele.
 
 ### Espaço interno só nas laterais
-O `contentPadding` tem só o espaço lateral do token mais a borda, como o React. O espaço vertical padrão do Flutter empurraria o texto para baixo; sem ele, o texto fica centrado na altura do campo.
+O `contentPadding` tem só o espaço lateral do token mais a borda. O espaço vertical padrão do Flutter empurraria o texto para baixo; sem ele, o texto fica centrado na altura do campo.
 
 ### `suffixIcon` vs `suffix`
 O componente usa `suffixIcon` (fora do `contentPadding`) para o botão X e ícones externos. A abordagem com `suffix` (inline com o texto) foi testada mas causou quebra de layout.
@@ -83,11 +83,9 @@ O componente usa `suffixIcon` (fora do `contentPadding`) para o botão X e ícon
 ### Controller interno
 Se `controller` não for fornecido, o componente cria e gerencia um `TextEditingController` interno. Ao trocar o controller externamente via `didUpdateWidget`, o controller interno é descartado corretamente.
 
-## Diferenças do React
+## Notas
 
-**Nomes.** `placeholder` é `hintText`; `error` e `errorMessage` são um só `errorText`; `icon` é `suffixIcon` (à direita, como no React); `value` fica com o `controller`; `disabled` é `enabled: false`. O `type` vira `keyboardType` (`email`, `number`, `tel`, `url`), e `type="password"` é `obscureText: true`.
-
-**Sem par no Flutter.** O `scale`, o teclado virtual (`virtualKeyboard`, `attachedToVirtualKeyboard`), o `disableAutoComplete` e a dica no rótulo (`tooltipText`, `tooltipSide`, `tooltipAlign`).
+**Tipo de campo.** O `keyboardType` escolhe o teclado (`email`, `number`, `tel`, `url`), e `obscureText: true` esconde a senha. O ícone fica à direita, em `suffixIcon`; o texto fica com o `controller`.
 
 ## Limitações Conhecidas
 
@@ -100,5 +98,5 @@ Stories em `apps/widgetbook-flutter/lib/stories/text_field/text_field_story.dart
 
 | Story | Descrição |
 |-------|-----------|
-| Playground | Um knob para cada prop do React que existe no Flutter |
+| Playground | Um knob para cada parâmetro do campo |
 | Variações | Padrão, obrigatório, com erro, desabilitado e com ícone, empilhados |
