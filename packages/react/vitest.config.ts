@@ -8,6 +8,9 @@ export default defineConfig({
     setupFiles: ['./vitest.setup.ts'],
     css: true,
     exclude: ['**/node_modules/**', '**/dist/**', '**/.deprecated/**'],
+    // Na CI, o resultado também vai para reports/junit.xml: o GitLab mostra os testes no MR.
+    reporters: process.env.CI ? ['default', 'junit'] : ['default'],
+    outputFile: { junit: 'reports/junit.xml' },
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

@@ -36,6 +36,7 @@ dist-ssr
 storybook-static
 
 coverage
+reports
 
 # Android
 *.iml

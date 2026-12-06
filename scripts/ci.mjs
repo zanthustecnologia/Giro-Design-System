@@ -1,0 +1,79 @@
+// Os passos de cada job da CI (.gitlab-ci.yml). O mesmo comando roda na sua máquina:
+//
+//   pnpm ci:node        React, tokens, utilities, MCP e Hub
+//   pnpm ci:flutter     flutter_giro e Widgetbook (precisa do Flutter instalado)
+//   pnpm ci:storybook   o build do Storybook
+//
+// Os passos rodam em ordem. Se um falha, os seguintes não rodam, e o fim do log diz qual foi
+// e o comando para repetir só ele. O que cada passo roda vem dos package.json (não se repete aqui).
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+/** Um script do package.json de uma pasta, rodado nela (o mesmo que `pnpm run <script>` ali). */
+const script = (dir, name) => {
+  const command = JSON.parse(readFileSync(`${dir}/package.json`, 'utf8')).scripts?.[name];
+  if (!command) throw new Error(`${dir}/package.json não tem o script "${name}".`);
+  return { command, cwd: dir, again: `cd ${dir} && pnpm run ${name}` };
+};
+
+/** Arquivos gerados que ficam no Git: depois do build, precisam estar iguais ao commit. */
+const GENERATED = [
+  'packages/tokens/build',
+  'packages/flutter/lib/src/tokens',
+  'packages/mcp/src/data',
+  'packages/version/src/generated',
+];
+
+const generatedUpToDate = () => {
+  const changed = spawnSync('git', ['status', '--porcelain', '--', ...GENERATED], { encoding: 'utf8' }).stdout.trim();
+  if (!changed) return true;
+  console.error(`Estes arquivos gerados mudaram no build e não estão no commit:\n${changed}`);
+  console.error('Rode "pnpm build" (ou o build do pacote) na sua máquina e faça commit deles.');
+  return false;
+};
+
+const JOBS = {
+  node: [
+    {
+      title: 'Lint, tipos, testes e build (React, tokens, utilities, MCP e Hub)',
+      command: 'pnpm turbo run lint typecheck test build --filter=!flutter_giro --filter=!widgetbook-flutter',
+    },
+    { title: 'Testes dos scripts de lançamento', command: 'pnpm test:release' },
+    { title: 'Respostas da IA do Hub (mínimo de 90% de acertos)', command: 'pnpm --filter hub eval:ai -- --min 0.9' },
+    { title: 'Arquivos gerados em dia', check: generatedUpToDate, again: 'pnpm build' },
+  ],
+  flutter: [
+    { title: 'Analyzer do flutter_giro', ...script('packages/flutter', 'lint') },
+    { title: 'Testes do flutter_giro', ...script('packages/flutter', 'test') },
+    { title: 'Analyzer do Widgetbook', ...script('apps/widgetbook-flutter', 'lint') },
+    { title: 'Testes do Widgetbook', ...script('apps/widgetbook-flutter', 'test') },
+    { title: 'Build web do Widgetbook', ...script('apps/widgetbook-flutter', 'build-widgetbook') },
+  ],
+  storybook: [{ title: 'Build do Storybook', ...script('apps/storybook-react', 'build-storybook') }],
+};
+
+const job = process.argv[2];
+const steps = JOBS[job];
+if (!steps) {
+  console.error(`Job desconhecido: "${job}". Use: ${Object.keys(JOBS).join(', ')}.`);
+  process.exit(1);
+}
+// No job do Flutter, a falta do Flutter é erro (sem isso, o scripts/flutter.mjs só avisa e pula).
+if (job === 'flutter') process.env.GIRO_REQUIRE_FLUTTER = '1';
+
+for (const [index, step] of steps.entries()) {
+  const label = `[${index + 1}/${steps.length}] ${step.title}`;
+  console.log(`\n▶ ${label}\n`);
+  const started = Date.now();
+  const ok = step.check
+    ? step.check()
+    : spawnSync(step.command, { cwd: step.cwd ?? '.', stdio: 'inherit', shell: true }).status === 0;
+  const seconds = Math.round((Date.now() - started) / 1000);
+  if (!ok) {
+    console.error(`\n✗ Falhou: ${label} (${seconds}s)`);
+    console.error(`  Para repetir só este passo: ${step.again ?? step.command}`);
+    process.exit(1);
+  }
+  console.log(`\n✓ ${label} (${seconds}s)`);
+}
+console.log(`\n✓ Job ${job}: tudo certo.`);

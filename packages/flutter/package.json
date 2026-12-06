@@ -4,7 +4,7 @@
   "private": true,
   "description": "Liga o pacote Flutter ao pipeline do monorepo: lint, test e versão. O changesets muda a versão aqui e o scripts/sync-flutter-version.mjs a copia para o pubspec.yaml; as dependências ficam no pubspec.yaml.",
   "scripts": {
-    "lint": "node ../../scripts/flutter.mjs analyze --no-fatal-infos",
+    "lint": "node ../../scripts/flutter.mjs analyze",
     "test": "node ../../scripts/flutter.mjs test"
   }
 }

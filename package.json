@@ -25,6 +25,9 @@
     "changeset": "changeset",
     "changeset:version": "node scripts/ensure-mcp-release.mjs && changeset version && node scripts/sync-flutter-version.mjs && pnpm --filter @giro-ds/version generate",
     "test:release": "node --test scripts/ensure-mcp-release.test.mjs scripts/sync-flutter-version.test.mjs",
+    "ci:node": "node scripts/ci.mjs node",
+    "ci:flutter": "node scripts/ci.mjs flutter",
+    "ci:storybook": "node scripts/ci.mjs storybook",
     "changeset:publish": "changeset publish --provenance --tag latest",
     "release": "pnpm run changeset:version && pnpm run build && pnpm run changeset:publish"
   },
