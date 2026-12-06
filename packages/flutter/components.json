@@ -1,5 +1,12 @@
 {
   "components": {
+    "AppBar": {
+      "status": "theme",
+      "widget": "AppBar",
+      "flutterOnly": true,
+      "widgetbook": "componentes/appbar/playground",
+      "readme": "lib/src/components/app_bar/README.md"
+    },
     "Avatar": {
       "status": "giro",
       "widget": "GiroAvatar",
@@ -200,7 +207,6 @@
     "Stepper"
   ],
   "flutterOnly": [
-    "AppBar",
     "Autocomplete",
     "Divider",
     "NavigationBar",

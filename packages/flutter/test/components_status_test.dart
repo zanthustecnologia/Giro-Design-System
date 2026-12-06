@@ -12,11 +12,13 @@ import 'package:flutter_test/flutter_test.dart';
 // `replaces` (em `giro` e `theme`) lista os widgets do Material que o componente substitui, e
 // `hidden`, os que o Giro não usa: o flutter_giro.dart reexporta o Material sem todos eles.
 // `replacedBy` diz o widget do Giro de um substituído, quando não é o `widget` do componente.
-// `flutterOnly: true` marca o componente do Giro que só existe no Flutter (o Hub o mostra sem React);
+// `flutterOnly: true` marca o componente do Giro que só existe no Flutter, próprio (`giro`) ou um widget
+// do Material com o tema do Giro (`theme`); o Hub o mostra sem React.
 // a lista `flutterOnly` da raiz são os widgets do Material que o Giro ainda vai integrar.
 
 /// O tema do Material de cada widget que aparece no components.json.
 final Map<String, Object? Function(ThemeData)> _themeOf = {
+  'AppBar': (t) => t.appBarTheme,
   'Badge': (t) => t.badgeTheme,
   'Card': (t) => t.cardTheme,
   'Checkbox': (t) => t.checkboxTheme,
@@ -91,13 +93,13 @@ void main() {
     expect(hidden, expected);
   });
 
-  test('só no Flutter: componente giro, fora da lista do que falta integrar', () {
+  test('só no Flutter: componente giro ou theme, fora da lista do que falta integrar', () {
     final toIntegrate = (json['flutterOnly'] as List<dynamic>).cast<String>();
     for (final MapEntry(key: name, value: entry) in components.entries) {
       final only = entry['flutterOnly'];
       if (only == null) continue;
       expect(only, isTrue, reason: '$name: flutterOnly é true ou não aparece');
-      expect(entry['status'], 'giro', reason: '$name: só no Flutter, o componente é do Giro');
+      expect(entry['status'], anyOf('giro', 'theme'), reason: '$name: só no Flutter, o componente é do Giro ou tem o tema dele');
       expect(toIntegrate, isNot(contains(name)), reason: '$name: já integrado, sai da lista flutterOnly da raiz');
     }
   });

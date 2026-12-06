@@ -7,6 +7,14 @@ import type { FlutterComponent } from '../../types.js';
 
 /** Situação de cada componente do Giro no Flutter, pelo nome oficial (Figma e React). */
 export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
+  "AppBar": {
+    "status": "theme",
+    "widget": "AppBar",
+    "flutterOnly": true,
+    "widgetbook": "componentes/appbar/playground",
+    "readme": "lib/src/components/app_bar/README.md",
+    "example": "Scaffold(\n  appBar: AppBar(\n    title: const Text('Pedidos'),\n    actions: [\n      GiroButton.text(\n        text: 'Buscar',\n        icon: const Icon(FluentIcons.search_24_regular),\n        iconOnly: true,\n        onPressed: buscar,\n      ),\n    ],\n  ),\n  body: listaDePedidos,\n)"
+  },
   "Avatar": {
     "status": "giro",
     "widget": "GiroAvatar",
@@ -276,7 +284,6 @@ export const FLUTTER_HIDDEN: string[] = [
 
 /** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = [
-  "AppBar",
   "Autocomplete",
   "Divider",
   "NavigationBar",

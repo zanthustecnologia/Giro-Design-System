@@ -32,6 +32,16 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
 
 <svg class="cart" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
   {
+    name === 'AppBar' && (
+      <g>
+        <rect class="soft" x="54.5" y="10.5" width="51" height="76" rx="8" />
+        <path class="fill accent" d="M54.5 28.5v-10a8 8 0 0 1 8-8h35a8 8 0 0 1 8 8v10z" />
+        <path d="M65.5 16.5l-3 3 3 3M62.5 19.5h7M74.5 19.5h14" />
+        <path class="soft" d="M62.5 38.5h36M62.5 48.5h28M62.5 58.5h36M62.5 68.5h22" />
+      </g>
+    )
+  }
+  {
     name === 'Avatar' && (
       <g>
         <circle class="accent" cx="80" cy="48" r="24" />

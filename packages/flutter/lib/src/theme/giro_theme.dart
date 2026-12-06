@@ -1,6 +1,7 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
+import '../components/app_bar/app_bar_theme.dart';
 import '../components/badge/badge_theme.dart';
 import '../components/bottom_sheet/bottom_sheet_theme.dart';
 import '../components/buttons/button_theme.dart';
@@ -103,6 +104,7 @@ ThemeData applyGiroTheme(
     ),
     segmentedButtonTheme: giroSegmentedButtonTheme(GiroToggleButtonSpec(colors), font),
     bottomSheetTheme: giroBottomSheetTheme(GiroBottomSheetSpec(colors)),
+    appBarTheme: giroAppBarTheme(GiroAppBarSpec(colors), font),
     checkboxTheme: giroCheckboxTheme(GiroCheckboxSpec(colors)),
     radioTheme: giroRadioTheme(GiroRadioSpec(colors)),
     switchTheme: giroSwitchTheme(GiroSwitchSpec(colors)),

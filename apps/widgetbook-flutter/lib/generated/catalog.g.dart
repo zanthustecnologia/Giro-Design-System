@@ -24,6 +24,25 @@ class GiroDoc {
 
 /// Componentes do Giro no Flutter, pelo nome do catálogo.
 const giroDocs = <String, GiroDoc>{
+  'AppBar': GiroDoc(
+    widget: 'AppBar',
+    summary: 'Barra do topo com o título, o voltar e as ações da página.',
+    example: r'''
+Scaffold(
+  appBar: AppBar(
+    title: const Text('Pedidos'),
+    actions: [
+      GiroButton.text(
+        text: 'Buscar',
+        icon: const Icon(FluentIcons.search_24_regular),
+        iconOnly: true,
+        onPressed: buscar,
+      ),
+    ],
+  ),
+  body: listaDePedidos,
+)''',
+  ),
   'Avatar': GiroDoc(
     widget: 'GiroAvatar',
     summary: 'Representa uma pessoa ou entidade com foto, ícone ou iniciais.',
