@@ -1358,12 +1358,6 @@ class GiroNavigationDrawerSpec {
   /// `--navigation-drawer-item-height`
   static const double itemHeight = GiroTokens.sizeComponentXl;
 
-  /// `--navigation-drawer-item-padding-inline`
-  static const double itemPaddingInline = GiroTokens.spaceInsetMd;
-
-  /// `--navigation-drawer-item-gap`
-  static const double itemGap = GiroTokens.spaceGapSm;
-
   /// `--navigation-drawer-indicator-radius`
   static const double indicatorRadius = GiroTokens.radiusFull;
 
@@ -1404,11 +1398,8 @@ class GiroNavigationRailSpec {
   /// `--navigation-rail-label-color-selected`
   Color get labelColorSelected => colors.textBrand;
 
-  /// `--navigation-rail-width`
-  static const double width = 80.0;
-
-  /// `--navigation-rail-gap`
-  static const double gap = GiroTokens.spaceGapXs;
+  /// `--navigation-rail-min-width`
+  static const double minWidth = 80.0;
 
   /// `--navigation-rail-indicator-radius`
   static const double indicatorRadius = GiroTokens.radiusFull;

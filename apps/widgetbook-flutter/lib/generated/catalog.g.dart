@@ -342,6 +342,63 @@ Scaffold(
   ),
 )''',
   ),
+  'NavigationDrawer': GiroDoc(
+    widget: 'NavigationDrawer',
+    summary: 'Gaveta lateral com todas as seções do app, para quando não cabem na barra de baixo.',
+    example: r'''
+Scaffold(
+  appBar: AppBar(title: const Text('Pedidos')),
+  drawer: NavigationDrawer(
+    selectedIndex: atual,
+    onDestinationSelected: (index) {
+      setState(() => atual = index);
+      Navigator.pop(context);
+    },
+    children: const [
+      NavigationDrawerDestination(
+        icon: Icon(FluentIcons.home_24_regular),
+        selectedIcon: Icon(FluentIcons.home_24_filled),
+        label: Text('Início'),
+      ),
+      NavigationDrawerDestination(
+        icon: Icon(FluentIcons.receipt_24_regular),
+        selectedIcon: Icon(FluentIcons.receipt_24_filled),
+        label: Text('Pedidos'),
+      ),
+    ],
+  ),
+  body: secoes[atual],
+)''',
+  ),
+  'NavigationRail': GiroDoc(
+    widget: 'NavigationRail',
+    summary: 'Coluna de navegação à esquerda, para janelas largas como tablet e desktop.',
+    example: r'''
+Scaffold(
+  body: Row(
+    children: [
+      NavigationRail(
+        selectedIndex: atual,
+        onDestinationSelected: (index) => setState(() => atual = index),
+        destinations: const [
+          NavigationRailDestination(
+            icon: Icon(FluentIcons.home_24_regular),
+            selectedIcon: Icon(FluentIcons.home_24_filled),
+            label: Text('Início'),
+          ),
+          NavigationRailDestination(
+            icon: Icon(FluentIcons.receipt_24_regular),
+            selectedIcon: Icon(FluentIcons.receipt_24_filled),
+            label: Text('Pedidos'),
+          ),
+        ],
+      ),
+      const VerticalDivider(width: 1),
+      Expanded(child: secoes[atual]),
+    ],
+  ),
+)''',
+  ),
   'Popover': GiroDoc(
     widget: 'GiroPopover',
     summary: 'Painel flutuante com conteúdo interativo, preso a um elemento.',

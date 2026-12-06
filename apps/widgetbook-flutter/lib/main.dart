@@ -21,6 +21,8 @@ import 'stories/filter/filter_story.dart';
 import 'stories/list_tile/list_tile_story.dart';
 import 'stories/menu/menu_story.dart';
 import 'stories/navigation_bar/navigation_bar_story.dart';
+import 'stories/navigation_drawer/navigation_drawer_story.dart';
+import 'stories/navigation_rail/navigation_rail_story.dart';
 import 'stories/popover/popover_story.dart';
 import 'stories/search/search_story.dart';
 import 'stories/segmented_button/segmented_button_story.dart';
@@ -64,6 +66,8 @@ List<WidgetbookNode> giroDirectories() => [
           listTileStory(),
           menuStory(),
           navigationBarStory(),
+          navigationDrawerStory(),
+          navigationRailStory(),
           popoverStory(),
           quantityStory(),
           radioStory(),

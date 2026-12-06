@@ -51,6 +51,6 @@ Scaffold(
 
 **Rótulos.** O rótulo aparece sempre, para o destino não depender só do ícone. O `labelBehavior` ainda troca isso numa barra.
 
-**Quantidade.** De três a cinco destinos. Com mais, use o `NavigationDrawer` dentro do `GiroDrawer`. Em janelas largas, troque a barra pelo `NavigationRail`.
+**Quantidade.** De três a cinco destinos. Com mais, use o `NavigationDrawer` no `drawer` do `Scaffold`. Em janelas largas, troque a barra pelo `NavigationRail`.
 
 **Contador.** Para um número sobre o ícone, envolva o ícone num `Badge`, que também tem o tema do Giro.

@@ -123,6 +123,20 @@
       "widgetbook": "componentes/navigationbar/playground",
       "readme": "lib/src/components/navigation_bar/README.md"
     },
+    "NavigationDrawer": {
+      "status": "theme",
+      "widget": "NavigationDrawer",
+      "flutterOnly": true,
+      "widgetbook": "componentes/navigationdrawer/playground",
+      "readme": "lib/src/components/navigation_drawer/README.md"
+    },
+    "NavigationRail": {
+      "status": "theme",
+      "widget": "NavigationRail",
+      "flutterOnly": true,
+      "widgetbook": "componentes/navigationrail/playground",
+      "readme": "lib/src/components/navigation_rail/README.md"
+    },
     "Popover": {
       "status": "giro",
       "widget": "GiroPopover",
@@ -223,8 +237,6 @@
   "flutterOnly": [
     "Autocomplete",
     "Divider",
-    "NavigationDrawer",
-    "NavigationRail",
     "ProgressIndicator",
     "Slider",
     "TimePicker"

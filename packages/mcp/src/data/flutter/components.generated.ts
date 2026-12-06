@@ -173,6 +173,22 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/navigation_bar/README.md",
     "example": "Scaffold(\n  body: secoes[atual],\n  bottomNavigationBar: NavigationBar(\n    selectedIndex: atual,\n    onDestinationSelected: (index) => setState(() => atual = index),\n    destinations: const [\n      NavigationDestination(\n        icon: Icon(FluentIcons.home_24_regular),\n        selectedIcon: Icon(FluentIcons.home_24_filled),\n        label: 'Início',\n      ),\n      NavigationDestination(\n        icon: Icon(FluentIcons.receipt_24_regular),\n        selectedIcon: Icon(FluentIcons.receipt_24_filled),\n        label: 'Pedidos',\n      ),\n      NavigationDestination(\n        icon: Icon(FluentIcons.person_24_regular),\n        selectedIcon: Icon(FluentIcons.person_24_filled),\n        label: 'Conta',\n      ),\n    ],\n  ),\n)"
   },
+  "NavigationDrawer": {
+    "status": "theme",
+    "widget": "NavigationDrawer",
+    "flutterOnly": true,
+    "widgetbook": "componentes/navigationdrawer/playground",
+    "readme": "lib/src/components/navigation_drawer/README.md",
+    "example": "Scaffold(\n  appBar: AppBar(title: const Text('Pedidos')),\n  drawer: NavigationDrawer(\n    selectedIndex: atual,\n    onDestinationSelected: (index) {\n      setState(() => atual = index);\n      Navigator.pop(context);\n    },\n    children: const [\n      NavigationDrawerDestination(\n        icon: Icon(FluentIcons.home_24_regular),\n        selectedIcon: Icon(FluentIcons.home_24_filled),\n        label: Text('Início'),\n      ),\n      NavigationDrawerDestination(\n        icon: Icon(FluentIcons.receipt_24_regular),\n        selectedIcon: Icon(FluentIcons.receipt_24_filled),\n        label: Text('Pedidos'),\n      ),\n    ],\n  ),\n  body: secoes[atual],\n)"
+  },
+  "NavigationRail": {
+    "status": "theme",
+    "widget": "NavigationRail",
+    "flutterOnly": true,
+    "widgetbook": "componentes/navigationrail/playground",
+    "readme": "lib/src/components/navigation_rail/README.md",
+    "example": "Scaffold(\n  body: Row(\n    children: [\n      NavigationRail(\n        selectedIndex: atual,\n        onDestinationSelected: (index) => setState(() => atual = index),\n        destinations: const [\n          NavigationRailDestination(\n            icon: Icon(FluentIcons.home_24_regular),\n            selectedIcon: Icon(FluentIcons.home_24_filled),\n            label: Text('Início'),\n          ),\n          NavigationRailDestination(\n            icon: Icon(FluentIcons.receipt_24_regular),\n            selectedIcon: Icon(FluentIcons.receipt_24_filled),\n            label: Text('Pedidos'),\n          ),\n        ],\n      ),\n      const VerticalDivider(width: 1),\n      Expanded(child: secoes[atual]),\n    ],\n  ),\n)"
+  },
   "Popover": {
     "status": "giro",
     "widget": "GiroPopover",
@@ -302,8 +318,6 @@ export const FLUTTER_HIDDEN: string[] = [
 export const FLUTTER_ONLY: string[] = [
   "Autocomplete",
   "Divider",
-  "NavigationDrawer",
-  "NavigationRail",
   "ProgressIndicator",
   "Slider",
   "TimePicker"

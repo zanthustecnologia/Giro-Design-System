@@ -1,8 +1,7 @@
 {
   "navigationRail": {
     "background":  { "value": "{color.surface.default}",     "type": "color" },
-    "width":       { "value": "{size.80}",                   "type": "dimension" },
-    "gap":         { "value": "{space.gap.xs}",              "type": "dimension" },
+    "minWidth":    { "value": "{size.80}",                   "type": "dimension" },
     "fontFamily":  { "value": "{font.family.body}",          "type": "fontFamily" },
     "indicator": {
       "background": { "value": "{color.surface.brand.subtle}", "type": "color" },

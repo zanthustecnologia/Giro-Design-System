@@ -395,8 +395,6 @@
   --navigation-bar-label-font-weight: var(--font-weight-label);
   --navigation-drawer-font-family: var(--font-family-body);
   --navigation-drawer-item-height: var(--size-component-xl);
-  --navigation-drawer-item-padding-inline: var(--space-inset-md);
-  --navigation-drawer-item-gap: var(--space-gap-sm);
   --navigation-drawer-indicator-background: var(--color-surface-brand-subtle);
   --navigation-drawer-indicator-radius: var(--radius-full);
   --navigation-drawer-icon-size: var(--size-icon-lg);
@@ -409,8 +407,7 @@
   --navigation-drawer-label-font-size: var(--font-size-label-lg);
   --navigation-drawer-label-font-weight: var(--font-weight-label);
   --navigation-rail-background: var(--color-surface-default);
-  --navigation-rail-width: var(--size-80);
-  --navigation-rail-gap: var(--space-gap-xs);
+  --navigation-rail-min-width: var(--size-80);
   --navigation-rail-font-family: var(--font-family-body);
   --navigation-rail-indicator-background: var(--color-surface-brand-subtle);
   --navigation-rail-indicator-radius: var(--radius-full);

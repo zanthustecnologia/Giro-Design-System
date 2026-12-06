@@ -14,6 +14,8 @@ import '../components/drawer/drawer_theme.dart';
 import '../components/list_item/list_item_theme.dart';
 import '../components/menu/menu_theme.dart';
 import '../components/navigation_bar/navigation_bar_theme.dart';
+import '../components/navigation_drawer/navigation_drawer_theme.dart';
+import '../components/navigation_rail/navigation_rail_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/search/search_theme.dart';
 import '../components/switch/switch_theme.dart';
@@ -109,6 +111,8 @@ ThemeData applyGiroTheme(
     appBarTheme: giroAppBarTheme(GiroAppBarSpec(colors), font),
     navigationBarTheme: giroNavigationBarTheme(GiroNavigationBarSpec(colors), font),
     tabBarTheme: giroTabBarTheme(GiroTabBarSpec(colors), font),
+    navigationRailTheme: giroNavigationRailTheme(GiroNavigationRailSpec(colors), font),
+    navigationDrawerTheme: giroNavigationDrawerTheme(GiroNavigationDrawerSpec(colors), GiroDrawerSpec(colors), font),
     checkboxTheme: giroCheckboxTheme(GiroCheckboxSpec(colors)),
     radioTheme: giroRadioTheme(GiroRadioSpec(colors)),
     switchTheme: giroSwitchTheme(GiroSwitchSpec(colors)),

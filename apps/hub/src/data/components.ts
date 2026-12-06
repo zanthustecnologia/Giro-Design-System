@@ -52,6 +52,8 @@ const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'Menu', summary: 'Lista flutuante de ações ligada a um botão.', storybook: 'Menu' },
   { name: 'Modal', summary: 'Janela sobre a página para conteúdo livre, como formulários.', storybook: 'Modal' },
   { name: 'NavigationBar', summary: 'Barra de baixo com as seções principais do app, de três a cinco.' },
+  { name: 'NavigationDrawer', summary: 'Gaveta lateral com todas as seções do app, para quando não cabem na barra de baixo.' },
+  { name: 'NavigationRail', summary: 'Coluna de navegação à esquerda, para janelas largas como tablet e desktop.' },
   { name: 'Popover', summary: 'Painel flutuante com conteúdo interativo, preso a um elemento.', storybook: 'Popover' },
   { name: 'Quantity', summary: 'Campo numérico com botões de mais e menos.', storybook: 'Quantity' },
   { name: 'Radio', summary: 'Escolhe exatamente uma opção dentro de um grupo.', storybook: 'Radio' },

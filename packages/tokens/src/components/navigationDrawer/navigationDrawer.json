@@ -2,9 +2,7 @@
   "navigationDrawer": {
     "fontFamily": { "value": "{font.family.body}",           "type": "fontFamily" },
     "item": {
-      "height":        { "value": "{size.component.xl}",     "type": "dimension" },
-      "paddingInline": { "value": "{space.inset.md}",        "type": "dimension" },
-      "gap":           { "value": "{space.gap.sm}",          "type": "dimension" }
+      "height":        { "value": "{size.component.xl}",     "type": "dimension" }
     },
     "indicator": {
       "background": { "value": "{color.surface.brand.subtle}", "type": "color" },
