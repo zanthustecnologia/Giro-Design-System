@@ -1,5 +1,4 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -58,13 +57,15 @@ WidgetbookComponent badgesStory() {
         },
       ),
       WidgetbookUseCase(
-        name: 'Sobre botão de ícone',
+        name: 'Sobre botão só com ícone',
         builder: (context) {
           return Badge(
             label: const Text('99+'),
-            child: IconButton(
-              icon: const Icon(FluentIcons.mail_24_regular),
-              tooltip: 'Mensagens',
+            child: GiroButton(
+              text: 'Mensagens',
+              icon: const Icon(FluentIcons.mail_20_regular),
+              iconOnly: true,
+              variant: GiroButtonVariant.text,
               onPressed: () {},
             ),
           );

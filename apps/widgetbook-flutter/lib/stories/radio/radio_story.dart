@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 const _opcoes = ['Retirar na loja', 'Entrega padrão', 'Entrega expressa', 'Agendar entrega', 'Combinar depois'];

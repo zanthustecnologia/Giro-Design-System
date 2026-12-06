@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 

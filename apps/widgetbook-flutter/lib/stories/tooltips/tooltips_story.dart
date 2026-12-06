@@ -1,5 +1,5 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 WidgetbookComponent tooltipsStory() {
@@ -37,8 +37,11 @@ WidgetbookComponent tooltipsStory() {
             preferBelow: preferBelow,
             verticalOffset: verticalOffset,
             constraints: BoxConstraints(maxWidth: maxWidth),
-            child: IconButton(
-              icon: const Icon(FluentIcons.delete_24_regular),
+            child: GiroButton(
+              text: 'Excluir',
+              icon: const Icon(FluentIcons.delete_20_regular),
+              iconOnly: true,
+              variant: GiroButtonVariant.text,
               onPressed: () {},
             ),
           );

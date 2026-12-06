@@ -1,5 +1,4 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -12,7 +11,7 @@ const _icons = <String, IconData?>{
 
 /// O caso de uso com o próprio ScaffoldMessenger e Scaffold: o Toast aparece dentro do
 /// aparelho e no tema escolhido. Sem eles, sai no rodapé do Widgetbook, com o tema da ferramenta.
-Widget _withSnackBar(String label, SnackBar Function() snackBar) {
+Widget _withSnackBar(String label, GiroToast Function() snackBar) {
   return ScaffoldMessenger(
     child: Scaffold(
       body: Builder(
