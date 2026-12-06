@@ -142,7 +142,12 @@ class _GiroTextFieldState extends State<GiroTextField> {
           ),
         ),
         if (widget.errorText != null || widget.helperText != null)
-          GiroFieldHelper(field: field, text: widget.errorText ?? widget.helperText!, error: isError),
+          GiroFieldHelper(
+            field: field,
+            text: widget.errorText ?? widget.helperText!,
+            error: isError,
+            enabled: widget.enabled,
+          ),
       ],
     );
   }

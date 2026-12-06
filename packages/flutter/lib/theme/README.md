@@ -9,7 +9,7 @@ Os componentes do Material escolhem o papel de texto pelo tamanho que o Material
 Por isso cada papel recebe o passo do Giro de tamanho mais próximo:
 
 | Papel do Material | Material 3 | Passo do Giro | Tamanho |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `displayLarge` | 57 | display sm | 48 |
 | `displayMedium` | 45 | heading lg | 40 |
 | `displaySmall` | 36 | heading md | 32 |
@@ -38,4 +38,6 @@ Nos componentes, a família vem de `giroFont(context)` (em `lib/src/giro_font.da
 
 ## Densidade
 
-No web e no desktop, o `ThemeData` do Material usa a densidade compacta, que tira 8 px da altura dos botões. Os estilos de botão do Giro fixam a densidade padrão: o botão tem a altura do token (`GiroButtonSpec.lgHeight`, `smHeight`) em qualquer plataforma.
+No web e no desktop, o `ThemeData` do Material usa a densidade compacta, que tira 8 px da altura dos botões, chips, itens de lista e botões de ícone. O React não tem densidade, então o `applyGiroTheme` fixa a densidade padrão: o Giro tem o tamanho dos tokens em qualquer plataforma.
+
+Os estilos que também valem sem o `applyGiroTheme` fixam a densidade por conta própria: botões e menus usam a padrão (o botão tem `GiroButtonSpec.lgHeight` ou `smHeight`). Checkbox e radio usam a compacta, que dá a área de toque de `wrapperSize` (40 px), a mesma do React.

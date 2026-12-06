@@ -1499,7 +1499,7 @@ class GiroSwitchSpec {
   Color get backgroundCheckedHover => colors.interactivePrimaryHover;
 
   /// `--switch-background-checked-disabled`
-  Color get backgroundCheckedDisabled => colors.interactivePrimaryDisabled;
+  Color get backgroundCheckedDisabled => colors.surfaceBrandSubtle;
 
   /// `--switch-thumb-background-default`
   Color get thumbBackgroundDefault => colors.borderStrong;

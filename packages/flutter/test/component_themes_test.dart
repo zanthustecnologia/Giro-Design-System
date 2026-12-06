@@ -86,6 +86,16 @@ void main() {
         expect(theme.dropdownMenuTheme.menuStyle!.backgroundColor!.resolve({}), menu.background);
       });
 
+      test('densidade padrão em qualquer plataforma, como o React', () {
+        expect(theme.visualDensity, VisualDensity.standard);
+      });
+
+      test('switch ligado e desabilitado: o trilho do React', () {
+        final track = theme.switchTheme.trackColor!.resolve({WidgetState.selected, WidgetState.disabled});
+        expect(track, GiroSwitchSpec(colors).backgroundCheckedDisabled);
+        expect(track, colors.surfaceBrandSubtle);
+      });
+
       testWidgets('os componentes do Giro e do Material desenham sem erro', (tester) async {
         tester.view.physicalSize = const Size(1200, 2400);
         addTearDown(tester.view.reset);
@@ -127,6 +137,22 @@ void main() {
     expect(decorator.decoration.error, isNotNull);
     expect(tester.getSize(find.byType(TextField)).height, GiroTextFieldSpec.height);
     expect(tester.widget<Text>(find.text('E-mail inválido')).style!.color, field.helperColorError);
+  });
+
+  testWidgets('campo: recuo do texto do React e placeholder e ajuda claros quando desabilitado',
+      (tester) async {
+    final theme = _themes['claro']!;
+    await tester.pumpWidget(_app(
+      theme,
+      const GiroTextField(hintText: 'Placeholder', helperText: 'Ajuda', enabled: false),
+    ));
+
+    final field = GiroTextFieldSpec(_colors(theme));
+    final inset = tester.getTopLeft(find.text('Placeholder')).dx - tester.getTopLeft(find.byType(InputDecorator)).dx;
+    expect(inset, GiroTextFieldSpec.paddingInline + GiroTextFieldSpec.borderWidthDefault);
+    final hint = tester.widget<Text>(find.text('Placeholder')).style!;
+    expect(hint.color, field.colorDisabled);
+    expect(tester.widget<Text>(find.text('Ajuda')).style!.color, field.colorDisabled);
   });
 
   testWidgets('menu no desktop: largura mínima e altura do item do React, sem a densidade compacta',

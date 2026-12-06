@@ -10,7 +10,7 @@
       "disabled":        { "value": "{color.surface.pressed}",               "type": "color" },
       "checked":         { "value": "{color.interactive.primary.default}",   "type": "color" },
       "checkedHover":    { "value": "{color.interactive.primary.hover}",     "type": "color" },
-      "checkedDisabled": { "value": "{color.interactive.primary.disabled}",  "type": "color" }
+      "checkedDisabled": { "value": "{color.surface.brand.subtle}",         "type": "color" }
     },
     "thumb": {
       "radius": { "value": "{radius.round}", "type": "borderRadius" },

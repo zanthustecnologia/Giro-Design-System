@@ -274,7 +274,12 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
           ),
         ),
         if (widget.errorText != null || widget.helperText != null)
-          GiroFieldHelper(field: field, text: widget.errorText ?? widget.helperText!, error: isError),
+          GiroFieldHelper(
+            field: field,
+            text: widget.errorText ?? widget.helperText!,
+            error: isError,
+            enabled: widget.enabled,
+          ),
       ],
     );
   }

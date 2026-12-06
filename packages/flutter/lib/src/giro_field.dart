@@ -97,9 +97,12 @@ TextStyle giroFieldTextStyle(GiroFieldStyle f, TextStyle font, {required bool en
 /// A decoração dos campos: o tema dos campos do Material (applyGiroTheme) e a base do
 /// GiroTextField e do GiroSelect. A borda acompanha o estado: hover, foco, erro, desabilitado.
 InputDecorationTheme giroInputDecorationTheme(GiroFieldStyle f, TextStyle font) {
+  // gapPadding é o vão do rótulo flutuante, que o Giro não usa; o Material também o soma
+  // ao recuo do texto.
   OutlineInputBorder outline(Color color, double width) => OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(f.radius)),
         borderSide: BorderSide(color: color, width: width),
+        gapPadding: 0,
       );
   final iconColor = WidgetStateColor.resolveWith((states) {
     if (states.contains(WidgetState.disabled)) return f.iconDisabled;
@@ -111,9 +114,18 @@ InputDecorationTheme giroInputDecorationTheme(GiroFieldStyle f, TextStyle font) 
     filled: true,
     fillColor: f.background,
     hoverColor: Colors.transparent,
-    contentPadding: EdgeInsets.symmetric(horizontal: f.paddingInline),
-    hintStyle: font.copyWith(fontSize: f.fontSize, fontWeight: f.fontWeight, color: f.placeholder),
-    helperStyle: font.copyWith(fontSize: f.helperFontSize, color: f.helperColor),
+    // No React, a borda fica por fora do recuo do texto.
+    contentPadding: EdgeInsets.symmetric(horizontal: f.paddingInline + f.borderWidth),
+    // Desabilitado, o placeholder e a ajuda clareiam, como no React.
+    hintStyle: WidgetStateTextStyle.resolveWith((states) => font.copyWith(
+          fontSize: f.fontSize,
+          fontWeight: f.fontWeight,
+          color: states.contains(WidgetState.disabled) ? f.disabled : f.placeholder,
+        )),
+    helperStyle: WidgetStateTextStyle.resolveWith((states) => font.copyWith(
+          fontSize: f.helperFontSize,
+          color: states.contains(WidgetState.disabled) ? f.disabled : f.helperColor,
+        )),
     errorStyle: font.copyWith(fontSize: f.helperFontSize, color: f.errorColor),
     prefixIconColor: iconColor,
     suffixIconColor: iconColor,
@@ -175,11 +187,18 @@ class GiroFieldLabel extends StatelessWidget {
 
 /// Texto de ajuda ou de erro abaixo do campo.
 class GiroFieldHelper extends StatelessWidget {
-  const GiroFieldHelper({required this.field, required this.text, required this.error, super.key});
+  const GiroFieldHelper({
+    required this.field,
+    required this.text,
+    required this.error,
+    required this.enabled,
+    super.key,
+  });
 
   final GiroFieldStyle field;
   final String text;
   final bool error;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -189,7 +208,11 @@ class GiroFieldHelper extends StatelessWidget {
         text,
         style: giroFont(context).copyWith(
           fontSize: field.helperFontSize,
-          color: error ? field.errorColor : field.helperColor,
+          color: !enabled
+              ? field.disabled
+              : error
+                  ? field.errorColor
+                  : field.helperColor,
         ),
       ),
     );

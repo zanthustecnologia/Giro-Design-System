@@ -445,7 +445,7 @@
   --switch-background-disabled: var(--color-surface-pressed);
   --switch-background-checked: var(--color-interactive-primary-default);
   --switch-background-checked-hover: var(--color-interactive-primary-hover);
-  --switch-background-checked-disabled: var(--color-interactive-primary-disabled);
+  --switch-background-checked-disabled: var(--color-surface-brand-subtle);
   --switch-thumb-radius: var(--radius-round);
   --switch-thumb-background-default: var(--color-border-strong);
   --switch-thumb-background-checked: var(--color-icon-on-brand);
