@@ -5,8 +5,8 @@
     "generate": { "outputs": ["src/data/components.generated.ts"] },
     "@giro-ds/mcp#build": {
       "dependsOn": ["@giro-ds/tokens#build"],
-      "inputs": ["$TURBO_DEFAULT$", "!src/data/components.generated.ts", "!src/data/tokens.generated.ts", "$TURBO_ROOT$/packages/react/src/**"],
-      "outputs": ["dist/**", "src/data/components.generated.ts", "src/data/tokens.generated.ts"]
+      "inputs": ["$TURBO_DEFAULT$", "!src/data/components.generated.ts", "!src/data/tokens.generated.ts", "!src/data/flutter/components.generated.ts", "$TURBO_ROOT$/packages/react/src/**", "$TURBO_ROOT$/packages/flutter/components.json"],
+      "outputs": ["dist/**", "src/data/components.generated.ts", "src/data/tokens.generated.ts", "src/data/flutter/components.generated.ts"]
     },
     "@giro-ds/mcp#generate": {
       "inputs": ["$TURBO_DEFAULT$", "!src/data/components.generated.ts", "$TURBO_ROOT$/packages/react/src/**"],

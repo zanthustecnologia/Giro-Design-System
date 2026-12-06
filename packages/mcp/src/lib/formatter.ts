@@ -1,3 +1,4 @@
+import { flutterOf } from '../data/flutter/components.js';
 import type { ComponentMetadata, ComponentProp, DesignToken } from '../types.js';
 
 // ── Props table ──────────────────────────────────────────────────────────────
@@ -22,6 +23,23 @@ const TABLE_HEAD = `| Prop | Type | Required | Default | Description |
 
 // ── Component metadata block ─────────────────────────────────────────────────
 
+const WIDGETBOOK = 'https://giro.zanthusonline.com.br/widgetbook/#/?path=';
+
+/** Situação do componente no Flutter (de packages/flutter/components.json), numa linha. */
+export function formatFlutter(name: string): string | undefined {
+  const f = flutterOf(name);
+  if (!f) return undefined;
+  const widget = f.widget ? `\`${f.widget}\`` : '';
+  const text = {
+    giro: `${widget}, the Giro component (\`package:flutter_giro/flutter_giro.dart\`).`,
+    theme: `the Material ${widget}, styled by the Giro theme (\`applyGiroTheme\`). No Giro widget needed.`,
+    material: `not in Giro yet. The Material ${widget} works, without the Giro look.`,
+    missing: 'not available yet.',
+  }[f.status];
+  const story = f.widgetbook ? ` [Widgetbook](${WIDGETBOOK}${f.widgetbook})` : '';
+  return `**Flutter:** ${text}${story}`;
+}
+
 export function formatComponentBlock(c: ComponentMetadata): string {
   const propsTable = formatPropsTable(c.props);
   const examples = c.examples.map((e) => `\`\`\`tsx\n${e}\n\`\`\``).join('\n\n');
@@ -32,12 +50,14 @@ export function formatComponentBlock(c: ComponentMetadata): string {
     .map((t) => `### ${t.name}\n\n${t.description ? `${t.description}\n\n` : ''}${TABLE_HEAD}\n${formatPropsTable(t.props)}`)
     .join('\n\n');
 
+  const flutter = formatFlutter(c.name);
+
   return `# ${c.name}
 
 **Category:** ${c.category}
 
 ${c.description}
-
+${flutter ? `\n${flutter}\n` : ''}
 ## Props
 
 ${TABLE_HEAD}

@@ -159,10 +159,12 @@ Cada componente entra com exemplo no Widgetbook, teste e situação atualizada n
 
 Médio. Cada parte entra assim que o passo de que depende sair.
 
-- **Situação de cada componente no Flutter, numa fonte só:** sai da lista à mão do Hub (`apps/hub/src/data/components.ts`) para um arquivo no pacote, ao lado do código. Um teste confere o arquivo: componente `giro` precisa ser exportado; componente `theme` precisa de tema no `applyGiroTheme`. O Hub e o MCP leem dele.
-  - Feito no pacote e no Hub: `packages/flutter/components.json` e `test/components_status_test.dart`, que também barra `material` com tema do Giro. O teste achou o Menu e o DatePicker marcados `material` com tema já pronto: viraram `theme`. O Hub quebra o build se o catálogo e o arquivo tiverem nomes diferentes. Falta o MCP ler o arquivo (item abaixo).
+- **Situação de cada componente no Flutter, numa fonte só — feito:** sai da lista à mão do Hub (`apps/hub/src/data/components.ts`) para um arquivo no pacote, ao lado do código. Um teste confere o arquivo: componente `giro` precisa ser exportado; componente `theme` precisa de tema no `applyGiroTheme`. O Hub e o MCP leem dele.
+  - Feito no pacote e no Hub: `packages/flutter/components.json` e `test/components_status_test.dart`, que também barra `material` com tema do Giro. O teste achou o Menu e o DatePicker marcados `material` com tema já pronto: viraram `theme`. O Hub quebra o build se o catálogo e o arquivo tiverem nomes diferentes. O MCP também lê (item abaixo).
 - **MCP:** uma pasta `data/flutter`, como a `data/react`. Metadados e exemplos dizem a situação no Flutter e trazem o código em Dart. A revisão de código aceita Dart: acusa cor ou medida solta e widget do Material quando existe o do Giro.
   - Feito: o `list-giro-tokens` e o `resolve-giro-token` devolvem também o nome no Dart, lido do `build/dart/names.json` que o gerador do Dart escreve.
+  - Feito: a pasta `data/flutter`, gerada do `components.json` (`generate:flutter`, que roda no build); o `get-giro-component-metadata` diz a situação no Flutter, o widget e o link do Widgetbook. Um teste do MCP exige situação para todo componente do React.
+  - Falta: exemplos em Dart e a revisão de código Dart.
 - **Console de IA do Hub:** revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
 - **Hub** (depois do 3): o texto para fixar o Giro na IA leva a versão do Flutter; o Widgetbook ganha claro, escuro e marca.
   - Feito: as páginas de tokens mostram o nome no Dart (do mesmo `names.json`); saiu a nota "Flutter ainda sem tema escuro e marca" (Comece aqui) e o `Semantics` do exemplo de Flutter (Acessibilidade).

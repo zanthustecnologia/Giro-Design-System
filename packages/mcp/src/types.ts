@@ -15,6 +15,21 @@ export interface ComponentType {
   props: ComponentProp[];
 }
 
+/**
+ * Situação de um componente do Giro no Flutter: `giro` (componente próprio), `theme` (widget do
+ * Material com o tema do Giro), `material` (widget do Material, ainda sem o visual do Giro) ou
+ * `missing`.
+ */
+export type FlutterStatus = 'giro' | 'theme' | 'material' | 'missing';
+
+export interface FlutterComponent {
+  status: FlutterStatus;
+  /** Widget a usar hoje. */
+  widget?: string;
+  /** Caminho do caso de uso no Widgetbook. */
+  widgetbook?: string;
+}
+
 export interface ComponentMetadata {
   name: string;
   description: string;
