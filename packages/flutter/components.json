@@ -91,7 +91,10 @@
       "status": "missing"
     },
     "Popover": {
-      "status": "missing"
+      "status": "giro",
+      "widget": "GiroPopover",
+      "widgetbook": "material-3-components/data-display/popover/default",
+      "readme": "lib/components/popover/README.md"
     },
     "Quantity": {
       "status": "giro",

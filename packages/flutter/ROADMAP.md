@@ -167,6 +167,7 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: Avatar (`GiroAvatar`: foto, iniciais ou ícone, lg e sm; o texto ou o ícone aparecem enquanto a foto carrega ou se ela falhar, como o React). A revisão de Dart do MCP aponta `CircleAvatar` solto.
   - Feito: TextArea (`GiroTextArea`: a moldura dos campos, várias linhas que crescem com o texto, limite e contador de caracteres). A altura mínima (70 px) e a entrelinha (1,5), fixas no React, viraram `--text-area-min-height` e `--text-area-line-height`. A moldura dos campos ganhou o lugar do contador.
   - Feito: FileUpload (`GiroFileUpload`: área tracejada, miniaturas, remover, tipo, tamanho e quantidade com as mensagens do React). O seletor fica com o app (`onPick`), sem dependência nova no pacote; arrastar e soltar fica de fora. Os valores fixos no React (altura mínima, miniatura, botão de remover, ícones, opacidade de desabilitado e o tom ao arrastar) viraram tokens `--file-upload-*`.
+  - Feito: Popover (`GiroPopover`: lado, alinhamento, distância, abrir pelo gatilho ou pelo controle, fechar com toque fora e Esc, modo âncora; fundo, canto e sombra `shadow.overlay`). Ficam de fora a troca de lado sem espaço e a seta.
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.
 

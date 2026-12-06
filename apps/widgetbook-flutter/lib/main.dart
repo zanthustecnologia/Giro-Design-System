@@ -26,6 +26,7 @@ import 'stories/menu/menu_story.dart';
 import 'stories/navigation_rail/navigation_rail_story.dart';
 import 'stories/navigation/navigation_story.dart';
 import 'stories/popup_menu/popup_menu_story.dart';
+import 'stories/popover/popover_story.dart';
 import 'stories/progress/progress_story.dart';
 import 'stories/search/search_story.dart';
 import 'stories/segmented_button/segmented_button_story.dart';
@@ -142,6 +143,7 @@ class WidgetbookApp extends StatelessWidget {
                 badgesStory(),
                 avatarsStory(),
                 tooltipsStory(),
+                popoverStory(),
               ],
             ),
           ],

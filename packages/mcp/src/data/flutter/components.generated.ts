@@ -111,7 +111,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "status": "missing"
   },
   "Popover": {
-    "status": "missing"
+    "status": "giro",
+    "widget": "GiroPopover",
+    "widgetbook": "material-3-components/data-display/popover/default",
+    "readme": "lib/components/popover/README.md",
+    "example": "GiroPopover(\n  side: GiroPosition.bottom,\n  content: const Padding(\n    padding: EdgeInsets.all(GiroTokens.spaceInsetMd),\n    child: Text('Entrega prevista para amanhã.'),\n  ),\n  builder: (context, popover) => GiroButton.outlined(\n    text: 'Detalhes',\n    onPressed: popover.toggle,\n  ),\n)\n\n// Aberto pelo app, com o gatilho só como âncora\nfinal popover = GiroPopoverController();\n\nGiroPopover(\n  controller: popover,\n  asAnchor: true,\n  content: dica,\n  builder: (context, _) => campo,\n)\n// popover.open(); popover.close();"
   },
   "Quantity": {
     "status": "giro",
