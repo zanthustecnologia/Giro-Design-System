@@ -1,4 +1,5 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -25,8 +26,15 @@ WidgetbookComponent withUsage(WidgetbookComponent component) {
   );
 }
 
+/// Uma página do Hub. Publicado no Hub (em `/widgetbook/`), o link é do mesmo endereço: a cópia de
+/// homologação abre o Hub de homologação. Fora dele (rodando local), vai para o `site` do Hub.
+Uri hubUri(String path) {
+  final base = kIsWeb && Uri.base.path.startsWith('/widgetbook/') ? Uri.base : Uri.parse(giroHub);
+  return base.resolve(path);
+}
+
 /// Link do componente no catálogo do Hub.
-Uri hubLink(String name) => Uri.parse('$giroHub/componentes#${name.toLowerCase()}');
+Uri hubLink(String name) => hubUri('/componentes#${name.toLowerCase()}');
 
 /// Para que serve o componente, o código de uso (do README) e o link para o Hub.
 class UsageView extends StatelessWidget {

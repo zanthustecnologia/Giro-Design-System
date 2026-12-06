@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
+import 'package:widgetbook_flutter/docs/usage_story.dart';
 import 'package:widgetbook_flutter/generated/catalog.g.dart';
 import 'package:widgetbook_flutter/main.dart';
 
@@ -21,6 +22,10 @@ void main() {
     for (final entry in catalog.entries)
       if ((entry.value as Map<String, dynamic>)['status'] != 'missing') entry.key: entry.value as Map<String, dynamic>,
   };
+
+  test('fora do Hub publicado, o link vai para o card no site do Hub', () {
+    expect(hubLink('DatePicker').toString(), '$giroHub/componentes#datepicker');
+  });
 
   test('"Componentes" tem exatamente os componentes do catálogo', () {
     expect(components.keys.toSet(), expected.keys.toSet());
