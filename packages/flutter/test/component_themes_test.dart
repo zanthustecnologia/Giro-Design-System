@@ -472,7 +472,7 @@ class _Showcase extends StatelessWidget {
           GiroButton.outlined(text: 'Cancelar', onPressed: () {}, icon: const Icon(Icons.close)),
           GiroButton.text(text: 'Ver mais', onPressed: () {}, size: GiroSize.sm),
           GiroButton(text: 'Adicionar', onPressed: () {}, icon: const Icon(Icons.add), iconOnly: true),
-          const GiroButton.filled(text: 'Desabilitado', onPressed: null, disable: true),
+          const GiroButton.filled(text: 'Desabilitado', onPressed: null, enabled: false),
           const GiroTextField(label: 'Nome', hintText: 'Digite o nome', helperText: 'Como no documento', required: true),
           const GiroTextField(label: 'Bloqueado', enabled: false),
           const GiroSelect<int>(

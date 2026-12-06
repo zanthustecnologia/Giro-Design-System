@@ -60,7 +60,7 @@ WidgetbookComponent buttonsStory() {
                 iconOnly: iconOnly,
                 icon: icon,
                 onPressed: () {},
-                disable: disabled,
+                enabled: !disabled,
                 text: text,
               ),
             ),

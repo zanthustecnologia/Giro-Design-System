@@ -21,7 +21,7 @@ class GiroButton extends StatelessWidget {
     this.icon,
     this.iconOnly = false,
     this.fullWidth = false,
-    this.disable = false,
+    this.enabled = true,
     super.key,
   })  : assert(
           iconPosition == GiroPosition.left ||
@@ -49,7 +49,7 @@ class GiroButton extends StatelessWidget {
     Widget? icon,
     bool iconOnly = false,
     bool fullWidth = false,
-    bool disable = false,
+    bool enabled = true,
     Key? key,
   }) : this(
           variant: GiroButtonVariant.filled,
@@ -60,7 +60,7 @@ class GiroButton extends StatelessWidget {
           icon: icon,
           iconOnly: iconOnly,
           fullWidth: fullWidth,
-          disable: disable,
+          enabled: enabled,
           key: key,
         );
 
@@ -73,7 +73,7 @@ class GiroButton extends StatelessWidget {
     Widget? icon,
     bool iconOnly = false,
     bool fullWidth = false,
-    bool disable = false,
+    bool enabled = true,
     Key? key,
   }) : this(
           variant: GiroButtonVariant.outlined,
@@ -84,7 +84,7 @@ class GiroButton extends StatelessWidget {
           icon: icon,
           iconOnly: iconOnly,
           fullWidth: fullWidth,
-          disable: disable,
+          enabled: enabled,
           key: key,
         );
 
@@ -97,7 +97,7 @@ class GiroButton extends StatelessWidget {
     Widget? icon,
     bool iconOnly = false,
     bool fullWidth = false,
-    bool disable = false,
+    bool enabled = true,
     Key? key,
   }) : this(
           variant: GiroButtonVariant.text,
@@ -108,7 +108,7 @@ class GiroButton extends StatelessWidget {
           icon: icon,
           iconOnly: iconOnly,
           fullWidth: fullWidth,
-          disable: disable,
+          enabled: enabled,
           key: key,
         );
 
@@ -127,7 +127,7 @@ class GiroButton extends StatelessWidget {
 
   final bool iconOnly;
   final bool fullWidth;
-  final bool disable;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +143,7 @@ class GiroButton extends StatelessWidget {
       fixedSize: iconOnly ? WidgetStatePropertyAll(Size(square, square)) : null,
       padding: WidgetStatePropertyAll(iconOnly ? EdgeInsets.zero : _padding()),
     );
-    final onTap = disable ? null : onPressed;
+    final onTap = enabled ? onPressed : null;
     final child = _buildChild();
 
     final Widget button = switch (variant) {

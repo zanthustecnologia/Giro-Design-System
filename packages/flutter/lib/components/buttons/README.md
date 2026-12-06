@@ -35,8 +35,8 @@ GiroButton.outlined(
 | `iconPosition` | `GiroPosition` | `left` | `left`, `right` ou `none`. |
 | `iconOnly` | `bool` | `false` | Só o ícone; o `text` fica como nome acessível. |
 | `fullWidth` | `bool` | `false` | Ocupa a largura do pai. |
-| `disable` | `bool` | `false` | Desabilita, como `onPressed: null`. |
+| `enabled` | `bool` | `true` | Com `false`, desabilita, como `onPressed: null` (`disabled` no React). |
 
 ## Diferenças do React
 
-O Flutter ainda não tem `loading`, `tooltipText`, `scale` nem o ícone dos dois lados (`iconPosition: 'both'`). O texto vai em `text`, e não como filho; desabilitar é `disable` (no React, `disabled`). Link (`href`, `to`) fica com a navegação do app.
+O Flutter ainda não tem `loading`, `tooltipText`, `scale` nem o ícone dos dois lados (`iconPosition: 'both'`). O texto vai em `text`, e não como filho. Link (`href`, `to`) fica com a navegação do app.

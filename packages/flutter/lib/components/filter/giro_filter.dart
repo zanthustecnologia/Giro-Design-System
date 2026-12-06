@@ -206,7 +206,7 @@ class _ListFilterState extends State<_ListFilter> {
           text: 'Limpar data',
           iconOnly: true,
           icon: const Icon(FluentIcons.dismiss_16_regular),
-          disable: !widget.enabled,
+          enabled: widget.enabled,
           onPressed: widget.enabled ? clear : null,
         ),
       ],
