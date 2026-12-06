@@ -1,319 +1,98 @@
-# 📱 Guia de Início Rápido - Flutter
+# Flutter no repositório
 
-Este guia ajudará você a configurar e começar a trabalhar com os componentes Flutter do Giro Design System.
+Guia para quem mexe no `flutter_giro` (`packages/flutter`) e no Widgetbook (`apps/widgetbook-flutter`). Para usar o pacote num app, veja o [README do pacote](../packages/flutter/README.md). O plano do pacote está no [ROADMAP](../packages/flutter/ROADMAP.md).
 
-> ⚠️ Esta é a estrutura atual do pacote (`packages/flutter`, `apps/widgetbook-flutter`,
-> pacote `flutter_giro`). Se você viu referências a `components-flutter`, `storybook-flutter`
-> ou `zanthus_flutter`/`Zanthus*` em outro lugar, são nomes antigos de antes da reescrita
-> v0.3.0 (ver [CHANGELOG](../packages/flutter/CHANGELOG.md)).
+## Regras
 
-## 📋 Pré-requisitos
+- **O React é a referência.** Componente que existe nos dois segue o React. Se um token diverge do React, o token passa a ter o valor do React.
+- **Tema primeiro.** O widget do Material com o tema do Giro (`applyGiroTheme`) é o padrão. Componente próprio (`Giro*`) só quando a API do Material não expressa a regra do Giro.
+- **Sem valor solto.** Cor, medida e raio vêm dos tokens gerados. O teste `no_loose_values_test.dart` barra número e cor soltos no `lib/`.
+- **Ícones Fluent** (`FluentIcons`), como no React. O mesmo teste barra os `Icons.` do Material.
+- **Sem legado.** O pacote ainda não tem quem o use: o que perde uso é apagado, não depreciado.
 
-### 1. Instalar Flutter SDK
+## Pré-requisitos
 
-**Windows:**
-
-1. Baixe o Flutter SDK: https://docs.flutter.dev/get-started/install/windows
-2. Extraia o arquivo ZIP
-3. Adicione `flutter\bin` ao PATH do sistema
-4. Execute no terminal:
-   ```bash
-   flutter doctor
-   ```
-
-**Verificar instalação:**
-```bash
-flutter --version
-```
-
-### 2. Configurar Editor
-
-**VS Code (Recomendado):**
-
-1. Instale a extensão "Flutter" (Dart Code)
-2. Instale a extensão "Dart"
-
-**Verificar:**
-- Abra a paleta de comandos (Ctrl+Shift+P)
-- Digite "Flutter: New Project" para verificar se está funcionando
-
-## 🚀 Começando
-
-### 1. Instalar Dependências
-
-No diretório raiz do monorepo:
+Flutter 3.29 ou mais novo (Dart 3.7). Confira com `flutter doctor`.
 
 ```bash
-# Instalar dependências do pacote de componentes
-cd packages/flutter
-flutter pub get
-
-# Instalar dependências do Widgetbook Flutter
-cd ../../apps/widgetbook-flutter
-flutter pub get
+cd packages/flutter && flutter pub get
+cd apps/widgetbook-flutter && flutter pub get
 ```
 
-### 2. Executar o Widgetbook
+## Estrutura
 
-A forma recomendada é usar o script do monorepo a partir da raiz:
+```text
+packages/flutter/
+├── lib/
+│   ├── flutter_giro.dart   # o que o pacote exporta
+│   ├── tokens/             # gerado: GiroTokens, GiroPalette, GiroColorScheme, GiroBrand, Giro<Componente>Spec
+│   ├── theme/              # applyGiroTheme e o contraste da marca
+│   ├── components/         # componentes do Giro e temas dos widgets do Material, cada um com README
+│   ├── src/                # peças internas (moldura dos campos, fonte)
+│   └── types/
+├── test/
+├── fonts/                  # Figtree
+├── README.md               # página do pub.dev
+├── CHANGELOG.md
+└── ROADMAP.md
+
+apps/widgetbook-flutter/lib/stories/   # um exemplo por componente
+```
+
+## Tokens
+
+Os tokens do Flutter saem dos mesmos JSON do React (`packages/tokens/src`). O gerador é `packages/tokens/scripts/build-dart.mjs`, que roda junto com o build dos tokens:
+
+```bash
+pnpm --filter @giro-ds/tokens build
+```
+
+Ele escreve:
+
+- `packages/flutter/lib/tokens/*.dart`: não edite, mude o JSON;
+- `packages/tokens/build/dart/names.json`: o nome no Flutter de cada token. O Hub (páginas de Fundamentos) e o MCP (`list-giro-tokens`, `resolve-giro-token`) leem dele.
+
+O teste `tokens_css_test.dart` confere os valores do Dart com os do CSS.
+
+## Widgetbook
 
 ```bash
 pnpm widgetbook
 ```
 
-Isso equivale a `cd apps/widgetbook-flutter && flutter run -d chrome`.
-
-**Outras opções de execução:**
-
-- **Chrome (Web):**
-  ```bash
-  cd apps/widgetbook-flutter
-  flutter run -d chrome
-  ```
-
-- **Windows:**
-  ```bash
-  flutter run -d windows
-  ```
-
-- **Android Emulator:**
-  ```bash
-  flutter emulators --launch <emulator_id>
-  flutter run -d <device_id>
-  ```
-
-### 3. Listar Dispositivos Disponíveis
+Abre o Widgetbook no Chrome (`flutter run -d chrome` em `apps/widgetbook-flutter`). Para gerar a versão publicada no Hub (`/widgetbook/`):
 
 ```bash
-flutter devices
+cd apps/widgetbook-flutter
+flutter build web --base-href /widgetbook/ --release
 ```
 
-## 📦 Usando os Componentes
-
-### Criar um Novo Projeto Flutter
-
-```bash
-# No diretório que você quiser
-flutter create meu_app
-cd meu_app
-```
-
-### Adicionar Dependência Local
-
-Edite `pubspec.yaml`:
-
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-  flutter_giro:
-    path: ../packages/flutter  # Ajuste o caminho conforme necessário
-```
-
-Depois execute:
-
-```bash
-flutter pub get
-```
-
-### Exemplo de Uso
-
-O pacote combina widgets Material 3 nativos (com o tema Giro aplicado) e alguns
-wrappers customizados (`GiroButton`, `GiroSelect`) para casos que a API nativa
-não cobre.
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:flutter_giro/flutter_giro.dart';
-
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Giro Demo',
-      theme: applyGiroTheme(ThemeData.light()),
-      home: const MyHomePage(),
-    );
-  }
-}
-
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Giro Components')),
-      body: Padding(
-        padding: const EdgeInsets.all(GiroSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Button (wrapper customizado)
-            GiroButton.filled(
-              text: 'Click me',
-              size: GiroSize.lg,
-              onPressed: () {},
-            ),
-
-            const SizedBox(height: GiroSpacing.lg),
-
-            // Card (widget nativo Material 3 com tema Giro aplicado)
-            const Card(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Text('This is a card with some content.'),
-              ),
-            ),
-
-            const SizedBox(height: GiroSpacing.lg),
-
-            // Chip (widget nativo Material 3 com tema Giro aplicado)
-            const Chip(label: Text('New')),
-          ],
-        ),
-      ),
-    );
-  }
-}
-```
-
-## 🎨 Usando Design Tokens
-
-```dart
-// Cores (tokens brutos gerados pelo Style Dictionary)
-Container(
-  color: GiroTokens.colorBrandPrimaryDefault,
-  child: Text(
-    'Texto',
-    style: TextStyle(color: GiroTokens.colorNeutralHighDefault),
-  ),
-)
-
-// Espaçamento (helper semântico)
-Padding(
-  padding: EdgeInsets.all(GiroSpacing.md),
-  child: ...
-)
-
-// Tokens específicos de componente (camada semântica)
-Container(
-  height: GiroButtonTokens.heightLg,
-  decoration: BoxDecoration(
-    borderRadius: BorderRadius.circular(GiroButtonTokens.radius),
-  ),
-)
-```
-
-## 🧪 Rodando Testes
+## Testes
 
 ```bash
 cd packages/flutter
+flutter analyze
 flutter test
 ```
 
-## 🔧 Comandos Úteis
+| Teste | O que confere |
+| --- | --- |
+| `no_loose_values_test.dart` | Nenhuma cor, medida ou ícone do Material solto no `lib/` |
+| `tokens_css_test.dart` | Tokens do Dart iguais aos do CSS, no claro, no escuro e com a marca trocada |
+| `giro_theme_test.dart` | Tipografia, cores e marca do `applyGiroTheme` |
+| `component_themes_test.dart` | Medidas e cores dos widgets do Material com o tema, comparadas ao React |
+| `giro_field_test.dart` | Semântica (leitor de tela) e texto grande dos campos |
+| `giro_button_test.dart` | Nome acessível do `GiroButton` |
+| `figtree_test.dart` | A Figtree declarada com cada peso |
 
-```bash
-# Analisar código
-flutter analyze
+## Componente novo
 
-# Formatar código
-flutter format .
+1. Tokens do componente no JSON (`packages/tokens/src/components`), com os valores do React. Rode o build dos tokens.
+2. Se o widget do Material resolve, só o tema: uma função de estilo em `lib/components/<nome>/` lendo o `Giro<Componente>Spec`, aplicada no `applyGiroTheme`. Senão, o componente `Giro<Nome>`, exportado em `flutter_giro.dart`.
+3. Teste em `test/`, comparando medidas e cores com o React.
+4. Exemplo no Widgetbook (`apps/widgetbook-flutter/lib/stories`).
+5. README do componente e a situação no Flutter em `apps/hub/src/data/components.ts`.
 
-# Verificar problemas
-flutter doctor -v
+## Versão
 
-# Limpar build
-flutter clean
-
-# Obter dependências
-flutter pub get
-
-# Atualizar dependências
-flutter pub upgrade
-
-# Ver versão do Flutter
-flutter --version
-
-# Listar emuladores
-flutter emulators
-
-# Criar emulador Android
-flutter emulators --create
-
-# Hot reload (durante execução)
-# Pressione 'r' no terminal
-
-# Hot restart (durante execução)
-# Pressione 'R' no terminal
-
-# Sair da aplicação
-# Pressione 'q' no terminal
-```
-
-## 📱 Plataformas Suportadas
-
-- ✅ Android
-- ✅ iOS
-- ✅ Web
-- ✅ Windows
-- ✅ macOS
-- ✅ Linux
-
-## 🐛 Troubleshooting
-
-### Problema: `flutter: command not found`
-
-**Solução:** Adicione o Flutter ao PATH do sistema.
-
-### Problema: Dependências não encontradas
-
-**Solução:**
-```bash
-flutter pub get
-flutter clean
-flutter pub get
-```
-
-### Problema: Widgetbook não inicia
-
-**Solução:**
-```bash
-cd apps/widgetbook-flutter
-flutter clean
-flutter pub get
-flutter run
-```
-
-### Problema: Erros de compilação no Windows
-
-**Solução:** Certifique-se de que o Visual Studio está instalado com suporte a C++.
-
-## 📚 Recursos Adicionais
-
-- [Documentação Flutter](https://docs.flutter.dev/)
-- [Flutter Samples](https://flutter.github.io/samples/)
-- [Widgetbook Documentation](https://docs.widgetbook.io/)
-- [Material Design Guidelines](https://m3.material.io/)
-
-## 🆘 Precisa de Ajuda?
-
-1. Verifique a documentação em `packages/flutter/README.md`
-2. Veja exemplos no Widgetbook em `apps/widgetbook-flutter/lib/stories/`
-3. Consulte o `CONTRIBUTING.md` para guidelines de desenvolvimento
-
----
-
-**Próximos Passos:**
-
-1. ✅ Execute o Widgetbook para ver todos os componentes
-2. ✅ Explore os exemplos nas stories
-3. ✅ Crie seu primeiro app usando os componentes
-4. ✅ Customize os tokens conforme sua necessidade
+Por enquanto a versão do `pubspec.yaml` e o `CHANGELOG.md` são escritos à mão. A entrada no fluxo de versão dos outros pacotes está no ROADMAP.
