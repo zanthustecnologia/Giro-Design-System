@@ -207,6 +207,41 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 
 **Pronto quando:** uma mudança de token, de componente ou de versão no Flutter aparece no Hub, no console e no MCP sem ninguém editar nada à mão.
 
+### 9. Nenhum widget do Material solto
+
+Decidido em dezembro de 2026: o design system é o Giro. Cada widget do Material que o app pode usar ou é **integrado** ao Giro (tema a partir de tokens de componente, catálogo, Widgetbook e documentação) ou é **ocultado**.
+
+- **Ocultar:** o `flutter_giro` reexporta o Material sem os ocultos (`export ... hide`), e o app importa só o `flutter_giro`. A revisão de Dart do MCP aponta import direto do Material e uso de widget oculto, dizendo o que usar no lugar. O tema dos ocultos fica, para quando um pacote os desenha por dentro.
+- **Valores:** componente sem desenho no Figma ganha o seu JSON em `packages/tokens/src/components`, apontando para os tokens semânticos; dali sai o Spec do Dart.
+- **Catálogo:** os componentes só do Flutter ficam no mesmo `components.json` e na mesma árvore "Componentes" do Widgetbook, marcados "só no Flutter"; o Hub mostra a marca. O que é só do Flutter não volta ao React nem ao Figma.
+
+| Widget do Material | Decisão | No Giro |
+| --- | --- | --- |
+| `IconButton` | ocultar | `GiroButton(iconOnly: true)`; o fechar e o limpar internos da lib continuam |
+| `PopupMenuButton` | ocultar | Menu, que no Flutter abre por padrão num bottom sheet; o `MenuAnchor` fica como segunda forma |
+| `DropdownButton`, `DropdownButtonFormField`, `DropdownMenu` | ocultar | `GiroSelect`, só com bottom sheet |
+| `SimpleDialog` | ocultar | `GiroDialog` |
+| `MaterialBanner` | ocultar | `GiroCallout` |
+| `FloatingActionButton`, `BottomAppBar` | ocultar | `GiroButton.filled` |
+| `Stepper` | ocultar | — |
+| `ExpansionPanelList` | ocultar | `ExpansionTile` (ListItem expansível) |
+| `ChoiceChip`, `FilterChip` | integrar | Chips selecionável (só no Flutter) |
+| `Card.filled`, `Card.outlined` | integrar | variantes do Card (só no Flutter) |
+| `ExpansionTile` | integrar | ListItem expansível (`expanded` do React) |
+| `CheckboxListTile`, `SwitchListTile`, `RadioListTile` | integrar | variantes do ListItem (switch e radio só no Flutter) |
+| `AppBar` | integrar | só no Flutter |
+| `NavigationBar` | integrar | só no Flutter |
+| `TabBar` | integrar | só no Flutter |
+| `NavigationRail`, `NavigationDrawer` | integrar | só no Flutter |
+| `BottomSheet` | integrar | `GiroBottomSheet` (título, fechar, conteúdo), só no Flutter; Select, Filter e Menu abrem nele |
+| `showTimePicker` | integrar | só no Flutter; o tema já existe |
+| `showDateRangePicker` | integrar | modo período do DatePicker |
+| `Slider`, `RangeSlider` | integrar | só no Flutter |
+| `CircularProgressIndicator`, `LinearProgressIndicator` | integrar | carregamento; o `GiroButton` ganha o `loading` do React |
+| `Divider` | integrar | só no Flutter |
+| `PaginatedDataTable` | integrar | Table paginada (só no Flutter) |
+| `Autocomplete` | integrar | só no Flutter |
+
 ## Ordem
 
 ```text
