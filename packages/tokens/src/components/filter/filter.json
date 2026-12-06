@@ -44,7 +44,7 @@
       "gap": { "value": "{space.gap.lg}", "type": "dimension" }
     },
     "sheet": {
-      "maxHeight": { "value": 0.9, "type": "number" }
+      "maxHeight": { "value": "{bottomSheet.maxHeight}", "type": "number" }
     },
     "footer": {
       "gap":           { "value": "{space.gap.md}",   "type": "dimension" },

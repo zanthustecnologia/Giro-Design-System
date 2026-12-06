@@ -94,6 +94,58 @@ class GiroBadgeSpec {
   static const double statusGap = GiroTokens.spaceGapXs;
 }
 
+/// Tokens do componente (`--bottom-sheet-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroBottomSheetSpec {
+  const GiroBottomSheetSpec(this.colors);
+
+  factory GiroBottomSheetSpec.of(BuildContext context) => GiroBottomSheetSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--bottom-sheet-overlay`
+  Color get overlay => colors.scrim;
+
+  /// `--bottom-sheet-background`
+  Color get background => colors.surfaceDefault;
+
+  /// `--bottom-sheet-handle-color`
+  Color get handleColor => colors.borderStrong;
+
+  /// `--bottom-sheet-title-color`
+  Color get titleColor => colors.textPrimary;
+
+  /// `--bottom-sheet-content-color`
+  Color get contentColor => colors.textPrimary;
+
+  /// `--bottom-sheet-radius`
+  static const double radius = GiroTokens.radiusLg;
+
+  /// `--bottom-sheet-padding`
+  static const double padding = GiroTokens.spaceInsetMd;
+
+  /// `--bottom-sheet-max-height`
+  static const double maxHeight = 0.9;
+
+  /// `--bottom-sheet-header-gap`
+  static const double headerGap = GiroTokens.spaceGapXs;
+
+  /// `--bottom-sheet-title-font-size`
+  static const double titleFontSize = GiroTokens.fontSizeTitleLg;
+
+  /// `--bottom-sheet-title-font-weight`
+  static const FontWeight titleFontWeight = GiroTokens.fontWeightTitleStrong;
+
+  /// `--bottom-sheet-content-font-size`
+  static const double contentFontSize = GiroTokens.fontSizeBodyMd;
+
+  /// `--bottom-sheet-content-font-weight`
+  static const FontWeight contentFontWeight = GiroTokens.fontWeightBody;
+
+  /// `--bottom-sheet-footer-gap`
+  static const double footerGap = GiroTokens.spaceGapMd;
+}
+
 /// Tokens do componente (`--button-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
 class GiroButtonSpec {
@@ -931,7 +983,7 @@ class GiroFilterSpec {
   static const double bodyGap = GiroTokens.spaceGapLg;
 
   /// `--filter-sheet-max-height`
-  static const double sheetMaxHeight = 0.9;
+  static const double sheetMaxHeight = GiroBottomSheetSpec.maxHeight;
 
   /// `--filter-footer-gap`
   static const double footerGap = GiroTokens.spaceGapMd;

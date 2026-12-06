@@ -1,0 +1,29 @@
+{
+  "bottomSheet": {
+    "overlay":    { "value": "{color.scrim}",           "type": "color" },
+    "background": { "value": "{color.surface.default}", "type": "color" },
+    "radius":     { "value": "{radius.lg}",             "type": "borderRadius" },
+    "padding":    { "value": "{space.inset.md}",        "type": "dimension" },
+    "maxHeight":  { "value": 0.9,                       "type": "number" },
+    "fontFamily": { "value": "{font.family.body}",      "type": "fontFamily" },
+    "handle": {
+      "color": { "value": "{color.border.strong}", "type": "color" }
+    },
+    "header": {
+      "gap": { "value": "{space.gap.xs}", "type": "dimension" }
+    },
+    "title": {
+      "color":      { "value": "{color.text.primary}",      "type": "color" },
+      "fontSize":   { "value": "{font.size.title.lg}",      "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.titleStrong}", "type": "fontWeight" }
+    },
+    "content": {
+      "color":      { "value": "{color.text.primary}", "type": "color" },
+      "fontSize":   { "value": "{font.size.body.md}",  "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.body}",   "type": "fontWeight" }
+    },
+    "footer": {
+      "gap": { "value": "{space.gap.md}", "type": "dimension" }
+    }
+  }
+}
