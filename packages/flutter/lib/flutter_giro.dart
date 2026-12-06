@@ -22,4 +22,5 @@ export 'components/search/giro_search.dart';
 export 'components/select/giro_select.dart';
 export 'components/text_field/giro_text_field.dart';
 export 'components/toast/giro_toast.dart';
+export 'components/verification_code/giro_verification_code.dart';
 export 'types/giro_types.dart';

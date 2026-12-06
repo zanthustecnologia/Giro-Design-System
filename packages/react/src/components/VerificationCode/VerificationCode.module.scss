@@ -10,8 +10,8 @@
 }
 
 .input {
-  width: 40px;
-  height: 44px;
+  width: var(--verification-code-input-width, 40px);
+  height: var(--verification-code-input-height, 44px);
   border: var(--verification-code-input-border-width-default, var(--border-width-1)) solid var(--verification-code-input-border-default, var(--color-neutral-high-dark));
   border-radius: var(--verification-code-input-radius, var(--border-radius-8));
   text-align: center;

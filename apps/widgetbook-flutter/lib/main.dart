@@ -39,6 +39,7 @@ import 'stories/select/select_story.dart';
 import 'stories/text_field/text_field_story.dart';
 import 'stories/time_picker/time_picker_story.dart';
 import 'stories/tooltips/tooltips_story.dart';
+import 'stories/verification_code/verification_code_story.dart';
 
 void main() {
   runApp(const WidgetbookApp());
@@ -121,6 +122,7 @@ class WidgetbookApp extends StatelessWidget {
               name: 'Input',
               children: [
                 textFieldStory(),
+                verificationCodeStory(),
                 selectStory(),
                 quantityStory(),
                 searchStory(),

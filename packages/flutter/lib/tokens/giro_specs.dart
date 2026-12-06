@@ -2123,6 +2123,12 @@ class GiroVerificationCodeSpec {
   /// `--verification-code-gap`
   static const double gap = GiroTokens.spaceGapXs;
 
+  /// `--verification-code-input-width`
+  static const double inputWidth = 40.0;
+
+  /// `--verification-code-input-height`
+  static const double inputHeight = GiroTokens.sizeComponentLg;
+
   /// `--verification-code-input-radius`
   static const double inputRadius = GiroTokens.radiusSm;
 

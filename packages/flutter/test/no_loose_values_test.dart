@@ -25,6 +25,9 @@ const _exceptions = {
   'lib/components/quantity/giro_quantity.dart': {
     '9999': 'máximo padrão do Quantity no React (maxValue = 9999): valor da prop, não token',
   },
+  'lib/components/verification_code/giro_verification_code.dart': {
+    '6': 'caixas do código no React (length = 6): valor da prop, não token',
+  },
   'lib/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },

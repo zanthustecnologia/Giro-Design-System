@@ -806,6 +806,8 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--tooltip-padding-inline': GiroTooltipSpec.paddingInline,
       '--tooltip-radius': GiroTooltipSpec.radius,
       '--verification-code-gap': GiroVerificationCodeSpec.gap,
+      '--verification-code-input-width': GiroVerificationCodeSpec.inputWidth,
+      '--verification-code-input-height': GiroVerificationCodeSpec.inputHeight,
       '--verification-code-input-radius': GiroVerificationCodeSpec.inputRadius,
       '--verification-code-input-font-size': GiroVerificationCodeSpec.inputFontSize,
       '--verification-code-input-caret-color': GiroVerificationCodeSpec(colors).inputCaretColor,

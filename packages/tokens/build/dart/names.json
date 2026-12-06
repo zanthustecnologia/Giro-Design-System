@@ -796,6 +796,8 @@
   "tooltip.paddingInline": "GiroTooltipSpec.paddingInline",
   "tooltip.radius": "GiroTooltipSpec.radius",
   "verificationCode.gap": "GiroVerificationCodeSpec.gap",
+  "verificationCode.input.width": "GiroVerificationCodeSpec.inputWidth",
+  "verificationCode.input.height": "GiroVerificationCodeSpec.inputHeight",
   "verificationCode.input.radius": "GiroVerificationCodeSpec.inputRadius",
   "verificationCode.input.fontSize": "GiroVerificationCodeSpec.inputFontSize",
   "verificationCode.input.caretColor": "GiroVerificationCodeSpec.of(context).inputCaretColor",

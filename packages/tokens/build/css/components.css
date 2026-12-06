@@ -626,6 +626,8 @@
   --tooltip-radius: var(--radius-sm);
   --verification-code-font-family: var(--font-family-body);
   --verification-code-gap: var(--space-gap-xs);
+  --verification-code-input-width: 40px;
+  --verification-code-input-height: var(--size-component-lg);
   --verification-code-input-radius: var(--radius-sm);
   --verification-code-input-font-size: var(--font-size-body-md);
   --verification-code-input-caret-color: var(--color-text-brand);

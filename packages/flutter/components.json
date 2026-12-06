@@ -153,7 +153,10 @@
       "readme": "lib/components/tooltip/README.md"
     },
     "VerificationCode": {
-      "status": "missing"
+      "status": "giro",
+      "widget": "GiroVerificationCode",
+      "widgetbook": "material-3-components/input/verification-code/default",
+      "readme": "lib/components/verification_code/README.md"
     },
     "VirtualKeyboard": {
       "status": "missing"

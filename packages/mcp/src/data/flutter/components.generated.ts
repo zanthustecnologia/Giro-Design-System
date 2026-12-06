@@ -181,7 +181,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "Tooltip(\n  message: 'Excluir pedido',\n  child: IconButton(\n    icon: const Icon(FluentIcons.delete_24_regular),\n    onPressed: excluir,\n  ),\n)"
   },
   "VerificationCode": {
-    "status": "missing"
+    "status": "giro",
+    "widget": "GiroVerificationCode",
+    "widgetbook": "material-3-components/input/verification-code/default",
+    "readme": "lib/components/verification_code/README.md",
+    "example": "GiroVerificationCode(\n  onCompleted: (codigo) => verificar(codigo),\n)\n\n// Quatro letras e números, com erro\nGiroVerificationCode(\n  length: 4,\n  validationType: GiroVerificationCodeType.alphanumeric,\n  errorText: 'Código inválido',\n  onChanged: (codigo) => setState(() => _codigo = codigo),\n)"
   },
   "VirtualKeyboard": {
     "status": "missing"
