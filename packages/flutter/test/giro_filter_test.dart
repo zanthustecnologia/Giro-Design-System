@@ -113,7 +113,7 @@ void main() {
   });
 
   testWidgets('busca com mais de 4 itens e "Nenhum resultado encontrado"', (tester) async {
-    await _pump(tester, _Host(type: GiroFilterType.multiple, items: _many, applied: []));
+    await _pump(tester, const _Host(type: GiroFilterType.multiple, items: _many, applied: []));
 
     await tester.tap(find.text('Categoria'));
     await tester.pumpAndSettle();
@@ -130,7 +130,7 @@ void main() {
   });
 
   testWidgets('item na altura do token', (tester) async {
-    await _pump(tester, _Host(type: GiroFilterType.single, items: _items, applied: []));
+    await _pump(tester, const _Host(type: GiroFilterType.single, items: _items, applied: []));
     await tester.tap(find.text('Categoria'));
     await tester.pumpAndSettle();
 
