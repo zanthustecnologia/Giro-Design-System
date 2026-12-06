@@ -18,6 +18,10 @@ const _exceptions = {
   'lib/components/drawer/giro_drawer.dart': {
     '768': 'largura em que o drawer ocupa a tela: media query no CSS, que não lê token',
   },
+  'lib/components/toggle_button/toggle_button_theme.dart': {
+    '40.0': 'altura mínima do TextButton do Material, de onde a densidade parte para dar a altura do token',
+    '4.0': 'passo da densidade do Material (px por unidade)',
+  },
   'lib/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },

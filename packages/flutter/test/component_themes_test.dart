@@ -260,6 +260,39 @@ void main() {
         expect(tester.getSize(find.byType(SearchBar).first).height, GiroSearchSpec.height);
       });
 
+      test('segmented button: o ToggleButton do React, ligado na marca e desligado na superfície', () {
+        final style = theme.segmentedButtonTheme.style!;
+        final spec = GiroToggleButtonSpec(colors);
+
+        expect(style.backgroundColor!.resolve({WidgetState.selected}), spec.onBackgroundDefault);
+        expect(style.backgroundColor!.resolve({WidgetState.selected, WidgetState.hovered}), spec.onBackgroundHover);
+        expect(style.backgroundColor!.resolve({}), spec.offBackgroundDefault);
+        expect(style.backgroundColor!.resolve({WidgetState.hovered}), spec.offBackgroundHover);
+        expect(style.foregroundColor!.resolve({WidgetState.selected}), spec.onColorDefault);
+        expect(style.foregroundColor!.resolve({}), spec.offColorDefault);
+        expect(style.foregroundColor!.resolve({WidgetState.disabled}), spec.offColorDisabled);
+        expect(style.side!.resolve({})!.color, spec.offBorderDefault);
+      });
+
+      testWidgets('segmented button: altura lg do React', (tester) async {
+        await tester.pumpWidget(_app(theme, SegmentedButton<int>(
+          segments: const [ButtonSegment(value: 1, label: Text('Lista')), ButtonSegment(value: 2, label: Text('Grade'))],
+          selected: const {1},
+          showSelectedIcon: false,
+          onSelectionChanged: (_) {},
+        )));
+        expect(tester.getSize(find.byType(SegmentedButton<int>)).height, GiroToggleButtonSpec.lgHeight);
+
+        // O tamanho sm do README: densidade -1.
+        await tester.pumpWidget(_app(theme, SegmentedButton<int>(
+          segments: const [ButtonSegment(value: 1, label: Text('Lista'))],
+          selected: const {1},
+          style: const ButtonStyle(visualDensity: VisualDensity(vertical: -1)),
+          onSelectionChanged: (_) {},
+        )));
+        expect(tester.getSize(find.byType(SegmentedButton<int>)).height, GiroToggleButtonSpec.smHeight);
+      });
+
       test('densidade padrão em qualquer plataforma, como o React', () {
         expect(theme.visualDensity, VisualDensity.standard);
       });

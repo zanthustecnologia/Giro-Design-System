@@ -15,6 +15,7 @@ import '../components/radio/radio_theme.dart';
 import '../components/search/search_theme.dart';
 import '../components/switch/switch_theme.dart';
 import '../components/toast/toast_theme.dart';
+import '../components/toggle_button/toggle_button_theme.dart';
 import '../components/tooltip/tooltip_theme.dart';
 import '../src/giro_field.dart';
 import '../src/giro_font.dart';
@@ -98,7 +99,7 @@ ThemeData applyGiroTheme(
       drawerButtonIconBuilder: (_) => const Icon(FluentIcons.navigation_24_regular),
       endDrawerButtonIconBuilder: (_) => const Icon(FluentIcons.navigation_24_regular),
     ),
-    segmentedButtonTheme: const SegmentedButtonThemeData(selectedIcon: Icon(FluentIcons.checkmark_24_regular)),
+    segmentedButtonTheme: giroSegmentedButtonTheme(GiroToggleButtonSpec(colors), font),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: colors.surfaceDefault,
       surfaceTintColor: Colors.transparent,

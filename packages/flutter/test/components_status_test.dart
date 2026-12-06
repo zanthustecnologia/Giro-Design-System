@@ -30,11 +30,6 @@ final Map<String, Object? Function(ThemeData)> _themeOf = {
   'Tooltip': (t) => t.tooltipTheme,
 };
 
-/// Widgets `material` cujo tema o Giro toca sem dar o visual do Giro.
-const _materialWithTouch = {
-  'SegmentedButton': 'o tema só troca o ícone do segmento escolhido pelo Fluent',
-};
-
 const _statuses = {'giro', 'theme', 'material', 'missing'};
 
 void main() {
@@ -91,7 +86,7 @@ void main() {
       final themed = themeOf(giro) != themeOf(base);
       if (status == 'theme') {
         expect(themed, isTrue, reason: '$name: situação theme, mas o applyGiroTheme não tem tema para $widget');
-      } else if (!_materialWithTouch.containsKey(widget)) {
+      } else {
         expect(themed, isFalse, reason: '$name: o applyGiroTheme tem tema para $widget; a situação é theme');
       }
     }

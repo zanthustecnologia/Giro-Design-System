@@ -26,6 +26,7 @@ import 'stories/navigation/navigation_story.dart';
 import 'stories/popup_menu/popup_menu_story.dart';
 import 'stories/progress/progress_story.dart';
 import 'stories/search/search_story.dart';
+import 'stories/segmented_button/segmented_button_story.dart';
 import 'stories/slider/slider_story.dart';
 import 'stories/snackbar/snackbar_story.dart';
 import 'stories/tabs/tabs_story.dart';
@@ -100,6 +101,7 @@ class WidgetbookApp extends StatelessWidget {
                 checkboxStory(),
                 radioStory(),
                 switchStory(),
+                segmentedButtonStory(),
                 chipsStory(),
                 sliderStory(),
                 datePickerStory(),

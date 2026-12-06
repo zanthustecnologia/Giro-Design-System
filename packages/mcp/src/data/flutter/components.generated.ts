@@ -156,8 +156,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "ScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Pedido salvo', type: GiroToastType.success),\n);\n\n// Fica até a pessoa fechar\nScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Sem conexão', type: GiroToastType.alert, automaticClose: false),\n);"
   },
   "ToggleButton": {
-    "status": "material",
-    "widget": "SegmentedButton"
+    "status": "theme",
+    "widget": "SegmentedButton",
+    "widgetbook": "material-3-components/selection/segmented-button/default",
+    "readme": "lib/components/toggle_button/README.md",
+    "example": "SegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'lista', label: Text('Lista'), icon: Icon(FluentIcons.list_16_regular)),\n    ButtonSegment(value: 'grade', label: Text('Grade'), icon: Icon(FluentIcons.grid_16_regular)),\n  ],\n  selected: {_modo},\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _modo = s.first),\n)\n\n// Vários ligados ao mesmo tempo (o type=\"multiple\" do React)\nSegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'pix', label: Text('Pix')),\n    ButtonSegment(value: 'cartao', label: Text('Cartão')),\n  ],\n  selected: _formas,\n  multiSelectionEnabled: true,\n  emptySelectionAllowed: true,\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _formas = s),\n)"
   },
   "Tooltip": {
     "status": "theme",

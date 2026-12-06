@@ -133,8 +133,10 @@
       "readme": "lib/components/toast/README.md"
     },
     "ToggleButton": {
-      "status": "material",
-      "widget": "SegmentedButton"
+      "status": "theme",
+      "widget": "SegmentedButton",
+      "widgetbook": "material-3-components/selection/segmented-button/default",
+      "readme": "lib/components/toggle_button/README.md"
     },
     "Tooltip": {
       "status": "theme",
