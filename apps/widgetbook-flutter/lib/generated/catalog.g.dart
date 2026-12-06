@@ -291,22 +291,16 @@ ListTile(
 const ListTile(title: Text('Pedido cancelado'), enabled: false)''',
   ),
   'Menu': GiroDoc(
-    widget: 'MenuAnchor',
+    widget: 'GiroMenu',
     summary: 'Lista flutuante de ações ligada a um botão.',
     example: r'''
-MenuAnchor(
-  crossAxisUnconstrained: false, // sem isto, a caixa ignora a largura mínima
-  menuChildren: [
-    MenuItemButton(
-      leadingIcon: const Icon(FluentIcons.edit_16_regular),
-      onPressed: () {},
-      child: const Text('Editar'),
-    ),
+GiroMenu(
+  title: 'Pedido 1234',
+  items: [
+    GiroMenuItem(label: 'Editar', icon: const Icon(FluentIcons.edit_16_regular), onPressed: editar),
+    GiroMenuItem(label: 'Excluir', icon: const Icon(FluentIcons.delete_16_regular), onPressed: excluir),
   ],
-  builder: (context, controller, _) => GiroButton.outlined(
-    text: 'Ações',
-    onPressed: () => controller.isOpen ? controller.close() : controller.open(),
-  ),
+  builder: (context, open) => GiroButton.outlined(text: 'Ações', onPressed: open),
 )''',
   ),
   'Popover': GiroDoc(

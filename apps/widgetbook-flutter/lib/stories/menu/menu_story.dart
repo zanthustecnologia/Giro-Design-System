@@ -10,59 +10,62 @@ const _items = <(String, IconData)>[
   ('Excluir', FluentIcons.delete_16_regular),
 ];
 
-Widget _trigger(MenuController controller, {String text = 'Ações', bool enabled = true}) {
+/// Um [GiroMenu] com as ações de exemplo. Com [disabledLast], o último item fica sem ação.
+Widget _menu({
+  String text = 'Ações',
+  String? title = 'Pedido 1234',
+  bool anchored = false,
+  bool icons = true,
+  bool disabledLast = false,
+  bool enabled = true,
+}) {
+  return GiroMenu(
+    title: title,
+    anchored: anchored,
+    items: [
+      for (final (index, (label, icon)) in _items.indexed)
+        GiroMenuItem(
+          label: label,
+          icon: icons ? Icon(icon) : null,
+          onPressed: disabledLast && index == _items.length - 1 ? null : () {},
+        ),
+    ],
+    builder: (context, open) => GiroButton.outlined(text: text, enabled: enabled, onPressed: open),
+  );
+}
+
+Widget _trigger(MenuController controller, {String text = 'Ações'}) {
   return GiroButton.outlined(
     text: text,
-    enabled: enabled,
     onPressed: () => controller.isOpen ? controller.close() : controller.open(),
   );
 }
 
-/// O Menu com estado: guarda os itens marcados quando o knob de seleção está ligado.
-class _MenuPlayground extends StatefulWidget {
-  const _MenuPlayground({
-    required this.enabled,
-    required this.iconOnly,
-    required this.selectable,
-    required this.maxHeight,
-    this.text = 'Ações',
-  });
-
-  final String text;
-  final bool enabled;
-  final bool iconOnly;
-  final bool selectable;
-  final double maxHeight;
+/// Itens que marcam e desmarcam sem fechar o menu, com o `MenuAnchor` direto.
+class _CheckboxMenu extends StatefulWidget {
+  const _CheckboxMenu();
 
   @override
-  State<_MenuPlayground> createState() => _MenuPlaygroundState();
+  State<_CheckboxMenu> createState() => _CheckboxMenuState();
 }
 
-class _MenuPlaygroundState extends State<_MenuPlayground> {
-  final _selected = <int>{};
+class _CheckboxMenuState extends State<_CheckboxMenu> {
+  final _selected = <int>{0};
 
   @override
   Widget build(BuildContext context) {
     return MenuAnchor(
       crossAxisUnconstrained: false,
-      style: MenuStyle(maximumSize: WidgetStatePropertyAll(Size(double.infinity, widget.maxHeight))),
       menuChildren: [
-        for (final (index, (label, icon)) in _items.indexed)
-          if (widget.selectable)
-            CheckboxMenuButton(
-              value: _selected.contains(index),
-              closeOnActivate: false,
-              onChanged: (checked) => setState(() => checked! ? _selected.add(index) : _selected.remove(index)),
-              child: widget.iconOnly ? Icon(icon, semanticLabel: label) : Text(label),
-            )
-          else
-            MenuItemButton(
-              leadingIcon: Icon(icon),
-              onPressed: () {},
-              child: widget.iconOnly ? const SizedBox.shrink() : Text(label),
-            ),
+        for (final (index, (label, _)) in _items.indexed)
+          CheckboxMenuButton(
+            value: _selected.contains(index),
+            closeOnActivate: false,
+            onChanged: (checked) => setState(() => checked! ? _selected.add(index) : _selected.remove(index)),
+            child: Text(label),
+          ),
       ],
-      builder: (context, controller, _) => _trigger(controller, text: widget.text, enabled: widget.enabled),
+      builder: (context, controller, _) => _trigger(controller, text: 'Colunas'),
     );
   }
 }
@@ -74,23 +77,23 @@ WidgetbookComponent menuStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final iconOnly = context.knobs.object.segmented<bool>(
-            label: 'Itens',
-            description: 'O que cada item do menuChildren mostra: ícone e texto, ou só o ícone.',
-            options: const [false, true],
-            labelBuilder: (value) => value ? 'só ícone' : 'ícone e texto',
+          final title = context.knobs.string(
+            label: 'title',
+            description: 'O título da folha de baixo. Vazio, a folha fica sem cabeçalho; preso ao botão, não aparece.',
+            initialValue: 'Pedido 1234',
           );
-          final selectable = context.knobs.boolean(
-            label: 'Itens com seleção',
-            description: 'Troca os itens por CheckboxMenuButton, que marcam e desmarcam sem fechar o menu.',
+          final anchored = context.knobs.boolean(
+            label: 'anchored',
+            description: 'Com true, o menu abre preso ao botão, em vez de na folha de baixo.',
           );
-          final maxHeight = context.knobs.double.slider(
-            label: 'Altura máxima',
-            description: 'A altura máxima do menu, no maximumSize do style. Acima dela, a lista rola.',
-            initialValue: 320,
-            min: 96,
-            max: 480,
-            divisions: 12,
+          final icons = context.knobs.boolean(
+            label: 'Itens com ícone',
+            description: 'O icon de cada GiroMenuItem, à esquerda do texto.',
+            initialValue: true,
+          );
+          final disabledLast = context.knobs.boolean(
+            label: 'Último item sem ação',
+            description: 'Tira o onPressed do item "Excluir": sem ação, o item fica desabilitado.',
           );
           final enabled = context.knobs.boolean(
             label: 'Gatilho habilitado',
@@ -98,46 +101,36 @@ WidgetbookComponent menuStory() {
             initialValue: true,
           );
 
-          return _MenuPlayground(enabled: enabled, iconOnly: iconOnly, selectable: selectable, maxHeight: maxHeight);
+          return _menu(
+            title: title.isEmpty ? null : title,
+            anchored: anchored,
+            icons: icons,
+            disabledLast: disabledLast,
+            enabled: enabled,
+          );
         },
       ),
       WidgetbookUseCase(
         name: 'Variações',
         builder: (context) {
-          return const Padding(
-            padding: EdgeInsets.all(GiroTokens.spaceContainerMd),
+          return Padding(
+            padding: const EdgeInsets.all(GiroTokens.spaceContainerMd),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Toque num botão para abrir o menu de cada variação.'),
-                SizedBox(height: GiroTokens.spaceStackLg),
+                const Text('Toque num botão para abrir o menu de cada variação.'),
+                const SizedBox(height: GiroTokens.spaceStackLg),
                 Wrap(
                   spacing: GiroTokens.spaceGapSm,
                   runSpacing: GiroTokens.spaceGapSm,
                   alignment: WrapAlignment.center,
                   children: [
-                    _MenuPlayground(
-                      text: 'Ícone e texto',
-                      enabled: true,
-                      iconOnly: false,
-                      selectable: false,
-                      maxHeight: 320,
-                    ),
-                    _MenuPlayground(text: 'Só ícone', enabled: true, iconOnly: true, selectable: false, maxHeight: 320),
-                    _MenuPlayground(
-                      text: 'Com seleção',
-                      enabled: true,
-                      iconOnly: false,
-                      selectable: true,
-                      maxHeight: 320,
-                    ),
-                    _MenuPlayground(
-                      text: 'Desabilitado',
-                      enabled: false,
-                      iconOnly: false,
-                      selectable: false,
-                      maxHeight: 320,
-                    ),
+                    _menu(text: 'Na folha de baixo'),
+                    _menu(text: 'Preso ao botão', anchored: true),
+                    _menu(text: 'Sem ícones', icons: false),
+                    _menu(text: 'Item sem ação', disabledLast: true),
+                    _menu(text: 'Sem título', title: null),
+                    _menu(text: 'Desabilitado', enabled: false),
                   ],
                 ),
               ],
@@ -175,27 +168,7 @@ WidgetbookComponent menuStory() {
           );
         },
       ),
-      WidgetbookUseCase(
-        name: 'Item desabilitado',
-        builder: (context) {
-          return MenuAnchor(
-            crossAxisUnconstrained: false,
-            menuChildren: [
-              MenuItemButton(
-                leadingIcon: const Icon(FluentIcons.edit_16_regular),
-                onPressed: () {},
-                child: const Text('Editar'),
-              ),
-              const MenuItemButton(
-                leadingIcon: Icon(FluentIcons.delete_16_regular),
-                onPressed: null,
-                child: Text('Excluir'),
-              ),
-            ],
-            builder: (context, controller, _) => _trigger(controller),
-          );
-        },
-      ),
+      WidgetbookUseCase(name: 'Com seleção', builder: (context) => const _CheckboxMenu()),
     ],
   );
 }

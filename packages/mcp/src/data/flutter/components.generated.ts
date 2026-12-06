@@ -137,14 +137,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "ListTile(\n  leading: const Icon(FluentIcons.box_24_regular),\n  title: const Text('Pedido 1042'),\n  subtitle: const Text('Entregue em 12/11'),\n  onTap: abrirPedido,\n)\n\n// Desabilitado\nconst ListTile(title: Text('Pedido cancelado'), enabled: false)"
   },
   "Menu": {
-    "status": "theme",
-    "widget": "MenuAnchor",
+    "status": "giro",
+    "widget": "GiroMenu",
     "replaces": [
       "PopupMenuButton"
     ],
     "widgetbook": "componentes/menu/playground",
     "readme": "lib/src/components/menu/README.md",
-    "example": "MenuAnchor(\n  crossAxisUnconstrained: false, // sem isto, a caixa ignora a largura mínima\n  menuChildren: [\n    MenuItemButton(\n      leadingIcon: const Icon(FluentIcons.edit_16_regular),\n      onPressed: () {},\n      child: const Text('Editar'),\n    ),\n  ],\n  builder: (context, controller, _) => GiroButton.outlined(\n    text: 'Ações',\n    onPressed: () => controller.isOpen ? controller.close() : controller.open(),\n  ),\n)"
+    "example": "GiroMenu(\n  title: 'Pedido 1234',\n  items: [\n    GiroMenuItem(label: 'Editar', icon: const Icon(FluentIcons.edit_16_regular), onPressed: editar),\n    GiroMenuItem(label: 'Excluir', icon: const Icon(FluentIcons.delete_16_regular), onPressed: excluir),\n  ],\n  builder: (context, open) => GiroButton.outlined(text: 'Ações', onPressed: open),\n)"
   },
   "Modal": {
     "status": "missing"

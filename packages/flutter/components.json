@@ -98,8 +98,8 @@
       "readme": "lib/src/components/list_item/README.md"
     },
     "Menu": {
-      "status": "theme",
-      "widget": "MenuAnchor",
+      "status": "giro",
+      "widget": "GiroMenu",
       "replaces": ["PopupMenuButton"],
       "widgetbook": "componentes/menu/playground",
       "readme": "lib/src/components/menu/README.md"

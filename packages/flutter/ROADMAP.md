@@ -244,7 +244,7 @@ Decidido em dezembro de 2026: o design system é o Giro. Cada widget do Material
 
 - Feito (etapa 1, ocultar): o `components.json` tem o `replaces` de cada componente (agora também nos `theme`) e o `hidden`; o `flutter_giro.dart` reexporta o Material sem eles, e o `components_status_test` confere as duas listas. A revisão de Dart do MCP aponta import direto do Material, widget substituído e widget oculto. O Widgetbook, o README, o "Comece aqui" e as regras para a IA importam só o `flutter_giro`. Para não depender do `AlertDialog`, o `GiroDialog` ganhou `content` (um widget abaixo do texto).
 - Feito (etapa 2, folha de baixo): tokens `bottomSheet` → `GiroBottomSheetSpec`, o tema das folhas (`giroBottomSheetTheme`), o `GiroBottomSheet` e o `showGiroBottomSheet`, que substitui o `showModalBottomSheet` (oculto). O Select e o Filter abrem nele. No `components.json`, `flutterOnly: true` marca o componente só do Flutter: o Hub o mostra no catálogo como "Só no Flutter", sem React nem Storybook, e a lista `flutterOnly` da raiz fica só com o que falta integrar.
-- Falta (etapa 2): o Menu do Giro, que abre na folha de baixo por padrão, com o `MenuAnchor` como segunda forma.
+- Feito (etapa 2, Menu): o `GiroMenu` abre na folha de baixo por padrão, com título; com `anchored: true`, abre preso ao botão (`MenuAnchor`). O item fecha o menu e depois chama a ação. Submenus e itens que marcam seguem no `MenuAnchor` direto, com o mesmo tema.
 
 ## Ordem
 
