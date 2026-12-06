@@ -37,9 +37,14 @@ class GiroDialog extends StatelessWidget {
     final spec = GiroDialogSpec.of(context);
     final font = giroFont(context);
     final screen = MediaQuery.sizeOf(context);
-    final width = screen.width <= _compactBreakpoint ? GiroDialogSpec.widthCompact : GiroDialogSpec.width;
+    // No React, a largura e a altura máxima são as do conteúdo: o espaço interno e a borda
+    // ficam por fora (400 + 2 × 24 + 2 × 1 = 450 px).
+    const chrome = 2 * (GiroDialogSpec.padding + GiroDialogSpec.borderWidth);
+    final width = (screen.width <= _compactBreakpoint ? GiroDialogSpec.widthCompact : GiroDialogSpec.width) + chrome;
 
     return Dialog(
+      // Sem a margem do Material (40 px dos lados): como no React, a largura vem só do token.
+      insetPadding: EdgeInsets.zero,
       backgroundColor: spec.background,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -47,7 +52,11 @@ class GiroDialog extends StatelessWidget {
         side: BorderSide(color: spec.border, width: GiroDialogSpec.borderWidth),
       ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: width, maxHeight: screen.height * _maxHeightFactor),
+        constraints: BoxConstraints(
+          minWidth: width,
+          maxWidth: width,
+          maxHeight: screen.height * _maxHeightFactor + chrome,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(GiroDialogSpec.padding),
           child: Column(

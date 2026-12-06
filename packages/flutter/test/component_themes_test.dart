@@ -155,6 +155,21 @@ void main() {
     expect(tester.widget<Text>(find.text('Ajuda')).style!.color, field.colorDisabled);
   });
 
+  for (final (screen, width) in [(1280.0, GiroDialogSpec.width), (390.0, GiroDialogSpec.widthCompact)]) {
+    testWidgets('diálogo em tela de $screen px: conteúdo com a largura do token, como no React', (tester) async {
+      tester.view.physicalSize = Size(screen, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app(
+        _themes['claro']!,
+        GiroDialog(title: 'Confirmar ação', textPrimaryAction: 'Confirmar', onPrimaryAction: () {}),
+      ));
+
+      final box = tester.getSize(find.descendant(of: find.byType(GiroDialog), matching: find.byType(Material)).first);
+      expect(box.width, width + 2 * (GiroDialogSpec.padding + GiroDialogSpec.borderWidth));
+    });
+  }
+
   testWidgets('menu no desktop: largura mínima e altura do item do React, sem a densidade compacta',
       (tester) async {
     await tester.pumpWidget(_app(
