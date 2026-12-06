@@ -161,6 +161,7 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: Table (tema do DataTable: moldura, cabeçalho, hover e recuo das células). As alturas de 44 px do cabeçalho e da linha, fixas no React, viraram `--table-head-height` e `--table-row-height`. Paginação, filtros, ações em massa e estado vazio do TableV2 ficam com o app, montados com os widgets e os valores do Giro.
   - Grupo "só tema" concluído.
 - **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, VirtualKeyboard, Avatar (o `CircleAvatar` não tem tema no `ThemeData`: vira `GiroAvatar`). O TextArea sai do TextField com várias linhas e usa a peça dos campos.
+  - Feito: Callout (`GiroCallout`: variante, ícone, título, texto e fechar, como o React). A altura mínima com título (84 px), fixa no React, virou `--callout-min-height-with-title`.
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.
 

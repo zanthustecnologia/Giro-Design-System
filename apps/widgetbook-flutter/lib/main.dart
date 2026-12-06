@@ -9,6 +9,7 @@ import 'stories/badges/badges_story.dart';
 import 'stories/bottom_app_bar/bottom_app_bar_story.dart';
 import 'stories/bottom_sheet/bottom_sheet_story.dart';
 import 'stories/buttons/buttons_story.dart';
+import 'stories/callout/callout_story.dart';
 import 'stories/cards/cards_story.dart';
 import 'stories/checkbox/checkbox_story.dart';
 import 'stories/chips/chips_story.dart';
@@ -67,6 +68,7 @@ class WidgetbookApp extends StatelessWidget {
               name: 'Communication',
               children: [
                 dialogsStory(),
+                calloutStory(),
                 snackbarStory(),
                 progressStory(),
               ],

@@ -109,6 +109,7 @@
   --callout-color: var(--color-text-primary);
   --callout-radius: var(--radius-sm);
   --callout-min-height: var(--size-component-xl);
+  --callout-min-height-with-title: 84px;
   --callout-padding: var(--space-inset-md);
   --callout-gap: var(--space-gap-xs);
   --callout-icon-size: var(--size-icon-lg);

@@ -21,7 +21,10 @@
       "status": "missing"
     },
     "Callout": {
-      "status": "missing"
+      "status": "giro",
+      "widget": "GiroCallout",
+      "widgetbook": "material-3-components/communication/callout/default",
+      "readme": "lib/components/callout/README.md"
     },
     "Card": {
       "status": "theme",

@@ -366,6 +366,9 @@ class GiroCalloutSpec {
   /// `--callout-min-height`
   static const double minHeight = GiroTokens.sizeComponentXl;
 
+  /// `--callout-min-height-with-title`
+  static const double minHeightWithTitle = 84.0;
+
   /// `--callout-padding`
   static const double padding = GiroTokens.spaceInsetMd;
 

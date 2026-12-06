@@ -304,6 +304,7 @@
   "callout.color": "GiroCalloutSpec.of(context).color",
   "callout.radius": "GiroCalloutSpec.radius",
   "callout.minHeight": "GiroCalloutSpec.minHeight",
+  "callout.minHeightWithTitle": "GiroCalloutSpec.minHeightWithTitle",
   "callout.padding": "GiroCalloutSpec.padding",
   "callout.gap": "GiroCalloutSpec.gap",
   "callout.icon.size": "GiroCalloutSpec.iconSize",

@@ -146,6 +146,37 @@ void main() {
         expect(find.text('Pedido salvo'), findsNothing);
       });
 
+      testWidgets('GiroCallout: fundo da variante, altura com título e fechar', (tester) async {
+        final spec = GiroCalloutSpec(colors);
+        var closed = 0;
+        await tester.pumpWidget(_app(theme, Column(children: [
+          const GiroCallout(text: 'Só texto'),
+          GiroCallout(
+            variant: GiroCalloutVariant.alert,
+            icon: FluentIcons.warning_24_regular,
+            title: 'Atenção',
+            text: 'Confira os campos.',
+            onDismiss: () => closed++,
+          ),
+        ])));
+
+        BoxDecoration box(String text) => tester
+            .widget<Container>(find.ancestor(of: find.text(text), matching: find.byType(Container)).first)
+            .decoration! as BoxDecoration;
+        expect(box('Só texto').color, spec.backgroundDefault);
+        expect(box('Atenção').color, spec.backgroundAlert);
+        // Com uma linha, o conteúdo já passa da altura mínima, como no React; o título sobe o mínimo.
+        Container box2(String text) =>
+            tester.widget<Container>(find.ancestor(of: find.text(text), matching: find.byType(Container)).first);
+        expect(box2('Só texto').constraints!.minHeight, GiroCalloutSpec.minHeight);
+        expect(box2('Atenção').constraints!.minHeight, GiroCalloutSpec.minHeightWithTitle);
+        expect(tester.widget<Icon>(find.byIcon(FluentIcons.warning_24_regular)).color, spec.color);
+        expect(find.byIcon(FluentIcons.dismiss_24_regular), findsOneWidget);
+
+        await tester.tap(find.byIcon(FluentIcons.dismiss_24_regular));
+        expect(closed, 1);
+      });
+
       test('badge: cores e tamanhos do GiroBadgeSpec (o número e o ponto)', () {
         final badge = theme.badgeTheme;
 

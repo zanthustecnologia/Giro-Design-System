@@ -314,6 +314,7 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--callout-color': GiroCalloutSpec(colors).color,
       '--callout-radius': GiroCalloutSpec.radius,
       '--callout-min-height': GiroCalloutSpec.minHeight,
+      '--callout-min-height-with-title': GiroCalloutSpec.minHeightWithTitle,
       '--callout-padding': GiroCalloutSpec.padding,
       '--callout-gap': GiroCalloutSpec.gap,
       '--callout-icon-size': GiroCalloutSpec.iconSize,

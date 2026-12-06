@@ -30,7 +30,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "status": "missing"
   },
   "Callout": {
-    "status": "missing"
+    "status": "giro",
+    "widget": "GiroCallout",
+    "widgetbook": "material-3-components/communication/callout/default",
+    "readme": "lib/components/callout/README.md",
+    "example": "const GiroCallout(text: 'O pedido será enviado amanhã.')\n\nGiroCallout(\n  variant: GiroCalloutVariant.alert,\n  icon: FluentIcons.warning_24_regular,\n  title: 'Atenção',\n  text: 'Confira os campos obrigatórios.',\n  onDismiss: () => setState(() => _aviso = false),\n)"
   },
   "Card": {
     "status": "theme",
