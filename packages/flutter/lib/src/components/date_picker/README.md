@@ -21,10 +21,28 @@ final hora = await showTimePicker(
 );
 ```
 
+## Período
+
+Para escolher um início e um fim, use o `showDateRangePicker`, que devolve um `DateTimeRange`. No celular, ele abre na tela inteira, com o botão de fechar e o de salvar no topo; os dias entre o início e o fim ficam com o fundo `rangeBackground`.
+
+```dart
+final periodo = await showDateRangePicker(
+  context: context,
+  helpText: 'Período do relatório',
+  firstDate: DateTime(2020),
+  lastDate: DateTime(2030),
+  switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
+  switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
+);
+if (periodo != null) filtrar(periodo.start, periodo.end);
+```
+
+O `initialDateRange` marca um período ao abrir. Os parâmetros de limite, de digitação e de idioma são os mesmos do `showDatePicker`.
+
 ## O que o tema define
 
 | Parte | Token |
-|---|---|
+| --- | --- |
 | Fundo, borda e raio | `GiroCalendarSpec.background`, `GiroDialogSpec.border` e `GiroDialogSpec.radius` |
 | Cabeçalho (a data escolhida) | o título do diálogo (`GiroDialogSpec.titleFontSize` e `titleFontWeight`) |
 | Dias da semana e texto de ajuda | `GiroCalendarSpec.weekdayFontSize` e `weekdayFontWeight` |

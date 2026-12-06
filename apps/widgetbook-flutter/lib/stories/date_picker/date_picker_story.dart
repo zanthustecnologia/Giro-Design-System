@@ -7,7 +7,7 @@ String _date(DateTime date) =>
 
 /// Um botão que abre o seletor e mostra o que foi escolhido.
 class _Opener extends StatefulWidget {
-  const _Opener({required this.label, required this.open});
+  const _Opener({required this.label, required this.open, super.key});
 
   final String label;
   final Future<String?> Function(BuildContext context) open;
@@ -47,6 +47,12 @@ WidgetbookComponent datePickerStory() {
         name: 'Playground',
         builder: (context) {
           final today = DateUtils.dateOnly(DateTime.now());
+          final range = context.knobs.object.segmented<bool>(
+            label: 'Modo',
+            description: 'Uma data (showDatePicker) ou um período, com início e fim (showDateRangePicker).',
+            options: const [false, true],
+            labelBuilder: (value) => value ? 'período' : 'data',
+          );
           final helpText = context.knobs.stringOrNull(
             label: 'helpText',
             description: 'Título no topo do seletor: diga qual data se escolhe.',
@@ -54,7 +60,8 @@ WidgetbookComponent datePickerStory() {
           );
           final initialDate = context.knobs.dateTimeOrNull(
             label: 'initialDate',
-            description: 'Data já marcada ao abrir. Precisa estar entre firstDate e lastDate.',
+            description: 'Data já marcada ao abrir; no período, o início, com o fim uma semana depois. '
+                'Precisa estar entre firstDate e lastDate.',
             initialValue: today,
             start: DateTime(today.year - 5),
             end: DateTime(today.year + 5),
@@ -85,8 +92,24 @@ WidgetbookComponent datePickerStory() {
               ? null
               : initialDate;
           return _Opener(
-            label: 'Escolher data',
+            key: ValueKey(range),
+            label: range ? 'Escolher período' : 'Escolher data',
             open: (context) async {
+              if (range) {
+                final end = clamped?.add(const Duration(days: 7));
+                final period = await showDateRangePicker(
+                  context: context,
+                  helpText: helpText,
+                  initialDateRange:
+                      clamped == null || end!.isAfter(lastDate) ? null : DateTimeRange(start: clamped, end: end),
+                  firstDate: firstDate,
+                  lastDate: lastDate,
+                  initialEntryMode: entryMode,
+                  switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
+                  switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
+                );
+                return period == null ? null : '${_date(period.start)} a ${_date(period.end)}';
+              }
               final date = await showDatePicker(
                 context: context,
                 helpText: helpText,
