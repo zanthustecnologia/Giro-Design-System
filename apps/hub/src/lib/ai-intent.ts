@@ -551,7 +551,9 @@ export function readTask(task: string, entries: AiIndexEntry[], context?: AiInde
   // além da resposta (o token já leva à página da família dele).
   const only = (entry?: AiIndexEntry) => (entry ? [{ title: entry.title, markdown: entry.markdown }] : []);
   if (tokens.length) focus = [];
-  else if (main && (props.length || facts.some((fact) => fact.kind === 'flutter'))) focus = only(main);
+  // "Tem Button no Flutter?" pergunta de um componente; "tela de login em Flutter" é uma tarefa,
+  // com todos os componentes dela (cada um diz o widget, abaixo).
+  else if (main && (props.length || (isQuestion(task) && facts.some((fact) => fact.kind === 'flutter')))) focus = only(main);
   else if (facts.length && !main) focus = [];
   // Cita a IA e não pede nada do Giro ("como uso o Giro no Copilot?"): o guia de fixar.
   const answered = tokens.length + props.length + facts.length > 0;

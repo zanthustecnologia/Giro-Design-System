@@ -168,6 +168,7 @@ Médio. Cada parte entra assim que o passo de que depende sair.
   - Falta: exemplos em Dart nos metadados.
 - **Console de IA do Hub:** revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
   - Feito: o "Usar com IA" reconhece código Dart e o confere com a revisão do MCP.
+  - Feito: oito perguntas de Flutter no `apps/hub/scripts/ai-eval` (uma por situação, uma tarefa em Flutter, um token): 8 de 9 passam. A que falha, "tela de login em Flutter", erra como a mesma tarefa no React: falta o Button.
 - **Hub** (depois do 3): o texto para fixar o Giro na IA leva a versão do Flutter; o Widgetbook ganha claro, escuro e marca.
   - Feito: o texto fixo, o `instrucoes.md` e o "Usar com IA" levam a versão do `flutter_giro` (lida do `pubspec.yaml`), e as regras de código para a IA dizem como usar o Flutter (tema, componentes, tokens, ícones).
   - Feito: as páginas de tokens mostram o nome no Dart (do mesmo `names.json`); saiu a nota "Flutter ainda sem tema escuro e marca" (Comece aqui) e o `Semantics` do exemplo de Flutter (Acessibilidade).
