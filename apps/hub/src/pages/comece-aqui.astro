@@ -86,9 +86,8 @@ const FLUTTER: Step[] = [
   },
   {
     title: 'Aplique o tema',
-    text: 'O applyGiroTheme leva o visual do Giro, no claro e no escuro, aos widgets do Material 3: botões, campos, menus, diálogos, seletores de data e hora. Sem brand, sai a marca Giro; a do produto vem do Playground de temas. Importe também o material.dart: o pacote não o reexporta.',
-    code: `import 'package:flutter/material.dart';
-import 'package:flutter_giro/flutter_giro.dart';
+    text: 'O applyGiroTheme leva o visual do Giro, no claro e no escuro, aos widgets do Material 3: botões, campos, menus, diálogos, seletores de data e hora. Sem brand, sai a marca Giro; a do produto vem do Playground de temas. Importe só o flutter_giro: ele reexporta o Material sem os widgets que o Giro substitui.',
+    code: `import 'package:flutter_giro/flutter_giro.dart';
 
 void main() {
   runApp(

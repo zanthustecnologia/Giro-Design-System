@@ -153,8 +153,8 @@ export const CODE_RULES = [
   'Não use valores fixos (hex, px), tokens core (`--color-neutral-900`, `--color-brand-primary-500`, `--spacing-16`) nem os tokens legados (`--color-brand-primary-default`, `--color-neutral-low-default`, `--border-radius-8`).',
   'Não sobrescreva tokens semânticos nem de componente. A única sobrescrita permitida é o contrato de marca do produto, no `:root`.',
   "Tema escuro: `document.documentElement.dataset.theme = 'dark'`.",
-  'Flutter: `flutter pub add flutter_giro`. No `MaterialApp`, `theme: applyGiroTheme(ThemeData.light())` e `darkTheme: applyGiroTheme(ThemeData.dark())`; a marca do produto entra em `brand:`. Importe `package:flutter/material.dart` e `package:flutter_giro/flutter_giro.dart`.',
-  'Flutter: use o componente do Giro quando ele existir (`GiroButton`, `GiroTextField`, `GiroSelect`, `GiroDialog`); nos outros, o widget do Material, que recebe o visual do tema. A situação de cada componente no Flutter está no catálogo.',
+  'Flutter: `flutter pub add flutter_giro`. No `MaterialApp`, `theme: applyGiroTheme(ThemeData.light())` e `darkTheme: applyGiroTheme(ThemeData.dark())`; a marca do produto entra em `brand:`. Importe só `package:flutter_giro/flutter_giro.dart`: ele reexporta o Material sem os widgets que o Giro substitui ou não usa.',
+  'Flutter: use o componente do Giro quando ele existir (`GiroButton`, inclusive só com ícone, `GiroTextField`, `GiroSelect`, `GiroDialog`); nos outros, o widget do Material que o `flutter_giro` exporta, que recebe o visual do tema. A situação de cada componente no Flutter está no catálogo.',
   'Flutter: cores de `GiroColorScheme.of(context)` (seguem claro, escuro e marca) e medidas de `GiroTokens`, com o nome do token em camelCase (`--space-inset-md` → `GiroTokens.spaceInsetMd`). Nada de `Color(0x...)` nem número solto. Ícones Fluent (`FluentIcons`), nunca os `Icons.` do Material.',
 ];
 
