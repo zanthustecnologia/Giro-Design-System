@@ -57,6 +57,10 @@ WidgetbookComponent buttonsStory() {
             description: 'Desligado, o botão fica desabilitado e não responde ao toque.',
             initialValue: true,
           );
+          final loading = context.knobs.boolean(
+            label: 'loading',
+            description: 'Carregando: o spinner toma o lugar do conteúdo, e o botão mantém a largura e não responde ao toque.',
+          );
 
           final iconData = _icons[icon];
           return Padding(
@@ -71,6 +75,7 @@ WidgetbookComponent buttonsStory() {
               iconOnly: iconOnly && iconData != null,
               fullWidth: fullWidth,
               enabled: enabled,
+              loading: loading,
             ),
           );
         },
@@ -78,7 +83,7 @@ WidgetbookComponent buttonsStory() {
       WidgetbookUseCase(
         name: 'Variações',
         builder: (context) {
-          return Padding(
+          return SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -106,6 +111,13 @@ WidgetbookComponent buttonsStory() {
                             variant: variant,
                             size: size,
                             enabled: false,
+                          ),
+                          GiroButton(
+                            text: 'carregando',
+                            onPressed: () {},
+                            variant: variant,
+                            size: size,
+                            loading: true,
                           ),
                         ],
                       ],

@@ -1,4 +1,6 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
+
 import '../../giro_font.dart';
 import '../../tokens/giro_specs.dart';
 import '../../types/giro_types.dart';
@@ -22,6 +24,7 @@ class GiroButton extends StatelessWidget {
     this.iconOnly = false,
     this.fullWidth = false,
     this.enabled = true,
+    this.loading = false,
     super.key,
   })  : assert(
           iconPosition == GiroPosition.left ||
@@ -50,6 +53,7 @@ class GiroButton extends StatelessWidget {
     bool iconOnly = false,
     bool fullWidth = false,
     bool enabled = true,
+    bool loading = false,
     Key? key,
   }) : this(
           variant: GiroButtonVariant.filled,
@@ -61,6 +65,7 @@ class GiroButton extends StatelessWidget {
           iconOnly: iconOnly,
           fullWidth: fullWidth,
           enabled: enabled,
+          loading: loading,
           key: key,
         );
 
@@ -74,6 +79,7 @@ class GiroButton extends StatelessWidget {
     bool iconOnly = false,
     bool fullWidth = false,
     bool enabled = true,
+    bool loading = false,
     Key? key,
   }) : this(
           variant: GiroButtonVariant.outlined,
@@ -85,6 +91,7 @@ class GiroButton extends StatelessWidget {
           iconOnly: iconOnly,
           fullWidth: fullWidth,
           enabled: enabled,
+          loading: loading,
           key: key,
         );
 
@@ -98,6 +105,7 @@ class GiroButton extends StatelessWidget {
     bool iconOnly = false,
     bool fullWidth = false,
     bool enabled = true,
+    bool loading = false,
     Key? key,
   }) : this(
           variant: GiroButtonVariant.text,
@@ -109,6 +117,7 @@ class GiroButton extends StatelessWidget {
           iconOnly: iconOnly,
           fullWidth: fullWidth,
           enabled: enabled,
+          loading: loading,
           key: key,
         );
 
@@ -129,6 +138,10 @@ class GiroButton extends StatelessWidget {
   final bool fullWidth;
   final bool enabled;
 
+  /// Carregando: o spinner toma o lugar do conteúdo, o botão mantém a largura e as cores e
+  /// não responde ao toque.
+  final bool loading;
+
   @override
   Widget build(BuildContext context) {
     final spec = GiroButtonSpec.of(context);
@@ -144,20 +157,33 @@ class GiroButton extends StatelessWidget {
       padding: WidgetStatePropertyAll(iconOnly ? EdgeInsets.zero : _padding()),
     );
     final onTap = enabled ? onPressed : null;
-    final child = _buildChild();
+    // Carregando, o botão ignora o toque sem ficar com as cores de desabilitado.
+    final busy = loading && onTap != null;
+    final child = busy
+        ? Stack(
+            alignment: Alignment.center,
+            children: [
+              Opacity(opacity: 0, alwaysIncludeSemantics: true, child: _buildChild()),
+              const ExcludeSemantics(child: _GiroSpinner()),
+            ],
+          )
+        : _buildChild();
 
     final Widget button = switch (variant) {
       GiroButtonVariant.filled =>
-        FilledButton(onPressed: onTap, style: local.merge(giroFilledButtonStyle(spec, font)), child: child),
+        FilledButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroFilledButtonStyle(spec, font)), child: child),
       GiroButtonVariant.outlined =>
-        OutlinedButton(onPressed: onTap, style: local.merge(giroOutlinedButtonStyle(spec, font)), child: child),
+        OutlinedButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroOutlinedButtonStyle(spec, font)), child: child),
       GiroButtonVariant.text =>
-        TextButton(onPressed: onTap, style: local.merge(giroTextButtonStyle(spec, font)), child: child),
+        TextButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroTextButtonStyle(spec, font)), child: child),
     };
 
-    if (fullWidth) return SizedBox(width: double.infinity, height: height, child: button);
-    return button;
+    final Widget result = busy ? IgnorePointer(child: button) : button;
+    if (fullWidth) return SizedBox(width: double.infinity, height: height, child: result);
+    return result;
   }
+
+  static void _ignore() {}
 
   /// Espaço interno de cada lado. Com ícone, o lado do ícone é menor.
   EdgeInsetsDirectional _padding() {
@@ -186,4 +212,37 @@ class GiroButton extends StatelessWidget {
       children: _iconRight ? [Text(text), gap, icon!] : [icon!, gap, Text(text)],
     );
   }
+}
+
+/// O spinner do botão carregando: o `spinner_ios` do Fluent, uma volta por segundo. Com a
+/// redução de movimento do sistema ligada, fica parado.
+class _GiroSpinner extends StatefulWidget {
+  const _GiroSpinner();
+
+  @override
+  State<_GiroSpinner> createState() => _GiroSpinnerState();
+}
+
+class _GiroSpinnerState extends State<_GiroSpinner> with SingleTickerProviderStateMixin {
+  late final _turns = AnimationController(vsync: this, duration: const Duration(seconds: 1));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _turns.stop();
+    } else if (!_turns.isAnimating) {
+      _turns.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _turns.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      RotationTransition(turns: _turns, child: const Icon(FluentIcons.spinner_ios_16_regular));
 }

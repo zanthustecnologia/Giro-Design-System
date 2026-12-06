@@ -36,7 +36,14 @@ GiroButton.outlined(
 | `iconOnly` | `bool` | `false` | Só o ícone; o `text` fica como nome acessível. |
 | `fullWidth` | `bool` | `false` | Ocupa a largura do pai. |
 | `enabled` | `bool` | `true` | Com `false`, desabilita, como `onPressed: null`. |
+| `loading` | `bool` | `false` | Carregando: o spinner toma o lugar do conteúdo e o botão não responde ao toque. |
 
 ## Notas
+
+**Carregando.** Com `loading: true`, o botão mantém a largura e as cores, mostra o spinner no centro e ignora o toque, para a ação não rodar duas vezes. O leitor de tela continua lendo o texto. Com a redução de movimento do sistema ligada, o spinner fica parado.
+
+```dart
+GiroButton(text: 'Salvar', loading: salvando, onPressed: salvar)
+```
 
 **Link.** Para navegar, chame a navegação do app no `onPressed`.

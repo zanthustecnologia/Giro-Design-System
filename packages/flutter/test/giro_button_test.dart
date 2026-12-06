@@ -26,6 +26,7 @@ void main() {
   });
 
   _heights();
+  loadingTests();
 }
 
 void _heights() {
@@ -52,4 +53,50 @@ void _heights() {
     },
     variant: TargetPlatformVariant.only(TargetPlatform.windows),
   );
+}
+
+final _spinner = find.descendant(of: find.byType(GiroButton), matching: find.byType(RotationTransition));
+
+Widget _loadingApp(Widget button, {bool still = false}) => MaterialApp(
+  theme: applyGiroTheme(ThemeData.light()),
+  home: MediaQuery(data: MediaQueryData(disableAnimations: still), child: Scaffold(body: Center(child: button))),
+);
+
+void loadingTests() {
+  testWidgets('carregando: spinner no lugar do texto, mesma largura, nome acessível e sem toque', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(_loadingApp(GiroButton(text: 'Salvar', onPressed: () => taps++)));
+    final idle = tester.getSize(find.byType(GiroButton));
+
+    await tester.pumpWidget(_loadingApp(GiroButton(text: 'Salvar', loading: true, onPressed: () => taps++)));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.getSize(find.byType(GiroButton)), idle);
+    expect(_spinner, findsOneWidget);
+    expect(find.bySemanticsLabel('Salvar'), findsOneWidget);
+
+    await tester.tap(find.byType(GiroButton), warnIfMissed: false);
+    expect(taps, 0);
+
+    // Mantém as cores do botão habilitado.
+    final button = tester.widget<FilledButton>(find.byType(FilledButton));
+    expect(button.onPressed, isNotNull);
+  });
+
+  testWidgets('carregando, o spinner gira; com a redução de movimento, fica parado', (tester) async {
+    await tester.pumpWidget(_loadingApp(GiroButton(text: 'Salvar', loading: true, onPressed: () {})));
+    await tester.pump(const Duration(milliseconds: 250));
+    final turning = tester.widget<RotationTransition>(_spinner).turns.value;
+    expect(turning, greaterThan(0));
+
+    await tester.pumpWidget(_loadingApp(GiroButton(text: 'Salvar', loading: true, onPressed: () {}), still: true));
+    final stopped = tester.widget<RotationTransition>(_spinner).turns.value;
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(tester.widget<RotationTransition>(_spinner).turns.value, stopped);
+  });
+
+  testWidgets('desabilitado e carregando: fica desabilitado', (tester) async {
+    await tester.pumpWidget(_loadingApp(GiroButton(text: 'Salvar', loading: true, enabled: false, onPressed: () {})));
+    expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNull);
+    expect(_spinner, findsNothing);
+  });
 }
