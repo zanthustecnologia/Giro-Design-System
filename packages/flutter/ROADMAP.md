@@ -165,6 +165,7 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: Quantity (`GiroQuantity`: menos e mais com o `GiroButton`, digitação filtrada, limites, decimais, setas, Home, End e Esc, como o React). O esmaecido do desabilitado (0.6), fixo no React, virou `--quantity-disabled-opacity`.
   - Feito: VerificationCode (`GiroVerificationCode`: uma caixa por caractere sobre um campo só, com colar, apagar e o código do SMS; tipos numérico, letras e os dois; erro e desabilitado, como o React). A caixa de 40 × 44 px, fixa no React, virou `--verification-code-input-width` e `--verification-code-input-height`.
   - Feito: Avatar (`GiroAvatar`: foto, iniciais ou ícone, lg e sm; o texto ou o ícone aparecem enquanto a foto carrega ou se ela falhar, como o React). A revisão de Dart do MCP aponta `CircleAvatar` solto.
+  - Feito: TextArea (`GiroTextArea`: a moldura dos campos, várias linhas que crescem com o texto, limite e contador de caracteres). A altura mínima (70 px) e a entrelinha (1,5), fixas no React, viraram `--text-area-min-height` e `--text-area-line-height`. A moldura dos campos ganhou o lugar do contador.
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.
 

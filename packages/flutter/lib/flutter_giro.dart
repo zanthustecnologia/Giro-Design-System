@@ -21,6 +21,7 @@ export 'components/drawer/giro_drawer.dart';
 export 'components/quantity/giro_quantity.dart';
 export 'components/search/giro_search.dart';
 export 'components/select/giro_select.dart';
+export 'components/text_area/giro_text_area.dart';
 export 'components/text_field/giro_text_field.dart';
 export 'components/toast/giro_toast.dart';
 export 'components/verification_code/giro_verification_code.dart';

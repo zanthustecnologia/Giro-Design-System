@@ -91,6 +91,35 @@ GiroFieldStyle giroSelectStyle(GiroSelectSpec s) => (
       errorColor: s.errorColor,
     );
 
+/// O TextArea não tem ícone: os campos de ícone repetem as cores do texto e não aparecem.
+GiroFieldStyle giroTextAreaStyle(GiroTextAreaSpec s) => (
+      height: GiroTextAreaSpec.minHeight,
+      background: s.background,
+      borderDefault: s.borderDefault,
+      borderHover: s.borderHover,
+      borderFocus: s.borderFocus,
+      borderError: s.borderError,
+      borderDisabled: s.borderDisabled,
+      borderWidth: GiroTextAreaSpec.borderWidthDefault,
+      borderWidthFocus: GiroTextAreaSpec.borderWidthFocus,
+      radius: GiroTextAreaSpec.radius,
+      paddingInline: GiroTextAreaSpec.paddingInline,
+      color: s.colorDefault,
+      placeholder: s.colorPlaceholder,
+      disabled: s.colorDisabled,
+      icon: s.colorDefault,
+      iconError: s.helperColorError,
+      iconDisabled: s.colorDisabled,
+      iconSize: GiroTokens.sizeIconSm,
+      iconOffset: 0,
+      fontSize: GiroTextAreaSpec.fontSize,
+      fontWeight: GiroTextAreaSpec.fontWeight,
+      helperFontSize: GiroTextAreaSpec.helperFontSize,
+      helperPaddingTop: GiroTextAreaSpec.helperPaddingTop,
+      helperColor: s.helperColorDefault,
+      errorColor: s.helperColorError,
+    );
+
 /// O texto digitado ou escolhido no campo.
 TextStyle giroFieldTextStyle(GiroFieldStyle f, TextStyle font, {required bool enabled}) =>
     font.copyWith(fontSize: f.fontSize, fontWeight: f.fontWeight, color: enabled ? f.color : f.disabled);
@@ -157,6 +186,7 @@ class GiroFieldFrame extends StatelessWidget {
     this.errorText,
     this.required = false,
     this.enabled = true,
+    this.counter,
     super.key,
   });
 
@@ -172,10 +202,18 @@ class GiroFieldFrame extends StatelessWidget {
   final bool required;
   final bool enabled;
 
+  /// O contador de caracteres, à direita da ajuda ("12/200").
+  final String? counter;
+
   @override
   Widget build(BuildContext context) {
     final error = errorText != null;
     final message = errorText ?? helperText;
+    final Widget? messageWidget = message == null
+        ? null
+        : error
+            ? Semantics(liveRegion: true, child: _Message(field: field, text: message, error: true, enabled: enabled))
+            : ExcludeSemantics(child: _Message(field: field, text: message, error: false, enabled: enabled));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,10 +228,16 @@ class GiroFieldFrame extends StatelessWidget {
           validationResult: error ? SemanticsValidationResult.invalid : SemanticsValidationResult.none,
           child: child,
         ),
-        if (message != null)
-          error
-              ? Semantics(liveRegion: true, child: _Message(field: field, text: message, error: true, enabled: enabled))
-              : ExcludeSemantics(child: _Message(field: field, text: message, error: false, enabled: enabled)),
+        if (counter != null)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: messageWidget ?? const SizedBox.shrink()),
+              _Message(field: field, text: counter!, error: false, enabled: enabled),
+            ],
+          )
+        else if (messageWidget != null)
+          messageWidget,
       ],
     );
   }

@@ -705,6 +705,8 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--table-empty-caption-font-weight': GiroTableSpec.emptyCaptionFontWeight,
       '--text-area-font-weight': GiroTextAreaSpec.fontWeight,
       '--text-area-font-size': GiroTextAreaSpec.fontSize,
+      '--text-area-line-height': GiroTextAreaSpec.lineHeight,
+      '--text-area-min-height': GiroTextAreaSpec.minHeight,
       '--text-area-radius': GiroTextAreaSpec.radius,
       '--text-area-padding-block': GiroTextAreaSpec.paddingBlock,
       '--text-area-padding-inline': GiroTextAreaSpec.paddingInline,

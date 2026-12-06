@@ -1779,6 +1779,12 @@ class GiroTextAreaSpec {
   /// `--text-area-font-size`
   static const double fontSize = GiroTokens.fontSizeBodyMd;
 
+  /// `--text-area-line-height`
+  static const double lineHeight = 1.5;
+
+  /// `--text-area-min-height`
+  static const double minHeight = 70.0;
+
   /// `--text-area-radius`
   static const double radius = GiroTokens.radiusSm;
 

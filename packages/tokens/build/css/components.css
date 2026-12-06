@@ -520,6 +520,8 @@
   --text-area-font-family: var(--font-family-body);
   --text-area-font-weight: var(--font-weight-body);
   --text-area-font-size: var(--font-size-body-md);
+  --text-area-line-height: 1.5;
+  --text-area-min-height: 70px;
   --text-area-radius: var(--radius-sm);
   --text-area-padding-block: var(--space-inset-sm);
   --text-area-padding-inline: var(--space-inset-md);

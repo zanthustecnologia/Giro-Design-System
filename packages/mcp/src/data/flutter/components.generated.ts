@@ -152,7 +152,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "ClipRRect(\n  borderRadius: BorderRadius.circular(GiroTableSpec.radius),\n  child: DataTable(\n    columns: const [\n      DataColumn(label: Text('Produto')),\n      DataColumn(label: Text('Estoque'), numeric: true),\n    ],\n    rows: [\n      for (final p in produtos)\n        DataRow(cells: [DataCell(Text(p.nome)), DataCell(Text('${p.estoque}'))]),\n    ],\n  ),\n)"
   },
   "TextArea": {
-    "status": "missing"
+    "status": "giro",
+    "widget": "GiroTextArea",
+    "widgetbook": "material-3-components/input/textarea/default",
+    "readme": "lib/components/text_area/README.md",
+    "example": "GiroTextArea(\n  label: 'Observações',\n  hintText: 'Escreva aqui',\n  helperText: 'Aparece no pedido.',\n  maxLength: 200,\n  showCounter: true,\n  onChanged: (texto) => setState(() => _obs = texto),\n)"
   },
   "TextField": {
     "status": "giro",

@@ -24,7 +24,7 @@
 
   textarea {
     min-width: 150px;
-    min-height: 70px;
+    min-height: var(--text-area-min-height, 70px);
     width: 100%;
     display: block;
     padding: var(--text-area-padding-block, var(--spacing-12)) var(--text-area-padding-inline, var(--spacing-16));
@@ -35,7 +35,7 @@
     font-size: var(--text-area-font-size, var(--font-size-16));
     font-family: inherit;
     font-weight: inherit;
-    line-height: 1.5;
+    line-height: var(--text-area-line-height, 1.5);
     box-sizing: border-box;
     background-color: var(--text-area-background, var(--color-neutral-high-default));
 

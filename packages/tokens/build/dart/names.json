@@ -695,6 +695,8 @@
   "table.empty.captionFontWeight": "GiroTableSpec.emptyCaptionFontWeight",
   "textArea.fontWeight": "GiroTextAreaSpec.fontWeight",
   "textArea.fontSize": "GiroTextAreaSpec.fontSize",
+  "textArea.lineHeight": "GiroTextAreaSpec.lineHeight",
+  "textArea.minHeight": "GiroTextAreaSpec.minHeight",
   "textArea.radius": "GiroTextAreaSpec.radius",
   "textArea.paddingBlock": "GiroTextAreaSpec.paddingBlock",
   "textArea.paddingInline": "GiroTextAreaSpec.paddingInline",
