@@ -3,41 +3,58 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-GiroSize _size(BuildContext context) => context.knobs.object.dropdown<GiroSize>(
-      label: 'Tamanho',
-      options: const [GiroSize.lg, GiroSize.sm],
-      initialOption: GiroSize.lg,
-      labelBuilder: (v) => v.name,
-    );
+import '../../knobs.dart';
+
+const _icons = <String, IconData?>{
+  'nenhum': null,
+  'person': FluentIcons.person_24_regular,
+  'building': FluentIcons.building_24_regular,
+};
 
 WidgetbookComponent avatarsStory() {
   return WidgetbookComponent(
-    name: 'Avatars',
+    name: 'Avatar',
     useCases: [
       WidgetbookUseCase(
-        name: 'With Initials',
+        name: 'Playground',
         builder: (context) {
-          final initials = context.knobs.string(label: 'Iniciais', initialValue: 'AM');
-          return Center(child: GiroAvatar(text: initials, size: _size(context)));
+          final text = context.knobs.string(label: 'text', description: react('text'), initialValue: 'AM');
+          final icon = context.knobs.object.dropdown<String>(
+            label: 'icon',
+            description: react('icon'),
+            options: _icons.keys.toList(),
+          );
+          final image = context.knobs.string(
+            label: 'image',
+            description: '${react('src')}. Cole a URL de uma foto; sem ela, aparecem o texto ou o ícone.',
+          );
+          final size = context.knobs.object.segmented<GiroSize>(
+            label: 'size',
+            description: react('size'),
+            options: const [GiroSize.lg, GiroSize.sm],
+            labelBuilder: (value) => value.name,
+          );
+
+          return GiroAvatar(
+            text: text.isEmpty ? null : text,
+            icon: _icons[icon],
+            image: image.isEmpty ? null : NetworkImage(image),
+            size: size,
+          );
         },
       ),
       WidgetbookUseCase(
-        name: 'With Icon',
-        builder: (context) => Center(
-          child: GiroAvatar(icon: FluentIcons.person_24_regular, size: _size(context), semanticLabel: 'Perfil'),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Sizes',
-        builder: (context) => const Center(
-          child: Wrap(
-            spacing: GiroTokens.spaceGapMd,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              GiroAvatar(text: 'LG'),
-              GiroAvatar(text: 'SM', size: GiroSize.sm),
-            ],
-          ),
+        name: 'Variações',
+        builder: (context) => const Wrap(
+          spacing: GiroTokens.spaceGapMd,
+          runSpacing: GiroTokens.spaceGapMd,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            GiroAvatar(text: 'AM'),
+            GiroAvatar(icon: FluentIcons.person_24_regular, semanticLabel: 'Perfil'),
+            GiroAvatar(text: 'AM', size: GiroSize.sm),
+            GiroAvatar(icon: FluentIcons.person_24_regular, size: GiroSize.sm, semanticLabel: 'Perfil'),
+          ],
         ),
       ),
     ],

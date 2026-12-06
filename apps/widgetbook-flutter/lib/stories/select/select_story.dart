@@ -3,102 +3,71 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-const double _width = 480;
+import '../../knobs.dart';
 
-final _items = [
-  const GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
-  const GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),
-  const GiroSelectItem(value: 'mg', label: 'Minas Gerais'),
-  const GiroSelectItem(value: 'rs', label: 'Rio Grande do Sul'),
-  const GiroSelectItem(value: 'ba', label: 'Bahia'),
+const _estados = [
+  ('sp', 'São Paulo', 'Sudeste'),
+  ('rj', 'Rio de Janeiro', 'Sudeste'),
+  ('mg', 'Minas Gerais', 'Sudeste'),
+  ('rs', 'Rio Grande do Sul', 'Sul'),
+  ('ba', 'Bahia', 'Nordeste'),
 ];
 
-final _itemsWithIcon = [
-  const GiroSelectItem(
-    value: 'sp',
-    label: 'Sao Paulo',
-    subTitle: 'Sudeste',
-    icon: Icon(FluentIcons.location_16_regular),
-  ),
-  const GiroSelectItem(
-    value: 'rj',
-    label: 'Rio de Janeiro',
-    subTitle: 'Sudeste',
-    icon: Icon(FluentIcons.location_16_regular),
-  ),
-  const GiroSelectItem(
-    value: 'mg',
-    label: 'Minas Gerais',
-    subTitle: 'Sudeste',
-    icon: Icon(FluentIcons.location_16_regular),
-  ),
-  const GiroSelectItem(
-    value: 'rs',
-    label: 'Rio Grande do Sul',
-    subTitle: 'Sul',
-    icon: Icon(FluentIcons.location_16_regular),
-  ),
-  const GiroSelectItem(
-    value: 'ba',
-    label: 'Bahia',
-    subTitle: 'Nordeste',
-    icon: Icon(FluentIcons.location_16_regular),
-  ),
-];
+/// Os itens de cada variante: a `icon` leva ícone e segunda linha.
+List<GiroSelectItem<String>> _items(GiroSelectVariant variant) => [
+      for (final (value, label, regiao) in _estados)
+        GiroSelectItem(
+          value: value,
+          label: label,
+          subTitle: variant == GiroSelectVariant.icon ? regiao : null,
+          icon: variant == GiroSelectVariant.icon ? const Icon(FluentIcons.location_16_regular) : null,
+        ),
+    ];
 
-final _checkboxItems = [
-  const GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
-  const GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),
-  const GiroSelectItem(value: 'mg', label: 'Minas Gerais'),
-  const GiroSelectItem(value: 'rs', label: 'Rio Grande do Sul'),
-  const GiroSelectItem(value: 'ba', label: 'Bahia'),
-];
-
-Widget _wrap(Widget child) {
-  return Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24.0),
-      child: child,
-    ),
-  );
-}
+Widget _wrap(Widget child) => Padding(padding: const EdgeInsets.all(24), child: child);
 
 WidgetbookComponent selectStory() {
   return WidgetbookComponent(
     name: 'Select',
     useCases: [
       WidgetbookUseCase(
-        name: 'Default',
+        name: 'Playground',
         builder: (context) {
-          final label = context.knobs.string(
-            label: 'Label',
-            initialValue: 'Estado',
+          final variant = context.knobs.object.dropdown<GiroSelectVariant>(
+            label: 'variant',
+            description: react('variant e multiple (a checkbox escolhe vários)'),
+            options: GiroSelectVariant.values,
+            labelBuilder: (value) => value.name,
           );
-          final hintText = context.knobs.string(
-            label: 'Placeholder',
-            initialValue: 'Selecione...',
-          );
-          final errorText = context.knobs.stringOrNull(
-            label: 'Error Text',
-            initialValue: null,
+          final label = context.knobs.stringOrNull(label: 'label', description: react('label'), initialValue: 'Estado');
+          final hintText = context.knobs.stringOrNull(
+            label: 'hintText',
+            description: react('placeholder'),
+            initialValue: 'Selecione',
           );
           final helperText = context.knobs.stringOrNull(
-            label: 'Helper Text',
-            initialValue: 'Texto de suporte',
+            label: 'helperText',
+            description: react('helperText'),
+            initialValue: 'Onde fica a loja.',
           );
-          final required = context.knobs.boolean(
-            label: 'Required',
-            initialValue: false,
+          final errorText = context.knobs.stringOrNull(
+            label: 'errorText',
+            description: react('error e errorMessage'),
+            initialValue: null,
           );
-          final enabled = context.knobs.boolean(
-            label: 'Enabled',
-            initialValue: true,
+          final required = context.knobs.boolean(label: 'required', description: react('required'));
+          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final selection = context.knobs.object.dropdown<String>(
+            label: 'selections',
+            description: react('value'),
+            options: ['nenhum', for (final (value, _, _) in _estados) value],
           );
-          final variant = context.knobs.object.dropdown<GiroSelectVariant>(
-            label: 'Variant',
-            options: GiroSelectVariant.values,
-            labelBuilder: (v) => v.name,
-            initialOption: GiroSelectVariant.text,
+          final width = context.knobs.double.slider(
+            label: 'width',
+            description: react('maxWidth'),
+            initialValue: 400,
+            min: 200,
+            max: 640,
           );
 
           return _wrap(
@@ -106,102 +75,59 @@ WidgetbookComponent selectStory() {
               variant: variant,
               label: label,
               hintText: hintText,
-              errorText: errorText,
               helperText: helperText,
+              errorText: errorText,
               required: required,
               enabled: enabled,
-              items: variant == GiroSelectVariant.icon
-                  ? _itemsWithIcon
-                  : variant == GiroSelectVariant.checkbox
-                      ? _checkboxItems
-                      : _items,
-              width: _width,
+              selections: selection == 'nenhum' ? const [] : [selection],
+              items: _items(variant),
+              width: width,
             ),
           );
         },
       ),
       WidgetbookUseCase(
-        name: 'Text',
+        name: 'Variações',
         builder: (context) => _wrap(
-          GiroSelect<String>(
-            label: 'Estado',
-            hintText: 'Selecione...',
-            items: _items,
-            width: _width,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Com Icone',
-        builder: (context) => _wrap(
-          GiroSelect<String>(
-            variant: GiroSelectVariant.icon,
-            label: 'Estado',
-            hintText: 'Selecione...',
-            items: _itemsWithIcon,
-            width: _width,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Multipla selecao',
-        builder: (context) => _wrap(
-          GiroSelect<String>(
-            variant: GiroSelectVariant.checkbox,
-            label: 'Estados',
-            hintText: 'Selecione...',
-            helperText: 'Voce pode selecionar mais de um',
-            items: _checkboxItems,
-            width: _width,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Obrigatorio',
-        builder: (context) => _wrap(
-          GiroSelect<String>(
-            label: 'Estado',
-            hintText: 'Selecione...',
-            required: true,
-            items: _items,
-            width: _width,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Com valor selecionado',
-        builder: (context) => _wrap(
-          GiroSelect<String>(
-            label: 'Estado',
-            hintText: 'Selecione...',
-            selections: const ['sp'],
-            items: _items,
-            width: _width,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Com Erro',
-        builder: (context) => _wrap(
-          GiroSelect<String>(
-            label: 'Estado',
-            hintText: 'Selecione...',
-            errorText: 'Selecione uma opcao valida',
-            required: true,
-            items: _items,
-            width: _width,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Desabilitado',
-        builder: (context) => _wrap(
-          GiroSelect<String>(
-            label: 'Estado',
-            hintText: 'Selecione...',
-            enabled: false,
-            items: _items,
-            width: _width,
+          SizedBox(
+            width: 400,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GiroSelect<String>(label: 'Texto', hintText: 'Selecione', items: _items(GiroSelectVariant.text)),
+                const SizedBox(height: 16),
+                GiroSelect<String>(
+                  variant: GiroSelectVariant.icon,
+                  label: 'Com ícone',
+                  hintText: 'Selecione',
+                  items: _items(GiroSelectVariant.icon),
+                ),
+                const SizedBox(height: 16),
+                GiroSelect<String>(
+                  variant: GiroSelectVariant.checkbox,
+                  label: 'Vários',
+                  hintText: 'Selecione',
+                  helperText: 'Escolha mais de um.',
+                  selections: const ['sp', 'rj'],
+                  items: _items(GiroSelectVariant.checkbox),
+                ),
+                const SizedBox(height: 16),
+                GiroSelect<String>(
+                  label: 'Obrigatório com erro',
+                  hintText: 'Selecione',
+                  required: true,
+                  errorText: 'Escolha um estado.',
+                  items: _items(GiroSelectVariant.text),
+                ),
+                const SizedBox(height: 16),
+                GiroSelect<String>(
+                  label: 'Desabilitado',
+                  hintText: 'Selecione',
+                  enabled: false,
+                  items: _items(GiroSelectVariant.text),
+                ),
+              ],
+            ),
           ),
         ),
       ),

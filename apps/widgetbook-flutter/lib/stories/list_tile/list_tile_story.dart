@@ -3,26 +3,131 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import '../../knobs.dart';
+
+/// As variantes do ListItem do React e o widget do Flutter de cada uma.
+enum _Variant { text, icon, checkbox, children }
+
+const _widgets = {
+  _Variant.text: 'ListTile',
+  _Variant.icon: 'ListTile + leading',
+  _Variant.checkbox: 'CheckboxListTile',
+  _Variant.children: 'ExpansionTile',
+};
+
+/// O Playground com estado: o toque liga e desliga o checkbox e a seleção, como no React.
+class _Playground extends StatefulWidget {
+  const _Playground({
+    required this.variant,
+    required this.title,
+    required this.subtitle,
+    required this.checked,
+    required this.selected,
+    required this.enabled,
+    required this.initiallyExpanded,
+    super.key,
+  });
+
+  final _Variant variant;
+  final String title;
+  final String? subtitle;
+  final bool checked;
+  final bool selected;
+  final bool enabled;
+  final bool initiallyExpanded;
+
+  @override
+  State<_Playground> createState() => _PlaygroundState();
+}
+
+class _PlaygroundState extends State<_Playground> {
+  late bool _checked = widget.checked;
+  late bool _selected = widget.selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = Text(widget.title);
+    final subtitle = widget.subtitle == null ? null : Text(widget.subtitle!);
+    return switch (widget.variant) {
+      _Variant.checkbox => CheckboxListTile(
+          title: title,
+          subtitle: subtitle,
+          value: _checked,
+          enabled: widget.enabled,
+          controlAffinity: ListTileControlAffinity.leading,
+          onChanged: (value) => setState(() => _checked = value ?? false),
+        ),
+      _Variant.children => ExpansionTile(
+          title: title,
+          subtitle: subtitle,
+          enabled: widget.enabled,
+          initiallyExpanded: widget.initiallyExpanded,
+          childrenPadding: const EdgeInsetsDirectional.only(start: GiroListItemSpec.childrenIndent),
+          children: [
+            for (final filho in const ['Item filho 1', 'Item filho 2'])
+              ListTile(title: Text(filho), enabled: widget.enabled, onTap: () {}),
+          ],
+        ),
+      _ => ListTile(
+          leading: widget.variant == _Variant.icon ? const Icon(FluentIcons.box_24_regular) : null,
+          title: title,
+          subtitle: subtitle,
+          selected: _selected,
+          enabled: widget.enabled,
+          onTap: () => setState(() => _selected = !_selected),
+        ),
+    };
+  }
+}
+
 WidgetbookComponent listTileStory() {
   return WidgetbookComponent(
-    name: 'ListTile',
+    name: 'ListItem',
     useCases: [
       WidgetbookUseCase(
-        name: 'Basic',
+        name: 'Playground',
         builder: (context) {
-          final title = context.knobs.string(label: 'Title', initialValue: 'Title');
-          final subtitle = context.knobs.string(label: 'Subtitle', initialValue: 'Subtitle');
-          
-          return Center(
+          final variant = context.knobs.object.dropdown<_Variant>(
+            label: 'widget',
+            description: react('variant e children'),
+            options: _Variant.values,
+            labelBuilder: (value) => _widgets[value]!,
+          );
+          final title = context.knobs.string(label: 'title', description: react('text'), initialValue: 'Pedido 1042');
+          final subtitle = context.knobs.stringOrNull(
+            label: 'subtitle',
+            description: react('subText'),
+            initialValue: 'Entregue em 12/11',
+          );
+          final checked = context.knobs.boolean(label: 'value', description: react('checked'));
+          final selected = context.knobs.boolean(label: 'selected', description: react('selected'));
+          final initiallyExpanded = context.knobs.boolean(
+            label: 'initiallyExpanded',
+            description: react('defaultExpanded'),
+          );
+          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final width = context.knobs.double.slider(
+            label: 'width (SizedBox)',
+            description: react('customWidth'),
+            initialValue: 400,
+            min: 240,
+            max: 640,
+          );
+
+          return Padding(
+            padding: const EdgeInsets.all(24),
             child: SizedBox(
-              width: 400,
+              width: width,
               child: Card(
-                child: ListTile(
-                  leading: const Icon(FluentIcons.person_24_regular),
-                  title: Text(title),
-                  subtitle: Text(subtitle),
-                  trailing: const Icon(FluentIcons.arrow_right_24_regular),
-                  onTap: () {},
+                child: _Playground(
+                  key: ValueKey((variant, checked, selected, initiallyExpanded)),
+                  variant: variant,
+                  title: title,
+                  subtitle: subtitle,
+                  checked: checked,
+                  selected: selected,
+                  enabled: enabled,
+                  initiallyExpanded: initiallyExpanded,
                 ),
               ),
             ),
@@ -30,79 +135,37 @@ WidgetbookComponent listTileStory() {
         },
       ),
       WidgetbookUseCase(
-        name: 'Three Line',
+        name: 'Variações',
         builder: (context) {
-          return Center(
-            child: SizedBox(
-              width: 400,
-              child: Card(
-                child: ListTile(
-                  leading: const GiroAvatar(icon: FluentIcons.person_24_regular, size: GiroSize.sm),
-                  title: const Text('Title'),
-                  subtitle: const Text('Subtitle line 1\nSubtitle line 2'),
-                  isThreeLine: true,
-                  trailing: const Icon(FluentIcons.more_vertical_24_regular),
-                  onTap: () {},
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'CheckboxListTile',
-        builder: (context) {
-          return Center(
-            child: SizedBox(
-              width: 400,
-              child: Card(
-                child: CheckboxListTile(
-                  title: const Text('Enable notifications'),
-                  subtitle: const Text('Receive alerts'),
-                  value: true,
-                  onChanged: (value) {},
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'SwitchListTile',
-        builder: (context) {
-          return Center(
-            child: SizedBox(
-              width: 400,
-              child: Card(
-                child: SwitchListTile(
-                  title: const Text('Dark Mode'),
-                  subtitle: const Text('Use dark theme'),
-                  value: false,
-                  onChanged: (value) {},
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'List Example',
-        builder: (context) {
-          return Center(
+          return Padding(
+            padding: const EdgeInsets.all(24),
             child: SizedBox(
               width: 400,
               child: Card(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: List.generate(5, (index) {
-                    return ListTile(
-                      leading: GiroAvatar(text: '${index + 1}', size: GiroSize.sm),
-                      title: Text('Item ${index + 1}'),
-                      subtitle: Text('Description ${index + 1}'),
-                      trailing: const Icon(FluentIcons.chevron_right_24_regular),
+                  children: [
+                    ListTile(title: const Text('Só texto'), onTap: () {}),
+                    ListTile(
+                      leading: const Icon(FluentIcons.box_24_regular),
+                      title: const Text('Com ícone'),
+                      subtitle: const Text('E segunda linha'),
                       onTap: () {},
-                    );
-                  }),
+                    ),
+                    ListTile(title: const Text('Selecionado'), selected: true, onTap: () {}),
+                    const ListTile(title: Text('Desabilitado'), enabled: false),
+                    CheckboxListTile(
+                      title: const Text('Com checkbox'),
+                      value: true,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      onChanged: (_) {},
+                    ),
+                    ExpansionTile(
+                      title: const Text('Com filhos'),
+                      childrenPadding: const EdgeInsetsDirectional.only(start: GiroListItemSpec.childrenIndent),
+                      children: [ListTile(title: const Text('Item filho'), onTap: () {})],
+                    ),
+                  ],
                 ),
               ),
             ),

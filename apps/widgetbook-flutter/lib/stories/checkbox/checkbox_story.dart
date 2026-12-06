@@ -1,47 +1,46 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-Widget _wrap(Widget child) {
-  return Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32.0),
-      child: child,
-    ),
-  );
-}
+import '../../knobs.dart';
 
-class _CheckboxStateful extends StatefulWidget {
-  const _CheckboxStateful({
-    required this.initialValue,
-    this.tristate = false,
-    this.disabled = false,
-  });
+/// Checkbox que se marca no clique e volta ao valor do knob quando ele muda.
+class _Checkbox extends StatefulWidget {
+  const _Checkbox({required this.value, this.title, this.enabled = true});
 
-  final bool initialValue;
-  final bool tristate;
-  final bool disabled;
+  final bool? value;
+  final String? title;
+  final bool enabled;
 
   @override
-  State<_CheckboxStateful> createState() => _CheckboxStatefulState();
+  State<_Checkbox> createState() => _CheckboxState();
 }
 
-class _CheckboxStatefulState extends State<_CheckboxStateful> {
-  late bool? _value;
+class _CheckboxState extends State<_Checkbox> {
+  late bool? _value = widget.value;
 
   @override
-  void initState() {
-    super.initState();
-    _value = widget.initialValue;
+  void didUpdateWidget(_Checkbox old) {
+    super.didUpdateWidget(old);
+    if (old.value != widget.value) _value = widget.value;
   }
+
+  void _change(bool? value) => setState(() => _value = value);
 
   @override
   Widget build(BuildContext context) {
-    return Checkbox(
-      tristate: widget.tristate,
-      value: _value,
-      onChanged: widget.disabled
-          ? null
-          : (v) => setState(() => _value = v),
+    final onChanged = widget.enabled ? _change : null;
+    final title = widget.title;
+    if (title == null) return Checkbox(tristate: widget.value == null, value: _value, onChanged: onChanged);
+    return SizedBox(
+      width: 320,
+      child: CheckboxListTile(
+        tristate: widget.value == null,
+        value: _value,
+        onChanged: onChanged,
+        title: Text(title),
+        controlAffinity: ListTileControlAffinity.leading,
+      ),
     );
   }
 }
@@ -51,50 +50,41 @@ WidgetbookComponent checkboxStory() {
     name: 'Checkbox',
     useCases: [
       WidgetbookUseCase(
-        name: 'Default',
+        name: 'Playground',
         builder: (context) {
-          final checked = context.knobs.boolean(
-            label: 'Checked',
-            initialValue: false,
+          final value = context.knobs.object.segmented<bool?>(
+            label: 'value',
+            description: '${react('checked e indeterminate')}. Indeterminado é value null, com tristate.',
+            options: const [false, true, null],
+            labelBuilder: (value) => value == null ? 'indeterminado' : '$value',
           );
-          final disabled = context.knobs.boolean(
-            label: 'Disabled',
-            initialValue: false,
+          final title = context.knobs.string(
+            label: 'title',
+            description: '${react('label')}. Com rótulo, o Flutter usa o CheckboxListTile.',
+            initialValue: 'Aceito os termos',
           );
-          return _wrap(
-            _CheckboxStateful(
-              initialValue: checked,
-              disabled: disabled,
-            ),
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: '${react('disabled')}. No Flutter, desabilitado é onChanged: null.',
+            initialValue: true,
           );
+
+          return _Checkbox(value: value, title: title.isEmpty ? null : title, enabled: enabled);
         },
       ),
       WidgetbookUseCase(
-        name: 'Indeterminado',
-        builder: (context) => _wrap(
-          const _CheckboxStateful(
-            initialValue: false,
-            tristate: true,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Desabilitado',
-        builder: (context) => _wrap(
-          const Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _CheckboxStateful(
-                initialValue: false,
-                disabled: true,
-              ),
-              SizedBox(height: 16),
-              _CheckboxStateful(
-                initialValue: true,
-                disabled: true,
-              ),
-            ],
-          ),
+        name: 'Estados',
+        builder: (context) => const Wrap(
+          spacing: GiroTokens.spaceGapMd,
+          runSpacing: GiroTokens.spaceGapMd,
+          children: [
+            _Checkbox(value: false),
+            _Checkbox(value: true),
+            _Checkbox(value: null),
+            _Checkbox(value: false, enabled: false),
+            _Checkbox(value: true, enabled: false),
+            _Checkbox(value: null, enabled: false),
+          ],
         ),
       ),
     ],
