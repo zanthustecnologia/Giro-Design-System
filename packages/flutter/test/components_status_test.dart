@@ -65,6 +65,19 @@ void main() {
     }
   });
 
+  test('componente giro ou theme: README com exemplo em Dart na seção Uso (o MCP tira dali)', () {
+    for (final MapEntry(key: name, value: entry) in components.entries) {
+      final status = entry['status'];
+      final readme = entry['readme'] as String?;
+      if (status == 'giro' || status == 'theme') expect(readme, isNotNull, reason: '$name: falta o readme');
+      if (readme == null) continue;
+      final file = File(readme);
+      expect(file.existsSync(), isTrue, reason: '$name: $readme não existe');
+      final uso = RegExp(r'^## Uso\s*$([\s\S]*?)(?=^## |\z)', multiLine: true).firstMatch(file.readAsStringSync())?.group(1);
+      expect(uso, contains('```dart'), reason: '$name: $readme sem exemplo em Dart na seção Uso');
+    }
+  });
+
   test('componente theme: o applyGiroTheme dá tema ao widget; material: não mexe', () {
     for (final MapEntry(key: name, value: entry) in components.entries) {
       final status = entry['status'];

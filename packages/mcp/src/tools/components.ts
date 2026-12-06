@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { ToolResult } from '../types.js';
 import { COMPONENTS, COMPONENT_NAMES } from '../data/react/components.js';
-import { formatComponentBlock } from '../lib/formatter.js';
+import { formatComponentBlock, formatExamples, formatFlutter } from '../lib/formatter.js';
 import { scoreComponentsByQuery } from '../lib/scorer.js';
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
@@ -86,8 +86,8 @@ export async function handleGetExamples({
 
   const text = targets
     .map((c) => {
-      const examples = c.examples.map((e) => `\`\`\`tsx\n${e}\n\`\`\``).join('\n\n');
-      return `## ${c.name}\n\n${examples}`;
+      const flutter = formatFlutter(c.name);
+      return `## ${c.name}\n\n${formatExamples(c)}${flutter ? `\n\n${flutter}` : ''}`;
     })
     .join('\n\n---\n\n');
 

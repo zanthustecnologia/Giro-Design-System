@@ -28,6 +28,10 @@ export interface FlutterComponent {
   widget?: string;
   /** Caminho do caso de uso no Widgetbook. */
   widgetbook?: string;
+  /** README do componente, no pacote Flutter. */
+  readme?: string;
+  /** Exemplo em Dart, da seção "Uso" do README. */
+  example?: string;
 }
 
 export interface ComponentMetadata {

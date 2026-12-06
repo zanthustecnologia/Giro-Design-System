@@ -13,7 +13,8 @@
     "Button": {
       "status": "giro",
       "widget": "GiroButton",
-      "widgetbook": "material-3-components/actions/buttons/button"
+      "widgetbook": "material-3-components/actions/buttons/button",
+      "readme": "lib/components/buttons/README.md"
     },
     "Calendar": {
       "status": "missing"
@@ -29,12 +30,14 @@
     "Checkbox": {
       "status": "theme",
       "widget": "Checkbox",
-      "widgetbook": "material-3-components/selection/checkbox/default"
+      "widgetbook": "material-3-components/selection/checkbox/default",
+      "readme": "lib/components/checkbox/README.md"
     },
     "Chips": {
       "status": "theme",
       "widget": "Chip",
-      "widgetbook": "material-3-components/selection/chips/default"
+      "widgetbook": "material-3-components/selection/chips/default",
+      "readme": "lib/components/chips/README.md"
     },
     "Container": {
       "status": "missing"
@@ -42,12 +45,14 @@
     "DatePicker": {
       "status": "theme",
       "widget": "showDatePicker",
-      "widgetbook": "material-3-components/selection/date-picker/date-picker"
+      "widgetbook": "material-3-components/selection/date-picker/date-picker",
+      "readme": "lib/components/date_picker/README.md"
     },
     "Dialog": {
       "status": "giro",
       "widget": "GiroDialog",
-      "widgetbook": "material-3-components/communication/dialogs/default"
+      "widgetbook": "material-3-components/communication/dialogs/default",
+      "readme": "lib/components/dialogs/README.md"
     },
     "Drawer": {
       "status": "material",
@@ -68,7 +73,8 @@
     "Menu": {
       "status": "theme",
       "widget": "MenuAnchor",
-      "widgetbook": "material-3-components/selection/menu/menuanchor"
+      "widgetbook": "material-3-components/selection/menu/menuanchor",
+      "readme": "lib/components/menu/README.md"
     },
     "Modal": {
       "status": "missing"
@@ -82,7 +88,8 @@
     "Radio": {
       "status": "theme",
       "widget": "Radio",
-      "widgetbook": "material-3-components/selection/radio/default"
+      "widgetbook": "material-3-components/selection/radio/default",
+      "readme": "lib/components/radio/README.md"
     },
     "Search": {
       "status": "material",
@@ -91,12 +98,14 @@
     "Select": {
       "status": "giro",
       "widget": "GiroSelect",
-      "widgetbook": "material-3-components/input/select/default"
+      "widgetbook": "material-3-components/input/select/default",
+      "readme": "lib/components/select/README.md"
     },
     "Switch": {
       "status": "theme",
       "widget": "Switch",
-      "widgetbook": "material-3-components/selection/switch/default"
+      "widgetbook": "material-3-components/selection/switch/default",
+      "readme": "lib/components/switch/README.md"
     },
     "Table": {
       "status": "material",
@@ -108,7 +117,8 @@
     "TextField": {
       "status": "giro",
       "widget": "GiroTextField",
-      "widgetbook": "material-3-components/input/textfield/default"
+      "widgetbook": "material-3-components/input/textfield/default",
+      "readme": "lib/components/text_field/README.md"
     },
     "Toast": {
       "status": "material",

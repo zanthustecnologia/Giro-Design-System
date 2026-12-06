@@ -10,3 +10,14 @@ test('every React component has its Flutter status', () => {
   const missing = COMPONENT_NAMES.filter((name) => !flutterOf(name));
   assert.deepEqual(missing, [], `sem situação no Flutter: ${missing.join(', ')}`);
 });
+
+// Os exemplos em Dart vêm dos READMEs do pacote Flutter: o Giro não pode mostrar o que a
+// própria conferência aponta.
+test('the Flutter examples pass the Dart review', async () => {
+  const { FLUTTER_COMPONENTS } = await import('../src/data/flutter/components.js');
+  const { auditDart } = await import('../src/lib/dart-audit.js');
+  const issues = Object.entries(FLUTTER_COMPONENTS).flatMap(([name, entry]) =>
+    entry.example ? auditDart(entry.example).map((finding) => `${name}: ${finding.text}`) : [],
+  );
+  assert.deepEqual(issues, []);
+});

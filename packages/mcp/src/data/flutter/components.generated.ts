@@ -20,7 +20,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Button": {
     "status": "giro",
     "widget": "GiroButton",
-    "widgetbook": "material-3-components/actions/buttons/button"
+    "widgetbook": "material-3-components/actions/buttons/button",
+    "readme": "lib/components/buttons/README.md",
+    "example": "GiroButton.filled(\n  text: 'Salvar',\n  onPressed: salvar,\n)\n\nGiroButton.outlined(\n  text: 'Adicionar item',\n  icon: const Icon(FluentIcons.add_20_regular),\n  onPressed: adicionar,\n)"
   },
   "Calendar": {
     "status": "missing"
@@ -36,12 +38,16 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Checkbox": {
     "status": "theme",
     "widget": "Checkbox",
-    "widgetbook": "material-3-components/selection/checkbox/default"
+    "widgetbook": "material-3-components/selection/checkbox/default",
+    "readme": "lib/components/checkbox/README.md",
+    "example": "bool _aceito = false;\n\nCheckbox(\n  value: _aceito,\n  onChanged: (v) => setState(() => _aceito = v ?? false),\n)\n\n// Desabilitado\nconst Checkbox(value: true, onChanged: null)\n\n// Indeterminado: tristate, com value null\nCheckbox(\n  tristate: true,\n  value: _todos, // bool?\n  onChanged: (v) => setState(() => _todos = v),\n)"
   },
   "Chips": {
     "status": "theme",
     "widget": "Chip",
-    "widgetbook": "material-3-components/selection/chips/default"
+    "widgetbook": "material-3-components/selection/chips/default",
+    "readme": "lib/components/chips/README.md",
+    "example": "const Chip(label: Text('Novo'))\n\nInputChip(\n  label: const Text('Filtro'),\n  deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),\n  onDeleted: () {},\n)"
   },
   "Container": {
     "status": "missing"
@@ -49,12 +55,16 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "DatePicker": {
     "status": "theme",
     "widget": "showDatePicker",
-    "widgetbook": "material-3-components/selection/date-picker/date-picker"
+    "widgetbook": "material-3-components/selection/date-picker/date-picker",
+    "readme": "lib/components/date_picker/README.md",
+    "example": "final data = await showDatePicker(\n  context: context,\n  firstDate: DateTime(2020),\n  lastDate: DateTime(2030),\n);\n\nfinal hora = await showTimePicker(\n  context: context,\n  initialTime: TimeOfDay.now(),\n);"
   },
   "Dialog": {
     "status": "giro",
     "widget": "GiroDialog",
-    "widgetbook": "material-3-components/communication/dialogs/default"
+    "widgetbook": "material-3-components/communication/dialogs/default",
+    "readme": "lib/components/dialogs/README.md",
+    "example": "showGiroDialog(\n  context: context,\n  title: 'Excluir item?',\n  bodyContent: 'Esta ação não pode ser desfeita.',\n  textPrimaryAction: 'Excluir',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: excluir,\n);"
   },
   "Drawer": {
     "status": "material",
@@ -75,7 +85,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Menu": {
     "status": "theme",
     "widget": "MenuAnchor",
-    "widgetbook": "material-3-components/selection/menu/menuanchor"
+    "widgetbook": "material-3-components/selection/menu/menuanchor",
+    "readme": "lib/components/menu/README.md",
+    "example": "MenuAnchor(\n  crossAxisUnconstrained: false, // sem isto, a caixa ignora a largura mínima\n  menuChildren: [\n    MenuItemButton(\n      leadingIcon: const Icon(FluentIcons.edit_16_regular),\n      onPressed: () {},\n      child: const Text('Editar'),\n    ),\n  ],\n  builder: (context, controller, _) => GiroButton.outlined(\n    text: 'Ações',\n    onPressed: () => controller.isOpen ? controller.close() : controller.open(),\n  ),\n)"
   },
   "Modal": {
     "status": "missing"
@@ -89,7 +101,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Radio": {
     "status": "theme",
     "widget": "Radio",
-    "widgetbook": "material-3-components/selection/radio/default"
+    "widgetbook": "material-3-components/selection/radio/default",
+    "readme": "lib/components/radio/README.md",
+    "example": "int? _escolhido = 0;\n\nColumn(\n  children: [\n    for (final opcao in [0, 1, 2])\n      Radio<int>(\n        value: opcao,\n        groupValue: _escolhido,\n        onChanged: (v) => setState(() => _escolhido = v),\n      ),\n  ],\n)\n\n// Desabilitado\nconst Radio<int>(value: 0, groupValue: 0, onChanged: null)"
   },
   "Search": {
     "status": "material",
@@ -98,12 +112,16 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Select": {
     "status": "giro",
     "widget": "GiroSelect",
-    "widgetbook": "material-3-components/input/select/default"
+    "widgetbook": "material-3-components/input/select/default",
+    "readme": "lib/components/select/README.md",
+    "example": "GiroSelect<String>(\n  label: 'Estado',\n  hintText: 'Escolha um estado',\n  items: const [\n    GiroSelectItem(value: 'sp', label: 'São Paulo'),\n    GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),\n    GiroSelectItem(value: 'mg', label: 'Minas Gerais'),\n  ],\n  onSelected: (valores) => setState(() => _estado = valores.firstOrNull),\n)"
   },
   "Switch": {
     "status": "theme",
     "widget": "Switch",
-    "widgetbook": "material-3-components/selection/switch/default"
+    "widgetbook": "material-3-components/selection/switch/default",
+    "readme": "lib/components/switch/README.md",
+    "example": "bool _ligado = false;\n\nSwitch(\n  value: _ligado,\n  onChanged: (v) => setState(() => _ligado = v),\n)\n\n// Desabilitado\nconst Switch(value: true, onChanged: null)"
   },
   "Table": {
     "status": "material",
@@ -115,7 +133,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "TextField": {
     "status": "giro",
     "widget": "GiroTextField",
-    "widgetbook": "material-3-components/input/textfield/default"
+    "widgetbook": "material-3-components/input/textfield/default",
+    "readme": "lib/components/text_field/README.md",
+    "example": "GiroTextField(\n  label: 'E-mail',\n  hintText: 'exemplo@giro.com',\n  helperText: 'Usado para entrar.',\n  required: true,\n  onChanged: (value) => print(value),\n)"
   },
   "Toast": {
     "status": "material",

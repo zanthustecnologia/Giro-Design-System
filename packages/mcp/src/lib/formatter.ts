@@ -40,9 +40,16 @@ export function formatFlutter(name: string): string | undefined {
   return `**Flutter:** ${text}${story}`;
 }
 
+/** Os exemplos do componente: os do React (tsx) e, quando há, o do Flutter (dart, do README do pacote). */
+export function formatExamples(c: ComponentMetadata): string {
+  const react = c.examples.map((e) => `\`\`\`tsx\n${e}\n\`\`\``).join('\n\n');
+  const dart = flutterOf(c.name)?.example;
+  return dart ? `${react}\n\nFlutter:\n\n\`\`\`dart\n${dart}\n\`\`\`` : react;
+}
+
 export function formatComponentBlock(c: ComponentMetadata): string {
   const propsTable = formatPropsTable(c.props);
-  const examples = c.examples.map((e) => `\`\`\`tsx\n${e}\n\`\`\``).join('\n\n');
+  const examples = formatExamples(c);
   const inherits = c.extends?.length
     ? `\n\nAlso accepts the native attributes of: ${c.extends.map((e) => `\`${e}\``).join(', ')}.`
     : '';
