@@ -31,7 +31,8 @@ default:
 variables:
   NODE_VERSION: '24.15.0'
   PNPM_VERSION: '9.15.3'
-  FLUTTER_VERSION: '3.47.0'
+  # A versão mais nova da imagem ghcr.io/cirruslabs/flutter (o pubspec aceita a partir da 3.29).
+  FLUTTER_VERSION: '3.44.0'
 
 # Base dos jobs com Node: a imagem oficial do Node, o pnpm da versão do package.json e as
 # dependências instaladas. O cache guarda os pacotes baixados (pnpm) e o que o turbo já

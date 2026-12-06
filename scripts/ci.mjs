@@ -8,12 +8,20 @@
 // e o comando para repetir só ele. O que cada passo roda vem dos package.json (não se repete aqui).
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { delimiter, resolve } from 'node:path';
 
-/** Um script do package.json de uma pasta, rodado nela (o mesmo que `pnpm run <script>` ali). */
+/**
+ * Um script do package.json de uma pasta, rodado nela como o `pnpm run <script>` faz: com os
+ * binários do pacote e da raiz (node_modules/.bin) na frente do PATH. Não depende do pnpm, que o
+ * job do Flutter não instala.
+ */
 const script = (dir, name) => {
   const command = JSON.parse(readFileSync(`${dir}/package.json`, 'utf8')).scripts?.[name];
   if (!command) throw new Error(`${dir}/package.json não tem o script "${name}".`);
-  return { command, cwd: dir, again: `cd ${dir} && pnpm run ${name}` };
+  // No Windows a variável é "Path"; no Linux, "PATH".
+  const key = Object.keys(process.env).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH';
+  const path = [resolve(dir, 'node_modules/.bin'), resolve('node_modules/.bin'), process.env[key]].join(delimiter);
+  return { command, cwd: dir, env: { ...process.env, [key]: path }, again: `cd ${dir} && pnpm run ${name}` };
 };
 
 /** Arquivos gerados que ficam no Git: depois do build, precisam estar iguais ao commit. */
@@ -36,7 +44,7 @@ const JOBS = {
   node: [
     {
       title: 'Lint, tipos, testes e build (React, tokens, utilities, MCP e Hub)',
-      command: 'pnpm turbo run lint typecheck test build --filter=!flutter_giro --filter=!widgetbook-flutter',
+      command: 'pnpm turbo run lint typecheck test build --continue --filter=!flutter_giro --filter=!widgetbook-flutter',
     },
     { title: 'Testes dos scripts de lançamento', command: 'pnpm test:release' },
     { title: 'Respostas da IA do Hub (mínimo de 90% de acertos)', command: 'pnpm --filter hub eval:ai -- --min 0.9' },
@@ -67,7 +75,7 @@ for (const [index, step] of steps.entries()) {
   const started = Date.now();
   const ok = step.check
     ? step.check()
-    : spawnSync(step.command, { cwd: step.cwd ?? '.', stdio: 'inherit', shell: true }).status === 0;
+    : spawnSync(step.command, { cwd: step.cwd ?? '.', env: step.env, stdio: 'inherit', shell: true }).status === 0;
   const seconds = Math.round((Date.now() - started) / 1000);
   if (!ok) {
     console.error(`\n✗ Falhou: ${label} (${seconds}s)`);
