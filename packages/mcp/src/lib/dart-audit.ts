@@ -21,16 +21,10 @@ export interface DartFinding {
 const MAX_CANDIDATES = 4;
 const MONO = (text: string) => `\`${text}\``;
 
-/** Material widgets that have a Giro widget in Flutter. Flagged only while the Giro one is `giro` in components.json. */
-const GIRO_REPLACES: Record<string, string[]> = {
-  GiroButton: ['ElevatedButton', 'FilledButton', 'OutlinedButton', 'TextButton'],
-  GiroTextField: ['TextField', 'TextFormField'],
-  GiroSelect: ['DropdownButton', 'DropdownButtonFormField', 'DropdownMenu'],
-  GiroDialog: ['AlertDialog'],
-  GiroToast: ['SnackBar'],
-  GiroSearch: ['SearchBar'],
-  GiroAvatar: ['CircleAvatar'],
-};
+/** Material widgets that have a Giro widget in Flutter: `replaces` of each `giro` entry in components.json. */
+const GIRO_REPLACES: Array<[string, string[]]> = Object.values(FLUTTER_COMPONENTS).flatMap((entry) =>
+  entry.status === 'giro' && entry.widget && entry.replaces ? [[entry.widget, entry.replaces] as [string, string[]]] : [],
+);
 
 /** Token categories by the Dart parameter or constructor that takes the length. */
 const LENGTH_ROLES: Array<[RegExp, string[], string]> = [
@@ -132,9 +126,7 @@ export function auditDart(code: string): DartFinding[] {
   }
 
   // 4. Material widget where Flutter has the Giro one
-  for (const [giro, materials] of Object.entries(GIRO_REPLACES)) {
-    const available = Object.values(FLUTTER_COMPONENTS).some((entry) => entry.status === 'giro' && entry.widget === giro);
-    if (!available) continue;
+  for (const [giro, materials] of GIRO_REPLACES) {
     for (const material of materials) {
       if (new RegExp(String.raw`(?<![\w.])${material}(?:\.\w+)?(?:<[^>]*>)?\(`).test(code)) {
         issues.push({

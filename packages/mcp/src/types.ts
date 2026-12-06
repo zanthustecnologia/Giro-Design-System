@@ -26,6 +26,8 @@ export interface FlutterComponent {
   status: FlutterStatus;
   /** Widget a usar hoje. */
   widget?: string;
+  /** Widgets do Material que o do Giro substitui (só em `giro`); a revisão de Dart aponta o uso deles. */
+  replaces?: string[];
   /** Caminho do caso de uso no Widgetbook. */
   widgetbook?: string;
   /** README do componente, no pacote Flutter. */

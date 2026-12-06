@@ -3,6 +3,7 @@
     "Avatar": {
       "status": "giro",
       "widget": "GiroAvatar",
+      "replaces": ["CircleAvatar"],
       "widgetbook": "material-3-components/data-display/avatars/with-initials",
       "readme": "lib/components/avatar/README.md"
     },
@@ -15,6 +16,7 @@
     "Button": {
       "status": "giro",
       "widget": "GiroButton",
+      "replaces": ["ElevatedButton", "FilledButton", "OutlinedButton", "TextButton"],
       "widgetbook": "material-3-components/actions/buttons/button",
       "readme": "lib/components/buttons/README.md"
     },
@@ -57,6 +59,7 @@
     "Dialog": {
       "status": "giro",
       "widget": "GiroDialog",
+      "replaces": ["AlertDialog"],
       "widgetbook": "material-3-components/communication/dialogs/default",
       "readme": "lib/components/dialogs/README.md"
     },
@@ -114,12 +117,14 @@
     "Search": {
       "status": "giro",
       "widget": "GiroSearch",
+      "replaces": ["SearchBar"],
       "widgetbook": "material-3-components/input/search/default",
       "readme": "lib/components/search/README.md"
     },
     "Select": {
       "status": "giro",
       "widget": "GiroSelect",
+      "replaces": ["DropdownButton", "DropdownButtonFormField", "DropdownMenu"],
       "widgetbook": "material-3-components/input/select/default",
       "readme": "lib/components/select/README.md"
     },
@@ -144,12 +149,14 @@
     "TextField": {
       "status": "giro",
       "widget": "GiroTextField",
+      "replaces": ["TextField", "TextFormField"],
       "widgetbook": "material-3-components/input/textfield/default",
       "readme": "lib/components/text_field/README.md"
     },
     "Toast": {
       "status": "giro",
       "widget": "GiroToast",
+      "replaces": ["SnackBar"],
       "widgetbook": "material-3-components/communication/toast/default",
       "readme": "lib/components/toast/README.md"
     },

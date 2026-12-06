@@ -7,7 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 // components.json diz a situação de cada componente do Giro no Flutter. O Hub e o MCP leem
 // dele; este teste confere que ele bate com o código:
-// - `giro`: o widget existe e é exportado pelo flutter_giro.dart;
+// - `giro`: o widget existe e é exportado pelo flutter_giro.dart; `replaces`, só aqui, lista os
+//   widgets do Material que ele substitui;
 // - `theme`: o applyGiroTheme dá tema ao widget do Material;
 // - `material`: o applyGiroTheme não mexe no tema do widget (senão, a situação é `theme`).
 
@@ -49,6 +50,18 @@ void main() {
       final status = entry['status'];
       expect(_statuses, contains(status), reason: '$name: situação "$status"');
       if (status != 'missing') expect(entry['widget'], isA<String>(), reason: '$name: falta o widget');
+    }
+  });
+
+  test('replaces (os widgets do Material que o do Giro substitui; a revisão de Dart do MCP aponta) só em giro', () {
+    for (final MapEntry(key: name, value: entry) in components.entries) {
+      final replaces = entry['replaces'];
+      if (replaces == null) continue;
+      expect(entry['status'], 'giro', reason: '$name: replaces só vale para componente giro');
+      expect(replaces, isA<List<dynamic>>().having((l) => l.isNotEmpty, 'não vazia', isTrue), reason: name);
+      for (final material in replaces as List<dynamic>) {
+        expect(material, matches(RegExp(r'^[A-Z]\w*$')), reason: '$name: "$material" não é nome de widget');
+      }
     }
   });
 

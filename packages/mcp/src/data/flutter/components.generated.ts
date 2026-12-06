@@ -10,6 +10,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Avatar": {
     "status": "giro",
     "widget": "GiroAvatar",
+    "replaces": [
+      "CircleAvatar"
+    ],
     "widgetbook": "material-3-components/data-display/avatars/with-initials",
     "readme": "lib/components/avatar/README.md",
     "example": "const GiroAvatar(text: 'AM')\n\nGiroAvatar(image: NetworkImage(fotoUrl), text: 'AM', size: GiroSize.sm)\n\nconst GiroAvatar(icon: FluentIcons.person_24_regular, semanticLabel: 'Perfil')"
@@ -24,6 +27,12 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Button": {
     "status": "giro",
     "widget": "GiroButton",
+    "replaces": [
+      "ElevatedButton",
+      "FilledButton",
+      "OutlinedButton",
+      "TextButton"
+    ],
     "widgetbook": "material-3-components/actions/buttons/button",
     "readme": "lib/components/buttons/README.md",
     "example": "GiroButton.filled(\n  text: 'Salvar',\n  onPressed: salvar,\n)\n\nGiroButton.outlined(\n  text: 'Adicionar item',\n  icon: const Icon(FluentIcons.add_20_regular),\n  onPressed: adicionar,\n)"
@@ -72,6 +81,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Dialog": {
     "status": "giro",
     "widget": "GiroDialog",
+    "replaces": [
+      "AlertDialog"
+    ],
     "widgetbook": "material-3-components/communication/dialogs/default",
     "readme": "lib/components/dialogs/README.md",
     "example": "showGiroDialog(\n  context: context,\n  title: 'Excluir item?',\n  bodyContent: 'Esta ação não pode ser desfeita.',\n  textPrimaryAction: 'Excluir',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: excluir,\n);"
@@ -138,6 +150,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Search": {
     "status": "giro",
     "widget": "GiroSearch",
+    "replaces": [
+      "SearchBar"
+    ],
     "widgetbook": "material-3-components/input/search/default",
     "readme": "lib/components/search/README.md",
     "example": "GiroSearch(\n  placeholder: 'Buscar pedido',\n  onSearch: filtrar,\n)\n\n// Busca só no Enter\nGiroSearch(\n  placeholder: 'Buscar cliente',\n  searchMode: GiroSearchMode.onEnter,\n  onSearch: buscarCliente,\n)"
@@ -145,6 +160,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Select": {
     "status": "giro",
     "widget": "GiroSelect",
+    "replaces": [
+      "DropdownButton",
+      "DropdownButtonFormField",
+      "DropdownMenu"
+    ],
     "widgetbook": "material-3-components/input/select/default",
     "readme": "lib/components/select/README.md",
     "example": "GiroSelect<String>(\n  label: 'Estado',\n  hintText: 'Escolha um estado',\n  items: const [\n    GiroSelectItem(value: 'sp', label: 'São Paulo'),\n    GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),\n    GiroSelectItem(value: 'mg', label: 'Minas Gerais'),\n  ],\n  onSelected: (valores) => setState(() => _estado = valores.firstOrNull),\n)"
@@ -173,6 +193,10 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "TextField": {
     "status": "giro",
     "widget": "GiroTextField",
+    "replaces": [
+      "TextField",
+      "TextFormField"
+    ],
     "widgetbook": "material-3-components/input/textfield/default",
     "readme": "lib/components/text_field/README.md",
     "example": "GiroTextField(\n  label: 'E-mail',\n  hintText: 'exemplo@giro.com',\n  helperText: 'Usado para entrar.',\n  required: true,\n  onChanged: (value) => print(value),\n)"
@@ -180,6 +204,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Toast": {
     "status": "giro",
     "widget": "GiroToast",
+    "replaces": [
+      "SnackBar"
+    ],
     "widgetbook": "material-3-components/communication/toast/default",
     "readme": "lib/components/toast/README.md",
     "example": "ScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Pedido salvo', type: GiroToastType.success),\n);\n\n// Fica até a pessoa fechar\nScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Sem conexão', type: GiroToastType.alert, automaticClose: false),\n);"
