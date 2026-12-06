@@ -101,26 +101,17 @@ GiroCallout(
 )''',
   ),
   'Card': GiroDoc(
-    widget: 'Card',
+    widget: 'GiroCard',
     summary: 'Agrupa conteúdos relacionados numa superfície com borda.',
     example: r'''
-Card(
-  child: Padding(
-    padding: const EdgeInsets.all(GiroCardSpec.padding),
-    child: Text('Pedido 1042'),
-  ),
+GiroCard(
+  child: Text('Pedido 1042'),
 )
 
 // Clicável
-Card(
-  clipBehavior: Clip.antiAlias,
-  child: InkWell(
-    onTap: abrirPedido,
-    child: Padding(
-      padding: const EdgeInsets.all(GiroCardSpec.padding),
-      child: Text('Pedido 1042'),
-    ),
-  ),
+GiroCard(
+  onTap: abrirPedido,
+  child: Text('Pedido 1042'),
 )''',
   ),
   'Checkbox': GiroDoc(

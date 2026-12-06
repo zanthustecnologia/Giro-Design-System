@@ -39,8 +39,9 @@
       "readme": "lib/src/components/callout/README.md"
     },
     "Card": {
-      "status": "theme",
-      "widget": "Card",
+      "status": "giro",
+      "widget": "GiroCard",
+      "replaces": ["Card"],
       "widgetbook": "componentes/card/playground",
       "readme": "lib/src/components/card/README.md"
     },

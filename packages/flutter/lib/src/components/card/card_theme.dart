@@ -6,7 +6,7 @@ import '../../tokens/giro_specs.dart';
 /// sem margem. O recuo do conteúdo fica com quem monta o card
 /// ([GiroCardSpec.padding]): o Card do Material não tem padding.
 CardThemeData giroCardTheme(GiroCardSpec s) => CardThemeData(
-      color: s.colors.surfaceDefault,
+      color: s.backgroundDefault,
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.transparent,
       elevation: 0,

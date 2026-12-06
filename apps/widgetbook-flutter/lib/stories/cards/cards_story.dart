@@ -12,18 +12,15 @@ const _radii = <String, double>{
   'pill': GiroTokens.radiusFull,
 };
 
-/// O conteúdo do card, com o recuo do Giro (o Card do Material não tem padding).
-Widget _content(BuildContext context, String title, String subtitle) => Padding(
-      padding: const EdgeInsets.all(GiroCardSpec.padding),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: GiroTokens.spaceGapXs),
-          Text(subtitle),
-        ],
-      ),
+/// O conteúdo de exemplo: um título e uma linha de texto.
+Widget _content(BuildContext context, String title, String subtitle) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: GiroTokens.spaceGapXs),
+        Text(subtitle),
+      ],
     );
 
 /// Um exemplo da story Variações, com a legenda acima.
@@ -54,28 +51,29 @@ WidgetbookComponent cardsStory() {
           );
           final [title, ...rest] = child.split('\n');
           final subtitle = rest.join(' ');
+          final variant = context.knobs.object.segmented<GiroCardVariant>(
+            label: 'variant',
+            description: 'outlined: fundo da superfície, com borda. filled: fundo rebaixado, sem borda.',
+            options: GiroCardVariant.values,
+            labelBuilder: (value) => value.name,
+          );
           final clickable = context.knobs.boolean(
-            label: 'Clicável',
-            description: 'Envolve o conteúdo num InkWell com onTap, para o card inteiro responder ao toque.',
+            label: 'onTap',
+            description: 'Com uma ação, o card inteiro responde ao toque e a borda fica da marca no hover e no foco.',
           );
           final radius = context.knobs.object.dropdown<String>(
-            label: 'Raio do canto',
-            description: 'Raio do RoundedRectangleBorder passado em shape. O tema já usa 8; mude só quando o layout pedir.',
+            label: 'radius',
+            description: 'O raio do canto, de um token. O padrão é 8; mude só quando o layout pedir.',
             options: _radii.keys.toList(),
           );
 
-          final content = _content(context, title, subtitle);
-          final theme = CardTheme.of(context);
-          final border = theme.shape is OutlinedBorder ? (theme.shape! as OutlinedBorder).side : BorderSide.none;
           return SizedBox(
             width: 300,
-            child: Card(
-              clipBehavior: clickable ? Clip.antiAlias : null,
-              shape: RoundedRectangleBorder(
-                side: border,
-                borderRadius: BorderRadius.circular(_radii[radius]!),
-              ),
-              child: clickable ? InkWell(onTap: () {}, child: content) : content,
+            child: GiroCard(
+              variant: variant,
+              radius: _radii[radius]!,
+              onTap: clickable ? () {} : null,
+              child: _content(context, title, subtitle),
             ),
           );
         },
@@ -91,47 +89,58 @@ WidgetbookComponent cardsStory() {
               _caption(
                 context,
                 'Padrão',
-                Card(child: _content(context, 'Pedido 1042', 'Entregue em 12/11')),
+                GiroCard(child: _content(context, 'Pedido 1042', 'Entregue em 12/11')),
               ),
               _caption(
                 context,
-                'Clicável',
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: () {},
-                    child: _content(context, 'Pedido 1043', 'Toque para ver os itens'),
-                  ),
+                'Clicável: passe o mouse ou o foco',
+                GiroCard(onTap: () {}, child: _content(context, 'Pedido 1043', 'Toque para ver os itens')),
+              ),
+              _caption(
+                context,
+                'Filled',
+                GiroCard(
+                  variant: GiroCardVariant.filled,
+                  child: _content(context, 'Pedido 1044', 'Fundo rebaixado, sem borda'),
                 ),
               ),
               _caption(
                 context,
                 'Com ações',
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(GiroCardSpec.padding),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Pedido 1044', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: GiroTokens.spaceGapXs),
-                        const Text('Aguardando pagamento'),
-                        const SizedBox(height: GiroTokens.spaceGapMd),
-                        Wrap(
-                          spacing: GiroTokens.spaceGapXs,
-                          children: [
-                            GiroButton(text: 'Cobrar', size: GiroSize.sm, onPressed: () {}),
-                            GiroButton(
-                              text: 'Cancelar',
-                              size: GiroSize.sm,
-                              variant: GiroButtonVariant.outlined,
-                              onPressed: () {},
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                GiroCard(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _content(context, 'Pedido 1045', 'Aguardando pagamento'),
+                      const SizedBox(height: GiroTokens.spaceGapMd),
+                      Wrap(
+                        spacing: GiroTokens.spaceGapXs,
+                        children: [
+                          GiroButton(text: 'Cobrar', size: GiroSize.sm, onPressed: () {}),
+                          GiroButton(
+                            text: 'Cancelar',
+                            size: GiroSize.sm,
+                            variant: GiroButtonVariant.outlined,
+                            onPressed: () {},
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              _caption(
+                context,
+                'Com uma lista, sem recuo',
+                GiroCard(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final pedido in ['Pedido 1046', 'Pedido 1047'])
+                        ListTile(title: Text(pedido), onTap: () {}),
+                    ],
                   ),
                 ),
               ),

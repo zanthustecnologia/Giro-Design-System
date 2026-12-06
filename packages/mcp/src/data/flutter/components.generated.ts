@@ -64,11 +64,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "const GiroCallout(text: 'O pedido será enviado amanhã.')\n\nGiroCallout(\n  variant: GiroCalloutVariant.alert,\n  icon: FluentIcons.warning_24_regular,\n  title: 'Atenção',\n  text: 'Confira os campos obrigatórios.',\n  onDismiss: () => setState(() => _aviso = false),\n)"
   },
   "Card": {
-    "status": "theme",
-    "widget": "Card",
+    "status": "giro",
+    "widget": "GiroCard",
+    "replaces": [
+      "Card"
+    ],
     "widgetbook": "componentes/card/playground",
     "readme": "lib/src/components/card/README.md",
-    "example": "Card(\n  child: Padding(\n    padding: const EdgeInsets.all(GiroCardSpec.padding),\n    child: Text('Pedido 1042'),\n  ),\n)\n\n// Clicável\nCard(\n  clipBehavior: Clip.antiAlias,\n  child: InkWell(\n    onTap: abrirPedido,\n    child: Padding(\n      padding: const EdgeInsets.all(GiroCardSpec.padding),\n      child: Text('Pedido 1042'),\n    ),\n  ),\n)"
+    "example": "GiroCard(\n  child: Text('Pedido 1042'),\n)\n\n// Clicável\nGiroCard(\n  onTap: abrirPedido,\n  child: Text('Pedido 1042'),\n)"
   },
   "Checkbox": {
     "status": "theme",

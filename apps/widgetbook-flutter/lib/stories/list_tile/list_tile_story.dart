@@ -147,7 +147,8 @@ WidgetbookComponent listTileStory() {
             padding: const EdgeInsets.all(24),
             child: SizedBox(
               width: width,
-              child: Card(
+              child: GiroCard(
+                padding: EdgeInsets.zero,
                 child: _Playground(
                   key: ValueKey((variant, checked, selected, initiallyExpanded)),
                   variant: variant,
@@ -170,7 +171,8 @@ WidgetbookComponent listTileStory() {
             padding: const EdgeInsets.all(24),
             child: SizedBox(
               width: 400,
-              child: Card(
+              child: GiroCard(
+                padding: EdgeInsets.zero,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
