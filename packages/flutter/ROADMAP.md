@@ -175,6 +175,9 @@ Médio. Cada parte entra assim que o passo de que depende sair.
   - Feito: as páginas de tokens mostram o nome no Dart (do mesmo `names.json`); saiu a nota "Flutter ainda sem tema escuro e marca" (Comece aqui) e o `Semantics` do exemplo de Flutter (Acessibilidade).
 - **Documentação do pacote — feito:** o README (página do pub.dev) fala do tema, da marca, dos componentes e dos tokens; os READMEs dos componentes seguem um formato só, com as diferenças do React; os cinco `docs/flutter-*.md` viraram um guia para quem mexe no pacote (`docs/flutter-getting-started.md`).
 - **Lançamento:** o `flutter_giro` entra no mesmo fluxo de versão e changelog dos outros pacotes. Hoje a versão do `pubspec.yaml` e o CHANGELOG são escritos à mão, fora do changesets.
+  - Feito: a versão mora no `package.json` do pacote, que o changesets muda; o `scripts/sync-flutter-version.mjs` (no `pnpm changeset:version`) a copia para o `pubspec.yaml` e data o título no CHANGELOG. O `version_test.dart` barra as duas diferentes. Uma versão do Flutter leva um patch do MCP, como as do React e dos tokens.
+  - Feito: o Widgetbook ganhou `package.json`: o analyze e o teste dele rodam no `pnpm lint` e no `pnpm test`, e o build publicado no Hub é o `build-widgetbook`.
+  - Falta: a publicação no pub.dev, e a CI rodar o Flutter (`GIRO_REQUIRE_FLUTTER=1`).
 
 **Pronto quando:** uma mudança de token, de componente ou de versão no Flutter aparece no Hub, no console e no MCP sem ninguém editar nada à mão.
 

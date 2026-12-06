@@ -64,9 +64,10 @@ pnpm widgetbook
 Abre o Widgetbook no Chrome (`flutter run -d chrome` em `apps/widgetbook-flutter`). Para gerar a versão publicada no Hub (`/widgetbook/`):
 
 ```bash
-cd apps/widgetbook-flutter
-flutter build web --base-href /widgetbook/ --release
+pnpm --filter widgetbook-flutter build-widgetbook
 ```
+
+O `pnpm build:site` do Hub já roda esse build. O `pnpm lint` e o `pnpm test` da raiz rodam o analyze e o teste do Widgetbook junto com os do pacote.
 
 ## Testes
 
@@ -85,6 +86,7 @@ flutter test
 | `giro_field_test.dart` | Semântica (leitor de tela) e texto grande dos campos |
 | `giro_button_test.dart` | Nome acessível do `GiroButton` |
 | `components_status_test.dart` | A situação de cada componente no `components.json`: `giro` exportado, `theme` com tema no `applyGiroTheme`, `material` sem |
+| `version_test.dart` | Versão do `pubspec.yaml` igual à do `package.json`, e no `CHANGELOG.md` |
 | `figtree_test.dart` | A Figtree declarada com cada peso |
 
 ## Componente novo
@@ -97,4 +99,8 @@ flutter test
 
 ## Versão
 
-Por enquanto a versão do `pubspec.yaml` e o `CHANGELOG.md` são escritos à mão. A entrada no fluxo de versão dos outros pacotes está no ROADMAP.
+O `flutter_giro` segue o fluxo de versão dos outros pacotes: o revisor cria o changeset (`pnpm changeset`, pacote `flutter_giro`), e o `pnpm changeset:version` muda a versão no `package.json` do pacote, escreve o `CHANGELOG.md` e roda o `scripts/sync-flutter-version.mjs`, que copia a versão para o `pubspec.yaml` e põe a data no título. Não mude a versão do `pubspec.yaml` à mão: o `version_test.dart` barra versões diferentes.
+
+Uma versão do `flutter_giro` leva junto um patch do `@giro-ds/mcp`, que traz a situação e os exemplos do Flutter (`scripts/ensure-mcp-release.mjs`).
+
+O `package.json` é privado: o `changeset publish` não publica o pacote. A publicação no pub.dev (`flutter pub publish`, em `packages/flutter`) ainda é um passo à parte.

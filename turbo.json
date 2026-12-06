@@ -29,6 +29,18 @@
       "env": ["GIRO_REQUIRE_FLUTTER"],
       "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
     },
+    "widgetbook-flutter#lint": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/flutter/lib/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
+    "widgetbook-flutter#test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/flutter/lib/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
     "clean": { "cache": false }
   }
 }

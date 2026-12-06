@@ -101,8 +101,10 @@ flutter run -d chrome
 
 ### Web
 
+O build publicado no Hub (`/widgetbook/`), da raiz do monorepo:
+
 ```bash
-flutter build web
+pnpm --filter widgetbook-flutter build-widgetbook
 ```
 
 ### iOS

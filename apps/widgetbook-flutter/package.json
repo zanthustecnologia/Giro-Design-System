@@ -1,0 +1,10 @@
+{
+  "name": "widgetbook-flutter",
+  "private": true,
+  "description": "Liga o Widgetbook ao pipeline do monorepo (lint, test e o build publicado no Hub em /widgetbook/). As dependências ficam no pubspec.yaml.",
+  "scripts": {
+    "lint": "node ../../scripts/flutter.mjs analyze --no-fatal-infos",
+    "test": "node ../../scripts/flutter.mjs test",
+    "build-widgetbook": "node ../../scripts/flutter.mjs build web --base-href /widgetbook/ --release"
+  }
+}

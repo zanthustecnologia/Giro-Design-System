@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 /*
  * Publica o Storybook e o Widgetbook dentro do Hub, num endereço só:
  *   /storybook   ← apps/storybook-react/storybook-static  (pnpm --filter storybook-react build-storybook)
- *   /widgetbook  ← apps/widgetbook-flutter/build/web      (flutter build web --base-href /widgetbook/)
+ *   /widgetbook  ← apps/widgetbook-flutter/build/web      (pnpm --filter widgetbook-flutter build-widgetbook)
  *
  * No build, copia as pastas para o dist. No dev, serve as mesmas pastas, para os links
  * funcionarem igual. Pasta que ainda não foi gerada só gera um aviso: o Hub continua.
@@ -16,7 +16,7 @@ const apps = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 const SITES = [
   { base: '/storybook', dir: path.join(apps, 'storybook-react/storybook-static'), build: 'pnpm --filter storybook-react build-storybook' },
-  { base: '/widgetbook', dir: path.join(apps, 'widgetbook-flutter/build/web'), build: 'pnpm --filter hub build:widgetbook' },
+  { base: '/widgetbook', dir: path.join(apps, 'widgetbook-flutter/build/web'), build: 'pnpm --filter widgetbook-flutter build-widgetbook' },
 ];
 
 const TYPES = {
