@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 const _items = <(String, IconData)>[
   ('Editar', FluentIcons.edit_16_regular),
   ('Duplicar', FluentIcons.copy_16_regular),
@@ -77,17 +75,14 @@ WidgetbookComponent menuStory() {
         builder: (context) {
           final iconOnly = context.knobs.object.segmented<bool>(
             label: 'menuChildren',
-            description: react("type ('text' ou 'icon')"),
             options: const [false, true],
             labelBuilder: (value) => value ? 'só ícone' : 'ícone e texto',
           );
           final selectable = context.knobs.boolean(
             label: 'CheckboxMenuButton',
-            description: react('selectedItems'),
           );
           final maxHeight = context.knobs.double.slider(
             label: 'style.maximumSize',
-            description: react('maxHeight'),
             initialValue: 320,
             min: 96,
             max: 480,
@@ -95,7 +90,6 @@ WidgetbookComponent menuStory() {
           );
           final enabled = context.knobs.boolean(
             label: 'enabled (gatilho)',
-            description: react('disabled'),
             initialValue: true,
           );
 

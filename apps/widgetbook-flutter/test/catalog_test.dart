@@ -7,7 +7,7 @@ import 'package:widgetbook_flutter/main.dart';
 
 /// O catálogo (`packages/flutter/components.json`) é a fonte: o Hub e o MCP abrem o Widgetbook pelo
 /// caminho `widgetbook` de cada componente. Este teste garante que o caminho existe e que o
-/// componente abre no Playground, com as props do React.
+/// componente abre no Playground.
 void main() {
   final catalog = (jsonDecode(File('../../packages/flutter/components.json').readAsStringSync())
           as Map<String, dynamic>)['components'] as Map<String, dynamic>;

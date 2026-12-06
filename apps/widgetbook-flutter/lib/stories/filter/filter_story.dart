@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 const _categorias = [
   GiroFilterItem(id: 'bebidas', text: 'Bebidas', icon: FluentIcons.drink_coffee_16_regular),
   GiroFilterItem(id: 'mercearia', text: 'Mercearia'),
@@ -108,48 +106,42 @@ WidgetbookComponent filterStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final text = context.knobs.string(label: 'text', description: react('buttonText'), initialValue: 'Categoria');
-          final type = context.knobs.object.segmented<GiroFilterType>(
+          final text = context.knobs.string(label: 'text', initialValue: 'Categoria');
+          final type = context.knobs.object.dropdown<GiroFilterType>(
             label: 'type',
-            description: react('type'),
             options: GiroFilterType.values,
             initialOption: GiroFilterType.multiple,
             labelBuilder: (v) => v.name,
           );
-          final variant = context.knobs.object.segmented<GiroButtonVariant>(
+          final variant = context.knobs.object.dropdown<GiroButtonVariant>(
             label: 'variant',
-            description: react('variant'),
             options: GiroButtonVariant.values,
             initialOption: GiroButtonVariant.outlined,
             labelBuilder: (v) => v.name,
           );
           final icon = context.knobs.object.dropdown<String>(
             label: 'icon',
-            description: react('icon'),
             options: _icons.keys.toList(),
           );
-          final title = context.knobs.stringOrNull(label: 'title', description: react('title'), initialValue: null);
+          final title = context.knobs.stringOrNull(label: 'title', initialValue: null);
           final placeholder = context.knobs.string(
             label: 'placeholder',
-            description: react('placeholder'),
             initialValue: 'Selecionar...',
           );
-          final enableSearch = context.knobs.boolean(label: 'enableSearch', description: react('enableSearch'));
+          final enableSearch = context.knobs.boolean(label: 'enableSearch');
           final minDate = context.knobs.dateTimeOrNull(
             label: 'minDate',
-            description: react('minDate'),
             start: start,
             end: end,
             initialValue: null,
           );
           final maxDate = context.knobs.dateTimeOrNull(
             label: 'maxDate',
-            description: react('maxDate'),
             start: start,
             end: end,
             initialValue: null,
           );
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
           return _Filter(
             key: ValueKey(type),
             builder: (ids, onApply, date, onDate) => GiroFilter(
@@ -176,8 +168,8 @@ WidgetbookComponent filterStory() {
       WidgetbookUseCase(
         name: 'Combinado',
         builder: (context) {
-          final text = context.knobs.string(label: 'text', description: react('buttonText'), initialValue: 'Filtrar');
-          final title = context.knobs.string(label: 'title', description: react('title'), initialValue: 'Filtrar');
+          final text = context.knobs.string(label: 'text', initialValue: 'Filtrar');
+          final title = context.knobs.string(label: 'title', initialValue: 'Filtrar');
           return _Combined(text: text, title: title);
         },
       ),

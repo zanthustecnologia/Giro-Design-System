@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 /// Switch que liga no clique e volta ao valor do knob quando ele muda.
 class _Switch extends StatefulWidget {
   const _Switch({required this.value, this.enabled = true});
@@ -40,10 +38,10 @@ WidgetbookComponent switchStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final value = context.knobs.boolean(label: 'value', description: react('checked e defaultChecked'));
+          final value = context.knobs.boolean(label: 'value');
           final enabled = context.knobs.boolean(
             label: 'enabled',
-            description: '${react('disabled')}. No Flutter, desabilitado é onChanged: null.',
+            description: 'Desabilitado é onChanged: null.',
             initialValue: true,
           );
           return _Switch(value: value, enabled: enabled);

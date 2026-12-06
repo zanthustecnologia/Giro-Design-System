@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 WidgetbookComponent dialogsStory() {
   return WidgetbookComponent(
     name: 'Dialog',
@@ -13,27 +11,23 @@ WidgetbookComponent dialogsStory() {
         builder: (context) {
           final title = context.knobs.stringOrNull(
             label: 'title',
-            description: react('title'),
             initialValue: 'Excluir item?',
           );
           final bodyContent = context.knobs.stringOrNull(
             label: 'bodyContent',
-            description: react('bodyContent'),
             initialValue: 'Esta ação não pode ser desfeita.',
           );
           final textPrimaryAction = context.knobs.string(
             label: 'textPrimaryAction',
-            description: react('textPrimaryAction'),
             initialValue: 'Excluir',
           );
           final textSecondaryAction = context.knobs.stringOrNull(
             label: 'textSecondaryAction',
-            description: react('textSecondaryAction'),
             initialValue: 'Cancelar',
           );
 
           // O diálogo aparece no lugar, para os knobs mudarem na hora; o botão abre de verdade,
-          // com o véu (o `show` do React é o `showGiroDialog`).
+          // com o véu, pelo `showGiroDialog`.
           return SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(

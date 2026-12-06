@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 WidgetbookComponent drawerStory() {
   return WidgetbookComponent(
     name: 'Drawer',
@@ -11,19 +9,18 @@ WidgetbookComponent drawerStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final title = context.knobs.string(label: 'title', description: react('title'), initialValue: 'Filtros');
-          final headerContent = context.knobs.boolean(label: 'headerContent', description: react('headerContent'));
-          final footer = context.knobs.boolean(label: 'footer', description: react('footer'), initialValue: true);
+          final title = context.knobs.string(label: 'title', initialValue: 'Filtros');
+          final headerContent = context.knobs.boolean(label: 'headerContent');
+          final footer = context.knobs.boolean(label: 'footer', initialValue: true);
           final width = context.knobs.double.slider(
             label: 'width',
-            description: react('customWidth'),
             initialValue: GiroDrawerSpec.width,
             min: 280,
             max: 640,
             divisions: 18,
           );
 
-          // O `isOpen` do React é o Scaffold: o drawer abre com `openEndDrawer`. Aberto, ele
+          // Quem abre é o Scaffold: o drawer abre com `openEndDrawer`. Aberto, ele
           // acompanha os knobs.
           return Scaffold(
             endDrawer: GiroDrawer(

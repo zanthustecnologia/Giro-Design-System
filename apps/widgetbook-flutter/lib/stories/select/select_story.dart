@@ -3,8 +3,6 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 const _estados = [
   ('sp', 'São Paulo', 'Sudeste'),
   ('rj', 'Rio de Janeiro', 'Sudeste'),
@@ -35,36 +33,30 @@ WidgetbookComponent selectStory() {
         builder: (context) {
           final variant = context.knobs.object.dropdown<GiroSelectVariant>(
             label: 'variant',
-            description: react('variant e multiple (a checkbox escolhe vários)'),
             options: GiroSelectVariant.values,
             labelBuilder: (value) => value.name,
           );
-          final label = context.knobs.stringOrNull(label: 'label', description: react('label'), initialValue: 'Estado');
+          final label = context.knobs.stringOrNull(label: 'label', initialValue: 'Estado');
           final hintText = context.knobs.stringOrNull(
             label: 'hintText',
-            description: react('placeholder'),
             initialValue: 'Selecione',
           );
           final helperText = context.knobs.stringOrNull(
             label: 'helperText',
-            description: react('helperText'),
             initialValue: 'Onde fica a loja.',
           );
           final errorText = context.knobs.stringOrNull(
             label: 'errorText',
-            description: react('error e errorMessage'),
             initialValue: null,
           );
-          final required = context.knobs.boolean(label: 'required', description: react('required'));
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final required = context.knobs.boolean(label: 'required');
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
           final selection = context.knobs.object.dropdown<String>(
             label: 'selections',
-            description: react('value'),
             options: ['nenhum', for (final (value, _, _) in _estados) value],
           );
           final width = context.knobs.double.slider(
             label: 'width',
-            description: react('maxWidth'),
             initialValue: 400,
             min: 200,
             max: 640,

@@ -3,9 +3,7 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// As variantes do React e o fundo de cada uma no Flutter.
+/// As variantes do Chips e o fundo de cada uma.
 enum _Variant { neutral, brand, success, alert }
 
 Color _background(GiroChipsSpec spec, _Variant variant) => switch (variant) {
@@ -59,28 +57,28 @@ WidgetbookComponent chipsStory() {
         name: 'Playground',
         builder: (context) {
           final spec = GiroChipsSpec.of(context);
-          final label = context.knobs.string(label: 'label', description: react('children'), initialValue: 'Etiqueta');
+          final label = context.knobs.string(label: 'label', initialValue: 'Etiqueta');
           final variant = context.knobs.object.dropdown<_Variant>(
             label: 'backgroundColor',
-            description: '${react('variant e backgroundColor')}. No Flutter, o fundo de cada variante vem do '
+            description: 'O fundo de cada variante vem do '
                 'GiroChipsSpec; uma cor própria também vai no backgroundColor.',
             options: _Variant.values,
             labelBuilder: (value) => value.name,
           );
           final textColor = context.knobs.colorOrNull(
             label: 'labelStyle',
-            description: '${react('textColor')}. No Flutter, a cor do labelStyle e do iconTheme.',
+            description: 'A cor do labelStyle e do iconTheme.',
             initialValue: GiroColorScheme.of(context).textPrimary,
             defaultToNull: true,
           );
-          final avatar = context.knobs.boolean(label: 'avatar', description: react('leftIcon'));
+          final avatar = context.knobs.boolean(label: 'avatar');
           final deleteIcon = context.knobs.boolean(
             label: 'deleteIcon',
-            description: '${react('rightIcon')}. No Flutter, o ícone da direita é o de remover, com onDeleted.',
+            description: 'O ícone da direita é o de remover, com onDeleted.',
           );
           final enabled = context.knobs.boolean(
             label: 'isEnabled',
-            description: '${react('disabled')}. O InputChip tem isEnabled; o Chip simples não desabilita.',
+            description: 'O InputChip tem isEnabled; o Chip simples não desabilita.',
             initialValue: true,
           );
 

@@ -2,8 +2,6 @@
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 /// Checkbox que se marca no clique e volta ao valor do knob quando ele muda.
 class _Checkbox extends StatefulWidget {
   const _Checkbox({required this.value, this.title, this.enabled = true});
@@ -52,20 +50,20 @@ WidgetbookComponent checkboxStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final value = context.knobs.object.segmented<bool?>(
+          final value = context.knobs.object.dropdown<bool?>(
             label: 'value',
-            description: '${react('checked e indeterminate')}. Indeterminado é value null, com tristate.',
+            description: 'Indeterminado é value null, com tristate.',
             options: const [false, true, null],
             labelBuilder: (value) => value == null ? 'indeterminado' : '$value',
           );
           final title = context.knobs.string(
             label: 'title',
-            description: '${react('label')}. Com rótulo, o Flutter usa o CheckboxListTile.',
+            description: 'Com rótulo, o Flutter usa o CheckboxListTile.',
             initialValue: 'Aceito os termos',
           );
           final enabled = context.knobs.boolean(
             label: 'enabled',
-            description: '${react('disabled')}. No Flutter, desabilitado é onChanged: null.',
+            description: 'Desabilitado é onChanged: null.',
             initialValue: true,
           );
 

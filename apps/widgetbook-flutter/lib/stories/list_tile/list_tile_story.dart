@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// As variantes do ListItem do React e o widget do Flutter de cada uma.
+/// As variantes do ListItem e o widget de cada uma.
 enum _Variant { text, icon, checkbox, children }
 
 const _widgets = {
@@ -15,7 +13,7 @@ const _widgets = {
   _Variant.children: 'ExpansionTile',
 };
 
-/// O Playground com estado: o toque liga e desliga o checkbox e a seleção, como no React.
+/// O Playground com estado: o toque liga e desliga o checkbox e a seleção.
 class _Playground extends StatefulWidget {
   const _Playground({
     required this.variant,
@@ -89,26 +87,22 @@ WidgetbookComponent listTileStory() {
         builder: (context) {
           final variant = context.knobs.object.dropdown<_Variant>(
             label: 'widget',
-            description: react('variant e children'),
             options: _Variant.values,
             labelBuilder: (value) => _widgets[value]!,
           );
-          final title = context.knobs.string(label: 'title', description: react('text'), initialValue: 'Pedido 1042');
+          final title = context.knobs.string(label: 'title', initialValue: 'Pedido 1042');
           final subtitle = context.knobs.stringOrNull(
             label: 'subtitle',
-            description: react('subText'),
             initialValue: 'Entregue em 12/11',
           );
-          final checked = context.knobs.boolean(label: 'value', description: react('checked'));
-          final selected = context.knobs.boolean(label: 'selected', description: react('selected'));
+          final checked = context.knobs.boolean(label: 'value');
+          final selected = context.knobs.boolean(label: 'selected');
           final initiallyExpanded = context.knobs.boolean(
             label: 'initiallyExpanded',
-            description: react('defaultExpanded'),
           );
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
           final width = context.knobs.double.slider(
             label: 'width (SizedBox)',
-            description: react('customWidth'),
             initialValue: 400,
             min: 240,
             max: 640,

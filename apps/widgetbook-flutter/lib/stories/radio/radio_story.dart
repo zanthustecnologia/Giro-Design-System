@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 const _opcoes = ['Retirar na loja', 'Entrega padrão', 'Entrega expressa', 'Agendar entrega', 'Combinar depois'];
 
-/// O grupo guarda a escolha, como o `RadioGroup` do app. O React monta o grupo com `items`; no
-/// Flutter, o app monta os `Radio` e o layout (`Column` ou `Row`, o `orientation` do React).
+/// O grupo guarda a escolha, como o `RadioGroup` do app; o app monta os `Radio` e o layout
+/// (`Column` ou `Row`).
 class _RadioGroup extends StatefulWidget {
   const _RadioGroup({
     required this.count,
@@ -63,25 +61,23 @@ WidgetbookComponent radioStory() {
         builder: (context) {
           final count = context.knobs.int.slider(
             label: 'RadioGroup',
-            description: '${react('items')}. No Flutter, cada item é um Radio dentro do RadioGroup.',
+            description: 'Cada item é um Radio dentro do RadioGroup.',
             initialValue: 3,
             min: 2,
             max: _opcoes.length,
           );
           final groupValue = context.knobs.intOrNull.slider(
             label: 'groupValue',
-            description: react('defaultValue'),
             initialValue: 0,
             min: 0,
             max: _opcoes.length - 1,
           );
           final direction = context.knobs.object.segmented<Axis>(
             label: 'direction',
-            description: react('orientation'),
             options: const [Axis.vertical, Axis.horizontal],
             labelBuilder: (v) => v.name,
           );
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
           return Padding(
             padding: const EdgeInsets.all(32),
             child: _RadioGroup(

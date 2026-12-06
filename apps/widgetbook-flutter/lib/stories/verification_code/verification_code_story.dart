@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// O código num controller: o knob `controller.text` (o `value` do React) define o código de
+/// O código num controller: o knob `controller.text` define o código de
 /// partida, e o código completo aparece embaixo.
 class _Code extends StatefulWidget {
   const _Code({required this.value, required this.builder, super.key});
@@ -48,25 +46,22 @@ WidgetbookComponent verificationCodeStory() {
         builder: (context) {
           final length = context.knobs.int.slider(
             label: 'length',
-            description: react('length'),
             initialValue: 6,
             min: 4,
             max: 8,
           );
-          final validationType = context.knobs.object.segmented<GiroVerificationCodeType>(
+          final validationType = context.knobs.object.dropdown<GiroVerificationCodeType>(
             label: 'validationType',
-            description: react('validationType'),
             options: GiroVerificationCodeType.values,
             labelBuilder: (v) => v.name,
           );
-          final value = context.knobs.string(label: 'controller.text', description: react('value / defaultValue'));
+          final value = context.knobs.string(label: 'controller.text');
           final errorText = context.knobs.stringOrNull(
             label: 'errorText',
-            description: react('hasError + errorMessage'),
             initialValue: null,
           );
-          final readOnly = context.knobs.boolean(label: 'readOnly', description: react('readOnly'));
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final readOnly = context.knobs.boolean(label: 'readOnly');
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
           return _Code(
             key: ValueKey((length, validationType, value)),
             value: value,

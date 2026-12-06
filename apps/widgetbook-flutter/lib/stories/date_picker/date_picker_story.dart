@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 String _date(DateTime date) =>
     '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
 
@@ -52,33 +50,28 @@ WidgetbookComponent datePickerStory() {
           final today = DateUtils.dateOnly(DateTime.now());
           final helpText = context.knobs.stringOrNull(
             label: 'helpText',
-            description: react('label'),
             initialValue: 'Data de entrega',
           );
           final initialDate = context.knobs.dateTimeOrNull(
             label: 'initialDate',
-            description: react('value / defaultValue'),
             initialValue: today,
             start: DateTime(today.year - 5),
             end: DateTime(today.year + 5),
           );
           final firstDate = context.knobs.dateTime(
             label: 'firstDate',
-            description: react('minDate'),
             initialValue: DateTime(today.year - 1),
             start: DateTime(today.year - 10),
             end: today,
           );
           final lastDate = context.knobs.dateTime(
             label: 'lastDate',
-            description: react('maxDate'),
             initialValue: DateTime(today.year + 1, 12, 31),
             start: today,
             end: DateTime(today.year + 10),
           );
           final entryMode = context.knobs.object.dropdown<DatePickerEntryMode>(
             label: 'initialEntryMode',
-            description: react('showCalendar (false = inputOnly)'),
             options: DatePickerEntryMode.values,
             labelBuilder: (value) => value.name,
           );

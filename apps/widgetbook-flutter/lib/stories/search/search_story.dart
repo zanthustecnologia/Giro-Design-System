@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// A busca com o texto num controller: o knob `controller.text` (o `value` do React) define o texto
+/// A busca com o texto num controller: o knob `controller.text` define o texto
 /// de partida, e a última busca aparece embaixo.
 class _Search extends StatefulWidget {
   const _Search({
@@ -60,19 +58,17 @@ WidgetbookComponent searchStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final value = context.knobs.string(label: 'controller.text', description: react('value'));
+          final value = context.knobs.string(label: 'controller.text');
           final placeholder = context.knobs.string(
             label: 'placeholder',
-            description: react('placeholder'),
             initialValue: 'Buscar pedido',
           );
-          final searchMode = context.knobs.object.segmented<GiroSearchMode>(
+          final searchMode = context.knobs.object.dropdown<GiroSearchMode>(
             label: 'searchMode',
-            description: react('searchMode'),
             options: GiroSearchMode.values,
             labelBuilder: (v) => v.name,
           );
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
           return SizedBox(
             width: 360,
             child: _Search(

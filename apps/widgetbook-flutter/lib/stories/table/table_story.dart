@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 const _produtos = [
   ('Café torrado 500 g', 'Mercearia', 42),
   ('Leite integral 1 L', 'Laticínios', 128),
@@ -13,7 +11,7 @@ const _produtos = [
   ('Queijo muçarela', 'Laticínios', 9),
 ];
 
-/// A tabela do React (TableV2) no Flutter: o DataTable com o tema do Giro. Guarda a seleção e a
+/// A Table: o DataTable com o tema do Giro. Guarda a seleção e a
 /// ordem, para o Playground responder ao toque.
 class _Tabela extends StatefulWidget {
   const _Tabela({
@@ -85,20 +83,17 @@ WidgetbookComponent tableStory() {
         builder: (context) {
           final rows = context.knobs.int.slider(
             label: 'rows',
-            description: react('data'),
             initialValue: 4,
             min: 1,
             max: _produtos.length,
           );
           final selectable = context.knobs.boolean(
             label: 'onSelectChanged',
-            description: react('rowSelection'),
           );
           final disabledRow = context.knobs.boolean(
             label: 'onSelectChanged: null na 1ª linha',
-            description: react('rowSelection.disabled'),
           );
-          final sortable = context.knobs.boolean(label: 'onSort', description: react('enableSorting'));
+          final sortable = context.knobs.boolean(label: 'onSort');
           return _wrap(
             _Tabela(
               key: ValueKey((selectable, sortable, disabledRow)),

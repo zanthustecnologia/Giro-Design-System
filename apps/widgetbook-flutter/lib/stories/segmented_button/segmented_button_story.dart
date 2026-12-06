@@ -2,9 +2,7 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// O `mode` do React: um toggle sozinho ou um grupo.
+/// Um toggle sozinho ou um grupo.
 enum _Mode { simple, combined }
 
 const _segments = [
@@ -13,7 +11,7 @@ const _segments = [
   ('mapa', 'Mapa', FluentIcons.map_16_regular),
 ];
 
-/// O ToggleButton do React no Flutter: o SegmentedButton com o tema do Giro. Guarda a escolha,
+/// O ToggleButton: o SegmentedButton com o tema do Giro. Guarda a escolha,
 /// para responder ao toque.
 class _Segmented extends StatefulWidget {
   const _Segmented({
@@ -79,37 +77,31 @@ WidgetbookComponent segmentedButtonStory() {
         builder: (context) {
           final mode = context.knobs.object.segmented<_Mode>(
             label: 'segments',
-            description: react('mode (simple = um segmento)'),
             options: _Mode.values,
             initialOption: _Mode.combined,
             labelBuilder: (value) => value.name,
           );
           final selected = context.knobs.object.dropdown<String>(
             label: 'selected',
-            description: react('value e pressed'),
             options: ['nenhum', for (final (value, _, _) in _segments) value],
             initialOption: 'lista',
           );
           final multiple = context.knobs.boolean(
             label: 'multiSelectionEnabled',
-            description: react('selectionType="multiple"'),
           );
           final emptySelectionAllowed = context.knobs.boolean(
             label: 'emptySelectionAllowed',
-            description: react('requireSelection (o inverso)'),
           );
           final label = context.knobs.stringOrNull(
             label: 'label',
-            description: react('label (nulo = iconOnly)'),
             initialValue: 'Lista',
           );
-          final icon = context.knobs.boolean(label: 'icon', description: react('icon'), initialValue: true);
+          final icon = context.knobs.boolean(label: 'icon', initialValue: true);
           final small = context.knobs.object.segmented<String>(
             label: 'style (visualDensity)',
-            description: react('size'),
             options: const ['lg', 'sm'],
           );
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
 
           return Padding(
             padding: const EdgeInsets.all(24),

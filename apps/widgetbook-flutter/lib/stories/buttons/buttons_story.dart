@@ -3,8 +3,6 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 const _icons = <String, IconData?>{
   'nenhum': null,
   'add': FluentIcons.add_20_regular,
@@ -19,33 +17,29 @@ WidgetbookComponent buttonsStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final text = context.knobs.string(label: 'text', description: react('children'), initialValue: 'Salvar');
+          final text = context.knobs.string(label: 'text', initialValue: 'Salvar');
           final variant = context.knobs.object.dropdown<GiroButtonVariant>(
             label: 'variant',
-            description: react('variant'),
             options: GiroButtonVariant.values,
             labelBuilder: (value) => value.name,
           );
           final size = context.knobs.object.segmented<GiroSize>(
             label: 'size',
-            description: react('size'),
             options: const [GiroSize.lg, GiroSize.sm],
             labelBuilder: (value) => value.name,
           );
           final icon = context.knobs.object.dropdown<String>(
             label: 'icon',
-            description: react('icon'),
             options: _icons.keys.toList(),
           );
           final iconPosition = context.knobs.object.segmented<GiroPosition>(
             label: 'iconPosition',
-            description: react('iconPosition'),
             options: const [GiroPosition.left, GiroPosition.right],
             labelBuilder: (value) => value.name,
           );
-          final iconOnly = context.knobs.boolean(label: 'iconOnly', description: react('iconOnly'));
-          final fullWidth = context.knobs.boolean(label: 'fullWidth', description: react('fullWidth'));
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final iconOnly = context.knobs.boolean(label: 'iconOnly');
+          final fullWidth = context.knobs.boolean(label: 'fullWidth');
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
 
           final iconData = _icons[icon];
           return Padding(

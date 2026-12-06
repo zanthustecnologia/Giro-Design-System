@@ -1,21 +1,16 @@
 # Widgetbook do Giro
 
-Catálogo interativo do `flutter_giro`, o par do Storybook do React. Publicado no Hub em `/widgetbook/`.
+Catálogo interativo do `flutter_giro`. Publicado no Hub em `/widgetbook/`.
 
 ## Como está organizado
 
-Em **Componentes** ficam os componentes do Giro, com os mesmos nomes do Figma, do React e do [`components.json`](../../packages/flutter/components.json). A primeira story de cada um é o **Playground**. Widget do Material que não é componente do Giro não entra.
+Em **Componentes** ficam os componentes do Giro, com os nomes do catálogo ([`components.json`](../../packages/flutter/components.json)). A primeira story de cada um é o **Playground**. Widget do Material que não foi integrado ao Giro não entra.
 
 Na barra lateral dá para trocar o tema (Giro claro e escuro, marca de exemplo), o aparelho e a escala do texto.
 
 ## Playground
 
-O Playground tem um knob para cada prop do React que existe no Flutter:
-
-- o rótulo é o nome do parâmetro no Flutter, que é o que se escreve no código;
-- a descrição diz o nome da prop no React (`react('disabled')`, de [`lib/knobs.dart`](lib/knobs.dart)).
-
-Props só da web (`href`, `className`, `data-testid`…) ficam de fora. Prop do React sem equivalente no Flutter fica listada em "Diferenças do React", no README do componente.
+O Playground tem um knob para cada parâmetro do componente, com o nome do parâmetro como rótulo: é o que se escreve no código. A descrição, quando há, explica o que o parâmetro faz.
 
 As outras stories mostram variações e exemplos de uso.
 

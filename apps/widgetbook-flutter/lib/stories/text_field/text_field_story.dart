@@ -3,9 +3,7 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// O `type` do React e o teclado do Flutter de cada um. A senha é o `obscureText`.
+/// Os tipos de campo e o teclado de cada um. A senha é o `obscureText`.
 const _keyboards = <String, TextInputType>{
   'text': TextInputType.text,
   'email': TextInputType.emailAddress,
@@ -30,37 +28,32 @@ WidgetbookComponent textFieldStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final label = context.knobs.stringOrNull(label: 'label', description: react('label'), initialValue: 'E-mail');
+          final label = context.knobs.stringOrNull(label: 'label', initialValue: 'E-mail');
           final hintText = context.knobs.stringOrNull(
             label: 'hintText',
-            description: react('placeholder'),
             initialValue: 'exemplo@giro.com',
           );
           final helperText = context.knobs.stringOrNull(
             label: 'helperText',
-            description: react('helperText'),
             initialValue: 'Para enviar o recibo.',
           );
           final errorText = context.knobs.stringOrNull(
             label: 'errorText',
-            description: react('error e errorMessage'),
             initialValue: null,
           );
           final keyboard = context.knobs.object.dropdown<String>(
             label: 'keyboardType',
-            description: react('type'),
             options: _keyboards.keys.toList(),
             initialOption: 'email',
           );
-          final obscureText = context.knobs.boolean(label: 'obscureText', description: react('type="password"'));
+          final obscureText = context.knobs.boolean(label: 'obscureText');
           final icon = context.knobs.object.dropdown<String>(
             label: 'suffixIcon',
-            description: react('icon'),
             options: _icons.keys.toList(),
             initialOption: 'mail',
           );
-          final required = context.knobs.boolean(label: 'required', description: react('required'));
-          final enabled = context.knobs.boolean(label: 'enabled', description: react('disabled'), initialValue: true);
+          final required = context.knobs.boolean(label: 'required');
+          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
 
           final iconData = _icons[icon];
           return _wrap(

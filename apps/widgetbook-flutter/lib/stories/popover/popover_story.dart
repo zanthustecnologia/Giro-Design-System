@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// O Popover com um controle: o knob `open` abre e fecha de fora, como o `open` do React.
+/// O Popover com um controle: o knob `open` abre e fecha de fora.
 class _PopoverPlayground extends StatefulWidget {
   const _PopoverPlayground({
     required this.open,
@@ -81,32 +79,28 @@ WidgetbookComponent popoverStory() {
         builder: (context) {
           final content = context.knobs.string(
             label: 'content',
-            description: react('content'),
             initialValue: 'Entrega prevista para amanhã, das 8h às 12h.',
           );
           final side = context.knobs.object.dropdown<GiroPosition>(
             label: 'side',
-            description: react('side'),
             options: const [GiroPosition.top, GiroPosition.right, GiroPosition.bottom, GiroPosition.left],
             initialOption: GiroPosition.bottom,
             labelBuilder: (value) => value.name,
           );
-          final align = context.knobs.object.segmented<GiroPopoverAlign>(
+          final align = context.knobs.object.dropdown<GiroPopoverAlign>(
             label: 'align',
-            description: react('align'),
             options: GiroPopoverAlign.values,
             labelBuilder: (value) => value.name,
           );
           final sideOffset = context.knobs.double.slider(
             label: 'sideOffset',
-            description: react('sideOffset'),
             initialValue: GiroTokens.spaceGapXs,
             min: 0,
             max: 32,
             divisions: 8,
           );
-          final open = context.knobs.boolean(label: 'controller', description: react('open'));
-          final asAnchor = context.knobs.boolean(label: 'asAnchor', description: react('asAnchor'));
+          final open = context.knobs.boolean(label: 'controller');
+          final asAnchor = context.knobs.boolean(label: 'asAnchor');
 
           return _PopoverPlayground(
             open: open,

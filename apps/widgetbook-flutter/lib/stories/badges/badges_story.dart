@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 WidgetbookComponent badgesStory() {
   return WidgetbookComponent(
     name: 'Badge',
@@ -14,16 +12,16 @@ WidgetbookComponent badgesStory() {
         builder: (context) {
           final label = context.knobs.string(
             label: 'label',
-            description: '${react('badgeValue')}. Vazio, vira o ponto sem número.',
+            description: 'Vazio, vira o ponto sem número.',
             initialValue: '3',
           );
           final brand = context.knobs.boolean(
             label: 'backgroundColor',
-            description: '${react('filterVariant')}. Liga a cor da marca (backgroundBrand e colorBrand).',
+            description: 'Liga a cor da marca (backgroundBrand e colorBrand).',
           );
           final withChild = context.knobs.boolean(
             label: 'child',
-            description: '${react('children')}. Sem child, o Badge fica sozinho, como o modo inline do React.',
+            description: 'Sem child, o Badge fica sozinho.',
             initialValue: true,
           );
 

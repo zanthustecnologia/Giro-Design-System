@@ -34,8 +34,8 @@ void main() {
   runApp(const WidgetbookApp());
 }
 
-/// Árvore do Widgetbook. "Componentes" tem os componentes do Giro, com os nomes do Figma, do React
-/// e do `components.json`; a primeira story de cada um é o Playground, com as props do React.
+/// Árvore do Widgetbook. "Componentes" tem os componentes do Giro, com os nomes do catálogo
+/// (`components.json`); a primeira story de cada um é o Playground, com um knob por parâmetro.
 List<WidgetbookNode> giroDirectories() => [
       WidgetbookCategory(
         name: 'Componentes',

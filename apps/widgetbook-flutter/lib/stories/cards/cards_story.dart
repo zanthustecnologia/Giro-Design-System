@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
-/// Os raios do `borderRadius` do React, com os tokens do Giro.
+/// Os raios do Card, com os tokens do Giro.
 const _radii = <String, double>{
   '8 (padrão)': GiroCardSpec.radius,
   'none': 0,
@@ -38,7 +36,7 @@ WidgetbookComponent cardsStory() {
         builder: (context) {
           final child = context.knobs.string(
             label: 'child',
-            description: '${react('children')}. Aqui, a primeira linha é o título e a segunda, o texto.',
+            description: 'Aqui, a primeira linha é o título e a segunda, o texto.',
             initialValue: 'Pedido 1042\nEntregue em 12/11',
             maxLines: 2,
           );
@@ -46,11 +44,11 @@ WidgetbookComponent cardsStory() {
           final subtitle = rest.join(' ');
           final clickable = context.knobs.boolean(
             label: 'onTap',
-            description: '${react('hoverable')}. No Flutter, o card clicável leva um InkWell com onTap.',
+            description: 'O card clicável leva um InkWell com onTap.',
           );
           final radius = context.knobs.object.dropdown<String>(
             label: 'shape',
-            description: '${react('borderRadius')}. No Flutter, um RoundedRectangleBorder com o raio do token.',
+            description: 'Um RoundedRectangleBorder com o raio do token.',
             options: _radii.keys.toList(),
           );
 

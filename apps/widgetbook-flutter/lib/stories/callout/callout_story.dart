@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../knobs.dart';
-
 const _icons = {
   GiroCalloutVariant.neutral: FluentIcons.info_24_regular,
   GiroCalloutVariant.brand: FluentIcons.lightbulb_24_regular,
@@ -26,35 +24,31 @@ WidgetbookComponent calloutStory() {
         builder: (context) {
           final variant = context.knobs.object.dropdown<GiroCalloutVariant>(
             label: 'variant',
-            description: react('variant'),
             options: GiroCalloutVariant.values,
             initialOption: GiroCalloutVariant.alert,
             labelBuilder: (value) => value.name,
           );
-          final title = context.knobs.string(label: 'title', description: react('title'), initialValue: 'Atenção');
+          final title = context.knobs.string(label: 'title', initialValue: 'Atenção');
           final text = context.knobs.string(
             label: 'text',
-            description: react('text'),
             initialValue: 'Confira os campos obrigatórios.',
           );
           final icon = context.knobs.boolean(
             label: 'icon',
-            description: '${react('icon')}. Liga o ícone da variante.',
+            description: 'Liga o ícone da variante.',
             initialValue: true,
           );
           final dismiss = context.knobs.boolean(
             label: 'onDismiss',
-            description: '${react('dismiss')}. Com onDismiss, aparece o botão de fechar.',
+            description: 'Com onDismiss, aparece o botão de fechar.',
           );
           final backgroundColor = context.knobs.colorOrNull(
             label: 'backgroundColor',
-            description: react('backgroundColor'),
             initialValue: GiroColorScheme.of(context).surfaceBrandSubtle,
             defaultToNull: true,
           );
           final textColor = context.knobs.colorOrNull(
             label: 'textColor',
-            description: react('textColor'),
             initialValue: GiroColorScheme.of(context).textPrimary,
             defaultToNull: true,
           );
