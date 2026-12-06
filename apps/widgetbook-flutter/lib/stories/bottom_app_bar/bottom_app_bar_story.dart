@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -16,17 +17,17 @@ class _BottomAppBarState extends StatelessWidget {
       bottomNavigationBar: BottomAppBar(
         child: Row(
           children: [
-            IconButton(icon: const Icon(Icons.menu), onPressed: () {}),
-            IconButton(icon: const Icon(Icons.search), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.navigation_24_regular), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.search_24_regular), onPressed: () {}),
             const Spacer(),
-            IconButton(icon: const Icon(Icons.favorite), onPressed: () {}),
-            IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.heart_24_regular), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.more_vertical_24_regular), onPressed: () {}),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
-        child: const Icon(Icons.add),
+        child: const Icon(FluentIcons.add_24_regular),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
     );
@@ -51,17 +52,17 @@ class _BottomAppBarCenterState extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            IconButton(icon: const Icon(Icons.home), onPressed: () {}),
-            IconButton(icon: const Icon(Icons.search), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.home_24_regular), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.search_24_regular), onPressed: () {}),
             const SizedBox(width: 48), // Space for FAB
-            IconButton(icon: const Icon(Icons.favorite), onPressed: () {}),
-            IconButton(icon: const Icon(Icons.person), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.heart_24_regular), onPressed: () {}),
+            IconButton(icon: const Icon(FluentIcons.person_24_regular), onPressed: () {}),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
-        child: const Icon(Icons.add),
+        child: const Icon(FluentIcons.add_24_regular),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );

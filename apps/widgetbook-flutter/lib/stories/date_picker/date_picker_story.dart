@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -13,6 +14,8 @@ WidgetbookComponent datePickerStory() {
               onPressed: () async {
                 final date = await showDatePicker(
                   context: context,
+                  switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
+                  switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
                   initialDate: DateTime.now(),
                   firstDate: DateTime(2020),
                   lastDate: DateTime(2030),

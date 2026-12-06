@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -16,10 +17,10 @@ WidgetbookComponent listTileStory() {
               width: 400,
               child: Card(
                 child: ListTile(
-                  leading: const Icon(Icons.person),
+                  leading: const Icon(FluentIcons.person_24_regular),
                   title: Text(title),
                   subtitle: Text(subtitle),
-                  trailing: const Icon(Icons.arrow_forward),
+                  trailing: const Icon(FluentIcons.arrow_right_24_regular),
                   onTap: () {},
                 ),
               ),
@@ -35,11 +36,11 @@ WidgetbookComponent listTileStory() {
               width: 400,
               child: Card(
                 child: ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.person)),
+                  leading: const CircleAvatar(child: Icon(FluentIcons.person_24_regular)),
                   title: const Text('Title'),
                   subtitle: const Text('Subtitle line 1\nSubtitle line 2'),
                   isThreeLine: true,
-                  trailing: const Icon(Icons.more_vert),
+                  trailing: const Icon(FluentIcons.more_vertical_24_regular),
                   onTap: () {},
                 ),
               ),
@@ -97,7 +98,7 @@ WidgetbookComponent listTileStory() {
                       leading: CircleAvatar(child: Text('${index + 1}')),
                       title: Text('Item ${index + 1}'),
                       subtitle: Text('Description ${index + 1}'),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: const Icon(FluentIcons.chevron_right_24_regular),
                       onTap: () {},
                     );
                   }),

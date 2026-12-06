@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -169,6 +170,14 @@ void main() {
       expect(box.width, width + 2 * (GiroDialogSpec.padding + GiroDialogSpec.borderWidth));
     });
   }
+
+  testWidgets('voltar, fechar e seta do submenu com os ícones Fluent', (tester) async {
+    await tester.pumpWidget(_app(_themes['claro']!, const Row(children: [BackButton(), CloseButton()])));
+
+    expect(find.byIcon(FluentIcons.arrow_left_24_regular), findsOneWidget);
+    expect(find.byIcon(FluentIcons.dismiss_24_regular), findsOneWidget);
+    expect(_themes['claro']!.menuTheme.submenuIcon!.resolve({}), isA<Icon>().having((i) => i.icon, 'icon', FluentIcons.chevron_right_16_regular));
+  });
 
   testWidgets('menu no desktop: largura mínima e altura do item do React, sem a densidade compacta',
       (tester) async {

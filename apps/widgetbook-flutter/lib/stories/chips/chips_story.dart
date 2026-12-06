@@ -88,7 +88,7 @@ WidgetbookComponent chipsStory() {
                   ? Icon(FluentIcons.tag_16_regular, size: GiroChipsSpec.iconSize, color: fg)
                   : null,
               deleteIcon: showRightIcon
-                  ? Icon(FluentIcons.dismiss_16_regular, size: GiroChipsSpec.iconSize, color: fg)
+                  ? Icon(FluentIcons.dismiss_circle_16_regular, size: GiroChipsSpec.iconSize, color: fg)
                   : null,
               onDeleted: showRightIcon ? () {} : null,
             ),
@@ -104,7 +104,7 @@ WidgetbookComponent chipsStory() {
           return Center(
             child: Chip(
               label: Text(label),
-              deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
+              deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),
               onDeleted: () {},
             ),
           );
@@ -117,7 +117,7 @@ WidgetbookComponent chipsStory() {
             child: InputChip(
               label: const Text('Input'),
               avatar: const Icon(FluentIcons.person_16_regular),
-              deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
+              deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),
               onDeleted: () {},
               onPressed: () {},
             ),
@@ -213,13 +213,13 @@ WidgetbookComponent chipsStory() {
                 ),
                 Chip(
                   label: const Text('Com delete'),
-                  deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
+                  deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),
                   onDeleted: () {},
                 ),
                 Chip(
                   avatar: const Icon(FluentIcons.tag_16_regular),
                   label: const Text('Avatar + delete'),
-                  deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
+                  deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),
                   onDeleted: () {},
                 ),
               ],

@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -10,6 +11,7 @@ WidgetbookComponent dropdownStory() {
         builder: (context) {
           return Center(
             child: DropdownButton<String>(
+              icon: const Icon(FluentIcons.chevron_down_16_regular),
               value: 'one',
               items: const [
                 DropdownMenuItem(value: 'one', child: Text('Option One')),
@@ -28,6 +30,7 @@ WidgetbookComponent dropdownStory() {
             child: SizedBox(
               width: 300,
               child: DropdownButtonFormField<String>(
+                icon: const Icon(FluentIcons.chevron_down_16_regular),
                 decoration: const InputDecoration(
                   labelText: 'Select Option',
                   border: OutlineInputBorder(),

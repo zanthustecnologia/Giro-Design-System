@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -13,6 +14,8 @@ WidgetbookComponent timePickerStory() {
               onPressed: () async {
                 final time = await showTimePicker(
                   context: context,
+                  switchToInputEntryModeIcon: const Icon(FluentIcons.keyboard_24_regular),
+                  switchToTimerEntryModeIcon: const Icon(FluentIcons.clock_24_regular),
                   initialTime: TimeOfDay.now(),
                 );
                 if (time != null && context.mounted) {
@@ -34,6 +37,8 @@ WidgetbookComponent timePickerStory() {
               onPressed: () async {
                 final time = await showTimePicker(
                   context: context,
+                  switchToInputEntryModeIcon: const Icon(FluentIcons.keyboard_24_regular),
+                  switchToTimerEntryModeIcon: const Icon(FluentIcons.clock_24_regular),
                   initialTime: TimeOfDay.now(),
                   builder: (context, child) {
                     return MediaQuery(

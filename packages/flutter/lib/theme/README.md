@@ -41,3 +41,30 @@ Nos componentes, a família vem de `giroFont(context)` (em `lib/src/giro_font.da
 No web e no desktop, o `ThemeData` do Material usa a densidade compacta, que tira 8 px da altura dos botões, chips, itens de lista e botões de ícone. O React não tem densidade, então o `applyGiroTheme` fixa a densidade padrão: o Giro tem o tamanho dos tokens em qualquer plataforma.
 
 Os estilos que também valem sem o `applyGiroTheme` fixam a densidade por conta própria: botões e menus usam a padrão (o botão tem `GiroButtonSpec.lgHeight` ou `smHeight`). Checkbox e radio usam a compacta, que dá a área de toque de `wrapperSize` (40 px), a mesma do React.
+
+## Ícones
+
+Os ícones do Giro são os Fluent (`FluentIcons`, do pacote `fluentui_system_icons`), como no React. Vários widgets do Material trazem um ícone do Material (Google) por padrão.
+
+O `applyGiroTheme` troca os que o tema alcança:
+
+| Widget | Ícone |
+| --- | --- |
+| `BackButton` e voltar do `AppBar` | `FluentIcons.arrow_left_24_regular` |
+| `CloseButton` | `FluentIcons.dismiss_24_regular` |
+| `DrawerButton` e `EndDrawerButton` | `FluentIcons.navigation_24_regular` |
+| `SegmentedButton`, segmento escolhido | `FluentIcons.checkmark_24_regular` |
+| `SubmenuButton`, seta do submenu | `FluentIcons.chevron_right_16_regular` |
+
+Nos outros, o ícone é parâmetro do widget e precisa ser passado no app:
+
+| Widget | Parâmetro | Ícone Fluent |
+| --- | --- | --- |
+| `Chip`, `InputChip` | `deleteIcon` | `dismiss_circle_16_regular` (o do Chips do React) |
+| `PopupMenuButton` | `icon` | `more_vertical_24_regular` |
+| `DropdownButton`, `DropdownButtonFormField` | `icon` | `chevron_down_16_regular` |
+| `DropdownMenu` | `trailingIcon` e `selectedTrailingIcon` | `chevron_down_16_regular` e `chevron_up_16_regular` |
+| `showDatePicker` | `switchToInputEntryModeIcon` e `switchToCalendarEntryModeIcon` | `edit_24_regular` e `calendar_24_regular` |
+| `showTimePicker` | `switchToInputEntryModeIcon` e `switchToTimerEntryModeIcon` | `keyboard_24_regular` e `clock_24_regular` |
+
+As setas de mês e a seta do ano dentro do seletor de data são fixas no Material: não há parâmetro nem tema para trocá-las. Os componentes do Giro (`GiroSelect`, `GiroTextField`) já usam os Fluent. No código do pacote, um teste (`test/no_loose_values_test.dart`) barra o uso de `Icons.` do Material.

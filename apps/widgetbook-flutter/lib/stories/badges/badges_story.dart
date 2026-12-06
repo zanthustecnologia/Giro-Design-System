@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -13,7 +14,7 @@ WidgetbookComponent badgesStory() {
           return Center(
             child: Badge(
               label: Text(label),
-              child: const Icon(Icons.notifications, size: 32),
+              child: const Icon(FluentIcons.alert_24_regular, size: 32),
             ),
           );
         },
@@ -23,7 +24,7 @@ WidgetbookComponent badgesStory() {
         builder: (context) {
           return const Center(
             child: Badge(
-              child: Icon(Icons.notifications, size: 32),
+              child: Icon(FluentIcons.alert_24_regular, size: 32),
             ),
           );
         },
@@ -35,7 +36,7 @@ WidgetbookComponent badgesStory() {
             child: Badge(
               label: const Text('99+'),
               child: IconButton(
-                icon: const Icon(Icons.mail),
+                icon: const Icon(FluentIcons.mail_24_regular),
                 onPressed: () {},
               ),
             ),

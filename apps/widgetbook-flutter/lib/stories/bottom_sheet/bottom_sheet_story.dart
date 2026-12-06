@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -20,17 +21,17 @@ WidgetbookComponent bottomSheetStory() {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           ListTile(
-                            leading: const Icon(Icons.share),
+                            leading: const Icon(FluentIcons.share_24_regular),
                             title: const Text('Share'),
                             onTap: () => Navigator.pop(context),
                           ),
                           ListTile(
-                            leading: const Icon(Icons.link),
+                            leading: const Icon(FluentIcons.link_24_regular),
                             title: const Text('Copy link'),
                             onTap: () => Navigator.pop(context),
                           ),
                           ListTile(
-                            leading: const Icon(Icons.edit),
+                            leading: const Icon(FluentIcons.edit_24_regular),
                             title: const Text('Edit'),
                             onTap: () => Navigator.pop(context),
                           ),

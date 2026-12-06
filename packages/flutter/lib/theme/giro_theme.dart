@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/buttons/button_theme.dart';
@@ -74,11 +75,23 @@ ThemeData applyGiroTheme(
     dialogTheme: giroDialogTheme(GiroDialogSpec(colors), font),
     datePickerTheme: giroDatePickerTheme(GiroCalendarSpec(colors), GiroDialogSpec(colors), font),
     timePickerTheme: giroTimePickerTheme(GiroCalendarSpec(colors), GiroDialogSpec(colors), font),
-    menuTheme: MenuThemeData(style: giroMenuStyle(GiroMenuSpec(colors))),
+    menuTheme: MenuThemeData(
+      style: giroMenuStyle(GiroMenuSpec(colors)),
+      submenuIcon: const WidgetStatePropertyAll(Icon(FluentIcons.chevron_right_16_regular)),
+    ),
     menuBarTheme: MenuBarThemeData(style: giroMenuStyle(GiroMenuSpec(colors))),
     menuButtonTheme: MenuButtonThemeData(style: giroMenuItemStyle(GiroMenuSpec(colors), font)),
     dropdownMenuTheme: DropdownMenuThemeData(menuStyle: giroMenuStyle(GiroMenuSpec(colors))),
     popupMenuTheme: giroPopupMenuTheme(GiroMenuSpec(colors), font),
+    // Os ícones do Giro são os Fluent. Estes são os únicos ícones padrão do Material que o
+    // tema troca; os outros são parâmetro do widget (lib/theme/README.md).
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const Icon(FluentIcons.arrow_left_24_regular),
+      closeButtonIconBuilder: (_) => const Icon(FluentIcons.dismiss_24_regular),
+      drawerButtonIconBuilder: (_) => const Icon(FluentIcons.navigation_24_regular),
+      endDrawerButtonIconBuilder: (_) => const Icon(FluentIcons.navigation_24_regular),
+    ),
+    segmentedButtonTheme: const SegmentedButtonThemeData(selectedIcon: Icon(FluentIcons.checkmark_24_regular)),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: colors.surfaceDefault,
       surfaceTintColor: Colors.transparent,

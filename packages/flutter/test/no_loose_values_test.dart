@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 // Cor e medida vêm dos tokens (lib/tokens, gerados). Este teste acusa valor solto no código
-// escrito à mão: cor literal, cor do Material e número. Comentários ficam de fora.
+// escrito à mão: cor literal, cor do Material, ícone do Material e número. Comentários ficam de fora.
 //
 // Números permitidos em qualquer lugar: 0 e 1 (nada, um, proporção inteira) e 2 (metade).
 // Outras exceções ficam aqui, cada uma com o motivo.
@@ -21,11 +21,13 @@ const _exceptions = {
 };
 
 final _color = RegExp(r'Color\(0x|Colors\.(?!transparent\b)\w+');
+// Os ícones do Giro são os Fluent (FluentIcons); os do Material (Icons) ficam de fora.
+final _materialIcon = RegExp(r'(?<!Fluent)\bIcons\.\w+');
 final _number = RegExp(r"(?<![\w.$'])\d+(\.\d+)?(?![\w'])");
 const _allowed = {'0', '0.0', '1', '1.0', '2'};
 
 void main() {
-  test('o código escrito à mão não tem cor nem medida solta', () {
+  test('o código escrito à mão não tem cor, medida nem ícone do Material solto', () {
     final found = <String>[];
     final files = Directory('lib')
         .listSync(recursive: true)
@@ -39,7 +41,7 @@ void main() {
       final lines = File(path).readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         final code = lines[i].split('//').first;
-        for (final m in _color.allMatches(code)) {
+        for (final m in [..._color.allMatches(code), ..._materialIcon.allMatches(code)]) {
           found.add('$path:${i + 1}: ${m[0]}');
         }
         for (final m in _number.allMatches(code)) {

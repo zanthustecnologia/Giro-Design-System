@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -22,18 +23,18 @@ class _NavigationBarStateState extends State<_NavigationBarState> {
         onDestinationSelected: (index) => setState(() => _selectedIndex = index),
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
+            icon: Icon(FluentIcons.home_24_regular),
+            selectedIcon: Icon(FluentIcons.home_24_filled),
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.search_outlined),
-            selectedIcon: Icon(Icons.search),
+            icon: Icon(FluentIcons.search_24_regular),
+            selectedIcon: Icon(FluentIcons.search_24_filled),
             label: 'Search',
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outlined),
-            selectedIcon: Icon(Icons.person),
+            icon: Icon(FluentIcons.person_24_regular),
+            selectedIcon: Icon(FluentIcons.person_24_filled),
             label: 'Profile',
           ),
         ],
@@ -63,15 +64,15 @@ class _BottomNavigationBarStateState extends State<_BottomNavigationBarState> {
         onTap: (index) => setState(() => _selectedIndex = index),
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
+            icon: Icon(FluentIcons.home_24_regular),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.search),
+            icon: Icon(FluentIcons.search_24_regular),
             label: 'Search',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
+            icon: Icon(FluentIcons.person_24_regular),
             label: 'Profile',
           ),
         ],

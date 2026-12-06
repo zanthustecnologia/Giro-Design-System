@@ -1,4 +1,6 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 WidgetbookComponent popupMenuStory() {
@@ -10,6 +12,7 @@ WidgetbookComponent popupMenuStory() {
         builder: (context) {
           return Center(
             child: PopupMenuButton<String>(
+              icon: const Icon(FluentIcons.more_vertical_24_regular),
               itemBuilder: (context) => [
                 const PopupMenuItem(value: 'edit', child: Text('Edit')),
                 const PopupMenuItem(value: 'delete', child: Text('Delete')),
@@ -25,12 +28,13 @@ WidgetbookComponent popupMenuStory() {
         builder: (context) {
           return Center(
             child: PopupMenuButton<String>(
+              icon: const Icon(FluentIcons.more_vertical_24_regular),
               itemBuilder: (context) => [
                 const PopupMenuItem(
                   value: 'edit',
                   child: Row(
                     children: [
-                      Icon(Icons.edit),
+                      Icon(FluentIcons.edit_16_regular, size: GiroTokens.sizeIconSm),
                       SizedBox(width: 8),
                       Text('Edit'),
                     ],
@@ -40,7 +44,7 @@ WidgetbookComponent popupMenuStory() {
                   value: 'delete',
                   child: Row(
                     children: [
-                      Icon(Icons.delete),
+                      Icon(FluentIcons.delete_16_regular, size: GiroTokens.sizeIconSm),
                       SizedBox(width: 8),
                       Text('Delete'),
                     ],
@@ -51,7 +55,7 @@ WidgetbookComponent popupMenuStory() {
                   value: 'share',
                   child: Row(
                     children: [
-                      Icon(Icons.share),
+                      Icon(FluentIcons.share_16_regular, size: GiroTokens.sizeIconSm),
                       SizedBox(width: 8),
                       Text('Share'),
                     ],

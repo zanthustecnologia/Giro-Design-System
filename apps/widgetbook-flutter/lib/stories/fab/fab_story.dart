@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -11,7 +12,7 @@ WidgetbookComponent fabStory() {
           return Center(
             child: FloatingActionButton(
               onPressed: () {},
-              child: const Icon(Icons.add),
+              child: const Icon(FluentIcons.add_24_regular),
             ),
           );
         },
@@ -22,7 +23,7 @@ WidgetbookComponent fabStory() {
           return Center(
             child: FloatingActionButton.small(
               onPressed: () {},
-              child: const Icon(Icons.add),
+              child: const Icon(FluentIcons.add_24_regular),
             ),
           );
         },
@@ -33,7 +34,7 @@ WidgetbookComponent fabStory() {
           return Center(
             child: FloatingActionButton.large(
               onPressed: () {},
-              child: const Icon(Icons.add),
+              child: const Icon(FluentIcons.add_24_regular),
             ),
           );
         },
@@ -46,7 +47,7 @@ WidgetbookComponent fabStory() {
           return Center(
             child: FloatingActionButton.extended(
               onPressed: () {},
-              icon: const Icon(Icons.add),
+              icon: const Icon(FluentIcons.add_24_regular),
               label: Text(text),
             ),
           );
@@ -61,12 +62,12 @@ WidgetbookComponent fabStory() {
               runSpacing: 16,
               alignment: WrapAlignment.center,
               children: [
-                FloatingActionButton.small(onPressed: () {}, child: const Icon(Icons.add)),
-                FloatingActionButton(onPressed: () {}, child: const Icon(Icons.add)),
-                FloatingActionButton.large(onPressed: () {}, child: const Icon(Icons.add)),
+                FloatingActionButton.small(onPressed: () {}, child: const Icon(FluentIcons.add_24_regular)),
+                FloatingActionButton(onPressed: () {}, child: const Icon(FluentIcons.add_24_regular)),
+                FloatingActionButton.large(onPressed: () {}, child: const Icon(FluentIcons.add_24_regular)),
                 FloatingActionButton.extended(
                   onPressed: () {},
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(FluentIcons.add_24_regular),
                   label: const Text('Extended'),
                 ),
               ],

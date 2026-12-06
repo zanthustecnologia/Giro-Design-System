@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -24,7 +25,7 @@ class _DrawerState extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 30,
-                    child: Icon(Icons.person, size: 30),
+                    child: Icon(FluentIcons.person_24_regular, size: 30),
                   ),
                   SizedBox(height: 8),
                   Text(
@@ -37,18 +38,18 @@ class _DrawerState extends StatelessWidget {
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.home),
+              leading: const Icon(FluentIcons.home_24_regular),
               title: const Text('Home'),
               onTap: () => Navigator.pop(context),
             ),
             ListTile(
-              leading: const Icon(Icons.settings),
+              leading: const Icon(FluentIcons.settings_24_regular),
               title: const Text('Settings'),
               onTap: () => Navigator.pop(context),
             ),
             const Divider(),
             ListTile(
-              leading: const Icon(Icons.logout),
+              leading: const Icon(FluentIcons.sign_out_24_regular),
               title: const Text('Logout'),
               onTap: () => Navigator.pop(context),
             ),
@@ -93,13 +94,13 @@ class _NavigationDrawerStateState extends State<_NavigationDrawerState> {
             ),
           ),
           const NavigationDrawerDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
+            icon: Icon(FluentIcons.home_24_regular),
+            selectedIcon: Icon(FluentIcons.home_24_filled),
             label: Text('Home'),
           ),
           const NavigationDrawerDestination(
-            icon: Icon(Icons.search_outlined),
-            selectedIcon: Icon(Icons.search),
+            icon: Icon(FluentIcons.search_24_regular),
+            selectedIcon: Icon(FluentIcons.search_24_filled),
             label: Text('Search'),
           ),
           const Divider(indent: 28, endIndent: 28),
@@ -111,13 +112,13 @@ class _NavigationDrawerStateState extends State<_NavigationDrawerState> {
             ),
           ),
           const NavigationDrawerDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
+            icon: Icon(FluentIcons.settings_24_regular),
+            selectedIcon: Icon(FluentIcons.settings_24_filled),
             label: Text('Settings'),
           ),
           const NavigationDrawerDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
+            icon: Icon(FluentIcons.person_24_regular),
+            selectedIcon: Icon(FluentIcons.person_24_filled),
             label: Text('Profile'),
           ),
         ],

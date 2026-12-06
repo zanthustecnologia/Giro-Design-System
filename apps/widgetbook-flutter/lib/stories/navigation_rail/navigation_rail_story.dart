@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -22,23 +23,23 @@ class _NavigationRailStateState extends State<_NavigationRailState> {
             labelType: NavigationRailLabelType.all,
             destinations: const [
               NavigationRailDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
+                icon: Icon(FluentIcons.home_24_regular),
+                selectedIcon: Icon(FluentIcons.home_24_filled),
                 label: Text('Home'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.search_outlined),
-                selectedIcon: Icon(Icons.search),
+                icon: Icon(FluentIcons.search_24_regular),
+                selectedIcon: Icon(FluentIcons.search_24_filled),
                 label: Text('Search'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.favorite_outline),
-                selectedIcon: Icon(Icons.favorite),
+                icon: Icon(FluentIcons.heart_24_regular),
+                selectedIcon: Icon(FluentIcons.heart_24_filled),
                 label: Text('Favorites'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.person_outline),
-                selectedIcon: Icon(Icons.person),
+                icon: Icon(FluentIcons.person_24_regular),
+                selectedIcon: Icon(FluentIcons.person_24_filled),
                 label: Text('Profile'),
               ),
             ],
@@ -77,22 +78,22 @@ class _NavigationRailExtendedStateState extends State<_NavigationRailExtendedSta
             extended: _extended,
             leading: FloatingActionButton(
               onPressed: () => setState(() => _extended = !_extended),
-              child: Icon(_extended ? Icons.chevron_left : Icons.menu),
+              child: Icon(_extended ? FluentIcons.chevron_left_24_regular : FluentIcons.navigation_24_regular),
             ),
             destinations: const [
               NavigationRailDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
+                icon: Icon(FluentIcons.home_24_regular),
+                selectedIcon: Icon(FluentIcons.home_24_filled),
                 label: Text('Home'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.search_outlined),
-                selectedIcon: Icon(Icons.search),
+                icon: Icon(FluentIcons.search_24_regular),
+                selectedIcon: Icon(FluentIcons.search_24_filled),
                 label: Text('Search'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.favorite_outline),
-                selectedIcon: Icon(Icons.favorite),
+                icon: Icon(FluentIcons.heart_24_regular),
+                selectedIcon: Icon(FluentIcons.heart_24_filled),
                 label: Text('Favorites'),
               ),
             ],

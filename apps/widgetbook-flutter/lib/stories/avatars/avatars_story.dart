@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -24,7 +25,7 @@ WidgetbookComponent avatarsStory() {
           return const Center(
             child: CircleAvatar(
               radius: 32,
-              child: Icon(Icons.person, size: 32),
+              child: Icon(FluentIcons.person_24_regular, size: 32),
             ),
           );
         },

@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -17,7 +18,7 @@ WidgetbookComponent tooltipsStory() {
             child: Tooltip(
               message: message,
               child: IconButton(
-                icon: const Icon(Icons.info),
+                icon: const Icon(FluentIcons.info_24_regular),
                 onPressed: () {},
               ),
             ),
@@ -39,7 +40,7 @@ WidgetbookComponent tooltipsStory() {
                 ],
               ),
               child: IconButton(
-                icon: const Icon(Icons.help),
+                icon: const Icon(FluentIcons.question_circle_24_regular),
                 onPressed: () {},
               ),
             ),

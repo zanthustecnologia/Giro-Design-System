@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -34,11 +35,11 @@ WidgetbookComponent dividersStory() {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(icon: const Icon(Icons.home), onPressed: () {}),
+                  IconButton(icon: const Icon(FluentIcons.home_24_regular), onPressed: () {}),
                   const VerticalDivider(),
-                  IconButton(icon: const Icon(Icons.search), onPressed: () {}),
+                  IconButton(icon: const Icon(FluentIcons.search_24_regular), onPressed: () {}),
                   const VerticalDivider(),
-                  IconButton(icon: const Icon(Icons.person), onPressed: () {}),
+                  IconButton(icon: const Icon(FluentIcons.person_24_regular), onPressed: () {}),
                 ],
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -31,9 +32,9 @@ class _TabsStateState extends State<_TabsState> with SingleTickerProviderStateMi
         bottom: TabBar(
           controller: _controller,
           tabs: const [
-            Tab(icon: Icon(Icons.home), text: 'Home'),
-            Tab(icon: Icon(Icons.search), text: 'Search'),
-            Tab(icon: Icon(Icons.person), text: 'Profile'),
+            Tab(icon: Icon(FluentIcons.home_24_regular), text: 'Home'),
+            Tab(icon: Icon(FluentIcons.search_24_regular), text: 'Search'),
+            Tab(icon: Icon(FluentIcons.person_24_regular), text: 'Profile'),
           ],
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -25,18 +26,18 @@ WidgetbookComponent menuStory() {
               },
               menuChildren: [
                 MenuItemButton(
-                  leadingIcon: const Icon(Icons.edit),
+                  leadingIcon: const Icon(FluentIcons.edit_16_regular),
                   child: const Text('Edit'),
                   onPressed: () {},
                 ),
                 MenuItemButton(
-                  leadingIcon: const Icon(Icons.copy),
+                  leadingIcon: const Icon(FluentIcons.copy_16_regular),
                   child: const Text('Copy'),
                   onPressed: () {},
                 ),
                 const Divider(),
                 MenuItemButton(
-                  leadingIcon: const Icon(Icons.delete),
+                  leadingIcon: const Icon(FluentIcons.delete_16_regular),
                   child: const Text('Delete'),
                   onPressed: () {},
                 ),
