@@ -13,9 +13,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "widgetbook": "material-3-components/data-display/avatars/with-initials"
   },
   "Badge": {
-    "status": "material",
+    "status": "theme",
     "widget": "Badge",
-    "widgetbook": "material-3-components/data-display/badges/with-label"
+    "widgetbook": "material-3-components/data-display/badges/with-label",
+    "readme": "lib/components/badge/README.md",
+    "example": "// Contador sobre o ícone\nBadge(\n  label: const Text('5'),\n  child: const Icon(FluentIcons.alert_24_regular),\n)\n\n// Ponto, sem número\nconst Badge(child: Icon(FluentIcons.mail_24_regular))\n\n// Na cor da marca, como o filterVariant do React\nBadge(\n  label: const Text('2'),\n  backgroundColor: GiroBadgeSpec.of(context).backgroundBrand,\n  textColor: GiroBadgeSpec.of(context).colorBrand,\n  child: const Icon(FluentIcons.filter_24_regular),\n)"
   },
   "Button": {
     "status": "giro",

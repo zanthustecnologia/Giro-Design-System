@@ -1,6 +1,7 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
+import '../components/badge/badge_theme.dart';
 import '../components/buttons/button_theme.dart';
 import '../components/card/card_theme.dart';
 import '../components/checkbox/checkbox_theme.dart';
@@ -108,6 +109,7 @@ ThemeData applyGiroTheme(
     cardTheme: giroCardTheme(GiroCardSpec(colors)),
     tooltipTheme: giroTooltipTheme(GiroTooltipSpec(colors), font),
     snackBarTheme: giroSnackBarTheme(GiroToastSpec(colors), font),
+    badgeTheme: giroBadgeTheme(GiroBadgeSpec(colors), font),
   );
 }
 

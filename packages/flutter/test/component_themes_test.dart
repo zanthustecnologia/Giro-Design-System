@@ -146,6 +146,16 @@ void main() {
         expect(find.text('Pedido salvo'), findsNothing);
       });
 
+      test('badge: cores e tamanhos do GiroBadgeSpec (o número e o ponto)', () {
+        final badge = theme.badgeTheme;
+
+        expect(badge.backgroundColor, GiroBadgeSpec(colors).backgroundDefault);
+        expect(badge.textColor, GiroBadgeSpec(colors).colorDefault);
+        expect(badge.largeSize, GiroBadgeSpec.size);
+        expect(badge.smallSize, GiroBadgeSpec.dotSize);
+        expect(badge.textStyle!.fontSize, GiroBadgeSpec.fontSize);
+      });
+
       test('densidade padrão em qualquer plataforma, como o React', () {
         expect(theme.visualDensity, VisualDensity.standard);
       });

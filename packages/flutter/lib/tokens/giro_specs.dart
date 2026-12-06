@@ -84,6 +84,12 @@ class GiroBadgeSpec {
   /// `--badge-padding-inline`
   static const double paddingInline = GiroTokens.spaceInset2xs;
 
+  /// `--badge-size`
+  static const double size = 20.0;
+
+  /// `--badge-dot-size`
+  static const double dotSize = 8.0;
+
   /// `--badge-status-gap`
   static const double statusGap = GiroTokens.spaceGapXs;
 }

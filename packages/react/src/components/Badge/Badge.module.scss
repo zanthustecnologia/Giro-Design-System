@@ -24,12 +24,12 @@
   right: 0;
   transform: translate(30%, -30%);
   transform-origin: 100% 0%;
-  width: 20px;
-  height: 20px;
+  width: var(--badge-size, 20px);
+  height: var(--badge-size, 20px);
 
   &__empty {
-    width: 8px;
-    height: 8px;
+    width: var(--badge-dot-size, 8px);
+    height: var(--badge-dot-size, 8px);
     padding: 0;
   }
 
@@ -43,12 +43,12 @@
 .badge__status {
   @extend %badge-base;
   margin-left: var(--badge-status-gap, var(--spacing-8));
-  height: 20px;
-  width: 20px;
+  height: var(--badge-size, 20px);
+  width: var(--badge-size, 20px);
 
   &__empty {
-    width: 8px;
-    height: 8px;
+    width: var(--badge-dot-size, 8px);
+    height: var(--badge-dot-size, 8px);
     padding: 0;
   }
 

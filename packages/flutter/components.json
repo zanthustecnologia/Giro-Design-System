@@ -6,9 +6,10 @@
       "widgetbook": "material-3-components/data-display/avatars/with-initials"
     },
     "Badge": {
-      "status": "material",
+      "status": "theme",
       "widget": "Badge",
-      "widgetbook": "material-3-components/data-display/badges/with-label"
+      "widgetbook": "material-3-components/data-display/badges/with-label",
+      "readme": "lib/components/badge/README.md"
     },
     "Button": {
       "status": "giro",

@@ -221,6 +221,8 @@
   "badge.fontSize": "GiroBadgeSpec.fontSize",
   "badge.fontWeight": "GiroBadgeSpec.fontWeight",
   "badge.paddingInline": "GiroBadgeSpec.paddingInline",
+  "badge.size": "GiroBadgeSpec.size",
+  "badge.dotSize": "GiroBadgeSpec.dotSize",
   "badge.status.gap": "GiroBadgeSpec.statusGap",
   "button.filled.background.default": "GiroButtonSpec.of(context).filledBackgroundDefault",
   "button.filled.background.hover": "GiroButtonSpec.of(context).filledBackgroundHover",

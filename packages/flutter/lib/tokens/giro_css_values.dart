@@ -231,6 +231,8 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--badge-font-size': GiroBadgeSpec.fontSize,
       '--badge-font-weight': GiroBadgeSpec.fontWeight,
       '--badge-padding-inline': GiroBadgeSpec.paddingInline,
+      '--badge-size': GiroBadgeSpec.size,
+      '--badge-dot-size': GiroBadgeSpec.dotSize,
       '--badge-status-gap': GiroBadgeSpec.statusGap,
       '--button-filled-background-default': GiroButtonSpec(colors).filledBackgroundDefault,
       '--button-filled-background-hover': GiroButtonSpec(colors).filledBackgroundHover,

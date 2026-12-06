@@ -15,6 +15,8 @@
     "fontSize":      { "value": "{font.size.label.sm}",    "type": "fontSize" },
     "fontWeight":    { "value": "{font.weight.label}",     "type": "fontWeight" },
     "paddingInline": { "value": "{space.inset.2xs}",       "type": "dimension" },
+    "size":          { "value": "{size.20}",               "type": "dimension" },
+    "dotSize":       { "value": "8px",                     "type": "dimension" },
     "status": {
       "gap": { "value": "{space.gap.xs}", "type": "dimension" }
     }

@@ -24,6 +24,8 @@
   --badge-font-size: var(--font-size-label-sm);
   --badge-font-weight: var(--font-weight-label);
   --badge-padding-inline: var(--space-inset-2xs);
+  --badge-size: var(--size-20);
+  --badge-dot-size: 8px;
   --badge-status-gap: var(--space-gap-xs);
   --button-filled-background-default: var(--color-interactive-primary-default);
   --button-filled-background-hover: var(--color-interactive-primary-hover);
