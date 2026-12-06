@@ -32,6 +32,7 @@ packages/flutter/
 │   └── types/
 ├── test/
 ├── fonts/                  # Figtree
+├── components.json         # situação de cada componente do Giro no Flutter
 ├── README.md               # página do pub.dev
 ├── CHANGELOG.md
 └── ROADMAP.md
@@ -83,6 +84,7 @@ flutter test
 | `component_themes_test.dart` | Medidas e cores dos widgets do Material com o tema, comparadas ao React |
 | `giro_field_test.dart` | Semântica (leitor de tela) e texto grande dos campos |
 | `giro_button_test.dart` | Nome acessível do `GiroButton` |
+| `components_status_test.dart` | A situação de cada componente no `components.json`: `giro` exportado, `theme` com tema no `applyGiroTheme`, `material` sem |
 | `figtree_test.dart` | A Figtree declarada com cada peso |
 
 ## Componente novo
@@ -91,7 +93,7 @@ flutter test
 2. Se o widget do Material resolve, só o tema: uma função de estilo em `lib/components/<nome>/` lendo o `Giro<Componente>Spec`, aplicada no `applyGiroTheme`. Senão, o componente `Giro<Nome>`, exportado em `flutter_giro.dart`.
 3. Teste em `test/`, comparando medidas e cores com o React.
 4. Exemplo no Widgetbook (`apps/widgetbook-flutter/lib/stories`).
-5. README do componente e a situação no Flutter em `apps/hub/src/data/components.ts`.
+5. README do componente e a situação no Flutter em `packages/flutter/components.json` (o Hub e o MCP leem dele; o `components_status_test.dart` confere).
 
 ## Versão
 

@@ -160,6 +160,7 @@ Cada componente entra com exemplo no Widgetbook, teste e situação atualizada n
 Médio. Cada parte entra assim que o passo de que depende sair.
 
 - **Situação de cada componente no Flutter, numa fonte só:** sai da lista à mão do Hub (`apps/hub/src/data/components.ts`) para um arquivo no pacote, ao lado do código. Um teste confere o arquivo: componente `giro` precisa ser exportado; componente `theme` precisa de tema no `applyGiroTheme`. O Hub e o MCP leem dele.
+  - Feito no pacote e no Hub: `packages/flutter/components.json` e `test/components_status_test.dart`, que também barra `material` com tema do Giro. O teste achou o Menu e o DatePicker marcados `material` com tema já pronto: viraram `theme`. O Hub quebra o build se o catálogo e o arquivo tiverem nomes diferentes. Falta o MCP ler o arquivo (item abaixo).
 - **MCP:** uma pasta `data/flutter`, como a `data/react`. Metadados e exemplos dizem a situação no Flutter e trazem o código em Dart. A revisão de código aceita Dart: acusa cor ou medida solta e widget do Material quando existe o do Giro.
   - Feito: o `list-giro-tokens` e o `resolve-giro-token` devolvem também o nome no Dart, lido do `build/dart/names.json` que o gerador do Dart escreve.
 - **Console de IA do Hub:** revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
