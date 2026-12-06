@@ -38,3 +38,7 @@ ScaffoldMessenger.of(context).showSnackBar(
 **Animação.** A entrada e a saída são as do SnackBar do Material.
 
 **Fechar sem tempo.** Com `automaticClose: false`, o aviso fica um dia aberto, o que na prática é até a pessoa fechar.
+
+**Tempo.** O `duration` do React é em milissegundos; o do Flutter é um `Duration`.
+
+**Sem par.** O `disabled` e o `iconClosed` (o ícone do botão de fechar) do React ainda não existem aqui.

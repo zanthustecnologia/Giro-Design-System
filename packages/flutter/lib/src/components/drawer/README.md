@@ -42,4 +42,6 @@ Scaffold.of(context).openEndDrawer();
 
 **Lado.** Como `endDrawer`, abre pela direita, como o React. Como `drawer`, abre pela esquerda.
 
+**Véu e Esc.** O `closeOnOverlayClick`, o `closeOnEscape`, o `onOverlayClick` e o `onOpen` do React não têm par: o Scaffold sempre fecha o drawer no toque no véu e no Esc. Para saber quando abre e fecha, use o `onEndDrawerChanged` do Scaffold.
+
 **Desabilitado.** O `disabled` do React não tem par: para bloquear o conteúdo, use um `IgnorePointer`.

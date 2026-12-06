@@ -8,25 +8,28 @@ Os valores vêm do `GiroRadioSpec` (gerado de `packages/tokens/src/components`, 
 
 ## Uso
 
-O grupo fica com quem usa: cada `Radio` recebe o valor escolhido em `groupValue`. O `value` e o `groupValue` são do mesmo tipo (`int`, `String`, um enum).
+O grupo fica com quem usa: o `RadioGroup` guarda o valor escolhido e avisa a troca; cada `Radio` dentro dele tem o seu `value`, do mesmo tipo (`int`, `String`, um enum).
 
 ```dart
 int? _escolhido = 0;
 
-Column(
-  children: [
-    for (final opcao in [0, 1, 2])
-      Radio<int>(
-        value: opcao,
-        groupValue: _escolhido,
-        onChanged: (v) => setState(() => _escolhido = v),
-      ),
-  ],
+RadioGroup<int>(
+  groupValue: _escolhido,
+  onChanged: (v) => setState(() => _escolhido = v),
+  child: const Column(
+    children: [
+      Radio<int>(value: 0),
+      Radio<int>(value: 1),
+      Radio<int>(value: 2),
+    ],
+  ),
 )
 
 // Desabilitado
-const Radio<int>(value: 0, groupValue: 0, onChanged: null)
+const Radio<int>(value: 0, enabled: false)
 ```
+
+O `RadioGroup` chegou no Flutter 3.35. Antes dele, cada `Radio` recebe `groupValue` e `onChanged`.
 
 Para ter rótulo e área de toque juntos, use o `RadioListTile`, que também recebe o tema.
 
@@ -44,6 +47,10 @@ Para ter rótulo e área de toque juntos, use o `RadioListTile`, que também rec
 
 O `Radio` não tem rótulo. Ao compor com um `Text`, use `GiroRadioSpec.labelFontSize`, `labelFontWeight` e `GiroRadioSpec.of(context).labelColorDefault` (ou `labelColorDisabled`), separados por `GiroRadioSpec.labelGap`.
 
-## Diferença do React
+## Diferenças do React
 
 O círculo tem 18 px (no React, 20), medida fixa do Material. Decidido: fica o `Radio` do Material, sem desenho próprio.
+
+**Grupo.** O React monta o grupo com `items`, `defaultValue`, `name` e `orientation`. No Flutter não há widget de grupo do Giro: o `RadioGroup` guarda a escolha e o app monta os `Radio` numa `Column` ou numa `Row`.
+
+**Escala.** O `scale` do React não existe aqui: o tamanho segue o `textScaler` do sistema.

@@ -31,8 +31,10 @@ O `IconButton` também recebe o texto direto, em `tooltip: 'Excluir pedido'`, co
 
 ## Diferenças do React
 
-**Posição.** Como no React, o tooltip sai embaixo do elemento (`preferBelow`). O React alinha pelo início (`align="start"`) e afasta 10 px; o Flutter centraliza e mede a distância do centro do elemento (`verticalOffset`).
+**Posição.** Como no React, o tooltip sai embaixo do elemento (`preferBelow`); com `preferBelow: false`, em cima. Os lados (`side="left"` e `side="right"`) não têm par. O React alinha pelo início (`align="start"`, com `alignOffset`) e afasta 10 px (`sideOffset`); o Flutter centraliza, sem `align` nem `alignOffset`, e mede a distância do centro do elemento (`verticalOffset`).
 
 **Espera.** O React abre depois da espera padrão do Radix (700 ms); o Flutter abre logo no hover e, no toque, com o toque longo.
 
-**Largura.** O `maxWidth` do React não tem par no tema: no Flutter, o texto quebra na largura da tela.
+**Largura.** O `maxWidth` do React vira `constraints: BoxConstraints(maxWidth: ...)` no widget. O tema não define largura: sem `constraints`, o texto quebra na largura da tela.
+
+**Desabilitado.** O `disabled` do React não tem par: sem tooltip, não envolva o elemento no `Tooltip`.

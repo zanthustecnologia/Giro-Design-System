@@ -44,6 +44,10 @@ Para ter rótulo e área de toque juntos, use o `CheckboxListTile`, que também 
 
 O `Checkbox` não tem rótulo. Ao compor com um `Text`, use `GiroCheckboxSpec.labelFontSize`, `labelFontWeight` e `GiroCheckboxSpec.of(context).labelColorDefault` (ou `labelColorDisabled`), separados por `GiroCheckboxSpec.gap`.
 
-## Diferença do React
+## Diferenças do React
 
-A caixa tem 18 px (no React, 22), medida fixa do Material. Decidido: fica o `Checkbox` do Material, sem desenho próprio. A área de toque tem os 40 px do React (`wrapperSize`).
+**Tamanho.** A caixa tem 18 px (no React, 22), medida fixa do Material. Decidido: fica o `Checkbox` do Material, sem desenho próprio. A área de toque tem os 40 px do React (`wrapperSize`).
+
+**Estado.** O `checked` e o `defaultChecked` do React viram o `value`; o `indeterminate` é `value: null` com `tristate: true`. O `label` vira o `title` do `CheckboxListTile`.
+
+**Sem par no Flutter.** A `scale` (1, 1,5 ou 2) não existe no Flutter.

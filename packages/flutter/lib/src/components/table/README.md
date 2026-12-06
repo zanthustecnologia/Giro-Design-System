@@ -44,3 +44,7 @@ Tabela larga: envolva em `SingleChildScrollView(scrollDirection: Axis.horizontal
 **Ordenação.** O DataTable mostra a seta do Material na coluna ordenada (`onSort` e `sortColumnIndex`), e a cor do cabeçalho não muda no hover. O React usa os ícones Fluent e `sortColorHover`.
 
 **Partes do TableV2.** Cabeçalho com título e filtros, paginação, ações em massa e estado vazio não estão no DataTable. Monte com os widgets do Giro (`GiroSearch`, `GiroSelect`, `GiroButton`) e os valores do `GiroTableSpec` (`header*`, `pagination*`, `bulk*`, `empty*`). O `PaginatedDataTable` do Material também recebe este tema.
+
+**Seleção.** A `rowSelection` do React é o `onSelectChanged` de cada `DataRow`; uma linha sem ele não pode ser escolhida (o `rowSelection.disabled`). O `enableSorting` é o `onSort` da coluna com o `sortColumnIndex`.
+
+**Sem par no Flutter.** O carregando (`loading`) e o `disableSelectAll`: o DataTable sempre mostra o checkbox de todas no cabeçalho.

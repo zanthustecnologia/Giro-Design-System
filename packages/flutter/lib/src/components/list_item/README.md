@@ -38,3 +38,7 @@ Para o espaço entre itens do React (`spacing`), separe os itens com `SizedBox(h
 **Hover.** O React pinta o fundo com `backgroundHover` no hover. O tema do ListTile não tem cor de hover: o Flutter mostra o realce translúcido do Material. Para o mesmo fundo, passe `hoverColor: GiroListItemSpec.of(context).backgroundHover` ao `ListTile`.
 
 **Sub-lista.** O React abre filhos com o chevron. No Flutter, use o `ExpansionTile`, que também recebe o tema, com o recuo `childrenIndent` nos filhos.
+
+**Variantes.** A `variant` do React vira o widget: `text` é o `ListTile`, `icon` é o `ListTile` com `leading` e `checkbox` é o `CheckboxListTile` (com `controlAffinity: ListTileControlAffinity.leading`). `text` e `subText` são `title` e `subtitle`; `checked` é o `value` do `CheckboxListTile`; `disabled` é `enabled: false`. A largura (`customWidth`) fica com o pai, num `SizedBox`.
+
+**Sem par no Flutter.** `scale`.

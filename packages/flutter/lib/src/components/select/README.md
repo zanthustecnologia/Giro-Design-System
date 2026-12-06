@@ -111,6 +111,14 @@ GiroSelect<String>(
 )
 ```
 
+## Diferenças do React
+
+**Nomes.** `placeholder` é `hintText`; `error` e `errorMessage` são um só `errorText`; `value` é `selections`; `disabled` é `enabled: false`. O `maxWidth` do React vira `width`, uma largura fixa.
+
+**Vários.** O React tem `multiple`; no Flutter, a variante `checkbox` é a escolha de vários.
+
+**Sem par no Flutter.** A busca na lista (`search`), o `scale`, a dica no rótulo (`tooltipText`, `tooltipSide`, `tooltipAlign`), a lista que carrega aos poucos (`enableInfiniteScroll`, `onScrollEnd`, `hasMore`, `isLoadingMore`) e a busca no servidor (`enableApiSearch`, `onApiSearch`, `isSearching`).
+
 ## Decisões
 
 **Folha de baixo, e não `DropdownButton`.** O `DropdownButton` cobre o campo, é difícil de estilizar e se comporta mal em tela pequena. A folha de baixo é o padrão em celular e deixa o layout e a animação com o Giro.

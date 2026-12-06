@@ -44,4 +44,6 @@ Altura mínima `minHeight`, entrelinha `lineHeight`, recuo `paddingBlock` e `pad
 
 **Obrigatório.** O React mostra "Campo obrigatório." ao sair do campo vazio. No Flutter, a validação fica com o app, que passa o `errorText`, como no `GiroTextField`.
 
-**Teclado virtual e dica no rótulo.** O `virtualKeyboard` e o `tooltipText` do React ainda não existem aqui.
+**Teclado virtual e dica no rótulo.** O `virtualKeyboard` e a dica no rótulo (`tooltipText`, `tooltipSide`, `tooltipAlign`) do React ainda não existem aqui.
+
+**Nomes.** `placeholder` é `hintText`; `error` e `errorMessage` são um só `errorText`; `charCount` é `showCounter`; `disabled` é `enabled: false`.

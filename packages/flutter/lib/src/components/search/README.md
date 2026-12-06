@@ -40,3 +40,5 @@ GiroSearch(
 **Desabilitado.** Além das cores de desabilitado do Giro, o SearchBar do Material deixa o campo mais claro (opacidade de 38%).
 
 **Teclado virtual.** O `virtualKeyboard` do React não tem par: no Flutter, o teclado é o do sistema.
+
+**Escala.** O `scale` do React não existe aqui: o tamanho segue o `textScaler` do sistema.

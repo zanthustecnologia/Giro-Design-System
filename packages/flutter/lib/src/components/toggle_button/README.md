@@ -54,3 +54,7 @@ Altura `lgHeight`, recuo `paddingInline`, canto `radius`, borda `offBorderDefaul
 **Botão sozinho.** O Toggle do React fora de grupo não tem par direto: use um SegmentedButton de um segmento com `emptySelectionAllowed: true`.
 
 **Foco.** O React mostra um contorno de 4 px no foco pelo teclado; o Flutter mostra o realce de foco do Material.
+
+**Nomes.** O `mode` do React é o número de segmentos (`simple` é um só); `selectionType="multiple"` é `multiSelectionEnabled: true`; `requireSelection` é o inverso de `emptySelectionAllowed`; `value` e `pressed` são `selected`; `label` e `icon` ficam em cada `ButtonSegment` (sem `label`, só o ícone, como o `iconOnly`); `disabled` é `enabled: false` em cada `ButtonSegment`.
+
+**Sem par no Flutter.** O `expandOnSelect` (só o ícone nos desligados), o `scale` e a dica (`tooltipText`, `tooltipSide`, `tooltipAlign`).

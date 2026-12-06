@@ -40,3 +40,5 @@ Para ter rótulo e área de toque juntos, use o `SwitchListTile`, que também re
 **Foco.** O Flutter não tem o `outline` do CSS no switch: o foco aparece como o halo do Material em volta do polegar, na cor do anel de foco do Giro.
 
 **Tamanho.** O switch tem 52 × 32 (no React, 54 × 34), medida fixa do Material.
+
+**Sem par no Flutter.** A `scale` (1, 1,5 ou 2) não existe no Flutter. O `name` e o `value` são do formulário HTML; no Flutter, o valor fica no estado do app.

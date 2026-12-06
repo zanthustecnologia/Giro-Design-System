@@ -47,3 +47,5 @@ MenuAnchor(
 **PopupMenuButton.** O tema do popup só define a caixa e o texto. A altura do item (48 px), a largura mínima (112 px) e o tamanho dos ícones postos no `child` ficam no widget. Prefira o `MenuAnchor` quando o menu tiver de seguir o React por inteiro.
 
 **DropdownButton.** O `DropdownButton` antigo não lê o tema de menu. Use o `DropdownMenu` (Material 3) ou o `GiroSelect`.
+
+**Props do React.** O `items` vira os `menuChildren` (`MenuItemButton`, `SubmenuButton`); o `type: 'icon'`, itens só com ícone; o `selectedItems`, o `CheckboxMenuButton` ou o `RadioMenuButton`; o `maxHeight`, o `style: MenuStyle(maximumSize: ...)`; o `disabled`, o gatilho desabilitado. Ainda não têm par: `search`, `align`, `scale`, a rolagem infinita (`enableInfiniteScroll`, `onScrollEnd` e `isLoadingMore`) e a busca na API (`enableApiSearch` e `onApiSearch`).

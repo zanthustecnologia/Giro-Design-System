@@ -89,4 +89,8 @@ Na lista, a escolha só vale no "Aplicar"; fechar sem aplicar descarta. "Limpar"
 
 **Largura do painel.** O `drawerWidth` do React não existe: o bottom sheet ocupa a largura da janela.
 
+**Posição.** O `side` e o `align` do React não existem: o bottom sheet sempre sobe da base.
+
+**Idioma.** O `locale` do React não existe: o calendário segue o `Localizations` do app.
+
 **Subtexto.** O `subText` do item não é mostrado no React; o `GiroFilterItem` não o tem.

@@ -45,3 +45,13 @@ deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),
 ```
 
 É o mesmo ícone do Chips do React. A lista dos widgets com ícone que o tema não troca está em [`lib/src/theme/README.md`](../../theme/README.md#ícones).
+
+## Diferenças do React
+
+**Variante e cores.** O `variant` e o `backgroundColor` do React viram o `backgroundColor` do chip (veja Variantes); o `textColor` vira a cor do `labelStyle` e dos ícones.
+
+**Ícones.** O `leftIcon` é o `avatar`. O `rightIcon` do React aceita qualquer ícone; no Flutter, o ícone da direita é o de remover (`deleteIcon` com `onDeleted`).
+
+**Desabilitado.** O `disabled` do React existe no `InputChip` (`isEnabled: false`) e nos chips de escolha (`onSelected: null`); o `Chip` simples não tem estado desabilitado.
+
+**Sem par no Flutter.** A `scale` (1, 1,5 ou 2) não existe no Flutter.

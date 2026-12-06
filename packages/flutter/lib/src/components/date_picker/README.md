@@ -57,3 +57,11 @@ showDatePicker(
 ```
 
 As setas de mês e a seta do ano são fixas no Material: ficam com os ícones dele.
+
+## Diferenças do React
+
+**Campo e calendário.** O DatePicker do React é um campo com o calendário embaixo. No Flutter, o calendário abre num diálogo, pelo `showDatePicker`, que devolve a data escolhida (o `onChange` do React).
+
+**Props com par.** O `label` vira o `helpText` (o título do diálogo); o `value` e o `defaultValue`, o `initialDate`; o `minDate` e o `maxDate`, o `firstDate` e o `lastDate`; o `showCalendar: false`, o `initialEntryMode: DatePickerEntryMode.inputOnly`. O `locale` é o idioma do app (`localizationsDelegates` com o `flutter_localizations`) ou o `locale` do `showDatePicker`.
+
+**Sem par.** O campo do React e as props dele (`helperText`, `error`, `required`, `disabled` e `scale`) e a posição do calendário (`calendarSide` e `calendarAlign`): o diálogo abre no centro. Para um campo, monte o `GiroTextField` com um botão que abre o `showDatePicker`.

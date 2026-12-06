@@ -43,3 +43,7 @@ Sem `child`, o Badge fica sozinho, como o modo inline do React. Para o leitor de
 **Contorno.** O React desenha um anel (`border`, `borderWidth`) em volta do badge, na cor da superfície, para separá-lo do ícone. O Badge do Material não tem borda.
 
 **Posição.** O React desloca o badge 30% para fora do canto de cima; o Flutter usa a posição do Material, também no canto de cima, do lado do fim.
+
+**Valor.** O `badgeValue` do React vira o `label`; sem `label`, o Badge é o ponto. O React mostra `99+` acima de 99 sozinho; no Flutter, use `Badge.count`, que corta no `maxCount`, ou passe o texto pronto.
+
+**Sem par no Flutter.** O `disabled` não tem par; no React, ele também não muda o visual do Badge.

@@ -83,6 +83,12 @@ O componente usa `suffixIcon` (fora do `contentPadding`) para o botão X e ícon
 ### Controller interno
 Se `controller` não for fornecido, o componente cria e gerencia um `TextEditingController` interno. Ao trocar o controller externamente via `didUpdateWidget`, o controller interno é descartado corretamente.
 
+## Diferenças do React
+
+**Nomes.** `placeholder` é `hintText`; `error` e `errorMessage` são um só `errorText`; `icon` é `suffixIcon` (à direita, como no React); `value` fica com o `controller`; `disabled` é `enabled: false`. O `type` vira `keyboardType` (`email`, `number`, `tel`, `url`), e `type="password"` é `obscureText: true`.
+
+**Sem par no Flutter.** O `scale`, o teclado virtual (`virtualKeyboard`, `attachedToVirtualKeyboard`), o `disableAutoComplete` e a dica no rótulo (`tooltipText`, `tooltipSide`, `tooltipAlign`).
+
 ## Limitações Conhecidas
 
 - **`obscureText: true`** não exibe botão de olho para revelar a senha. Aguarda implementação de `GiroPasswordField`.
@@ -94,10 +100,5 @@ Stories em `apps/widgetbook-flutter/lib/stories/text_field/text_field_story.dart
 
 | Story | Descrição |
 |-------|-----------|
-| GiroTextField Playground | Todos os knobs configuráveis |
-| Default | Estado padrão com helper text |
-| Obrigatório | Com asterisco de campo obrigatório |
-| Com Erro | Borda vermelha + mensagem de erro |
-| Desabilitado | Estado `enabled: false` |
-| Com Ícone de Sufixo | `suffixIcon` com `FluentIcons.mail_16_regular` |
-| Todas as variantes | Todas as variantes empilhadas |
+| Playground | Um knob para cada prop do React que existe no Flutter |
+| Variações | Padrão, obrigatório, com erro, desabilitado e com ícone, empilhados |
