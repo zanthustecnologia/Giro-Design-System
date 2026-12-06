@@ -17,7 +17,7 @@
       "type": "number"
     },
     "scrim": {
-      "value": "{opacity.48}",
+      "value": "{opacity.30}",
       "type": "number"
     }
   }

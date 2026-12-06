@@ -62,7 +62,7 @@ abstract final class GiroTokens {
   static const double opacityDisabled = 0.32;
 
   /// `--opacity-scrim`
-  static const double opacityScrim = 0.48;
+  static const double opacityScrim = 0.3;
 
   /// `--radius-xs`
   static const double radiusXs = 4.0;
@@ -89,7 +89,7 @@ abstract final class GiroTokens {
   static const List<BoxShadow> shadowRaised = [BoxShadow(color: Color(0x14000000), offset: Offset(0.0, 1.0), blurRadius: 2.0, spreadRadius: 0.0)];
 
   /// `--shadow-overlay`
-  static const List<BoxShadow> shadowOverlay = [BoxShadow(color: Color(0x1F000000), offset: Offset(0.0, 4.0), blurRadius: 12.0, spreadRadius: 0.0)];
+  static const List<BoxShadow> shadowOverlay = [BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 16.0, spreadRadius: 0.0)];
 
   /// `--shadow-dialog`
   static const List<BoxShadow> shadowDialog = [BoxShadow(color: Color(0x24000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];

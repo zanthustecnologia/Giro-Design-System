@@ -39,6 +39,8 @@ O pacote segue 4 camadas. Um lugar para valores (a camada 1), os outros para reg
 
 **Material primeiro.** Componente próprio só quando a API nativa não expressa a regra (largura e ações do Dialog, variantes do Select, altura e erro do TextField). Sem componente próprio quando o nativo já basta (Checkbox, Radio, Switch) ou quando um componente único confundiria a API (os cinco Chips). A API e o comportamento nativos ficam preservados. O pacote não reexporta o Material: o app importa o `material.dart` por conta própria.
 
+**O React é a referência.** O Figma está igual ao React: num componente que existe nos dois, o visual e as regras do Flutter seguem o React. Divergência entre o React e um token se resolve levando o token ao valor do React (e o React passa a ler o token), não mudando o React.
+
 **Paridade com o React nas regras, não na forma.** O Flutter segue a convenção dele (`RadioGroup`, `enabled`), com as mesmas regras e os mesmos papéis de cor.
 
 ## Avaliação (dezembro de 2026)
@@ -114,6 +116,7 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
   - o `ElevatedButton` (sem variante no Giro) agora usa o estilo do secundário; a terciária, que o Material usa no AM/PM do seletor de hora, é a marca (saía na secundária, verde);
   - seletores de data e hora com tema próprio, do `GiroCalendarSpec` e do `GiroDialogSpec` (`lib/components/date_picker/`);
   - no Widgetbook, o SnackBar saía no rodapé da ferramenta, com o tema dela: o caso de uso tem o próprio `ScaffoldMessenger`.
+- **Véu dos diálogos:** `opacity.scrim` passou a 0,3 (`opacity.30`, novo na escala), o valor do React. O Dialog, o Modal e o Drawer do React leem o token (antes, 0,3 fixo no SCSS), sem mudança visual; o véu do Flutter passou de 0,48 a 0,3.
 - **Ainda com o visual do Material** (próximo passo, a partir do `GiroMenuSpec`): `MenuAnchor`, `PopupMenuButton` e `DropdownButton`, que funcionam e seguem as cores do tema, mas sem a borda e o raio do menu do Giro.
 
 ### 5. Uma peça para todos os campos
@@ -170,6 +173,5 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 
 ## Decisões pendentes
 
-1. Véu do diálogo: o Flutter usa o token `opacity.scrim` (0,48); o React usa 0,3, fixo no SCSS. Alinhar o React ao token (muda o visual dele) ou criar um token com 0,3.
-2. Passo 7: ordem dos componentes, pelo uso nos produtos.
-3. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).
+1. Passo 7: ordem dos componentes, pelo uso nos produtos.
+2. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).

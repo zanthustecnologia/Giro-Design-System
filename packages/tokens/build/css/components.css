@@ -298,9 +298,11 @@
   --menu-border: var(--color-border-default);
   --menu-gap: var(--space-gap-md);
   --menu-padding: var(--space-inset-md);
+  --menu-min-width: 200px;
   --menu-font-family: var(--font-family-body);
   --menu-scrollbar-thumb: var(--color-border-strong);
   --menu-scrollbar-radius: var(--radius-full);
+  --menu-item-height: var(--size-component-lg);
   --menu-item-color: var(--color-text-primary);
   --menu-item-color-disabled: var(--color-text-disabled);
   --menu-item-icon-color: var(--color-icon-primary);

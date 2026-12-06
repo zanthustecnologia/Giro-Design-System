@@ -8,7 +8,7 @@ $select-field-min-height: 92px;
 $select-content-min-width: 200px;
 $select-content-max-height: 300px;
 $select-viewport-max-height: 200px;
-$select-shadow: 0 2px 16px 0 rgba(0, 0, 0, 0.20);
+$select-shadow: var(--shadow-overlay, 0 2px 16px 0 rgba(0, 0, 0, 0.20));
 $select-icon-size: 16px;
 
 .fieldContainer {

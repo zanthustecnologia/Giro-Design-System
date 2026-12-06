@@ -12,7 +12,7 @@ Tokens que mapeiam a escala de opacidade do core em papéis de uso na interface.
 | `opacity.pressed` | `opacity.12` | 12% | Camada de pressed sobre um elemento |
 | `opacity.overlay` | `opacity.24` | 24% | Camada leve sobre conteúdo |
 | `opacity.disabled` | `opacity.32` | 32% | Opacidade de elementos desativados |
-| `opacity.scrim` | `opacity.48` | 48% | Scrim sobre conteúdo de fundo |
+| `opacity.scrim` | `opacity.30` | 30% | Scrim sobre conteúdo de fundo (o véu do Dialog, do Modal e do Drawer) |
 
 ---
 

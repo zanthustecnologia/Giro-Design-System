@@ -85,7 +85,7 @@
   --opacity-pressed: var(--opacity-12);
   --opacity-overlay: var(--opacity-24);
   --opacity-disabled: var(--opacity-32);
-  --opacity-scrim: var(--opacity-48);
+  --opacity-scrim: var(--opacity-30);
   --radius-xs: var(--radius-4);
   --radius-sm: var(--radius-8);
   --radius-md: var(--radius-12);

@@ -1041,8 +1041,14 @@ class GiroMenuSpec {
   /// `--menu-padding`
   static const double padding = GiroTokens.spaceInsetMd;
 
+  /// `--menu-min-width`
+  static const double minWidth = 200.0;
+
   /// `--menu-scrollbar-radius`
   static const double scrollbarRadius = GiroTokens.radiusFull;
+
+  /// `--menu-item-height`
+  static const double itemHeight = GiroTokens.sizeComponentLg;
 
   /// `--menu-item-font-size`
   static const double itemFontSize = GiroTokens.fontSizeBodyMd;
