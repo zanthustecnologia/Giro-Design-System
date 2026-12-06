@@ -4,7 +4,7 @@
  * Os valores vêm do pacote no build; as amostras mostram os dois temas lado a lado,
  * independente do tema em que o Hub está.
  */
-import { chain, cssVar, describe, group, referenceOf, resolvedValue, type Layer, type Theme, type Token } from '../../lib/tokens';
+import { chain, cssVar, dartName, describe, group, referenceOf, resolvedValue, type Layer, type Theme, type Token } from '../../lib/tokens';
 import CopyButton from './CopyButton.astro';
 import '../../styles/token-table.css';
 
@@ -66,6 +66,7 @@ function paletteName(path: string, theme: Theme) {
         const reference = referenceOf(token.raw);
         const usage = usageKind === 'reference' ? reference && `usa ${reference}` : describe(token.path);
         const label = relativeTo ? token.path.slice(relativeTo.length + 1) : token.path;
+        const dart = dartName(token.path);
         return (
           <tr>
             <th scope="row" class="ttable__token">
@@ -73,6 +74,7 @@ function paletteName(path: string, theme: Theme) {
                 <code class="tname__path" title={cssVar(token.path)}>{label}</code>
                 <CopyButton path={token.path} />
               </span>
+              {dart && <span class="tname__dart">Flutter <code>{dart}</code></span>}
               {usage && <span class="tname__usage">{usage}</span>}
             </th>
             {themes.map((theme) => {

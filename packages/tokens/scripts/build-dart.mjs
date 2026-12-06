@@ -394,6 +394,20 @@ const giroBrand = [
   '',
 ].join('\n');
 
+// ─── Nomes no Dart, para quem documenta (Hub, MCP) ───────────────────────────
+// Caminho do token → como ler no Flutter. Os tokens de família tipográfica ficam de fora: no
+// Flutter eles vêm do tema (textTheme). Os core que não são cor não existem no Dart.
+
+const dartNames = Object.fromEntries([
+  ...coreColors.map((t) => [t.path.join('.'), `GiroPalette().${colorName(t)}`]),
+  ...semanticColors.map((t) => [t.path.join('.'), `GiroColorScheme.of(context).${colorName(t)}`]),
+  ...semanticOther.map((t) => [t.path.join('.'), `GiroTokens.${tokenName(t)}`]),
+  ...[...components.values()].map((t) => [
+    t.path.join('.'),
+    isColor(t) ? `${specClass(componentOf(t))}.of(context).${specName(t)}` : `${specClass(componentOf(t))}.${specName(t)}`,
+  ]),
+]);
+
 // ─── Escrita ─────────────────────────────────────────────────────────────────
 
 const files = {
@@ -408,6 +422,9 @@ for (const [name, content] of Object.entries(files)) writeFileSync(join(OUT, nam
 
 // O pacote Flutter recebe a cópia.
 for (const name of Object.keys(files)) cpSync(join(OUT, name), join(FLUTTER, name));
+
+// O mapa de nomes fica só no build do pacote de tokens: o Flutter não o usa.
+writeFileSync(join(OUT, 'names.json'), `${JSON.stringify(dartNames, null, 2)}\n`);
 
 console.log(
   `Dart: ${semanticOther.length} GiroTokens, ${coreColors.length} cores na paleta, ${semanticColors.length} papéis de cor, ${components.size} tokens em ${byComponent.size} componentes.`,

@@ -10,6 +10,8 @@
  * tokens/tokenData.ts`), mudando só os caminhos.
  */
 
+import dartNames from '../../../../packages/tokens/build/dart/names.json';
+
 type RawValue = string | number | number[] | Record<string, string>;
 
 interface RawToken {
@@ -171,6 +173,13 @@ export function cssVar(path: string): string {
     .join('-');
   return `--${kebab}`;
 }
+
+/**
+ * Como ler o token no Flutter (`space.inset.sm` → `GiroTokens.spaceInsetSm`). Vem do mapa que o
+ * gerador do Dart escreve (`packages/tokens/build/dart/names.json`), sem regra repetida aqui.
+ * Sem nome: o token não existe no Dart (família tipográfica, que vem do tema; core que não é cor).
+ */
+export const dartName = (path: string): string | undefined => (dartNames as Record<string, string>)[path];
 
 /* ------------------------------------------------------------------ */
 /* Descrições (READMEs semânticos)                                     */

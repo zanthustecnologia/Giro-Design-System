@@ -56,6 +56,19 @@
   color: var(--color-text-secondary);
 }
 
+/* Nome no Flutter, embaixo do nome do token. */
+.tname__dart {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.tname__dart code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
 /* Copiar: aparece no hover da linha ou no foco; sempre visível em dispositivos de toque. */
 .tcopy {
   display: inline-grid;

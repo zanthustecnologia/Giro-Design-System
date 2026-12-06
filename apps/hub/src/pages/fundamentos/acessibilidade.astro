@@ -65,14 +65,12 @@ const REACT_NAME = `import { Button } from '@giro-ds/react';
 import { Delete20Regular } from '@fluentui/react-icons';
 
 <Button iconOnly icon={<Delete20Regular />} ariaLabel="Excluir" />`;
-const FLUTTER_NAME = `Semantics(
-  label: 'Excluir',
-  child: GiroButton.outlined(
-    text: 'Excluir',
-    iconOnly: true,
-    icon: const Icon(FluentIcons.delete_20_regular),
-    onPressed: onDelete,
-  ),
+// No GiroButton só com ícone, o text não aparece: vira o nome que o leitor de tela anuncia.
+const FLUTTER_NAME = `GiroButton.outlined(
+  text: 'Excluir',
+  iconOnly: true,
+  icon: const Icon(FluentIcons.delete_20_regular),
+  onPressed: onDelete,
 )`;
 
 const MORE = [
@@ -275,7 +273,7 @@ const ASSISTIVE = [
     <p class="a11y-caption">Anúncios aproximados: cada leitor de tela fala de um jeito.</p>
     <ul class="rules">
       <li><strong>Rótulo em todo campo</strong> (3.3.2): visível, não só o placeholder.</li>
-      <li><strong>Botão só com ícone</strong>: informe o nome. O Button do React avisa no console quando ele falta.</li>
+      <li><strong>Botão só com ícone</strong>: informe o nome. O Button do React avisa no console quando ele falta; no GiroButton do Flutter, o <code>text</code> vira o nome.</li>
       <li><strong>Erros</strong> (3.3.1): explique o problema em texto, não só com a borda vermelha.</li>
       <li><strong>Obrigatório</strong>: indique em texto ou com legenda, não só com um asterisco colorido.</li>
     </ul>
@@ -285,7 +283,7 @@ const ASSISTIVE = [
         <Code code={REACT_NAME} lang="tsx" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
       </div>
       <div class="platform">
-        <p class="platform__name">Flutter <code>Semantics</code></p>
+        <p class="platform__name">Flutter <code>text</code></p>
         <Code code={FLUTTER_NAME} lang="dart" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
       </div>
     </div>

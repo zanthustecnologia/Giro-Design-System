@@ -80,19 +80,21 @@ export function Entrar() {
 const FLUTTER: Step[] = [
   {
     title: 'Instale o pacote',
-    text: 'Precisa do Flutter 3 e do Dart 3.',
+    text: 'Precisa do Flutter 3.29 e do Dart 3.7.',
     code: `flutter pub add flutter_giro`,
     lang: 'bash',
   },
   {
     title: 'Aplique o tema',
-    text: 'O applyGiroTheme leva o visual do Giro aos widgets do Material 3: botões, checkbox, chip, switch, campos e diálogos. O pacote já exporta o material.dart.',
-    code: `import 'package:flutter_giro/flutter_giro.dart';
+    text: 'O applyGiroTheme leva o visual do Giro, no claro e no escuro, aos widgets do Material 3: botões, campos, menus, diálogos, seletores de data e hora. Sem brand, sai a marca Giro; a do produto vem do Playground de temas. Importe também o material.dart: o pacote não o reexporta.',
+    code: `import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 
 void main() {
   runApp(
     MaterialApp(
       theme: applyGiroTheme(ThemeData.light()),
+      darkTheme: applyGiroTheme(ThemeData.dark()),
       home: const Entrar(),
     ),
   );
@@ -101,10 +103,9 @@ void main() {
   },
   {
     title: 'Use os componentes',
-    text: 'Use o componente do Giro quando ele existir (GiroButton, GiroSelect, GiroDialog) e o widget do Material 3 nos demais casos.',
-    code: `GiroButton(
+    text: 'Use o componente do Giro quando ele existir (GiroButton, GiroTextField, GiroSelect, GiroDialog) e o widget do Material 3 nos demais casos. Os ícones são os Fluent.',
+    code: `GiroButton.filled(
   text: 'Entrar',
-  variant: GiroButtonVariant.filled,
   onPressed: () {},
 )`,
     lang: 'dart',
@@ -162,15 +163,10 @@ const NEXT = [
           ))}
         </ol>
 
-        {platform.id === 'react' ? (
+        {platform.id === 'react' && (
           <p class="start-note">
             <strong>Já usa o tokens.css?</strong> Troque o import pelo giro-tokens.css: nada quebra, porque ele inclui os
             tokens antigos. Depois troque as variáveis com o <a class="start-link" href={DOCS.migration}>guia de migração</a>.
-          </p>
-        ) : (
-          <p class="start-note">
-            <strong>No Flutter, o tema escuro e a marca do produto ainda não estão disponíveis.</strong> O pacote ainda usa
-            os tokens da estrutura anterior.
           </p>
         )}
       </div>
