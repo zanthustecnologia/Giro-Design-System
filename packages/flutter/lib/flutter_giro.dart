@@ -15,6 +15,7 @@ export 'package:flutter/material.dart'
         DropdownMenu,
         ElevatedButton,
         ExpansionPanelList,
+        ExpansionTile,
         FilledButton,
         FloatingActionButton,
         IconButton,
@@ -47,6 +48,7 @@ export 'src/components/dialogs/giro_dialog.dart';
 export 'src/components/drawer/giro_drawer.dart';
 export 'src/components/file_upload/giro_file_upload.dart';
 export 'src/components/filter/giro_filter.dart';
+export 'src/components/list_item/giro_expansion_tile.dart';
 export 'src/components/menu/giro_menu.dart';
 export 'src/components/popover/giro_popover.dart';
 export 'src/components/quantity/giro_quantity.dart';

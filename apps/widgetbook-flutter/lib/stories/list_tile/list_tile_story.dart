@@ -3,13 +3,15 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// As variantes do ListItem e o widget de cada uma.
-enum _Variant { text, icon, checkbox, children }
+enum _Variant { text, icon, checkbox, toggle, radio, children }
 
 const _widgets = {
   _Variant.text: 'ListTile',
   _Variant.icon: 'ListTile + leading',
   _Variant.checkbox: 'CheckboxListTile',
-  _Variant.children: 'ExpansionTile',
+  _Variant.toggle: 'SwitchListTile',
+  _Variant.radio: 'RadioListTile',
+  _Variant.children: 'GiroExpansionTile',
 };
 
 /// O Playground com estado: o toque liga e desliga o checkbox e a seleção.
@@ -54,12 +56,28 @@ class _PlaygroundState extends State<_Playground> {
           controlAffinity: ListTileControlAffinity.leading,
           onChanged: (value) => setState(() => _checked = value ?? false),
         ),
-      _Variant.children => ExpansionTile(
+      _Variant.toggle => SwitchListTile(
+          title: title,
+          subtitle: subtitle,
+          value: _checked,
+          onChanged: widget.enabled ? (value) => setState(() => _checked = value) : null,
+        ),
+      _Variant.radio => RadioGroup<bool>(
+          groupValue: _checked,
+          onChanged: (value) => setState(() => _checked = value ?? false),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RadioListTile(title: title, subtitle: subtitle, value: true, enabled: widget.enabled),
+              RadioListTile(title: const Text('Outra opção'), value: false, enabled: widget.enabled),
+            ],
+          ),
+        ),
+      _Variant.children => GiroExpansionTile(
           title: title,
           subtitle: subtitle,
           enabled: widget.enabled,
           initiallyExpanded: widget.initiallyExpanded,
-          childrenPadding: const EdgeInsetsDirectional.only(start: GiroListItemSpec.childrenIndent),
           children: [
             for (final filho in const ['Item filho 1', 'Item filho 2'])
               ListTile(title: Text(filho), enabled: widget.enabled, onTap: () {}),
@@ -86,7 +104,7 @@ WidgetbookComponent listTileStory() {
         builder: (context) {
           final variant = context.knobs.object.dropdown<_Variant>(
             label: 'Variante',
-            description: 'O widget de cada variante: só texto, com ícone (leading), com checkbox ou com filhos.',
+            description: 'O widget de cada variante: só texto, com ícone (leading), com checkbox, switch ou radio, ou com filhos.',
             options: _Variant.values,
             labelBuilder: (value) => _widgets[value]!,
           );
@@ -102,7 +120,7 @@ WidgetbookComponent listTileStory() {
           );
           final checked = context.knobs.boolean(
             label: 'value',
-            description: 'Marca o checkbox. Só na variante CheckboxListTile.',
+            description: 'Liga o checkbox, o switch ou o radio do item. Nas variantes com controle.',
           );
           final selected = context.knobs.boolean(
             label: 'selected',
@@ -110,7 +128,7 @@ WidgetbookComponent listTileStory() {
           );
           final initiallyExpanded = context.knobs.boolean(
             label: 'initiallyExpanded',
-            description: 'Abre os filhos ao montar. Só na variante ExpansionTile.',
+            description: 'Abre os filhos ao montar. Só na variante GiroExpansionTile.',
           );
           final enabled = context.knobs.boolean(
             label: 'enabled',
@@ -148,7 +166,7 @@ WidgetbookComponent listTileStory() {
       WidgetbookUseCase(
         name: 'Variações',
         builder: (context) {
-          return Padding(
+          return SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: SizedBox(
               width: 400,
@@ -171,10 +189,25 @@ WidgetbookComponent listTileStory() {
                       controlAffinity: ListTileControlAffinity.leading,
                       onChanged: (_) {},
                     ),
-                    ExpansionTile(
+                    SwitchListTile(title: const Text('Com switch'), value: true, onChanged: (_) {}),
+                    RadioGroup<int>(
+                      groupValue: 0,
+                      onChanged: (_) {},
+                      child: const RadioListTile(title: Text('Com radio'), value: 0),
+                    ),
+                    GiroExpansionTile(
+                      leading: const Icon(FluentIcons.folder_24_regular),
                       title: const Text('Com filhos'),
-                      childrenPadding: const EdgeInsetsDirectional.only(start: GiroListItemSpec.childrenIndent),
-                      children: [ListTile(title: const Text('Item filho'), onTap: () {})],
+                      initiallyExpanded: true,
+                      children: [
+                        ListTile(title: const Text('Item filho'), onTap: () {}),
+                        ListTile(title: const Text('Outro filho'), onTap: () {}),
+                      ],
+                    ),
+                    const GiroExpansionTile(
+                      title: Text('Com filhos, desabilitado'),
+                      enabled: false,
+                      children: [ListTile(title: Text('Item filho'))],
                     ),
                   ],
                 ),

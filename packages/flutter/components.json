@@ -93,7 +93,8 @@
     "ListItem": {
       "status": "theme",
       "widget": "ListTile",
-      "replaces": ["ExpansionPanelList"],
+      "replaces": ["ExpansionPanelList", "ExpansionTile"],
+      "replacedBy": { "ExpansionPanelList": "GiroExpansionTile", "ExpansionTile": "GiroExpansionTile" },
       "widgetbook": "componentes/listitem/playground",
       "readme": "lib/src/components/list_item/README.md"
     },

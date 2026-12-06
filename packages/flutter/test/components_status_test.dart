@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 // - `material`: o applyGiroTheme não mexe no tema do widget (senão, a situação é `theme`).
 // `replaces` (em `giro` e `theme`) lista os widgets do Material que o componente substitui, e
 // `hidden`, os que o Giro não usa: o flutter_giro.dart reexporta o Material sem todos eles.
+// `replacedBy` diz o widget do Giro de um substituído, quando não é o `widget` do componente.
 // `flutterOnly: true` marca o componente do Giro que só existe no Flutter (o Hub o mostra sem React);
 // a lista `flutterOnly` da raiz são os widgets do Material que o Giro ainda vai integrar.
 
@@ -64,6 +65,17 @@ void main() {
       expect(replaces, isA<List<dynamic>>().having((l) => l.isNotEmpty, 'não vazia', isTrue), reason: name);
       for (final material in replaces as List<dynamic>) {
         expect(material, matches(RegExp(r'^[A-Za-z]\w*$')), reason: '$name: "$material" não é nome de widget nem de função');
+      }
+    }
+  });
+
+  test('replacedBy aponta, para um substituído, um widget do Giro que o flutter_giro exporta', () {
+    for (final MapEntry(key: name, value: entry) in components.entries) {
+      final replacedBy = entry['replacedBy'] as Map<String, dynamic>?;
+      if (replacedBy == null) continue;
+      for (final MapEntry(key: material, value: giro) in replacedBy.entries) {
+        expect(entry['replaces'], contains(material), reason: '$name: $material não está no replaces');
+        expect(exported, contains('class $giro '), reason: '$name: $giro não é exportado pelo flutter_giro');
       }
     }
   });

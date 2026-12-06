@@ -40,6 +40,9 @@ const _exceptions = {
   'lib/src/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },
+  'lib/src/components/list_item/giro_expansion_tile.dart': {
+    '0.5': 'meia volta da seta ao abrir: rotate(180deg) no SCSS do React, ângulo e não medida',
+  },
   'lib/src/components/dialogs/dialog_theme.dart': {
     '1.3': 'entrelinha da descrição: line-height 1.3 fixo no SCSS do React; a escala de entrelinha é em px',
   },

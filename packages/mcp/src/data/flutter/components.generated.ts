@@ -130,8 +130,13 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "status": "theme",
     "widget": "ListTile",
     "replaces": [
-      "ExpansionPanelList"
+      "ExpansionPanelList",
+      "ExpansionTile"
     ],
+    "replacedBy": {
+      "ExpansionPanelList": "GiroExpansionTile",
+      "ExpansionTile": "GiroExpansionTile"
+    },
     "widgetbook": "componentes/listitem/playground",
     "readme": "lib/src/components/list_item/README.md",
     "example": "ListTile(\n  leading: const Icon(FluentIcons.box_24_regular),\n  title: const Text('Pedido 1042'),\n  subtitle: const Text('Entregue em 12/11'),\n  onTap: abrirPedido,\n)\n\n// Desabilitado\nconst ListTile(title: Text('Pedido cancelado'), enabled: false)"

@@ -23,8 +23,10 @@ const MAX_CANDIDATES = 4;
 const MONO = (text: string) => `\`${text}\``;
 
 /** Material widgets that a Giro component replaces: `replaces` of each entry in components.json. */
-const GIRO_REPLACES: Array<[string, string[]]> = Object.values(FLUTTER_COMPONENTS).flatMap((entry) =>
-  entry.widget && entry.replaces ? [[entry.widget, entry.replaces] as [string, string[]]] : [],
+const GIRO_REPLACES: Array<[string, string]> = Object.values(FLUTTER_COMPONENTS).flatMap((entry) =>
+  (entry.widget ? (entry.replaces ?? []) : []).map(
+    (material) => [material, entry.replacedBy?.[material] ?? entry.widget] as [string, string],
+  ),
 );
 
 /** A widget call, `Name(`, `Name.named(` or `Name<T>(`. */
@@ -137,14 +139,12 @@ export function auditDart(code: string): DartFinding[] {
       text: "⚠️ `package:flutter/material.dart` imported directly. Import only `package:flutter_giro/flutter_giro.dart`: it re-exports Material without the widgets the Giro replaces or doesn't use.",
     });
   }
-  for (const [giro, materials] of GIRO_REPLACES) {
-    for (const material of materials) {
-      if (calls(code, material)) {
-        issues.push({
-          guideline: 'flutter-giro-widget',
-          text: `⚠️ ${MONO(material)} isn't in flutter_giro: the Giro has ${MONO(giro)}. Use it.`,
-        });
-      }
+  for (const [material, giro] of GIRO_REPLACES) {
+    if (calls(code, material)) {
+      issues.push({
+        guideline: 'flutter-giro-widget',
+        text: `⚠️ ${MONO(material)} isn't in flutter_giro: the Giro has ${MONO(giro)}. Use it.`,
+      });
     }
   }
   for (const material of FLUTTER_HIDDEN) {

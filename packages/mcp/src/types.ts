@@ -30,6 +30,8 @@ export interface FlutterComponent {
   flutterOnly?: boolean;
   /** Widgets do Material que o componente substitui (em `giro` e `theme`): o flutter_giro não os exporta e a revisão de Dart aponta o uso deles. */
   replaces?: string[];
+  /** O widget do Giro de um substituído, quando não é o `widget` (ExpansionTile → GiroExpansionTile). */
+  replacedBy?: Record<string, string>;
   /** Caminho do caso de uso no Widgetbook. */
   widgetbook?: string;
   /** README do componente, no pacote Flutter. */

@@ -26,6 +26,7 @@ test('Material icons, Material imported directly, widgets flutter_giro hides and
   assert.match(texts('IconButton(icon: icone, onPressed: apagar)'), /GiroButton/);
   assert.match(texts('PopupMenuButton<int>(itemBuilder: itens)'), /GiroMenu/);
   assert.match(texts('showModalBottomSheet<void>(context: context, builder: folha)'), /GiroBottomSheet/);
+  assert.match(texts("ExpansionTile(title: const Text('Pedidos'))"), /GiroExpansionTile/);
   assert.match(texts('Stepper(steps: passos)'), /isn't part of the Giro/);
   assert.deepEqual(rules("import 'package:flutter/material.dart';"), ['flutter-giro-widget']);
   assert.deepEqual(rules("import 'package:flutter_giro/flutter_giro.dart';"), []);

@@ -113,6 +113,7 @@ ThemeData applyGiroTheme(
     badgeTheme: giroBadgeTheme(GiroBadgeSpec(colors), font),
     drawerTheme: giroDrawerTheme(GiroDrawerSpec(colors)),
     listTileTheme: giroListTileTheme(GiroListItemSpec(colors), font),
+    expansionTileTheme: giroExpansionTileTheme(GiroListItemSpec(colors)),
     searchBarTheme: giroSearchBarTheme(GiroSearchSpec(colors), font),
     dataTableTheme: giroDataTableTheme(GiroTableSpec(colors), font),
   );
