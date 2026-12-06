@@ -5,6 +5,43 @@ import 'package:flutter/material.dart';
 
 import 'giro_tokens.dart';
 
+/// Tokens do componente (`--app-bar-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroAppBarSpec {
+  const GiroAppBarSpec(this.colors);
+
+  factory GiroAppBarSpec.of(BuildContext context) => GiroAppBarSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--app-bar-background`
+  Color get background => colors.surfaceDefault;
+
+  /// `--app-bar-border`
+  Color get border => colors.borderSubtle;
+
+  /// `--app-bar-icon-color`
+  Color get iconColor => colors.iconPrimary;
+
+  /// `--app-bar-title-color`
+  Color get titleColor => colors.textPrimary;
+
+  /// `--app-bar-border-width`
+  static const double borderWidth = GiroTokens.borderWidthDefault;
+
+  /// `--app-bar-height`
+  static const double height = GiroTokens.sizeComponent2xl;
+
+  /// `--app-bar-padding-inline`
+  static const double paddingInline = GiroTokens.spaceInsetMd;
+
+  /// `--app-bar-title-font-size`
+  static const double titleFontSize = GiroTokens.fontSizeTitleMd;
+
+  /// `--app-bar-title-font-weight`
+  static const FontWeight titleFontWeight = GiroTokens.fontWeightTitleStrong;
+}
+
 /// Tokens do componente (`--avatar-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
 class GiroAvatarSpec {
@@ -1239,6 +1276,159 @@ class GiroModalSpec {
   static const FontWeight bodyFontWeight = GiroTokens.fontWeightBody;
 }
 
+/// Tokens do componente (`--navigation-bar-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroNavigationBarSpec {
+  const GiroNavigationBarSpec(this.colors);
+
+  factory GiroNavigationBarSpec.of(BuildContext context) => GiroNavigationBarSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--navigation-bar-background`
+  Color get background => colors.surfaceDefault;
+
+  /// `--navigation-bar-border`
+  Color get border => colors.borderSubtle;
+
+  /// `--navigation-bar-indicator-background`
+  Color get indicatorBackground => colors.surfaceBrandSubtle;
+
+  /// `--navigation-bar-icon-color`
+  Color get iconColor => colors.iconSecondary;
+
+  /// `--navigation-bar-icon-color-selected`
+  Color get iconColorSelected => colors.iconBrand;
+
+  /// `--navigation-bar-icon-color-disabled`
+  Color get iconColorDisabled => colors.iconDisabled;
+
+  /// `--navigation-bar-label-color`
+  Color get labelColor => colors.textSecondary;
+
+  /// `--navigation-bar-label-color-selected`
+  Color get labelColorSelected => colors.textBrand;
+
+  /// `--navigation-bar-label-color-disabled`
+  Color get labelColorDisabled => colors.textDisabled;
+
+  /// `--navigation-bar-border-width`
+  static const double borderWidth = GiroTokens.borderWidthDefault;
+
+  /// `--navigation-bar-height`
+  static const double height = 64.0;
+
+  /// `--navigation-bar-indicator-radius`
+  static const double indicatorRadius = GiroTokens.radiusFull;
+
+  /// `--navigation-bar-icon-size`
+  static const double iconSize = GiroTokens.sizeIconLg;
+
+  /// `--navigation-bar-label-font-size`
+  static const double labelFontSize = GiroTokens.fontSizeLabelSm;
+
+  /// `--navigation-bar-label-font-weight`
+  static const FontWeight labelFontWeight = GiroTokens.fontWeightLabel;
+}
+
+/// Tokens do componente (`--navigation-drawer-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroNavigationDrawerSpec {
+  const GiroNavigationDrawerSpec(this.colors);
+
+  factory GiroNavigationDrawerSpec.of(BuildContext context) => GiroNavigationDrawerSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--navigation-drawer-indicator-background`
+  Color get indicatorBackground => colors.surfaceBrandSubtle;
+
+  /// `--navigation-drawer-icon-color`
+  Color get iconColor => colors.iconSecondary;
+
+  /// `--navigation-drawer-icon-color-selected`
+  Color get iconColorSelected => colors.iconBrand;
+
+  /// `--navigation-drawer-icon-color-disabled`
+  Color get iconColorDisabled => colors.iconDisabled;
+
+  /// `--navigation-drawer-label-color`
+  Color get labelColor => colors.textPrimary;
+
+  /// `--navigation-drawer-label-color-selected`
+  Color get labelColorSelected => colors.textBrand;
+
+  /// `--navigation-drawer-label-color-disabled`
+  Color get labelColorDisabled => colors.textDisabled;
+
+  /// `--navigation-drawer-item-height`
+  static const double itemHeight = GiroTokens.sizeComponentXl;
+
+  /// `--navigation-drawer-item-padding-inline`
+  static const double itemPaddingInline = GiroTokens.spaceInsetMd;
+
+  /// `--navigation-drawer-item-gap`
+  static const double itemGap = GiroTokens.spaceGapSm;
+
+  /// `--navigation-drawer-indicator-radius`
+  static const double indicatorRadius = GiroTokens.radiusFull;
+
+  /// `--navigation-drawer-icon-size`
+  static const double iconSize = GiroTokens.sizeIconLg;
+
+  /// `--navigation-drawer-label-font-size`
+  static const double labelFontSize = GiroTokens.fontSizeLabelLg;
+
+  /// `--navigation-drawer-label-font-weight`
+  static const FontWeight labelFontWeight = GiroTokens.fontWeightLabel;
+}
+
+/// Tokens do componente (`--navigation-rail-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroNavigationRailSpec {
+  const GiroNavigationRailSpec(this.colors);
+
+  factory GiroNavigationRailSpec.of(BuildContext context) => GiroNavigationRailSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--navigation-rail-background`
+  Color get background => colors.surfaceDefault;
+
+  /// `--navigation-rail-indicator-background`
+  Color get indicatorBackground => colors.surfaceBrandSubtle;
+
+  /// `--navigation-rail-icon-color`
+  Color get iconColor => colors.iconSecondary;
+
+  /// `--navigation-rail-icon-color-selected`
+  Color get iconColorSelected => colors.iconBrand;
+
+  /// `--navigation-rail-label-color`
+  Color get labelColor => colors.textSecondary;
+
+  /// `--navigation-rail-label-color-selected`
+  Color get labelColorSelected => colors.textBrand;
+
+  /// `--navigation-rail-width`
+  static const double width = 80.0;
+
+  /// `--navigation-rail-gap`
+  static const double gap = GiroTokens.spaceGapXs;
+
+  /// `--navigation-rail-indicator-radius`
+  static const double indicatorRadius = GiroTokens.radiusFull;
+
+  /// `--navigation-rail-icon-size`
+  static const double iconSize = GiroTokens.sizeIconLg;
+
+  /// `--navigation-rail-label-font-size`
+  static const double labelFontSize = GiroTokens.fontSizeLabelSm;
+
+  /// `--navigation-rail-label-font-weight`
+  static const FontWeight labelFontWeight = GiroTokens.fontWeightLabel;
+}
+
 /// Tokens do componente (`--popover-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
 class GiroPopoverSpec {
@@ -1639,6 +1829,55 @@ class GiroSwitchSpec {
 
   /// `--switch-focus-outline-width`
   static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
+}
+
+/// Tokens do componente (`--tab-bar-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroTabBarSpec {
+  const GiroTabBarSpec(this.colors);
+
+  factory GiroTabBarSpec.of(BuildContext context) => GiroTabBarSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--tab-bar-divider-color`
+  Color get dividerColor => colors.borderSubtle;
+
+  /// `--tab-bar-indicator-color`
+  Color get indicatorColor => colors.interactivePrimaryDefault;
+
+  /// `--tab-bar-label-color`
+  Color get labelColor => colors.textSecondary;
+
+  /// `--tab-bar-label-color-selected`
+  Color get labelColorSelected => colors.textBrand;
+
+  /// `--tab-bar-label-color-disabled`
+  Color get labelColorDisabled => colors.textDisabled;
+
+  /// `--tab-bar-background-hover`
+  Color get backgroundHover => colors.surfaceSubtle;
+
+  /// `--tab-bar-background-pressed`
+  Color get backgroundPressed => colors.surfaceSunken;
+
+  /// `--tab-bar-height`
+  static const double height = GiroTokens.sizeComponentXl;
+
+  /// `--tab-bar-padding-inline`
+  static const double paddingInline = GiroTokens.spaceInsetMd;
+
+  /// `--tab-bar-divider-width`
+  static const double dividerWidth = GiroTokens.borderWidthDefault;
+
+  /// `--tab-bar-indicator-width`
+  static const double indicatorWidth = GiroTokens.borderWidthMedium;
+
+  /// `--tab-bar-label-font-size`
+  static const double labelFontSize = GiroTokens.fontSizeLabelMd;
+
+  /// `--tab-bar-label-font-weight`
+  static const FontWeight labelFontWeight = GiroTokens.fontWeightLabel;
 }
 
 /// Tokens do componente (`--table-*`). As cores vêm do [GiroColorScheme]

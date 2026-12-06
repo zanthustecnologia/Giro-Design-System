@@ -1,0 +1,27 @@
+{
+  "navigationDrawer": {
+    "fontFamily": { "value": "{font.family.body}",           "type": "fontFamily" },
+    "item": {
+      "height":        { "value": "{size.component.xl}",     "type": "dimension" },
+      "paddingInline": { "value": "{space.inset.md}",        "type": "dimension" },
+      "gap":           { "value": "{space.gap.sm}",          "type": "dimension" }
+    },
+    "indicator": {
+      "background": { "value": "{color.surface.brand.subtle}", "type": "color" },
+      "radius":     { "value": "{radius.full}",               "type": "borderRadius" }
+    },
+    "icon": {
+      "size":          { "value": "{size.icon.lg}",          "type": "dimension" },
+      "color":         { "value": "{color.icon.secondary}",  "type": "color" },
+      "colorSelected": { "value": "{color.icon.brand}",      "type": "color" },
+      "colorDisabled": { "value": "{color.icon.disabled}",   "type": "color" }
+    },
+    "label": {
+      "color":         { "value": "{color.text.primary}",    "type": "color" },
+      "colorSelected": { "value": "{color.text.brand}",      "type": "color" },
+      "colorDisabled": { "value": "{color.text.disabled}",   "type": "color" },
+      "fontSize":      { "value": "{font.size.label.lg}",    "type": "fontSize" },
+      "fontWeight":    { "value": "{font.weight.label}",     "type": "fontWeight" }
+    }
+  }
+}

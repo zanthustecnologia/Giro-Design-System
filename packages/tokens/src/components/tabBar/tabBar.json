@@ -1,0 +1,24 @@
+{
+  "tabBar": {
+    "height":        { "value": "{size.component.xl}",       "type": "dimension" },
+    "paddingInline": { "value": "{space.inset.md}",          "type": "dimension" },
+    "fontFamily":    { "value": "{font.family.body}",        "type": "fontFamily" },
+    "divider": {
+      "color": { "value": "{color.border.subtle}",           "type": "color" },
+      "width": { "value": "{border.width.default}",          "type": "borderWidth" }
+    },
+    "indicator": {
+      "color": { "value": "{color.interactive.primary.default}", "type": "color" },
+      "width": { "value": "{border.width.medium}",           "type": "borderWidth" }
+    },
+    "label": {
+      "color":         { "value": "{color.text.secondary}",  "type": "color" },
+      "colorSelected": { "value": "{color.text.brand}",      "type": "color" },
+      "colorDisabled": { "value": "{color.text.disabled}",   "type": "color" },
+      "fontSize":      { "value": "{font.size.label.md}",    "type": "fontSize" },
+      "fontWeight":    { "value": "{font.weight.label}",     "type": "fontWeight" }
+    },
+    "backgroundHover":   { "value": "{color.surface.subtle}", "type": "color" },
+    "backgroundPressed": { "value": "{color.surface.sunken}", "type": "color" }
+  }
+}
