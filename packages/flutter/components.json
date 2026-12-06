@@ -73,7 +73,10 @@
       "readme": "lib/components/file_upload/README.md"
     },
     "Filter": {
-      "status": "missing"
+      "status": "giro",
+      "widget": "GiroFilter",
+      "widgetbook": "material-3-components/input/filter/default",
+      "readme": "lib/components/filter/README.md"
     },
     "ListItem": {
       "status": "theme",

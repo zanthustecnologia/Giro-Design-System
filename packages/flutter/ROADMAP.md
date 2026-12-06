@@ -160,7 +160,7 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: ToggleButton (tema do SegmentedButton, com os fundos e textos de cada estado e a altura lg pela densidade, já que o SegmentedButton ignora minimumSize).
   - Feito: Table (tema do DataTable: moldura, cabeçalho, hover e recuo das células). As alturas de 44 px do cabeçalho e da linha, fixas no React, viraram `--table-head-height` e `--table-row-height`. Paginação, filtros, ações em massa e estado vazio do TableV2 ficam com o app, montados com os widgets e os valores do Giro.
   - Grupo "só tema" concluído.
-- **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, VirtualKeyboard, Avatar (o `CircleAvatar` não tem tema no `ThemeData`: vira `GiroAvatar`). O TextArea sai do TextField com várias linhas e usa a peça dos campos.
+- **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, Avatar (o `CircleAvatar` não tem tema no `ThemeData`: vira `GiroAvatar`). O TextArea sai do TextField com várias linhas e usa a peça dos campos.
   - Feito: Callout (`GiroCallout`: variante, ícone, título, texto e fechar, como o React). A altura mínima com título (84 px), fixa no React, virou `--callout-min-height-with-title`.
   - Feito: Quantity (`GiroQuantity`: menos e mais com o `GiroButton`, digitação filtrada, limites, decimais, setas, Home, End e Esc, como o React). O esmaecido do desabilitado (0.6), fixo no React, virou `--quantity-disabled-opacity`.
   - Feito: VerificationCode (`GiroVerificationCode`: uma caixa por caractere sobre um campo só, com colar, apagar e o código do SMS; tipos numérico, letras e os dois; erro e desabilitado, como o React). A caixa de 40 × 44 px, fixa no React, virou `--verification-code-input-width` e `--verification-code-input-height`.
@@ -168,6 +168,9 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: TextArea (`GiroTextArea`: a moldura dos campos, várias linhas que crescem com o texto, limite e contador de caracteres). A altura mínima (70 px) e a entrelinha (1,5), fixas no React, viraram `--text-area-min-height` e `--text-area-line-height`. A moldura dos campos ganhou o lugar do contador.
   - Feito: FileUpload (`GiroFileUpload`: área tracejada, miniaturas, remover, tipo, tamanho e quantidade com as mensagens do React). O seletor fica com o app (`onPick`), sem dependência nova no pacote; arrastar e soltar fica de fora. Os valores fixos no React (altura mínima, miniatura, botão de remover, ícones, opacidade de desabilitado e o tom ao arrastar) viraram tokens `--file-upload-*`.
   - Feito: Popover (`GiroPopover`: lado, alinhamento, distância, abrir pelo gatilho ou pelo controle, fechar com toque fora e Esc, modo âncora; fundo, canto e sombra `shadow.overlay`). Ficam de fora a troca de lado sem espaço e a seta.
+  - Feito: Filter (`GiroFilter`: lista de um ou vários itens num bottom sheet, com busca, "Limpar" e "Aplicar"; data no `showDatePicker`; `GiroFilter.combined` com o conteúdo do app). Decidido: no Flutter, o filtro abre no bottom sheet, não no Popover nem no Drawer do React. A altura do item, o ícone e a opacidade de desabilitado, fixos no React, viraram tokens `--filter-item-*`; o teto do bottom sheet é `--filter-sheet-max-height`.
+  - Decidido: o VirtualKeyboard não vai para o Flutter.
+  - Em discussão: Calendar, Container e Modal (o `showDatePicker` e o `GiroDialog` já cobrem parte).
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.
 

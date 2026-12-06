@@ -20,6 +20,7 @@ import 'stories/drawer/drawer_story.dart';
 import 'stories/dropdown/dropdown_story.dart';
 import 'stories/fab/fab_story.dart';
 import 'stories/file_upload/file_upload_story.dart';
+import 'stories/filter/filter_story.dart';
 import 'stories/icon_buttons/icon_buttons_story.dart';
 import 'stories/list_tile/list_tile_story.dart';
 import 'stories/menu/menu_story.dart';
@@ -127,6 +128,7 @@ class WidgetbookApp extends StatelessWidget {
                 textFieldStory(),
                 textAreaStory(),
                 fileUploadStory(),
+                filterStory(),
                 verificationCodeStory(),
                 selectStory(),
                 quantityStory(),

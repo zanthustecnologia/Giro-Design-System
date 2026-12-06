@@ -897,6 +897,15 @@ class GiroFilterSpec {
   /// `--filter-list-gap`
   static const double listGap = GiroTokens.spaceGapXs;
 
+  /// `--filter-item-height`
+  static const double itemHeight = GiroTokens.sizeComponentLg;
+
+  /// `--filter-item-icon-size`
+  static const double itemIconSize = GiroTokens.sizeIconSm;
+
+  /// `--filter-item-disabled-opacity`
+  static const double itemDisabledOpacity = 0.5;
+
   /// `--filter-item-gap`
   static const double itemGap = GiroTokens.spaceGapXs;
 
@@ -920,6 +929,9 @@ class GiroFilterSpec {
 
   /// `--filter-body-gap`
   static const double bodyGap = GiroTokens.spaceGapLg;
+
+  /// `--filter-sheet-max-height`
+  static const double sheetMaxHeight = 0.9;
 
   /// `--filter-footer-gap`
   static const double footerGap = GiroTokens.spaceGapMd;

@@ -32,6 +32,11 @@ const _exceptions = {
     '18': 'caracteres do nome na miniatura no React (truncateFileName, maxChars = 18): regra do componente, não token',
     '3': 'traço e vão do border dashed dos navegadores (3x a espessura): o CSS não tem token para isso',
   },
+  'lib/components/filter/giro_filter.dart': {
+    '4': 'a busca aparece com mais de 4 itens, regra do Filter no React: comportamento, não token',
+    '1900': 'limite do showDatePicker quando o app não passa mínimo: o calendário do React não tem limite',
+    '2100': 'limite do showDatePicker quando o app não passa máximo: o calendário do React não tem limite',
+  },
   'lib/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },

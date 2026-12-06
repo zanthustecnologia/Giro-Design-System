@@ -91,7 +91,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "GiroFileUpload(\n  description: 'Toque para escolher as fotos',\n  helperText: 'Até 5 fotos de 2 MB.',\n  accept: const ['image/*'],\n  multiple: true,\n  maxFiles: 5,\n  maxFileSize: 2 * 1024 * 1024,\n  // Com o file_picker: withData traz os bytes para a miniatura.\n  onPick: () async {\n    final r = await FilePicker.platform.pickFiles(allowMultiple: true, withData: true);\n    return [\n      for (final f in r?.files ?? const <PlatformFile>[])\n        GiroFile(name: f.name, size: f.size, bytes: f.bytes, path: f.path),\n    ];\n  },\n  onChanged: (arquivos) => setState(() => _fotos = arquivos),\n)"
   },
   "Filter": {
-    "status": "missing"
+    "status": "giro",
+    "widget": "GiroFilter",
+    "widgetbook": "material-3-components/input/filter/default",
+    "readme": "lib/components/filter/README.md",
+    "example": "// Vários itens\nGiroFilter(\n  text: 'Categoria',\n  items: const [\n    GiroFilterItem(id: 'bebidas', text: 'Bebidas'),\n    GiroFilterItem(id: 'mercearia', text: 'Mercearia'),\n  ],\n  selectedIds: _categorias,\n  onApply: (ids) => setState(() => _categorias = ids),\n)\n\n// Um item\nGiroFilter(\n  text: 'Situação',\n  type: GiroFilterType.single,\n  items: situacoes,\n  selectedIds: _situacao,\n  onApply: (ids) => setState(() => _situacao = ids),\n)\n\n// Data\nGiroFilter(\n  text: 'Data',\n  type: GiroFilterType.calendar,\n  selectedDate: _data,\n  onDateSelect: (d) => setState(() => _data = d),\n  onClearDate: () => setState(() => _data = null),\n)\n\n// Vários filtros juntos\nGiroFilter.combined(\n  appliedCount: _total,\n  onApply: aplicar,\n  onClear: limpar,\n  child: Column(children: [filtroDePreco, filtroDeEstoque]),\n)"
   },
   "ListItem": {
     "status": "theme",

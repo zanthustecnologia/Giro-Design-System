@@ -260,6 +260,9 @@
   --filter-search-padding-top: var(--space-inset-md);
   --filter-list-gap: var(--space-gap-xs);
   --filter-scrollbar-thumb: var(--color-border-strong);
+  --filter-item-height: var(--size-component-lg);
+  --filter-item-icon-size: var(--size-icon-sm);
+  --filter-item-disabled-opacity: 0.5;
   --filter-item-gap: var(--space-gap-xs);
   --filter-item-padding-inline: var(--space-inset-xs);
   --filter-item-color: var(--color-text-primary);
@@ -274,6 +277,7 @@
   --filter-feedback-font-size: var(--font-size-body-sm);
   --filter-feedback-padding-block: var(--space-inset-sm);
   --filter-body-gap: var(--space-gap-lg);
+  --filter-sheet-max-height: 0.9;
   --filter-footer-gap: var(--space-gap-md);
   --filter-footer-padding-block: var(--space-inset-md);
   --filter-footer-padding-inline: var(--space-inset-lg);

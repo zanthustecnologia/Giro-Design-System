@@ -17,6 +17,11 @@
       "thumb": { "value": "{color.border.strong}", "type": "color" }
     },
     "item": {
+      "height":          { "value": "{size.component.lg}",   "type": "dimension" },
+      "iconSize":        { "value": "{size.icon.sm}",        "type": "dimension" },
+      "disabled": {
+        "opacity": { "value": 0.5, "type": "number" }
+      },
       "gap":             { "value": "{space.gap.xs}",         "type": "dimension" },
       "paddingInline":   { "value": "{space.inset.xs}",       "type": "dimension" },
       "color":           { "value": "{color.text.primary}",   "type": "color" },
@@ -37,6 +42,9 @@
     },
     "body": {
       "gap": { "value": "{space.gap.lg}", "type": "dimension" }
+    },
+    "sheet": {
+      "maxHeight": { "value": 0.9, "type": "number" }
     },
     "footer": {
       "gap":           { "value": "{space.gap.md}",   "type": "dimension" },
