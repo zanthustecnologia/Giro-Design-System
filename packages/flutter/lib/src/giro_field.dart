@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
-import '../tokens/giro_specs.dart';
-import '../tokens/giro_tokens.dart';
+import 'tokens/giro_specs.dart';
+import 'tokens/giro_tokens.dart';
 import 'giro_font.dart';
 
 /// O que um campo (TextField, Select) precisa do Spec dele: cores, bordas e texto.

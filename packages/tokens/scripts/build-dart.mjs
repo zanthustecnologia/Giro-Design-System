@@ -1,5 +1,5 @@
 // Gera os tokens do Flutter a partir dos mesmos JSON do CSS (src/core, src/semantic,
-// src/themes/dark e src/components) e copia o resultado para packages/flutter/lib/tokens.
+// src/themes/dark e src/components) e copia o resultado para packages/flutter/lib/src/tokens.
 //
 // O nome no Dart é o do CSS em camelCase, sem o "--":
 //   --space-inset-sm                    → GiroTokens.spaceInsetSm
@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { components as allComponents, camel, colorName, contract, contractTokens, core, cssName, dark, fail, identifier, kebab, refOf, resolve, root, semantic } from './source.mjs';
 
 const OUT = join(root, 'build/dart');
-const FLUTTER = join(root, '../flutter/lib/tokens');
+const FLUTTER = join(root, '../flutter/lib/src/tokens');
 
 // A família tipográfica faz parte da marca do produto: no Flutter ela vem do tema (textTheme),
 // não de uma constante. Por isso os tokens de família ficam fora das constantes.

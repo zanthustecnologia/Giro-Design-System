@@ -94,7 +94,7 @@ const styles = {
 
 ### 4. Flutter (Dart)
 
-O build gera os tokens do Flutter dos mesmos JSON e copia para o `flutter_giro` (`packages/flutter/lib/tokens/`). O nome é o do CSS em camelCase, sem o `--`:
+O build gera os tokens do Flutter dos mesmos JSON e copia para o `flutter_giro` (`packages/flutter/lib/src/tokens/`). O nome é o do CSS em camelCase, sem o `--`:
 
 | CSS | Dart |
 | --- | --- |

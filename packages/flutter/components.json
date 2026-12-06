@@ -5,20 +5,20 @@
       "widget": "GiroAvatar",
       "replaces": ["CircleAvatar"],
       "widgetbook": "material-3-components/data-display/avatars/with-initials",
-      "readme": "lib/components/avatar/README.md"
+      "readme": "lib/src/components/avatar/README.md"
     },
     "Badge": {
       "status": "theme",
       "widget": "Badge",
       "widgetbook": "material-3-components/data-display/badges/with-label",
-      "readme": "lib/components/badge/README.md"
+      "readme": "lib/src/components/badge/README.md"
     },
     "Button": {
       "status": "giro",
       "widget": "GiroButton",
       "replaces": ["ElevatedButton", "FilledButton", "OutlinedButton", "TextButton"],
       "widgetbook": "material-3-components/actions/buttons/button",
-      "readme": "lib/components/buttons/README.md"
+      "readme": "lib/src/components/buttons/README.md"
     },
     "Calendar": {
       "status": "missing"
@@ -27,25 +27,25 @@
       "status": "giro",
       "widget": "GiroCallout",
       "widgetbook": "material-3-components/communication/callout/default",
-      "readme": "lib/components/callout/README.md"
+      "readme": "lib/src/components/callout/README.md"
     },
     "Card": {
       "status": "theme",
       "widget": "Card",
       "widgetbook": "material-3-components/containment/cards/card",
-      "readme": "lib/components/card/README.md"
+      "readme": "lib/src/components/card/README.md"
     },
     "Checkbox": {
       "status": "theme",
       "widget": "Checkbox",
       "widgetbook": "material-3-components/selection/checkbox/default",
-      "readme": "lib/components/checkbox/README.md"
+      "readme": "lib/src/components/checkbox/README.md"
     },
     "Chips": {
       "status": "theme",
       "widget": "Chip",
       "widgetbook": "material-3-components/selection/chips/default",
-      "readme": "lib/components/chips/README.md"
+      "readme": "lib/src/components/chips/README.md"
     },
     "Container": {
       "status": "missing"
@@ -54,44 +54,44 @@
       "status": "theme",
       "widget": "showDatePicker",
       "widgetbook": "material-3-components/selection/date-picker/date-picker",
-      "readme": "lib/components/date_picker/README.md"
+      "readme": "lib/src/components/date_picker/README.md"
     },
     "Dialog": {
       "status": "giro",
       "widget": "GiroDialog",
       "replaces": ["AlertDialog"],
       "widgetbook": "material-3-components/communication/dialogs/default",
-      "readme": "lib/components/dialogs/README.md"
+      "readme": "lib/src/components/dialogs/README.md"
     },
     "Drawer": {
       "status": "giro",
       "widget": "GiroDrawer",
       "widgetbook": "material-3-components/containment/drawer/drawer",
-      "readme": "lib/components/drawer/README.md"
+      "readme": "lib/src/components/drawer/README.md"
     },
     "FileUpload": {
       "status": "giro",
       "widget": "GiroFileUpload",
       "widgetbook": "material-3-components/input/file-upload/default",
-      "readme": "lib/components/file_upload/README.md"
+      "readme": "lib/src/components/file_upload/README.md"
     },
     "Filter": {
       "status": "giro",
       "widget": "GiroFilter",
       "widgetbook": "material-3-components/input/filter/default",
-      "readme": "lib/components/filter/README.md"
+      "readme": "lib/src/components/filter/README.md"
     },
     "ListItem": {
       "status": "theme",
       "widget": "ListTile",
       "widgetbook": "material-3-components/data-display/listtile/basic",
-      "readme": "lib/components/list_item/README.md"
+      "readme": "lib/src/components/list_item/README.md"
     },
     "Menu": {
       "status": "theme",
       "widget": "MenuAnchor",
       "widgetbook": "material-3-components/selection/menu/menuanchor",
-      "readme": "lib/components/menu/README.md"
+      "readme": "lib/src/components/menu/README.md"
     },
     "Modal": {
       "status": "missing"
@@ -100,83 +100,83 @@
       "status": "giro",
       "widget": "GiroPopover",
       "widgetbook": "material-3-components/data-display/popover/default",
-      "readme": "lib/components/popover/README.md"
+      "readme": "lib/src/components/popover/README.md"
     },
     "Quantity": {
       "status": "giro",
       "widget": "GiroQuantity",
       "widgetbook": "material-3-components/input/quantity/default",
-      "readme": "lib/components/quantity/README.md"
+      "readme": "lib/src/components/quantity/README.md"
     },
     "Radio": {
       "status": "theme",
       "widget": "Radio",
       "widgetbook": "material-3-components/selection/radio/default",
-      "readme": "lib/components/radio/README.md"
+      "readme": "lib/src/components/radio/README.md"
     },
     "Search": {
       "status": "giro",
       "widget": "GiroSearch",
       "replaces": ["SearchBar"],
       "widgetbook": "material-3-components/input/search/default",
-      "readme": "lib/components/search/README.md"
+      "readme": "lib/src/components/search/README.md"
     },
     "Select": {
       "status": "giro",
       "widget": "GiroSelect",
       "replaces": ["DropdownButton", "DropdownButtonFormField", "DropdownMenu"],
       "widgetbook": "material-3-components/input/select/default",
-      "readme": "lib/components/select/README.md"
+      "readme": "lib/src/components/select/README.md"
     },
     "Switch": {
       "status": "theme",
       "widget": "Switch",
       "widgetbook": "material-3-components/selection/switch/default",
-      "readme": "lib/components/switch/README.md"
+      "readme": "lib/src/components/switch/README.md"
     },
     "Table": {
       "status": "theme",
       "widget": "DataTable",
       "widgetbook": "material-3-components/data-display/table/default",
-      "readme": "lib/components/table/README.md"
+      "readme": "lib/src/components/table/README.md"
     },
     "TextArea": {
       "status": "giro",
       "widget": "GiroTextArea",
       "widgetbook": "material-3-components/input/textarea/default",
-      "readme": "lib/components/text_area/README.md"
+      "readme": "lib/src/components/text_area/README.md"
     },
     "TextField": {
       "status": "giro",
       "widget": "GiroTextField",
       "replaces": ["TextField", "TextFormField"],
       "widgetbook": "material-3-components/input/textfield/default",
-      "readme": "lib/components/text_field/README.md"
+      "readme": "lib/src/components/text_field/README.md"
     },
     "Toast": {
       "status": "giro",
       "widget": "GiroToast",
       "replaces": ["SnackBar"],
       "widgetbook": "material-3-components/communication/toast/default",
-      "readme": "lib/components/toast/README.md"
+      "readme": "lib/src/components/toast/README.md"
     },
     "ToggleButton": {
       "status": "theme",
       "widget": "SegmentedButton",
       "widgetbook": "material-3-components/selection/segmented-button/default",
-      "readme": "lib/components/toggle_button/README.md"
+      "readme": "lib/src/components/toggle_button/README.md"
     },
     "Tooltip": {
       "status": "theme",
       "widget": "Tooltip",
       "widgetbook": "material-3-components/data-display/tooltips/basic",
-      "readme": "lib/components/tooltip/README.md"
+      "readme": "lib/src/components/tooltip/README.md"
     },
     "VerificationCode": {
       "status": "giro",
       "widget": "GiroVerificationCode",
       "widgetbook": "material-3-components/input/verification-code/default",
-      "readme": "lib/components/verification_code/README.md"
+      "readme": "lib/src/components/verification_code/README.md"
     },
     "VirtualKeyboard": {
       "status": "missing"

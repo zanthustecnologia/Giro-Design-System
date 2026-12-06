@@ -37,7 +37,7 @@ void main() {
 
 O pacote não reexporta o Material: importe também o `material.dart`.
 
-Com o tema, os widgets do Material saem com o visual do Giro: botões, campos, chips, menus, diálogos, seletores de data e hora, switch, checkbox e radio. Detalhes do tema (tipografia, densidade, ícones) em [`lib/theme/README.md`](lib/theme/README.md).
+Com o tema, os widgets do Material saem com o visual do Giro: botões, campos, chips, menus, diálogos, seletores de data e hora, switch, checkbox e radio. Detalhes do tema (tipografia, densidade, ícones) em [`lib/src/theme/README.md`](lib/src/theme/README.md).
 
 ## Marca
 
@@ -71,12 +71,12 @@ GiroTextField(
 
 | Componente | Documentação |
 | --- | --- |
-| `GiroButton` | [`lib/components/buttons/giro_button.dart`](lib/components/buttons/giro_button.dart) |
-| `GiroTextField` | [`lib/components/text_field/README.md`](lib/components/text_field/README.md) |
-| `GiroSelect` | [`lib/components/select/README.md`](lib/components/select/README.md) |
-| `GiroDialog` | [`lib/components/dialogs/README.md`](lib/components/dialogs/README.md) |
+| `GiroButton` | [`lib/src/components/buttons/giro_button.dart`](lib/src/components/buttons/giro_button.dart) |
+| `GiroTextField` | [`lib/src/components/text_field/README.md`](lib/src/components/text_field/README.md) |
+| `GiroSelect` | [`lib/src/components/select/README.md`](lib/src/components/select/README.md) |
+| `GiroDialog` | [`lib/src/components/dialogs/README.md`](lib/src/components/dialogs/README.md) |
 
-Os widgets do Material que recebem tema do Giro também têm README em `lib/components` (checkbox, chips, date picker, menu, radio, switch). A situação de cada componente do Giro no Flutter está em [Componentes](https://giro.zanthusonline.com.br/componentes).
+Os widgets do Material que recebem tema do Giro também têm README em `lib/src/components` (checkbox, chips, date picker, menu, radio, switch). A situação de cada componente do Giro no Flutter está em [Componentes](https://giro.zanthusonline.com.br/componentes).
 
 ## Tokens
 

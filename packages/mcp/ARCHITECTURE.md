@@ -291,7 +291,7 @@ Começar com 5 recipes dos padrões mais usados. Expandir conforme demanda real 
 
 **Pré-requisitos:**
 
-- `packages/flutter/lib/components/` estar organizado com arquivos de tipos Dart legíveis
+- `packages/flutter/lib/src/components/` estar organizado com arquivos de tipos Dart legíveis
 - Decidir a estratégia de extração: parser manual em TypeScript, Dart Analysis Server, ou JSON intermediário gerado por um script Dart
 
 **O que fazer:**

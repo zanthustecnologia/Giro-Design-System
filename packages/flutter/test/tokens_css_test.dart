@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_giro/tokens/giro_css_values.dart';
-import 'package:flutter_giro/tokens/giro_tokens.dart';
+import 'package:flutter_giro/src/tokens/giro_css_values.dart';
+import 'package:flutter_giro/src/tokens/giro_tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Os tokens do Dart e o CSS saem do mesmo JSON, por geradores diferentes. Este teste lê o

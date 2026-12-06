@@ -28,7 +28,7 @@ O pacote segue 4 camadas. Um lugar para valores (a camada 1), os outros para reg
 
 | Camada | Arquivo | Regra |
 | --- | --- | --- |
-| 1. Tokens | `lib/tokens/` | Gerada dos mesmos JSON do React (`GiroTokens`, `GiroPalette`, `GiroColorScheme`, `Giro<Componente>Spec`). Ninguém edita à mão. **Único lugar com valores.** |
+| 1. Tokens | `lib/src/tokens/` | Gerada dos mesmos JSON do React (`GiroTokens`, `GiroPalette`, `GiroColorScheme`, `Giro<Componente>Spec`). Ninguém edita à mão. **Único lugar com valores.** |
 | 2. Tema do componente | `<componente>_theme.dart` | Como o Material aplica o Giro: liga cada token do Spec a uma propriedade do tema do Material (`minimumSize ← lgHeight`, `hovered ← filledBackgroundHover`). Só regras, sem números nem cores. |
 | 3. Tema | `giro_theme.dart` | `applyGiroTheme()` junta os temas dos componentes, com o esquema de cores claro ou escuro e a marca. Todo widget nativo herda o Giro. |
 | 4. Componente próprio | `giro_<componente>.dart` | Só quando a API do Material não expressa a regra do Giro. Lê do Spec, nunca define valores. |
@@ -77,7 +77,7 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 
 ### 1. Tokens gerados — feito
 
-- `packages/tokens/scripts/build-dart.mjs` gera, dos mesmos JSON do React, `GiroTokens`, `GiroPalette`, `GiroColorScheme` (`light(paleta)` e `dark(paleta)`) e `Giro<Componente>Spec`, e copia para `lib/tokens/`.
+- `packages/tokens/scripts/build-dart.mjs` gera, dos mesmos JSON do React, `GiroTokens`, `GiroPalette`, `GiroColorScheme` (`light(paleta)` e `dark(paleta)`) e `Giro<Componente>Spec`, e copia para `lib/src/tokens/`.
 - As referências continuam referências: cada papel de cor aponta para a paleta, como o CSS aponta para o core. O gerador recusa o que o Dart não representaria igual (referência inexistente, componente apontando para cor core).
 - `test/tokens_css_test.dart` compara cada token do Dart com o CSS gerado, no claro, no escuro e com todas as cores da marca trocadas.
 
@@ -89,6 +89,7 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 - Os componentes que ainda não passaram para os tokens gerados usam uma cópia interna e congelada dos tokens antigos (`lib/src/legacy_tokens.dart`, fora da API pública). Ela sai no passo 4.
 - Os `<componente>_tokens.dart` saíram da API pública.
 - Widgetbook: sem o tema que não era usado, sem APIs depreciadas (o Radio usa o `RadioGroup`), sem nenhum aviso no analyzer.
+- Depois do passo 7: todo o código foi para `lib/src/`, e a API pública é só o que o `flutter_giro.dart` exporta (no Widgetbook, a regra `implementation_imports` barra import de `src/`). Saiu o `intl`, que não era usado. Decidido: os textos dos componentes ficam em português, fixos como no React.
 
 ### 3. Tema e marca — feito
 
@@ -109,15 +110,15 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 - **Testes dos temas:** `test/component_themes_test.dart` confere as cores dos Specs no claro, no escuro e com outra marca, desenha cada componente nos três temas, e confere que os componentes do Giro saem com o Giro sem o tema. Ele achou um erro antigo: com rótulo longo ou texto grande, os botões do GiroDialog estouravam a largura. Agora eles se empilham (`OverflowBar`).
 - **Diferenças do Flutter, registradas:** o foco do botão é uma borda por fora, sem o afastamento do CSS; o do switch é o halo do Material.
 - **Revisão visual de todos os casos do Widgetbook** (claro, escuro, marca de exemplo e os overlays): achou e corrigiu
-  - a tipografia: cada papel do Material recebia o passo do Giro de mesmo nome, um passo maior (o cabeçalho do seletor de data saía com 40 px em negrito e quebrava). Agora cada papel recebe o passo de tamanho mais próximo (tabela em `lib/theme/README.md`), com teste;
+  - a tipografia: cada papel do Material recebia o passo do Giro de mesmo nome, um passo maior (o cabeçalho do seletor de data saía com 40 px em negrito e quebrava). Agora cada papel recebe o passo de tamanho mais próximo (tabela em `lib/src/theme/README.md`), com teste;
   - a Figtree nos campos: o `giroFont` copiava a família já prefixada (`packages/flutter_giro/Figtree`), o `Text` somava o pacote de novo e a fonte caía no Roboto. Teste novo confere a família no texto desenhado;
   - a altura dos botões no web e no desktop: a densidade compacta tirava 8 px (36 em vez de 44). O estilo fixa a densidade padrão, com teste;
   - cores que o `copyWith` não tira do esquema (`canvasColor`, `cardColor`, `dividerColor`): o BottomNavigationBar saía rosado, com o fundo do Material;
   - o `ElevatedButton` (sem variante no Giro) agora usa o estilo do secundário; a terciária, que o Material usa no AM/PM do seletor de hora, é a marca (saía na secundária, verde);
-  - seletores de data e hora com tema próprio, do `GiroCalendarSpec` e do `GiroDialogSpec` (`lib/components/date_picker/`);
+  - seletores de data e hora com tema próprio, do `GiroCalendarSpec` e do `GiroDialogSpec` (`lib/src/components/date_picker/`);
   - no Widgetbook, o SnackBar saía no rodapé da ferramenta, com o tema dela: o caso de uso tem o próprio `ScaffoldMessenger`.
 - **Véu dos diálogos:** `opacity.scrim` passou a 0,3 (`opacity.30`, novo na escala), o valor do React. O Dialog, o Modal e o Drawer do React leem o token (antes, 0,3 fixo no SCSS), sem mudança visual; o véu do Flutter passou de 0,48 a 0,3.
-- **Menus** (`lib/components/menu`): `MenuAnchor`, `MenuBar`, `DropdownMenu` e `PopupMenuButton` saem com a caixa, os itens e o hover do Menu do React, pelo `GiroMenuSpec`. Ficam de fora o espaço entre os itens do `MenuAnchor`, a altura e a largura do item do `PopupMenuButton` e o `DropdownButton` antigo, que não lê o tema; o README do menu explica cada caso.
+- **Menus** (`lib/src/components/menu`): `MenuAnchor`, `MenuBar`, `DropdownMenu` e `PopupMenuButton` saem com a caixa, os itens e o hover do Menu do React, pelo `GiroMenuSpec`. Ficam de fora o espaço entre os itens do `MenuAnchor`, a altura e a largura do item do `PopupMenuButton` e o `DropdownButton` antigo, que não lê o tema; o README do menu explica cada caso.
 - **Lado a lado com o Storybook** (Button, TextField, Select, Checkbox, Radio, Switch, Chips, Dialog e Menu): botões batem. Corrigidos:
   - campos: o texto começava 20 px dentro da borda (o vão do rótulo flutuante somava 4 px); agora 17, como no React. Placeholder e ajuda clareiam quando o campo está desabilitado;
   - densidade: o `applyGiroTheme` fixa a padrão, porque o React não tem densidade. O chip tinha 29 px no desktop e na web; agora 33;

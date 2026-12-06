@@ -50,7 +50,7 @@ pnpm --filter @giro-ds/tokens build
 
 Ele escreve:
 
-- `packages/flutter/lib/tokens/*.dart`: não edite, mude o JSON;
+- `packages/flutter/lib/src/tokens/*.dart`: não edite, mude o JSON;
 - `packages/tokens/build/dart/names.json`: o nome no Flutter de cada token. O Hub (páginas de Fundamentos) e o MCP (`list-giro-tokens`, `resolve-giro-token`) leem dele.
 
 O teste `tokens_css_test.dart` confere os valores do Dart com os do CSS.
@@ -92,7 +92,7 @@ flutter test
 ## Componente novo
 
 1. Tokens do componente no JSON (`packages/tokens/src/components`), com os valores do React. Rode o build dos tokens.
-2. Se o widget do Material resolve, só o tema: uma função de estilo em `lib/components/<nome>/` lendo o `Giro<Componente>Spec`, aplicada no `applyGiroTheme`. Senão, o componente `Giro<Nome>`, exportado em `flutter_giro.dart`.
+2. Se o widget do Material resolve, só o tema: uma função de estilo em `lib/src/components/<nome>/` lendo o `Giro<Componente>Spec`, aplicada no `applyGiroTheme`. Senão, o componente `Giro<Nome>`, exportado em `flutter_giro.dart`.
 3. Teste em `test/`, comparando medidas e cores com o React.
 4. Exemplo no Widgetbook (`apps/widgetbook-flutter/lib/stories`).
 5. README do componente e a situação no Flutter em `packages/flutter/components.json` (o Hub e o MCP leem dele; o `components_status_test.dart` confere).
