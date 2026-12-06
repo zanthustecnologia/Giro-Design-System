@@ -64,7 +64,12 @@ class GiroDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (title != null) ...[
-                Text(title!, style: giroDialogTitleStyle(spec, font)),
+                // O título dá nome à janela, como o do AlertDialog.
+                Semantics(
+                  header: true,
+                  namesRoute: true,
+                  child: Text(title!, style: giroDialogTitleStyle(spec, font)),
+                ),
                 const SizedBox(height: GiroDialogSpec.titleMarginBottom),
               ],
               if (bodyContent != null) ...[

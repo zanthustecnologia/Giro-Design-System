@@ -227,7 +227,10 @@ class _GiroFileUploadState extends State<GiroFileUpload> {
 
     final Widget content;
     if (files.isNotEmpty) {
+      // Cada arquivo e cada "remover" num nó próprio: sem isso, eles se juntam ao aviso.
       content = Semantics(
+        container: true,
+        explicitChildNodes: true,
         liveRegion: true,
         label: '${files.length} arquivo${files.length == 1 ? '' : 's'} selecionado${files.length == 1 ? '' : 's'}',
         child: Wrap(
@@ -456,6 +459,7 @@ class _ThumbState extends State<_Thumb> {
                   onShowFocusHighlight: (v) => setState(() => _focused = v),
                   actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => widget.onRemove())},
                   child: Semantics(
+                    container: true,
                     button: true,
                     label: 'Remover ${file.name}',
                     child: GestureDetector(
