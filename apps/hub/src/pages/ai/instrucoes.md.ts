@@ -45,7 +45,7 @@ export function GET() {
 
   const text = `# Giro Design System: instruções para IA
 
-> Fonte oficial: ${SITE} · \`@giro-ds/react\` ${VERSIONS.react} · \`@giro-ds/tokens\` ${VERSIONS.tokens}
+> Fonte oficial: ${SITE} · \`@giro-ds/react\` ${VERSIONS.react} · \`@giro-ds/tokens\` ${VERSIONS.tokens} · \`flutter_giro\` ${VERSIONS.flutter}
 
 ## Como usar este texto
 

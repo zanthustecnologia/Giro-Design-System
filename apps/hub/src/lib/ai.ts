@@ -13,6 +13,7 @@ import { cssVar, describe, resolvedValue, tokens } from './tokens';
 import { COMPONENTS as GENERATED } from '../../../../packages/mcp/src/data/components.generated';
 import reactPackage from '../../../../packages/react/package.json';
 import tokensPackage from '../../../../packages/tokens/package.json';
+import flutterPubspec from '../../../../packages/flutter/pubspec.yaml?raw';
 import { DOCS, HUB } from '../components/links';
 import { CATALOG, type CatalogEntry } from '../data/components';
 import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
@@ -20,7 +21,11 @@ import { FOUNDATION_GROUPS, FOUNDATION_PAGES, foundationHref } from '../data/fou
 
 export { AI_FILES, SITE };
 
-export const VERSIONS = { react: reactPackage.version, tokens: tokensPackage.version };
+/** Versão do flutter_giro, do pubspec.yaml (o build para se não achar). */
+const flutterVersion = /^version:\s*(\S+)/m.exec(flutterPubspec)?.[1];
+if (!flutterVersion) throw new Error('Sem versão em packages/flutter/pubspec.yaml.');
+
+export const VERSIONS = { react: reactPackage.version, tokens: tokensPackage.version, flutter: flutterVersion };
 
 /** `TextField` → `text-field`. */
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
@@ -148,7 +153,9 @@ export const CODE_RULES = [
   'Não use valores fixos (hex, px), tokens core (`--color-neutral-900`, `--color-brand-primary-500`, `--spacing-16`) nem os tokens legados (`--color-brand-primary-default`, `--color-neutral-low-default`, `--border-radius-8`).',
   'Não sobrescreva tokens semânticos nem de componente. A única sobrescrita permitida é o contrato de marca do produto, no `:root`.',
   "Tema escuro: `document.documentElement.dataset.theme = 'dark'`.",
-  'Flutter: `flutter pub add flutter_giro` e `applyGiroTheme(ThemeData.light())`. Os componentes Flutter disponíveis estão no catálogo.',
+  'Flutter: `flutter pub add flutter_giro`. No `MaterialApp`, `theme: applyGiroTheme(ThemeData.light())` e `darkTheme: applyGiroTheme(ThemeData.dark())`; a marca do produto entra em `brand:`. Importe `package:flutter/material.dart` e `package:flutter_giro/flutter_giro.dart`.',
+  'Flutter: use o componente do Giro quando ele existir (`GiroButton`, `GiroTextField`, `GiroSelect`, `GiroDialog`); nos outros, o widget do Material, que recebe o visual do tema. A situação de cada componente no Flutter está no catálogo.',
+  'Flutter: cores de `GiroColorScheme.of(context)` (seguem claro, escuro e marca) e medidas de `GiroTokens`, com o nome do token em camelCase (`--space-inset-md` → `GiroTokens.spaceInsetMd`). Nada de `Color(0x...)` nem número solto. Ícones Fluent (`FluentIcons`), nunca os `Icons.` do Material.',
 ];
 
 /** Como escolher o token pelo papel. */

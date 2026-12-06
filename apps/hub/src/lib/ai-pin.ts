@@ -46,16 +46,17 @@ export interface Pinned {
 }
 
 /** O texto fixo, com as versões do Giro de agora (`VERSIONS`, em lib/ai.ts). */
-export const pinText = (versions: { react: string; tokens: string }) => `Uso o Giro Design System (da Zanthus e da Neos) em React e Flutter. Em tudo o que eu pedir de interface, código ou texto de produto:
+export const pinText = (versions: { react: string; tokens: string; flutter: string }) => `Uso o Giro Design System (da Zanthus e da Neos) em React e Flutter. Em tudo o que eu pedir de interface, código ou texto de produto:
 
 - Siga o Giro. As regras, os componentes com as props e os tokens estão em ${SITE}${AI_FILES.instructions}. Se o arquivo giro-completo.md estiver anexado, use-o também; se o link mostrar uma versão mais nova que a do arquivo, vale o link.
 - Use só componentes de @giro-ds/react e só as props listadas na página de cada um. Nunca invente componente, prop ou token.
 - No CSS, use só tokens semânticos, como var(--color-text-primary) e var(--space-container-md). Nada de hex, px fixo, tokens core ou legados.
+- No Flutter, use o flutter_giro: applyGiroTheme no MaterialApp, o componente Giro quando existir (GiroButton), senão o widget do Material. Cores e medidas dos tokens (GiroColorScheme.of(context), GiroTokens); ícones Fluent.
 - Se o Giro não tem o que a tarefa pede, diga que não tem e proponha uma saída com o que existe.
 - Se não conseguir abrir o link nem achar a resposta no arquivo, diga isso. Não suponha.
 - Antes de entregar código, confira cada componente e cada prop na página dele.
 
-Versão do Giro destas instruções: @giro-ds/react ${versions.react}, @giro-ds/tokens ${versions.tokens}.`;
+Versão do Giro destas instruções: @giro-ds/react ${versions.react}, @giro-ds/tokens ${versions.tokens}, flutter_giro ${versions.flutter}.`;
 
 export interface PinGuide {
   /** Na URL (`/ia/fixar?ia=chatgpt`) e na âncora. */
