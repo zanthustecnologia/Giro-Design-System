@@ -385,6 +385,7 @@
   --search-radius: var(--radius-sm);
   --search-padding-inline: var(--space-inset-md);
   --search-gap: var(--space-gap-md);
+  --search-height: var(--size-component-lg);
   --search-background: var(--color-surface-default);
   --search-border-width-default: var(--border-width-default);
   --search-border-width-focus: var(--border-width-medium);
@@ -400,6 +401,7 @@
   --search-icon-color-default: var(--color-icon-brand);
   --search-icon-color-disabled: var(--color-icon-disabled);
   --search-clear-input-padding: var(--space-inset-xl);
+  --search-clear-size: 30px;
   --search-clear-radius: var(--radius-round);
   --search-clear-background-hover: var(--color-surface-sunken);
   --select-scrollbar-thumb: var(--color-border-strong);

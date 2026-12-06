@@ -96,8 +96,10 @@
       "readme": "lib/components/radio/README.md"
     },
     "Search": {
-      "status": "material",
-      "widget": "SearchBar"
+      "status": "giro",
+      "widget": "GiroSearch",
+      "widgetbook": "material-3-components/input/search/default",
+      "readme": "lib/components/search/README.md"
     },
     "Select": {
       "status": "giro",

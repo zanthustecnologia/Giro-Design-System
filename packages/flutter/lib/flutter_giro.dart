@@ -16,6 +16,7 @@ export 'theme/giro_brand_contrast.dart' show GiroBrandContrastIssue, giroBrandCo
 export 'components/buttons/giro_button.dart';
 export 'components/dialogs/giro_dialog.dart';
 export 'components/drawer/giro_drawer.dart';
+export 'components/search/giro_search.dart';
 export 'components/select/giro_select.dart';
 export 'components/text_field/giro_text_field.dart';
 export 'components/toast/giro_toast.dart';

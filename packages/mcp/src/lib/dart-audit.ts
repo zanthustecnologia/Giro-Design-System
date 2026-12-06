@@ -28,6 +28,7 @@ const GIRO_REPLACES: Record<string, string[]> = {
   GiroSelect: ['DropdownButton', 'DropdownButtonFormField', 'DropdownMenu'],
   GiroDialog: ['AlertDialog'],
   GiroToast: ['SnackBar'],
+  GiroSearch: ['SearchBar'],
 };
 
 /** Token categories by the Dart parameter or constructor that takes the length. */

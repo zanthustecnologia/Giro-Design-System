@@ -114,8 +114,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "int? _escolhido = 0;\n\nColumn(\n  children: [\n    for (final opcao in [0, 1, 2])\n      Radio<int>(\n        value: opcao,\n        groupValue: _escolhido,\n        onChanged: (v) => setState(() => _escolhido = v),\n      ),\n  ],\n)\n\n// Desabilitado\nconst Radio<int>(value: 0, groupValue: 0, onChanged: null)"
   },
   "Search": {
-    "status": "material",
-    "widget": "SearchBar"
+    "status": "giro",
+    "widget": "GiroSearch",
+    "widgetbook": "material-3-components/input/search/default",
+    "readme": "lib/components/search/README.md",
+    "example": "GiroSearch(\n  placeholder: 'Buscar pedido',\n  onSearch: filtrar,\n)\n\n// Busca só no Enter\nGiroSearch(\n  placeholder: 'Buscar cliente',\n  searchMode: GiroSearchMode.onEnter,\n  onSearch: buscarCliente,\n)"
   },
   "Select": {
     "status": "giro",

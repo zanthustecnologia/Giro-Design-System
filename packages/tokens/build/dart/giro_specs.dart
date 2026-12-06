@@ -1343,6 +1343,9 @@ class GiroSearchSpec {
   /// `--search-gap`
   static const double gap = GiroTokens.spaceGapMd;
 
+  /// `--search-height`
+  static const double height = GiroTokens.sizeComponentLg;
+
   /// `--search-border-width-default`
   static const double borderWidthDefault = GiroTokens.borderWidthDefault;
 
@@ -1357,6 +1360,9 @@ class GiroSearchSpec {
 
   /// `--search-clear-input-padding`
   static const double clearInputPadding = GiroTokens.spaceInsetXl;
+
+  /// `--search-clear-size`
+  static const double clearSize = 30.0;
 
   /// `--search-clear-radius`
   static const double clearRadius = GiroTokens.radiusRound;

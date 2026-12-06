@@ -8,7 +8,7 @@
   justify-content: center;
   position: relative;
   width: 100%;
-  height: scale(44px);
+  height: scale(var(--search-height, 44px));
   box-sizing: border-box;
   padding: 0 scale(var(--search-padding-inline, var(--spacing-16)));
   gap: scale(var(--search-gap, var(--spacing-16)));
@@ -89,8 +89,8 @@
   &ClearIcon {
     position: absolute;
     right: var(--search-icon-offset, var(--spacing-16));
-    width: scale(30px);
-    height: scale(30px);
+    width: scale(var(--search-clear-size, 30px));
+    height: scale(var(--search-clear-size, 30px));
     cursor: pointer;
     display: flex;
     align-items: center;

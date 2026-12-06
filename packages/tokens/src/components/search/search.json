@@ -6,6 +6,7 @@
     "radius":        { "value": "{radius.sm}",             "type": "borderRadius" },
     "paddingInline": { "value": "{space.inset.md}",        "type": "dimension" },
     "gap":           { "value": "{space.gap.md}",          "type": "dimension" },
+    "height":        { "value": "{size.component.lg}",     "type": "dimension" },
     "background":    { "value": "{color.surface.default}", "type": "color" },
     "borderWidth": {
       "default": { "value": "{border.width.default}", "type": "borderWidth" },
@@ -32,6 +33,7 @@
     },
     "clear": {
       "inputPadding":    { "value": "{space.inset.xl}",       "type": "dimension" },
+      "size":            { "value": "30px",                  "type": "dimension" },
       "radius":          { "value": "{radius.round}",         "type": "borderRadius" },
       "backgroundHover": { "value": "{color.surface.sunken}", "type": "color" }
     }

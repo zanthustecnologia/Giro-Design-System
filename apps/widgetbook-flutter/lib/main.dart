@@ -25,6 +25,7 @@ import 'stories/navigation_rail/navigation_rail_story.dart';
 import 'stories/navigation/navigation_story.dart';
 import 'stories/popup_menu/popup_menu_story.dart';
 import 'stories/progress/progress_story.dart';
+import 'stories/search/search_story.dart';
 import 'stories/slider/slider_story.dart';
 import 'stories/snackbar/snackbar_story.dart';
 import 'stories/tabs/tabs_story.dart';
@@ -115,6 +116,7 @@ class WidgetbookApp extends StatelessWidget {
               children: [
                 textFieldStory(),
                 selectStory(),
+                searchStory(),
               ],
             ),
 

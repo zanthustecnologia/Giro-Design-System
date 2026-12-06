@@ -223,6 +223,43 @@ void main() {
         expect(tester.getSize(find.byType(ListTile).first).height, GiroListItemSpec.height);
       });
 
+      test('search bar: borda de cada estado, altura e sem sombra, como o React', () {
+        final bar = theme.searchBarTheme;
+        final spec = GiroSearchSpec(colors);
+
+        expect(bar.side!.resolve({})!.color, spec.borderDefault);
+        expect(bar.side!.resolve({WidgetState.hovered})!.color, spec.borderHover);
+        expect(bar.side!.resolve({WidgetState.focused})!.color, spec.borderFocus);
+        expect(bar.side!.resolve({WidgetState.focused})!.width, GiroSearchSpec.borderWidthFocus);
+        expect(bar.side!.resolve({WidgetState.disabled})!.color, spec.borderDisabled);
+        expect(bar.elevation!.resolve({}), 0);
+        expect(bar.constraints!.maxHeight, GiroSearchSpec.height);
+        expect(bar.hintStyle!.resolve({})!.color, spec.colorPlaceholder);
+      });
+
+      testWidgets('GiroSearch: busca a cada letra ou no Enter, e limpa', (tester) async {
+        final searched = <String>[];
+        await tester.pumpWidget(_app(theme, Column(children: [
+          GiroSearch(placeholder: 'Na hora', onSearch: searched.add),
+          GiroSearch(placeholder: 'No Enter', searchMode: GiroSearchMode.onEnter, onSearch: searched.add),
+        ])));
+
+        await tester.enterText(find.byType(TextField).first, 'ab');
+        await tester.pump();
+        expect(searched, ['ab']);
+        await tester.tap(find.byIcon(FluentIcons.dismiss_16_regular));
+        await tester.pump();
+        expect(searched, ['ab', '']);
+        expect(find.byIcon(FluentIcons.dismiss_16_regular), findsNothing);
+
+        searched.clear();
+        await tester.enterText(find.byType(TextField).last, 'pedido');
+        expect(searched, isEmpty);
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        expect(searched, ['pedido']);
+        expect(tester.getSize(find.byType(SearchBar).first).height, GiroSearchSpec.height);
+      });
+
       test('densidade padrão em qualquer plataforma, como o React', () {
         expect(theme.visualDensity, VisualDensity.standard);
       });

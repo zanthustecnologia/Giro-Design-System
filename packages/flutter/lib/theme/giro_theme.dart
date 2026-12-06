@@ -12,6 +12,7 @@ import '../components/drawer/drawer_theme.dart';
 import '../components/list_item/list_item_theme.dart';
 import '../components/menu/menu_theme.dart';
 import '../components/radio/radio_theme.dart';
+import '../components/search/search_theme.dart';
 import '../components/switch/switch_theme.dart';
 import '../components/toast/toast_theme.dart';
 import '../components/tooltip/tooltip_theme.dart';
@@ -114,6 +115,7 @@ ThemeData applyGiroTheme(
     badgeTheme: giroBadgeTheme(GiroBadgeSpec(colors), font),
     drawerTheme: giroDrawerTheme(GiroDrawerSpec(colors)),
     listTileTheme: giroListTileTheme(GiroListItemSpec(colors), font),
+    searchBarTheme: giroSearchBarTheme(GiroSearchSpec(colors), font),
   );
 }
 
