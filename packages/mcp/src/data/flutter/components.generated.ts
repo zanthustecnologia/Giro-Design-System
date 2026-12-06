@@ -8,9 +8,11 @@ import type { FlutterComponent } from '../../types.js';
 /** Situação de cada componente do Giro no Flutter, pelo nome oficial (Figma e React). */
 export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Avatar": {
-    "status": "material",
-    "widget": "CircleAvatar",
-    "widgetbook": "material-3-components/data-display/avatars/with-initials"
+    "status": "giro",
+    "widget": "GiroAvatar",
+    "widgetbook": "material-3-components/data-display/avatars/with-initials",
+    "readme": "lib/components/avatar/README.md",
+    "example": "const GiroAvatar(text: 'AM')\n\nGiroAvatar(image: NetworkImage(fotoUrl), text: 'AM', size: GiroSize.sm)\n\nconst GiroAvatar(icon: FluentIcons.person_24_regular, semanticLabel: 'Perfil')"
   },
   "Badge": {
     "status": "theme",

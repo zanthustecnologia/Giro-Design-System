@@ -1,6 +1,14 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
+
+GiroSize _size(BuildContext context) => context.knobs.object.dropdown<GiroSize>(
+      label: 'Tamanho',
+      options: const [GiroSize.lg, GiroSize.sm],
+      initialOption: GiroSize.lg,
+      labelBuilder: (v) => v.name,
+    );
 
 WidgetbookComponent avatarsStory() {
   return WidgetbookComponent(
@@ -9,43 +17,28 @@ WidgetbookComponent avatarsStory() {
       WidgetbookUseCase(
         name: 'With Initials',
         builder: (context) {
-          final initials = context.knobs.string(label: 'Initials', initialValue: 'AB');
-          
-          return Center(
-            child: CircleAvatar(
-              radius: 32,
-              child: Text(initials),
-            ),
-          );
+          final initials = context.knobs.string(label: 'Iniciais', initialValue: 'AM');
+          return Center(child: GiroAvatar(text: initials, size: _size(context)));
         },
       ),
       WidgetbookUseCase(
         name: 'With Icon',
-        builder: (context) {
-          return const Center(
-            child: CircleAvatar(
-              radius: 32,
-              child: Icon(FluentIcons.person_24_regular, size: 32),
-            ),
-          );
-        },
+        builder: (context) => Center(
+          child: GiroAvatar(icon: FluentIcons.person_24_regular, size: _size(context), semanticLabel: 'Perfil'),
+        ),
       ),
       WidgetbookUseCase(
-        name: 'Different Sizes',
-        builder: (context) {
-          return const Center(
-            child: Wrap(
-              spacing: 16,
-              alignment: WrapAlignment.center,
-              children: [
-                CircleAvatar(radius: 16, child: Text('S')),
-                CircleAvatar(radius: 24, child: Text('M')),
-                CircleAvatar(radius: 32, child: Text('L')),
-                CircleAvatar(radius: 40, child: Text('XL')),
-              ],
-            ),
-          );
-        },
+        name: 'Sizes',
+        builder: (context) => const Center(
+          child: Wrap(
+            spacing: GiroTokens.spaceGapMd,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              GiroAvatar(text: 'LG'),
+              GiroAvatar(text: 'SM', size: GiroSize.sm),
+            ],
+          ),
+        ),
       ),
     ],
   );

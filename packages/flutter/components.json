@@ -1,9 +1,10 @@
 {
   "components": {
     "Avatar": {
-      "status": "material",
-      "widget": "CircleAvatar",
-      "widgetbook": "material-3-components/data-display/avatars/with-initials"
+      "status": "giro",
+      "widget": "GiroAvatar",
+      "widgetbook": "material-3-components/data-display/avatars/with-initials",
+      "readme": "lib/components/avatar/README.md"
     },
     "Badge": {
       "status": "theme",

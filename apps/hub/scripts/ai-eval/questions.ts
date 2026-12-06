@@ -116,8 +116,8 @@ export const QUESTIONS: Question[] = [
   { q: 'Posso usar o Menu no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Menu'], answers: ['flutter:Menu:theme'] } },
   { q: 'Checkbox no Flutter', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Checkbox'], answers: ['flutter:Checkbox:theme'] } },
   { q: 'Como mostro um Toast no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Toast'], answers: ['flutter:Toast:giro'] } },
-  { q: 'Dá para usar Avatar no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Avatar'], answers: ['flutter:Avatar:material'] } },
-  { q: 'Existe Quantity no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Quantity'], answers: ['flutter:Quantity:missing'] } },
+  { q: 'Dá para usar Avatar no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Avatar'], answers: ['flutter:Avatar:giro'] } },
+  { q: 'Existe Quantity no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Quantity'], answers: ['flutter:Quantity:giro'] } },
   // Uma tarefa em Flutter traz a situação de cada componente que ela usa.
   {
     q: 'Tela de login em Flutter com e-mail e senha',

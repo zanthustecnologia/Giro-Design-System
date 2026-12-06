@@ -1,5 +1,6 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 WidgetbookComponent listTileStory() {
@@ -36,7 +37,7 @@ WidgetbookComponent listTileStory() {
               width: 400,
               child: Card(
                 child: ListTile(
-                  leading: const CircleAvatar(child: Icon(FluentIcons.person_24_regular)),
+                  leading: const GiroAvatar(icon: FluentIcons.person_24_regular, size: GiroSize.sm),
                   title: const Text('Title'),
                   subtitle: const Text('Subtitle line 1\nSubtitle line 2'),
                   isThreeLine: true,
@@ -95,7 +96,7 @@ WidgetbookComponent listTileStory() {
                   mainAxisSize: MainAxisSize.min,
                   children: List.generate(5, (index) {
                     return ListTile(
-                      leading: CircleAvatar(child: Text('${index + 1}')),
+                      leading: GiroAvatar(text: '${index + 1}', size: GiroSize.sm),
                       title: Text('Item ${index + 1}'),
                       subtitle: Text('Description ${index + 1}'),
                       trailing: const Icon(FluentIcons.chevron_right_24_regular),
