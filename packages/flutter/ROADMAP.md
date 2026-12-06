@@ -61,8 +61,8 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
 - ~~O `applyGiroTheme` não define `colorScheme`: uns 30 widgets do Material saem com o roxo padrão.~~ Passo 3.
 - ~~A Figtree é baixada quando o app roda.~~ Passo 0.
 - ~~O `pubspec.yaml` aceita Flutter 3.0, mas o código usa APIs do Flutter 3.27.~~ Passo 0.
-- GiroSelect: não aceita controle de fora (limpar o formulário não limpa o campo) e não se anuncia como campo ao leitor de tela.
-- GiroTextField: rótulo e erro não chegam ao leitor de tela; a altura fixa pode cortar o texto aumentado (a confirmar).
+- ~~GiroSelect: não aceita controle de fora (limpar o formulário não limpa o campo) e não se anuncia como campo ao leitor de tela.~~ `selections` acompanha o pai, o `reset()` do `Form` limpa o campo e a moldura comum (`GiroFieldFrame`) o anuncia.
+- ~~GiroTextField: rótulo e erro não chegam ao leitor de tela; a altura fixa pode cortar o texto aumentado (a confirmar).~~ A moldura comum dá nome, ajuda e erro ao leitor de tela; com o texto a 200%, a linha cabe (`test/giro_field_test.dart`).
 - ~~O pacote reexporta o `material.dart` inteiro.~~ Passo 2.
 - ~~Um teste só, fora do pipeline; 62 avisos no analyzer.~~ Passos 0 e 2.
 
