@@ -114,41 +114,34 @@ class _GiroTextFieldState extends State<GiroTextField> {
       suffix = IconTheme.merge(data: IconThemeData(size: field.iconSize), child: widget.suffixIcon!);
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (widget.label != null)
-          GiroFieldLabel(text: widget.label!, required: widget.required, error: isError, enabled: widget.enabled),
-        SizedBox(
-          height: field.height,
-          child: TextField(
-            controller: _controller,
-            focusNode: _focusNode,
-            onChanged: widget.onChanged,
-            keyboardType: widget.keyboardType,
-            obscureText: widget.obscureText,
-            enabled: widget.enabled,
-            style: giroFieldTextStyle(field, font, enabled: widget.enabled),
-            decoration: InputDecoration(
-              hintText: widget.hintText,
-              // O erro aparece abaixo (GiroFieldHelper): aqui ele só marca o estado, sem mudar a altura.
-              error: isError ? const SizedBox.shrink() : null,
-              suffixIcon: suffix == null
-                  ? null
-                  : Padding(padding: EdgeInsetsDirectional.only(end: field.iconOffset), child: suffix),
-              suffixIconConstraints: BoxConstraints(minHeight: field.height),
-            ).applyDefaults(giroInputDecorationTheme(field, font)),
-          ),
+    return GiroFieldFrame(
+      field: field,
+      label: widget.label,
+      helperText: widget.helperText,
+      errorText: widget.errorText,
+      required: widget.required,
+      enabled: widget.enabled,
+      child: SizedBox(
+        height: field.height,
+        child: TextField(
+          controller: _controller,
+          focusNode: _focusNode,
+          onChanged: widget.onChanged,
+          keyboardType: widget.keyboardType,
+          obscureText: widget.obscureText,
+          enabled: widget.enabled,
+          style: giroFieldTextStyle(field, font, enabled: widget.enabled),
+          decoration: InputDecoration(
+            hintText: widget.hintText,
+            // O erro aparece abaixo (GiroFieldFrame): aqui ele só marca o estado, sem mudar a altura.
+            error: isError ? const SizedBox.shrink() : null,
+            suffixIcon: suffix == null
+                ? null
+                : Padding(padding: EdgeInsetsDirectional.only(end: field.iconOffset), child: suffix),
+            suffixIconConstraints: BoxConstraints(minHeight: field.height),
+          ).applyDefaults(giroInputDecorationTheme(field, font)),
         ),
-        if (widget.errorText != null || widget.helperText != null)
-          GiroFieldHelper(
-            field: field,
-            text: widget.errorText ?? widget.helperText!,
-            error: isError,
-            enabled: widget.enabled,
-          ),
-      ],
+      ),
     );
   }
 }

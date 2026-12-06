@@ -59,6 +59,16 @@ Quando `suffixIcon` é fornecido e não há botão de limpar ativo:
 - Tamanho `GiroTextFieldSpec.iconSize`, via `IconTheme`
 - Afastado da borda por `GiroTextFieldSpec.iconOffset`
 
+## Acessibilidade
+
+O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`), com as mesmas regras do React (`htmlFor`, `aria-describedby`, `aria-required`, `aria-invalid` e `aria-live`):
+
+- o rótulo dá nome ao campo, e a ajuda ou o erro o descrevem. O leitor de tela lê tudo num nó só, sem repetir o rótulo e a ajuda visíveis;
+- `required` marca o campo como obrigatório, e `errorText` o marca como inválido;
+- o erro é anunciado quando aparece.
+
+Com o texto a 200%, a linha do campo ainda cabe na altura do token (teste em `test/giro_field_test.dart`).
+
 ## Decisões de Implementação
 
 ### `errorText` renderizado externamente

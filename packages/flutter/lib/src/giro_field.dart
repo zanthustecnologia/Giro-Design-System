@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../tokens/giro_specs.dart';
 import '../tokens/giro_tokens.dart';
@@ -141,15 +142,66 @@ InputDecorationTheme giroInputDecorationTheme(GiroFieldStyle f, TextStyle font) 
   );
 }
 
-/// Rótulo do campo (GiroLabelSpec), com o asterisco de obrigatório.
-class GiroFieldLabel extends StatelessWidget {
-  const GiroFieldLabel({
-    required this.text,
-    required this.required,
-    required this.error,
-    required this.enabled,
+/// A moldura de todo campo do Giro: rótulo, o campo e a ajuda ou o erro.
+///
+/// A acessibilidade segue a do React: o rótulo dá nome ao campo (`htmlFor`), a ajuda e o erro
+/// o descrevem (`aria-describedby`), o campo se marca obrigatório e inválido (`aria-required`,
+/// `aria-invalid`) e o erro é anunciado quando aparece (`aria-live`). O rótulo e a ajuda
+/// visíveis ficam fora da árvore de acessibilidade, para não serem lidos duas vezes.
+class GiroFieldFrame extends StatelessWidget {
+  const GiroFieldFrame({
+    required this.field,
+    required this.child,
+    this.label,
+    this.helperText,
+    this.errorText,
+    this.required = false,
+    this.enabled = true,
     super.key,
   });
+
+  final GiroFieldStyle field;
+
+  /// O campo: o TextField, o gatilho do Select.
+  final Widget child;
+  final String? label;
+  final String? helperText;
+
+  /// Com erro, o campo fica inválido e o texto substitui a ajuda.
+  final String? errorText;
+  final bool required;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final error = errorText != null;
+    final message = errorText ?? helperText;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (label != null)
+          ExcludeSemantics(child: _Label(text: label!, required: required, error: error, enabled: enabled)),
+        Semantics(
+          label: label,
+          hint: message,
+          isRequired: required,
+          validationResult: error ? SemanticsValidationResult.invalid : SemanticsValidationResult.none,
+          child: child,
+        ),
+        if (message != null)
+          error
+              ? Semantics(liveRegion: true, child: _Message(field: field, text: message, error: true, enabled: enabled))
+              : ExcludeSemantics(child: _Message(field: field, text: message, error: false, enabled: enabled)),
+      ],
+    );
+  }
+}
+
+/// Rótulo do campo (GiroLabelSpec), com o asterisco de obrigatório.
+class _Label extends StatelessWidget {
+  const _Label({required this.text, required this.required, required this.error, required this.enabled});
 
   final String text;
   final bool required;
@@ -186,14 +238,8 @@ class GiroFieldLabel extends StatelessWidget {
 }
 
 /// Texto de ajuda ou de erro abaixo do campo.
-class GiroFieldHelper extends StatelessWidget {
-  const GiroFieldHelper({
-    required this.field,
-    required this.text,
-    required this.error,
-    required this.enabled,
-    super.key,
-  });
+class _Message extends StatelessWidget {
+  const _Message({required this.field, required this.text, required this.error, required this.enabled});
 
   final GiroFieldStyle field;
   final String text;

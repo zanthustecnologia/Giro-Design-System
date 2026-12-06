@@ -220,7 +220,7 @@ class _Showcase extends StatelessWidget {
             label: 'Tipo',
             hintText: 'Escolha',
             items: [GiroSelectItem(value: 1, label: 'Um', subTitle: 'O primeiro')],
-            initialSelections: [1],
+            selections: [1],
           ),
           const GiroSelect<int>(label: 'Com erro', errorText: 'Obrigatório', items: []),
           Checkbox(value: true, onChanged: (_) {}),

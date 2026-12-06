@@ -126,16 +126,14 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
   - ícones: o Giro usa os Fluent. O tema troca os padrões do Material que alcança (voltar, fechar, menu lateral, seta do submenu); as histórias passaram a `FluentIcons`; o teste de valor solto barra `Icons.` do Material.
 - **Ainda diferente do React:** a caixa do checkbox (18 px; no React, 22) e o radio (18; no React, 20), medidas fixas do Material. Decidido: ficam com o Checkbox e o Radio do Material, sem desenho próprio. O switch tem 52 × 32 (no React, 54 × 34).
 
-### 5. Uma peça para todos os campos
+### 5. Uma peça para todos os campos — feito
 
-Médio.
-
-- Uma peça compartilhada com rótulo, obrigatório, ajuda e erro, já acessível: o rótulo dá nome ao campo e o erro é anunciado quando aparece.
-- GiroTextField e GiroSelect passam a usá-la, e os próximos campos (TextArea, DatePicker) também.
-- GiroSelect aceita controle de fora (valor e limpeza pelo formulário) e se anuncia como campo.
-- Conferir o texto aumentado a 200% nos campos.
-
-**Pronto quando:** os dois campos não têm mais código de rótulo e mensagem próprio, e o leitor de tela anuncia nome, valor e erro.
+- **`GiroFieldFrame`** (`lib/src/giro_field.dart`): rótulo, campo e ajuda ou erro, com a acessibilidade do React. O rótulo dá nome ao campo (`htmlFor`), a ajuda e o erro o descrevem (`aria-describedby`), o campo se marca obrigatório e inválido (`aria-required`, `aria-invalid`), e o erro é anunciado quando aparece (`aria-live`). O rótulo e a ajuda visíveis ficam fora da árvore de acessibilidade, para não serem lidos duas vezes.
+- **GiroTextField e GiroSelect** usam a moldura e não têm mais código de rótulo e mensagem. Antes, o leitor de tela lia o campo de texto só pelo placeholder, e o Select só pelo texto escolhido, sem nome nem papel.
+- **GiroSelect** se anuncia como botão, com a escolha atual como valor e o estado aberto. `initialSelections` virou `selections`, que funciona como o `value` do React: inicia o campo e acompanha o pai (outra lista troca a escolha; lista vazia limpa).
+- **Texto a 200%:** os campos desenham sem estourar, e a linha aumentada cabe na altura do token.
+- **Testes:** `test/giro_field_test.dart`.
+- **Próximos campos** (TextArea, DatePicker) usam a mesma moldura.
 
 ### 6. Acessibilidade e testes
 

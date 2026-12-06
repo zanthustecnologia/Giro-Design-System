@@ -174,7 +174,7 @@ WidgetbookComponent selectStory() {
           GiroSelect<String>(
             label: 'Estado',
             hintText: 'Selecione...',
-            initialSelections: const ['sp'],
+            selections: const ['sp'],
             items: _items,
             width: _width,
           ),

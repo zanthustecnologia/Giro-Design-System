@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import '../../src/giro_font.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import '../../src/giro_field.dart';
@@ -32,7 +33,7 @@ class GiroSelect<T> extends StatefulWidget {
     this.helperText,
     this.required = false,
     this.enabled = true,
-    this.initialSelections = const [],
+    this.selections = const [],
     this.onSelected,
     this.width,
   });
@@ -44,7 +45,10 @@ class GiroSelect<T> extends StatefulWidget {
   final String? helperText;
   final bool required;
   final bool enabled;
-  final List<T> initialSelections;
+
+  /// Os valores escolhidos. Como o `value` do React: iniciam o Select e, quando o pai passa outra
+  /// lista (outra escolha, ou vazia para limpar o campo), o Select passa a mostrá-la.
+  final List<T> selections;
   final List<GiroSelectItem<T>> items;
   final ValueChanged<List<T>>? onSelected;
   final double? width;
@@ -60,7 +64,15 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
   @override
   void initState() {
     super.initState();
-    _selectedValues = List<T>.from(widget.initialSelections);
+    _selectedValues = List<T>.from(widget.selections);
+  }
+
+  @override
+  void didUpdateWidget(GiroSelect<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!listEquals(widget.selections, oldWidget.selections)) {
+      _selectedValues = List<T>.from(widget.selections);
+    }
   }
 
   String? get _triggerLabel {
@@ -229,13 +241,23 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
     final triggerLabel = _triggerLabel;
     final radius = BorderRadius.circular(field.radius);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (widget.label != null)
-          GiroFieldLabel(text: widget.label!, required: widget.required, error: isError, enabled: widget.enabled),
-        SizedBox(
+    return GiroFieldFrame(
+      field: field,
+      label: widget.label,
+      helperText: widget.helperText,
+      errorText: widget.errorText,
+      required: widget.required,
+      enabled: widget.enabled,
+      // Para o leitor de tela, um botão que abre a lista e tem a escolha atual como valor.
+      child: Semantics(
+        button: true,
+        enabled: widget.enabled,
+        expanded: _isOpen,
+        value: triggerLabel,
+        hint: triggerLabel == null ? widget.hintText : null,
+        onTap: widget.enabled ? _openSheet : null,
+        excludeSemantics: true,
+        child: SizedBox(
           height: field.height,
           width: widget.width,
           child: Material(
@@ -248,7 +270,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
                 decoration: InputDecoration(
                   hintText: triggerLabel == null ? widget.hintText : null,
                   enabled: widget.enabled,
-                  // O erro aparece abaixo (GiroFieldHelper): aqui ele só marca o estado.
+                  // O erro aparece abaixo (GiroFieldFrame): aqui ele só marca o estado.
                   error: isError ? const SizedBox.shrink() : null,
                   suffixIcon: Padding(
                     padding: EdgeInsetsDirectional.only(end: field.iconOffset),
@@ -273,14 +295,7 @@ class _GiroSelectState<T> extends State<GiroSelect<T>> {
             ),
           ),
         ),
-        if (widget.errorText != null || widget.helperText != null)
-          GiroFieldHelper(
-            field: field,
-            text: widget.errorText ?? widget.helperText!,
-            error: isError,
-            enabled: widget.enabled,
-          ),
-      ],
+      ),
     );
   }
 }

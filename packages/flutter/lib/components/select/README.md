@@ -49,13 +49,13 @@ Widget principal do componente.
 | Propriedade          | Tipo                        | Padrao              | Descricao                                                                        |
 |----------------------|-----------------------------|---------------------|----------------------------------------------------------------------------------|
 | `variant`            | `GiroSelectVariant`         | `text`              | Define a variante visual dos itens no sheet.                                     |
-| `label`              | `String?`                   | `null`              | Label flutuante acima do campo.                                                  |
+| `label`              | `String?`                   | `null`              | Rótulo acima do campo. Dá nome ao campo para o leitor de tela.                   |
 | `hintText`           | `String?`                   | `null`              | Placeholder exibido quando nenhum item esta selecionado.                         |
 | `errorText`          | `String?`                   | `null`              | Mensagem de erro exibida abaixo do campo. Muda a borda para vermelho.            |
 | `helperText`         | `String?`                   | `null`              | Texto auxiliar exibido abaixo do campo quando nao ha erro.                       |
 | `required`           | `bool`                      | `false`             | Adiciona asterisco vermelho ao lado do label.                                    |
 | `enabled`            | `bool`                      | `true`              | Quando `false`, desabilita o campo (nao abre o sheet).                           |
-| `initialSelections`  | `List<T>`                   | `const []`          | Valores pre-selecionados ao montar o widget.                                     |
+| `selections`         | `List<T>`                   | `const []`          | Valores escolhidos. Como o `value` do React: iniciam o campo e acompanham o pai (outra lista troca a escolha; vazia limpa). |
 | `items`              | `List<GiroSelectItem<T>>`   | Obrigatorio         | Lista de opcoes disponíveis.                                                     |
 | `onSelected`         | `ValueChanged<List<T>>?`    | `null`              | Callback chamado sempre que a selecao muda. Recebe a lista completa de valores.  |
 | `width`              | `double?`                   | `null`              | Largura fixa do campo. Se omitido, expande para preencher o pai.                 |
@@ -81,6 +81,16 @@ Widget principal do componente.
 - Cada item tem no mínimo `GiroSelectSpec.height` de altura, separado do próximo por `itemSpacing`.
 - O item selecionado fica com o fundo `itemBackgroundHover`.
 - O sheet respeita o `viewInsets.bottom` (teclado virtual), caso alguma interacao futura exija isso.
+
+---
+
+## Acessibilidade
+
+O campo usa a moldura comum dos campos (`GiroFieldFrame`, em `lib/src/giro_field.dart`), com as mesmas regras do React:
+
+- o leitor de tela anuncia um botão com o rótulo como nome, a escolha atual como valor (ou o placeholder, sem escolha) e a ajuda como descrição;
+- `required` marca o campo como obrigatório, e `errorText` o marca como inválido;
+- o erro é anunciado quando aparece (região viva, como o `aria-live` do React).
 
 ---
 
@@ -147,7 +157,7 @@ GiroSelect<String>(
 ```dart
 GiroSelect<String>(
   label: 'Estado',
-  initialSelections: const ['sp'],
+  selections: const ['sp'],
   items: const [
     GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
     GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),
@@ -177,7 +187,7 @@ GiroSelect<String>(
 GiroSelect<String>(
   label: 'Estado',
   enabled: false,
-  initialSelections: const ['sp'],
+  selections: const ['sp'],
   items: const [
     GiroSelectItem(value: 'sp', label: 'Sao Paulo'),
   ],
