@@ -122,18 +122,20 @@
       "readme": "lib/components/text_field/README.md"
     },
     "Toast": {
-      "status": "material",
-      "widget": "SnackBar",
-      "widgetbook": "material-3-components/communication/snackbar/basic"
+      "status": "giro",
+      "widget": "GiroToast",
+      "widgetbook": "material-3-components/communication/toast/default",
+      "readme": "lib/components/toast/README.md"
     },
     "ToggleButton": {
       "status": "material",
       "widget": "SegmentedButton"
     },
     "Tooltip": {
-      "status": "material",
+      "status": "theme",
       "widget": "Tooltip",
-      "widgetbook": "material-3-components/data-display/tooltips/basic"
+      "widgetbook": "material-3-components/data-display/tooltips/basic",
+      "readme": "lib/components/tooltip/README.md"
     },
     "VerificationCode": {
       "status": "missing"

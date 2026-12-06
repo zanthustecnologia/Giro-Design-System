@@ -17,4 +17,5 @@ export 'components/buttons/giro_button.dart';
 export 'components/dialogs/giro_dialog.dart';
 export 'components/select/giro_select.dart';
 export 'components/text_field/giro_text_field.dart';
+export 'components/toast/giro_toast.dart';
 export 'types/giro_types.dart';

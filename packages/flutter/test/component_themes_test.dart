@@ -99,6 +99,53 @@ void main() {
         expect(card.color, colors.surfaceDefault);
       });
 
+      test('tooltip: caixa, texto e recuo do GiroTooltipSpec', () {
+        final tooltip = theme.tooltipTheme;
+        final box = tooltip.decoration! as BoxDecoration;
+
+        expect(box.color, GiroTooltipSpec(colors).background);
+        expect(box.borderRadius, BorderRadius.circular(GiroTooltipSpec.radius));
+        expect(tooltip.textStyle!.color, GiroTooltipSpec(colors).color);
+        expect(tooltip.textStyle!.fontSize, GiroTooltipSpec.fontSize);
+        expect(tooltip.padding, const EdgeInsets.symmetric(vertical: GiroTooltipSpec.paddingBlock, horizontal: GiroTooltipSpec.paddingInline));
+      });
+
+      test('snackbar: a caixa do Toast do React, flutuando e sem sombra', () {
+        final snack = theme.snackBarTheme;
+
+        expect(snack.backgroundColor, GiroToastSpec(colors).background);
+        expect(snack.contentTextStyle!.color, GiroToastSpec(colors).color);
+        expect(snack.contentTextStyle!.fontSize, GiroToastSpec.titleFontSize);
+        expect(snack.behavior, SnackBarBehavior.floating);
+        expect(snack.elevation, 0);
+        expect((snack.shape! as RoundedRectangleBorder).borderRadius, BorderRadius.circular(GiroToastSpec.radius));
+      });
+
+      testWidgets('GiroToast: ícone e cor do tipo, título e fechar', (tester) async {
+        await tester.pumpWidget(_app(
+          theme,
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                GiroToast(title: 'Pedido salvo', type: GiroToastType.success),
+              ),
+              child: const Text('Mostrar'),
+            ),
+          ),
+        ));
+        await tester.tap(find.text('Mostrar'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Pedido salvo'), findsOneWidget);
+        final icon = tester.widget<Icon>(find.byIcon(FluentIcons.checkmark_circle_20_filled));
+        expect(icon.color, GiroToastSpec(colors).iconSuccess);
+        expect(tester.getSize(find.byType(SnackBar)).height, greaterThanOrEqualTo(GiroToastSpec.minHeight));
+
+        await tester.tap(find.byIcon(FluentIcons.dismiss_16_filled));
+        await tester.pumpAndSettle();
+        expect(find.text('Pedido salvo'), findsNothing);
+      });
+
       test('densidade padrão em qualquer plataforma, como o React', () {
         expect(theme.visualDensity, VisualDensity.standard);
       });

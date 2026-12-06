@@ -15,6 +15,9 @@ const _exceptions = {
     '1024': 'largura em que o diálogo fica compacto: media query no CSS, que não lê token',
     '0.5': 'altura máxima de metade da tela: 50vh no CSS, que não vira token',
   },
+  'lib/components/toast/giro_toast.dart': {
+    '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
+  },
   'lib/components/dialogs/dialog_theme.dart': {
     '1.3': 'entrelinha da descrição: line-height 1.3 fixo no SCSS do React; a escala de entrelinha é em px',
   },

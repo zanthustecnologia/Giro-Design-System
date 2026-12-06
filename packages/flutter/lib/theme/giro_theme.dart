@@ -10,6 +10,8 @@ import '../components/dialogs/dialog_theme.dart';
 import '../components/menu/menu_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/switch/switch_theme.dart';
+import '../components/toast/toast_theme.dart';
+import '../components/tooltip/tooltip_theme.dart';
 import '../src/giro_field.dart';
 import '../src/giro_font.dart';
 import '../tokens/giro_brand.dart';
@@ -104,6 +106,8 @@ ThemeData applyGiroTheme(
     switchTheme: giroSwitchTheme(GiroSwitchSpec(colors)),
     chipTheme: giroChipsTheme(GiroChipsSpec(colors), font),
     cardTheme: giroCardTheme(GiroCardSpec(colors)),
+    tooltipTheme: giroTooltipTheme(GiroTooltipSpec(colors), font),
+    snackBarTheme: giroSnackBarTheme(GiroToastSpec(colors), font),
   );
 }
 

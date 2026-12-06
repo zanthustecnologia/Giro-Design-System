@@ -140,18 +140,22 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "GiroTextField(\n  label: 'E-mail',\n  hintText: 'exemplo@giro.com',\n  helperText: 'Usado para entrar.',\n  required: true,\n  onChanged: (value) => print(value),\n)"
   },
   "Toast": {
-    "status": "material",
-    "widget": "SnackBar",
-    "widgetbook": "material-3-components/communication/snackbar/basic"
+    "status": "giro",
+    "widget": "GiroToast",
+    "widgetbook": "material-3-components/communication/toast/default",
+    "readme": "lib/components/toast/README.md",
+    "example": "ScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Pedido salvo', type: GiroToastType.success),\n);\n\n// Fica até a pessoa fechar\nScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Sem conexão', type: GiroToastType.alert, automaticClose: false),\n);"
   },
   "ToggleButton": {
     "status": "material",
     "widget": "SegmentedButton"
   },
   "Tooltip": {
-    "status": "material",
+    "status": "theme",
     "widget": "Tooltip",
-    "widgetbook": "material-3-components/data-display/tooltips/basic"
+    "widgetbook": "material-3-components/data-display/tooltips/basic",
+    "readme": "lib/components/tooltip/README.md",
+    "example": "Tooltip(\n  message: 'Excluir pedido',\n  child: IconButton(\n    icon: const Icon(FluentIcons.delete_24_regular),\n    onPressed: excluir,\n  ),\n)"
   },
   "VerificationCode": {
     "status": "missing"

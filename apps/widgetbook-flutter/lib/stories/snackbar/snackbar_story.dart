@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-/// O caso de uso com o próprio ScaffoldMessenger e Scaffold: o SnackBar aparece dentro do
+/// O caso de uso com o próprio ScaffoldMessenger e Scaffold: o Toast aparece dentro do
 /// aparelho e no tema escolhido. Sem eles, sai no rodapé do Widgetbook, com o tema da ferramenta.
 Widget _withSnackBar(String label, SnackBar Function() snackBar) {
   return ScaffoldMessenger(
     child: Scaffold(
       body: Builder(
         builder: (context) => Center(
-          child: ElevatedButton(
+          child: GiroButton.filled(
+            text: label,
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(snackBar()),
-            child: Text(label),
           ),
         ),
       ),
@@ -20,33 +21,32 @@ Widget _withSnackBar(String label, SnackBar Function() snackBar) {
 
 WidgetbookComponent snackbarStory() {
   return WidgetbookComponent(
-    name: 'SnackBar',
+    name: 'Toast',
     useCases: [
       WidgetbookUseCase(
-        name: 'Basic',
-        builder: (context) => _withSnackBar(
-          'Show SnackBar',
-          () => const SnackBar(content: Text('This is a snackbar')),
-        ),
+        name: 'Default',
+        builder: (context) {
+          final title = context.knobs.string(label: 'Título', initialValue: 'Pedido salvo');
+          final type = context.knobs.object.dropdown<GiroToastType>(
+            label: 'Tipo',
+            options: GiroToastType.values,
+            initialOption: GiroToastType.success,
+            labelBuilder: (type) => type.name,
+          );
+          final automaticClose = context.knobs.boolean(label: 'Fecha sozinho', initialValue: true);
+          return _withSnackBar(
+            'Mostrar Toast',
+            () => GiroToast(title: title, type: type, automaticClose: automaticClose),
+          );
+        },
       ),
       WidgetbookUseCase(
-        name: 'With Action',
+        name: 'SnackBar com ação',
         builder: (context) => _withSnackBar(
-          'Show SnackBar with Action',
+          'Mostrar SnackBar',
           () => SnackBar(
-            content: const Text('Message sent'),
-            action: SnackBarAction(label: 'Undo', onPressed: () {}),
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Floating',
-        builder: (context) => _withSnackBar(
-          'Show Floating SnackBar',
-          () => SnackBar(
-            content: const Text('Floating snackbar'),
-            behavior: SnackBarBehavior.floating,
-            action: SnackBarAction(label: 'OK', onPressed: () {}),
+            content: const Text('Pedido excluído'),
+            action: SnackBarAction(label: 'Desfazer', onPressed: () {}),
           ),
         ),
       ),
