@@ -36,7 +36,7 @@ DefaultTabController(
 
 ## Notas
 
-**Muitas abas.** Com mais abas do que cabem, passe `isScrollable: true`: as abas rolam de lado e começam à esquerda.
+**Muitas abas.** Com mais abas do que cabem, passe `isScrollable: true` e `tabAlignment: TabAlignment.start`: as abas rolam de lado e começam à esquerda, alinhadas ao conteúdo (sem o `start`, o Material recua a primeira aba).
 
 **Ícones.** A `Tab` aceita `icon` (`FluentIcons.*`) acima do texto. Prefira só o texto; ícone sem texto precisa de um nome acessível.
 

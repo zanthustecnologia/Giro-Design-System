@@ -148,15 +148,20 @@ WidgetbookComponent navigationDrawerStory() {
                 ),
                 child: Text(text, style: Theme.of(context).textTheme.labelMedium),
               );
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                caption('Aberta, com grupos'),
-                const _Open(),
-                caption('Sem grupos, com um destino desabilitado'),
-                const _Open(groups: false, disabledLast: true),
-              ],
+          return MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            removeBottom: true,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  caption('Aberta, com grupos'),
+                  const _Open(),
+                  caption('Sem grupos, com um destino desabilitado'),
+                  const _Open(groups: false, disabledLast: true),
+                ],
+              ),
             ),
           );
         },

@@ -22,6 +22,7 @@ Widget _tabsWithContent(int count, {bool scrollable = false, bool icons = false,
         children: [
           TabBar(
             isScrollable: scrollable,
+            tabAlignment: scrollable ? TabAlignment.start : null,
             tabs: [for (final (label, icon) in tabs) Tab(text: label, icon: icons ? Icon(icon) : null)],
           ),
           Expanded(
@@ -51,7 +52,8 @@ WidgetbookComponent tabBarStory() {
           );
           final scrollable = context.knobs.boolean(
             label: 'isScrollable',
-            description: 'As abas rolam de lado e começam à esquerda, para quando não cabem na largura.',
+            description:
+                'As abas rolam de lado, para quando não cabem na largura. Com o tabAlignment start, começam à esquerda.',
           );
           final icons = context.knobs.boolean(
             label: 'Abas com ícone',
@@ -73,34 +75,43 @@ WidgetbookComponent tabBarStory() {
                 ),
                 child: Text(text, style: Theme.of(context).textTheme.labelMedium),
               );
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                caption('Três abas'),
-                _tabsWithContent(3, height: 110),
-                caption('Muitas abas, com rolagem'),
-                _tabsWithContent(6, scrollable: true, height: 110),
-                caption('Com ícone'),
-                _tabsWithContent(3, icons: true, height: 140),
-                caption('No AppBar'),
-                SizedBox(
-                  height: 160,
-                  child: DefaultTabController(
-                    length: 3,
-                    child: Scaffold(
-                      appBar: AppBar(
-                        automaticallyImplyLeading: false,
-                        title: const Text('Relatórios'),
-                        bottom: const TabBar(tabs: [Tab(text: 'Dia'), Tab(text: 'Semana'), Tab(text: 'Mês')]),
-                      ),
-                      body: const TabBarView(
-                        children: [Center(child: Text('Dia')), Center(child: Text('Semana')), Center(child: Text('Mês'))],
+          return MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            removeBottom: true,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  caption('Três abas'),
+                  _tabsWithContent(3, height: 110),
+                  caption('Muitas abas, com rolagem'),
+                  _tabsWithContent(6, scrollable: true, height: 110),
+                  caption('Com ícone'),
+                  _tabsWithContent(3, icons: true, height: 140),
+                  caption('No AppBar'),
+                  SizedBox(
+                    height: 160,
+                    child: DefaultTabController(
+                      length: 3,
+                      child: Scaffold(
+                        appBar: AppBar(
+                          automaticallyImplyLeading: false,
+                          title: const Text('Relatórios'),
+                          bottom: const TabBar(tabs: [Tab(text: 'Dia'), Tab(text: 'Semana'), Tab(text: 'Mês')]),
+                        ),
+                        body: const TabBarView(
+                          children: [
+                            Center(child: Text('Dia')),
+                            Center(child: Text('Semana')),
+                            Center(child: Text('Mês')),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },

@@ -44,7 +44,7 @@ WidgetbookComponent appBarStory() {
         builder: (context) {
           final title = context.knobs.string(
             label: 'title',
-            description: 'O título da tela.',
+            description: 'O título da página.',
             initialValue: 'Pedidos',
           );
           final leading = context.knobs.object.segmented<_Leading>(
@@ -90,35 +90,48 @@ WidgetbookComponent appBarStory() {
                 ),
                 child: Text(text, style: Theme.of(context).textTheme.labelMedium),
               );
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                caption('Só o título'),
-                _screen(AppBar(automaticallyImplyLeading: false, title: const Text('Início')), height: 120),
-                caption('Voltar e uma ação'),
-                _screen(
-                  AppBar(leading: _leadingWidget(_Leading.back), title: const Text('Pedido 1042'), actions: _actionButtons(1)),
-                  height: 120,
-                ),
-                caption('Menu e três ações'),
-                _screen(
-                  AppBar(leading: _leadingWidget(_Leading.menu), title: const Text('Pedidos'), actions: _actionButtons(3)),
-                  height: 120,
-                ),
-                caption('Com abas embaixo'),
-                DefaultTabController(
-                  length: 3,
-                  child: _screen(
+          return MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            removeBottom: true,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  caption('Só o título'),
+                  _screen(AppBar(automaticallyImplyLeading: false, title: const Text('Início')), height: 120),
+                  caption('Voltar e uma ação'),
+                  _screen(
                     AppBar(
                       leading: _leadingWidget(_Leading.back),
-                      title: const Text('Relatórios'),
-                      bottom: const TabBar(tabs: [Tab(text: 'Dia'), Tab(text: 'Semana'), Tab(text: 'Mês')]),
+                      title: const Text('Pedido 1042'),
+                      actions: _actionButtons(1),
                     ),
-                    height: 170,
+                    height: 120,
                   ),
-                ),
-              ],
+                  caption('Menu e três ações'),
+                  _screen(
+                    AppBar(
+                      leading: _leadingWidget(_Leading.menu),
+                      title: const Text('Pedidos'),
+                      actions: _actionButtons(3),
+                    ),
+                    height: 120,
+                  ),
+                  caption('Com abas embaixo'),
+                  DefaultTabController(
+                    length: 3,
+                    child: _screen(
+                      AppBar(
+                        leading: _leadingWidget(_Leading.back),
+                        title: const Text('Relatórios'),
+                        bottom: const TabBar(tabs: [Tab(text: 'Dia'), Tab(text: 'Semana'), Tab(text: 'Mês')]),
+                      ),
+                      height: 170,
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         },

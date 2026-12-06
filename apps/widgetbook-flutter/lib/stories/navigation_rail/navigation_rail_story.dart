@@ -102,15 +102,20 @@ WidgetbookComponent navigationRailStory() {
                 ),
                 child: Text(text, style: Theme.of(context).textTheme.labelMedium),
               );
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                caption('Três destinos, em cima'),
-                const SizedBox(height: 360, child: Material(child: _Rail(count: 3))),
-                caption('Com a ação principal no topo'),
-                const SizedBox(height: 480, child: Material(child: _Rail(count: 4, leading: true))),
-              ],
+          return MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            removeBottom: true,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  caption('Três destinos, em cima'),
+                  const SizedBox(height: 360, child: Material(child: _Rail(count: 3))),
+                  caption('Com a ação principal no topo'),
+                  const SizedBox(height: 480, child: Material(child: _Rail(count: 4, leading: true))),
+                ],
+              ),
             ),
           );
         },

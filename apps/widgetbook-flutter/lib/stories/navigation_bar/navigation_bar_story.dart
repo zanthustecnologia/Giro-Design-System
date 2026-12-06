@@ -122,17 +122,22 @@ WidgetbookComponent navigationBarStory() {
                 ),
                 child: Text(text, style: Theme.of(context).textTheme.labelMedium),
               );
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                caption('Três destinos'),
-                _screen(const _Bar(count: 3), height: 140),
-                caption('Cinco destinos, com contador'),
-                _screen(const _Bar(count: 5, badge: true), height: 140),
-                caption('Com um destino desabilitado'),
-                _screen(const _Bar(count: 4, disabledLast: true), height: 140),
-              ],
+          return MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            removeBottom: true,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  caption('Três destinos'),
+                  _screen(const _Bar(count: 3), height: 140),
+                  caption('Cinco destinos, com contador'),
+                  _screen(const _Bar(count: 5, badge: true), height: 140),
+                  caption('Com um destino desabilitado'),
+                  _screen(const _Bar(count: 4, disabledLast: true), height: 140),
+                ],
+              ),
             ),
           );
         },
