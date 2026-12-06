@@ -2,12 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 
-// Import Material 3 Pure Component Stories
-import 'stories/app_bar/app_bar_story.dart';
 import 'stories/avatars/avatars_story.dart';
 import 'stories/badges/badges_story.dart';
-import 'stories/bottom_app_bar/bottom_app_bar_story.dart';
-import 'stories/bottom_sheet/bottom_sheet_story.dart';
 import 'stories/buttons/buttons_story.dart';
 import 'stories/callout/callout_story.dart';
 import 'stories/cards/cards_story.dart';
@@ -15,25 +11,15 @@ import 'stories/checkbox/checkbox_story.dart';
 import 'stories/chips/chips_story.dart';
 import 'stories/date_picker/date_picker_story.dart';
 import 'stories/dialogs/dialogs_story.dart';
-import 'stories/dividers/dividers_story.dart';
 import 'stories/drawer/drawer_story.dart';
-import 'stories/dropdown/dropdown_story.dart';
-import 'stories/fab/fab_story.dart';
 import 'stories/file_upload/file_upload_story.dart';
 import 'stories/filter/filter_story.dart';
-import 'stories/icon_buttons/icon_buttons_story.dart';
 import 'stories/list_tile/list_tile_story.dart';
 import 'stories/menu/menu_story.dart';
-import 'stories/navigation_rail/navigation_rail_story.dart';
-import 'stories/navigation/navigation_story.dart';
-import 'stories/popup_menu/popup_menu_story.dart';
 import 'stories/popover/popover_story.dart';
-import 'stories/progress/progress_story.dart';
 import 'stories/search/search_story.dart';
 import 'stories/segmented_button/segmented_button_story.dart';
-import 'stories/slider/slider_story.dart';
 import 'stories/snackbar/snackbar_story.dart';
-import 'stories/tabs/tabs_story.dart';
 import 'stories/quantity/quantity_story.dart';
 import 'stories/radio/radio_story.dart';
 import 'stories/switch/switch_story.dart';
@@ -41,7 +27,6 @@ import 'stories/table/table_story.dart';
 import 'stories/select/select_story.dart';
 import 'stories/text_field/text_field_story.dart';
 import 'stories/text_area/text_area_story.dart';
-import 'stories/time_picker/time_picker_story.dart';
 import 'stories/tooltips/tooltips_story.dart';
 import 'stories/verification_code/verification_code_story.dart';
 
@@ -49,110 +34,56 @@ void main() {
   runApp(const WidgetbookApp());
 }
 
+/// Árvore do Widgetbook. "Componentes" tem os componentes do Giro, com os nomes do Figma, do React
+/// e do `components.json`; a primeira story de cada um é o Playground, com as props do React.
+List<WidgetbookNode> giroDirectories() => [
+      WidgetbookCategory(
+        name: 'Componentes',
+        children: [
+          avatarsStory(),
+          badgesStory(),
+          buttonsStory(),
+          calloutStory(),
+          cardsStory(),
+          checkboxStory(),
+          chipsStory(),
+          datePickerStory(),
+          dialogsStory(),
+          drawerStory(),
+          fileUploadStory(),
+          filterStory(),
+          listTileStory(),
+          menuStory(),
+          popoverStory(),
+          quantityStory(),
+          radioStory(),
+          searchStory(),
+          selectStory(),
+          switchStory(),
+          tableStory(),
+          textAreaStory(),
+          textFieldStory(),
+          snackbarStory(),
+          segmentedButtonStory(),
+          tooltipsStory(),
+          verificationCodeStory(),
+        ],
+      ),
+    ];
+
 class WidgetbookApp extends StatelessWidget {
-  const WidgetbookApp({super.key});
+  const WidgetbookApp({super.key, this.initialRoute = '/'});
+
+  /// Story aberta ao iniciar, como `/?path=componentes/button/playground` (usado nos testes).
+  final String initialRoute;
 
   @override
   Widget build(BuildContext context) {
     return Widgetbook.material(
-      directories: [
-        WidgetbookCategory(
-          name: 'Material 3 Components',
-          children: [
-            // Actions
-            WidgetbookFolder(
-              name: 'Actions',
-              children: [
-                buttonsStory(),
-                fabStory(),
-                iconButtonsStory(),
-              ],
-            ),
-
-            // Communication
-            WidgetbookFolder(
-              name: 'Communication',
-              children: [
-                dialogsStory(),
-                calloutStory(),
-                snackbarStory(),
-                progressStory(),
-              ],
-            ),
-
-            // Containment
-            WidgetbookFolder(
-              name: 'Containment',
-              children: [
-                cardsStory(),
-                bottomSheetStory(),
-                drawerStory(),
-                dividersStory(),
-              ],
-            ),
-
-            // Navigation
-            WidgetbookFolder(
-              name: 'Navigation',
-              children: [
-                appBarStory(),
-                bottomAppBarStory(),
-                navigationStory(),
-                navigationRailStory(),
-                tabsStory(),
-              ],
-            ),
-
-            // Selection
-            WidgetbookFolder(
-              name: 'Selection',
-              children: [
-                checkboxStory(),
-                radioStory(),
-                switchStory(),
-                segmentedButtonStory(),
-                chipsStory(),
-                sliderStory(),
-                datePickerStory(),
-                timePickerStory(),
-                dropdownStory(),
-                menuStory(),
-                popupMenuStory(),
-              ],
-            ),
-
-            // Input
-            WidgetbookFolder(
-              name: 'Input',
-              children: [
-                textFieldStory(),
-                textAreaStory(),
-                fileUploadStory(),
-                filterStory(),
-                verificationCodeStory(),
-                selectStory(),
-                quantityStory(),
-                searchStory(),
-              ],
-            ),
-
-            // Data Display
-            WidgetbookFolder(
-              name: 'Data Display',
-              children: [
-                listTileStory(),
-                tableStory(),
-                badgesStory(),
-                avatarsStory(),
-                tooltipsStory(),
-                popoverStory(),
-              ],
-            ),
-          ],
-        ),
-      ],
+      initialRoute: initialRoute,
+      directories: giroDirectories(),
       addons: [
-        MaterialThemeAddon(
+        ThemeAddon<ThemeData>(
           themes: [
             WidgetbookTheme(
               name: 'Giro claro',
@@ -171,6 +102,12 @@ class WidgetbookApp extends StatelessWidget {
               data: applyGiroTheme(ThemeData.dark(), brand: _exampleBrand),
             ),
           ],
+          // O fundo é um Material, não o ColoredBox do MaterialThemeAddon: em cima de um ColoredBox,
+          // o hover e o toque do ListTile (Checkbox, ListItem) não aparecem.
+          themeBuilder: (context, theme, child) => Theme(
+            data: theme,
+            child: Material(color: theme.scaffoldBackgroundColor, child: child),
+          ),
         ),
         ViewportAddon([
           IosViewports.iPhone13,

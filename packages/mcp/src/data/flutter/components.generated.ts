@@ -13,14 +13,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "replaces": [
       "CircleAvatar"
     ],
-    "widgetbook": "material-3-components/data-display/avatars/with-initials",
+    "widgetbook": "componentes/avatar/playground",
     "readme": "lib/src/components/avatar/README.md",
     "example": "const GiroAvatar(text: 'AM')\n\nGiroAvatar(image: NetworkImage(fotoUrl), text: 'AM', size: GiroSize.sm)\n\nconst GiroAvatar(icon: FluentIcons.person_24_regular, semanticLabel: 'Perfil')"
   },
   "Badge": {
     "status": "theme",
     "widget": "Badge",
-    "widgetbook": "material-3-components/data-display/badges/with-label",
+    "widgetbook": "componentes/badge/playground",
     "readme": "lib/src/components/badge/README.md",
     "example": "// Contador sobre o ícone\nBadge(\n  label: const Text('5'),\n  child: const Icon(FluentIcons.alert_24_regular),\n)\n\n// Ponto, sem número\nconst Badge(child: Icon(FluentIcons.mail_24_regular))\n\n// Na cor da marca, como o filterVariant do React\nBadge(\n  label: const Text('2'),\n  backgroundColor: GiroBadgeSpec.of(context).backgroundBrand,\n  textColor: GiroBadgeSpec.of(context).colorBrand,\n  child: const Icon(FluentIcons.filter_24_regular),\n)"
   },
@@ -33,7 +33,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
       "OutlinedButton",
       "TextButton"
     ],
-    "widgetbook": "material-3-components/actions/buttons/button",
+    "widgetbook": "componentes/button/playground",
     "readme": "lib/src/components/buttons/README.md",
     "example": "GiroButton.filled(\n  text: 'Salvar',\n  onPressed: salvar,\n)\n\nGiroButton.outlined(\n  text: 'Adicionar item',\n  icon: const Icon(FluentIcons.add_20_regular),\n  onPressed: adicionar,\n)"
   },
@@ -43,28 +43,28 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Callout": {
     "status": "giro",
     "widget": "GiroCallout",
-    "widgetbook": "material-3-components/communication/callout/default",
+    "widgetbook": "componentes/callout/playground",
     "readme": "lib/src/components/callout/README.md",
     "example": "const GiroCallout(text: 'O pedido será enviado amanhã.')\n\nGiroCallout(\n  variant: GiroCalloutVariant.alert,\n  icon: FluentIcons.warning_24_regular,\n  title: 'Atenção',\n  text: 'Confira os campos obrigatórios.',\n  onDismiss: () => setState(() => _aviso = false),\n)"
   },
   "Card": {
     "status": "theme",
     "widget": "Card",
-    "widgetbook": "material-3-components/containment/cards/card",
+    "widgetbook": "componentes/card/playground",
     "readme": "lib/src/components/card/README.md",
     "example": "Card(\n  child: Padding(\n    padding: const EdgeInsets.all(GiroCardSpec.padding),\n    child: Text('Pedido 1042'),\n  ),\n)\n\n// Clicável\nCard(\n  clipBehavior: Clip.antiAlias,\n  child: InkWell(\n    onTap: abrirPedido,\n    child: Padding(\n      padding: const EdgeInsets.all(GiroCardSpec.padding),\n      child: Text('Pedido 1042'),\n    ),\n  ),\n)"
   },
   "Checkbox": {
     "status": "theme",
     "widget": "Checkbox",
-    "widgetbook": "material-3-components/selection/checkbox/default",
+    "widgetbook": "componentes/checkbox/playground",
     "readme": "lib/src/components/checkbox/README.md",
     "example": "bool _aceito = false;\n\nCheckbox(\n  value: _aceito,\n  onChanged: (v) => setState(() => _aceito = v ?? false),\n)\n\n// Desabilitado\nconst Checkbox(value: true, onChanged: null)\n\n// Indeterminado: tristate, com value null\nCheckbox(\n  tristate: true,\n  value: _todos, // bool?\n  onChanged: (v) => setState(() => _todos = v),\n)"
   },
   "Chips": {
     "status": "theme",
     "widget": "Chip",
-    "widgetbook": "material-3-components/selection/chips/default",
+    "widgetbook": "componentes/chips/playground",
     "readme": "lib/src/components/chips/README.md",
     "example": "const Chip(label: Text('Novo'))\n\nInputChip(\n  label: const Text('Filtro'),\n  deleteIcon: const Icon(FluentIcons.dismiss_circle_16_regular),\n  onDeleted: () {},\n)"
   },
@@ -74,7 +74,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "DatePicker": {
     "status": "theme",
     "widget": "showDatePicker",
-    "widgetbook": "material-3-components/selection/date-picker/date-picker",
+    "widgetbook": "componentes/datepicker/playground",
     "readme": "lib/src/components/date_picker/README.md",
     "example": "final data = await showDatePicker(\n  context: context,\n  firstDate: DateTime(2020),\n  lastDate: DateTime(2030),\n);\n\nfinal hora = await showTimePicker(\n  context: context,\n  initialTime: TimeOfDay.now(),\n);"
   },
@@ -84,42 +84,42 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "replaces": [
       "AlertDialog"
     ],
-    "widgetbook": "material-3-components/communication/dialogs/default",
+    "widgetbook": "componentes/dialog/playground",
     "readme": "lib/src/components/dialogs/README.md",
     "example": "showGiroDialog(\n  context: context,\n  title: 'Excluir item?',\n  bodyContent: 'Esta ação não pode ser desfeita.',\n  textPrimaryAction: 'Excluir',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: excluir,\n);"
   },
   "Drawer": {
     "status": "giro",
     "widget": "GiroDrawer",
-    "widgetbook": "material-3-components/containment/drawer/drawer",
+    "widgetbook": "componentes/drawer/playground",
     "readme": "lib/src/components/drawer/README.md",
     "example": "Scaffold(\n  endDrawer: GiroDrawer(\n    title: 'Filtros',\n    footer: Padding(\n      padding: const EdgeInsets.all(GiroDrawerSpec.padding),\n      child: GiroButton.filled(text: 'Aplicar', onPressed: aplicar, fullWidth: true),\n    ),\n    child: const Text('Escolha os filtros da lista.'),\n  ),\n  body: lista,\n)\n\n// Abrir, de dentro do Scaffold\nScaffold.of(context).openEndDrawer();"
   },
   "FileUpload": {
     "status": "giro",
     "widget": "GiroFileUpload",
-    "widgetbook": "material-3-components/input/file-upload/default",
+    "widgetbook": "componentes/fileupload/playground",
     "readme": "lib/src/components/file_upload/README.md",
     "example": "GiroFileUpload(\n  description: 'Toque para escolher as fotos',\n  helperText: 'Até 5 fotos de 2 MB.',\n  accept: const ['image/*'],\n  multiple: true,\n  maxFiles: 5,\n  maxFileSize: 2 * 1024 * 1024,\n  // Com o file_picker: withData traz os bytes para a miniatura.\n  onPick: () async {\n    final r = await FilePicker.platform.pickFiles(allowMultiple: true, withData: true);\n    return [\n      for (final f in r?.files ?? const <PlatformFile>[])\n        GiroFile(name: f.name, size: f.size, bytes: f.bytes, path: f.path),\n    ];\n  },\n  onChanged: (arquivos) => setState(() => _fotos = arquivos),\n)"
   },
   "Filter": {
     "status": "giro",
     "widget": "GiroFilter",
-    "widgetbook": "material-3-components/input/filter/default",
+    "widgetbook": "componentes/filter/playground",
     "readme": "lib/src/components/filter/README.md",
     "example": "// Vários itens\nGiroFilter(\n  text: 'Categoria',\n  items: const [\n    GiroFilterItem(id: 'bebidas', text: 'Bebidas'),\n    GiroFilterItem(id: 'mercearia', text: 'Mercearia'),\n  ],\n  selectedIds: _categorias,\n  onApply: (ids) => setState(() => _categorias = ids),\n)\n\n// Um item\nGiroFilter(\n  text: 'Situação',\n  type: GiroFilterType.single,\n  items: situacoes,\n  selectedIds: _situacao,\n  onApply: (ids) => setState(() => _situacao = ids),\n)\n\n// Data\nGiroFilter(\n  text: 'Data',\n  type: GiroFilterType.calendar,\n  selectedDate: _data,\n  onDateSelect: (d) => setState(() => _data = d),\n  onClearDate: () => setState(() => _data = null),\n)\n\n// Vários filtros juntos\nGiroFilter.combined(\n  appliedCount: _total,\n  onApply: aplicar,\n  onClear: limpar,\n  child: Column(children: [filtroDePreco, filtroDeEstoque]),\n)"
   },
   "ListItem": {
     "status": "theme",
     "widget": "ListTile",
-    "widgetbook": "material-3-components/data-display/listtile/basic",
+    "widgetbook": "componentes/listitem/playground",
     "readme": "lib/src/components/list_item/README.md",
     "example": "ListTile(\n  leading: const Icon(FluentIcons.box_24_regular),\n  title: const Text('Pedido 1042'),\n  subtitle: const Text('Entregue em 12/11'),\n  onTap: abrirPedido,\n)\n\n// Desabilitado\nconst ListTile(title: Text('Pedido cancelado'), enabled: false)"
   },
   "Menu": {
     "status": "theme",
     "widget": "MenuAnchor",
-    "widgetbook": "material-3-components/selection/menu/menuanchor",
+    "widgetbook": "componentes/menu/playground",
     "readme": "lib/src/components/menu/README.md",
     "example": "MenuAnchor(\n  crossAxisUnconstrained: false, // sem isto, a caixa ignora a largura mínima\n  menuChildren: [\n    MenuItemButton(\n      leadingIcon: const Icon(FluentIcons.edit_16_regular),\n      onPressed: () {},\n      child: const Text('Editar'),\n    ),\n  ],\n  builder: (context, controller, _) => GiroButton.outlined(\n    text: 'Ações',\n    onPressed: () => controller.isOpen ? controller.close() : controller.open(),\n  ),\n)"
   },
@@ -129,23 +129,23 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Popover": {
     "status": "giro",
     "widget": "GiroPopover",
-    "widgetbook": "material-3-components/data-display/popover/default",
+    "widgetbook": "componentes/popover/playground",
     "readme": "lib/src/components/popover/README.md",
     "example": "GiroPopover(\n  side: GiroPosition.bottom,\n  content: const Padding(\n    padding: EdgeInsets.all(GiroTokens.spaceInsetMd),\n    child: Text('Entrega prevista para amanhã.'),\n  ),\n  builder: (context, popover) => GiroButton.outlined(\n    text: 'Detalhes',\n    onPressed: popover.toggle,\n  ),\n)\n\n// Aberto pelo app, com o gatilho só como âncora\nfinal popover = GiroPopoverController();\n\nGiroPopover(\n  controller: popover,\n  asAnchor: true,\n  content: dica,\n  builder: (context, _) => campo,\n)\n// popover.open(); popover.close();"
   },
   "Quantity": {
     "status": "giro",
     "widget": "GiroQuantity",
-    "widgetbook": "material-3-components/input/quantity/default",
+    "widgetbook": "componentes/quantity/playground",
     "readme": "lib/src/components/quantity/README.md",
     "example": "GiroQuantity(\n  value: _quantidade,\n  onChanged: (v) => setState(() => _quantidade = v),\n)\n\n// Peso, com casas decimais\nGiroQuantity(\n  value: _peso,\n  decimal: true,\n  step: 0.5,\n  max: 50,\n  onChanged: (v) => setState(() => _peso = v),\n)"
   },
   "Radio": {
     "status": "theme",
     "widget": "Radio",
-    "widgetbook": "material-3-components/selection/radio/default",
+    "widgetbook": "componentes/radio/playground",
     "readme": "lib/src/components/radio/README.md",
-    "example": "int? _escolhido = 0;\n\nColumn(\n  children: [\n    for (final opcao in [0, 1, 2])\n      Radio<int>(\n        value: opcao,\n        groupValue: _escolhido,\n        onChanged: (v) => setState(() => _escolhido = v),\n      ),\n  ],\n)\n\n// Desabilitado\nconst Radio<int>(value: 0, groupValue: 0, onChanged: null)"
+    "example": "int? _escolhido = 0;\n\nRadioGroup<int>(\n  groupValue: _escolhido,\n  onChanged: (v) => setState(() => _escolhido = v),\n  child: const Column(\n    children: [\n      Radio<int>(value: 0),\n      Radio<int>(value: 1),\n      Radio<int>(value: 2),\n    ],\n  ),\n)\n\n// Desabilitado\nconst Radio<int>(value: 0, enabled: false)"
   },
   "Search": {
     "status": "giro",
@@ -153,7 +153,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "replaces": [
       "SearchBar"
     ],
-    "widgetbook": "material-3-components/input/search/default",
+    "widgetbook": "componentes/search/playground",
     "readme": "lib/src/components/search/README.md",
     "example": "GiroSearch(\n  placeholder: 'Buscar pedido',\n  onSearch: filtrar,\n)\n\n// Busca só no Enter\nGiroSearch(\n  placeholder: 'Buscar cliente',\n  searchMode: GiroSearchMode.onEnter,\n  onSearch: buscarCliente,\n)"
   },
@@ -165,28 +165,28 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
       "DropdownButtonFormField",
       "DropdownMenu"
     ],
-    "widgetbook": "material-3-components/input/select/default",
+    "widgetbook": "componentes/select/playground",
     "readme": "lib/src/components/select/README.md",
     "example": "GiroSelect<String>(\n  label: 'Estado',\n  hintText: 'Escolha um estado',\n  items: const [\n    GiroSelectItem(value: 'sp', label: 'São Paulo'),\n    GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),\n    GiroSelectItem(value: 'mg', label: 'Minas Gerais'),\n  ],\n  onSelected: (valores) => setState(() => _estado = valores.firstOrNull),\n)"
   },
   "Switch": {
     "status": "theme",
     "widget": "Switch",
-    "widgetbook": "material-3-components/selection/switch/default",
+    "widgetbook": "componentes/switch/playground",
     "readme": "lib/src/components/switch/README.md",
     "example": "bool _ligado = false;\n\nSwitch(\n  value: _ligado,\n  onChanged: (v) => setState(() => _ligado = v),\n)\n\n// Desabilitado\nconst Switch(value: true, onChanged: null)"
   },
   "Table": {
     "status": "theme",
     "widget": "DataTable",
-    "widgetbook": "material-3-components/data-display/table/default",
+    "widgetbook": "componentes/table/playground",
     "readme": "lib/src/components/table/README.md",
     "example": "ClipRRect(\n  borderRadius: BorderRadius.circular(GiroTableSpec.radius),\n  child: DataTable(\n    columns: const [\n      DataColumn(label: Text('Produto')),\n      DataColumn(label: Text('Estoque'), numeric: true),\n    ],\n    rows: [\n      for (final p in produtos)\n        DataRow(cells: [DataCell(Text(p.nome)), DataCell(Text('${p.estoque}'))]),\n    ],\n  ),\n)"
   },
   "TextArea": {
     "status": "giro",
     "widget": "GiroTextArea",
-    "widgetbook": "material-3-components/input/textarea/default",
+    "widgetbook": "componentes/textarea/playground",
     "readme": "lib/src/components/text_area/README.md",
     "example": "GiroTextArea(\n  label: 'Observações',\n  hintText: 'Escreva aqui',\n  helperText: 'Aparece no pedido.',\n  maxLength: 200,\n  showCounter: true,\n  onChanged: (texto) => setState(() => _obs = texto),\n)"
   },
@@ -197,7 +197,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
       "TextField",
       "TextFormField"
     ],
-    "widgetbook": "material-3-components/input/textfield/default",
+    "widgetbook": "componentes/textfield/playground",
     "readme": "lib/src/components/text_field/README.md",
     "example": "GiroTextField(\n  label: 'E-mail',\n  hintText: 'exemplo@giro.com',\n  helperText: 'Usado para entrar.',\n  required: true,\n  onChanged: (value) => print(value),\n)"
   },
@@ -207,28 +207,28 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "replaces": [
       "SnackBar"
     ],
-    "widgetbook": "material-3-components/communication/toast/default",
+    "widgetbook": "componentes/toast/playground",
     "readme": "lib/src/components/toast/README.md",
     "example": "ScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Pedido salvo', type: GiroToastType.success),\n);\n\n// Fica até a pessoa fechar\nScaffoldMessenger.of(context).showSnackBar(\n  GiroToast(title: 'Sem conexão', type: GiroToastType.alert, automaticClose: false),\n);"
   },
   "ToggleButton": {
     "status": "theme",
     "widget": "SegmentedButton",
-    "widgetbook": "material-3-components/selection/segmented-button/default",
+    "widgetbook": "componentes/togglebutton/playground",
     "readme": "lib/src/components/toggle_button/README.md",
     "example": "SegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'lista', label: Text('Lista'), icon: Icon(FluentIcons.list_16_regular)),\n    ButtonSegment(value: 'grade', label: Text('Grade'), icon: Icon(FluentIcons.grid_16_regular)),\n  ],\n  selected: {_modo},\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _modo = s.first),\n)\n\n// Vários ligados ao mesmo tempo (o type=\"multiple\" do React)\nSegmentedButton<String>(\n  segments: const [\n    ButtonSegment(value: 'pix', label: Text('Pix')),\n    ButtonSegment(value: 'cartao', label: Text('Cartão')),\n  ],\n  selected: _formas,\n  multiSelectionEnabled: true,\n  emptySelectionAllowed: true,\n  showSelectedIcon: false,\n  onSelectionChanged: (s) => setState(() => _formas = s),\n)"
   },
   "Tooltip": {
     "status": "theme",
     "widget": "Tooltip",
-    "widgetbook": "material-3-components/data-display/tooltips/basic",
+    "widgetbook": "componentes/tooltip/playground",
     "readme": "lib/src/components/tooltip/README.md",
     "example": "Tooltip(\n  message: 'Excluir pedido',\n  child: IconButton(\n    icon: const Icon(FluentIcons.delete_24_regular),\n    onPressed: excluir,\n  ),\n)"
   },
   "VerificationCode": {
     "status": "giro",
     "widget": "GiroVerificationCode",
-    "widgetbook": "material-3-components/input/verification-code/default",
+    "widgetbook": "componentes/verificationcode/playground",
     "readme": "lib/src/components/verification_code/README.md",
     "example": "GiroVerificationCode(\n  onCompleted: (codigo) => verificar(codigo),\n)\n\n// Quatro letras e números, com erro\nGiroVerificationCode(\n  length: 4,\n  validationType: GiroVerificationCodeType.alphanumeric,\n  errorText: 'Código inválido',\n  onChanged: (codigo) => setState(() => _codigo = codigo),\n)"
   },
