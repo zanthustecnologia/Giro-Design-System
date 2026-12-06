@@ -1,5 +1,5 @@
 name: flutter_giro
-description: Giro Design System - Flutter Components Library with Material 3 support
+description: Giro Design System for Flutter. The Giro theme for Material 3 widgets, the Giro components and the design tokens shared with React.
 version: 0.5.0
 homepage: https://github.com/zanthustecnologia/Giro-Design-System
 repository: https://github.com/zanthustecnologia/Giro-Design-System/tree/developer/packages/flutter

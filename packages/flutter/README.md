@@ -1,180 +1,110 @@
-# Zanthus Flutter Components
+# flutter_giro
 
-Flutter component library for Zanthus Design System - Material 3 Pure Components.
+O Giro Design System para Flutter. Usa os mesmos tokens do React (`@giro-ds/tokens`) e segue o mesmo visual: um tema que leva o Giro aos widgets do Material 3 e os componentes que o Material não tem.
 
-## Features
+- **Tema:** o `applyGiroTheme` aplica cores, tipografia (Figtree), raios e medidas do Giro aos widgets do Material, no claro e no escuro.
+- **Marca:** a marca do produto entra pelo contrato de marca, o mesmo do React. O contraste é conferido.
+- **Componentes:** `GiroButton`, `GiroTextField`, `GiroSelect` e `GiroDialog`, onde a API do Material não expressa a regra do Giro.
+- **Tokens:** gerados dos mesmos JSON do React, com o mesmo nome.
+- **Ícones:** os Fluent (`fluentui_system_icons`), como no React.
 
-- ✅ Complete Material 3 component library
-- 🎨 Pure Flutter widgets (re-exports nativos)
-- 📱 Material Design 3 compliant
-- 🔧 Fully customizable with theming
-- ♿ Built-in accessibility
-- 🚀 Ready for token integration
+Documentação, situação de cada componente e exemplos: [giro.zanthusonline.com.br](https://giro.zanthusonline.com.br/comece-aqui) e o [Widgetbook](https://giro.zanthusonline.com.br/widgetbook/).
 
-## Components
+## Instalação
 
-Todos os componentes Material 3 puros do Flutter, organizados por categoria:
-
-### Actions (4 componentes)
-
-- **Buttons** - ElevatedButton, FilledButton, OutlinedButton, TextButton
-- **FloatingActionButton** - FAB em variantes small, regular, large, extended
-- **IconButton** - Standard, filled, filledTonal, outlined variants
-- **SegmentedButton** - Single or multiple selection
-
-### Communication (4 componentes)
-
-- **Dialogs** - AlertDialog, SimpleDialog, AboutDialog
-- **SnackBar** - Brief messages with optional actions
-- **Banner** - MaterialBanner for persistent messages
-- **Progress** - CircularProgressIndicator, LinearProgressIndicator
-
-### Containment (4 componentes)
-
-- **Cards** - Card, Card.filled, Card.outlined
-- **BottomSheet** - Modal and persistent bottom sheets
-- **Drawer** - Drawer and NavigationDrawer
-- **Dividers** - Horizontal and vertical dividers
-
-### Navigation (6 componentes)
-
-- **AppBar** - Top app bar with actions
-- **BottomNavigationBar** - Legacy bottom navigation
-- **NavigationBar** - Material 3 bottom navigation
-- **NavigationRail** - Side navigation for tablets/desktop
-- **Tabs** - TabBar and TabBarView
-- **SearchBar** - SearchBar and SearchAnchor
-
-### Selection (8 componentes)
-
-- **SelectionControls** - Checkbox, Switch, Radio
-- **Chips** - Chip, InputChip, ChoiceChip, FilterChip, ActionChip
-- **Slider** - Slider and RangeSlider
-- **DatePicker** - showDatePicker, showDateRangePicker
-- **TimePicker** - showTimePicker
-- **Menu** - MenuAnchor, MenuBar
-- **PopupMenu** - PopupMenuButton with items
-- **DropdownButton** - DropdownButton and DropdownButtonFormField
-- **Autocomplete** - RawAutocomplete widget
-
-### Input (2 componentes)
-
-- **TextField** - TextField and TextFormField with InputDecoration
-- **Form** - Form and FormField for validation
-
-### Data Display (7 componentes)
-
-- **ListTile** - ListTile, CheckboxListTile, RadioListTile, SwitchListTile
-- **DataTable** - DataTable and DataColumn
-- **Stepper** - Stepper for step-by-step UI
-- **Expansion** - ExpansionPanel and ExpansionTile
-- **Badge** - Badge with labels
-- **Avatar** - CircleAvatar
-- **Tooltip** - Tooltip widget
-
-### Layout & Feedback (2 componentes)
-
-- **Scaffold** - Basic page structure
-- **ButtonBar** - ButtonBar and OverflowBar
-- **RefreshIndicator** - Pull-to-refresh
-
-**Total: 37+ componentes Material 3 puros**
-
-## Installation
-
-Run this command:
-
-With Flutter:
+Precisa do Flutter 3.29 e do Dart 3.7.
 
 ```bash
 flutter pub add flutter_giro
 ```
 
-## Usage
-
-### Custom Components (with tokens)
+## Tema
 
 ```dart
-import 'package:flutter_giro/components/buttons/giro_button.dart';
-
-// Use components
-GiroButton(
-  text: 'Click me',
-  variant: GiroButtonVariant.filled,
-  size: GiroSize.sm,
-  fullWidth: false,
-  iconPosition: GiroPosition.none,
-  iconOnly: false,
-  icon: Icon(FluentIcons.add_16_regular),
-  onPressed: () {},
-  disable: false,
-),
-```
-
-### Material 3 Pure Components
-
-```dart
+import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 
-// FloatingActionButton
-FloatingActionButton(
-  onPressed: () {},
-  child: Icon(Icons.add),
-)
-
-// NavigationBar (M3)
-NavigationBar(
-  selectedIndex: 0,
-  onDestinationSelected: (index) {},
-  destinations: [
-    NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-    NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
-  ],
-)
-
-// SegmentedButton
-SegmentedButton<String>(
-  segments: [
-    ButtonSegment(value: 'day', label: Text('Day')),
-    ButtonSegment(value: 'week', label: Text('Week')),
-  ],
-  selected: {'day'},
-  onSelectionChanged: (Set<String> selected) {},
-)
+void main() {
+  runApp(
+    MaterialApp(
+      theme: applyGiroTheme(ThemeData.light()),
+      darkTheme: applyGiroTheme(ThemeData.dark()),
+      home: const Inicio(),
+    ),
+  );
+}
 ```
 
-## Design Tokens
+O pacote não reexporta o Material: importe também o `material.dart`.
 
-Access design tokens directly:
+Com o tema, os widgets do Material saem com o visual do Giro: botões, campos, chips, menus, diálogos, seletores de data e hora, switch, checkbox e radio. Detalhes do tema (tipografia, densidade, ícones) em [`lib/theme/README.md`](lib/theme/README.md).
+
+## Marca
+
+Sem `brand`, sai a marca Giro. A do produto vem do [Playground de temas](https://giro.zanthusonline.com.br/temas), que exporta um `giro_brand.dart` pronto:
 
 ```dart
-// Colors
-ZanthusColors.primary
-ZanthusColors.secondary
-
-// Spacing
-ZanthusSpacing.md
-ZanthusSpacing.lg
-
-// Typography
-ZanthusTypography.heading1
-ZanthusTypography.bodyMedium
-
-// Border Radius
-ZanthusBorderRadius.borderRadiusMd
-
-// Shadows
-ZanthusShadows.shadowMd
+MaterialApp(
+  theme: applyGiroTheme(ThemeData.light(), brand: minhaMarca),
+  darkTheme: applyGiroTheme(ThemeData.dark(), brand: minhaMarca),
+)
 ```
 
-## Development
+A fonte da marca precisa estar no `pubspec.yaml` do app; a Figtree já vem no pacote. Em debug, o tema avisa no console os pares de cor da marca abaixo do contraste mínimo.
 
-Run tests:
+## Componentes
+
+Use o componente do Giro quando ele existir e o widget do Material nos demais casos.
+
+```dart
+GiroButton.filled(
+  text: 'Salvar',
+  onPressed: () {},
+)
+
+GiroTextField(
+  label: 'E-mail',
+  helperText: 'Usado para entrar.',
+  required: true,
+)
+```
+
+| Componente | Documentação |
+| --- | --- |
+| `GiroButton` | [`lib/components/buttons/giro_button.dart`](lib/components/buttons/giro_button.dart) |
+| `GiroTextField` | [`lib/components/text_field/README.md`](lib/components/text_field/README.md) |
+| `GiroSelect` | [`lib/components/select/README.md`](lib/components/select/README.md) |
+| `GiroDialog` | [`lib/components/dialogs/README.md`](lib/components/dialogs/README.md) |
+
+Os widgets do Material que recebem tema do Giro também têm README em `lib/components` (checkbox, chips, date picker, menu, radio, switch). A situação de cada componente do Giro no Flutter está em [Componentes](https://giro.zanthusonline.com.br/componentes).
+
+## Tokens
+
+Os tokens têm o mesmo nome do CSS, em camelCase. Cores seguem o tema e a marca, por isso vêm do `context`:
+
+```dart
+// Cor (segue claro, escuro e marca)
+GiroColorScheme.of(context).textSecondary   // --color-text-secondary
+
+// Medida
+GiroTokens.spaceInsetMd                     // --space-inset-md
+GiroTokens.radiusSm                         // --radius-sm
+
+// Token de componente
+GiroButtonSpec.of(context).filledBackgroundDefault
+```
+
+As páginas de Fundamentos do Hub mostram o nome no Flutter de cada token. Para mudar um valor, mude o JSON em `packages/tokens/src` e rode `pnpm --filter @giro-ds/tokens build`: o Dart é gerado junto com o CSS.
+
+## Desenvolvimento
 
 ```bash
 flutter test
+flutter analyze
 ```
 
-## License
+Os exemplos ficam em `apps/widgetbook-flutter`. O plano do pacote está em [`ROADMAP.md`](ROADMAP.md).
 
-See LICENSE file in the repository root.
+## Licença
+
+Veja o arquivo [LICENSE](LICENSE).

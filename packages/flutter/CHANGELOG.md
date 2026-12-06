@@ -1,6 +1,6 @@
 ﻿# Changelog
 
-All notable changes to the Zanthus Flutter Components package will be documented in this file.
+All notable changes to flutter_giro, the Giro Design System for Flutter, are documented in this file.
 
 ## [0.5.0] - 2026-11-10
 
