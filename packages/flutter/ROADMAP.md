@@ -117,7 +117,7 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
   - seletores de data e hora com tema próprio, do `GiroCalendarSpec` e do `GiroDialogSpec` (`lib/components/date_picker/`);
   - no Widgetbook, o SnackBar saía no rodapé da ferramenta, com o tema dela: o caso de uso tem o próprio `ScaffoldMessenger`.
 - **Véu dos diálogos:** `opacity.scrim` passou a 0,3 (`opacity.30`, novo na escala), o valor do React. O Dialog, o Modal e o Drawer do React leem o token (antes, 0,3 fixo no SCSS), sem mudança visual; o véu do Flutter passou de 0,48 a 0,3.
-- **Ainda com o visual do Material** (próximo passo, a partir do `GiroMenuSpec`): `MenuAnchor`, `PopupMenuButton` e `DropdownButton`, que funcionam e seguem as cores do tema, mas sem a borda e o raio do menu do Giro.
+- **Menus** (`lib/components/menu`): `MenuAnchor`, `MenuBar`, `DropdownMenu` e `PopupMenuButton` saem com a caixa, os itens e o hover do Menu do React, pelo `GiroMenuSpec`. Ficam de fora o espaço entre os itens do `MenuAnchor`, a altura e a largura do item do `PopupMenuButton` e o `DropdownButton` antigo, que não lê o tema; o README do menu explica cada caso.
 
 ### 5. Uma peça para todos os campos
 

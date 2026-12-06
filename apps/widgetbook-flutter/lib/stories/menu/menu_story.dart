@@ -10,6 +10,7 @@ WidgetbookComponent menuStory() {
         builder: (context) {
           return Center(
             child: MenuAnchor(
+              crossAxisUnconstrained: false,
               builder: (context, controller, child) {
                 return FilledButton(
                   onPressed: () {
@@ -49,6 +50,7 @@ WidgetbookComponent menuStory() {
         builder: (context) {
           return Center(
             child: MenuAnchor(
+              crossAxisUnconstrained: false,
               builder: (context, controller, child) {
                 return FilledButton(
                   onPressed: () {

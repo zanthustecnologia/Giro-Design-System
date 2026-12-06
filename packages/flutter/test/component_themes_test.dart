@@ -71,6 +71,21 @@ void main() {
         expect(theme.colorScheme.tertiaryContainer, colors.surfaceBrandSubtle);
       });
 
+      test('menus: a caixa e os itens do GiroMenuSpec', () {
+        final menu = GiroMenuSpec(colors);
+        final style = theme.menuTheme.style!;
+        final item = theme.menuButtonTheme.style!;
+
+        expect(style.backgroundColor!.resolve({}), menu.background);
+        expect((style.shape!.resolve({})! as RoundedRectangleBorder).side.color, menu.border);
+        expect(style.minimumSize!.resolve({})!.width, GiroMenuSpec.minWidth);
+        expect(item.minimumSize!.resolve({})!.height, GiroMenuSpec.itemHeight);
+        expect(item.backgroundColor!.resolve({WidgetState.hovered}), menu.itemBackgroundHover);
+        expect(item.foregroundColor!.resolve({WidgetState.disabled}), menu.itemColorDisabled);
+        expect(theme.popupMenuTheme.color, menu.background);
+        expect(theme.dropdownMenuTheme.menuStyle!.backgroundColor!.resolve({}), menu.background);
+      });
+
       testWidgets('os componentes do Giro e do Material desenham sem erro', (tester) async {
         tester.view.physicalSize = const Size(1200, 2400);
         addTearDown(tester.view.reset);
@@ -113,6 +128,25 @@ void main() {
     expect(tester.getSize(find.byType(TextField)).height, GiroTextFieldSpec.height);
     expect(tester.widget<Text>(find.text('E-mail inválido')).style!.color, field.helperColorError);
   });
+
+  testWidgets('menu no desktop: largura mínima e altura do item do React, sem a densidade compacta',
+      (tester) async {
+    await tester.pumpWidget(_app(
+      _themes['claro']!,
+      MenuAnchor(
+        crossAxisUnconstrained: false,
+        builder: (context, controller, _) => TextButton(onPressed: controller.open, child: const Text('Abrir')),
+        menuChildren: [MenuItemButton(onPressed: () {}, child: const Text('Editar'))],
+      ),
+    ));
+    await tester.tap(find.text('Abrir'));
+    await tester.pumpAndSettle();
+
+    final item = find.ancestor(of: find.text('Editar'), matching: find.byType(MenuItemButton));
+    final panel = find.ancestor(of: item, matching: find.byType(Material)).first;
+    expect(tester.getSize(panel).width, GiroMenuSpec.minWidth);
+    expect(tester.getSize(item).height, GiroMenuSpec.itemHeight);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 }
 
 /// Uma tela com cada componente do Giro e os widgets do Material que o tema cobre.

@@ -5,6 +5,7 @@ import '../components/checkbox/checkbox_theme.dart';
 import '../components/date_picker/date_picker_theme.dart';
 import '../components/chips/chips_theme.dart';
 import '../components/dialogs/dialog_theme.dart';
+import '../components/menu/menu_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/switch/switch_theme.dart';
 import '../src/giro_field.dart';
@@ -70,6 +71,11 @@ ThemeData applyGiroTheme(
     dialogTheme: giroDialogTheme(GiroDialogSpec(colors), font),
     datePickerTheme: giroDatePickerTheme(GiroCalendarSpec(colors), GiroDialogSpec(colors), font),
     timePickerTheme: giroTimePickerTheme(GiroCalendarSpec(colors), GiroDialogSpec(colors), font),
+    menuTheme: MenuThemeData(style: giroMenuStyle(GiroMenuSpec(colors))),
+    menuBarTheme: MenuBarThemeData(style: giroMenuStyle(GiroMenuSpec(colors))),
+    menuButtonTheme: MenuButtonThemeData(style: giroMenuItemStyle(GiroMenuSpec(colors), font)),
+    dropdownMenuTheme: DropdownMenuThemeData(menuStyle: giroMenuStyle(GiroMenuSpec(colors))),
+    popupMenuTheme: giroPopupMenuTheme(GiroMenuSpec(colors), font),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: colors.surfaceDefault,
       surfaceTintColor: Colors.transparent,
