@@ -124,7 +124,7 @@ O ponto de partida, antes dos passos. Riscado o que já foi resolvido.
   - switch ligado e desabilitado: `switch.background.checkedDisabled` passou a `surface.brand.subtle`, o azul claro que o React mostra;
   - Dialog: no React, `width` é a largura do conteúdo (a caixa tem 450 px; no compacto, 362). O `GiroDialog` faz o mesmo e não usa a margem lateral do Material. Entrelinha da descrição 1,3, como no SCSS;
   - ícones: o Giro usa os Fluent. O tema troca os padrões do Material que alcança (voltar, fechar, menu lateral, seta do submenu); as histórias passaram a `FluentIcons`; o teste de valor solto barra `Icons.` do Material.
-- **Ainda diferente do React:** a caixa do checkbox (18 px; no React, 22) e o radio (18; no React, 20), medidas fixas do Material. O switch tem 52 × 32 (no React, 54 × 34).
+- **Ainda diferente do React:** a caixa do checkbox (18 px; no React, 22) e o radio (18; no React, 20), medidas fixas do Material. Decidido: ficam com o Checkbox e o Radio do Material, sem desenho próprio. O switch tem 52 × 32 (no React, 54 × 34).
 
 ### 5. Uma peça para todos os campos
 
@@ -182,4 +182,3 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 
 1. Passo 7: ordem dos componentes, pelo uso nos produtos.
 2. Passo 8: como o `flutter_giro` entra no lançamento (o changesets não conhece o `pubspec.yaml`; a versão precisa ter uma fonte só).
-3. Checkbox e radio do tamanho do React: exigem desenho próprio (o Material fixa a caixa em 18 px), contra a regra "Material primeiro".
