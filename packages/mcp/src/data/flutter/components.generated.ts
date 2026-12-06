@@ -165,6 +165,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Modal": {
     "status": "missing"
   },
+  "NavigationBar": {
+    "status": "theme",
+    "widget": "NavigationBar",
+    "flutterOnly": true,
+    "widgetbook": "componentes/navigationbar/playground",
+    "readme": "lib/src/components/navigation_bar/README.md",
+    "example": "Scaffold(\n  body: secoes[atual],\n  bottomNavigationBar: NavigationBar(\n    selectedIndex: atual,\n    onDestinationSelected: (index) => setState(() => atual = index),\n    destinations: const [\n      NavigationDestination(\n        icon: Icon(FluentIcons.home_24_regular),\n        selectedIcon: Icon(FluentIcons.home_24_filled),\n        label: 'Início',\n      ),\n      NavigationDestination(\n        icon: Icon(FluentIcons.receipt_24_regular),\n        selectedIcon: Icon(FluentIcons.receipt_24_filled),\n        label: 'Pedidos',\n      ),\n      NavigationDestination(\n        icon: Icon(FluentIcons.person_24_regular),\n        selectedIcon: Icon(FluentIcons.person_24_filled),\n        label: 'Conta',\n      ),\n    ],\n  ),\n)"
+  },
   "Popover": {
     "status": "giro",
     "widget": "GiroPopover",
@@ -286,7 +294,6 @@ export const FLUTTER_HIDDEN: string[] = [
 export const FLUTTER_ONLY: string[] = [
   "Autocomplete",
   "Divider",
-  "NavigationBar",
   "NavigationDrawer",
   "NavigationRail",
   "ProgressIndicator",

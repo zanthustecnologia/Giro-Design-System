@@ -1,8 +1,6 @@
 {
   "navigationBar": {
-    "background":  { "value": "{color.surface.default}",     "type": "color" },
-    "border":      { "value": "{color.border.subtle}",       "type": "color" },
-    "borderWidth": { "value": "{border.width.default}",      "type": "borderWidth" },
+    "background":  { "value": "{color.surface.subtle}",      "type": "color" },
     "height":      { "value": "{size.64}",                   "type": "dimension" },
     "fontFamily":  { "value": "{font.family.body}",          "type": "fontFamily" },
     "indicator": {

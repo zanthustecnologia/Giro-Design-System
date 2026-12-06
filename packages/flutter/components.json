@@ -116,6 +116,13 @@
     "Modal": {
       "status": "missing"
     },
+    "NavigationBar": {
+      "status": "theme",
+      "widget": "NavigationBar",
+      "flutterOnly": true,
+      "widgetbook": "componentes/navigationbar/playground",
+      "readme": "lib/src/components/navigation_bar/README.md"
+    },
     "Popover": {
       "status": "giro",
       "widget": "GiroPopover",
@@ -209,7 +216,6 @@
   "flutterOnly": [
     "Autocomplete",
     "Divider",
-    "NavigationBar",
     "NavigationDrawer",
     "NavigationRail",
     "ProgressIndicator",

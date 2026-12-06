@@ -1286,10 +1286,7 @@ class GiroNavigationBarSpec {
   final GiroColorScheme colors;
 
   /// `--navigation-bar-background`
-  Color get background => colors.surfaceDefault;
-
-  /// `--navigation-bar-border`
-  Color get border => colors.borderSubtle;
+  Color get background => colors.surfaceSubtle;
 
   /// `--navigation-bar-indicator-background`
   Color get indicatorBackground => colors.surfaceBrandSubtle;
@@ -1311,9 +1308,6 @@ class GiroNavigationBarSpec {
 
   /// `--navigation-bar-label-color-disabled`
   Color get labelColorDisabled => colors.textDisabled;
-
-  /// `--navigation-bar-border-width`
-  static const double borderWidth = GiroTokens.borderWidthDefault;
 
   /// `--navigation-bar-height`
   static const double height = 64.0;

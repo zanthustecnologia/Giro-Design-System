@@ -379,9 +379,7 @@
   --modal-body-font-family: var(--font-family-body);
   --modal-body-font-size: var(--font-size-body-md);
   --modal-body-font-weight: var(--font-weight-body);
-  --navigation-bar-background: var(--color-surface-default);
-  --navigation-bar-border: var(--color-border-subtle);
-  --navigation-bar-border-width: var(--border-width-default);
+  --navigation-bar-background: var(--color-surface-subtle);
   --navigation-bar-height: var(--size-64);
   --navigation-bar-font-family: var(--font-family-body);
   --navigation-bar-indicator-background: var(--color-surface-brand-subtle);

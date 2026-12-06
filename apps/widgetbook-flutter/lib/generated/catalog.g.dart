@@ -313,6 +313,35 @@ GiroMenu(
   builder: (context, open) => GiroButton.outlined(text: 'Ações', onPressed: open),
 )''',
   ),
+  'NavigationBar': GiroDoc(
+    widget: 'NavigationBar',
+    summary: 'Barra de baixo com as seções principais do app, de três a cinco.',
+    example: r'''
+Scaffold(
+  body: secoes[atual],
+  bottomNavigationBar: NavigationBar(
+    selectedIndex: atual,
+    onDestinationSelected: (index) => setState(() => atual = index),
+    destinations: const [
+      NavigationDestination(
+        icon: Icon(FluentIcons.home_24_regular),
+        selectedIcon: Icon(FluentIcons.home_24_filled),
+        label: 'Início',
+      ),
+      NavigationDestination(
+        icon: Icon(FluentIcons.receipt_24_regular),
+        selectedIcon: Icon(FluentIcons.receipt_24_filled),
+        label: 'Pedidos',
+      ),
+      NavigationDestination(
+        icon: Icon(FluentIcons.person_24_regular),
+        selectedIcon: Icon(FluentIcons.person_24_filled),
+        label: 'Conta',
+      ),
+    ],
+  ),
+)''',
+  ),
   'Popover': GiroDoc(
     widget: 'GiroPopover',
     summary: 'Painel flutuante com conteúdo interativo, preso a um elemento.',

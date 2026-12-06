@@ -569,8 +569,6 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--modal-body-font-size': GiroModalSpec.bodyFontSize,
       '--modal-body-font-weight': GiroModalSpec.bodyFontWeight,
       '--navigation-bar-background': GiroNavigationBarSpec(colors).background,
-      '--navigation-bar-border': GiroNavigationBarSpec(colors).border,
-      '--navigation-bar-border-width': GiroNavigationBarSpec.borderWidth,
       '--navigation-bar-height': GiroNavigationBarSpec.height,
       '--navigation-bar-indicator-background': GiroNavigationBarSpec(colors).indicatorBackground,
       '--navigation-bar-indicator-radius': GiroNavigationBarSpec.indicatorRadius,

@@ -559,8 +559,6 @@
   "modal.body.fontSize": "GiroModalSpec.bodyFontSize",
   "modal.body.fontWeight": "GiroModalSpec.bodyFontWeight",
   "navigationBar.background": "GiroNavigationBarSpec.of(context).background",
-  "navigationBar.border": "GiroNavigationBarSpec.of(context).border",
-  "navigationBar.borderWidth": "GiroNavigationBarSpec.borderWidth",
   "navigationBar.height": "GiroNavigationBarSpec.height",
   "navigationBar.indicator.background": "GiroNavigationBarSpec.of(context).indicatorBackground",
   "navigationBar.indicator.radius": "GiroNavigationBarSpec.indicatorRadius",

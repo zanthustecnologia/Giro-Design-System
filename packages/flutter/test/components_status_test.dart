@@ -27,6 +27,7 @@ final Map<String, Object? Function(ThemeData)> _themeOf = {
   'Drawer': (t) => t.drawerTheme,
   'ListTile': (t) => t.listTileTheme,
   'MenuAnchor': (t) => t.menuTheme,
+  'NavigationBar': (t) => t.navigationBarTheme,
   'Radio': (t) => t.radioTheme,
   'SearchBar': (t) => t.searchBarTheme,
   'SegmentedButton': (t) => t.segmentedButtonTheme,

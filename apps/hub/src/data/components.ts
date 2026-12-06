@@ -51,6 +51,7 @@ const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'ListItem', summary: 'Item de lista com texto, ícone ou checkbox.', storybook: 'ListItem' },
   { name: 'Menu', summary: 'Lista flutuante de ações ligada a um botão.', storybook: 'Menu' },
   { name: 'Modal', summary: 'Janela sobre a página para conteúdo livre, como formulários.', storybook: 'Modal' },
+  { name: 'NavigationBar', summary: 'Barra de baixo com as seções principais do app, de três a cinco.' },
   { name: 'Popover', summary: 'Painel flutuante com conteúdo interativo, preso a um elemento.', storybook: 'Popover' },
   { name: 'Quantity', summary: 'Campo numérico com botões de mais e menos.', storybook: 'Quantity' },
   { name: 'Radio', summary: 'Escolhe exatamente uma opção dentro de um grupo.', storybook: 'Radio' },
