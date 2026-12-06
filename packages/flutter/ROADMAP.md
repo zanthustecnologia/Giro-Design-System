@@ -169,8 +169,8 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: FileUpload (`GiroFileUpload`: área tracejada, miniaturas, remover, tipo, tamanho e quantidade com as mensagens do React). O seletor fica com o app (`onPick`), sem dependência nova no pacote; arrastar e soltar fica de fora. Os valores fixos no React (altura mínima, miniatura, botão de remover, ícones, opacidade de desabilitado e o tom ao arrastar) viraram tokens `--file-upload-*`.
   - Feito: Popover (`GiroPopover`: lado, alinhamento, distância, abrir pelo gatilho ou pelo controle, fechar com toque fora e Esc, modo âncora; fundo, canto e sombra `shadow.overlay`). Ficam de fora a troca de lado sem espaço e a seta.
   - Feito: Filter (`GiroFilter`: lista de um ou vários itens num bottom sheet, com busca, "Limpar" e "Aplicar"; data no `showDatePicker`; `GiroFilter.combined` com o conteúdo do app). Decidido: no Flutter, o filtro abre no bottom sheet, não no Popover nem no Drawer do React. A altura do item, o ícone e a opacidade de desabilitado, fixos no React, viraram tokens `--filter-item-*`; o teto do bottom sheet é `--filter-sheet-max-height`.
-  - Decidido: o VirtualKeyboard não vai para o Flutter.
-  - Em discussão: Calendar, Container e Modal (o `showDatePicker` e o `GiroDialog` já cobrem parte).
+  - Decidido: VirtualKeyboard, Calendar, Container e Modal não serão construídos agora. No catálogo seguem como "ainda não existe no Flutter"; o `showDatePicker` e o `GiroDialog` cobrem parte do Calendar e do Modal.
+  - Passo 7 concluído.
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.
 
