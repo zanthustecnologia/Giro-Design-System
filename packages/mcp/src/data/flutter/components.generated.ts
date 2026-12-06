@@ -31,7 +31,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
       "ElevatedButton",
       "FilledButton",
       "OutlinedButton",
-      "TextButton"
+      "TextButton",
+      "IconButton",
+      "FloatingActionButton"
     ],
     "widgetbook": "componentes/button/playground",
     "readme": "lib/src/components/buttons/README.md",
@@ -43,6 +45,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Callout": {
     "status": "giro",
     "widget": "GiroCallout",
+    "replaces": [
+      "MaterialBanner"
+    ],
     "widgetbook": "componentes/callout/playground",
     "readme": "lib/src/components/callout/README.md",
     "example": "const GiroCallout(text: 'O pedido será enviado amanhã.')\n\nGiroCallout(\n  variant: GiroCalloutVariant.alert,\n  icon: FluentIcons.warning_24_regular,\n  title: 'Atenção',\n  text: 'Confira os campos obrigatórios.',\n  onDismiss: () => setState(() => _aviso = false),\n)"
@@ -82,11 +87,12 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "status": "giro",
     "widget": "GiroDialog",
     "replaces": [
-      "AlertDialog"
+      "AlertDialog",
+      "SimpleDialog"
     ],
     "widgetbook": "componentes/dialog/playground",
     "readme": "lib/src/components/dialogs/README.md",
-    "example": "showGiroDialog(\n  context: context,\n  title: 'Excluir item?',\n  bodyContent: 'Esta ação não pode ser desfeita.',\n  textPrimaryAction: 'Excluir',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: excluir,\n);"
+    "example": "showGiroDialog(\n  context: context,\n  title: 'Excluir item?',\n  bodyContent: 'Esta ação não pode ser desfeita.',\n  textPrimaryAction: 'Excluir',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: excluir,\n);\n\n// Com um campo no corpo\nshowGiroDialog<void>(\n  context: context,\n  title: 'Renomear lista',\n  content: const GiroTextField(label: 'Nome'),\n  textPrimaryAction: 'Salvar',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: salvar,\n);"
   },
   "Drawer": {
     "status": "giro",
@@ -112,6 +118,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "ListItem": {
     "status": "theme",
     "widget": "ListTile",
+    "replaces": [
+      "ExpansionPanelList"
+    ],
     "widgetbook": "componentes/listitem/playground",
     "readme": "lib/src/components/list_item/README.md",
     "example": "ListTile(\n  leading: const Icon(FluentIcons.box_24_regular),\n  title: const Text('Pedido 1042'),\n  subtitle: const Text('Entregue em 12/11'),\n  onTap: abrirPedido,\n)\n\n// Desabilitado\nconst ListTile(title: Text('Pedido cancelado'), enabled: false)"
@@ -119,6 +128,9 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Menu": {
     "status": "theme",
     "widget": "MenuAnchor",
+    "replaces": [
+      "PopupMenuButton"
+    ],
     "widgetbook": "componentes/menu/playground",
     "readme": "lib/src/components/menu/README.md",
     "example": "MenuAnchor(\n  crossAxisUnconstrained: false, // sem isto, a caixa ignora a largura mínima\n  menuChildren: [\n    MenuItemButton(\n      leadingIcon: const Icon(FluentIcons.edit_16_regular),\n      onPressed: () {},\n      child: const Text('Editar'),\n    ),\n  ],\n  builder: (context, controller, _) => GiroButton.outlined(\n    text: 'Ações',\n    onPressed: () => controller.isOpen ? controller.close() : controller.open(),\n  ),\n)"
@@ -223,7 +235,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "widget": "Tooltip",
     "widgetbook": "componentes/tooltip/playground",
     "readme": "lib/src/components/tooltip/README.md",
-    "example": "Tooltip(\n  message: 'Excluir pedido',\n  child: IconButton(\n    icon: const Icon(FluentIcons.delete_24_regular),\n    onPressed: excluir,\n  ),\n)"
+    "example": "Tooltip(\n  message: 'Excluir pedido',\n  child: GiroButton(\n    text: 'Excluir pedido',\n    icon: const Icon(FluentIcons.delete_20_regular),\n    iconOnly: true,\n    variant: GiroButtonVariant.text,\n    onPressed: excluir,\n  ),\n)"
   },
   "VerificationCode": {
     "status": "giro",
@@ -237,16 +249,23 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   }
 };
 
-/** Widgets do Material que só existem no Flutter e ainda não têm versão do Giro. */
+/** Widgets do Material que o Giro não usa e não tem no lugar: o flutter_giro não os exporta. */
+export const FLUTTER_HIDDEN: string[] = [
+  "BottomAppBar",
+  "Stepper"
+];
+
+/** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = [
   "AppBar",
+  "Autocomplete",
   "BottomSheet",
-  "FloatingActionButton",
+  "Divider",
   "NavigationBar",
+  "NavigationDrawer",
   "NavigationRail",
-  "Tabs",
-  "Slider",
   "ProgressIndicator",
-  "Stepper",
+  "Slider",
+  "TabBar",
   "TimePicker"
 ];

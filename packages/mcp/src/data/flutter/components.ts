@@ -4,7 +4,7 @@
  *
  * To regenerate: pnpm --filter @giro-ds/mcp generate:flutter
  */
-import { FLUTTER_COMPONENTS, FLUTTER_ONLY } from './components.generated.js';
+import { FLUTTER_COMPONENTS, FLUTTER_HIDDEN, FLUTTER_ONLY } from './components.generated.js';
 import type { FlutterComponent } from '../../types.js';
 
 /** Nome exportado pelo React que difere do nome oficial do componente. */
@@ -17,4 +17,4 @@ export function flutterOf(name: string): FlutterComponent | undefined {
   return key ? FLUTTER_COMPONENTS[key] : undefined;
 }
 
-export { FLUTTER_COMPONENTS, FLUTTER_ONLY };
+export { FLUTTER_COMPONENTS, FLUTTER_HIDDEN, FLUTTER_ONLY };

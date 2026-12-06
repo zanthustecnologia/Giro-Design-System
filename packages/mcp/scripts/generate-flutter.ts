@@ -19,6 +19,7 @@ const OUTPUT_FILE = path.resolve(__dirname, '../src/data/flutter/components.gene
 
 const data = JSON.parse(fs.readFileSync(SOURCE, 'utf-8')) as {
   components: Record<string, { readme?: string; example?: string }>;
+  hidden: string[];
   flutterOnly: string[];
 };
 
@@ -47,7 +48,10 @@ import type { FlutterComponent } from '../../types.js';
 /** Situação de cada componente do Giro no Flutter, pelo nome oficial (Figma e React). */
 export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = ${JSON.stringify(data.components, null, 2)};
 
-/** Widgets do Material que só existem no Flutter e ainda não têm versão do Giro. */
+/** Widgets do Material que o Giro não usa e não tem no lugar: o flutter_giro não os exporta. */
+export const FLUTTER_HIDDEN: string[] = ${JSON.stringify(data.hidden, null, 2)};
+
+/** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = ${JSON.stringify(data.flutterOnly, null, 2)};
 `;
 

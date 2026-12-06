@@ -1,4 +1,4 @@
-import { FLUTTER_COMPONENTS } from '../data/flutter/components.js';
+import { FLUTTER_COMPONENTS, FLUTTER_HIDDEN } from '../data/flutter/components.js';
 import { TOKENS } from '../data/react/tokens.js';
 
 import type { GuidelineId } from '../data/guidelines.js';
@@ -15,16 +15,21 @@ export interface DartFinding {
  *
  * The same rules as the CSS audit, for flutter_giro: colors from GiroColorScheme, lengths from
  * GiroTokens (the Dart name of each token comes from packages/tokens/build/dart/names.json),
- * Fluent icons, the Giro theme on the MaterialApp and the Giro widget where Flutter has one.
+ * Fluent icons, the Giro theme on the MaterialApp, only flutter_giro imported and no Material widget
+ * that flutter_giro hides.
  */
 
 const MAX_CANDIDATES = 4;
 const MONO = (text: string) => `\`${text}\``;
 
-/** Material widgets that have a Giro widget in Flutter: `replaces` of each `giro` entry in components.json. */
+/** Material widgets that a Giro component replaces: `replaces` of each entry in components.json. */
 const GIRO_REPLACES: Array<[string, string[]]> = Object.values(FLUTTER_COMPONENTS).flatMap((entry) =>
-  entry.status === 'giro' && entry.widget && entry.replaces ? [[entry.widget, entry.replaces] as [string, string[]]] : [],
+  entry.widget && entry.replaces ? [[entry.widget, entry.replaces] as [string, string[]]] : [],
 );
+
+/** A widget call, `Name(`, `Name.named(` or `Name<T>(`. */
+const calls = (code: string, widget: string) =>
+  new RegExp(String.raw`(?<![\w.])${widget}(?:\.\w+)?(?:<[^>]*>)?\(`).test(code);
 
 /** Token categories by the Dart parameter or constructor that takes the length. */
 const LENGTH_ROLES: Array<[RegExp, string[], string]> = [
@@ -125,15 +130,29 @@ export function auditDart(code: string): DartFinding[] {
     });
   }
 
-  // 4. Material widget where Flutter has the Giro one
+  // 4. Material imported directly, and Material widgets that flutter_giro hides
+  if (/import\s+['"]package:flutter\/material\.dart['"]/.test(code)) {
+    issues.push({
+      guideline: 'flutter-giro-widget',
+      text: "⚠️ `package:flutter/material.dart` imported directly. Import only `package:flutter_giro/flutter_giro.dart`: it re-exports Material without the widgets the Giro replaces or doesn't use.",
+    });
+  }
   for (const [giro, materials] of GIRO_REPLACES) {
     for (const material of materials) {
-      if (new RegExp(String.raw`(?<![\w.])${material}(?:\.\w+)?(?:<[^>]*>)?\(`).test(code)) {
+      if (calls(code, material)) {
         issues.push({
           guideline: 'flutter-giro-widget',
-          text: `💡 ${MONO(material)}: the Giro has ${MONO(giro)}. Use it, unless the case is outside what it covers.`,
+          text: `⚠️ ${MONO(material)} isn't in flutter_giro: the Giro has ${MONO(giro)}. Use it.`,
         });
       }
+    }
+  }
+  for (const material of FLUTTER_HIDDEN) {
+    if (calls(code, material)) {
+      issues.push({
+        guideline: 'flutter-giro-widget',
+        text: `⚠️ ${MONO(material)} isn't part of the Giro: flutter_giro doesn't export it.`,
+      });
     }
   }
 

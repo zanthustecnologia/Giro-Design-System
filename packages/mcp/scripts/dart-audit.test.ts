@@ -19,10 +19,15 @@ test('a loose length points to the GiroTokens name for its role', () => {
   assert.deepEqual(rules('const SizedBox(height: 0)'), []);
 });
 
-test('Material icons, Material widgets with a Giro one and a MaterialApp without the theme', () => {
+test('Material icons, Material imported directly, widgets flutter_giro hides and a MaterialApp without the theme', () => {
   assert.deepEqual(rules('Icon(Icons.delete)'), ['icons-fluent']);
   assert.deepEqual(rules('Icon(FluentIcons.delete_24_regular)'), []);
   assert.deepEqual(rules("ElevatedButton(onPressed: salvar, child: const Text('Salvar'))"), ['flutter-giro-widget']);
+  assert.match(texts('IconButton(icon: icone, onPressed: apagar)'), /GiroButton/);
+  assert.match(texts('PopupMenuButton<int>(itemBuilder: itens)'), /MenuAnchor/);
+  assert.match(texts('Stepper(steps: passos)'), /isn't part of the Giro/);
+  assert.deepEqual(rules("import 'package:flutter/material.dart';"), ['flutter-giro-widget']);
+  assert.deepEqual(rules("import 'package:flutter_giro/flutter_giro.dart';"), []);
   assert.deepEqual(rules("GiroButton.filled(text: 'Salvar', onPressed: salvar)"), []);
   assert.deepEqual(rules('MaterialApp(home: const Inicio())'), ['flutter-theme']);
   assert.deepEqual(rules('MaterialApp(theme: applyGiroTheme(ThemeData.light()))'), []);
