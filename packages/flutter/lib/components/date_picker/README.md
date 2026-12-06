@@ -1,10 +1,6 @@
 # Seletores de data e hora
 
-## Visao geral
-
-Este diretorio contem o tema dos seletores de data e de hora do Material no Giro. Nenhum wrapper foi criado: `showDatePicker`, `showDateRangePicker` e `showTimePicker` saem com o Giro pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter.
-
----
+Tema dos seletores de data e de hora do Material. Não há componente próprio: `showDatePicker`, `showDateRangePicker` e `showTimePicker` saem com o Giro pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter.
 
 ## Tokens e tema
 
@@ -25,8 +21,6 @@ final hora = await showTimePicker(
 );
 ```
 
----
-
 ## O que o tema define
 
 | Parte | Token |
@@ -40,12 +34,26 @@ final hora = await showTimePicker(
 | Hora e minuto, AM/PM escolhidos | `rangeBackground` |
 | Ponteiro do relógio | `selectedBackground` |
 
----
-
-## Decisoes de design
+## Decisões
 
 **Por que o cabeçalho usa o título do diálogo?**
 O Material usa o `headlineLarge` no cabeçalho. Na caixa estreita do seletor, o título grande e em negrito quebra a linha ("Sáb., 5 de / dez."). O título do diálogo do Giro cabe e tem a mesma hierarquia dos outros diálogos.
 
 **Por que o AM/PM usa a marca?**
 O Material pinta o período escolhido com a cor terciária, que o Giro não tem. O `applyGiroTheme` põe a marca na terciária, e o seletor usa o fundo de marca suave, o mesmo do intervalo de datas.
+
+## Ícones
+
+O ícone que troca o calendário pela digitação (e o relógio pelo teclado) é parâmetro do `showDatePicker` e do `showTimePicker`, e não do tema. Passe os Fluent:
+
+```dart
+showDatePicker(
+  context: context,
+  firstDate: DateTime(2020),
+  lastDate: DateTime(2030),
+  switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
+  switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
+);
+```
+
+As setas de mês e a seta do ano são fixas no Material: ficam com os ícones dele.

@@ -1,65 +1,49 @@
 # Checkbox
 
-## Visao geral
-
-Este diretorio contem o tema do componente Checkbox do Giro no Flutter. Nenhum wrapper customizado foi criado. A identidade visual do design system e aplicada exclusivamente via `CheckboxThemeData` dentro de `applyGiroTheme()`, preservando 100% da API e do comportamento nativo do widget `Checkbox` do Flutter Material 3.
-
----
+Tema do `Checkbox` do Material. Não há componente próprio: o `applyGiroTheme` dá o visual do Giro ao widget, com a API e o comportamento do Flutter.
 
 ## Tokens e tema
 
-Os valores vêm do `GiroCheckboxSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `lib/components/checkbox/checkbox_theme.dart` (`giroCheckboxTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores vêm do `GiroCheckboxSpec` (gerado de `packages/tokens/src/components`, os mesmos tokens do React) e as cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `checkbox_theme.dart` (`giroCheckboxTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
 ```dart
-// Estado controlado pelo pai
-bool _checked = false;
+bool _aceito = false;
 
 Checkbox(
-  value: _checked,
-  onChanged: (v) => setState(() => _checked = v ?? false),
+  value: _aceito,
+  onChanged: (v) => setState(() => _aceito = v ?? false),
 )
-```
 
-```dart
 // Desabilitado
-Checkbox(
-  value: true,
-  onChanged: null,
-)
-```
+const Checkbox(value: true, onChanged: null)
 
-```dart
-// Indeterminado (tristate)
-bool? _value; // null = indeterminado
-
+// Indeterminado: tristate, com value null
 Checkbox(
   tristate: true,
-  value: _value,
-  onChanged: (v) => setState(() => _value = v),
+  value: _todos, // bool?
+  onChanged: (v) => setState(() => _todos = v),
 )
 ```
 
----
+Para ter rótulo e área de toque juntos, use o `CheckboxListTile`, que também recebe o tema.
 
 ## Estados
 
-| Estado | Descricao |
-|---|---|
-| Desmarcado | Caixa vazia, borda `borderDefault` |
+| Estado | Token |
+| --- | --- |
+| Desmarcado | Borda `borderDefault` |
 | Marcado | Fundo `backgroundChecked`, borda `borderChecked`, ícone `iconColor` |
-| Indeterminado | Como o marcado, com traço no lugar do check (`tristate: true`, `value: null`) |
+| Indeterminado | Como o marcado, com um traço no lugar do visto |
 | Desabilitado | Borda `borderDisabled`; marcado, fundo `backgroundDisabled` |
 | Hover e foco | Área de toque redonda com `wrapperBackgroundHover` |
 | Pressionado | Área de toque redonda com `wrapperBackgroundPressed` |
 
----
+## Rótulo
 
-## Decisoes de design
+O `Checkbox` não tem rótulo. Ao compor com um `Text`, use `GiroCheckboxSpec.labelFontSize`, `labelFontWeight` e `GiroCheckboxSpec.of(context).labelColorDefault` (ou `labelColorDisabled`), separados por `GiroCheckboxSpec.gap`.
 
-**Por que sem wrapper?**
-O `Checkbox` nativo do Flutter tem uma API simples e bem definida (`value`, `onChanged`, `tristate`, `onChanged: null` para desabilitar). Criar um wrapper adicionaria indirection sem beneficio real. A identidade visual e garantida 100% pelo tema.
+## Diferença do React
 
-**Label e responsabilidade do consumidor**
-O `Checkbox` nativo nao inclui label. Cabe ao consumidor compor o `Checkbox` com um `Text` usando `GiroCheckboxSpec.labelFontSize`, `labelFontWeight` e `GiroCheckboxSpec.of(context).labelColorDefault` (ou `labelColorDisabled`), separados por `GiroCheckboxSpec.gap`.
+A caixa tem 18 px (no React, 22), medida fixa do Material. Decidido: fica o `Checkbox` do Material, sem desenho próprio. A área de toque tem os 40 px do React (`wrapperSize`).

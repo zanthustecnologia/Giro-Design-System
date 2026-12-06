@@ -12,7 +12,7 @@ Os valores vêm do `GiroTextFieldSpec` (gerado de `packages/tokens/src/component
 GiroTextField(
   label: 'E-mail',
   hintText: 'exemplo@giro.com',
-  helperText: 'Optional support text',
+  helperText: 'Usado para entrar.',
   required: true,
   onChanged: (value) => print(value),
 )
@@ -74,8 +74,8 @@ Com o texto a 200%, a linha do campo ainda cabe na altura do token (teste em `te
 ### `errorText` renderizado externamente
 Com `errorText` no `InputDecoration`, o Flutter aumenta o campo para caber a mensagem. Para manter a altura do Giro, o campo recebe só o estado de erro (`error` vazio, que pinta a borda e o ícone) e a mensagem vai abaixo dele.
 
-### `contentPadding: vertical: 0`
-O Flutter usa padding vertical padrão que empurra o texto para baixo dentro do campo. `vertical: 0` centraliza o texto na altura do campo.
+### Espaço interno só nas laterais
+O `contentPadding` tem só o espaço lateral do token mais a borda, como o React. O espaço vertical padrão do Flutter empurraria o texto para baixo; sem ele, o texto fica centrado na altura do campo.
 
 ### `suffixIcon` vs `suffix`
 O componente usa `suffixIcon` (fora do `contentPadding`) para o botão X e ícones externos. A abordagem com `suffix` (inline com o texto) foi testada mas causou quebra de layout.

@@ -1,10 +1,6 @@
 # Menu
 
-## Visao geral
-
-Este diretorio contem o tema dos menus do Material no Giro. Nenhum wrapper foi criado: `MenuAnchor`, `MenuBar`, `DropdownMenu` e `PopupMenuButton` saem com o visual do Menu do React pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter.
-
----
+Tema dos menus do Material. Não há componente próprio: `MenuAnchor`, `MenuBar`, `DropdownMenu` e `PopupMenuButton` saem com o visual do Menu do React pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter.
 
 ## Tokens e tema
 
@@ -29,8 +25,6 @@ MenuAnchor(
 )
 ```
 
----
-
 ## O que o tema define
 
 | Parte | Token |
@@ -42,9 +36,7 @@ MenuAnchor(
 | Ícone do item | `GiroTokens.sizeIconSm`, `itemIconColor` e `itemIconColorDisabled` |
 | Hover, foco e pressionado | `itemBackgroundHover` |
 
----
-
-## Diferenças do Flutter
+## Diferenças do React
 
 **Sombra.** O Menu do React usa `shadow.overlay`. O Material não desenha um box-shadow nos menus, só a sombra da elevação: a elevação é a metade do desfoque do token, a que mais se aproxima dele.
 

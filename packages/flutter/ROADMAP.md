@@ -165,7 +165,7 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 - **Console de IA do Hub:** revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
 - **Hub** (depois do 3): o texto para fixar o Giro na IA leva a versão do Flutter; o Widgetbook ganha claro, escuro e marca.
   - Feito: as páginas de tokens mostram o nome no Dart (do mesmo `names.json`); saiu a nota "Flutter ainda sem tema escuro e marca" (Comece aqui) e o `Semantics` do exemplo de Flutter (Acessibilidade).
-- **Documentação do pacote:** reescrever o README (é a página do pub.dev; ainda fala em "Zanthus Flutter Components" e "Material 3 puro"), os READMEs dos componentes e os `docs/flutter-*.md` (citam `packages/components-flutter` e tokens provisórios).
+- **Documentação do pacote — feito:** o README (página do pub.dev) fala do tema, da marca, dos componentes e dos tokens; os READMEs dos componentes seguem um formato só, com as diferenças do React; os cinco `docs/flutter-*.md` viraram um guia para quem mexe no pacote (`docs/flutter-getting-started.md`).
 - **Lançamento:** o `flutter_giro` entra no mesmo fluxo de versão e changelog dos outros pacotes. Hoje a versão do `pubspec.yaml` e o CHANGELOG são escritos à mão, fora do changesets.
 
 **Pronto quando:** uma mudança de token, de componente ou de versão no Flutter aparece no Hub, no console e no MCP sem ninguém editar nada à mão.
