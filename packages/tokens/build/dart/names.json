@@ -380,6 +380,7 @@
   "drawer.borderWidth": "GiroDrawerSpec.borderWidth",
   "drawer.border": "GiroDrawerSpec.of(context).border",
   "drawer.padding": "GiroDrawerSpec.padding",
+  "drawer.width": "GiroDrawerSpec.width",
   "drawer.header.gap": "GiroDrawerSpec.headerGap",
   "drawer.title.color": "GiroDrawerSpec.of(context).titleColor",
   "drawer.title.fontSize": "GiroDrawerSpec.titleFontSize",

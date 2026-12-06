@@ -156,6 +156,49 @@ void main() {
         expect(badge.textStyle!.fontSize, GiroBadgeSpec.fontSize);
       });
 
+      test('drawer: painel reto, com borda, sem sombra e na largura do token', () {
+        final drawer = theme.drawerTheme;
+        final shape = drawer.endShape! as RoundedRectangleBorder;
+
+        expect(drawer.backgroundColor, GiroDrawerSpec(colors).background);
+        expect(drawer.width, GiroDrawerSpec.width);
+        expect(drawer.elevation, 0);
+        expect(shape.side.color, GiroDrawerSpec(colors).border);
+        expect(shape.borderRadius, BorderRadius.zero);
+      });
+
+      testWidgets('GiroDrawer: título, conteúdo, rodapé e fechar; tela inteira no celular', (tester) async {
+        final scaffold = GlobalKey<ScaffoldState>();
+        await tester.pumpWidget(MaterialApp(
+          theme: theme,
+          home: Scaffold(
+            key: scaffold,
+            endDrawer: const GiroDrawer(title: 'Filtros', footer: Text('Rodapé'), child: Text('Conteúdo')),
+            body: const SizedBox.shrink(),
+          ),
+        ));
+
+        tester.view.physicalSize = const Size(1200, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        scaffold.currentState!.openEndDrawer();
+        await tester.pumpAndSettle();
+        expect(find.text('Filtros'), findsOneWidget);
+        expect(find.text('Conteúdo'), findsOneWidget);
+        expect(find.text('Rodapé'), findsOneWidget);
+        expect(tester.getSize(find.byType(Drawer)).width, GiroDrawerSpec.width);
+
+        await tester.tap(find.byIcon(FluentIcons.dismiss_16_regular));
+        await tester.pumpAndSettle();
+        expect(find.text('Filtros'), findsNothing);
+
+        tester.view.physicalSize = const Size(400, 800);
+        await tester.pumpAndSettle();
+        scaffold.currentState!.openEndDrawer();
+        await tester.pumpAndSettle();
+        expect(tester.getSize(find.byType(Drawer)).width, 400);
+      });
+
       test('densidade padrão em qualquer plataforma, como o React', () {
         expect(theme.visualDensity, VisualDensity.standard);
       });

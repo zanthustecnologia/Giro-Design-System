@@ -9,6 +9,7 @@
     "border":      { "value": "{color.border.default}",  "type": "color" },
     "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
     "padding":     { "value": "{space.container.md}",    "type": "dimension" },
+    "width":       { "value": "400px",                   "type": "dimension" },
     "header": {
       "gap": { "value": "{space.gap.xs}", "type": "dimension" }
     },

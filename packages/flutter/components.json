@@ -57,9 +57,10 @@
       "readme": "lib/components/dialogs/README.md"
     },
     "Drawer": {
-      "status": "material",
-      "widget": "Drawer",
-      "widgetbook": "material-3-components/containment/drawer/drawer"
+      "status": "giro",
+      "widget": "GiroDrawer",
+      "widgetbook": "material-3-components/containment/drawer/drawer",
+      "readme": "lib/components/drawer/README.md"
     },
     "FileUpload": {
       "status": "missing"

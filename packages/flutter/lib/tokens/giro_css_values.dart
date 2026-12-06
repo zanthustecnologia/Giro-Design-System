@@ -390,6 +390,7 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--drawer-border-width': GiroDrawerSpec.borderWidth,
       '--drawer-border': GiroDrawerSpec(colors).border,
       '--drawer-padding': GiroDrawerSpec.padding,
+      '--drawer-width': GiroDrawerSpec.width,
       '--drawer-header-gap': GiroDrawerSpec.headerGap,
       '--drawer-title-color': GiroDrawerSpec(colors).titleColor,
       '--drawer-title-font-size': GiroDrawerSpec.titleFontSize,

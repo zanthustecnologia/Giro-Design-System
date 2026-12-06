@@ -1,5 +1,6 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 class _DrawerState extends StatelessWidget {
@@ -8,56 +9,27 @@ class _DrawerState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Drawer'),
-      ),
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            DrawerHeader(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  CircleAvatar(
-                    radius: 30,
-                    child: Icon(FluentIcons.person_24_regular, size: 30),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'User Name',
-                  ),
-                  Text(
-                    'user@example.com',
-                  ),
-                ],
-              ),
+      endDrawer: GiroDrawer(
+        title: 'Filtros',
+        footer: Padding(
+          padding: const EdgeInsets.all(GiroDrawerSpec.padding),
+          child: Builder(
+            builder: (context) => GiroButton.filled(
+              text: 'Aplicar',
+              fullWidth: true,
+              onPressed: () => Navigator.of(context).maybePop(),
             ),
-            ListTile(
-              leading: const Icon(FluentIcons.home_24_regular),
-              title: const Text('Home'),
-              onTap: () => Navigator.pop(context),
-            ),
-            ListTile(
-              leading: const Icon(FluentIcons.settings_24_regular),
-              title: const Text('Settings'),
-              onTap: () => Navigator.pop(context),
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(FluentIcons.sign_out_24_regular),
-              title: const Text('Logout'),
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
+          ),
         ),
+        child: const Text('Escolha os filtros da lista de pedidos.'),
       ),
-      body: const Center(
-        child: Text('Open drawer with menu icon'),
+      body: Builder(
+        builder: (context) => Center(
+          child: GiroButton.outlined(
+            text: 'Abrir filtros',
+            onPressed: () => Scaffold.of(context).openEndDrawer(),
+          ),
+        ),
       ),
     );
   }

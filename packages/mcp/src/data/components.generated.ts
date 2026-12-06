@@ -1015,7 +1015,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "customWidth",
         "type": "string",
         "required": false,
-        "description": "Largura customizada do drawer (ex: '400px', '50%')"
+        "description": "Largura customizada do drawer (ex: '400px', '50%'). Sem ela, vale o token `--drawer-width` (400px)."
       },
       {
         "name": "onClose",

@@ -71,9 +71,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "showGiroDialog(\n  context: context,\n  title: 'Excluir item?',\n  bodyContent: 'Esta ação não pode ser desfeita.',\n  textPrimaryAction: 'Excluir',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: excluir,\n);"
   },
   "Drawer": {
-    "status": "material",
-    "widget": "Drawer",
-    "widgetbook": "material-3-components/containment/drawer/drawer"
+    "status": "giro",
+    "widget": "GiroDrawer",
+    "widgetbook": "material-3-components/containment/drawer/drawer",
+    "readme": "lib/components/drawer/README.md",
+    "example": "Scaffold(\n  endDrawer: GiroDrawer(\n    title: 'Filtros',\n    footer: Padding(\n      padding: const EdgeInsets.all(GiroDrawerSpec.padding),\n      child: GiroButton.filled(text: 'Aplicar', onPressed: aplicar, fullWidth: true),\n    ),\n    child: const Text('Escolha os filtros da lista.'),\n  ),\n  body: lista,\n)\n\n// Abrir, de dentro do Scaffold\nScaffold.of(context).openEndDrawer();"
   },
   "FileUpload": {
     "status": "missing"

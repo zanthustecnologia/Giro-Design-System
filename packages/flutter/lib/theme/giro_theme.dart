@@ -8,6 +8,7 @@ import '../components/checkbox/checkbox_theme.dart';
 import '../components/date_picker/date_picker_theme.dart';
 import '../components/chips/chips_theme.dart';
 import '../components/dialogs/dialog_theme.dart';
+import '../components/drawer/drawer_theme.dart';
 import '../components/menu/menu_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/switch/switch_theme.dart';
@@ -110,6 +111,7 @@ ThemeData applyGiroTheme(
     tooltipTheme: giroTooltipTheme(GiroTooltipSpec(colors), font),
     snackBarTheme: giroSnackBarTheme(GiroToastSpec(colors), font),
     badgeTheme: giroBadgeTheme(GiroBadgeSpec(colors), font),
+    drawerTheme: giroDrawerTheme(GiroDrawerSpec(colors)),
   );
 }
 

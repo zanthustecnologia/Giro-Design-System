@@ -667,6 +667,9 @@ class GiroDrawerSpec {
   /// `--drawer-padding`
   static const double padding = GiroTokens.spaceContainerMd;
 
+  /// `--drawer-width`
+  static const double width = 400.0;
+
   /// `--drawer-header-gap`
   static const double headerGap = GiroTokens.spaceGapXs;
 

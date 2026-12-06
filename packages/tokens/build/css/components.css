@@ -192,6 +192,7 @@
   --drawer-border: var(--color-border-default);
   --drawer-font-family: var(--font-family-body);
   --drawer-padding: var(--space-container-md);
+  --drawer-width: 400px;
   --drawer-header-gap: var(--space-gap-xs);
   --drawer-title-color: var(--color-text-primary);
   --drawer-title-font-size: var(--font-size-title-lg);

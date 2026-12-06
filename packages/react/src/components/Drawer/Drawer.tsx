@@ -13,7 +13,7 @@ const Drawer: React.FC<DrawerProps> = ({
   children,
   headerContent,
   footer,
-  customWidth = '400px',
+  customWidth,
   onClose,
   title = 'Título',
   isOpen = false,
