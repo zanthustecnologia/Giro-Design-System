@@ -1,10 +1,35 @@
 // Giro Design System para Flutter.
 //
-// O pacote não reexporta o Material: importe `package:flutter/material.dart` no app.
-// Os widgets do Material saem com o visual do Giro pelo `applyGiroTheme`; os componentes
-// abaixo existem só onde a API do Material não expressa a regra do Giro.
+// O app importa só este pacote. Ele reexporta o Material sem os widgets que o Giro substitui ou
+// não usa: a lista sai do components.json (o `replaces` de cada componente e o `hidden`), e o
+// components_status_test confere as duas. Os widgets do Material que ficam saem com o visual do
+// Giro pelo `applyGiroTheme`; os componentes abaixo existem onde a API do Material não expressa
+// a regra do Giro.
+export 'package:flutter/material.dart'
+    hide
+        AlertDialog,
+        BottomAppBar,
+        CircleAvatar,
+        DropdownButton,
+        DropdownButtonFormField,
+        DropdownMenu,
+        ElevatedButton,
+        ExpansionPanelList,
+        FilledButton,
+        FloatingActionButton,
+        IconButton,
+        MaterialBanner,
+        OutlinedButton,
+        PopupMenuButton,
+        SearchBar,
+        SimpleDialog,
+        SnackBar,
+        Stepper,
+        TextButton,
+        TextField,
+        TextFormField;
 
-// Tokens gerados dos mesmos JSON do React: GiroTokens, GiroPalette, GiroColorScheme e
+// Tokens gerados dos JSON do @giro-ds/tokens: GiroTokens, GiroPalette, GiroColorScheme e
 // Giro<Componente>Spec.
 export 'src/tokens/tokens.dart';
 

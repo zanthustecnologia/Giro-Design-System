@@ -1,16 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // components.json diz a situação de cada componente do Giro no Flutter. O Hub e o MCP leem
 // dele; este teste confere que ele bate com o código:
-// - `giro`: o widget existe e é exportado pelo flutter_giro.dart; `replaces`, só aqui, lista os
-//   widgets do Material que ele substitui;
+// - `giro`: o widget existe e é exportado pelo flutter_giro.dart;
 // - `theme`: o applyGiroTheme dá tema ao widget do Material;
 // - `material`: o applyGiroTheme não mexe no tema do widget (senão, a situação é `theme`).
+// `replaces` (em `giro` e `theme`) lista os widgets do Material que o componente substitui, e
+// `hidden`, os que o Giro não usa: o flutter_giro.dart reexporta o Material sem todos eles.
 
 /// O tema do Material de cada widget que aparece no components.json.
 final Map<String, Object? Function(ThemeData)> _themeOf = {
@@ -40,8 +40,9 @@ void main() {
   final giro = applyGiroTheme(base);
 
   // Código exportado pelo pacote, para achar as classes dos componentes `giro`.
-  final exported = RegExp(r"^export '([^']+)'", multiLine: true)
-      .allMatches(File('lib/flutter_giro.dart').readAsStringSync())
+  final library = File('lib/flutter_giro.dart').readAsStringSync();
+  final exported = RegExp(r"^export '(src/[^']+)'", multiLine: true)
+      .allMatches(library)
       .map((m) => File('lib/${m.group(1)}').readAsStringSync())
       .join('\n');
 
@@ -53,16 +54,27 @@ void main() {
     }
   });
 
-  test('replaces (os widgets do Material que o do Giro substitui; a revisão de Dart do MCP aponta) só em giro', () {
+  test('replaces (os widgets do Material que o do Giro substitui; a revisão de Dart do MCP aponta) só em giro ou theme', () {
     for (final MapEntry(key: name, value: entry) in components.entries) {
       final replaces = entry['replaces'];
       if (replaces == null) continue;
-      expect(entry['status'], 'giro', reason: '$name: replaces só vale para componente giro');
+      expect(entry['status'], anyOf('giro', 'theme'), reason: '$name: replaces só vale para componente giro ou theme');
       expect(replaces, isA<List<dynamic>>().having((l) => l.isNotEmpty, 'não vazia', isTrue), reason: name);
       for (final material in replaces as List<dynamic>) {
         expect(material, matches(RegExp(r'^[A-Z]\w*$')), reason: '$name: "$material" não é nome de widget');
       }
     }
+  });
+
+  test('o flutter_giro.dart reexporta o Material sem os substituídos (replaces) e os ocultos (hidden)', () {
+    final expected = <String>{
+      ...(json['hidden'] as List<dynamic>).cast<String>(),
+      for (final entry in components.values) ...((entry['replaces'] as List<dynamic>?) ?? const []).cast<String>(),
+    };
+    final hide = RegExp(r"export 'package:flutter/material\.dart'\s+hide([^;]+);").firstMatch(library);
+    expect(hide, isNotNull, reason: 'o flutter_giro.dart não reexporta o Material com hide');
+    final hidden = hide!.group(1)!.split(',').map((name) => name.trim()).where((name) => name.isNotEmpty).toSet();
+    expect(hidden, expected);
   });
 
   test('componente giro: o widget é exportado pelo flutter_giro.dart', () {

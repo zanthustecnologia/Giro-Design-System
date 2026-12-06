@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:flutter_test/flutter_test.dart';

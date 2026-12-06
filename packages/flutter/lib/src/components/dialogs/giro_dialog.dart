@@ -9,8 +9,8 @@ import 'dialog_theme.dart';
 ///
 /// Regras do Dialog do Giro: ação secundária (outlined) só aparece
 /// quando [textSecondaryAction] é informado; a primária (filled) é sempre exibida.
-/// Para casos fora desse padrão, use o AlertDialog ou o SimpleDialog do Material: o
-/// applyGiroTheme aplica neles o mesmo tema.
+/// O corpo é o texto de [bodyContent] e, abaixo dele, o widget de [content] (um campo,
+/// uma lista), os dois na mesma área com rolagem.
 class GiroDialog extends StatelessWidget {
   const GiroDialog({
     required this.textPrimaryAction,
@@ -18,12 +18,14 @@ class GiroDialog extends StatelessWidget {
     super.key,
     this.title,
     this.bodyContent,
+    this.content,
     this.textSecondaryAction,
     this.onSecondaryAction,
   });
 
   final String? title;
   final String? bodyContent;
+  final Widget? content;
   final String textPrimaryAction;
   final String? textSecondaryAction;
   final VoidCallback onPrimaryAction;
@@ -72,10 +74,19 @@ class GiroDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: GiroDialogSpec.titleMarginBottom),
               ],
-              if (bodyContent != null) ...[
+              if (bodyContent != null || content != null) ...[
                 Flexible(
                   child: SingleChildScrollView(
-                    child: Text(bodyContent!, style: giroDialogDescriptionStyle(spec, font)),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (bodyContent != null) Text(bodyContent!, style: giroDialogDescriptionStyle(spec, font)),
+                        if (bodyContent != null && content != null)
+                          const SizedBox(height: GiroDialogSpec.descriptionMarginBottom),
+                        if (content != null) content!,
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: GiroDialogSpec.descriptionMarginBottom),
@@ -111,6 +122,7 @@ Future<T?> showGiroDialog<T>({
   required String textPrimaryAction,
   String? title,
   String? bodyContent,
+  Widget? content,
   String? textSecondaryAction,
   VoidCallback? onPrimaryAction,
   VoidCallback? onSecondaryAction,
@@ -123,6 +135,7 @@ Future<T?> showGiroDialog<T>({
     builder: (dialogContext) => GiroDialog(
       title: title,
       bodyContent: bodyContent,
+      content: content,
       textPrimaryAction: textPrimaryAction,
       textSecondaryAction: textSecondaryAction,
       onPrimaryAction:

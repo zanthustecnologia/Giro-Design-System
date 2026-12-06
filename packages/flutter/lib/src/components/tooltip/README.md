@@ -11,8 +11,11 @@ Os valores vêm do `GiroTooltipSpec` (gerado de `packages/tokens/src/components`
 ```dart
 Tooltip(
   message: 'Excluir pedido',
-  child: IconButton(
-    icon: const Icon(FluentIcons.delete_24_regular),
+  child: GiroButton(
+    text: 'Excluir pedido',
+    icon: const Icon(FluentIcons.delete_20_regular),
+    iconOnly: true,
+    variant: GiroButtonVariant.text,
     onPressed: excluir,
   ),
 )

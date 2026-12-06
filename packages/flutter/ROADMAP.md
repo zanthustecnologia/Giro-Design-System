@@ -242,6 +242,9 @@ Decidido em dezembro de 2026: o design system é o Giro. Cada widget do Material
 | `PaginatedDataTable` | integrar | Table paginada (só no Flutter) |
 | `Autocomplete` | integrar | só no Flutter |
 
+- Feito (etapa 1, ocultar): o `components.json` tem o `replaces` de cada componente (agora também nos `theme`) e o `hidden`; o `flutter_giro.dart` reexporta o Material sem eles, e o `components_status_test` confere as duas listas. A revisão de Dart do MCP aponta import direto do Material, widget substituído e widget oculto. O Widgetbook, o README, o "Comece aqui" e as regras para a IA importam só o `flutter_giro`. Para não depender do `AlertDialog`, o `GiroDialog` ganhou `content` (um widget abaixo do texto).
+- Falta: a marca "só no Flutter" no catálogo entra com o primeiro componente só do Flutter (o `GiroBottomSheet`, etapa 2); até lá, o `flutterOnly` lista o que ainda vai ser integrado.
+
 ## Ordem
 
 ```text

@@ -2,7 +2,7 @@
 
 O Button do Giro: preenchido, contornado ou só texto, em dois tamanhos, com ícone opcional. É um componente próprio porque o botão do Material não tem o tamanho, o espaço interno e o ícone do Button do Giro.
 
-Os botões do Material (`FilledButton`, `OutlinedButton`, `TextButton` e `ElevatedButton`) também recebem o estilo do Giro pelo `applyGiroTheme`, mas prefira o `GiroButton`.
+Todo botão é o `GiroButton`, inclusive o só com ícone (`iconOnly`) e a ação principal da tela. O `flutter_giro` não exporta os botões do Material (`FilledButton`, `OutlinedButton`, `TextButton`, `ElevatedButton`, `IconButton`, `FloatingActionButton`); o `applyGiroTheme` dá o estilo do Giro a eles só para quando um pacote os desenha por dentro.
 
 ## Tokens e tema
 

@@ -16,7 +16,7 @@
     "Button": {
       "status": "giro",
       "widget": "GiroButton",
-      "replaces": ["ElevatedButton", "FilledButton", "OutlinedButton", "TextButton"],
+      "replaces": ["ElevatedButton", "FilledButton", "OutlinedButton", "TextButton", "IconButton", "FloatingActionButton"],
       "widgetbook": "componentes/button/playground",
       "readme": "lib/src/components/buttons/README.md"
     },
@@ -26,6 +26,7 @@
     "Callout": {
       "status": "giro",
       "widget": "GiroCallout",
+      "replaces": ["MaterialBanner"],
       "widgetbook": "componentes/callout/playground",
       "readme": "lib/src/components/callout/README.md"
     },
@@ -59,7 +60,7 @@
     "Dialog": {
       "status": "giro",
       "widget": "GiroDialog",
-      "replaces": ["AlertDialog"],
+      "replaces": ["AlertDialog", "SimpleDialog"],
       "widgetbook": "componentes/dialog/playground",
       "readme": "lib/src/components/dialogs/README.md"
     },
@@ -84,12 +85,14 @@
     "ListItem": {
       "status": "theme",
       "widget": "ListTile",
+      "replaces": ["ExpansionPanelList"],
       "widgetbook": "componentes/listitem/playground",
       "readme": "lib/src/components/list_item/README.md"
     },
     "Menu": {
       "status": "theme",
       "widget": "MenuAnchor",
+      "replaces": ["PopupMenuButton"],
       "widgetbook": "componentes/menu/playground",
       "readme": "lib/src/components/menu/README.md"
     },
@@ -182,16 +185,21 @@
       "status": "missing"
     }
   },
+  "hidden": [
+    "BottomAppBar",
+    "Stepper"
+  ],
   "flutterOnly": [
     "AppBar",
+    "Autocomplete",
     "BottomSheet",
-    "FloatingActionButton",
+    "Divider",
     "NavigationBar",
+    "NavigationDrawer",
     "NavigationRail",
-    "Tabs",
-    "Slider",
     "ProgressIndicator",
-    "Stepper",
+    "Slider",
+    "TabBar",
     "TimePicker"
   ]
 }

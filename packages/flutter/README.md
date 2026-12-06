@@ -21,7 +21,6 @@ flutter pub add flutter_giro
 ## Tema
 
 ```dart
-import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 
 void main() {
@@ -35,7 +34,7 @@ void main() {
 }
 ```
 
-O pacote não reexporta o Material: importe também o `material.dart`.
+Importe só o `flutter_giro`: ele reexporta o Material sem os widgets que o Giro substitui ou não usa (`IconButton`, `TextField`, `PopupMenuButton`, `FloatingActionButton`…). No lugar deles, use o componente do Giro.
 
 Com o tema, os widgets do Material saem com o visual do Giro: botões, campos, chips, menus, diálogos, seletores de data e hora, switch, checkbox e radio. Detalhes do tema (tipografia, densidade, ícones) em [`lib/src/theme/README.md`](lib/src/theme/README.md).
 

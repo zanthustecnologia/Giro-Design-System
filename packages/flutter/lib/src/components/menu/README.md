@@ -1,6 +1,6 @@
 # Menu
 
-Tema dos menus do Material. Não há componente próprio: `MenuAnchor`, `MenuBar`, `DropdownMenu` e `PopupMenuButton` saem com o visual do Menu do Giro pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter.
+Tema dos menus do Material. Não há componente próprio: `MenuAnchor` e `MenuBar` saem com o visual do Menu do Giro pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter. O `flutter_giro` não exporta o `PopupMenuButton`: o menu é o `MenuAnchor`.
 
 ## Tokens e tema
 
@@ -44,8 +44,6 @@ MenuAnchor(
 
 **Largura mínima.** O `MenuAnchor` vem com `crossAxisUnconstrained: true`, que solta a largura da caixa e faz ela ignorar o `minWidth`. Passe `crossAxisUnconstrained: false` para a caixa ter a largura mínima do token. A densidade compacta do desktop e da web não reduz a caixa: o tema fixa `VisualDensity.standard`.
 
-**PopupMenuButton.** O tema do popup só define a caixa e o texto. A altura do item (48 px), a largura mínima (112 px) e o tamanho dos ícones postos no `child` ficam no widget. Prefira o `MenuAnchor` quando o menu tiver de seguir o Giro por inteiro.
-
-**DropdownButton.** O `DropdownButton` antigo não lê o tema de menu. Use o `DropdownMenu` (Material 3) ou o `GiroSelect`.
+**Escolher um valor.** Lista para escolher um valor de formulário é o `GiroSelect`, não um menu.
 
 **Montagem.** Os itens são os `menuChildren` (`MenuItemButton`, `SubmenuButton`). Item só com ícone é um `MenuItemButton` sem texto; item que marca, o `CheckboxMenuButton` ou o `RadioMenuButton`; a altura máxima vai em `style: MenuStyle(maximumSize: ...)`; para desabilitar, desabilite o gatilho.

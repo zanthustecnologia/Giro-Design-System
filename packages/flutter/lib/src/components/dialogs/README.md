@@ -2,7 +2,7 @@
 
 O `GiroDialog` é o Dialog do Giro: título, descrição e as ações, com a largura do Giro. É um componente próprio porque o `AlertDialog` do Material não expressa as regras do Giro: largura fixa (`width` e `widthCompact`), espaço fixo entre título, descrição e ações, e os botões certos para cada ação (secundária `GiroButton.outlined`, primária `GiroButton.filled`).
 
-Para o que foge desse padrão, use o `AlertDialog` ou o `SimpleDialog` do Material: o `applyGiroTheme` aplica neles o mesmo tema.
+O corpo é o texto de `bodyContent` e, abaixo dele, o widget de `content` (um campo, uma lista de opções). O `flutter_giro` não exporta o `AlertDialog` nem o `SimpleDialog`: todo diálogo é o `GiroDialog`.
 
 ## Tokens e tema
 
@@ -23,6 +23,18 @@ showGiroDialog(
 
 Sem `onPrimaryAction` ou `onSecondaryAction`, o botão só fecha o diálogo.
 
+```dart
+// Com um campo no corpo
+showGiroDialog<void>(
+  context: context,
+  title: 'Renomear lista',
+  content: const GiroTextField(label: 'Nome'),
+  textPrimaryAction: 'Salvar',
+  textSecondaryAction: 'Cancelar',
+  onPrimaryAction: salvar,
+);
+```
+
 ## Regras
 
 - A ação secundária só aparece com `textSecondaryAction` preenchido (sem ser só espaços). A primária aparece sempre.
@@ -33,4 +45,4 @@ Sem `onPrimaryAction` ou `onSecondaryAction`, o botão só fecha o diálogo.
 
 **Abrir.** O `showGiroDialog` abre o diálogo, devolve um `Future` e fecha com o `Navigator`.
 
-**Corpo.** O `bodyContent` é texto. Para conteúdo livre, use o `AlertDialog` do Material, que sai com o mesmo tema.
+**Corpo.** O `bodyContent` é texto, com o estilo da descrição. O `content` recebe qualquer widget e fica abaixo do texto, na mesma área com rolagem.
