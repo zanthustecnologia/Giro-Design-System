@@ -16,29 +16,47 @@ WidgetbookComponent buttonsStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final text = context.knobs.string(label: 'text', initialValue: 'Salvar');
+          final text = context.knobs.string(
+            label: 'text',
+            description: 'Rótulo do botão. Só com ícone, vira o nome lido pelo leitor de tela.',
+            initialValue: 'Salvar',
+          );
           final variant = context.knobs.object.dropdown<GiroButtonVariant>(
             label: 'variant',
+            description: 'filled para a ação principal, outlined para a secundária, text para a de menor peso.',
             options: GiroButtonVariant.values,
             labelBuilder: (value) => value.name,
           );
           final size = context.knobs.object.segmented<GiroSize>(
             label: 'size',
+            description: 'Altura do botão: lg (padrão) ou sm, para áreas densas.',
             options: const [GiroSize.lg, GiroSize.sm],
             labelBuilder: (value) => value.name,
           );
           final icon = context.knobs.object.dropdown<String>(
             label: 'icon',
+            description: 'Ícone ao lado do rótulo.',
             options: _icons.keys.toList(),
           );
           final iconPosition = context.knobs.object.segmented<GiroPosition>(
             label: 'iconPosition',
+            description: 'Lado do ícone em relação ao rótulo.',
             options: const [GiroPosition.left, GiroPosition.right],
             labelBuilder: (value) => value.name,
           );
-          final iconOnly = context.knobs.boolean(label: 'iconOnly');
-          final fullWidth = context.knobs.boolean(label: 'fullWidth');
-          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
+          final iconOnly = context.knobs.boolean(
+            label: 'iconOnly',
+            description: 'Mostra só o ícone; o texto continua como nome acessível. Precisa de icon.',
+          );
+          final fullWidth = context.knobs.boolean(
+            label: 'fullWidth',
+            description: 'Ocupa toda a largura disponível.',
+          );
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Desligado, o botão fica desabilitado e não responde ao toque.',
+            initialValue: true,
+          );
 
           final iconData = _icons[icon];
           return Padding(

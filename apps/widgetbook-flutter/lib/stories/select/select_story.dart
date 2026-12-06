@@ -32,30 +32,47 @@ WidgetbookComponent selectStory() {
         builder: (context) {
           final variant = context.knobs.object.dropdown<GiroSelectVariant>(
             label: 'variant',
+            description: 'Como os itens aparecem na folha: só texto, com ícone ou com checkbox (várias escolhas).',
             options: GiroSelectVariant.values,
             labelBuilder: (value) => value.name,
           );
-          final label = context.knobs.stringOrNull(label: 'label', initialValue: 'Estado');
+          final label = context.knobs.stringOrNull(
+            label: 'label',
+            description: 'Rótulo acima do campo. Dá nome ao campo para o leitor de tela.',
+            initialValue: 'Estado',
+          );
           final hintText = context.knobs.stringOrNull(
             label: 'hintText',
+            description: 'Texto do campo enquanto nada foi escolhido.',
             initialValue: 'Selecione',
           );
           final helperText = context.knobs.stringOrNull(
             label: 'helperText',
+            description: 'Ajuda abaixo do campo, quando não há erro.',
             initialValue: 'Onde fica a loja.',
           );
           final errorText = context.knobs.stringOrNull(
             label: 'errorText',
+            description: 'Erro abaixo do campo. Pinta a borda de erro.',
             initialValue: null,
           );
-          final required = context.knobs.boolean(label: 'required');
-          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
+          final required = context.knobs.boolean(
+            label: 'required',
+            description: 'Asterisco no rótulo; o campo se anuncia obrigatório.',
+          );
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Desabilitado, o campo não abre a folha.',
+            initialValue: true,
+          );
           final selection = context.knobs.object.dropdown<String>(
             label: 'selections',
+            description: 'Valor escolhido ao abrir. Lista vazia limpa o campo.',
             options: ['nenhum', for (final (value, _, _) in _estados) value],
           );
           final width = context.knobs.double.slider(
             label: 'width',
+            description: 'Largura fixa. Sem ela, o campo ocupa a largura do pai.',
             initialValue: 400,
             min: 200,
             max: 640,
@@ -79,11 +96,13 @@ WidgetbookComponent selectStory() {
       ),
       WidgetbookUseCase(
         name: 'Variações',
-        builder: (context) => _wrap(
-          SizedBox(
-            width: 400,
+        builder: (context) => SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 GiroSelect<String>(label: 'Texto', hintText: 'Selecione', items: _items(GiroSelectVariant.text)),
                 const SizedBox(height: 16),

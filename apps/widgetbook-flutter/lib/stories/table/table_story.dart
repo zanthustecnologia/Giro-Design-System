@@ -81,18 +81,24 @@ WidgetbookComponent tableStory() {
         name: 'Playground',
         builder: (context) {
           final rows = context.knobs.int.slider(
-            label: 'rows',
+            label: 'Linhas',
+            description: 'Quantas linhas de exemplo a tabela mostra.',
             initialValue: 4,
             min: 1,
             max: _produtos.length,
           );
           final selectable = context.knobs.boolean(
             label: 'onSelectChanged',
+            description: 'Com onSelectChanged na DataRow, a linha ganha checkbox e pode ser selecionada.',
           );
           final disabledRow = context.knobs.boolean(
-            label: 'onSelectChanged: null na 1ª linha',
+            label: 'Primeira linha desabilitada',
+            description: 'A primeira linha fica sem onSelectChanged (null): não pode ser selecionada.',
           );
-          final sortable = context.knobs.boolean(label: 'onSort');
+          final sortable = context.knobs.boolean(
+            label: 'onSort',
+            description: 'Com onSort na DataColumn, o toque no cabeçalho de Estoque ordena a tabela.',
+          );
           return _wrap(
             _Tabela(
               key: ValueKey((selectable, sortable, disabledRow)),
@@ -100,6 +106,34 @@ WidgetbookComponent tableStory() {
               selectable: selectable,
               sortable: sortable,
               disabledRow: disabledRow,
+            ),
+          );
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'Variações',
+        builder: (context) {
+          final caption = Theme.of(context).textTheme.labelMedium;
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (text, table) in const [
+                  ('Só leitura', _Tabela(rows: 3, selectable: false, sortable: false, disabledRow: false)),
+                  ('Com seleção', _Tabela(rows: 3, selectable: true, sortable: false, disabledRow: false)),
+                  (
+                    'Com seleção, primeira linha desabilitada',
+                    _Tabela(rows: 3, selectable: true, sortable: false, disabledRow: true),
+                  ),
+                  ('Com ordem', _Tabela(rows: 3, selectable: false, sortable: true, disabledRow: false)),
+                ]) ...[
+                  Text(text, style: caption),
+                  const SizedBox(height: GiroTokens.spaceStackXs),
+                  SingleChildScrollView(scrollDirection: Axis.horizontal, child: table),
+                  const SizedBox(height: GiroTokens.spaceStackLg),
+                ],
+              ],
             ),
           );
         },

@@ -42,6 +42,19 @@ class _CheckboxState extends State<_Checkbox> {
   }
 }
 
+/// Legenda de um grupo da story Variações.
+class _Caption extends StatelessWidget {
+  const _Caption(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: GiroTokens.spaceStackMd, bottom: GiroTokens.spaceStackXs),
+        child: Text(text, style: Theme.of(context).textTheme.labelMedium),
+      );
+}
+
 WidgetbookComponent checkboxStory() {
   return WidgetbookComponent(
     name: 'Checkbox',
@@ -51,18 +64,18 @@ WidgetbookComponent checkboxStory() {
         builder: (context) {
           final value = context.knobs.object.dropdown<bool?>(
             label: 'value',
-            description: 'Indeterminado é value null, com tristate.',
+            description: 'Marcado, desmarcado ou indeterminado (value null, com tristate: true).',
             options: const [false, true, null],
             labelBuilder: (value) => value == null ? 'indeterminado' : '$value',
           );
           final title = context.knobs.string(
             label: 'title',
-            description: 'Com rótulo, o Flutter usa o CheckboxListTile.',
+            description: 'Rótulo ao lado. Com rótulo, use CheckboxListTile: a linha inteira fica clicável.',
             initialValue: 'Aceito os termos',
           );
           final enabled = context.knobs.boolean(
             label: 'enabled',
-            description: 'Desabilitado é onChanged: null.',
+            description: 'Desligado, o checkbox fica desabilitado: onChanged: null no código.',
             initialValue: true,
           );
 
@@ -70,18 +83,36 @@ WidgetbookComponent checkboxStory() {
         },
       ),
       WidgetbookUseCase(
-        name: 'Estados',
-        builder: (context) => const Wrap(
-          spacing: GiroTokens.spaceGapMd,
-          runSpacing: GiroTokens.spaceGapMd,
-          children: [
-            _Checkbox(value: false),
-            _Checkbox(value: true),
-            _Checkbox(value: null),
-            _Checkbox(value: false, enabled: false),
-            _Checkbox(value: true, enabled: false),
-            _Checkbox(value: null, enabled: false),
-          ],
+        name: 'Variações',
+        builder: (context) => const SingleChildScrollView(
+          padding: EdgeInsets.all(GiroTokens.spaceContainerSm),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _Caption('Desmarcado, marcado e indeterminado'),
+              Wrap(
+                spacing: GiroTokens.spaceGapMd,
+                children: [
+                  _Checkbox(value: false),
+                  _Checkbox(value: true),
+                  _Checkbox(value: null),
+                ],
+              ),
+              _Caption('Desabilitado'),
+              Wrap(
+                spacing: GiroTokens.spaceGapMd,
+                children: [
+                  _Checkbox(value: false, enabled: false),
+                  _Checkbox(value: true, enabled: false),
+                  _Checkbox(value: null, enabled: false),
+                ],
+              ),
+              _Caption('Com rótulo'),
+              _Checkbox(value: true, title: 'Aceito os termos'),
+              _Checkbox(value: false, title: 'Receber novidades por e-mail', enabled: false),
+            ],
+          ),
         ),
       ),
     ],

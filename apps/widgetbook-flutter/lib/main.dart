@@ -119,6 +119,9 @@ class WidgetbookApp extends StatelessWidget {
           WindowsViewports.desktop,
         ]),
         TextScaleAddon(min: 1.0, max: 2.0),
+        // Mostra o que o leitor de tela anuncia de cada elemento.
+        // ignore: experimental_member_use
+        SemanticsAddon(),
       ],
       appBuilder: (context, child) {
         return Scaffold(

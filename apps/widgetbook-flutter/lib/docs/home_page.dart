@@ -13,7 +13,7 @@ class GiroHomePage extends StatelessWidget {
     ('Playground', 'Um knob para cada parâmetro, com o nome que vai no código.'),
     ('Uso', 'Para que serve o componente, o código de exemplo e o link para o Hub.'),
     ('Variações', 'Variantes, tamanhos e estados lado a lado.'),
-    ('Addons', 'Troque o tema (Giro claro e escuro, marca de exemplo), o aparelho e a escala do texto.'),
+    ('Addons', 'Troque o tema (Giro claro e escuro, marca de exemplo), o aparelho e a escala do texto. Em Semantics, veja o que o leitor de tela anuncia.'),
   ];
 
   @override

@@ -6,9 +6,9 @@ Catálogo interativo do `flutter_giro`. Publicado no Hub em `/widgetbook/`.
 
 Ao abrir, a página inicial ([`lib/docs/home_page.dart`](lib/docs/home_page.dart)) mostra a versão do pacote, o import e o que cada story traz.
 
-Em **Componentes** ficam os componentes do Giro, com os nomes do catálogo ([`components.json`](../../packages/flutter/components.json)). Cada um abre no **Playground**, seguido do **Uso**. Widget do Material que não foi integrado ao Giro não entra.
+Em **Componentes** ficam os componentes do Giro, com os nomes do catálogo ([`components.json`](../../packages/flutter/components.json)). Cada um abre no **Playground**, seguido do **Uso** e das **Variações**. Widget do Material que não foi integrado ao Giro não entra.
 
-Na barra lateral dá para trocar o tema (Giro claro e escuro, marca de exemplo), o aparelho e a escala do texto.
+Na barra lateral dá para trocar o tema (Giro claro e escuro, marca de exemplo), o aparelho e a escala do texto. Em **Semantics**, o Widgetbook mostra o que o leitor de tela anuncia de cada elemento.
 
 ## Playground
 

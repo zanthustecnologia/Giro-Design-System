@@ -30,6 +30,26 @@ class _SwitchState extends State<_Switch> {
   }
 }
 
+/// Exemplo com a legenda embaixo, nas Variações.
+class _Labeled extends StatelessWidget {
+  const _Labeled(this.text, this.child);
+
+  final String text;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        child,
+        const SizedBox(height: GiroTokens.spaceStack2xs),
+        Text(text, style: Theme.of(context).textTheme.labelMedium),
+      ],
+    );
+  }
+}
+
 WidgetbookComponent switchStory() {
   return WidgetbookComponent(
     name: 'Switch',
@@ -37,25 +57,28 @@ WidgetbookComponent switchStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final value = context.knobs.boolean(label: 'value');
+          final value = context.knobs.boolean(
+            label: 'value',
+            description: 'Ligado ou desligado. O toque também troca.',
+          );
           final enabled = context.knobs.boolean(
-            label: 'enabled',
-            description: 'Desabilitado é onChanged: null.',
+            label: 'Habilitado',
+            description: 'Sem onChanged (null), o Switch fica desabilitado.',
             initialValue: true,
           );
           return _Switch(value: value, enabled: enabled);
         },
       ),
       WidgetbookUseCase(
-        name: 'Estados',
+        name: 'Variações',
         builder: (context) => const Wrap(
-          spacing: GiroTokens.spaceGapMd,
+          spacing: GiroTokens.spaceGapLg,
           runSpacing: GiroTokens.spaceGapMd,
           children: [
-            _Switch(value: false),
-            _Switch(value: true),
-            _Switch(value: false, enabled: false),
-            _Switch(value: true, enabled: false),
+            _Labeled('Desligado', _Switch(value: false)),
+            _Labeled('Ligado', _Switch(value: true)),
+            _Labeled('Desligado, desabilitado', _Switch(value: false, enabled: false)),
+            _Labeled('Ligado, desabilitado', _Switch(value: true, enabled: false)),
           ],
         ),
       ),

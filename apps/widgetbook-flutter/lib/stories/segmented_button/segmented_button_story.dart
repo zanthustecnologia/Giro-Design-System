@@ -68,6 +68,16 @@ class _SegmentedState extends State<_Segmented> {
   }
 }
 
+/// Legenda de cada exemplo nas Variações.
+class _Caption extends StatelessWidget {
+  const _Caption(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(text, style: Theme.of(context).textTheme.labelMedium);
+}
+
 WidgetbookComponent segmentedButtonStory() {
   return WidgetbookComponent(
     name: 'ToggleButton',
@@ -76,32 +86,46 @@ WidgetbookComponent segmentedButtonStory() {
         name: 'Playground',
         builder: (context) {
           final mode = context.knobs.object.segmented<_Mode>(
-            label: 'segments',
+            label: 'Formato',
+            description: 'Um botão sozinho, que liga e desliga, ou um grupo de opções.',
             options: _Mode.values,
             initialOption: _Mode.combined,
-            labelBuilder: (value) => value.name,
+            labelBuilder: (value) => value == _Mode.simple ? 'sozinho' : 'grupo',
           );
           final selected = context.knobs.object.dropdown<String>(
             label: 'selected',
+            description: 'Valor dos segmentos marcados. "nenhum" só vale com emptySelectionAllowed.',
             options: ['nenhum', for (final (value, _, _) in _segments) value],
             initialOption: 'lista',
           );
           final multiple = context.knobs.boolean(
             label: 'multiSelectionEnabled',
+            description: 'Permite marcar mais de um segmento ao mesmo tempo, no grupo.',
           );
           final emptySelectionAllowed = context.knobs.boolean(
             label: 'emptySelectionAllowed',
+            description: 'Permite desmarcar tudo. O botão sozinho sempre permite.',
           );
           final label = context.knobs.stringOrNull(
             label: 'label',
+            description: 'Texto do primeiro segmento. Nulo deixa só os ícones.',
             initialValue: 'Lista',
           );
-          final icon = context.knobs.boolean(label: 'icon', initialValue: true);
+          final icon = context.knobs.boolean(
+            label: 'icon',
+            description: 'Ícone antes do texto. Sem texto, o ícone aparece sempre.',
+            initialValue: true,
+          );
           final small = context.knobs.object.segmented<String>(
-            label: 'style (visualDensity)',
+            label: 'Tamanho',
+            description: 'lg é o padrão; sm deixa o botão mais baixo (visualDensity no style).',
             options: const ['lg', 'sm'],
           );
-          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Desabilitado, o segmento não responde ao toque.',
+            initialValue: true,
+          );
 
           return Padding(
             padding: const EdgeInsets.all(24),
@@ -122,12 +146,14 @@ WidgetbookComponent segmentedButtonStory() {
       WidgetbookUseCase(
         name: 'Variações',
         builder: (context) {
-          return const Padding(
+          return const SingleChildScrollView(
             padding: EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                _Caption('Escolha única'),
+                SizedBox(height: 8),
                 _Segmented(
                   mode: _Mode.combined,
                   selected: {'lista'},
@@ -139,6 +165,8 @@ WidgetbookComponent segmentedButtonStory() {
                   enabled: true,
                 ),
                 SizedBox(height: 16),
+                _Caption('Várias escolhas, sm, sem ícone'),
+                SizedBox(height: 8),
                 _Segmented(
                   mode: _Mode.combined,
                   selected: {'lista', 'mapa'},
@@ -150,6 +178,8 @@ WidgetbookComponent segmentedButtonStory() {
                   enabled: true,
                 ),
                 SizedBox(height: 16),
+                _Caption('Só ícones'),
+                SizedBox(height: 8),
                 _Segmented(
                   mode: _Mode.combined,
                   selected: {'grade'},
@@ -161,6 +191,8 @@ WidgetbookComponent segmentedButtonStory() {
                   enabled: true,
                 ),
                 SizedBox(height: 16),
+                _Caption('Sozinho (liga e desliga)'),
+                SizedBox(height: 8),
                 _Segmented(
                   mode: _Mode.simple,
                   selected: {'lista'},
@@ -172,6 +204,8 @@ WidgetbookComponent segmentedButtonStory() {
                   enabled: true,
                 ),
                 SizedBox(height: 16),
+                _Caption('Desabilitado'),
+                SizedBox(height: 8),
                 _Segmented(
                   mode: _Mode.combined,
                   selected: {'lista'},

@@ -85,23 +85,41 @@ WidgetbookComponent listTileStory() {
         name: 'Playground',
         builder: (context) {
           final variant = context.knobs.object.dropdown<_Variant>(
-            label: 'widget',
+            label: 'Variante',
+            description: 'O widget de cada variante: só texto, com ícone (leading), com checkbox ou com filhos.',
             options: _Variant.values,
             labelBuilder: (value) => _widgets[value]!,
           );
-          final title = context.knobs.string(label: 'title', initialValue: 'Pedido 1042');
+          final title = context.knobs.string(
+            label: 'title',
+            description: 'O texto principal do item.',
+            initialValue: 'Pedido 1042',
+          );
           final subtitle = context.knobs.stringOrNull(
             label: 'subtitle',
+            description: 'A segunda linha, abaixo do título. Sem valor, o item tem uma linha só.',
             initialValue: 'Entregue em 12/11',
           );
-          final checked = context.knobs.boolean(label: 'value');
-          final selected = context.knobs.boolean(label: 'selected');
+          final checked = context.knobs.boolean(
+            label: 'value',
+            description: 'Marca o checkbox. Só na variante CheckboxListTile.',
+          );
+          final selected = context.knobs.boolean(
+            label: 'selected',
+            description: 'Destaca o item como o escolhido. Nas variantes ListTile; o toque também alterna.',
+          );
           final initiallyExpanded = context.knobs.boolean(
             label: 'initiallyExpanded',
+            description: 'Abre os filhos ao montar. Só na variante ExpansionTile.',
           );
-          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Com false, o item não responde ao toque e fica esmaecido.',
+            initialValue: true,
+          );
           final width = context.knobs.double.slider(
-            label: 'width (SizedBox)',
+            label: 'Largura do exemplo',
+            description: 'A largura da caixa em volta do item, para ver o texto quebrar.',
             initialValue: 400,
             min: 240,
             max: 640,

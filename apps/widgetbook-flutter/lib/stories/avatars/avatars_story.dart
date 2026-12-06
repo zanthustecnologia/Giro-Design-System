@@ -15,17 +15,23 @@ WidgetbookComponent avatarsStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final text = context.knobs.string(label: 'text', initialValue: 'AM');
+          final text = context.knobs.string(
+            label: 'text',
+            description: 'Iniciais mostradas quando não há foto nem ícone.',
+            initialValue: 'AM',
+          );
           final icon = context.knobs.object.dropdown<String>(
             label: 'icon',
+            description: 'Ícone no lugar das iniciais, para quem não tem foto.',
             options: _icons.keys.toList(),
           );
           final image = context.knobs.string(
             label: 'image',
-            description: 'Cole a URL de uma foto; sem ela, aparecem o texto ou o ícone.',
+            description: 'Foto da pessoa (aqui, a URL de uma imagem). Sem ela, aparecem as iniciais ou o ícone.',
           );
           final size = context.knobs.object.segmented<GiroSize>(
             label: 'size',
+            description: 'Tamanho do avatar: lg (padrão) ou sm, para listas densas.',
             options: const [GiroSize.lg, GiroSize.sm],
             labelBuilder: (value) => value.name,
           );

@@ -23,31 +23,39 @@ WidgetbookComponent calloutStory() {
         builder: (context) {
           final variant = context.knobs.object.dropdown<GiroCalloutVariant>(
             label: 'variant',
+            description: 'Cor do aviso conforme o sentido: neutral, brand, success ou alert.',
             options: GiroCalloutVariant.values,
             initialOption: GiroCalloutVariant.alert,
             labelBuilder: (value) => value.name,
           );
-          final title = context.knobs.string(label: 'title', initialValue: 'Atenção');
+          final title = context.knobs.string(
+            label: 'title',
+            description: 'Título acima do texto. Opcional.',
+            initialValue: 'Atenção',
+          );
           final text = context.knobs.string(
             label: 'text',
+            description: 'Texto do aviso.',
             initialValue: 'Confira os campos obrigatórios.',
           );
           final icon = context.knobs.boolean(
             label: 'icon',
-            description: 'Liga o ícone da variante.',
+            description: 'Ícone à esquerda, na cor do texto. Aqui, o ícone que combina com a variante.',
             initialValue: true,
           );
           final dismiss = context.knobs.boolean(
             label: 'onDismiss',
-            description: 'Com onDismiss, aparece o botão de fechar.',
+            description: 'Chamado ao fechar. Com ele, aparece o botão de fechar.',
           );
           final backgroundColor = context.knobs.colorOrNull(
             label: 'backgroundColor',
+            description: 'Troca a cor do fundo da variante. Use só quando nenhuma variante serve.',
             initialValue: GiroColorScheme.of(context).surfaceBrandSubtle,
             defaultToNull: true,
           );
           final textColor = context.knobs.colorOrNull(
             label: 'textColor',
+            description: 'Troca a cor do texto e do ícone.',
             initialValue: GiroColorScheme.of(context).textPrimary,
             defaultToNull: true,
           );

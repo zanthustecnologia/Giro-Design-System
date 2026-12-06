@@ -49,28 +49,34 @@ WidgetbookComponent datePickerStory() {
           final today = DateUtils.dateOnly(DateTime.now());
           final helpText = context.knobs.stringOrNull(
             label: 'helpText',
+            description: 'Título no topo do seletor: diga qual data se escolhe.',
             initialValue: 'Data de entrega',
           );
           final initialDate = context.knobs.dateTimeOrNull(
             label: 'initialDate',
+            description: 'Data já marcada ao abrir. Precisa estar entre firstDate e lastDate.',
             initialValue: today,
             start: DateTime(today.year - 5),
             end: DateTime(today.year + 5),
           );
           final firstDate = context.knobs.dateTime(
             label: 'firstDate',
+            description: 'Primeira data que se pode escolher.',
             initialValue: DateTime(today.year - 1),
             start: DateTime(today.year - 10),
             end: today,
           );
           final lastDate = context.knobs.dateTime(
             label: 'lastDate',
+            description: 'Última data que se pode escolher.',
             initialValue: DateTime(today.year + 1, 12, 31),
             start: today,
             end: DateTime(today.year + 10),
           );
           final entryMode = context.knobs.object.dropdown<DatePickerEntryMode>(
             label: 'initialEntryMode',
+            description: 'Como o seletor abre: calendar (calendário) ou input (digitação). '
+                'As versões Only não deixam trocar.',
             options: DatePickerEntryMode.values,
             labelBuilder: (value) => value.name,
           );
@@ -97,21 +103,52 @@ WidgetbookComponent datePickerStory() {
         },
       ),
       WidgetbookUseCase(
-        name: 'Intervalo de datas',
+        name: 'Variações',
         builder: (context) {
-          return _Opener(
-            label: 'Escolher período',
-            open: (context) async {
-              final today = DateUtils.dateOnly(DateTime.now());
-              final range = await showDateRangePicker(
-                context: context,
-                firstDate: DateTime(today.year - 1),
-                lastDate: DateTime(today.year + 1, 12, 31),
-                switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
-                switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
-              );
-              return range == null ? null : '${_date(range.start)} a ${_date(range.end)}';
-            },
+          final today = DateUtils.dateOnly(DateTime.now());
+          Future<String?> open(BuildContext context, DatePickerEntryMode mode) async {
+            final date = await showDatePicker(
+              context: context,
+              initialDate: today,
+              firstDate: DateTime(today.year - 1),
+              lastDate: DateTime(today.year + 1, 12, 31),
+              initialEntryMode: mode,
+              switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
+              switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
+            );
+            return date == null ? null : _date(date);
+          }
+
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(GiroTokens.spaceContainerSm),
+            child: Wrap(
+              spacing: GiroTokens.spaceGapLg,
+              runSpacing: GiroTokens.spaceGapLg,
+              alignment: WrapAlignment.center,
+              children: [
+                _Opener(
+                  label: 'Calendário',
+                  open: (context) => open(context, DatePickerEntryMode.calendar),
+                ),
+                _Opener(
+                  label: 'Digitação',
+                  open: (context) => open(context, DatePickerEntryMode.input),
+                ),
+                _Opener(
+                  label: 'Período',
+                  open: (context) async {
+                    final range = await showDateRangePicker(
+                      context: context,
+                      firstDate: DateTime(today.year - 1),
+                      lastDate: DateTime(today.year + 1, 12, 31),
+                      switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
+                      switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
+                    );
+                    return range == null ? null : '${_date(range.start)} a ${_date(range.end)}';
+                  },
+                ),
+              ],
+            ),
           );
         },
       ),

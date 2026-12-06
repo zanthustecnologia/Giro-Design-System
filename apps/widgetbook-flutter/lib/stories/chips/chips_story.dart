@@ -56,28 +56,35 @@ WidgetbookComponent chipsStory() {
         name: 'Playground',
         builder: (context) {
           final spec = GiroChipsSpec.of(context);
-          final label = context.knobs.string(label: 'label', initialValue: 'Etiqueta');
+          final label = context.knobs.string(
+            label: 'label',
+            description: 'Texto do chip: curto, uma ou duas palavras.',
+            initialValue: 'Etiqueta',
+          );
           final variant = context.knobs.object.dropdown<_Variant>(
             label: 'backgroundColor',
-            description: 'O fundo de cada variante vem do '
-                'GiroChipsSpec; uma cor própria também vai no backgroundColor.',
+            description: 'Cor do fundo conforme o sentido: neutral, brand, success ou alert, '
+                'do GiroChipsSpec.',
             options: _Variant.values,
             labelBuilder: (value) => value.name,
           );
           final textColor = context.knobs.colorOrNull(
             label: 'labelStyle',
-            description: 'A cor do labelStyle e do iconTheme.',
+            description: 'Troca a cor do texto e dos ícones. Sem ela, vale a cor do tema.',
             initialValue: GiroColorScheme.of(context).textPrimary,
             defaultToNull: true,
           );
-          final avatar = context.knobs.boolean(label: 'avatar');
+          final avatar = context.knobs.boolean(
+            label: 'avatar',
+            description: 'Ícone à esquerda do texto.',
+          );
           final deleteIcon = context.knobs.boolean(
             label: 'deleteIcon',
-            description: 'O ícone da direita é o de remover, com onDeleted.',
+            description: 'Ícone de remover à direita. Aparece junto com onDeleted.',
           );
           final enabled = context.knobs.boolean(
             label: 'isEnabled',
-            description: 'O InputChip tem isEnabled; o Chip simples não desabilita.',
+            description: 'Desligado, o chip fica desabilitado. Só o InputChip tem isEnabled.',
             initialValue: true,
           );
 

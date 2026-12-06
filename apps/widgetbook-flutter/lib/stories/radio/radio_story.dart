@@ -32,10 +32,9 @@ class _RadioGroupState extends State<_RadioGroup> {
     return RadioGroup<int>(
       groupValue: _selected,
       onChanged: (v) => setState(() => _selected = v),
-      child: Flex(
+      // Wrap: na horizontal, as opções quebram de linha em telas estreitas.
+      child: Wrap(
         direction: widget.direction,
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (var i = 0; i < widget.count; i++)
             Row(
@@ -60,24 +59,30 @@ WidgetbookComponent radioStory() {
         name: 'Playground',
         builder: (context) {
           final count = context.knobs.int.slider(
-            label: 'RadioGroup',
-            description: 'Cada item é um Radio dentro do RadioGroup.',
+            label: 'Quantidade de opções',
+            description: 'Quantos Radio o RadioGroup tem; cada um diz o próprio value.',
             initialValue: 3,
             min: 2,
             max: _opcoes.length,
           );
           final groupValue = context.knobs.intOrNull.slider(
             label: 'groupValue',
+            description: 'O value da opção marcada, no RadioGroup. Sem valor, nenhuma vem marcada.',
             initialValue: 0,
             min: 0,
             max: _opcoes.length - 1,
           );
           final direction = context.knobs.object.segmented<Axis>(
-            label: 'direction',
+            label: 'Direção',
+            description: 'O layout do grupo, que o app monta: Column (vertical) ou Wrap (horizontal, quebra linha em telas estreitas).',
             options: const [Axis.vertical, Axis.horizontal],
             labelBuilder: (v) => v.name,
           );
-          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Com false, o Radio não responde ao toque e fica esmaecido.',
+            initialValue: true,
+          );
           return Padding(
             padding: const EdgeInsets.all(32),
             child: _RadioGroup(
@@ -86,6 +91,41 @@ WidgetbookComponent radioStory() {
               initial: groupValue,
               direction: direction,
               enabled: enabled,
+            ),
+          );
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'Variações',
+        builder: (context) {
+          // Cada estado num grupo próprio, com um Radio só: marcado é o do value igual ao groupValue.
+          Widget radio(String caption, {required bool checked, bool enabled = true}) {
+            return RadioGroup<int>(
+              groupValue: checked ? 0 : null,
+              onChanged: (_) {},
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Radio<int>(value: 0, enabled: enabled),
+                  Text(caption),
+                ],
+              ),
+            );
+          }
+
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(GiroTokens.spaceContainerMd),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                radio('Desmarcado', checked: false),
+                radio('Marcado', checked: true),
+                radio('Desabilitado', checked: false, enabled: false),
+                radio('Desabilitado e marcado', checked: true, enabled: false),
+                const SizedBox(height: GiroTokens.spaceStackLg),
+                const Text('Grupo na horizontal'),
+                const _RadioGroup(count: 2, initial: 0, direction: Axis.horizontal, enabled: true),
+              ],
             ),
           );
         },

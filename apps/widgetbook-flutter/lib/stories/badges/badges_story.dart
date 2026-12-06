@@ -11,16 +11,16 @@ WidgetbookComponent badgesStory() {
         builder: (context) {
           final label = context.knobs.string(
             label: 'label',
-            description: 'Vazio, vira o ponto sem número.',
+            description: 'Número ou texto curto do badge. Vazio, vira um ponto sem número.',
             initialValue: '3',
           );
           final brand = context.knobs.boolean(
             label: 'backgroundColor',
-            description: 'Liga a cor da marca (backgroundBrand e colorBrand).',
+            description: 'Usa a cor da marca (GiroBadgeSpec backgroundBrand e colorBrand) no lugar do padrão.',
           );
           final withChild = context.knobs.boolean(
             label: 'child',
-            description: 'Sem child, o Badge fica sozinho.',
+            description: 'Elemento sob o badge, como um ícone. Sem child, o badge aparece sozinho.',
             initialValue: true,
           );
 

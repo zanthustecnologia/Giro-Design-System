@@ -25,8 +25,10 @@ class _MenuPlayground extends StatefulWidget {
     required this.iconOnly,
     required this.selectable,
     required this.maxHeight,
+    this.text = 'Ações',
   });
 
+  final String text;
   final bool enabled;
   final bool iconOnly;
   final bool selectable;
@@ -60,7 +62,7 @@ class _MenuPlaygroundState extends State<_MenuPlayground> {
               child: widget.iconOnly ? const SizedBox.shrink() : Text(label),
             ),
       ],
-      builder: (context, controller, _) => _trigger(controller, enabled: widget.enabled),
+      builder: (context, controller, _) => _trigger(controller, text: widget.text, enabled: widget.enabled),
     );
   }
 }
@@ -73,26 +75,74 @@ WidgetbookComponent menuStory() {
         name: 'Playground',
         builder: (context) {
           final iconOnly = context.knobs.object.segmented<bool>(
-            label: 'menuChildren',
+            label: 'Itens',
+            description: 'O que cada item do menuChildren mostra: ícone e texto, ou só o ícone.',
             options: const [false, true],
             labelBuilder: (value) => value ? 'só ícone' : 'ícone e texto',
           );
           final selectable = context.knobs.boolean(
-            label: 'CheckboxMenuButton',
+            label: 'Itens com seleção',
+            description: 'Troca os itens por CheckboxMenuButton, que marcam e desmarcam sem fechar o menu.',
           );
           final maxHeight = context.knobs.double.slider(
-            label: 'style.maximumSize',
+            label: 'Altura máxima',
+            description: 'A altura máxima do menu, no maximumSize do style. Acima dela, a lista rola.',
             initialValue: 320,
             min: 96,
             max: 480,
             divisions: 12,
           );
           final enabled = context.knobs.boolean(
-            label: 'enabled (gatilho)',
+            label: 'Gatilho habilitado',
+            description: 'Com false, o botão que abre o menu fica desabilitado.',
             initialValue: true,
           );
 
           return _MenuPlayground(enabled: enabled, iconOnly: iconOnly, selectable: selectable, maxHeight: maxHeight);
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'Variações',
+        builder: (context) {
+          return const Padding(
+            padding: EdgeInsets.all(GiroTokens.spaceContainerMd),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Toque num botão para abrir o menu de cada variação.'),
+                SizedBox(height: GiroTokens.spaceStackLg),
+                Wrap(
+                  spacing: GiroTokens.spaceGapSm,
+                  runSpacing: GiroTokens.spaceGapSm,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    _MenuPlayground(
+                      text: 'Ícone e texto',
+                      enabled: true,
+                      iconOnly: false,
+                      selectable: false,
+                      maxHeight: 320,
+                    ),
+                    _MenuPlayground(text: 'Só ícone', enabled: true, iconOnly: true, selectable: false, maxHeight: 320),
+                    _MenuPlayground(
+                      text: 'Com seleção',
+                      enabled: true,
+                      iconOnly: false,
+                      selectable: true,
+                      maxHeight: 320,
+                    ),
+                    _MenuPlayground(
+                      text: 'Desabilitado',
+                      enabled: false,
+                      iconOnly: false,
+                      selectable: false,
+                      maxHeight: 320,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
         },
       ),
       WidgetbookUseCase(

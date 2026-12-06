@@ -8,7 +8,7 @@ import 'package:widgetbook_flutter/main.dart';
 
 /// O catálogo (`packages/flutter/components.json`) é a fonte: o Hub e o MCP abrem o Widgetbook pelo
 /// caminho `widgetbook` de cada componente. Este teste garante que o caminho existe e que o
-/// componente abre no Playground, seguido do Uso.
+/// componente abre no Playground, seguido do Uso e das Variações.
 void main() {
   final catalog = (jsonDecode(File('../../packages/flutter/components.json').readAsStringSync())
           as Map<String, dynamic>)['components'] as Map<String, dynamic>;
@@ -34,8 +34,9 @@ void main() {
       expect(useCases, contains(info['widgetbook']));
     });
 
-    test('$name tem o Uso logo depois do Playground', () {
-      expect(components[name]?.children?.elementAtOrNull(1)?.name, 'Uso');
+    test('$name tem Playground, Uso e Variações, nessa ordem', () {
+      final stories = components[name]?.children?.map((node) => node.name).take(3).toList();
+      expect(stories, ['Playground', 'Uso', 'Variações']);
       expect(giroDocs[name]?.widget, info['widget']);
     });
   }

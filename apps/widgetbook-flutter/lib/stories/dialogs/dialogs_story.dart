@@ -1,6 +1,16 @@
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+/// Um exemplo da story Variações, com a legenda acima.
+Widget _caption(BuildContext context, String caption, Widget child) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(caption, style: Theme.of(context).textTheme.labelMedium),
+        const SizedBox(height: GiroTokens.spaceGapXs),
+        child,
+      ],
+    );
+
 WidgetbookComponent dialogsStory() {
   return WidgetbookComponent(
     name: 'Dialog',
@@ -10,18 +20,22 @@ WidgetbookComponent dialogsStory() {
         builder: (context) {
           final title = context.knobs.stringOrNull(
             label: 'title',
+            description: 'Título: a pergunta ou a decisão, em poucas palavras.',
             initialValue: 'Excluir item?',
           );
           final bodyContent = context.knobs.stringOrNull(
             label: 'bodyContent',
+            description: 'Texto abaixo do título, com a consequência da decisão.',
             initialValue: 'Esta ação não pode ser desfeita.',
           );
           final textPrimaryAction = context.knobs.string(
             label: 'textPrimaryAction',
+            description: 'Rótulo da ação principal, com o verbo do que acontece (Excluir, Salvar).',
             initialValue: 'Excluir',
           );
           final textSecondaryAction = context.knobs.stringOrNull(
             label: 'textSecondaryAction',
+            description: 'Rótulo da ação secundária, que fecha sem fazer nada. Sem ele, só a principal aparece.',
             initialValue: 'Cancelar',
           );
 
@@ -49,6 +63,55 @@ WidgetbookComponent dialogsStory() {
                     bodyContent: bodyContent,
                     textPrimaryAction: textPrimaryAction,
                     textSecondaryAction: textSecondaryAction,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'Variações',
+        builder: (context) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(GiroTokens.spaceContainerSm),
+            child: Wrap(
+              spacing: GiroTokens.spaceGapLg,
+              runSpacing: GiroTokens.spaceGapLg,
+              alignment: WrapAlignment.center,
+              children: [
+                _caption(
+                  context,
+                  'Confirmação',
+                  GiroDialog(
+                    title: 'Excluir item?',
+                    bodyContent: 'Esta ação não pode ser desfeita.',
+                    textPrimaryAction: 'Excluir',
+                    textSecondaryAction: 'Cancelar',
+                    onPrimaryAction: () {},
+                    onSecondaryAction: () {},
+                  ),
+                ),
+                _caption(
+                  context,
+                  'Só a ação principal',
+                  GiroDialog(
+                    title: 'Pedido enviado',
+                    bodyContent: 'Você recebe um aviso quando ele for aprovado.',
+                    textPrimaryAction: 'Entendi',
+                    onPrimaryAction: () {},
+                  ),
+                ),
+                _caption(
+                  context,
+                  'Com conteúdo',
+                  GiroDialog(
+                    title: 'Renomear lista',
+                    content: const GiroTextField(label: 'Nome', hintText: 'Compras do mês'),
+                    textPrimaryAction: 'Salvar',
+                    textSecondaryAction: 'Cancelar',
+                    onPrimaryAction: () {},
+                    onSecondaryAction: () {},
                   ),
                 ),
               ],

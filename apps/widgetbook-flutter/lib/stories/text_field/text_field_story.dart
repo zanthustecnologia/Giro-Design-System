@@ -18,7 +18,10 @@ const _icons = <String, IconData?>{
   'calendar': FluentIcons.calendar_16_regular,
 };
 
-Widget _wrap(Widget child) => Padding(padding: const EdgeInsets.all(24), child: SizedBox(width: 400, child: child));
+Widget _wrap(Widget child) => SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: SizedBox(width: 400, child: child),
+    );
 
 WidgetbookComponent textFieldStory() {
   return WidgetbookComponent(
@@ -27,32 +30,51 @@ WidgetbookComponent textFieldStory() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
-          final label = context.knobs.stringOrNull(label: 'label', initialValue: 'E-mail');
+          final label = context.knobs.stringOrNull(
+            label: 'label',
+            description: 'Rótulo acima do campo.',
+            initialValue: 'E-mail',
+          );
           final hintText = context.knobs.stringOrNull(
             label: 'hintText',
+            description: 'Texto de exemplo com o campo vazio.',
             initialValue: 'exemplo@giro.com',
           );
           final helperText = context.knobs.stringOrNull(
             label: 'helperText',
+            description: 'Ajuda abaixo do campo.',
             initialValue: 'Para enviar o recibo.',
           );
           final errorText = context.knobs.stringOrNull(
             label: 'errorText',
+            description: 'Mensagem de erro; põe o campo em erro.',
             initialValue: null,
           );
           final keyboard = context.knobs.object.dropdown<String>(
             label: 'keyboardType',
+            description: 'O teclado que abre no celular: texto, e-mail, número, telefone ou endereço.',
             options: _keyboards.keys.toList(),
             initialOption: 'email',
           );
-          final obscureText = context.knobs.boolean(label: 'obscureText');
+          final obscureText = context.knobs.boolean(
+            label: 'obscureText',
+            description: 'Esconde o que é digitado, para senhas.',
+          );
           final icon = context.knobs.object.dropdown<String>(
             label: 'suffixIcon',
+            description: 'Ícone à direita. Com texto no campo, dá lugar ao botão de limpar.',
             options: _icons.keys.toList(),
             initialOption: 'mail',
           );
-          final required = context.knobs.boolean(label: 'required');
-          final enabled = context.knobs.boolean(label: 'enabled', initialValue: true);
+          final required = context.knobs.boolean(
+            label: 'required',
+            description: 'Asterisco no rótulo; o campo se anuncia obrigatório.',
+          );
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Desabilitado, o campo não recebe texto.',
+            initialValue: true,
+          );
 
           final iconData = _icons[icon];
           return _wrap(
