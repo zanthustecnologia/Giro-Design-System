@@ -162,6 +162,7 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Grupo "só tema" concluído.
 - **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, VirtualKeyboard, Avatar (o `CircleAvatar` não tem tema no `ThemeData`: vira `GiroAvatar`). O TextArea sai do TextField com várias linhas e usa a peça dos campos.
   - Feito: Callout (`GiroCallout`: variante, ícone, título, texto e fechar, como o React). A altura mínima com título (84 px), fixa no React, virou `--callout-min-height-with-title`.
+  - Feito: Quantity (`GiroQuantity`: menos e mais com o `GiroButton`, digitação filtrada, limites, decimais, setas, Home, End e Esc, como o React). O esmaecido do desabilitado (0.6), fixo no React, virou `--quantity-disabled-opacity`.
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.
 

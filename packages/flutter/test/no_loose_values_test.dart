@@ -22,6 +22,9 @@ const _exceptions = {
     '40.0': 'altura mínima do TextButton do Material, de onde a densidade parte para dar a altura do token',
     '4.0': 'passo da densidade do Material (px por unidade)',
   },
+  'lib/components/quantity/giro_quantity.dart': {
+    '9999': 'máximo padrão do Quantity no React (maxValue = 9999): valor da prop, não token',
+  },
   'lib/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },

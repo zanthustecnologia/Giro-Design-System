@@ -31,6 +31,7 @@ import 'stories/segmented_button/segmented_button_story.dart';
 import 'stories/slider/slider_story.dart';
 import 'stories/snackbar/snackbar_story.dart';
 import 'stories/tabs/tabs_story.dart';
+import 'stories/quantity/quantity_story.dart';
 import 'stories/radio/radio_story.dart';
 import 'stories/switch/switch_story.dart';
 import 'stories/table/table_story.dart';
@@ -121,6 +122,7 @@ class WidgetbookApp extends StatelessWidget {
               children: [
                 textFieldStory(),
                 selectStory(),
+                quantityStory(),
                 searchStory(),
               ],
             ),

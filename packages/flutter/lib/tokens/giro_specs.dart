@@ -1209,6 +1209,9 @@ class GiroQuantitySpec {
   /// `--quantity-input-font-size-lg`
   static const double inputFontSizeLg = GiroTokens.fontSizeBodyMd;
 
+  /// `--quantity-disabled-opacity`
+  static const double disabledOpacity = 0.6;
+
   /// `--quantity-focus-outline-width`
   static const double focusOutlineWidth = GiroTokens.borderWidthFocus;
 

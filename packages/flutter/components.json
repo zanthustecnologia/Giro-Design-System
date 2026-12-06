@@ -90,7 +90,10 @@
       "status": "missing"
     },
     "Quantity": {
-      "status": "missing"
+      "status": "giro",
+      "widget": "GiroQuantity",
+      "widgetbook": "material-3-components/input/quantity/default",
+      "readme": "lib/components/quantity/README.md"
     },
     "Radio": {
       "status": "theme",

@@ -108,7 +108,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "status": "missing"
   },
   "Quantity": {
-    "status": "missing"
+    "status": "giro",
+    "widget": "GiroQuantity",
+    "widgetbook": "material-3-components/input/quantity/default",
+    "readme": "lib/components/quantity/README.md",
+    "example": "GiroQuantity(\n  value: _quantidade,\n  onChanged: (v) => setState(() => _quantidade = v),\n)\n\n// Peso, com casas decimais\nGiroQuantity(\n  value: _peso,\n  decimal: true,\n  step: 0.5,\n  max: 50,\n  onChanged: (v) => setState(() => _peso = v),\n)"
   },
   "Radio": {
     "status": "theme",

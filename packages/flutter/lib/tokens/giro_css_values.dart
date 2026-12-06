@@ -545,6 +545,7 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--quantity-input-color-default': GiroQuantitySpec(colors).inputColorDefault,
       '--quantity-input-color-placeholder': GiroQuantitySpec(colors).inputColorPlaceholder,
       '--quantity-input-color-disabled': GiroQuantitySpec(colors).inputColorDisabled,
+      '--quantity-disabled-opacity': GiroQuantitySpec.disabledOpacity,
       '--quantity-focus-outline-color': GiroQuantitySpec(colors).focusOutlineColor,
       '--quantity-focus-outline-width': GiroQuantitySpec.focusOutlineWidth,
       '--quantity-focus-outline-offset': GiroQuantitySpec.focusOutlineOffset,

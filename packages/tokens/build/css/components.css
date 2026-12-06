@@ -355,6 +355,7 @@
   --quantity-input-color-default: var(--color-text-primary);
   --quantity-input-color-placeholder: var(--color-text-placeholder);
   --quantity-input-color-disabled: var(--color-text-disabled);
+  --quantity-disabled-opacity: 0.6;
   --quantity-focus-outline-color: var(--color-focus-ring-default);
   --quantity-focus-outline-width: var(--border-width-focus);
   --quantity-focus-outline-offset: var(--space-inset-2xs);

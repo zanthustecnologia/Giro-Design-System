@@ -535,6 +535,7 @@
   "quantity.input.color.default": "GiroQuantitySpec.of(context).inputColorDefault",
   "quantity.input.color.placeholder": "GiroQuantitySpec.of(context).inputColorPlaceholder",
   "quantity.input.color.disabled": "GiroQuantitySpec.of(context).inputColorDisabled",
+  "quantity.disabled.opacity": "GiroQuantitySpec.disabledOpacity",
   "quantity.focus.outlineColor": "GiroQuantitySpec.of(context).focusOutlineColor",
   "quantity.focus.outlineWidth": "GiroQuantitySpec.focusOutlineWidth",
   "quantity.focus.outlineOffset": "GiroQuantitySpec.focusOutlineOffset",
