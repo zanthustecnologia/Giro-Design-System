@@ -86,7 +86,7 @@ server.tool(
 
 server.tool(
   'resolve-giro-token',
-  'Resolve the best Giro DS design token for a given intent (e.g. "cor de erro", "espaçamento entre cards", "raio de borda de botão"). Returns matching tokens with values and CSS usage.',
+  'Resolve the best Giro DS design token for a given intent (e.g. "cor de erro", "espaçamento entre cards", "raio de borda de botão"). Returns matching tokens with values, CSS usage and the Flutter (Dart) name.',
   resolveTokenSchema,
   handleResolveToken,
 );

@@ -9,6 +9,9 @@
  * - core.css: para resolver as referências, e os nomes core, para a revisão apontar quando
  *   um deles aparece no CSS do produto (a exceção é o contrato de marca, sobrescrito em :root).
  * - tokens.css: os nomes legados, para a revisão apontar quando um deles aparece.
+ *
+ * E o nome de cada token no Flutter, do mapa que o gerador do Dart escreve
+ * (packages/tokens/build/dart/names.json), para a resposta servir às duas plataformas.
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -20,6 +23,7 @@ const CSS_DIR = path.resolve(__dirname, '../../tokens/build/css');
 const SEMANTIC_CSS = path.join(CSS_DIR, 'semantic.css');
 const CORE_CSS = path.join(CSS_DIR, 'core.css');
 const LEGACY_CSS = path.join(CSS_DIR, 'tokens.css');
+const DART_NAMES = path.resolve(__dirname, '../../tokens/build/dart/names.json');
 const OUTPUT_FILE = path.resolve(__dirname, '../src/data/tokens.generated.ts');
 
 interface TokenEntry {
@@ -27,6 +31,7 @@ interface TokenEntry {
   value: string;
   ref: string;
   category: string;
+  dart?: string;
 }
 
 /** Categoria pelo prefixo: color-text, color-surface, space-inset, radius, typography… */
@@ -57,13 +62,29 @@ function resolve(value: string, all: Map<string, string>, depth = 0): string {
   });
 }
 
+/** Variável CSS de um caminho, como o Style Dictionary gera (`color.icon.onInverse.brand` → `--color-icon-on-inverse-brand`). */
+function cssVar(tokenPath: string): string {
+  const kebab = tokenPath
+    .split('.')
+    .map((part) => part.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase())
+    .join('-');
+  return `--${kebab}`;
+}
+
+/** Nome no Flutter, por variável CSS. */
+function readDartNames(): Map<string, string> {
+  const names = JSON.parse(fs.readFileSync(DART_NAMES, 'utf-8')) as Record<string, string>;
+  return new Map(Object.entries(names).map(([tokenPath, dart]) => [cssVar(tokenPath), dart]));
+}
+
 function quote(text: string): string {
   return `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
 function generateFileContent(tokens: TokenEntry[], core: string[], legacy: string[]): string {
   const lines = tokens.map(
-    (t) => `  { name: ${quote(t.name)}, value: ${quote(t.value)}, ref: ${quote(t.ref)}, category: ${quote(t.category)} },`,
+    (t) =>
+      `  { name: ${quote(t.name)}, value: ${quote(t.value)}, ref: ${quote(t.ref)}, category: ${quote(t.category)}${t.dart ? `, dart: ${quote(t.dart)}` : ''} },`,
   );
 
   return `/**
@@ -90,9 +111,9 @@ ${legacy.map((name) => `  ${quote(name)},`).join('\n')}
 }
 
 function main() {
-  const missing = [SEMANTIC_CSS, CORE_CSS, LEGACY_CSS].filter((file) => !fs.existsSync(file));
+  const missing = [SEMANTIC_CSS, CORE_CSS, LEGACY_CSS, DART_NAMES].filter((file) => !fs.existsSync(file));
   if (missing.length) {
-    console.error(`[generate-tokens] CSS file not found: ${missing.join(', ')}`);
+    console.error(`[generate-tokens] Build file not found: ${missing.join(', ')}`);
     console.error('[generate-tokens] Run "pnpm --filter @giro-ds/tokens build" first.');
     process.exit(1);
   }
@@ -100,12 +121,14 @@ function main() {
   const core = readDeclarations(CORE_CSS);
   const semantic = readDeclarations(SEMANTIC_CSS);
   const all = new Map([...core, ...semantic]);
+  const dartNames = readDartNames();
 
   const tokens: TokenEntry[] = [...semantic].map(([name, ref]) => ({
     name,
     value: resolve(ref, all),
     ref,
     category: inferCategory(name),
+    dart: dartNames.get(name),
   }));
 
   const legacy = [...readDeclarations(LEGACY_CSS).keys()].filter((name) => !all.has(name));
@@ -118,7 +141,7 @@ function main() {
   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
   fs.writeFileSync(OUTPUT_FILE, generateFileContent(tokens, [...core.keys()], legacy), 'utf-8');
 
-  console.log(`[generate-tokens] Generated ${tokens.length} semantic tokens, ${core.size} core and ${legacy.length} legacy names -> ${OUTPUT_FILE}`);
+  console.log(`[generate-tokens] Generated ${tokens.length} semantic tokens (${tokens.filter((t) => t.dart).length} with the Flutter name), ${core.size} core and ${legacy.length} legacy names -> ${OUTPUT_FILE}`);
 }
 
 main();

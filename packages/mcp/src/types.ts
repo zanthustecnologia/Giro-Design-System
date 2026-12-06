@@ -35,6 +35,8 @@ export interface DesignToken {
   /** Referência ao token core, como no CSS (ex.: var(--color-neutral-900)). */
   ref?: string;
   category: string;
+  /** Como ler o token no Flutter (ex.: `GiroColorScheme.of(context).textPrimary`). Sem nome: não existe no Dart. */
+  dart?: string;
 }
 
 /** Standard return shape for all MCP tool handlers. */

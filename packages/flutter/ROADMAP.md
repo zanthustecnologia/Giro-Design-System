@@ -160,9 +160,11 @@ Cada componente entra com exemplo no Widgetbook, teste e situação atualizada n
 Médio. Cada parte entra assim que o passo de que depende sair.
 
 - **Situação de cada componente no Flutter, numa fonte só:** sai da lista à mão do Hub (`apps/hub/src/data/components.ts`) para um arquivo no pacote, ao lado do código. Um teste confere o arquivo: componente `giro` precisa ser exportado; componente `theme` precisa de tema no `applyGiroTheme`. O Hub e o MCP leem dele.
-- **MCP:** uma pasta `data/flutter`, como a `data/react`. Metadados e exemplos dizem a situação no Flutter e trazem o código em Dart. A revisão de código aceita Dart: acusa cor ou medida solta e widget do Material quando existe o do Giro. O `resolve-giro-token` devolve também o nome no Dart, pela regra do camelCase.
+- **MCP:** uma pasta `data/flutter`, como a `data/react`. Metadados e exemplos dizem a situação no Flutter e trazem o código em Dart. A revisão de código aceita Dart: acusa cor ou medida solta e widget do Material quando existe o do Giro.
+  - Feito: o `list-giro-tokens` e o `resolve-giro-token` devolvem também o nome no Dart, lido do `build/dart/names.json` que o gerador do Dart escreve.
 - **Console de IA do Hub:** revisa Dart com as mesmas regras, que vêm do MCP. Perguntas de Flutter no `scripts/ai-eval`.
-- **Hub** (depois do 3): o texto para fixar o Giro na IA leva a versão do Flutter; as páginas de tokens mostram o nome no Dart; o Widgetbook ganha claro, escuro e marca. Tirar a nota "Flutter ainda sem tema escuro e marca" (Comece aqui) e o `Semantics` do exemplo de Flutter (Acessibilidade).
+- **Hub** (depois do 3): o texto para fixar o Giro na IA leva a versão do Flutter; o Widgetbook ganha claro, escuro e marca.
+  - Feito: as páginas de tokens mostram o nome no Dart (do mesmo `names.json`); saiu a nota "Flutter ainda sem tema escuro e marca" (Comece aqui) e o `Semantics` do exemplo de Flutter (Acessibilidade).
 - **Documentação do pacote:** reescrever o README (é a página do pub.dev; ainda fala em "Zanthus Flutter Components" e "Material 3 puro"), os READMEs dos componentes e os `docs/flutter-*.md` (citam `packages/components-flutter` e tokens provisórios).
 - **Lançamento:** o `flutter_giro` entra no mesmo fluxo de versão e changelog dos outros pacotes. Hoje a versão do `pubspec.yaml` e o CHANGELOG são escritos à mão, fora do changesets.
 

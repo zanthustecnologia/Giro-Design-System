@@ -54,6 +54,9 @@ ${examples}`;
  * Returns a markdown table or grouped markdown sections for a list of tokens.
  * When `grouped` is true, groups tokens by category.
  */
+/** Nome no Flutter, para a célula da tabela (— quando o token não existe no Dart). */
+export const dartCell = (token: DesignToken) => (token.dart ? `\`${token.dart}\`` : '—');
+
 export function formatTokensGrouped(tokens: DesignToken[]): string {
   const categorized = tokens.reduce<Record<string, DesignToken[]>>((acc, t) => {
     if (!acc[t.category]) acc[t.category] = [];
@@ -63,8 +66,8 @@ export function formatTokensGrouped(tokens: DesignToken[]): string {
 
   return Object.entries(categorized)
     .map(([cat, toks]) => {
-      const rows = toks.map((t) => `| \`${t.name}\` | \`${t.value}\` |`).join('\n');
-      return `## ${cat}\n\n| Token | Value |\n|-------|-------|\n${rows}`;
+      const rows = toks.map((t) => `| \`${t.name}\` | \`${t.value}\` | ${dartCell(t)} |`).join('\n');
+      return `## ${cat}\n\n| Token (CSS) | Value | Flutter |\n|-------|-------|-------|\n${rows}`;
     })
     .join('\n\n---\n\n');
 }

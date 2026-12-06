@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { ToolResult } from '../types.js';
 import { TOKENS, TOKEN_CATEGORIES } from '../data/react/tokens.js';
-import { formatTokensGrouped } from '../lib/formatter.js';
+import { dartCell, formatTokensGrouped } from '../lib/formatter.js';
 import { scoreTokensByIntent } from '../lib/scorer.js';
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
@@ -49,7 +49,7 @@ export async function handleListTokens({
     content: [
       {
         type: 'text',
-        text: `# Giro DS Design Tokens (${results.length} results)\n\nUsage: \`var(--token-name)\` in CSS or inline styles.\n\n${text}`,
+        text: `# Giro DS Design Tokens (${results.length} results)\n\nUsage: \`var(--token-name)\` in CSS or inline styles. In Flutter (\`package:flutter_giro/flutter_giro.dart\`), use the name in the Flutter column; — means the value comes from the theme.\n\n${text}`,
       },
     ],
   };
@@ -74,14 +74,18 @@ export async function handleResolveToken({
   }
 
   const rows = scored
-    .map(({ token: t }) => `| \`${t.name}\` | \`${t.value}\` | ${t.category} |`)
+    .map(({ token: t }) => `| \`${t.name}\` | \`${t.value}\` | ${dartCell(t)} | ${t.category} |`)
     .join('\n');
+  const best = scored[0].token;
+  const flutterUsage = best.dart
+    ? `\n\nUsage in Flutter (\`package:flutter_giro/flutter_giro.dart\`):\n\`\`\`dart\n${best.dart}\n\`\`\``
+    : '';
 
   return {
     content: [
       {
         type: 'text',
-        text: `# Tokens for "${intent}"\n\n| Token | Value | Category |\n|-------|-------|----------|\n${rows}\n\nUsage in CSS:\n\`\`\`css\nproperty: var(${scored[0].token.name});\n\`\`\``,
+        text: `# Tokens for "${intent}"\n\n| Token (CSS) | Value | Flutter | Category |\n|-------|-------|-------|----------|\n${rows}\n\nUsage in CSS:\n\`\`\`css\nproperty: var(${best.name});\n\`\`\`${flutterUsage}`,
       },
     ],
   };

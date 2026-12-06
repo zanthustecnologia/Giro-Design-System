@@ -135,7 +135,7 @@ O dado manual é usado **apenas** se não houver entrada gerada com o mesmo nome
 # Extrair props de packages/react/src/components/**/*.types.ts
 pnpm --filter @giro-ds/mcp generate
 
-# Gerar os tokens semânticos a partir de packages/tokens/build/css
+# Gerar os tokens semânticos a partir de packages/tokens/build/css (e o nome no Flutter, de build/dart/names.json)
 pnpm --filter @giro-ds/mcp generate:tokens
 
 # Compilar

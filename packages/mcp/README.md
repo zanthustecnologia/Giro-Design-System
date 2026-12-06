@@ -181,7 +181,7 @@ pnpm --filter @giro-ds/mcp build
 
 ### Generate token data
 
-Token data is auto-generated from the `@giro-ds/tokens` CSS build output: the semantic tokens (`semantic.css`), with their references to the core tokens resolved to the final light theme value. Core and legacy token names are kept only so the CSS review can flag them.
+Token data is auto-generated from the `@giro-ds/tokens` CSS build output: the semantic tokens (`semantic.css`), with their references to the core tokens resolved to the final light theme value. Each token also carries its Flutter (Dart) name, read from `build/dart/names.json`, which the Dart generator writes. Core and legacy token names are kept only so the CSS review can flag them.
 
 ```bash
 pnpm --filter @giro-ds/tokens build
