@@ -11,6 +11,7 @@
     "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
     "border":      { "value": "{color.border.default}",  "type": "color" },
     "head": {
+      "height":     { "value": "{size.component.lg}",       "type": "dimension" },
       "background": { "value": "{color.surface.subtle}",     "type": "color" },
       "fontWeight": { "value": "{font.weight.labelStrong}",  "type": "fontWeight" }
     },
@@ -22,6 +23,7 @@
       "gap": { "value": "{space.gap.xs}", "type": "dimension" }
     },
     "row": {
+      "height":          { "value": "{size.component.lg}",    "type": "dimension" },
       "backgroundHover": { "value": "{color.surface.subtle}", "type": "color" }
     },
     "skeleton": {

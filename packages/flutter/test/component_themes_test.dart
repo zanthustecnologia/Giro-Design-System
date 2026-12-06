@@ -260,6 +260,28 @@ void main() {
         expect(tester.getSize(find.byType(SearchBar).first).height, GiroSearchSpec.height);
       });
 
+      testWidgets('data table: borda, cabeçalho sutil, altura e hover do TableV2 do React', (tester) async {
+        final table = theme.dataTableTheme;
+        final spec = GiroTableSpec(colors);
+        final decoration = table.decoration! as BoxDecoration;
+
+        expect(decoration.color, spec.background);
+        expect(decoration.border!.top.color, spec.border);
+        expect(table.headingRowColor!.resolve({}), spec.headBackground);
+        expect(table.headingTextStyle!.fontWeight, GiroTableSpec.headFontWeight);
+        expect(table.dataTextStyle!.color, spec.color);
+        expect(table.dataRowColor!.resolve({WidgetState.hovered}), spec.rowBackgroundHover);
+        expect(table.dataRowColor!.resolve({}), isNull);
+        expect(table.horizontalMargin, GiroTableSpec.cellPaddingInline);
+
+        await tester.pumpWidget(_app(theme, DataTable(
+          columns: const [DataColumn(label: Text('Produto')), DataColumn(label: Text('Preço'))],
+          rows: const [DataRow(cells: [DataCell(Text('Café')), DataCell(Text('12,90'))])],
+        )));
+        // Cabeçalho e uma linha, sem espaço a mais: as duas alturas dos tokens.
+        expect(tester.getSize(find.byType(Table)).height, GiroTableSpec.headHeight + GiroTableSpec.rowHeight);
+      });
+
       test('segmented button: o ToggleButton do React, ligado na marca e desligado na superfície', () {
         final style = theme.segmentedButtonTheme.style!;
         final spec = GiroToggleButtonSpec(colors);

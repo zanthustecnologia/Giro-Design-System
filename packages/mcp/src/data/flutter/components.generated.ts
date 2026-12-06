@@ -135,8 +135,11 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "example": "bool _ligado = false;\n\nSwitch(\n  value: _ligado,\n  onChanged: (v) => setState(() => _ligado = v),\n)\n\n// Desabilitado\nconst Switch(value: true, onChanged: null)"
   },
   "Table": {
-    "status": "material",
-    "widget": "DataTable"
+    "status": "theme",
+    "widget": "DataTable",
+    "widgetbook": "material-3-components/data-display/table/default",
+    "readme": "lib/components/table/README.md",
+    "example": "ClipRRect(\n  borderRadius: BorderRadius.circular(GiroTableSpec.radius),\n  child: DataTable(\n    columns: const [\n      DataColumn(label: Text('Produto')),\n      DataColumn(label: Text('Estoque'), numeric: true),\n    ],\n    rows: [\n      for (final p in produtos)\n        DataRow(cells: [DataCell(Text(p.nome)), DataCell(Text('${p.estoque}'))]),\n    ],\n  ),\n)"
   },
   "TextArea": {
     "status": "missing"

@@ -156,8 +156,10 @@ Varia por componente. Depende dos passos 3 e 4. Ordem decidida: primeiro os de "
   - Feito: Drawer. Tema do Drawer do Material e o `GiroDrawer` por cima (título, fechar, conteúdo com rolagem, rodapé; tela inteira até 768 px), como o React. A largura de 400 px, fixa no React, virou `--drawer-width`; o `customWidth` do React deixou de ter padrão e cai no token.
   - Feito: ListItem (tema do ListTile). A altura de 44 px, fixa no React, virou `--list-item-height`.
   - Feito: Search. Tema do SearchBar e o `GiroSearch` por cima (ícone de busca, limpar, busca a cada letra ou no Enter), como o React. A altura (44 px) e o botão de limpar (30 px), fixos no React, viraram `--search-height` e `--search-clear-size`.
-  - Feito: Toast.
-  - Feito: ToggleButton (tema do SegmentedButton, com os fundos e textos de cada estado e a altura lg pela densidade, já que o SegmentedButton ignora minimumSize). Tema do SnackBar e o `GiroToast` por cima (ícone do tipo, título, fechar com ícone Fluent), como o React; a revisão de Dart do MCP aponta `SnackBar` solto.
+  - Feito: Toast. Tema do SnackBar e o `GiroToast` por cima (ícone do tipo, título, fechar com ícone Fluent), como o React; a revisão de Dart do MCP aponta `SnackBar` solto.
+  - Feito: ToggleButton (tema do SegmentedButton, com os fundos e textos de cada estado e a altura lg pela densidade, já que o SegmentedButton ignora minimumSize).
+  - Feito: Table (tema do DataTable: moldura, cabeçalho, hover e recuo das células). As alturas de 44 px do cabeçalho e da linha, fixas no React, viraram `--table-head-height` e `--table-row-height`. Paginação, filtros, ações em massa e estado vazio do TableV2 ficam com o app, montados com os widgets e os valores do Giro.
+  - Grupo "só tema" concluído.
 - **Construir:** Callout, Quantity, VerificationCode, FileUpload, Filter, Popover, VirtualKeyboard, Avatar (o `CircleAvatar` não tem tema no `ThemeData`: vira `GiroAvatar`). O TextArea sai do TextField com várias linhas e usa a peça dos campos.
 
 Cada componente entra com exemplo no Widgetbook, teste e situação atualizada no catálogo.

@@ -14,6 +14,7 @@ import '../components/menu/menu_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/search/search_theme.dart';
 import '../components/switch/switch_theme.dart';
+import '../components/table/table_theme.dart';
 import '../components/toast/toast_theme.dart';
 import '../components/toggle_button/toggle_button_theme.dart';
 import '../components/tooltip/tooltip_theme.dart';
@@ -117,6 +118,7 @@ ThemeData applyGiroTheme(
     drawerTheme: giroDrawerTheme(GiroDrawerSpec(colors)),
     listTileTheme: giroListTileTheme(GiroListItemSpec(colors), font),
     searchBarTheme: giroSearchBarTheme(GiroSearchSpec(colors), font),
+    dataTableTheme: giroDataTableTheme(GiroTableSpec(colors), font),
   );
 }
 

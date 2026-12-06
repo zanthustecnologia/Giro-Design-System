@@ -114,8 +114,10 @@
       "readme": "lib/components/switch/README.md"
     },
     "Table": {
-      "status": "material",
-      "widget": "DataTable"
+      "status": "theme",
+      "widget": "DataTable",
+      "widgetbook": "material-3-components/data-display/table/default",
+      "readme": "lib/components/table/README.md"
     },
     "TextArea": {
       "status": "missing"

@@ -1616,6 +1616,9 @@ class GiroTableSpec {
   /// `--table-border-width`
   static const double borderWidth = GiroTokens.borderWidthDefault;
 
+  /// `--table-head-height`
+  static const double headHeight = GiroTokens.sizeComponentLg;
+
   /// `--table-head-font-weight`
   static const FontWeight headFontWeight = GiroTokens.fontWeightLabelStrong;
 
@@ -1627,6 +1630,9 @@ class GiroTableSpec {
 
   /// `--table-cell-content-gap`
   static const double cellContentGap = GiroTokens.spaceGapXs;
+
+  /// `--table-row-height`
+  static const double rowHeight = GiroTokens.sizeComponentLg;
 
   /// `--table-sort-gap`
   static const double sortGap = GiroTokens.spaceGap2xs;

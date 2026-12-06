@@ -465,11 +465,13 @@
   --table-radius: var(--radius-sm);
   --table-border-width: var(--border-width-default);
   --table-border: var(--color-border-default);
+  --table-head-height: var(--size-component-lg);
   --table-head-background: var(--color-surface-subtle);
   --table-head-font-weight: var(--font-weight-label-strong);
   --table-cell-padding-block: var(--space-inset-xs);
   --table-cell-padding-inline: var(--space-inset-md);
   --table-cell-content-gap: var(--space-gap-xs);
+  --table-row-height: var(--size-component-lg);
   --table-row-background-hover: var(--color-surface-subtle);
   --table-skeleton-base: var(--color-surface-sunken);
   --table-skeleton-highlight: var(--color-surface-subtle);

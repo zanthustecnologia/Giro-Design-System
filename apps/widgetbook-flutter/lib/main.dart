@@ -32,6 +32,7 @@ import 'stories/snackbar/snackbar_story.dart';
 import 'stories/tabs/tabs_story.dart';
 import 'stories/radio/radio_story.dart';
 import 'stories/switch/switch_story.dart';
+import 'stories/table/table_story.dart';
 import 'stories/select/select_story.dart';
 import 'stories/text_field/text_field_story.dart';
 import 'stories/time_picker/time_picker_story.dart';
@@ -127,6 +128,7 @@ class WidgetbookApp extends StatelessWidget {
               name: 'Data Display',
               children: [
                 listTileStory(),
+                tableStory(),
                 badgesStory(),
                 avatarsStory(),
                 tooltipsStory(),
