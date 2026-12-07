@@ -1,6 +1,6 @@
 # Personalidade viva: rascunho
 
-> **Branch de rascunho.** `sketch/persona-viva` é só local: não vai para o GitLab e não entra em merge. Ela serve para experimentar e para registrar o que fazer oficialmente depois que os MRs !296, !297, !299 e !300 entrarem. **A branch fica guardada**: não é apagada, nem depois do trabalho oficial. Há também uma cópia em patches fora do repositório, em `Documents/persona-viva-esboco` (um arquivo por commit, conferida: reaplicada sobre o commit de origem, fica igual à branch).
+> **Branch de rascunho, que vai virar MR.** `sketch/persona-viva` é só local e não vai para o GitLab como está. Decisão de 07/12/2026: em vez de refazer a personalidade do zero, **o esboço entra no Hub**, depois que os MRs !296, !297, !299 e !300 forem mergeados. Nesse momento, uma branch nova sai do esboço, trazida para a `developer`, com o histórico reorganizado em poucos commits por tema (corpo e olhos, atos e reações, voz, botão e balão, console, falas por página, correções). Antes de abrir o MR, faz-se a lista "Antes do MR", abaixo. **A `sketch/persona-viva` fica guardada** com o histórico completo, não é apagada. Há também uma cópia em patches fora do repositório, em `Documents/persona-viva-esboco` (um arquivo por commit, conferida: reaplicada sobre o commit de origem, fica igual à branch).
 
 > **A referência é o código do esboço.** Este documento explica o porquê de cada decisão e onde está cada parte, mas não repete todos os números.
 
@@ -213,9 +213,9 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
 7. **Ela e o design.** Sem componente nem plugin no Figma. Faz sentido ela reagir no Hub ao que o Giro tem (por exemplo, nas páginas de componentes e tokens), mas ainda não foi desenhado.
 8. **Só uma tarefa.** Com uma tarefa, o texto copiado ainda leva as instruções gerais do Giro; a tarefa só destaca as páginas que servem. Decidir se "Só uma tarefa" deve levar apenas o que ela encontrou.
 
-## Para fazer oficialmente, depois do merge da pilha
+## Antes do MR, depois do merge da pilha
 
-1. Uma branch nova a partir da `developer`.
+1. Uma branch nova a partir do esboço, trazida para a `developer`, com os commits reorganizados por tema. Rodar o build, o lint, os tipos e o `eval:ai` do Hub (a CI exige no mínimo 90%): a escolha das páginas mudou (item 18).
 2. Trazer de `apps/hub/src/lib/persona.ts`:
    - o corpo macio (`softBody`);
    - os olhos (`eyesMarkup` e `PERSONA_FACES`);
