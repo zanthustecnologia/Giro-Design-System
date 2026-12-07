@@ -789,6 +789,7 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--table-header-gap': GiroTableSpec.headerGap,
       '--table-filter-label-font-size': GiroTableSpec.filterLabelFontSize,
       '--table-filter-label-font-weight': GiroTableSpec.filterLabelFontWeight,
+      '--table-pagination-height': GiroTableSpec.paginationHeight,
       '--table-pagination-background': GiroTableSpec(colors).paginationBackground,
       '--table-pagination-font-size': GiroTableSpec.paginationFontSize,
       '--table-pagination-gap': GiroTableSpec.paginationGap,

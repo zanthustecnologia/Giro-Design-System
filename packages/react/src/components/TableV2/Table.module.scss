@@ -212,7 +212,7 @@
   border-radius: 0 0 var(--table-radius, var(--border-radius-8)) var(--table-radius, var(--border-radius-8));
   border-bottom: var(--table-border-width, var(--border-width-1)) solid var(--table-border, var(--color-neutral-high-dark));
   gap: var(--table-pagination-gap, var(--spacing-8));
-  height: 44px;
+  height: var(--table-pagination-height, 44px);
   padding: 0 var(--table-pagination-padding-inline, var(--spacing-8));
 
   @media (max-width: 768px) {

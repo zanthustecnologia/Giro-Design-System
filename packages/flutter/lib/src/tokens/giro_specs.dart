@@ -2096,6 +2096,9 @@ class GiroTableSpec {
   /// `--table-filter-label-font-weight`
   static const FontWeight filterLabelFontWeight = GiroTokens.fontWeightLabel;
 
+  /// `--table-pagination-height`
+  static const double paginationHeight = GiroTokens.sizeComponentLg;
+
   /// `--table-pagination-font-size`
   static const double paginationFontSize = GiroTokens.fontSizeLabelSm;
 

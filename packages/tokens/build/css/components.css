@@ -610,6 +610,7 @@
   --table-header-gap: var(--space-gap-md);
   --table-filter-label-font-size: var(--font-size-label-lg);
   --table-filter-label-font-weight: var(--font-weight-label);
+  --table-pagination-height: var(--size-component-lg);
   --table-pagination-background: var(--color-surface-subtle);
   --table-pagination-font-size: var(--font-size-label-sm);
   --table-pagination-gap: var(--space-gap-xs);
