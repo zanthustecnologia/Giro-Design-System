@@ -59,6 +59,12 @@ const BODY = {
   eyesRate: 22,
   bodyRate: 3.2,
 };
+/**
+ * Rascunho: a fala no ritmo de quem fala. O texto chega a uma vogal a cada 50 a 80 ms; ela
+ * bate no máximo uma sílaba a cada 170 a 280 ms (umas 4 por segundo), com força variando
+ * entre sílaba forte e fraca. O pulso e o esticar são pequenos, como uma boca abrindo.
+ */
+const TALK = { gap: [0.17, 0.28] as const, strength: [0.45, 1] as const, decay: 7, pulse: 0.08, stretch: 0.04 };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 const pick = (items: [PersonaAct, number][]) => {
@@ -120,6 +126,7 @@ export default function Persona({
     const ring = { x: 0, y: 0, vx: 0, vy: 0, stretch: 1, vs: 0 };
     const lift = { y: 0, v: 0 };
     let jelly = 0;
+    const talk = { next: 0, level: 0 };
 
     const wake = () => {
       if (!dozing) return;
@@ -281,6 +288,11 @@ export default function Persona({
         wantX = eyes.tx;
         wantY = eyes.ty;
       }
+      // Falando, olha mais para quem lê.
+      if (current === 'speaking') {
+        wantX *= 0.3;
+        wantY *= 0.3;
+      }
       if (t < curious.until) {
         wantX *= 0.3;
         wantY = curious.y * 0.9;
@@ -291,7 +303,7 @@ export default function Persona({
       }
 
       // Os atos: cada um mexe nos olhos, no corpo e na expressão por um tempo.
-      let stretchGoal = 1 + live.impulse * 0.12;
+      let stretchGoal = 1 + (current === 'speaking' ? talk.level * TALK.stretch : live.impulse * 0.12);
       if (act) {
         act.t += dt;
         const p = act.t;
@@ -392,6 +404,17 @@ export default function Persona({
       if (signal) {
         live.impulse = signal.current.impulse;
         signal.current.impulse = Math.max(0, signal.current.impulse - dt * PERSONA_MOTION.impulse.decay);
+        // Falando: as vogais só dizem que ela está falando; o ritmo é o das sílabas.
+        talk.level *= Math.exp(-dt * TALK.decay);
+        if (current === 'speaking') {
+          if (live.impulse > 0.2 && t > talk.next) {
+            talk.level = random(...TALK.strength);
+            talk.next = t + random(...TALK.gap);
+          }
+          live.impulse = talk.level * TALK.pulse;
+        }
+        // A boca abre com a sílaba e fecha sozinha; sem olhos, não há boca.
+        live.mouth = current === 'speaking' ? talk.level : Math.max(0, live.mouth - dt * 6);
         if (signal.current.act) {
           start(signal.current.act);
           signal.current.act = undefined;
