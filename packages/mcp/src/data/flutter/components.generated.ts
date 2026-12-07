@@ -248,6 +248,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/select/README.md",
     "example": "GiroSelect<String>(\n  label: 'Estado',\n  hintText: 'Escolha um estado',\n  items: const [\n    GiroSelectItem(value: 'sp', label: 'São Paulo'),\n    GiroSelectItem(value: 'rj', label: 'Rio de Janeiro'),\n    GiroSelectItem(value: 'mg', label: 'Minas Gerais'),\n  ],\n  onSelected: (valores) => setState(() => _estado = valores.firstOrNull),\n)"
   },
+  "Slider": {
+    "status": "theme",
+    "widget": "Slider",
+    "flutterOnly": true,
+    "widgetbook": "componentes/slider/playground",
+    "readme": "lib/src/components/slider/README.md",
+    "example": "Column(\n  children: [\n    Slider(\n      value: desconto,\n      max: 50,\n      divisions: 10,\n      label: '${desconto.round()}%',\n      semanticFormatterCallback: (value) => '${value.round()} por cento',\n      onChanged: (value) => setState(() => desconto = value),\n    ),\n    RangeSlider(\n      values: faixa,\n      max: 500,\n      divisions: 50,\n      labels: RangeLabels('R\\$ ${faixa.start.round()}', 'R\\$ ${faixa.end.round()}'),\n      onChanged: (value) => setState(() => faixa = value),\n    ),\n  ],\n)"
+  },
   "Switch": {
     "status": "theme",
     "widget": "Switch",
@@ -333,6 +341,5 @@ export const FLUTTER_HIDDEN: string[] = [
 /** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = [
   "Autocomplete",
-  "Slider",
   "TimePicker"
 ];

@@ -20,6 +20,7 @@ import '../components/navigation_rail/navigation_rail_theme.dart';
 import '../components/progress_indicator/progress_indicator_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/search/search_theme.dart';
+import '../components/slider/slider_theme.dart';
 import '../components/switch/switch_theme.dart';
 import '../components/tab_bar/tab_bar_theme.dart';
 import '../components/table/table_theme.dart';
@@ -118,6 +119,7 @@ ThemeData applyGiroTheme(
     checkboxTheme: giroCheckboxTheme(GiroCheckboxSpec(colors)),
     radioTheme: giroRadioTheme(GiroRadioSpec(colors)),
     switchTheme: giroSwitchTheme(GiroSwitchSpec(colors)),
+    sliderTheme: giroSliderTheme(GiroSliderSpec(colors), font),
     chipTheme: giroChipsTheme(GiroChipsSpec(colors), font),
     cardTheme: giroCardTheme(GiroCardSpec(colors)),
     tooltipTheme: giroTooltipTheme(GiroTooltipSpec(colors), font),

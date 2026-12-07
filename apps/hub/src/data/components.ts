@@ -61,6 +61,7 @@ const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'Radio', summary: 'Escolhe exatamente uma opção dentro de um grupo.', storybook: 'Radio' },
   { name: 'Search', summary: 'Campo de busca com botão para limpar.', storybook: 'Search' },
   { name: 'Select', summary: 'Campo que abre uma lista de opções, com busca e grupos.', storybook: 'Select' },
+  { name: 'Slider', summary: 'Trilha para escolher um valor ou uma faixa arrastando, num intervalo conhecido.' },
   { name: 'Switch', summary: 'Liga ou desliga uma opção, com efeito imediato.', storybook: 'Switch' },
   { name: 'TabBar', summary: 'Abas que dividem uma página em partes do mesmo assunto.' },
   { name: 'Table', summary: 'Tabela de dados com ordenação e seleção de linhas.', storybook: 'TableV2' },

@@ -1811,6 +1811,61 @@ class GiroSelectSpec {
   static const double chevronGap = GiroTokens.spaceGapXs;
 }
 
+/// Tokens do componente (`--slider-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroSliderSpec {
+  const GiroSliderSpec(this.colors);
+
+  factory GiroSliderSpec.of(BuildContext context) => GiroSliderSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--slider-track-color-active`
+  Color get trackColorActive => colors.interactivePrimaryDefault;
+
+  /// `--slider-track-color`
+  Color get trackColor => colors.borderSubtle;
+
+  /// `--slider-track-color-active-disabled`
+  Color get trackColorActiveDisabled => colors.surfaceBrandSubtle;
+
+  /// `--slider-track-color-disabled`
+  Color get trackColorDisabled => colors.borderSubtle;
+
+  /// `--slider-thumb-color`
+  Color get thumbColor => colors.interactivePrimaryDefault;
+
+  /// `--slider-thumb-color-disabled`
+  Color get thumbColorDisabled => colors.iconDisabled;
+
+  /// `--slider-halo-color`
+  Color get haloColor => colors.surfaceBrandSubtle;
+
+  /// `--slider-tick-color-active`
+  Color get tickColorActive => colors.iconOnBrand;
+
+  /// `--slider-tick-color`
+  Color get tickColor => colors.borderStrong;
+
+  /// `--slider-value-indicator-background`
+  Color get valueIndicatorBackground => colors.surfaceInverseSubtle;
+
+  /// `--slider-value-indicator-color`
+  Color get valueIndicatorColor => colors.textInverse;
+
+  /// `--slider-track-height`
+  static const double trackHeight = GiroTokens.borderWidthStrong;
+
+  /// `--slider-thumb-size`
+  static const double thumbSize = GiroTokens.sizeIconMd;
+
+  /// `--slider-halo-size`
+  static const double haloSize = GiroTokens.sizeComponentLg;
+
+  /// `--slider-value-indicator-font-size`
+  static const double valueIndicatorFontSize = GiroTokens.fontSizeBodySm;
+}
+
 /// Tokens do componente (`--switch-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
 class GiroSwitchSpec {

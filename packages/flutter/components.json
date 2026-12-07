@@ -183,6 +183,13 @@
       "widgetbook": "componentes/select/playground",
       "readme": "lib/src/components/select/README.md"
     },
+    "Slider": {
+      "status": "theme",
+      "widget": "Slider",
+      "flutterOnly": true,
+      "widgetbook": "componentes/slider/playground",
+      "readme": "lib/src/components/slider/README.md"
+    },
     "Switch": {
       "status": "theme",
       "widget": "Switch",
@@ -250,7 +257,6 @@
   ],
   "flutterOnly": [
     "Autocomplete",
-    "Slider",
     "TimePicker"
   ]
 }

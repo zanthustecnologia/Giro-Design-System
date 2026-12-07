@@ -346,6 +346,16 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
     )
   }
   {
+    name === 'Slider' && (
+      <g>
+        <path class="soft" d="M28.5 48.5h103" />
+        <path class="accent" d="M28.5 48.5h50" />
+        <circle class="fill accent" cx="80" cy="48.5" r="6" />
+        <path class="soft" d="M66.5 30.5h28M28.5 66.5h20M111.5 66.5h20" />
+      </g>
+    )
+  }
+  {
     name === 'Switch' && (
       <g>
         <rect class="solid accent" x="56" y="36" width="48" height="24" rx="12" />

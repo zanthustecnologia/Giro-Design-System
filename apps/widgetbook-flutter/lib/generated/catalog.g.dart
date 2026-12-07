@@ -522,6 +522,30 @@ GiroSelect<String>(
   onSelected: (valores) => setState(() => _estado = valores.firstOrNull),
 )''',
   ),
+  'Slider': GiroDoc(
+    widget: 'Slider',
+    summary: 'Trilha para escolher um valor ou uma faixa arrastando, num intervalo conhecido.',
+    example: r'''
+Column(
+  children: [
+    Slider(
+      value: desconto,
+      max: 50,
+      divisions: 10,
+      label: '${desconto.round()}%',
+      semanticFormatterCallback: (value) => '${value.round()} por cento',
+      onChanged: (value) => setState(() => desconto = value),
+    ),
+    RangeSlider(
+      values: faixa,
+      max: 500,
+      divisions: 50,
+      labels: RangeLabels('R\$ ${faixa.start.round()}', 'R\$ ${faixa.end.round()}'),
+      onChanged: (value) => setState(() => faixa = value),
+    ),
+  ],
+)''',
+  ),
   'Switch': GiroDoc(
     widget: 'Switch',
     summary: 'Liga ou desliga uma opção, com efeito imediato.',
