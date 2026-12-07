@@ -85,8 +85,10 @@ Nos estados calmos (Repouso e Atenção), ela faz coisas sozinha. A intensidade 
 
 | Onde | Um ato a cada | Cochila depois de |
 | --- | --- | --- |
-| No canto e no console (menos de 80 px) | 20 a 45 s | 90 s sem nada acontecer |
-| Em destaque (80 px ou mais) | 5 a 10 s | 25 s |
+| No canto e no console (menos de 80 px) | 8 a 18 s | 3 min sem nada acontecer |
+| Em destaque (80 px ou mais) | 4 a 9 s | 40 s |
+
+Antes, no canto, ela só olhava em volta, a cada 20 a 45 s, e cochilava depois de 90 s: parada, ficava previsível. Agora ela faz todos os atos também no canto e nunca repete o ato anterior.
 
 | Ato | O que faz | Duração |
 | --- | --- | --- |
@@ -99,8 +101,15 @@ Nos estados calmos (Repouso e Atenção), ela faz coisas sozinha. A intensidade 
 
 | Girar o anel | Empurra o anel, que gira; acompanha com os olhos até ele parar e termina com olhos felizes | até o anel parar |
 | Espiar | Encosta na borda do anel, olha para fora, para cima e para baixo, confere quem está vendo e volta | 2,2 s |
+| Piscadinha | Duas piscadas rápidas, olhando um pouco de lado | 1 s |
+| Seguir uma mosca | Os olhos seguem um oito e a cabeça vai junto; no fim, ela tenta pegar com um pulinho, surpresa, e cai feliz | 3,5 s |
+| Cantarolar | Olhos felizes, a cabeça balança no ritmo, acena a cada batida e solta ondinhas do anel | 2,6 s |
+| Ter uma ideia | Olha para cima, de lado, pensando; pisca; pula de olhos felizes, com uma onda | 2 s |
+| Massinha | Achata e estica, cada vez mais rápido, e solta com uma ondulação | 1,6 s |
+| Quase cochilar | Os olhos pesam e a cabeça pende devagar, até ela acordar num susto | 3,3 s |
+| Espirrar | Puxa o ar esticando, os olhos fechando; segura; atchim: achata, dá um tranco e solta uma onda; depois fica surpresa | 2,4 s |
 
-O que ela sorteia sozinha, com o peso de cada um: olhar em volta 40%, balançar 20%, espreguiçar 20%, pulinho 20%. Em destaque, entram também girar o anel e espiar (12% cada). Animada (depois de um Pronto): pulinho 60%, balançar 20%, olhar em volta 20%.
+O que ela sorteia sozinha, com o peso de cada um (o mesmo no canto e em destaque): olhar em volta 18%, piscadinha 12%, balançar 10%, cantarolar 10%, seguir uma mosca 9%, pulinho 8%, ter uma ideia 7%, massinha 6%, girar o anel 6%, espiar 6%, espreguiçar 5%, quase cochilar 4% e espirrar 3%. Os comuns são pequenos; os raros são as surpresas. Animada (depois de um Pronto): pulinho 60%, balançar 20%, olhar em volta 20%.
 
 Dois atos fazem parte de outros:
 - **Bocejo:** em destaque, antes de cochilar, ela estica para cima de olhos fechados, treme e afunda. No canto, só fecha os olhos.
@@ -119,7 +128,7 @@ Reações ao que acontece:
 | Mudança de estado | Antecipação e ondulação; crescendo, achata antes; encolhendo, estica |
 | Pronto | Comemora com um pulinho |
 
-No canto (menos de 80 px), ela não faz os atos de brincadeira (pulinho, espreguiçar, balançar, cutucão, timidez, girar o anel, espiar): só os discretos e os que respondem à pessoa.
+No canto (menos de 80 px), as reações de brincadeira à pessoa continuam só em destaque: a timidez com o ponteiro em cima dela, o cutucão e o pulinho de boas-vindas.
 
 ### 4. Ela nota a pessoa
 
@@ -163,7 +172,7 @@ A cor vem do CSS, pelo atributo `data-state` no SVG (`svg.persona[data-state]`, 
   - As páginas de tokens de componente dividem uma frase: "O Button desmontado: as partes e o token de cada uma." Uma página nova, sem frase própria, usa a do grupo dela.
   - No Changelog, ela diz a versão de cada pacote. O Giro não tem um número só.
   - A Home e as páginas de IA que já têm o console em destaque ficam em silêncio.
-- **Sem ninguém mexer**, ela fala aos 25, 60 e 85 s: o nome da página, uma dica e, por último, "Vou descansar um pouco. É só chegar perto." Depois cochila.
+- **Sem ninguém mexer**, ela fala aos 25, 75 e 180 s: o nome da página, uma dica e, por último, "Vou descansar um pouco. É só chegar perto." Depois cochila.
 - Quando a pessoa volta a mexer, ela acorda e diz "Voltei."
 
 ### 9. O console
@@ -189,7 +198,7 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
 
 1. **Olhos ou não.** É a maior alavanca de carisma, mas muda a regra da marca.
 2. **Corpo macio ou rígido.** No rascunho, o macio volta à forma geométrica em repouso; o tremor mínimo de 1% fica sempre.
-3. **Quanto ela age no canto.** No rascunho, ela age no canto sem os atos de brincadeira. Falta ver se um ato a cada 20 a 45 s, mais as falas sozinha, distrai quem trabalha.
+3. **Quanto ela age no canto.** No rascunho, ela faz todos os atos no canto, a cada 8 a 18 s. Falta ver, com uso de verdade, se isso e as falas sozinha distraem quem trabalha.
 4. **Cochilar no canto.** Ela cochila depois de 90 s parada. Pode passar a ideia de "desligada".
 5. **Os nomes e o tom.** Se ela ganhar rosto, a voz em primeira pessoa (`persona-voice.ts`) pode ficar mais calorosa, sem perder as regras: frases curtas, sem exclamação, sem propaganda.
 6. **O nome dela.** Ficou para depois. Gi, Lume, Pião e ficar sem nome foram descartados.

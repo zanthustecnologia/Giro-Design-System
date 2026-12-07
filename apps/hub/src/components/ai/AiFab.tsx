@@ -45,7 +45,8 @@ const ARRIVED_KEY = 'giro-ai-arrived';
 /** Rascunho: por quanto tempo o comentário da chegada espera uma pausa da pessoa. */
 const ARRIVE_WAIT_MS = 30000;
 /** Rascunho: quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
-const IDLE_PLAN = [25, 60, 85];
+// Rascunho: ela fala sozinha aos 25 e aos 75 s; só depois de 3 min parada é que vai descansar.
+const IDLE_PLAN = [25, 75, 180];
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
 const STALE_KEY = 'giro-ai-stale';
 

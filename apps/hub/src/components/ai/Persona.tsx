@@ -45,10 +45,34 @@ export type PersonaAct =
   | 'wary'
   | 'glad'
   | 'spinring'
-  | 'peek';
+  | 'peek'
+  | 'blink2'
+  | 'fly'
+  | 'hum'
+  | 'sneeze'
+  | 'nodoff'
+  | 'idea'
+  | 'squish';
 
 /** Os atos com linha do tempo (os outros são instantâneos). Bocejo e volta inteira são internos. */
-type Move = 'look' | 'hop' | 'stretch' | 'wiggle' | 'startle' | 'dizzy' | 'yawn' | 'twirl' | 'spinring' | 'peek';
+type Move =
+  | 'look'
+  | 'hop'
+  | 'stretch'
+  | 'wiggle'
+  | 'startle'
+  | 'dizzy'
+  | 'yawn'
+  | 'twirl'
+  | 'spinring'
+  | 'peek'
+  | 'blink2'
+  | 'fly'
+  | 'hum'
+  | 'sneeze'
+  | 'nodoff'
+  | 'idea'
+  | 'squish';
 
 /** No canto, ela não faz os atos de brincadeira: só os discretos e os que respondem à pessoa. */
 const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinring', 'peek'];
@@ -69,12 +93,25 @@ const SIZES: (keyof PersonaPose)[] = ['shapeW', 'shapeH'];
  * Rascunho: o comportamento. No canto (pequena), ela age pouco, para não tirar a atenção de
  * quem trabalha; em destaque (laboratório, recepção), age mais.
  */
-/** Os atos que ela escolhe sozinha, com o peso de cada um. No canto, só olhar em volta. */
+/**
+ * Os atos que ela escolhe sozinha, com o peso de cada um. Os comuns são pequenos (olhar,
+ * piscar, balançar); os raros são as surpresas (espirro, quase cochilar). Ela nunca repete o
+ * ato anterior.
+ */
 const IDLE_ACTS: [PersonaAct, number][] = [
-  ['look', 0.4],
-  ['wiggle', 0.2],
-  ['stretch', 0.2],
-  ['hop', 0.2],
+  ['look', 0.18],
+  ['blink2', 0.12],
+  ['wiggle', 0.1],
+  ['hum', 0.1],
+  ['fly', 0.09],
+  ['hop', 0.08],
+  ['idea', 0.07],
+  ['squish', 0.06],
+  ['spinring', 0.06],
+  ['peek', 0.06],
+  ['stretch', 0.05],
+  ['nodoff', 0.04],
+  ['sneeze', 0.03],
 ];
 /** Animada (depois de um Pronto): pula mais. */
 const GLAD_ACTS: [PersonaAct, number][] = [
@@ -92,8 +129,10 @@ interface Behavior {
   playful: boolean;
 }
 const BEHAVIOR: Record<'quiet' | 'full', Behavior> = {
-  quiet: { actEvery: [20, 45], dozeAfter: 90, acts: [['look', 1]], playful: false },
-  full: { actEvery: [5, 10], dozeAfter: 25, acts: [...IDLE_ACTS, ['spinring', 0.12], ['peek', 0.12]], playful: true },
+  // Rascunho: no canto, ela também brinca (a pedido: parada, ela era previsível demais), mas
+  // com mais intervalo. As reações de brincadeira à pessoa (timidez, cutucão) seguem só em destaque.
+  quiet: { actEvery: [8, 18], dozeAfter: 180, acts: IDLE_ACTS, playful: false },
+  full: { actEvery: [4, 9], dozeAfter: 40, acts: IDLE_ACTS, playful: true },
 };
 /**
  * Rascunho: as reações e o humor.
@@ -140,6 +179,10 @@ const TALK = {
 };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
+/** O ato passou deste instante (s) neste quadro. */
+const crossed = (p: number, dt: number, mark: number) => p >= mark && p - dt < mark;
+/** O lado sorteado no começo do ato. */
+const side = (act: { side?: number }) => act.side ?? 1;
 const pick = (items: [PersonaAct, number][]) => {
   let roll = Math.random() * items.reduce((sum, [, weight]) => sum + weight, 0);
   for (const [item, weight] of items) {
@@ -193,6 +236,8 @@ export default function Persona({
     let curious = { y: 0, until: 0 };
     let face: { face: PersonaFace; until: number } | undefined;
     let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean } | undefined;
+    // O último ato que ela escolheu sozinha: o próximo é outro.
+    let lastIdle: PersonaAct | undefined;
     // Humor, reações e brincadeiras.
     let mood: { kind: 'wary' | 'glad'; until: number } | undefined;
     const pokes = { count: 0, at: -Infinity };
@@ -232,8 +277,8 @@ export default function Persona({
       const t = live.time;
       // Fez algo (pedido ou sozinha): espera antes de inventar outro ato.
       actAt = Math.max(actAt, t + random(...behavior.actEvery) * 0.6);
-      // No canto, nada de brincadeira.
-      if (!behavior.playful && PLAYFUL.includes(name as PersonaAct)) return;
+      // No canto, as brincadeiras só se forem dos atos dela (não as reações à pessoa).
+      if (!behavior.playful && PLAYFUL.includes(name as PersonaAct) && !behavior.acts.some(([own]) => own === name)) return;
       switch (name) {
         case 'doze':
           // Em destaque, boceja antes; no canto, só fecha os olhos.
@@ -499,7 +544,13 @@ export default function Persona({
       // Vontade própria: em estado calmo, de vez em quando faz algo; parada por muito tempo, cochila.
       // Cautelosa, não brinca; animada, brinca mais e pula mais.
       if (calm && !dozing && !act && t > actAt) {
-        if (!wary) start(pick(glad && behavior.playful ? GLAD_ACTS : behavior.acts));
+        if (!wary) {
+          const pool = glad && behavior.playful ? GLAD_ACTS : behavior.acts;
+          let next = pick(pool);
+          for (let tries = 0; next === lastIdle && tries < 6; tries++) next = pick(pool);
+          lastIdle = next;
+          start(next);
+        }
         actAt = t + random(...behavior.actEvery) * (glad ? 0.4 : 1);
       }
       if (calm && !dozing && act?.name !== 'yawn' && t - activeAt > behavior.dozeAfter) start('doze');
@@ -704,6 +755,115 @@ export default function Persona({
             } else act = undefined;
             break;
           }
+          case 'blink2':
+            // Piscadinha dupla, olhando um pouco de lado.
+            [wantX, wantY] = [side(act) * 0.5, -0.1];
+            if (crossed(p, dt, 0.15) || crossed(p, dt, 0.45)) blinkT = 0;
+            if (p > 1) act = undefined;
+            break;
+          case 'fly':
+            // Uma mosca imaginária: os olhos seguem um oito, a cabeça vai junto; no fim, ela
+            // tenta pegar com um pulinho, surpresa, e fica feliz ao cair.
+            if (p < 3) {
+              const a = p * 3.2;
+              wantX = Math.sin(a) * 0.85 * side(act);
+              wantY = Math.sin(a * 2) * 0.45 - 0.2;
+              wobble = wantX * 6;
+            } else if (p < 3.15) stretchGoal = 0.82;
+            else if (!act.airborne) {
+              act.airborne = true;
+              lift.v = -30;
+              stretch.speed += 6;
+              face = { face: 'surprised', until: t + 0.5 };
+              [wantX, wantY] = [0, -0.8];
+            } else if (lift.y >= 0 && lift.v >= 0) {
+              lift.y = 0;
+              lift.v = 0;
+              jelly += 0.4;
+              face = { face: 'happy', until: t + 0.9 };
+              act = undefined;
+            } else [wantX, wantY] = [0, -0.8];
+            break;
+          case 'hum': {
+            // Cantarola: olhos felizes, a cabeça balança no ritmo, acena a cada batida e solta
+            // uma ondinha do anel de vez em quando.
+            face = { face: 'happy', until: t + 0.1 };
+            wobble = Math.sin(p * 5.2) * 7;
+            const beat = 0.6;
+            if (Math.floor(p / beat) !== Math.floor((p - dt) / beat)) {
+              bob.v += LISTEN.nod * 0.7;
+              if (Math.floor(p / beat) % 2 === 1 && live.talkWaves.length < TALK.waveMax) live.talkWaves.push(0);
+            }
+            if (p > 2.6) act = undefined;
+            break;
+          }
+          case 'sneeze':
+            // Espirro: puxa o ar (estica, os olhos vão fechando), segura... atchim: achata,
+            // ondula, dá um tranco e uma onda sai do anel. Depois, surpresa com o próprio espirro.
+            if (p < 0.9) {
+              stretchGoal = 1 + 0.25 * (p / 0.9);
+              squeeze = (p / 0.9) * 0.7;
+              wantY = -0.4;
+            } else if (p < 1.15) {
+              stretchGoal = 1.27;
+              squeeze = 0.8;
+              wantY = -0.5;
+            } else if (!act.pushed) {
+              act.pushed = true;
+              stretch.speed -= 9;
+              jelly += 0.9;
+              lift.v = -18;
+              face = { face: 'squint', until: t + 0.35 };
+              if (live.talkWaves.length < TALK.waveMax) live.talkWaves.push(0);
+            } else if (crossed(p, dt, 1.6)) face = { face: 'surprised', until: t + 0.6 };
+            else if (p > 2.4) act = undefined;
+            break;
+          case 'nodoff':
+            // Quase cochila: os olhos pesam, a cabeça pende devagar... e ela acorda num susto.
+            if (p < 2.2) {
+              const k = p / 2.2;
+              squeeze = k * 0.88;
+              wantY = 0.5 * k;
+              wantX = 0;
+              stretchGoal = 1 - 0.06 * k;
+              wobble = k * 6 * side(act);
+            } else if (!act.pushed) {
+              act.pushed = true;
+              face = { face: 'surprised', until: t + 0.8 };
+              stretch.speed += 6;
+              jelly += 0.5;
+              lift.v = -14;
+            } else if (crossed(p, dt, 3)) blinkT = 0;
+            else if (p > 3.3) act = undefined;
+            break;
+          case 'idea':
+            // Uma ideia: olha para cima, de lado, pensando; pisca; e pula de olhos felizes.
+            if (p < 1.4) {
+              [wantX, wantY] = [0.5 * side(act), -0.75];
+              if (crossed(p, dt, 0.8)) blinkT = 0;
+            } else if (p < 1.55) stretchGoal = 0.82;
+            else if (!act.airborne) {
+              act.airborne = true;
+              lift.v = -34;
+              stretch.speed += 7;
+              face = { face: 'happy', until: t + 1.1 };
+              if (live.talkWaves.length < TALK.waveMax) live.talkWaves.push(0);
+            } else if (lift.y >= 0 && lift.v >= 0) {
+              lift.y = 0;
+              lift.v = 0;
+              jelly += 0.4;
+              act = undefined;
+            }
+            break;
+          case 'squish':
+            // Massinha: achata e estica, cada vez mais rápido, e solta com uma ondulação.
+            stretchGoal = 1 + Math.sin(p * (6 + p * 7)) * 0.18 * Math.min(1, p / 0.3);
+            if (p > 1.6) {
+              jelly += 0.6;
+              face = { face: 'happy', until: t + 0.7 };
+              act = undefined;
+            }
+            break;
           default:
             act = undefined;
         }
