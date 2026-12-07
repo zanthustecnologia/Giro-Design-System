@@ -206,6 +206,8 @@
     "Table": {
       "status": "theme",
       "widget": "DataTable",
+      "replaces": ["PaginatedDataTable"],
+      "replacedBy": { "PaginatedDataTable": "GiroTablePagination" },
       "widgetbook": "componentes/table/playground",
       "readme": "lib/src/components/table/README.md"
     },

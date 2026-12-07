@@ -73,6 +73,51 @@ Widget _wrap(Widget child) => Padding(
       child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: child),
     );
 
+/// Muitos produtos, para paginar.
+final _many = [
+  for (var i = 1; i <= 23; i++) ('Produto ${i.toString().padLeft(2, '0')}', i.isEven ? 'Mercearia' : 'Bebidas', i * 7 % 50),
+];
+
+/// A tabela paginada, com a página e os itens por página no estado.
+class _Paginada extends StatefulWidget {
+  const _Paginada();
+
+  @override
+  State<_Paginada> createState() => _PaginadaState();
+}
+
+class _PaginadaState extends State<_Paginada> {
+  var _page = 1;
+  var _pageSize = 10;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = _many.skip((_page - 1) * _pageSize).take(_pageSize);
+    return GiroTablePagination(
+      totalItems: _many.length,
+      page: _page,
+      pageSize: _pageSize,
+      pageSizeOptions: const [5, 10, 25],
+      onPageChange: (page) => setState(() => _page = page),
+      onPageSizeChange: (size) => setState(() {
+        _pageSize = size;
+        _page = 1;
+      }),
+      table: DataTable(
+        columns: const [
+          DataColumn(label: Text('Produto')),
+          DataColumn(label: Text('Seção')),
+          DataColumn(label: Text('Estoque'), numeric: true),
+        ],
+        rows: [
+          for (final (nome, secao, estoque) in rows)
+            DataRow(cells: [DataCell(Text(nome)), DataCell(Text(secao)), DataCell(Text('$estoque'))]),
+        ],
+      ),
+    );
+  }
+}
+
 WidgetbookComponent tableStory() {
   return WidgetbookComponent(
     name: 'Table',
@@ -137,6 +182,13 @@ WidgetbookComponent tableStory() {
             ),
           );
         },
+      ),
+      WidgetbookUseCase(
+        name: 'Com paginação',
+        builder: (context) => const SingleChildScrollView(
+          padding: EdgeInsets.all(GiroTokens.spaceInsetLg),
+          child: _Paginada(),
+        ),
       ),
       WidgetbookUseCase(
         name: 'Com seleção e ordem',

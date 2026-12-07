@@ -22,6 +22,7 @@ export 'package:flutter/material.dart'
         IconButton,
         MaterialBanner,
         OutlinedButton,
+        PaginatedDataTable,
         PopupMenuButton,
         SearchBar,
         showModalBottomSheet,
@@ -56,6 +57,7 @@ export 'src/components/popover/giro_popover.dart';
 export 'src/components/quantity/giro_quantity.dart';
 export 'src/components/search/giro_search.dart';
 export 'src/components/select/giro_select.dart';
+export 'src/components/table/giro_table_pagination.dart';
 export 'src/components/text_area/giro_text_area.dart';
 export 'src/components/text_field/giro_text_field.dart';
 export 'src/components/toast/giro_toast.dart';

@@ -274,6 +274,12 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
   "Table": {
     "status": "theme",
     "widget": "DataTable",
+    "replaces": [
+      "PaginatedDataTable"
+    ],
+    "replacedBy": {
+      "PaginatedDataTable": "GiroTablePagination"
+    },
     "widgetbook": "componentes/table/playground",
     "readme": "lib/src/components/table/README.md",
     "example": "ClipRRect(\n  borderRadius: BorderRadius.circular(GiroTableSpec.radius),\n  child: DataTable(\n    columns: const [\n      DataColumn(label: Text('Produto')),\n      DataColumn(label: Text('Estoque'), numeric: true),\n    ],\n    rows: [\n      for (final p in produtos)\n        DataRow(cells: [DataCell(Text(p.nome)), DataCell(Text('${p.estoque}'))]),\n    ],\n  ),\n)"

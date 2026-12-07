@@ -37,6 +37,12 @@ const _exceptions = {
     '1900': 'limite do showDatePicker quando o app não passa mínimo: o calendário do React não tem limite',
     '2100': 'limite do showDatePicker quando o app não passa máximo: o calendário do React não tem limite',
   },
+  'lib/src/components/table/giro_table_pagination.dart': {
+    '10': 'opções de itens por página no React (pageSizeOptions = [10, 25, 50, 100]): valor da prop, não token',
+    '25': 'opções de itens por página no React (pageSizeOptions): valor da prop, não token',
+    '50': 'opções de itens por página no React (pageSizeOptions): valor da prop, não token',
+    '100': 'opções de itens por página no React (pageSizeOptions): valor da prop, não token',
+  },
   'lib/src/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },
