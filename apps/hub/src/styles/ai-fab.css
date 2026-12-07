@@ -48,34 +48,76 @@ svg.persona[data-state='ready'] {
 
 /* ---------- O botão ---------- */
 
+/*
+ * Rascunho: ela é o botão. Sem pílula nem borda: só ela, sobre uma névoa redonda da superfície
+ * (sem contorno) que a separa do conteúdo por baixo. O nome do botão vira a fala dela, num balão.
+ */
 .aifab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 6px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
   border-radius: var(--radius-full);
-  /* A mesma superfície do console, que nasce dele. */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-surface-default) 88%, transparent) 70%, transparent);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  animation: aifab-in var(--motion-duration-appear) var(--motion-easing-enter);
+}
+
+/* O foco do teclado: um anel em volta dela. */
+.aifab:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: -4px;
+}
+
+/* O balão: a mesma superfície e a mesma letra da voz do console, à esquerda dela. */
+.aifab__bubble {
+  position: absolute;
+  top: 50%;
+  right: calc(100% - 4px);
+  padding: 8px 14px;
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   box-shadow: var(--shadow-raised);
-  color: var(--color-text-primary);
-  font: inherit;
   font-size: var(--font-size-label-md);
-  font-weight: 600;
-  cursor: pointer;
-  animation: aifab-in var(--motion-duration-appear) var(--motion-easing-enter);
-  transition: border-color var(--motion-duration-interact) ease;
+  font-weight: var(--font-weight-title);
+  line-height: var(--font-line-height-body-md);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(8px, -50%) scale(0.96);
+  transform-origin: right center;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-interact) ease,
+    transform var(--motion-duration-interact) var(--motion-easing-enter);
 }
 
-.aifab:hover {
-  border-color: color-mix(in srgb, var(--color-border-brand) 60%, transparent);
+.aifab__bubble[data-show] {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
-.aifab:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
-  outline-offset: 2px;
+/* Vazio, o balão não ocupa espaço nem aparece. */
+.aifab__bubble:empty {
+  padding: 0;
+  border: 0;
+}
+
+/* O nome do botão fica só para o leitor de tela: na vista, quem fala é ela. */
+.aifab__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @keyframes aifab-in {

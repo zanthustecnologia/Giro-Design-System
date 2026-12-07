@@ -36,6 +36,8 @@ const MOOD_MS = { listening: 900, found: 1100 };
  */
 const INTRO = VOICE.intro;
 const INTRO_KEY = 'giro-ai-intro';
+/** Rascunho: ela já disse o nome do botão nesta sessão. */
+const GREET_KEY = 'giro-ai-greet';
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
 const STALE_KEY = 'giro-ai-stale';
 
@@ -101,6 +103,26 @@ const load = (path: string) => {
 export default function AiFab({ versions, page }: AiFabProps) {
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
   const [hover, setHover] = useState(false);
+  // Rascunho: uma vez por sessão, ela diz o nome do botão sozinha, para ninguém deixar de achar.
+  const [greeting, setGreeting] = useState(false);
+  const greetTimer = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (sessionStorage.getItem(GREET_KEY)) return;
+    sessionStorage.setItem(GREET_KEY, '1');
+    greetTimer.current = window.setTimeout(() => setGreeting(true), 1200);
+    return () => window.clearTimeout(greetTimer.current);
+  }, []);
+  const bubble = phase === 'closed' && (hover || greeting);
+  const [bubbleTurn, setBubbleTurn] = useState(0);
+  useEffect(() => {
+    if (bubble) setBubbleTurn((count) => count + 1);
+  }, [bubble]);
+  // Terminou de dizer: o balão fica um pouco para ser lido e some (se não foi o ponteiro que chamou).
+  const greeted = () => {
+    if (!greeting) return;
+    window.clearTimeout(greetTimer.current);
+    greetTimer.current = window.setTimeout(() => setGreeting(false), 2600);
+  };
   const [mode, setMode] = useState<AiMode>('link');
   const [task, setTask] = useState('');
   const [state, setState] = useState<Work>('rest');
@@ -420,7 +442,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
         ? 'found'
         : speaking && open
           ? 'speaking'
-          : (mood ?? (thinking && open ? 'thinking' : open || hover ? 'attention' : 'rest'));
+          : (mood ?? (thinking && open ? 'thinking' : open || hover || greeting ? 'attention' : 'rest'));
 
   // O que ela diz de cada controle.
   const explanations: Record<string, string> = {
@@ -514,8 +536,15 @@ export default function AiFab({ versions, page }: AiFabProps) {
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
       >
-        <Persona state={persona} size={28} signal={phase === 'closed' ? signal : undefined} />
+        {/* Rascunho: ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
+        <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} />
         <span className="aifab__label">Usar com IA</span>
+        <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
+          {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
+          {bubbleTurn > 0 && (
+            <Typed key={bubbleTurn} text="Usar com IA" onDone={greeted} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
+          )}
+        </span>
       </button>
 
       {phase !== 'closed' && (
