@@ -50,12 +50,11 @@ function resolveFile(site, pathname) {
   return file;
 }
 
-/** Estilo do bloco para IA no /storybook, enquanto o Storybook carrega (lá não há tokens). */
-const STORYBOOK_AI_STYLE = `<style>
-.aiaddr{max-width:760px;margin:0 auto;padding:48px 24px;font:15px/1.6 system-ui,sans-serif}
-.aiaddr code{font:13px ui-monospace,Consolas,monospace}
-.aiaddr__components{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}
-</style>`;
+/**
+ * O bloco para IA no /storybook fica no HTML e fora da tela, como na raiz do Hub (home.css):
+ * display: none numa folha de estilo, que os leitores de página das IAs não leem.
+ */
+const STORYBOOK_AI_STYLE = `<style>.aiaddr{display:none}</style>`;
 
 /**
  * O Storybook monta a página com JavaScript: uma IA que lê o endereço só vê "Storybook".
