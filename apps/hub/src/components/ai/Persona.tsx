@@ -69,7 +69,7 @@ const BODY = {
  * texto (avançam a cada tecla e voltam no fim da linha) e, quando a pessoa para de digitar,
  * ela faz "uhum": um aceno curto e uma piscada.
  */
-const LISTEN = { step: 0.08, start: -0.05, end: 0.75, pause: 0.6, nod: 26, tilt: 10, tiltRate: 4, waveEvery: 0.75, waveSeconds: 0.9, waveGap: 0.15 };
+const LISTEN = { step: 0.1, start: -0.5, end: 0.6, pause: 0.6, nod: 26, tilt: 10, tiltRate: 4, waveEvery: 0.75, waveSeconds: 1.1, waveGap: 0.15 };
 const TALK = { gap: [0.17, 0.28] as const, strength: [0.45, 1] as const, decay: 7, pulse: 0.05, stretch: 0.05, bob: 1.4, squeeze: 0.3 };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -134,7 +134,7 @@ export default function Persona({
     let jelly = 0;
     const talk = { next: 0, level: 0 };
     const bob = { y: 0, v: 0 };
-    const listen = { readX: LISTEN.start, lastKey: -Infinity, nodded: true, tilt: 0, side: 1, lastRaw: 0, ear: 0, waveAt: 0, lastWave: 0 };
+    const listen = { readX: LISTEN.start, lastKey: -Infinity, nodded: true, tilt: 0, side: 1, lastRaw: 0, waveAt: 0, lastWave: 0 };
 
     const wake = () => {
       if (!dozing) return;
@@ -249,8 +249,7 @@ export default function Persona({
         // Abriu o console ou o ponteiro chegou: uma piscada de quem nota.
         if (current === 'attention' && previous === 'rest') blinkT = 0;
         if (current === 'listening') {
-          // O ouvido (lado esquerdo) sobe, na direção do som.
-          listen.side = 1;
+          listen.side = Math.random() < 0.5 ? -1 : 1;
           listen.waveAt = t;
           listen.readX = LISTEN.start;
           listen.nodded = true;
@@ -418,16 +417,13 @@ export default function Persona({
       live.bob = bob.y;
       listen.tilt += ((current === 'listening' ? listen.side * LISTEN.tilt : 0) - listen.tilt) * (1 - Math.exp(-dt * LISTEN.tiltRate));
       live.headTilt = listen.tilt;
-      // O ouvido abre ao ouvir; as ondas entram nele, uma de tempos em tempos e uma a cada tecla.
-      listen.ear += ((current === 'listening' ? 1 : 0) - listen.ear) * (1 - Math.exp(-dt * 8));
+      // Ouvindo: o eco ao contrário entra no anel, um de tempos em tempos e um a cada tecla.
       if (current === 'listening' && t > listen.waveAt) {
         live.waves.push(0);
         listen.lastWave = t;
         listen.waveAt = t + LISTEN.waveEvery;
       }
       live.waves = live.waves.map((progress) => progress + dt / LISTEN.waveSeconds).filter((progress) => progress < 1);
-      live.ear = listen.ear;
-      live.leanX = listen.ear * 2.4;
       live.stretch = stretch.value;
       live.jelly = jelly;
       live.ringX = ring.x;
