@@ -21,7 +21,7 @@ const _actions = <(String, IconData)>[
 
 List<Widget> _actionButtons(int count) => [
       for (final (text, icon) in _actions.take(count))
-        GiroButton.text(text: text, icon: Icon(icon), iconOnly: true, onPressed: () {}),
+        GiroButton.bar(text: text, icon: Icon(icon), onPressed: () {}),
     ];
 
 /// O AppBar no topo de uma tela de exemplo, com uma lista que rola por baixo.

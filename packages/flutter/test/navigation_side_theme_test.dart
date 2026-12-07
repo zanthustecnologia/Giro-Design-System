@@ -88,7 +88,7 @@ void main() {
       expect(box.color, drawer.background);
       expect(box.elevation, 0);
       expect((box.shape! as RoundedRectangleBorder).side.color, drawer.border);
-      expect(tester.getSize(find.byType(Drawer)).width, GiroDrawerSpec.width);
+      expect(tester.getSize(find.byType(Drawer)).width, GiroNavigationDrawerSpec.width);
 
       expect(tester.widget<NavigationIndicator>(find.byType(NavigationIndicator).first).color, s.indicatorBackground);
       expect(_icon(tester, FluentIcons.home_24_regular), s.iconColorSelected);

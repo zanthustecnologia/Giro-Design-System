@@ -26,7 +26,8 @@ class GiroButton extends StatelessWidget {
     this.enabled = true,
     this.loading = false,
     super.key,
-  })  : assert(
+  })  : _bar = false,
+        assert(
           iconPosition == GiroPosition.left ||
               iconPosition == GiroPosition.right ||
               iconPosition == GiroPosition.none,
@@ -121,6 +122,23 @@ class GiroButton extends StatelessWidget {
           key: key,
         );
 
+  /// Botão de barra, só com ícone, para as ações do `AppBar` e de outras barras: o ícone no
+  /// tamanho e na cor do `IconTheme` em volta (no `AppBar`, os do token `appBar.icon`), sem
+  /// a cor da marca, e o hover do botão de texto. O `text` é o nome acessível. Só no Flutter.
+  const GiroButton.bar({
+    required this.text,
+    required Widget this.icon,
+    required this.onPressed,
+    this.enabled = true,
+    super.key,
+  })  : variant = GiroButtonVariant.text,
+        size = GiroSize.lg,
+        iconPosition = GiroPosition.left,
+        iconOnly = true,
+        fullWidth = false,
+        loading = false,
+        _bar = true;
+
   bool get _isLg => size == GiroSize.lg;
   bool get _hasIcon =>
       icon != null && !iconOnly && iconPosition != GiroPosition.none;
@@ -141,6 +159,9 @@ class GiroButton extends StatelessWidget {
   /// Carregando: o spinner toma o lugar do conteúdo, o botão mantém a largura e as cores e
   /// não responde ao toque.
   final bool loading;
+
+  /// Botão de barra ([GiroButton.bar]).
+  final bool _bar;
 
   @override
   Widget build(BuildContext context) {
@@ -169,14 +190,20 @@ class GiroButton extends StatelessWidget {
           )
         : _buildChild();
 
-    final Widget button = switch (variant) {
-      GiroButtonVariant.filled =>
-        FilledButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroFilledButtonStyle(spec, font)), child: child),
-      GiroButtonVariant.outlined =>
-        OutlinedButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroOutlinedButtonStyle(spec, font)), child: child),
-      GiroButtonVariant.text =>
-        TextButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroTextButtonStyle(spec, font)), child: child),
-    };
+    final Widget button = _bar
+        ? TextButton(
+            onPressed: onTap,
+            style: local.merge(giroBarButtonStyle(spec, font, IconTheme.of(context))),
+            child: child,
+          )
+        : switch (variant) {
+            GiroButtonVariant.filled =>
+              FilledButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroFilledButtonStyle(spec, font)), child: child),
+            GiroButtonVariant.outlined =>
+              OutlinedButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroOutlinedButtonStyle(spec, font)), child: child),
+            GiroButtonVariant.text =>
+              TextButton(onPressed: busy ? _ignore : onTap, style: local.merge(giroTextButtonStyle(spec, font)), child: child),
+          };
 
     final Widget result = busy ? IgnorePointer(child: button) : button;
     if (fullWidth) return SizedBox(width: double.infinity, height: height, child: result);

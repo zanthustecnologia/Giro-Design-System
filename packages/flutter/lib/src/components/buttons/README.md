@@ -38,7 +38,15 @@ GiroButton.outlined(
 | `enabled` | `bool` | `true` | Com `false`, desabilita, como `onPressed: null`. |
 | `loading` | `bool` | `false` | Carregando: o spinner toma o lugar do conteúdo e o botão não responde ao toque. |
 
+`GiroButton.bar` (só no Flutter) é o botão das barras: recebe só `text`, `icon`, `onPressed` e `enabled`.
+
 ## Notas
+
+**Nas barras.** Nas ações do `AppBar` (e de outras barras), use o `GiroButton.bar`: só o ícone, no tamanho e na cor dos ícones da barra, como o voltar e o menu, sem a cor da marca. O `text` é o nome acessível. Só existe no Flutter.
+
+```dart
+GiroButton.bar(text: 'Buscar', icon: const Icon(FluentIcons.search_24_regular), onPressed: buscar)
+```
 
 **Carregando.** Com `loading: true`, o botão mantém a largura e as cores, mostra o spinner no centro e ignora o toque, para a ação não rodar duas vezes. O leitor de tela continua lendo o texto. Com a redução de movimento do sistema ligada, o spinner fica parado.
 

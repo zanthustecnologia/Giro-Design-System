@@ -55,6 +55,21 @@ ButtonStyle giroTextButtonStyle(GiroButtonSpec s, TextStyle font) => _base(
       padding: GiroButtonSpec.textLgPaddingInline,
     );
 
+/// Botão de barra (`GiroButton.bar`): sem fundo até o hover, como o de texto, mas o ícone no
+/// tamanho e na cor do `IconTheme` em volta. No `AppBar`, são os do token `appBar.icon`.
+ButtonStyle giroBarButtonStyle(GiroButtonSpec s, TextStyle font, IconThemeData icons) => _base(
+      s,
+      font,
+      background: _states(
+        normal: Colors.transparent,
+        hover: s.textBackgroundHover,
+        pressed: s.textBackgroundPressed,
+        disabled: Colors.transparent,
+      ),
+      foreground: _states(normal: icons.color ?? s.textColorDefault, disabled: s.textColorDisabled),
+      padding: 0,
+    ).copyWith(iconSize: WidgetStatePropertyAll(icons.size ?? GiroButtonSpec.iconSize));
+
 WidgetStateProperty<Color> _states({
   required Color normal,
   required Color disabled,

@@ -4,7 +4,7 @@ A gaveta lateral com todas as seções do app, para quando não cabem na barra d
 
 ## Tokens e tema
 
-Os valores dos destinos vêm do `GiroNavigationDrawerSpec`, e a caixa (fundo, borda, largura e véu) é a do Drawer do Giro (`GiroDrawerSpec`), gerados de `packages/tokens/src/components`. As cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `navigation_drawer_theme.dart` (`giroNavigationDrawerTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
+Os valores dos destinos e a largura vêm do `GiroNavigationDrawerSpec`, e a caixa (fundo, borda e véu) é a do Drawer do Giro (`GiroDrawerSpec`), gerados de `packages/tokens/src/components`. As cores seguem o tema claro ou escuro e a marca do produto. O tema do Material é montado em `navigation_drawer_theme.dart` (`giroNavigationDrawerTheme`) e aplicado pelo `applyGiroTheme`. Para mudar um valor, mude o JSON dos tokens e rode `pnpm --filter @giro-ds/tokens build`.
 
 ## Uso
 
@@ -38,7 +38,8 @@ Scaffold(
 
 | Parte | Valor |
 | --- | --- |
-| Caixa | a do Drawer do Giro: `GiroDrawerSpec.background`, `border`, `width` e o véu |
+| Caixa | a do Drawer do Giro: `GiroDrawerSpec.background`, `border` e o véu |
+| Largura | `width`, menor que a do `GiroDrawer`: no celular, sobra uma faixa da página para tocar e fechar |
 | Altura do destino | `itemHeight` |
 | Indicador do escolhido | `indicatorBackground`, canto `indicatorRadius` |
 | Ícone | `iconSize`; cor `iconColor`, escolhido `iconColorSelected`, desabilitado `iconColorDisabled` |
@@ -46,7 +47,7 @@ Scaffold(
 
 ## Notas
 
-**NavigationDrawer ou GiroDrawer.** O `NavigationDrawer` é o menu do app: destinos, um escolhido, abre pela esquerda. O `GiroDrawer` é um painel de conteúdo, com título, fechar e rodapé, como filtros ou detalhes, e abre pela direita (`endDrawer`). Os dois têm a mesma caixa.
+**NavigationDrawer ou GiroDrawer.** O `NavigationDrawer` é o menu do app: destinos, um escolhido, abre pela esquerda. O `GiroDrawer` é um painel de conteúdo, com título, fechar e rodapé, como filtros ou detalhes, e abre pela direita (`endDrawer`). Os dois têm a mesma caixa; a gaveta do menu é mais estreita.
 
 **Fechar ao escolher.** Feche a gaveta no `onDestinationSelected` (`Navigator.pop(context)`), depois de trocar a seção.
 

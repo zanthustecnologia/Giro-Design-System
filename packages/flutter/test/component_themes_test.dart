@@ -187,12 +187,12 @@ void main() {
         expect(badge.textStyle!.fontSize, GiroBadgeSpec.fontSize);
       });
 
-      test('drawer: painel reto, com borda, sem sombra e na largura do token', () {
+      test('drawer: painel reto, com borda, sem sombra e na largura do menu do app', () {
         final drawer = theme.drawerTheme;
         final shape = drawer.endShape! as RoundedRectangleBorder;
 
         expect(drawer.backgroundColor, GiroDrawerSpec(colors).background);
-        expect(drawer.width, GiroDrawerSpec.width);
+        expect(drawer.width, GiroNavigationDrawerSpec.width);
         expect(drawer.elevation, 0);
         expect(shape.side.color, GiroDrawerSpec(colors).border);
         expect(shape.borderRadius, BorderRadius.zero);

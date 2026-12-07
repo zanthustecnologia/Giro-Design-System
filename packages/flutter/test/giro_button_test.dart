@@ -27,6 +27,7 @@ void main() {
 
   _heights();
   loadingTests();
+  barTests();
 }
 
 void _heights() {
@@ -98,5 +99,61 @@ void loadingTests() {
     await tester.pumpWidget(_loadingApp(GiroButton(text: 'Salvar', loading: true, enabled: false, onPressed: () {})));
     expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNull);
     expect(_spinner, findsNothing);
+  });
+}
+
+void barTests() {
+  for (final base in [ThemeData.light(), ThemeData.dark()]) {
+    testWidgets('GiroButton.bar (${base.brightness.name}): no AppBar, o ícone no tamanho e na cor do voltar', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      var taps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: applyGiroTheme(base),
+          home: Scaffold(
+            appBar: AppBar(
+              leading: BackButton(onPressed: () {}),
+              title: const Text('Pedidos'),
+              actions: [GiroButton.bar(text: 'Buscar', icon: const Icon(Icons.search), onPressed: () => taps++)],
+            ),
+          ),
+        ),
+      );
+      final s = GiroAppBarSpec.of(tester.element(find.byType(AppBar)));
+      final action = IconTheme.of(tester.element(find.byIcon(Icons.search)));
+      final back = IconTheme.of(tester.element(find.byType(BackButtonIcon)));
+
+      expect(action.color, s.iconColor);
+      expect(action.size, back.size);
+      expect(action.color, back.color);
+      expect(tester.getSize(find.byType(TextButton)), const Size.square(GiroButtonSpec.lgIconSize));
+      expect(find.bySemanticsLabel('Buscar'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.search));
+      expect(taps, 1);
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('GiroButton.bar desabilitado não responde e usa a cor de desabilitado', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: applyGiroTheme(ThemeData.light()),
+        home: Scaffold(
+          appBar: AppBar(
+            actions: [
+              GiroButton.bar(text: 'Buscar', icon: const Icon(Icons.search), enabled: false, onPressed: () => taps++),
+            ],
+          ),
+        ),
+      ),
+    );
+    final spec = GiroButtonSpec.of(tester.element(find.byType(AppBar)));
+    expect(IconTheme.of(tester.element(find.byIcon(Icons.search))).color, spec.textColorDisabled);
+    await tester.tap(find.byIcon(Icons.search), warnIfMissed: false);
+    expect(taps, 0);
   });
 }

@@ -1,6 +1,7 @@
 {
   "navigationDrawer": {
     "fontFamily": { "value": "{font.family.body}",           "type": "fontFamily" },
+    "width":      { "value": "320px",                        "type": "dimension" },
     "item": {
       "height":        { "value": "{size.component.xl}",     "type": "dimension" }
     },

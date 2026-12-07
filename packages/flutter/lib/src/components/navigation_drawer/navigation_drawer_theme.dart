@@ -4,8 +4,9 @@ import '../../tokens/giro_specs.dart';
 
 /// O tema do NavigationDrawer do Material, a partir do GiroNavigationDrawerSpec: os destinos na
 /// altura do token, o indicador da marca atrás do escolhido e o ícone e o rótulo nas cores dos
-/// tokens (normal, escolhido e desabilitado). A caixa (fundo, borda, largura e véu) é a do
-/// Drawer do Giro: o fundo vem do [GiroDrawerSpec], e o resto, do tema do Drawer.
+/// tokens (normal, escolhido e desabilitado). A caixa (fundo, borda e véu) é a do Drawer do
+/// Giro: o fundo vem do [GiroDrawerSpec], e o resto, do tema do Drawer, que tem a largura do
+/// menu ([GiroNavigationDrawerSpec.width]).
 NavigationDrawerThemeData giroNavigationDrawerTheme(GiroNavigationDrawerSpec s, GiroDrawerSpec drawer, TextStyle font) {
   Color pick(Set<WidgetState> states, {required Color normal, required Color selected, required Color disabled}) =>
       states.contains(WidgetState.disabled)

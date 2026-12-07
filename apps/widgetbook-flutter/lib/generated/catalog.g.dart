@@ -32,10 +32,9 @@ Scaffold(
   appBar: AppBar(
     title: const Text('Pedidos'),
     actions: [
-      GiroButton.text(
+      GiroButton.bar(
         text: 'Buscar',
         icon: const Icon(FluentIcons.search_24_regular),
-        iconOnly: true,
         onPressed: buscar,
       ),
     ],

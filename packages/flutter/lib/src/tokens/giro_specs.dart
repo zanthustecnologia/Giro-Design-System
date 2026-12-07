@@ -1355,6 +1355,9 @@ class GiroNavigationDrawerSpec {
   /// `--navigation-drawer-label-color-disabled`
   Color get labelColorDisabled => colors.textDisabled;
 
+  /// `--navigation-drawer-width`
+  static const double width = 320.0;
+
   /// `--navigation-drawer-item-height`
   static const double itemHeight = GiroTokens.sizeComponentXl;
 

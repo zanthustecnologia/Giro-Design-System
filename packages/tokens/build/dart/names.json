@@ -571,6 +571,7 @@
   "navigationBar.label.colorDisabled": "GiroNavigationBarSpec.of(context).labelColorDisabled",
   "navigationBar.label.fontSize": "GiroNavigationBarSpec.labelFontSize",
   "navigationBar.label.fontWeight": "GiroNavigationBarSpec.labelFontWeight",
+  "navigationDrawer.width": "GiroNavigationDrawerSpec.width",
   "navigationDrawer.item.height": "GiroNavigationDrawerSpec.itemHeight",
   "navigationDrawer.indicator.background": "GiroNavigationDrawerSpec.of(context).indicatorBackground",
   "navigationDrawer.indicator.radius": "GiroNavigationDrawerSpec.indicatorRadius",

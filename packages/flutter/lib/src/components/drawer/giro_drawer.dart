@@ -61,7 +61,7 @@ class GiroDrawer extends StatelessWidget {
     final screen = MediaQuery.sizeOf(context).width;
 
     return Drawer(
-      width: screen <= compactBreakpoint ? screen : width,
+      width: screen <= compactBreakpoint ? screen : width ?? GiroDrawerSpec.width,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

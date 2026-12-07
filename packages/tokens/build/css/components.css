@@ -394,6 +394,7 @@
   --navigation-bar-label-font-size: var(--font-size-label-sm);
   --navigation-bar-label-font-weight: var(--font-weight-label);
   --navigation-drawer-font-family: var(--font-family-body);
+  --navigation-drawer-width: 320px;
   --navigation-drawer-item-height: var(--size-component-xl);
   --navigation-drawer-indicator-background: var(--color-surface-brand-subtle);
   --navigation-drawer-indicator-radius: var(--radius-full);

@@ -13,10 +13,9 @@ Scaffold(
   appBar: AppBar(
     title: const Text('Pedidos'),
     actions: [
-      GiroButton.text(
+      GiroButton.bar(
         text: 'Buscar',
         icon: const Icon(FluentIcons.search_24_regular),
-        iconOnly: true,
         onPressed: buscar,
       ),
     ],
@@ -36,11 +35,11 @@ O voltar aparece sozinho quando há para onde voltar, e o menu quando o `Scaffol
 | Linha de baixo | `border`, largura `borderWidth` (no lugar da sombra) |
 | Título | `titleColor`, `titleFontSize`, `titleFontWeight`, à esquerda |
 | Recuo do título | `paddingInline` |
-| Ícones | `iconColor` |
+| Ícones | `iconColor`, no voltar, no menu e nas ações (`GiroButton.bar`) |
 
 ## Notas
 
-**Ações.** As ações são `GiroButton` só com ícone (`iconOnly: true`), com o `text` como nome acessível. Use no máximo três; o resto vai num `GiroMenu`.
+**Ações.** As ações são `GiroButton.bar`: só o ícone, no tamanho e na cor do voltar e do menu (`iconColor`), com o `text` como nome acessível. Use no máximo três; o resto vai num `GiroMenu`.
 
 **Rolagem.** A barra não muda de cor nem ganha sombra quando o conteúdo rola por baixo: a linha de baixo já separa os dois.
 

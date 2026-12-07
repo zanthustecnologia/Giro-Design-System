@@ -13,7 +13,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "flutterOnly": true,
     "widgetbook": "componentes/appbar/playground",
     "readme": "lib/src/components/app_bar/README.md",
-    "example": "Scaffold(\n  appBar: AppBar(\n    title: const Text('Pedidos'),\n    actions: [\n      GiroButton.text(\n        text: 'Buscar',\n        icon: const Icon(FluentIcons.search_24_regular),\n        iconOnly: true,\n        onPressed: buscar,\n      ),\n    ],\n  ),\n  body: listaDePedidos,\n)"
+    "example": "Scaffold(\n  appBar: AppBar(\n    title: const Text('Pedidos'),\n    actions: [\n      GiroButton.bar(\n        text: 'Buscar',\n        icon: const Icon(FluentIcons.search_24_regular),\n        onPressed: buscar,\n      ),\n    ],\n  ),\n  body: listaDePedidos,\n)"
   },
   "Avatar": {
     "status": "giro",
