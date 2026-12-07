@@ -1,0 +1,127 @@
+# CI do Giro: confere cada push, em qualquer branch. Não publica nada.
+#
+# Roda no GitHub Actions, no espelho do GitLab, para não pesar no servidor do GitLab. O resultado
+# de cada job volta para o commit no GitLab (scripts/gitlab-status.mjs) e aparece no MR como
+# "github / node", "github / flutter" e "github / storybook".
+#
+# Cada job roda um único comando, que também roda na sua máquina (os passos estão em scripts/ci.mjs):
+#   node       pnpm ci:node        React, tokens, utilities, MCP e Hub
+#   flutter    pnpm ci:flutter     flutter_giro e Widgetbook
+#   storybook  pnpm ci:storybook   o build do Storybook
+#
+# Como ler o resultado e o que fazer quando fica vermelho: docs/ci.md.
+
+name: CI
+
+on:
+  push:
+  # O botão "Run workflow" do GitHub, em qualquer branch.
+  workflow_dispatch:
+
+# Um push novo na mesma branch cancela a rodada que ainda estava rodando.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Versões fixas: a CI não muda sozinha quando sai uma versão nova. Para atualizar, mude aqui.
+# O pnpm vem do "packageManager" do package.json.
+env:
+  NODE_VERSION: '24.15.0'
+  FLUTTER_VERSION: '3.44.0'
+  # Para onde vai o resultado de cada job (scripts/gitlab-status.mjs).
+  GITLAB_API: https://gitlab.zanthus.com.br/api/v4
+  GITLAB_PROJECT: '577'
+  GITLAB_STATUS_TOKEN: ${{ secrets.GITLAB_STATUS_TOKEN }}
+
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Avisar o GitLab que começou
+        run: node scripts/gitlab-status.mjs running
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # O que o turbo já conferiu no push anterior não roda de novo.
+      - uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-node-${{ github.sha }}
+          restore-keys: turbo-node-
+      - run: pnpm ci:node
+      # O Hub compilado, para baixar e abrir sem rodar nada.
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: hub
+          path: apps/hub/dist/
+          retention-days: 7
+      - name: Avisar o GitLab do resultado
+        if: always()
+        run: node scripts/gitlab-status.mjs ${{ job.status }}
+
+  flutter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Avisar o GitLab que começou
+        run: node scripts/gitlab-status.mjs running
+      # Só o Node, para rodar o scripts/ci.mjs: os passos do Flutter não usam as dependências do Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: node scripts/ci.mjs flutter
+      # O Widgetbook compilado, para baixar e abrir sem rodar nada.
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: widgetbook
+          path: apps/widgetbook-flutter/build/web/
+          retention-days: 7
+      - name: Avisar o GitLab do resultado
+        if: always()
+        run: node scripts/gitlab-status.mjs ${{ job.status }}
+
+  storybook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Avisar o GitLab que começou
+        run: node scripts/gitlab-status.mjs running
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-storybook-${{ github.sha }}
+          restore-keys: turbo-storybook-
+      - run: pnpm ci:storybook
+      # O Storybook compilado, para baixar e abrir sem rodar nada.
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: storybook
+          path: apps/storybook-react/storybook-static/
+          retention-days: 7
+      - name: Avisar o GitLab do resultado
+        if: always()
+        run: node scripts/gitlab-status.mjs ${{ job.status }}

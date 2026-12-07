@@ -1,4 +1,4 @@
-// Os passos de cada job da CI (.gitlab-ci.yml). O mesmo comando roda na sua máquina:
+// Os passos de cada job da CI (.github/workflows/ci.yml). O mesmo comando roda na sua máquina:
 //
 //   pnpm ci:node        React, tokens, utilities, MCP e Hub
 //   pnpm ci:flutter     flutter_giro e Widgetbook (precisa do Flutter instalado)

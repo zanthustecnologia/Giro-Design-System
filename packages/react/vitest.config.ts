@@ -11,8 +11,8 @@ export default defineConfig({
     // Na CI, o resultado também vai para reports/junit.xml: o GitLab mostra os testes no MR.
     reporters: process.env.CI ? ['default', 'junit'] : ['default'],
     outputFile: { junit: 'reports/junit.xml' },
-    // Na CI, a máquina é dividida com os outros jobs: menos processos de teste ao mesmo tempo e
-    // mais tempo por teste. Sem isso, os testes esgotam o tempo esperando a máquina, não por erro.
+    // Na CI, a máquina é menor que a de quem desenvolve: menos processos de teste ao mesmo tempo e
+    // mais tempo por teste. Sem isso, um teste pode esgotar o tempo esperando a máquina, não por erro.
     ...(process.env.CI ? { maxWorkers: 2, minWorkers: 1, testTimeout: 20_000 } : {}),
     coverage: {
       provider: 'v8',
