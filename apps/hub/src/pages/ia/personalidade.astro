@@ -118,7 +118,7 @@ const MOTION = [
   },
   {
     name: 'Giro',
-    text: `${label('thinking')}: ${PERSONA_POSES.thinking.spin}° por segundo; ${label('working')}: ${PERSONA_POSES.working.spin}°. O anel gira ao contrário, na metade da velocidade. Ao parar, ela termina a meia volta e assenta.`,
+    text: `Só o anel gira; o corpo e o rosto ficam. ${label('thinking')}: ${PERSONA_POSES.thinking.ringSpin}° por segundo, em 2 partes; ${label('working')}: ${PERSONA_POSES.working.ringSpin}°, em 4.`,
   },
   {
     name: 'Eco',
@@ -270,7 +270,7 @@ const ringOf = (pose: PersonaPose) =>
     : `fechado, espessura ${n(pose.ringWidth)}`;
 const extrasOf = (pose: PersonaPose) =>
   [
-    pose.spin ? `gira ${pose.spin}°/s` : '',
+    pose.ringSpin ? `anel gira ${pose.ringSpin}°/s` : '',
     pose.halo ? `segundo anel ${percent(pose.halo)}` : '',
     pose.glow ? `brilho ${percent(pose.glow)}` : '',
   ].filter(Boolean);

@@ -92,6 +92,8 @@ export interface PersonaLive {
   jelly: number;
   /** Rascunho: o aceno da fala: o corpo sobe e desce dentro do anel, no quadro de 48. */
   bob: number;
+  /** Rascunho: quanto o anel já girou sozinho, em graus. */
+  ringTurn: number;
   /** Rascunho: a cabeça inclinada, em graus (ouvindo). Gira o corpo e os olhos juntos. */
   headTilt: number;
   /** Rascunho: o eco ao contrário (ouvindo): ondas que vêm de fora e entram no anel. O progresso de cada uma, de 0 a 1. */
@@ -123,6 +125,7 @@ export const STILL: PersonaLive = {
   ringStretch: 1,
   jelly: 0,
   bob: 0,
+  ringTurn: 0,
   headTilt: 0,
   waves: [],
   talkWaves: [],
@@ -138,7 +141,11 @@ export const STILL: PersonaLive = {
  * posição em que a animação também assenta (PERSONA_PARTS).
  */
 export const personaStill = (state: PersonaState): PersonaLive =>
-  state === 'thinking' ? { ...STILL, spin: 180 } : state === 'speaking'
+  state === 'thinking'
+    ? { ...STILL, lookX: 0.55, lookY: -0.7 }
+    : state === 'working'
+      ? { ...STILL, blink: 0.3, lookY: 0.3 }
+      : state === 'speaking'
       ? { ...STILL, bob: -1.4, blink: 0.35, stretch: 1.06, talkWaves: [0.4] }
       : state === 'listening'
         ? { ...STILL, headTilt: 8, lookX: 0.2, lookY: 0.35, waves: [0.35, 0.7] }
@@ -166,6 +173,8 @@ export interface PersonaPose {
   glow: number;
   /** O segundo anel, fino, por fora (0 = apagado). */
   halo: number;
+  /** Rascunho: só o anel gira, em graus por segundo (Pensando, Trabalhando); o corpo e o rosto ficam. */
+  ringSpin: number;
   /** Rascunho: os olhos (0 = sem olhos; some quando a forma vira par ou gira). */
   eyes: number;
 }
@@ -221,6 +230,7 @@ const REST: PersonaPose = {
   gaze: 1,
   glow: 0,
   halo: 0,
+  ringSpin: 0,
   eyes: 1,
 };
 
@@ -234,9 +244,10 @@ export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   speaking: { ...REST, halo: 0 },
   // Rascunho: ouvindo é quieto: cabeça inclinada, olhos no texto e o eco ao contrário entrando no anel.
   listening: { ...REST, shapeW: 19, shapeH: 19, halo: 0 },
-  thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, shapeW: 6, shapeH: 6, orbit: 7, spin: 300, gaze: 0, eyes: 0 },
+  // Rascunho: pensando e trabalhando mantêm o rosto. Só o anel se divide e gira; os olhos dizem o resto.
+  thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, ringSpin: 170, gaze: 0.5 },
   found: { ...REST, shapeW: 19, shapeH: 17, corner: 0.6, gaze: 0, glow: 0.35 },
-  working: { ...REST, ringSweep: 0.55, ringSegments: 4, shapeW: 11, shapeH: 11, corner: 0.34, spin: 420, gaze: 0, eyes: 0 },
+  working: { ...REST, ringSweep: 0.55, ringSegments: 4, ringSpin: 320, shapeW: 16, shapeH: 16, corner: 0.75, gaze: 0.3 },
   ready: { ...REST, shapeW: 27, shapeH: 27, gaze: 0, glow: 0.5 },
   error: { ...REST, shapeW: 14, shapeH: 14, gaze: 0 },
 };
@@ -267,7 +278,7 @@ const echo = (echoes: number[]) =>
   echoes
     .map((progress) => {
       const eased = 1 - (1 - progress) ** 3;
-      return `<circle r="${round(RING + eased * PERSONA_GEOMETRY.echoReach)}" fill="none" stroke="currentColor" stroke-width="1" opacity="${round((1 - progress) * 0.7)}"/>`;
+      return `<circle r="${round(RING + eased * PERSONA_GEOMETRY.echoReach)}" fill="none" stroke="currentColor" stroke-width="1.6" opacity="${round((1 - progress) * 0.9)}"/>`;
     })
     .join('');
 
@@ -289,9 +300,9 @@ const softBody = (w: number, h: number, corner: number, jelly: number, time: num
     const theta = (2 * Math.PI * i) / count;
     const c = Math.cos(theta);
     const s = Math.sin(theta);
-    // Sempre um tremor mínimo de vida; o resto vem dos estímulos.
+    // Ondula só depois de um estímulo; em repouso, o contorno é limpo.
     const wobble =
-      1 + jelly * (0.07 * Math.sin(3 * theta + time * 7.3) + 0.045 * Math.sin(2 * theta - time * 5.1)) + 0.012 * Math.sin(4 * theta + time * 2.3);
+      1 + jelly * (0.07 * Math.sin(3 * theta + time * 7.3) + 0.045 * Math.sin(2 * theta - time * 5.1));
     points.push([
       (w / 2) * Math.sign(c) * Math.abs(c) ** (2 / n) * wobble,
       (h / 2) * Math.sign(s) * Math.abs(s) ** (2 / n) * wobble,
@@ -427,7 +438,7 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const ringTransform = soft
     ? ` transform="translate(${round(live.ringX)} ${round(live.ringY)}) scale(${round(1 / Math.sqrt(live.ringStretch))} ${round(Math.sqrt(live.ringStretch))})"`
     : '';
-  const outer = `<g${ringTransform}>${ring(RING, pose.ringWidth, pose.ringSweep, pose.ringSegments, -90 - live.spin / 2)}</g>`;
+  const outer = `<g${ringTransform}>${ring(RING, pose.ringWidth, pose.ringSweep, pose.ringSegments, -90 - live.spin / 2 - live.ringTurn)}</g>`;
   const halo = clamp(pose.halo);
   const haloRing = halo > 0.01 ? ring(PERSONA_GEOMETRY.halo, 1, 1, 1, 0, ` opacity="${round(halo * 0.45)}"`) : '';
   return `<g${glowMask}>${glow(uid, pose.glow, body)}</g>${haloRing}${outer}${echo(live.echoes)}${shape}${waves}`;

@@ -39,17 +39,17 @@ const SIZES: (keyof PersonaPose)[] = ['shapeW', 'shapeH'];
  * Rascunho: o comportamento. No canto (pequena), ela age pouco, para não tirar a atenção de
  * quem trabalha; em destaque (laboratório, recepção), age mais.
  */
-const BEHAVIOR = {
-  quiet: { actEvery: [20, 45] as const, dozeAfter: 90 },
-  full: { actEvery: [5, 10] as const, dozeAfter: 25 },
-};
-/** Os atos que ela escolhe sozinha, com o peso de cada um. */
+/** Os atos que ela escolhe sozinha, com o peso de cada um. No canto, só olhar em volta. */
 const IDLE_ACTS: [PersonaAct, number][] = [
   ['look', 0.4],
   ['wiggle', 0.2],
   ['stretch', 0.2],
   ['hop', 0.2],
 ];
+const BEHAVIOR = {
+  quiet: { actEvery: [20, 45] as const, dozeAfter: 90, acts: [['look', 1]] as [PersonaAct, number][] },
+  full: { actEvery: [5, 10] as const, dozeAfter: 25, acts: IDLE_ACTS },
+};
 /** Rascunho: as molas do corpo. Mais soltas que a da pose: é o que dá o balanço. */
 const BODY = {
   stretch: { stiffness: 240, damping: 8 },
@@ -262,6 +262,7 @@ export default function Persona({
         if (current === 'error') shake = 1;
         // Abriu o console ou o ponteiro chegou: uma piscada de quem nota.
         if (current === 'attention' && previous === 'rest') blinkT = 0;
+        if (current === 'thinking' || current === 'working') saccadeAt = 0;
         if (current === 'listening') {
           listen.side = Math.random() < 0.5 ? -1 : 1;
           listen.waveAt = t;
@@ -294,10 +295,12 @@ export default function Persona({
         live.spin += (rest - live.spin) * (1 - Math.exp(-dt * 5));
       }
       if (live.spin > 3600) live.spin -= 3600;
+      // Só o anel gira (Pensando, Trabalhando).
+      live.ringTurn = (live.ringTurn + Math.max(0, pose.ringSpin) * dt) % 360;
 
       // Vontade própria: em estado calmo, de vez em quando faz algo; parada por muito tempo, cochila.
       if (calm && !dozing && !act && t > actAt) {
-        start(pick(IDLE_ACTS));
+        start(pick(behavior.acts));
         actAt = t + random(...behavior.actEvery);
       }
       if (calm && !dozing && t - activeAt > behavior.dozeAfter) start('doze');
@@ -308,10 +311,22 @@ export default function Persona({
       if (t - pointerAt > PERSONA_MOTION.wanderAfterMs / 1000 || !calm) {
         // Sem ponteiro, o olhar passeia em sacadas: pula para um ponto, fica, pula de novo.
         if (t > saccadeAt) {
-          const center = Math.random() < 0.4;
-          eyes.tx = center ? 0 : random(-0.8, 0.8);
-          eyes.ty = center ? 0 : random(-0.5, 0.5);
-          saccadeAt = t + random(0.7, 2.4);
+          if (current === 'thinking') {
+            // Pensando: olha para cima e de lado, trocando de ponto, como quem procura na memória.
+            eyes.tx = random(-0.85, 0.85);
+            eyes.ty = random(-0.9, -0.5);
+            saccadeAt = t + random(0.5, 1.1);
+          } else if (current === 'working') {
+            // Trabalhando: varre de um lado para o outro, um pouco abaixo, como quem lê e monta.
+            eyes.tx = eyes.tx > 0 ? random(-0.45, -0.2) : random(0.2, 0.45);
+            eyes.ty = 0.3;
+            saccadeAt = t + random(0.22, 0.4);
+          } else {
+            const center = Math.random() < 0.4;
+            eyes.tx = center ? 0 : random(-0.8, 0.8);
+            eyes.ty = center ? 0 : random(-0.5, 0.5);
+            saccadeAt = t + random(0.7, 2.4);
+          }
         }
         wantX = eyes.tx;
         wantY = eyes.ty;
@@ -408,6 +423,8 @@ export default function Persona({
           blinkAt = t + (Math.random() < blink.double ? 0.12 : blinkMin + Math.random() * (blinkMax - blinkMin));
         }
       } else live.blink = 0;
+      // Trabalhando: os olhos ficam um pouco apertados, concentrados.
+      if (current === 'working') live.blink = Math.max(live.blink, 0.3);
 
       // O corpo: achatar e esticar, o pulo, a ondulação e o anel atrasado.
       stretch.speed += (BODY.stretch.stiffness * (stretchGoal - stretch.value) - BODY.stretch.damping * stretch.speed) * dt;
@@ -417,7 +434,7 @@ export default function Persona({
         lift.y = Math.min(0, lift.y + lift.v * dt);
         if (lift.y >= 0 && lift.v > 0 && act?.name !== 'hop') lift.v = 0;
       }
-      jelly = Math.max(0.12, jelly * Math.exp(-dt * 2.4));
+      jelly *= Math.exp(-dt * 2.4);
       const ringGoal = { x: live.gazeX * pose.gaze * 0.35, y: live.gazeY * pose.gaze * 0.35, stretch: 1 + (stretch.value - 1) * 0.45 };
       ring.vx += (BODY.ring.stiffness * (ringGoal.x - ring.x) - BODY.ring.damping * ring.vx) * dt;
       ring.vy += (BODY.ring.stiffness * (ringGoal.y - ring.y) - BODY.ring.damping * ring.vy) * dt;
