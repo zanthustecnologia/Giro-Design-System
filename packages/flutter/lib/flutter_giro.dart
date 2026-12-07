@@ -8,6 +8,7 @@
 export 'package:flutter/material.dart'
     hide
         AlertDialog,
+        Autocomplete,
         BottomAppBar,
         Card,
         CircleAvatar,
@@ -42,6 +43,7 @@ export 'src/theme/giro_theme.dart';
 export 'src/theme/giro_brand_contrast.dart' show GiroBrandContrastIssue, giroBrandContrastIssues;
 
 // Componentes do Giro.
+export 'src/components/autocomplete/giro_autocomplete.dart';
 export 'src/components/avatar/giro_avatar.dart';
 export 'src/components/bottom_sheet/giro_bottom_sheet.dart';
 export 'src/components/buttons/giro_button.dart';

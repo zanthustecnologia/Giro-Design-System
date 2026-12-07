@@ -1,0 +1,6 @@
+{
+  "autocomplete": {
+    "listMaxHeight": { "value": "200px",             "type": "dimension" },
+    "offset":        { "value": "{space.gap.2xs}",   "type": "dimension" }
+  }
+}

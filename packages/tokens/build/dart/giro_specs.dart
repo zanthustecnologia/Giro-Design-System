@@ -42,6 +42,22 @@ class GiroAppBarSpec {
   static const FontWeight titleFontWeight = GiroTokens.fontWeightTitleStrong;
 }
 
+/// Tokens do componente (`--autocomplete-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroAutocompleteSpec {
+  const GiroAutocompleteSpec(this.colors);
+
+  factory GiroAutocompleteSpec.of(BuildContext context) => GiroAutocompleteSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--autocomplete-list-max-height`
+  static const double listMaxHeight = 200.0;
+
+  /// `--autocomplete-offset`
+  static const double offset = GiroTokens.spaceGap2xs;
+}
+
 /// Tokens do componente (`--avatar-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
 class GiroAvatarSpec {

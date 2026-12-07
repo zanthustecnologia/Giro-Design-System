@@ -20,6 +20,8 @@ class GiroTextField extends StatefulWidget {
     this.suffixIcon,
     this.validator,
     this.onSaved,
+    this.focusNode,
+    this.onSubmitted,
   });
 
   final String? label;
@@ -41,6 +43,12 @@ class GiroTextField extends StatefulWidget {
   /// Dentro de um [Form], `save()` chama com o texto.
   final FormFieldSetter<String>? onSaved;
 
+  /// O foco do campo, para o app pedir ou acompanhar o foco. Sem ele, o campo cria o seu.
+  final FocusNode? focusNode;
+
+  /// Chamado com o texto quando a pessoa confirma no teclado (Enter, ou a ação do teclado virtual).
+  final ValueChanged<String>? onSubmitted;
+
   @override
   State<GiroTextField> createState() => _GiroTextFieldState();
 }
@@ -60,7 +68,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
   void initState() {
     super.initState();
     _controller = widget.controller ?? TextEditingController();
-    _focusNode = FocusNode();
+    _focusNode = widget.focusNode ?? FocusNode();
 
     _hasText = _controller.text.isNotEmpty;
     _initialText = _text = _controller.text;
@@ -82,13 +90,20 @@ class _GiroTextFieldState extends State<GiroTextField> {
       _controller.addListener(_handleTextChange);
       _hasText = _controller.text.isNotEmpty;
     }
+    if (widget.focusNode != oldWidget.focusNode) {
+      _focusNode.removeListener(_handleFocusChange);
+      if (oldWidget.focusNode == null) _focusNode.dispose();
+      _focusNode = widget.focusNode ?? FocusNode();
+      _focusNode.addListener(_handleFocusChange);
+      _hasFocus = _focusNode.hasFocus;
+    }
   }
 
   @override
   void dispose() {
     _focusNode.removeListener(_handleFocusChange);
     _controller.removeListener(_handleTextChange);
-    _focusNode.dispose();
+    if (widget.focusNode == null) _focusNode.dispose();
     if (widget.controller == null) {
       _controller.dispose();
     }
@@ -161,6 +176,7 @@ class _GiroTextFieldState extends State<GiroTextField> {
           controller: _controller,
           focusNode: _focusNode,
           onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
           keyboardType: widget.keyboardType,
           obscureText: widget.obscureText,
           enabled: widget.enabled,

@@ -210,6 +210,8 @@
   "appBar.title.color": "GiroAppBarSpec.of(context).titleColor",
   "appBar.title.fontSize": "GiroAppBarSpec.titleFontSize",
   "appBar.title.fontWeight": "GiroAppBarSpec.titleFontWeight",
+  "autocomplete.listMaxHeight": "GiroAutocompleteSpec.listMaxHeight",
+  "autocomplete.offset": "GiroAutocompleteSpec.offset",
   "avatar.radius": "GiroAvatarSpec.radius",
   "avatar.background": "GiroAvatarSpec.of(context).background",
   "avatar.color": "GiroAvatarSpec.of(context).color",

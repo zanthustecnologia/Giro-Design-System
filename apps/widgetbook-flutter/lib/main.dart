@@ -5,6 +5,7 @@ import 'docs/home_page.dart';
 import 'docs/usage_story.dart';
 
 import 'stories/app_bar/app_bar_story.dart';
+import 'stories/autocomplete/autocomplete_story.dart';
 import 'stories/avatars/avatars_story.dart';
 import 'stories/badges/badges_story.dart';
 import 'stories/bottom_sheet/bottom_sheet_story.dart';
@@ -54,6 +55,7 @@ List<WidgetbookNode> giroDirectories() => [
         name: 'Componentes',
         children: [
           appBarStory(),
+          autocompleteStory(),
           avatarsStory(),
           badgesStory(),
           bottomSheetStory(),

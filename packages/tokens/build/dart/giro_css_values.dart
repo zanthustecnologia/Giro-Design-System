@@ -220,6 +220,8 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--app-bar-title-color': GiroAppBarSpec(colors).titleColor,
       '--app-bar-title-font-size': GiroAppBarSpec.titleFontSize,
       '--app-bar-title-font-weight': GiroAppBarSpec.titleFontWeight,
+      '--autocomplete-list-max-height': GiroAutocompleteSpec.listMaxHeight,
+      '--autocomplete-offset': GiroAutocompleteSpec.offset,
       '--avatar-radius': GiroAvatarSpec.radius,
       '--avatar-background': GiroAvatarSpec(colors).background,
       '--avatar-color': GiroAvatarSpec(colors).color,

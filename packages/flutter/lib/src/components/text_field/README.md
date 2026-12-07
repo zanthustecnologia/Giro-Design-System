@@ -35,6 +35,8 @@ GiroTextField(
 | `suffixIcon` | `Widget?` | `null` | Ícone à direita (substituído pelo X quando há texto) |
 | `validator` | `FormFieldValidator<String>?` | `null` | Num `Form`, valida o texto; o retorno é o erro abaixo do campo |
 | `onSaved` | `FormFieldSetter<String>?` | `null` | Num `Form`, recebe o texto no `save()` |
+| `focusNode` | `FocusNode?` | `null` | O foco do campo, para o app pedir ou acompanhar; sem ele, o campo cria o seu |
+| `onSubmitted` | `ValueChanged<String>?` | `null` | Chamado com o texto quando a pessoa confirma no teclado (Enter) |
 
 ## Em um formulário
 

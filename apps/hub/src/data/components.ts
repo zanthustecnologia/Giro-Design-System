@@ -33,6 +33,7 @@ export interface CatalogEntry {
 
 const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'AppBar', summary: 'Barra do topo com o título, o voltar e as ações da página.' },
+  { name: 'Autocomplete', summary: 'Campo de texto que sugere opções enquanto se digita.' },
   { name: 'Avatar', summary: 'Representa uma pessoa ou entidade com foto, ícone ou iniciais.', storybook: 'Avatar' },
   { name: 'Badge', summary: 'Indicador sobre outro elemento para notificações, contagens ou estados.', storybook: 'Badge' },
   { name: 'BottomSheet', summary: 'Folha que sobe da parte de baixo com uma lista, filtros ou um formulário curto.' },

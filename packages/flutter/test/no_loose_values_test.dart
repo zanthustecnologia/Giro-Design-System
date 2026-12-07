@@ -43,6 +43,9 @@ const _exceptions = {
     '50': 'opções de itens por página no React (pageSizeOptions): valor da prop, não token',
     '100': 'opções de itens por página no React (pageSizeOptions): valor da prop, não token',
   },
+  'lib/src/components/autocomplete/giro_autocomplete.dart': {
+    '0.5': 'rola a lista até a sugestão marcada no meio (alignment do ensureVisible), como o Autocomplete do Material: posição, não medida',
+  },
   'lib/src/components/toast/giro_toast.dart': {
     '5': 'tempo padrão do Toast no React (duration = 5000): valor da prop, não token',
   },

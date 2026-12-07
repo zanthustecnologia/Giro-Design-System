@@ -15,6 +15,17 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/app_bar/README.md",
     "example": "Scaffold(\n  appBar: AppBar(\n    title: const Text('Pedidos'),\n    actions: [\n      GiroButton.bar(\n        text: 'Buscar',\n        icon: const Icon(FluentIcons.search_24_regular),\n        onPressed: buscar,\n      ),\n    ],\n  ),\n  body: listaDePedidos,\n)"
   },
+  "Autocomplete": {
+    "status": "giro",
+    "widget": "GiroAutocomplete",
+    "replaces": [
+      "Autocomplete"
+    ],
+    "flutterOnly": true,
+    "widgetbook": "componentes/autocomplete/playground",
+    "readme": "lib/src/components/autocomplete/README.md",
+    "example": "GiroAutocomplete<String>(\n  label: 'Cidade',\n  hintText: 'Digite para buscar',\n  optionsBuilder: (value) {\n    final busca = value.text.trim().toLowerCase();\n    if (busca.isEmpty) return const [];\n    return cidades.where((cidade) => cidade.toLowerCase().contains(busca));\n  },\n  onSelected: (cidade) => setState(() => escolhida = cidade),\n)"
+  },
   "Avatar": {
     "status": "giro",
     "widget": "GiroAvatar",
@@ -353,6 +364,4 @@ export const FLUTTER_HIDDEN: string[] = [
 ];
 
 /** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
-export const FLUTTER_ONLY: string[] = [
-  "Autocomplete"
-];
+export const FLUTTER_ONLY: string[] = [];

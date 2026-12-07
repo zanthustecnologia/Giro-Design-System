@@ -42,6 +42,21 @@ Scaffold(
   body: listaDePedidos,
 )''',
   ),
+  'Autocomplete': GiroDoc(
+    widget: 'GiroAutocomplete',
+    summary: 'Campo de texto que sugere opções enquanto se digita.',
+    example: r'''
+GiroAutocomplete<String>(
+  label: 'Cidade',
+  hintText: 'Digite para buscar',
+  optionsBuilder: (value) {
+    final busca = value.text.trim().toLowerCase();
+    if (busca.isEmpty) return const [];
+    return cidades.where((cidade) => cidade.toLowerCase().contains(busca));
+  },
+  onSelected: (cidade) => setState(() => escolhida = cidade),
+)''',
+  ),
   'Avatar': GiroDoc(
     widget: 'GiroAvatar',
     summary: 'Representa uma pessoa ou entidade com foto, ícone ou iniciais.',

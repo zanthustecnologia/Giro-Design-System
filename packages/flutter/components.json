@@ -7,6 +7,14 @@
       "widgetbook": "componentes/appbar/playground",
       "readme": "lib/src/components/app_bar/README.md"
     },
+    "Autocomplete": {
+      "status": "giro",
+      "widget": "GiroAutocomplete",
+      "replaces": ["Autocomplete"],
+      "flutterOnly": true,
+      "widgetbook": "componentes/autocomplete/playground",
+      "readme": "lib/src/components/autocomplete/README.md"
+    },
     "Avatar": {
       "status": "giro",
       "widget": "GiroAvatar",
@@ -264,7 +272,5 @@
     "BottomAppBar",
     "Stepper"
   ],
-  "flutterOnly": [
-    "Autocomplete"
-  ]
+  "flutterOnly": []
 }

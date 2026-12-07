@@ -12,6 +12,8 @@
   --app-bar-title-color: var(--color-text-primary);
   --app-bar-title-font-size: var(--font-size-title-md);
   --app-bar-title-font-weight: var(--font-weight-title-strong);
+  --autocomplete-list-max-height: 200px;
+  --autocomplete-offset: var(--space-gap-2xs);
   --avatar-radius: var(--radius-round);
   --avatar-background: var(--color-surface-sunken);
   --avatar-color: var(--color-text-primary);

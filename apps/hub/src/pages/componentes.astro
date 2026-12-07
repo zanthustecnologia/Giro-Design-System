@@ -109,12 +109,19 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
       <h2 class="start-heading" id="so-flutter">Só no Flutter</h2>
       <p class="catsection__text">
         Alguns componentes do Giro só existem no Flutter, porque são do celular, como o BottomSheet. Eles estão no
-        catálogo acima, marcados com <em>Só no Flutter</em>. Estes widgets também são só do Flutter, e o Giro ainda vai
-        integrá-los, com tema e documentação próprios; até lá, ficam fora do catálogo:
+        catálogo acima, marcados com <em>Só no Flutter</em>.
+        {FLUTTER_ONLY.length > 0 && (
+          <>
+            Estes widgets também são só do Flutter, e o Giro ainda vai integrá-los, com tema e documentação próprios;
+            até lá, ficam fora do catálogo:
+          </>
+        )}
       </p>
-      <ul class="cflutter">
-        {FLUTTER_ONLY.map((widget) => <li><code>{widget}</code></li>)}
-      </ul>
+      {FLUTTER_ONLY.length > 0 && (
+        <ul class="cflutter">
+          {FLUTTER_ONLY.map((widget) => <li><code>{widget}</code></li>)}
+        </ul>
+      )}
     </section>
   </main>
 </Layout>
