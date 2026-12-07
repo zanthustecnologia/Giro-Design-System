@@ -40,6 +40,8 @@ const INTRO_KEY = 'giro-ai-intro';
 const GREET_KEY = 'giro-ai-greet';
 /** Rascunho: as dicas que ela já deu nesta sessão (não repete). */
 const TIPS_KEY = 'giro-ai-tips';
+/** Rascunho: as páginas que ela já comentou nesta sessão (não repete). */
+const ARRIVED_KEY = 'giro-ai-arrived';
 /** Rascunho: quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
 const IDLE_PLAN = [25, 60, 85];
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
@@ -49,6 +51,8 @@ export interface AiFabProps {
   versions: { react: string; tokens: string; flutter: string };
   /** A página aberta, quando ela tem versão em markdown. */
   page?: { title: string; markdown: string };
+  /** Rascunho: o que ela comenta ao chegar nesta página (lib/persona-arrival.ts). */
+  arrival?: string;
 }
 
 const MODES: { value: AiMode; label: string; hint: string }[] = [
@@ -104,7 +108,7 @@ const load = (path: string) => {
  * aplicam, e leva esse foco no texto copiado (no modo Texto, com as páginas inteiras).
  * O botão do canto se expande no console; não é modal: Esc ou um clique fora fecham.
  */
-export default function AiFab({ versions, page }: AiFabProps) {
+export default function AiFab({ versions, page, arrival }: AiFabProps) {
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
   const [hover, setHover] = useState(false);
   /*
@@ -162,13 +166,22 @@ export default function AiFab({ versions, page }: AiFabProps) {
       return VOICE.idle.tips[index];
     };
     let greet = 0;
-    if (!sessionStorage.getItem(GREET_KEY)) {
+    const greeting = !sessionStorage.getItem(GREET_KEY);
+    if (greeting) {
       sessionStorage.setItem(GREET_KEY, '1');
       greet = window.setTimeout(() => say(VOICE.fab.hello), 1200);
     }
+    // Ao chegar: um comentário sobre a página, uma vez por página na sessão, depois de uns
+    // segundos (e depois do cumprimento). Se a pessoa estiver rolando ou digitando, espera; se
+    // demorar demais, desiste. Conta como a primeira das falas da página.
+    const path = window.location.pathname.replace(/\/$/, '') || '/';
+    const visited = JSON.parse(sessionStorage.getItem(ARRIVED_KEY) ?? '[]') as string[];
+    const arrive = arrival && !visited.includes(path) ? { at: Date.now() + (greeting ? 5500 : 2500) * fast, text: arrival } : undefined;
+    let busyAt = 0;
     // Mexer conta como presença; teclar, rolar e clicar também cortam a fala.
     const active = (event: Event) => {
       quiet.at = Date.now();
+      if (event.type !== 'pointermove') busyAt = Date.now();
       if (quiet.dozing) {
         quiet.dozing = false;
         signal.current.act = 'wake';
@@ -183,6 +196,16 @@ export default function AiFab({ versions, page }: AiFabProps) {
       const { phase: current, hover: over, line: talking } = now.current;
       const typing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
       if (current !== 'closed' || over || talking || document.hidden || typing || quiet.dozing) return;
+      if (arrive && !quiet.said && Date.now() >= arrive.at) {
+        if (Date.now() > arrive.at + 10000) quiet.said = 1;
+        else if (Date.now() - busyAt > 1200) {
+          quiet.said = 1;
+          visited.push(path);
+          sessionStorage.setItem(ARRIVED_KEY, JSON.stringify(visited));
+          say(arrive.text);
+        }
+        return;
+      }
       if (quiet.said >= plan.length || Date.now() - quiet.at < plan[quiet.said]) return;
       const last = quiet.said === plan.length - 1;
       const text = last ? VOICE.idle.rest : quiet.said === 0 && page ? VOICE.idle.page(page.title) : nextTip();
@@ -203,7 +226,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
       window.clearInterval(tick);
       events.forEach((type) => window.removeEventListener(type, active));
     };
-  }, [page]);
+  }, [page, arrival]);
 
   const [mode, setMode] = useState<AiMode>('link');
   const [task, setTask] = useState('');

@@ -20,6 +20,7 @@ import HeaderNav from '../components/HeaderNav';
 import HeaderTools from '../components/HeaderTools';
 import { FEEDBACK_URL } from '../components/nav';
 import { AI_PAGES, VERSIONS, pageMarkdown } from '../lib/ai';
+import { personaArrival } from '../lib/persona-arrival';
 
 interface Props {
   title?: string;
@@ -49,6 +50,8 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 // Giro para IA: as versões que a IA recebe e a página aberta, se tiver markdown.
 const aiCurrent = AI_PAGES.find((page) => page.path === (Astro.url.pathname.replace(/\/$/, '') || '/'));
 const aiPage = aiCurrent && { title: aiCurrent.title, markdown: pageMarkdown(aiCurrent.path) };
+// Rascunho: o que a personalidade comenta ao chegar nesta página.
+const arrival = personaArrival(Astro.url.pathname);
 
 // Logo no HTML: o texto usa currentColor para acompanhar o tema.
 const logo = logoSvg
@@ -170,7 +173,7 @@ const logo = logoSvg
     -->
     <div class="hubdock">
       {!isPlayground && <BrandFab client:only="react" />}
-      <AiFab client:only="react" versions={VERSIONS} page={aiPage} />
+      <AiFab client:only="react" versions={VERSIONS} page={aiPage} arrival={arrival} />
     </div>
 
     <script>

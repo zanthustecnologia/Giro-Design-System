@@ -15,6 +15,7 @@ import {
   reviewed,
   type ReviewCounts,
 } from '../../../../packages/mcp/src/data/voice';
+import { AI_HUB_TITLE as AI_HUB_GROUP } from '../data/ai-hub';
 
 export { listNames };
 
@@ -114,8 +115,37 @@ export const VOICE = {
    */
   /** Rascunho: o balão do botão do canto. Passando o mouse, e na primeira vez da sessão. */
   fab: {
-    hover: 'Te ajudo com o Giro?',
-    hello: 'Olá! Te ajudo com o Giro?',
+    hover: 'Te ajudo com o Giro.',
+    hello: 'Olá! Te ajudo com o Giro.',
+  },
+  /**
+   * Rascunho: o comentário ao chegar numa página (lib/persona-arrival.ts escolhe). Sai do que o
+   * Hub sabe da página: páginas com frase própria e, nas outras, uma frase pelo grupo.
+   */
+  arrive: {
+    /** '' = ela fica quieta: o cumprimento basta, ou a página já tem uma personalidade falando. */
+    fixed: {
+      '/': '',
+      '/ia': '',
+      '/ia/usar-com-ia': '',
+      '/ia/personalidade': 'Esta página é sobre mim.',
+      '/comece-aqui': 'A sua IA também instala e monta o primeiro componente. Levo esta página para ela.',
+      '/principios': 'Estes princípios guiam cada decisão do Giro. Levo para a sua IA seguir também.',
+      '/componentes': 'Aqui está cada componente no React e no Flutter. Me diga o que vai criar e eu encontro os certos.',
+      '/temas': 'Aqui você monta o tema da sua marca. Os componentes do Giro seguem o tema.',
+      '/fundamentos/icones': 'Clique num ícone para copiar o nome. A IA usa os mesmos nomes.',
+      '/contribua': 'Se faltar algo no Giro, é aqui que se pede.',
+    } as Record<string, string>,
+    changelog: (version: string) => `A versão atual é a ${version}.`,
+    group: (group: string, title: string) =>
+      (({
+        Estilos: `Os tokens de ${title.toLowerCase()} estão aqui. A IA usa os nomes, nunca os valores soltos.`,
+        'Temas e tokens': 'Levo esta página para a sua IA entender como os tokens do Giro se organizam.',
+        Diretrizes: 'Esta diretriz vale para qualquer produto. Levo para a sua IA seguir.',
+        Padrões: 'Este padrão junta componentes do Giro. Levo para a sua IA montar igual.',
+        'Tokens de componente': `Estes são os tokens do ${title.replace(/^Tokens de /, '')}. A IA usa estes nomes, sem valores soltos.`,
+        [AI_HUB_GROUP]: 'Aqui eu conto como levo o Giro para a sua IA.',
+      }) as Record<string, string>)[group],
   },
   idle: {
     page: (title: string) => `Se precisar, levo ${title} para a sua IA.`,
