@@ -24,11 +24,11 @@ const sentence = (text: string) => (text.charAt(0).toLowerCase() + text.slice(1)
 
 export const VOICE = {
   /** A apresentação, na primeira vez da sessão. A última frase fica. */
-  intro: ['Olá!', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Me diga o que você vai criar.'],
+  intro: ['Olá!', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Escolha o que levar e como. Depois é só copiar.'],
   found: (names: string[]) => `Vou destacar ${listNames(names)}. Copie e cole na sua IA.`,
   whole: 'Não achei nada específico, então levo o Giro inteiro. Copie e cole na sua IA.',
   /** Numa diretriz, num padrão ou num estilo, o pedido final da apresentação vira este. */
-  here: (title: string) => `Você está em ${title}. Me diga o que vai criar e eu levo esta página junto.`,
+  here: (title: string) => `Você está em ${title}. Se levar uma tarefa, levo esta página junto.`,
   /** A tarefa pede algo que o Giro não tem: ela avisa antes de destacar o resto. */
   missing: (names: string[]) => `O Giro não tem ${listNames(names)}; aviso a IA.`,
   /** A tarefa cita a IA: ela troca o modo e diz por quê. */

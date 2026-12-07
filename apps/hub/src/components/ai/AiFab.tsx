@@ -1,5 +1,5 @@
 import { Button, ToggleButton } from '@giro-ds/react';
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import Persona, { type PersonaSignal } from './Persona';
 import Typed from './Typed';
@@ -56,8 +56,8 @@ export interface AiFabProps {
 }
 
 const MODES: { value: AiMode; label: string; hint: string }[] = [
-  { value: 'link', label: 'Link', hint: 'ChatGPT, Claude e Gemini' },
-  { value: 'text', label: 'Texto', hint: 'Copilot, Adapta e IAs sem web' },
+  { value: 'link', label: 'Link', hint: 'Copio um texto curto com os links do Giro, e a IA lê as páginas. Para ChatGPT, Claude e Gemini.' },
+  { value: 'text', label: 'Texto', hint: 'O Giro vai dentro do texto copiado. Para Copilot, Adapta e IAs que não abrem links.' },
 ];
 
 /** Estimativa: cerca de 4 caracteres por token. */
@@ -229,7 +229,13 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   }, [page, arrival]);
 
   const [mode, setMode] = useState<AiMode>('link');
-  const [task, setTask] = useState('');
+  /*
+   * Rascunho: o que levar. O Giro inteiro é o padrão; a tarefa é opcional, porque ela ainda
+   * não entende tudo o que a pessoa escreve. O texto fica guardado ao voltar para o Giro inteiro.
+   */
+  const [scope, setScope] = useState<'whole' | 'task'>('whole');
+  const [draft, setDraft] = useState('');
+  const task = scope === 'task' ? draft : '';
   const [state, setState] = useState<Work>('rest');
   const [mood, setMood] = useState<Mood>(null);
   const [thinking, setThinking] = useState(false);
@@ -256,6 +262,8 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   const fab = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
+  // Rascunho: o lugar dela no console. Ao abrir, ela sobe do canto até aqui; ao fechar, desce.
+  const core = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const found = useRef(new Set<string>());
   const titleId = useId();
@@ -296,7 +304,8 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
       event.preventDefault();
       const example = opener.dataset.aiTask;
       if (example !== undefined) {
-        setTask(example);
+        setDraft(example);
+        setScope('task');
         setIntro(INTRO.length - 1);
       }
       setPhase('open');
@@ -341,6 +350,34 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
     }, CLOSE_MS);
   }, []);
 
+  /*
+   * Rascunho: ela sobe do canto até o topo do console e desce de volta ao fechar, no tempo e
+   * na curva da animação do próprio console (lidos do CSS, para não haver dois números).
+   */
+  useLayoutEffect(() => {
+    const from = fab.current?.getBoundingClientRect();
+    const to = core.current?.getBoundingClientRect();
+    if (phase === 'closed' || !from || !to || !panel.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { animationDuration, animationTimingFunction } = getComputedStyle(panel.current);
+    const duration = animationDuration.endsWith('ms') ? parseFloat(animationDuration) : parseFloat(animationDuration) * 1000;
+    const corner = {
+      transform: `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px, ${
+        from.top + from.height / 2 - (to.top + to.height / 2)
+      }px) scale(${48 / 56})`,
+    };
+    const frames = phase === 'open' ? [corner, { transform: 'none' }] : [{ transform: 'none' }, corner];
+    const flight = core.current?.animate(frames, { duration, easing: animationTimingFunction, fill: 'both' });
+    return () => flight?.cancel();
+  }, [phase]);
+
+  // Escolheu levar só uma tarefa: o campo aparece e recebe o foco.
+  const chooseScope = (next: 'whole' | 'task') => {
+    setScope(next);
+    stir(0.4);
+    if (next === 'task') window.requestAnimationFrame(() => field.current?.focus());
+  };
+
   // Ao abrir: foco no campo, o índice do Giro para ler a tarefa; Esc e clique fora fecham.
   useEffect(() => {
     if (!open) return;
@@ -350,7 +387,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
     selection.current = { text: '', at: 0 };
     const selected = window.getSelection()?.toString().trim() || kept;
     setExcerpt(selected.length >= 3 ? selected.slice(0, EXCERPT_MAX) : '');
-    field.current?.focus();
+    (field.current ?? panel.current)?.focus();
     // A apresentação completa só na primeira vez da sessão.
     if (!sessionStorage.getItem(INTRO_KEY)) {
       sessionStorage.setItem(INTRO_KEY, '1');
@@ -634,15 +671,16 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
         className="aifab"
         aria-haspopup="dialog"
         aria-expanded={open}
-        // Rascunho: ela fica no lugar; clicar nela abre o balão (o console) e fecha de volta.
-        onClick={() => (open ? close() : setPhase('open'))}
+        // Rascunho: com o console aberto, ela está lá em cima; o botão some sem animar.
+        data-hidden={phase !== 'closed' || undefined}
+        onClick={() => setPhase('open')}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
       >
         {/* Rascunho: ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
-        <Persona state={persona} size={48} signal={signal} />
+        <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} />
         <span className="aifab__label">Usar com IA</span>
         <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
           {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
@@ -659,13 +697,16 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
           data-phase={phase}
           data-state={state}
           role="dialog"
+          tabIndex={-1}
           aria-modal="false"
           aria-labelledby={titleId}
         >
           {/* A moldura fica parada; o conteúdo rola por dentro. */}
           <div className="aiconsole__scroll">
-            {/* Rascunho: a fala dela abre o balão, como numa conversa; ela mesma fica no canto. */}
             <header className="aiconsole__head">
+              <div className="aiconsole__core" ref={core}>
+                <Persona state={persona} size={56} signal={signal} />
+              </div>
               <div className="aiconsole__speech">
                 {/* O nome é o título do console para o leitor de tela; na vista, quem fala é ela. */}
                 <h2 className="sr-only" id={titleId}>
@@ -685,105 +726,127 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
             </header>
 
             <div className="aiconsole__body">
-              <div className="aiconsole__composer">
-                {excerpt && (
-                  <figure className="aiconsole__excerpt" {...explains('excerpt')}>
-                    <figcaption>Trecho selecionado{page ? ` em ${page.title}` : ''}</figcaption>
-                    <blockquote>{excerpt}</blockquote>
-                    <Button
-                      variant="text"
-                      size="sm"
-                      iconOnly
-                      icon={<CloseIcon />}
-                      ariaLabel="Tirar o trecho selecionado"
-                      onClick={() => {
-                        setExcerpt('');
-                        field.current?.focus();
+              {excerpt && (
+                <figure className="aiconsole__excerpt" {...explains('excerpt')}>
+                  <figcaption>Trecho selecionado{page ? ` em ${page.title}` : ''}</figcaption>
+                  <blockquote>{excerpt}</blockquote>
+                  <Button
+                    variant="text"
+                    size="sm"
+                    iconOnly
+                    icon={<CloseIcon />}
+                    ariaLabel="Tirar o trecho selecionado"
+                    onClick={() => {
+                      setExcerpt('');
+                      field.current?.focus();
+                    }}
+                  />
+                </figure>
+              )}
+
+              {/* Rascunho: duas perguntas, nesta ordem. O que levar (o Giro inteiro é o padrão,
+                  a tarefa é opcional) e como levar (link ou texto). */}
+              <section className="aiconsole__step" aria-labelledby={`${titleId}-what`}>
+                <p className="aiconsole__label" id={`${titleId}-what`}>
+                  O que levar
+                </p>
+                <ToggleButton
+                  mode="combined"
+                  selectionType="single"
+                  requireSelection
+                  size="sm"
+                  value={scope}
+                  onValueChange={(value: string) => chooseScope(value as 'whole' | 'task')}
+                  items={[
+                    { value: 'whole', label: 'O Giro inteiro' },
+                    { value: 'task', label: 'Só uma tarefa' },
+                  ]}
+                />
+                <p className="aiconsole__hint">
+                  {scope === 'whole'
+                    ? 'Componentes, tokens e diretrizes. A IA conhece o Giro antes de você pedir.'
+                    : 'Escreva o que vai criar. Eu levo a tarefa e aponto as páginas do Giro que servem.'}
+                  {scope === 'task' && (
+                    <span className="aiconsole__size">
+                      <kbd>{mac ? '⌘' : 'Ctrl'}</kbd>
+                      <kbd>↵</kbd>
+                    </span>
+                  )}
+                </p>
+                {scope === 'task' && (
+                  <div className="aiconsole__composer">
+                    <textarea
+                      ref={field}
+                      className="aiconsole__input"
+                      aria-label="O que você vai criar"
+                      aria-describedby={`${titleId}-voice`}
+                      placeholder="Descreva o que você vai criar…"
+                      rows={3}
+                      value={draft}
+                      onChange={(event) => {
+                        // Rascunho: ela nota a pergunta, o apagar e o colar.
+                        const noticed = typedAct(task, event.target.value);
+                        if (noticed) signal.current.act = noticed;
+                        setDraft(event.target.value);
+                        setIntro(INTRO.length - 1);
+                        stir(PERSONA_MOTION.impulse.key);
+                        if (mood !== 'found') react('listening');
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+                          event.preventDefault();
+                          copyPrompt();
+                        }
                       }}
                     />
-                  </figure>
+                    {answers.length > 0 && (
+                      <ul className="aiconsole__answers" aria-label="Respostas do Giro" {...explains('answer')}>
+                        {direct.tokens.map((token) => (
+                          <li key={token.name}>
+                            <code>{token.name}</code>
+                            <span>{token.description}</span>
+                            {token.page && <a href={token.page.markdown.replace(/.md$/, '')}>{token.page.title}</a>}
+                          </li>
+                        ))}
+                        {direct.props.map((prop) => (
+                          <li key={`${prop.component}.${prop.name}`}>
+                            <code>{prop.name}</code>
+                            <span>
+                              {prop.component}: {prop.description}
+                            </span>
+                          </li>
+                        ))}
+                        {direct.facts.map((fact) => (
+                          <li key={fact.id}>
+                            <span>
+                              {fact.kind === 'flutter'
+                                ? VOICE.flutter(fact.component, fact.status, fact.widget)
+                                : `@giro-ds/react ${versions.react} · @giro-ds/tokens ${versions.tokens} · flutter_giro ${versions.flutter}`}
+                            </span>
+                            <a href={fact.href}>{fact.kind === 'flutter' ? 'Catálogo' : 'Changelog'}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {focus.length > 0 && (
+                      <ul className="aiconsole__focus" aria-label="Foco da tarefa">
+                        {focus.map((item) => (
+                          <li key={item.markdown}>
+                            <a href={item.markdown} target="_blank" rel="noopener noreferrer" {...explains(`focus:${item.title}`)}>
+                              {item.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 )}
-                <textarea
-                  ref={field}
-                  className="aiconsole__input"
-                  aria-label="O que você vai criar"
-                  aria-describedby={`${titleId}-voice`}
-                  placeholder="Descreva o que você vai criar…"
-                  rows={3}
-                  value={task}
-                  onChange={(event) => {
-                    // Rascunho: ela nota a pergunta, o apagar e o colar.
-                    const noticed = typedAct(task, event.target.value);
-                    if (noticed) signal.current.act = noticed;
-                    setTask(event.target.value);
-                    setIntro(INTRO.length - 1);
-                    stir(PERSONA_MOTION.impulse.key);
-                    if (mood !== 'found') react('listening');
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
-                      event.preventDefault();
-                      copyPrompt();
-                    }
-                  }}
-                />
-                {answers.length > 0 && (
-                  <ul className="aiconsole__answers" aria-label="Respostas do Giro" {...explains('answer')}>
-                    {direct.tokens.map((token) => (
-                      <li key={token.name}>
-                        <code>{token.name}</code>
-                        <span>{token.description}</span>
-                        {token.page && <a href={token.page.markdown.replace(/.md$/, '')}>{token.page.title}</a>}
-                      </li>
-                    ))}
-                    {direct.props.map((prop) => (
-                      <li key={`${prop.component}.${prop.name}`}>
-                        <code>{prop.name}</code>
-                        <span>
-                          {prop.component}: {prop.description}
-                        </span>
-                      </li>
-                    ))}
-                    {direct.facts.map((fact) => (
-                      <li key={fact.id}>
-                        <span>
-                          {fact.kind === 'flutter'
-                            ? VOICE.flutter(fact.component, fact.status, fact.widget)
-                            : `@giro-ds/react ${versions.react} · @giro-ds/tokens ${versions.tokens} · flutter_giro ${versions.flutter}`}
-                        </span>
-                        <a href={fact.href}>{fact.kind === 'flutter' ? 'Catálogo' : 'Changelog'}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {focus.length > 0 && (
-                  <ul className="aiconsole__focus" aria-label="Foco da tarefa">
-                    {focus.map((item) => (
-                      <li key={item.markdown}>
-                        <a href={item.markdown} target="_blank" rel="noopener noreferrer" {...explains(`focus:${item.title}`)}>
-                          {item.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div className="aiconsole__bar">
-                  <span className="aiconsole__explain" {...explains('copy')}>
-                    <Button size="sm" loading={state === 'working'} onClick={copyPrompt}>
-                      {state === 'ready' ? 'Copiado' : 'Copiar'}
-                    </Button>
-                  </span>
-                </div>
-              </div>
+              </section>
 
-              {/* Rascunho: o resto fica a um clique, sem disputar a atenção antes de a pessoa
-                  começar. O modo atual aparece no título, para nunca ficar escondido. */}
-              <details className="aiconsole__more">
-                <summary>
-                  Mais opções <span>· {current.label}</span>
-                </summary>
-                <div className="aiconsole__more-body">
-              <div className="aiconsole__modes">
+              <section className="aiconsole__step" aria-labelledby={`${titleId}-how`}>
+                <p className="aiconsole__label" id={`${titleId}-how`}>
+                  Como levar
+                </p>
                 <span className="aiconsole__explain" {...explains('mode')}>
                   <ToggleButton
                     mode="combined"
@@ -798,56 +861,62 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                     items={MODES.map((entry) => ({ value: entry.value, label: entry.label }))}
                   />
                 </span>
-              </div>
+                <p className="aiconsole__hint">
+                  {current.hint} <span className="aiconsole__size">{size}</span>
+                </p>
+              </section>
 
-              <p className="aiconsole__meta">
-                <span>{current.hint}</span>
-                <span className="aiconsole__size">
-                  {size}
-                  <kbd>{mac ? '⌘' : 'Ctrl'}</kbd>
-                  <kbd>↵</kbd>
+              <div className="aiconsole__bar">
+                <span className="aiconsole__explain" {...explains('copy')}>
+                  <Button loading={state === 'working'} onClick={copyPrompt}>
+                    {state === 'ready'
+                      ? 'Copiado'
+                      : `Copiar ${scope === 'task' ? 'a tarefa' : 'o Giro'} ${mode === 'link' ? 'com links' : 'em texto'}`}
+                  </Button>
                 </span>
-              </p>
-
-              <div className="aiconsole__extras">
-                <p className="aiconsole__label">Leve também</p>
-                <div className="aiconsole__chips">
-                  {page && (
-                    <button type="button" className="aiconsole__chip" onClick={copyPage} {...explains('page')}>
-                      Esta página <span>{page.title}</span>
-                    </button>
-                  )}
-                  <a className="aiconsole__chip" href={pinHref(pin)} {...explains('pin')}>
-                    <PinIcon /> Fixar {pin?.where ?? 'na sua IA'}
-                  </a>
-                  <a className="aiconsole__chip aiconsole__chip--file" href={AI_FILES.everything} download {...explains('everything')}>
-                    <ArrowIcon down /> giro-completo.md
-                  </a>
-                  <a
-                    className="aiconsole__chip aiconsole__chip--file"
-                    href={AI_FILES.instructions}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    {...explains('instructions')}
-                  >
-                    <ArrowIcon /> instrucoes.md
-                  </a>
-                  <a
-                    className="aiconsole__chip aiconsole__chip--file"
-                    href={AI_FILES.tokens}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    {...explains('tokens')}
-                  >
-                    <ArrowIcon /> tokens.md
-                  </a>
-                </div>
               </div>
 
-              {/* As versões que a IA recebe. */}
-              <p className="aiconsole__foot">
-                @giro-ds/react {versions.react} · @giro-ds/tokens {versions.tokens} · flutter_giro {versions.flutter}
-              </p>
+              {/* Rascunho: o resto fica a um clique. */}
+              <details className="aiconsole__more">
+                <summary>Mais opções</summary>
+                <div className="aiconsole__more-body">
+                  <div className="aiconsole__extras">
+                    <p className="aiconsole__label">Leve também</p>
+                    <div className="aiconsole__chips">
+                      {page && (
+                        <button type="button" className="aiconsole__chip" onClick={copyPage} {...explains('page')}>
+                          Esta página <span>{page.title}</span>
+                        </button>
+                      )}
+                      <a className="aiconsole__chip" href={pinHref(pin)} {...explains('pin')}>
+                        <PinIcon /> Fixar {pin?.where ?? 'na sua IA'}
+                      </a>
+                      <a className="aiconsole__chip aiconsole__chip--file" href={AI_FILES.everything} download {...explains('everything')}>
+                        <ArrowIcon down /> giro-completo.md
+                      </a>
+                      <a
+                        className="aiconsole__chip aiconsole__chip--file"
+                        href={AI_FILES.instructions}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        {...explains('instructions')}
+                      >
+                        <ArrowIcon /> instrucoes.md
+                      </a>
+                      <a
+                        className="aiconsole__chip aiconsole__chip--file"
+                        href={AI_FILES.tokens}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        {...explains('tokens')}
+                      >
+                        <ArrowIcon /> tokens.md
+                      </a>
+                    </div>
+                  </div>
+                  <p className="aiconsole__foot">
+                    @giro-ds/react {versions.react} · @giro-ds/tokens {versions.tokens} · flutter_giro {versions.flutter}
+                  </p>
                 </div>
               </details>
             </div>

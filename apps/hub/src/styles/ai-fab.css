@@ -163,7 +163,11 @@ svg.persona[data-state='ready'] {
   }
 }
 
-/* Rascunho: com o console aberto, ela fica no lugar; o console é o balão dela, crescido. */
+/* Rascunho: com o console aberto, ela está lá em cima; o botão some sem animar, quem anima é o voo dela. */
+.aifab[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* ---------- O console ---------- */
 
@@ -172,16 +176,13 @@ svg.persona[data-state='ready'] {
  * de sobreposição. Sem brilho nem borda animada: quem tem vida é a personalidade.
  */
 .aiconsole {
-  /*
-   * Rascunho: o balão dela, crescido. Acima dela, alinhado à direita do dock; a ponta embaixo
-   * aponta para ela, e ele nasce da ponta.
-   */
+  /* Ancorado no canto do dock, por cima de onde ela estava. */
   position: absolute;
   right: 0;
-  bottom: calc(100% + 12px);
+  bottom: 0;
   display: flex;
   width: min(400px, calc(100vw - 32px));
-  max-height: calc(100dvh - 120px);
+  max-height: calc(100dvh - 32px);
   border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
@@ -189,29 +190,13 @@ svg.persona[data-state='ready'] {
   -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--shadow-overlay);
   color: var(--color-text-primary);
-  transform-origin: calc(100% - 28px) calc(100% + 12px);
-  /* A ponta fica para fora; quem corta o conteúdo é a área que rola. */
-  overflow: visible;
-  animation: aiconsole-in var(--motion-duration-page) var(--motion-easing-enter) both;
+  overflow: hidden;
+  /* Só antes de começar: depois, sem recorte, a sombra aparece inteira. */
+  animation: aiconsole-in var(--motion-duration-page) var(--motion-easing-enter) backwards;
 }
 
 .aiconsole[data-phase='closing'] {
   animation: aiconsole-out var(--motion-duration-collapse) var(--motion-easing-exit) both;
-}
-
-/* A ponta do balão, como a do balão pequeno: aponta para o centro dela. */
-.aiconsole::after {
-  content: '';
-  position: absolute;
-  right: 22px;
-  bottom: -6px;
-  width: 11px;
-  height: 11px;
-  background: inherit;
-  border-right: inherit;
-  border-bottom: inherit;
-  border-bottom-right-radius: 3px;
-  transform: rotate(45deg);
 }
 
 .aiconsole__scroll {
@@ -223,14 +208,22 @@ svg.persona[data-state='ready'] {
   overscroll-behavior: contain;
 }
 
-/* Cabeçalho: o que ela diz, e o fechar. Ela mesma fica no canto, abaixo da ponta. */
+/* Cabeçalho: ela e o que ela diz. Três linhas de fala de altura: o console não pula. */
 .aiconsole__head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
-  /* Duas linhas de fala de altura: o balão não pula quando ela muda de frase. */
-  min-height: calc(var(--font-line-height-body-md) * 2 + 24px);
-  padding: 16px 8px 8px 18px;
+  min-height: calc(var(--font-line-height-body-md) * 3 + 32px);
+  padding: 16px 12px 16px 16px;
+}
+
+/* O lugar dela: ao abrir, ela voa do canto até aqui (AiFab.tsx). */
+.aiconsole__core {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
 }
 
 .aiconsole__speech {
@@ -299,6 +292,32 @@ svg.persona[data-state='ready'] {
 .aiconsole__body > :nth-child(3) { animation-delay: 80ms; }
 
 /* O campo: o mesmo desenho dos campos do Giro, com a barra de ações por dentro. */
+
+/* Rascunho: cada pergunta (o que levar, como levar) com a dica embaixo. */
+.aiconsole__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.aiconsole__step > .aiconsole__composer {
+  align-self: stretch;
+  margin-top: 4px;
+}
+
+.aiconsole__hint {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.aiconsole__hint .aiconsole__size {
+  margin-left: 4px;
+  white-space: nowrap;
+}
 
 .aiconsole__composer {
   display: flex;
@@ -571,6 +590,7 @@ svg.persona[data-state='ready'] {
 
 .aiconsole__more summary {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 6px;
   padding: 10px 16px;
@@ -617,10 +637,6 @@ svg.persona[data-state='ready'] {
   padding: 4px 16px 16px;
 }
 
-.aiconsole__more-body .aiconsole__meta {
-  margin: -8px 2px 0;
-}
-
 .aiconsole__more-body .aiconsole__extras {
   padding-top: 0;
   border-top: 0;
@@ -641,18 +657,25 @@ svg.persona[data-state='ready'] {
   color: var(--color-text-secondary);
 }
 
-/* Nasce da ponta, como o balão pequeno, e volta para ela. */
+/*
+ * Rascunho: o console se abre do círculo dela, no canto, enquanto ela sobe até o topo; ao
+ * fechar, ele se recolhe ao círculo e ela desce junto.
+ */
 @keyframes aiconsole-in {
   from {
-    opacity: 0;
-    transform: scale(0.2);
+    clip-path: inset(calc(100% - 56px) 0 0 calc(100% - 56px) round 28px);
+  }
+  to {
+    clip-path: inset(0 round var(--radius-lg));
   }
 }
 
 @keyframes aiconsole-out {
+  from {
+    clip-path: inset(0 round var(--radius-lg));
+  }
   to {
-    opacity: 0;
-    transform: scale(0.2);
+    clip-path: inset(calc(100% - 56px) 0 0 calc(100% - 56px) round 28px);
   }
 }
 
@@ -670,7 +693,7 @@ svg.persona[data-state='ready'] {
   }
 }
 
-/* ---------- Celular: ela no canto; o balão ocupa a largura, acima dela ---------- */
+/* ---------- Celular: o console ocupa a largura, a partir do canto dela ---------- */
 
 @media (max-width: 640px) {
   .hubdock,
@@ -679,14 +702,14 @@ svg.persona[data-state='ready'] {
     bottom: var(--hub-gutter-mobile);
   }
 
-  /* No celular, o balão ocupa a largura, acima dela. */
+  /* No celular, o console ocupa a largura, a partir do canto dela. */
   .aiconsole {
     position: fixed;
     right: var(--hub-gutter-mobile);
-    bottom: calc(var(--hub-gutter-mobile) + 68px);
+    bottom: var(--hub-gutter-mobile);
     left: var(--hub-gutter-mobile);
     width: auto;
-    max-height: calc(100dvh - 100px);
+    max-height: calc(100dvh - 2 * var(--hub-gutter-mobile));
   }
 
   .aifab__label {
