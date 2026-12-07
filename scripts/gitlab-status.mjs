@@ -4,15 +4,19 @@
 //       No começo da rodada: cada job aparece no commit como "rodando".
 //   node scripts/gitlab-status.mjs finish node flutter storybook
 //       No fim: o resultado de cada job, lido de RESULTS (o "needs" do GitHub, em JSON).
+//       TENTATIVA="1 de 3" diz qual máquina é esta, quando o aviso passa por mais de uma.
 //
 // O commit no GitLab ganha uma linha "github / <job>" com ✓ ou ✗ e o link da rodada. É uma
 // chamada pequena à API do GitLab; nada roda no servidor dele. Sem o secret GITLAB_STATUS_TOKEN
 // (num fork, por exemplo), não chama nada.
 //
-// A conexão do GitHub até o GitLab às vezes fica fora por alguns minutos. Por isso o "start"
-// tenta por meio minuto e desiste sem falhar, e o "finish" insiste por uns 10 minutos. Se nem
-// assim conseguir, o "finish" falha: o job fica ✗ no GitHub, e "Re-run failed jobs" tenta de
-// novo, noutra máquina, sem repetir a CI.
+// A rede da Zanthus recusa parte das máquinas do GitHub: numa, todas as tentativas falham; noutra,
+// a primeira passa. Por isso o "start" tenta por meio minuto e desiste sem falhar, e o "finish"
+// tenta por uns 2 minutos e, se não conseguir, grava gravado=false nas saídas do job: o ci.yml
+// passa o aviso para outra máquina. Só a última falha (o job fica ✗, e "Re-run failed jobs"
+// tenta mais uma vez, sem repetir a CI).
+
+import { appendFileSync } from 'node:fs';
 
 const { GITLAB_STATUS_TOKEN: token, GITLAB_API, GITLAB_PROJECT, GITHUB_SHA, GITHUB_REF_NAME } = process.env;
 const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
@@ -22,7 +26,12 @@ const STATES = { success: 'success', failure: 'failed', cancelled: 'canceled', s
 
 /** Segundos de espera antes de cada tentativa. */
 const SHORT = [0, 5, 15];
-const LONG = [0, 15, 30, 60, 120, 180, 240];
+const PER_MACHINE = [0, 10, 30, 60];
+
+/** Qual máquina é esta e quantas tentam (TENTATIVA="1 de 3"). Sem a variável: a única. */
+const [attempt, attempts] = (process.env.TENTATIVA?.match(/(\d+) de (\d+)/)?.slice(1) ?? [1, 1]).map(Number);
+/** Grava "gravado" nas saídas do job, que o ci.yml lê para decidir se outra máquina tenta. */
+const output = (value) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `gravado=${value}\n`);
 
 const [mode, ...jobs] = process.argv.slice(2);
 if (!['start', 'finish'].includes(mode) || !jobs.length) {
@@ -40,7 +49,7 @@ const statuses = jobs.map((job) => ({
   state: mode === 'start' ? 'running' : (STATES[results[job]?.result] ?? 'failed'),
 }));
 // Rodada cancelada (um push novo chegou): uma tentativa só, para não segurar a rodada nova.
-const waits = mode === 'start' ? SHORT : statuses.some(({ state }) => state === 'canceled') ? [0] : LONG;
+const waits = mode === 'start' ? SHORT : statuses.some(({ state }) => state === 'canceled') ? [0] : PER_MACHINE;
 
 /** O GitLab recusou o pedido (token vencido, sem permissão): tentar de novo não muda nada. */
 class Refused extends Error {}
@@ -101,15 +110,22 @@ try {
   const missing = (await deliver()).map(({ job }) => job).join(', ');
   if (!missing) {
     console.log(`GitLab: ${statuses.map(({ job, state }) => `github / ${job} = ${state}`).join(', ')}.`);
+    if (mode === 'finish') output('true');
   } else if (mode === 'start') {
     // O resultado final é do "finish"; o "rodando" pode faltar sem prejuízo.
     console.log(`Sem conexão com o GitLab: o "rodando" de ${missing} não foi gravado.`);
+  } else if (attempt < attempts) {
+    // Sem anotação de erro: a próxima máquina ainda pode conseguir, e a rodada fica verde.
+    console.log(`Esta máquina (${attempt} de ${attempts}) não alcançou o GitLab: a próxima tenta.`);
+    output('false');
   } else {
     console.log(`::error::O GitLab não respondeu: falta o resultado de ${missing}. "Re-run failed jobs" tenta de novo, sem repetir a CI.`);
     process.exitCode = 1;
   }
 } catch (error) {
   if (!(error instanceof Refused)) throw error;
+  // Token recusado: outra máquina teria a mesma resposta, então nenhuma tenta depois desta.
   console.log(`::error::${error.message}`);
+  if (mode === 'finish') output('recusado');
   process.exitCode = 1;
 }

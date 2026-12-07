@@ -10,10 +10,11 @@
 #   flutter    pnpm ci:flutter     flutter_giro e Widgetbook
 #   storybook  pnpm ci:storybook   o build do Storybook
 #
-# Dois jobs pequenos falam com o GitLab (scripts/gitlab-status.mjs), fora dos que conferem: se o
+# Jobs pequenos falam com o GitLab (scripts/gitlab-status.mjs), fora dos que conferem: se o
 # GitLab não responder, a CI não espera por ele.
 #   gitlab-inicio   marca os três como "rodando", ao lado deles
-#   gitlab          grava o resultado dos três, depois deles
+#   gitlab          grava o resultado dos três, depois deles; se a máquina não alcançar o
+#                   GitLab, gitlab-2 e gitlab-3 tentam noutras máquinas
 #
 # Como ler o resultado e o que fazer quando fica vermelho: docs/ci.md.
 
@@ -122,8 +123,8 @@ jobs:
           retention-days: 7
 
   # Marca os três jobs como "rodando" no GitLab, ao mesmo tempo que eles. Se o GitLab não
-  # responder em meio minuto, desiste sem falhar: o resultado final é do job "gitlab".
-  # O token do GitLab só existe nestes dois jobs, que não rodam código de dependências.
+  # responder em meio minuto, desiste sem falhar: o resultado final é dos jobs "gitlab".
+  # O token do GitLab só existe nos jobs do GitLab, que não rodam código de dependências.
   # O Node que vem na máquina do GitHub basta para o script, que não usa pacotes.
   gitlab-inicio:
     name: 'GitLab: rodando'
@@ -137,20 +138,68 @@ jobs:
       - uses: actions/checkout@v7
       - run: node scripts/gitlab-status.mjs start node flutter storybook
 
-  # Grava no GitLab o resultado dos três jobs, quando terminam. Insiste por uns 10 minutos se o
-  # GitLab não responder; se nem assim conseguir, fica ✗, e "Re-run failed jobs" repete só ele.
+  # Grava no GitLab o resultado dos três jobs, quando terminam. A rede da Zanthus recusa parte das
+  # máquinas do GitHub; por isso cada máquina tenta por uns 2 minutos e, se não conseguir, passa o
+  # aviso para a próxima (gitlab-2, depois gitlab-3). Só a terceira fica ✗ se não conseguir; aí,
+  # "Re-run failed jobs" repete só ela, sem repetir a CI. Token recusado não passa adiante.
   gitlab:
     name: 'GitLab: resultado'
     needs: [gitlab-inicio, node, flutter, storybook]
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
     env:
       GITLAB_API: https://gitlab.zanthus.com.br/api/v4
       GITLAB_PROJECT: '577'
       GITLAB_STATUS_TOKEN: ${{ secrets.GITLAB_STATUS_TOKEN }}
+    outputs:
+      gravado: ${{ steps.aviso.outputs.gravado }}
     steps:
       - uses: actions/checkout@v7
-      - run: node scripts/gitlab-status.mjs finish node flutter storybook
+      - id: aviso
+        run: node scripts/gitlab-status.mjs finish node flutter storybook
         env:
           RESULTS: ${{ toJSON(needs) }}
+          TENTATIVA: '1 de 3'
+
+  # Só roda se a máquina anterior não alcançou o GitLab.
+  gitlab-2:
+    name: 'GitLab: resultado, 2ª máquina'
+    needs: [gitlab, node, flutter, storybook]
+    if: ${{ !cancelled() && needs.gitlab.outputs.gravado == 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GITLAB_API: https://gitlab.zanthus.com.br/api/v4
+      GITLAB_PROJECT: '577'
+      GITLAB_STATUS_TOKEN: ${{ secrets.GITLAB_STATUS_TOKEN }}
+    outputs:
+      gravado: ${{ steps.aviso.outputs.gravado }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: aviso
+        run: node scripts/gitlab-status.mjs finish node flutter storybook
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          TENTATIVA: '2 de 3'
+
+  # Só roda se a máquina anterior não alcançou o GitLab.
+  gitlab-3:
+    name: 'GitLab: resultado, 3ª máquina'
+    needs: [gitlab-2, node, flutter, storybook]
+    if: ${{ !cancelled() && needs.gitlab-2.outputs.gravado == 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GITLAB_API: https://gitlab.zanthus.com.br/api/v4
+      GITLAB_PROJECT: '577'
+      GITLAB_STATUS_TOKEN: ${{ secrets.GITLAB_STATUS_TOKEN }}
+    outputs:
+      gravado: ${{ steps.aviso.outputs.gravado }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: aviso
+        run: node scripts/gitlab-status.mjs finish node flutter storybook
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          TENTATIVA: '3 de 3'
