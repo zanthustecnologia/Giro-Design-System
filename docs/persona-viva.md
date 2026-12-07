@@ -1,8 +1,8 @@
 # Personalidade viva: rascunho
 
-> **Branch de rascunho.** `sketch/persona-viva` é só local: não vai para o GitLab e não entra em merge. Ela serve para experimentar e para registrar o que fazer oficialmente depois que os MRs !296, !297, !299 e !300 entrarem. A branch só é apagada depois que o trabalho oficial ficar igual ao esboço.
+> **Branch de rascunho.** `sketch/persona-viva` é só local: não vai para o GitLab e não entra em merge. Ela serve para experimentar e para registrar o que fazer oficialmente depois que os MRs !296, !297, !299 e !300 entrarem. **A branch fica guardada**: não é apagada, nem depois do trabalho oficial. Há também uma cópia em patches fora do repositório, em `Documents/persona-viva-esboco` (um arquivo por commit, conferida: reaplicada sobre o commit de origem, fica igual à branch).
 
-> **A referência é o código do esboço.** Este documento explica o porquê de cada decisão e onde está cada parte, mas não repete todos os números. Antes de apagar a branch, guarde o esboço fora do repositório (por exemplo, `git format-patch 96bcb7e4^..sketch/persona-viva -o <pasta fora do repo>`, a partir do primeiro commit do esboço: se a pilha entrar por squash, `developer..` levaria junto os commits dela).
+> **A referência é o código do esboço.** Este documento explica o porquê de cada decisão e onde está cada parte, mas não repete todos os números.
 
 ## O objetivo
 
