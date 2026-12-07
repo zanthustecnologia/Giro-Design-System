@@ -76,8 +76,8 @@ export interface PersonaLive {
   ringStretch: number;
   /** Rascunho: o contorno ondula como gelatina (0 = parado). */
   jelly: number;
-  /** Rascunho: a boca, de 0 (fechada, some) a 1 (aberta). Só falando. */
-  mouth: number;
+  /** Rascunho: o aceno da fala: o corpo sobe e desce dentro do anel, no quadro de 48. */
+  bob: number;
   /** Rascunho: a expressão agora (vazio = a do estado). */
   face?: PersonaFace;
   /** Rascunho: as duas chaves do laboratório. */
@@ -100,7 +100,7 @@ export const STILL: PersonaLive = {
   ringY: 0,
   ringStretch: 1,
   jelly: 0,
-  mouth: 0,
+  bob: 0,
   eyes: true,
   soft: true,
 };
@@ -112,7 +112,7 @@ export const STILL: PersonaLive = {
  * posição em que a animação também assenta (PERSONA_PARTS).
  */
 export const personaStill = (state: PersonaState): PersonaLive =>
-  state === 'thinking' ? { ...STILL, spin: 180 } : state === 'speaking' ? { ...STILL, mouth: 0.6 } : STILL;
+  state === 'thinking' ? { ...STILL, spin: 180 } : state === 'speaking' ? { ...STILL, bob: -0.8, blink: 0.2 } : STILL;
 
 /** Uma pose: os números que desenham um estado. */
 export interface PersonaPose {
@@ -200,7 +200,7 @@ export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   rest: REST,
   attention: { ...REST, gaze: 1.8, halo: 0.45 },
   // Falando e ouvindo, a forma continua disco: muda o tamanho e pulsa.
-  // Rascunho: falando fica do tamanho do repouso; quem fala é a boca.
+  // Rascunho: falando fica do tamanho do repouso; fala com o corpo (aceno) e os olhos.
   speaking: { ...REST, halo: 0.3 },
   listening: { ...REST, shapeW: 22, shapeH: 22, halo: 0.6 },
   thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, shapeW: 6, shapeH: 6, orbit: 7, spin: 300, gaze: 0, eyes: 0 },
@@ -289,17 +289,7 @@ const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: Pers
   const open = 1 - clamp(live.blink) * 0.88;
   const stroke = round(Math.max(0.7, ew * 0.5));
   const line = (path: string) => `<path d="${path}" fill="none" stroke="black" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // A boca: um recorte pequeno abaixo dos olhos, que abre com as sílabas.
-  const m = clamp(live.mouth);
-  const mouth =
-    m > 0.03
-      ? (() => {
-          const mw = (2.2 + 1.6 * m) * k * show;
-          const mh = Math.max(0.5, 3.2 * k * show * m);
-          return `<rect x="${round(lx * 0.8 - mw / 2)}" y="${round(ly + 4 * k - mh / 2)}" width="${round(mw)}" height="${round(mh)}" rx="${round(Math.min(mw, mh) / 2)}" fill="black"/>`;
-        })()
-      : '';
-  return mouth + [-1, 1]
+  return [-1, 1]
     .map((side) => {
       const x = side * gap + lx;
       const y = ly;
@@ -332,7 +322,7 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const ox = Math.cos(angle) * pose.orbit;
   const oy = Math.sin(angle) * pose.orbit;
   const gx = live.gazeX * pose.gaze;
-  const gy = live.gazeY * pose.gaze;
+  const gy = live.gazeY * pose.gaze + live.bob;
   const soft = live.soft;
   // Achatar e esticar com a mesma área: estica na vertical, afina na horizontal.
   const stretch = soft ? Math.max(0.6, live.stretch) : 1;

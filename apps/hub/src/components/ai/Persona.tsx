@@ -64,7 +64,7 @@ const BODY = {
  * bate no máximo uma sílaba a cada 170 a 280 ms (umas 4 por segundo), com força variando
  * entre sílaba forte e fraca. O pulso e o esticar são pequenos, como uma boca abrindo.
  */
-const TALK = { gap: [0.17, 0.28] as const, strength: [0.45, 1] as const, decay: 7, pulse: 0.08, stretch: 0.04 };
+const TALK = { gap: [0.17, 0.28] as const, strength: [0.45, 1] as const, decay: 7, pulse: 0.05, stretch: 0.05, bob: 1.4, squeeze: 0.3 };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 const pick = (items: [PersonaAct, number][]) => {
@@ -127,6 +127,7 @@ export default function Persona({
     const lift = { y: 0, v: 0 };
     let jelly = 0;
     const talk = { next: 0, level: 0 };
+    const bob = { y: 0, v: 0 };
 
     const wake = () => {
       if (!dozing) return;
@@ -392,6 +393,10 @@ export default function Persona({
       ring.x += ring.vx * dt;
       ring.y += ring.vy * dt;
       ring.stretch += ring.vs * dt;
+      const bobGoal = current === 'speaking' ? -talk.level * TALK.bob : 0;
+      bob.v += (300 * (bobGoal - bob.y) - 16 * bob.v) * dt;
+      bob.y += bob.v * dt;
+      live.bob = bob.y;
       live.stretch = stretch.value;
       live.jelly = jelly;
       live.ringX = ring.x;
@@ -413,8 +418,8 @@ export default function Persona({
           }
           live.impulse = talk.level * TALK.pulse;
         }
-        // A boca abre com a sílaba e fecha sozinha; sem olhos, não há boca.
-        live.mouth = current === 'speaking' ? talk.level : Math.max(0, live.mouth - dt * 6);
+        // Os olhos se apertam um pouco nas sílabas fortes, como quem fala sorrindo.
+        if (current === 'speaking') live.blink = Math.max(live.blink, talk.level * TALK.squeeze);
         if (signal.current.act) {
           start(signal.current.act);
           signal.current.act = undefined;
