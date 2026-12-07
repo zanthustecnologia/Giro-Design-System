@@ -59,6 +59,7 @@ WidgetbookComponent dialogsStory() {
                   text: 'Abrir como diálogo',
                   onPressed: () => showGiroDialog<void>(
                     context: context,
+                    useRootNavigator: false,
                     title: title,
                     bodyContent: bodyContent,
                     textPrimaryAction: textPrimaryAction,
@@ -126,6 +127,7 @@ WidgetbookComponent dialogsStory() {
             text: 'Abrir diálogo',
             onPressed: () => showGiroDialog<void>(
               context: context,
+              useRootNavigator: false,
               title: 'Termos de uso',
               bodyContent: List.filled(
                 8,

@@ -37,6 +37,7 @@ class _OpenerState extends State<_Opener> {
           onPressed: () async {
             final time = await showTimePicker(
               context: context,
+              useRootNavigator: false,
               helpText: widget.helpText,
               initialTime: _time ?? const TimeOfDay(hour: 14, minute: 30),
               initialEntryMode: widget.mode,

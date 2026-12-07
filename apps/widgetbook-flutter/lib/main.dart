@@ -1,5 +1,6 @@
 import 'package:widgetbook/widgetbook.dart';
 import 'package:flutter_giro/flutter_giro.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'docs/home_page.dart';
 import 'docs/usage_story.dart';
@@ -133,6 +134,18 @@ class WidgetbookApp extends StatelessWidget {
           themeBuilder: (context, theme, child) => Theme(
             data: theme,
             child: Material(color: theme.scaffoldBackgroundColor, child: child),
+          ),
+        ),
+        // O aparelho como um app em pt-BR: textos do Material em português (Cancelar, OK, meses).
+        // Fica antes do Viewport para valer também no Navigator do aparelho, onde as stories abrem
+        // diálogos e seletores (useRootNavigator: false); o Navigator raiz é o do Widgetbook, que
+        // ocupa a janela inteira.
+        BuilderAddon(
+          name: 'Idioma',
+          builder: (context, child) => Localizations(
+            locale: const Locale('pt', 'BR'),
+            delegates: GlobalMaterialLocalizations.delegates,
+            child: child,
           ),
         ),
         ViewportAddon([

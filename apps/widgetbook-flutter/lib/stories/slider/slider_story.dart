@@ -58,7 +58,7 @@ class _RangeState extends State<_Range> {
         RangeSlider(
           values: _values,
           max: 500,
-          divisions: 50,
+          divisions: 10,
           labels: RangeLabels(money(_values.start), money(_values.end)),
           onChanged: (values) => setState(() => _values = values),
         ),

@@ -91,37 +91,41 @@ WidgetbookComponent datePickerStory() {
           final clamped = initialDate == null || initialDate.isBefore(firstDate) || initialDate.isAfter(lastDate)
               ? null
               : initialDate;
-          return _Opener(
-            key: ValueKey(range),
-            label: range ? 'Escolher período' : 'Escolher data',
-            open: (context) async {
-              if (range) {
-                final end = clamped?.add(const Duration(days: 7));
-                final period = await showDateRangePicker(
+          return Center(
+            child: _Opener(
+              key: ValueKey(range),
+              label: range ? 'Escolher período' : 'Escolher data',
+              open: (context) async {
+                if (range) {
+                  final end = clamped?.add(const Duration(days: 7));
+                  final period = await showDateRangePicker(
+                    context: context,
+                    useRootNavigator: false,
+                    helpText: helpText,
+                    initialDateRange:
+                        clamped == null || end!.isAfter(lastDate) ? null : DateTimeRange(start: clamped, end: end),
+                    firstDate: firstDate,
+                    lastDate: lastDate,
+                    initialEntryMode: entryMode,
+                    switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
+                    switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
+                  );
+                  return period == null ? null : '${_date(period.start)} a ${_date(period.end)}';
+                }
+                final date = await showDatePicker(
                   context: context,
+                  useRootNavigator: false,
                   helpText: helpText,
-                  initialDateRange:
-                      clamped == null || end!.isAfter(lastDate) ? null : DateTimeRange(start: clamped, end: end),
+                  initialDate: clamped,
                   firstDate: firstDate,
                   lastDate: lastDate,
                   initialEntryMode: entryMode,
                   switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
                   switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
                 );
-                return period == null ? null : '${_date(period.start)} a ${_date(period.end)}';
-              }
-              final date = await showDatePicker(
-                context: context,
-                helpText: helpText,
-                initialDate: clamped,
-                firstDate: firstDate,
-                lastDate: lastDate,
-                initialEntryMode: entryMode,
-                switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
-                switchToCalendarEntryModeIcon: const Icon(FluentIcons.calendar_24_regular),
-              );
-              return date == null ? null : _date(date);
-            },
+                return date == null ? null : _date(date);
+              },
+            ),
           );
         },
       ),
@@ -132,6 +136,7 @@ WidgetbookComponent datePickerStory() {
           Future<String?> open(BuildContext context, DatePickerEntryMode mode) async {
             final date = await showDatePicker(
               context: context,
+              useRootNavigator: false,
               initialDate: today,
               firstDate: DateTime(today.year - 1),
               lastDate: DateTime(today.year + 1, 12, 31),
@@ -162,6 +167,7 @@ WidgetbookComponent datePickerStory() {
                   open: (context) async {
                     final range = await showDateRangePicker(
                       context: context,
+                      useRootNavigator: false,
                       firstDate: DateTime(today.year - 1),
                       lastDate: DateTime(today.year + 1, 12, 31),
                       switchToInputEntryModeIcon: const Icon(FluentIcons.edit_24_regular),
