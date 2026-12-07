@@ -16,6 +16,12 @@ const PACKAGE_INDEX = path.resolve(__dirname, '../../react/src/index.ts');
 
 const SKIP_DIRS = ['.deprecated'];
 
+/**
+ * Texto com fim de linha LF em qualquer máquina. No Windows, o Git baixa os fontes com CRLF, e o
+ * \r ia parar nas descrições e exemplos: o arquivo saía diferente do gerado no Linux (a CI).
+ */
+const lf = (_key: string, value: unknown) => (typeof value === 'string' ? value.replace(/\r\n?/g, '\n') : value);
+
 interface PropEntry {
   name: string;
   type: string;
@@ -240,7 +246,7 @@ function main() {
 // Run: pnpm --filter @giro-ds/mcp generate
 import type { ComponentMetadata } from '../types.js';
 
-export const COMPONENTS: ComponentMetadata[] = ${JSON.stringify(entries, null, 2)};
+export const COMPONENTS: ComponentMetadata[] = ${JSON.stringify(entries, lf, 2)};
 
 export const COMPONENT_NAMES = COMPONENTS.map((c) => c.name);
 
