@@ -57,14 +57,11 @@ O job `node`, por exemplo:
 
 Nos três primeiros casos, os jobs `flutter` e `storybook` continuam ✓: o problema está só no `node`.
 
-### Os jobs do GitLab
+### O job do GitLab
 
-No GitHub, a rodada mostra mais jobs, que não conferem nada: só avisam o GitLab.
+No GitHub, a rodada mostra mais um job, **GitLab: resultado**, que não confere nada: espera os três terminarem e grava no MR o ✓ ou ✗ de cada um. Por isso as linhas `github / ...` só aparecem no MR quando os três terminam, uns 5 minutos depois do push.
 
-- **GitLab: rodando** marca os três jobs como "rodando" no MR, ao mesmo tempo que eles começam.
-- **GitLab: resultado** espera os três terminarem e grava no MR o ✓ ou ✗ de cada um.
-
-Eles ficam separados porque a rede da Zanthus recusa parte das máquinas do GitHub: numa máquina, todas as tentativas falham por minutos; noutra, a primeira passa. Assim, os jobs que conferem não esperam pelo GitLab, e o aviso pode trocar de máquina: se o **GitLab: resultado** não conseguir em uns 2 minutos, o **GitLab: resultado, 2ª máquina** tenta, e depois o da **3ª máquina**. Quando um consegue, os seguintes nem rodam. Só se os três falharem o último fica ✗ no GitHub, e o MR fica sem as linhas `github / ...` daquele commit (veja abaixo o que fazer).
+Ele fica separado porque a rede da Zanthus às vezes barra as máquinas do GitHub por uns 10 a 15 minutos. Assim, os jobs que conferem não esperam pelo GitLab, e o **GitLab: resultado** insiste por uns 15 minutos, mais que uma janela barrada. Se mesmo assim não conseguir, ele fica ✗ no GitHub, e o MR fica sem as linhas `github / ...` daquele commit (veja abaixo o que fazer).
 
 ## O que ela confere
 
@@ -98,7 +95,7 @@ Os passos de cada job estão em [`scripts/ci.mjs`](../scripts/ci.mjs). A configu
 - **Falhou sem relação com a sua mudança** (rede, tempo esgotado). No GitHub, clique em **Re-run failed jobs**, ou faça um push novo. Se o erro está no código, repetir dá o mesmo erro.
 - **O MR não mostra nenhuma linha `github / ...` depois de alguns minutos.** Duas causas possíveis:
   - O commit não chegou ao GitHub. No GitLab, em **Settings → Repository → Mirroring repositories**, veja a hora da última atualização do espelho e use **Update now**.
-  - O commit chegou, mas nenhuma das três máquinas alcançou o GitLab: na rodada do GitHub, o job **GitLab: resultado, 3ª máquina** está ✗. Clique em **Re-run failed jobs**: só ele roda de novo, noutra máquina, sem repetir a CI.
+  - O commit chegou, mas o aviso não alcançou o GitLab: na rodada do GitHub, o job **GitLab: resultado** ainda está rodando (espere) ou está ✗. Se está ✗, clique em **Re-run failed jobs**: só ele roda de novo, sem repetir a CI.
 
 ## Ver o resultado sem rodar nada
 
@@ -118,7 +115,7 @@ Não é obrigatório: a CI roda de qualquer jeito. Mas, numa mudança grande, ro
 
 - **Versões:** Node e Flutter estão fixos no `.github/workflows/ci.yml` (`env`); o pnpm vem do `packageManager` do `package.json`. Para atualizar, mude ali e confira se o pipeline passa.
 - **Um passo novo:** acrescente em `scripts/ci.mjs`, no job certo. O `.github/workflows/ci.yml` não muda.
-- **O resultado no GitLab:** os jobs **GitLab: rodando** e **GitLab: resultado** (com a 2ª e a 3ª máquina) chamam `scripts/gitlab-status.mjs`, que usa o secret `GITLAB_STATUS_TOKEN` do repositório no GitHub (um Project Access Token do GitLab, papel Developer, escopo `api`). Só os jobs do GitLab recebem o token: os que conferem rodam código de dependências e não precisam dele. O token expira: renove antes da data, no GitLab, e troque o secret no GitHub. Sem o token, a CI roda igual, mas o resultado não aparece no MR. Com o token vencido, o **GitLab: resultado** fica ✗ com "O GitLab recusou o status", e as outras máquinas não tentam. A causa das quedas está no firewall da Zanthus: liberar a porta 443 do GitLab para os IPs do GitHub Actions (a lista está em `https://api.github.com/meta`, chave `actions`) acabaria com as trocas de máquina.
+- **O resultado no GitLab:** o job **GitLab: resultado** chama `scripts/gitlab-status.mjs`, que usa o secret `GITLAB_STATUS_TOKEN` do repositório no GitHub (um Project Access Token do GitLab, papel Developer, escopo `api`). Só ele recebe o token: os que conferem rodam código de dependências e não precisam dele. O token expira: renove antes da data, no GitLab, e troque o secret no GitHub. Sem o token, a CI roda igual, mas o resultado não aparece no MR. Com o token vencido, o **GitLab: resultado** fica ✗ com "O GitLab recusou o status", sem insistir. A causa das quedas está no firewall da Zanthus: liberar a porta 443 do GitLab para os IPs do GitHub Actions (a lista está em `https://api.github.com/meta`, chave `actions`) acabaria com as esperas.
 - **Avisos do ESLint:** ficam só no log. O job `node` desliga a conversão deles em anotações, para que o **Annotations** mostre só o que falhou.
 - **Nada roda no GitLab.** O repositório não tem `.gitlab-ci.yml`. Se um dia tiver, cada push volta a usar o runner do GitLab.
 - **Testes do React na CI:** rodam com no máximo 2 processos e 20 s por teste (`packages/react/vitest.config.ts`), porque a máquina da CI é menor que a de quem desenvolve. Na sua máquina, o limite continua o padrão (5 s).
