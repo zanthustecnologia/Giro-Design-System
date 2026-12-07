@@ -206,6 +206,7 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
 11. Trazer o evento `giro:copied` de `CopyButton.astro`.
 12. Decidir se `?falar-rapido` fica como ajuda de teste ou sai.
 13. Testar com leitor de tela: o balão é decorativo (`aria-hidden`), e o console precisa anunciar a fala e as duas perguntas.
+14. **Corrigir um erro que já existe:** quando alguém pergunta pela versão, o console responde "A versão atual é a 12.8.1". Esse número é só do pacote React. A resposta precisa trazer a versão de cada pacote (React, tokens e Flutter). O erro está em `VOICE.changelog` nas branches da pilha (`refactor/hub-tokens-migration`, `ci/pipeline`, `feat/flutter-aicher`); no rascunho já foi corrigido.
 
 ## Como saber se ficou vivo
 
