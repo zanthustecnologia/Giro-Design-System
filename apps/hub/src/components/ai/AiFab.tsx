@@ -632,17 +632,17 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
         ref={fab}
         type="button"
         className="aifab"
-        data-hidden={phase !== 'closed' || undefined}
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => setPhase('open')}
+        // Rascunho: ela fica no lugar; clicar nela abre o balão (o console) e fecha de volta.
+        onClick={() => (open ? close() : setPhase('open'))}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
       >
         {/* Rascunho: ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
-        <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} />
+        <Persona state={persona} size={48} signal={signal} />
         <span className="aifab__label">Usar com IA</span>
         <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
           {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
@@ -664,11 +664,8 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
         >
           {/* A moldura fica parada; o conteúdo rola por dentro. */}
           <div className="aiconsole__scroll">
-            {/* A personalidade e a voz dela. */}
+            {/* Rascunho: a fala dela abre o balão, como numa conversa; ela mesma fica no canto. */}
             <header className="aiconsole__head">
-              <div className="aiconsole__core">
-                <Persona state={persona} size={48} signal={signal} />
-              </div>
               <div className="aiconsole__speech">
                 {/* O nome é o título do console para o leitor de tela; na vista, quem fala é ela. */}
                 <h2 className="sr-only" id={titleId}>
@@ -771,8 +768,24 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                   </ul>
                 )}
                 <div className="aiconsole__bar">
-                  <span className="aiconsole__explain" {...explains('mode')}>
-                    <ToggleButton
+                  <span className="aiconsole__explain" {...explains('copy')}>
+                    <Button size="sm" loading={state === 'working'} onClick={copyPrompt}>
+                      {state === 'ready' ? 'Copiado' : 'Copiar'}
+                    </Button>
+                  </span>
+                </div>
+              </div>
+
+              {/* Rascunho: o resto fica a um clique, sem disputar a atenção antes de a pessoa
+                  começar. O modo atual aparece no título, para nunca ficar escondido. */}
+              <details className="aiconsole__more">
+                <summary>
+                  Mais opções <span>· {current.label}</span>
+                </summary>
+                <div className="aiconsole__more-body">
+              <div className="aiconsole__modes">
+                <span className="aiconsole__explain" {...explains('mode')}>
+                  <ToggleButton
                     mode="combined"
                     selectionType="single"
                     requireSelection
@@ -783,14 +796,8 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                       stir(0.4);
                     }}
                     items={MODES.map((entry) => ({ value: entry.value, label: entry.label }))}
-                    />
-                  </span>
-                  <span className="aiconsole__explain" {...explains('copy')}>
-                    <Button size="sm" loading={state === 'working'} onClick={copyPrompt}>
-                      {state === 'ready' ? 'Copiado' : 'Copiar'}
-                    </Button>
-                  </span>
-                </div>
+                  />
+                </span>
               </div>
 
               <p className="aiconsole__meta">
@@ -836,12 +843,14 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                   </a>
                 </div>
               </div>
-            </div>
 
-            {/* As versões que a IA recebe. */}
-            <footer className="aiconsole__foot">
-              @giro-ds/react {versions.react} · @giro-ds/tokens {versions.tokens} · flutter_giro {versions.flutter}
-            </footer>
+              {/* As versões que a IA recebe. */}
+              <p className="aiconsole__foot">
+                @giro-ds/react {versions.react} · @giro-ds/tokens {versions.tokens} · flutter_giro {versions.flutter}
+              </p>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       )}
