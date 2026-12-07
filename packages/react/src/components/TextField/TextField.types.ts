@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ScalableProps, Side, Align, } from '../../types/common.types';
+import { ScalableProps, TooltipConfig } from '../../types/common.types';
 
 import type { VirtualKeyboardType } from '../VirtualKeyboard/VirtualKeyboard.types';
 
@@ -8,38 +8,10 @@ import type { VirtualKeyboardType } from '../VirtualKeyboard/VirtualKeyboard.typ
 export type TextFieldType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'url';
 
 /**
- * Props base compartilhadas por todas as configurações de tooltip do TextField.
+ * Configuração de tooltip do TextField.
+ * Alias de `TooltipConfig` (ver `types/common.types.ts`), mantido por compatibilidade.
  */
-interface BaseTooltipConfig {
-  /** Lado em que o tooltip será exibido */
-  tooltipSide?: Side;
-  /** Alinhamento do tooltip */
-  tooltipAlign?: Align;
-}
-
-/**
- * Configuração de tooltip com texto.
- * Exibe um tooltip ao redor da label do TextField.
- */
-interface WithTooltip extends BaseTooltipConfig {
-  /** Texto do tooltip exibido no hover */
-  tooltipText: string;
-}
-
-/**
- * Configuração sem tooltip.
- */
-interface WithoutTooltip {
-  tooltipText?: never;
-  tooltipSide?: never;
-  tooltipAlign?: never;
-}
-
-/**
- * Union type representando a configuração de tooltip do TextField.
- * Pode ter tooltip com texto (e opcionalmente side/align) ou sem tooltip.
- */
-export type TextFieldTooltipConfig = WithTooltip | WithoutTooltip;
+export type TextFieldTooltipConfig = TooltipConfig;
 
 /**
  * Props base do componente TextField

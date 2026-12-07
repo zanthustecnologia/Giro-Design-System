@@ -14,11 +14,26 @@ const Tooltip: React.FC<TooltipProps> = ({
 	maxWidth,
 	sideOffset = 10,
 	className,
+	style,
+	open,
+	defaultOpen,
+	onOpenChange,
+	delayDuration,
+	disableHoverableContent,
+	// `disabled` vem de BaseProps mas não tem efeito no Tooltip: é descartado
+	// para não virar um atributo `disabled` inválido no <div> do conteúdo.
+	disabled: _disabled,
 	...rest
 }) => {
 	return (
 		<TooltipRadix.Provider>
-			<TooltipRadix.Root>
+			<TooltipRadix.Root
+				open={open}
+				defaultOpen={defaultOpen}
+				onOpenChange={onOpenChange}
+				delayDuration={delayDuration}
+				disableHoverableContent={disableHoverableContent}
+			>
 				<TooltipRadix.Trigger asChild>
 					<span className={styles.triggerWrapper}>
 						{children}
@@ -26,12 +41,15 @@ const Tooltip: React.FC<TooltipProps> = ({
 				</TooltipRadix.Trigger>
 				<TooltipRadix.Portal>
 					<TooltipRadix.Content
-					className={clsx(styles.tooltipContent, className)}
+						{...rest}
+						className={clsx(styles.tooltipContent, className)}
 						side={side}
 						align={align}
 						sideOffset={sideOffset}
-						style={{ maxWidth: maxWidth ? `${maxWidth}px` : 'auto' }}
-						{...rest}
+						style={{
+							...style,
+							maxWidth: maxWidth ? `${maxWidth}px` : (style?.maxWidth ?? 'auto'),
+						}}
 					>
 						{text}
 					</TooltipRadix.Content>
@@ -42,5 +60,3 @@ const Tooltip: React.FC<TooltipProps> = ({
 };
 
 export default Tooltip
-
-

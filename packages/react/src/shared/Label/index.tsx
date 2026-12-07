@@ -4,6 +4,7 @@ import styles from './index.module.scss';
 import clsx from 'clsx';
 import Tooltip from '../../components/Tooltip/Tooltip';
 import { Info12Regular } from '@fluentui/react-icons';
+import type { Side, Align } from '@/types';
 
 interface LabelProps {
   children: React.ReactNode;
@@ -12,8 +13,8 @@ interface LabelProps {
   className?: string;
   tooltipText?: string;
   tooltip?: boolean;
-  side?: "top" | "right" | "bottom" | "left"
-  align?: "start" | "center" | "end";
+  side?: Side;
+  align?: Align;
   error?: boolean;
   disabled?: boolean;
   scale?: number;

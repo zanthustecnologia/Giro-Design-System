@@ -1,41 +1,13 @@
 import * as React from 'react';
 import { ReactNode } from 'react';
 
-import { BaseProps,ScalableProps, Scale } from '../../types/common.types';
+import { BaseProps, ScalableProps, Scale, TooltipConfig } from '../../types/common.types';
 
 /**
- * Props base compartilhadas por todas as configurações de tooltip do select.
+ * Configuração de tooltip do Select.
+ * Alias de `TooltipConfig` (ver `types/common.types.ts`), mantido por compatibilidade.
  */
-interface BaseTooltipConfig {
-  /** Lado em que o tooltip será exibido */
-  tooltipSide?: 'top' | 'bottom' | 'left' | 'right';
-  /** Alinhamento do tooltip */
-  tooltipAlign?: 'start' | 'center' | 'end';
-}
-
-/**
- * Configuração de tooltip com texto.
- * Exibe um tooltip ao redor da label do select.
- */
-interface WithTooltip extends BaseTooltipConfig {
-  /** Texto do tooltip exibido no hover */
-  tooltipText: string;
-}
-
-/**
- * Configuração sem tooltip.
- */
-interface WithoutTooltip {
-  tooltipText?: never;
-  tooltipSide?: never;
-  tooltipAlign?: never;
-}
-
-/**
- * Union type representando a configuração de tooltip do select.
- * Pode ter tooltip com texto (e opcionalmente side/align) ou sem tooltip.
- */
-export type SelectTooltipConfig = WithTooltip | WithoutTooltip;
+export type SelectTooltipConfig = TooltipConfig;
 
 /**
  * Representa um item do select

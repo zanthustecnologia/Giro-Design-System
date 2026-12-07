@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-import { ScalableProps, Size } from '../../types/common.types';
+import { ScalableProps, Size, TooltipConfig } from '../../types/common.types';
 
 /** Modo do componente: 'simple' (toggle único) ou 'combined' (grupo de toggles) */
 export type ToggleButtonMode = 'simple' | 'combined';
@@ -8,23 +8,11 @@ export type ToggleButtonMode = 'simple' | 'combined';
 /** Tipo de seleção do grupo: 'single' (um item) ou 'multiple' (múltiplos itens) */
 export type ToggleGroupType = 'single' | 'multiple';
 
-interface BaseTooltipConfig {
-  tooltipSide?: 'top' | 'bottom' | 'left' | 'right';
-  tooltipAlign?: 'start' | 'center' | 'end';
-}
-
-interface WithTooltip extends BaseTooltipConfig {
-  /** Texto do tooltip exibido no hover */
-  tooltipText: string;
-}
-
-interface WithoutTooltip {
-  tooltipText?: never;
-  tooltipSide?: never;
-  tooltipAlign?: never;
-}
-
-export type ToggleButtonTooltipConfig = WithTooltip | WithoutTooltip;
+/**
+ * Configuração de tooltip do ToggleButton.
+ * Alias de `TooltipConfig` (ver `types/common.types.ts`), mantido por compatibilidade.
+ */
+export type ToggleButtonTooltipConfig = TooltipConfig;
 
 /**
  * Item de um ToggleGroup
