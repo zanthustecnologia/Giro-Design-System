@@ -24,7 +24,7 @@ Scaffold(
 )
 ```
 
-O voltar aparece sozinho quando há para onde voltar, e o menu quando o `Scaffold` tem `drawer`. Os dois já saem com os ícones Fluent.
+O voltar aparece sozinho quando há para onde voltar, e o menu quando o `Scaffold` tem `drawer`. Os dois já saem com os ícones Fluent e com a forma das ações: o quadrado do botão só com ícone, com o canto e o fundo de hover do botão do Giro.
 
 ## Visual
 

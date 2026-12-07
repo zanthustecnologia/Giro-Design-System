@@ -1,4 +1,5 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -45,4 +46,43 @@ void main() {
       expect(scrolled.elevation, 0);
     });
   }
+
+  testWidgets('AppBar: o voltar tem a forma e o tamanho das ações (GiroButton.bar)', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: applyGiroTheme(ThemeData.light()),
+        home: Scaffold(
+          appBar: AppBar(
+            leading: const BackButton(),
+            title: const Text('Pedidos'),
+            actions: [
+              GiroButton.bar(text: 'Buscar', icon: const Icon(FluentIcons.search_24_regular), onPressed: () {}),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    Material surface(Finder button) => tester.widget<Material>(
+          find.descendant(of: button, matching: find.byType(Material)).first,
+        );
+    final back = surface(find.byType(BackButton));
+    final action = surface(find.byType(GiroButton));
+    expect(back.shape, action.shape);
+    expect(back.shape, isA<RoundedRectangleBorder>());
+    expect(
+      tester.getSize(find.descendant(of: find.byType(BackButton), matching: find.byType(Material)).first),
+      tester.getSize(find.descendant(of: find.byType(GiroButton), matching: find.byType(Material)).first),
+    );
+
+    // O hover pinta o mesmo fundo nos dois.
+    final s = GiroButtonSpec.of(tester.element(find.byType(AppBar)));
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: tester.getCenter(find.byType(BackButton)));
+    await tester.pumpAndSettle();
+    expect(surface(find.byType(BackButton)).color, s.textBackgroundHover);
+    await gesture.moveTo(tester.getCenter(find.byType(GiroButton)));
+    await tester.pumpAndSettle();
+    expect(surface(find.byType(GiroButton)).color, s.textBackgroundHover);
+  });
 }

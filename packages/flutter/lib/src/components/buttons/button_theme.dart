@@ -70,6 +70,37 @@ ButtonStyle giroBarButtonStyle(GiroButtonSpec s, TextStyle font, IconThemeData i
       padding: 0,
     ).copyWith(iconSize: WidgetStatePropertyAll(icons.size ?? GiroButtonSpec.iconSize));
 
+/// O `IconButton` que o Material desenha por dentro (o voltar e o menu do `AppBar`, o limpar
+/// do campo) com a forma do `GiroButton.bar`: o quadrado do botão só com ícone, o canto do
+/// botão e o fundo do de texto no hover e no toque, no lugar do círculo do Material. A cor e o
+/// tamanho do ícone seguem o `IconTheme` em volta, como no Material.
+ButtonStyle giroIconButtonStyle(GiroButtonSpec s) {
+  final background = _states(
+    normal: Colors.transparent,
+    hover: s.textBackgroundHover,
+    pressed: s.textBackgroundPressed,
+    disabled: Colors.transparent,
+  );
+  return ButtonStyle(
+    backgroundColor: background,
+    overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+    side: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.focused)
+          ? BorderSide(
+              color: s.focusOutlineColor,
+              width: GiroButtonSpec.focusOutlineWidth,
+              strokeAlign: BorderSide.strokeAlignOutside,
+            )
+          : null,
+    ),
+    shape: const WidgetStatePropertyAll(
+      RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(GiroButtonSpec.radius))),
+    ),
+    minimumSize: const WidgetStatePropertyAll(Size.square(GiroButtonSpec.lgIconSize)),
+    padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+  );
+}
+
 WidgetStateProperty<Color> _states({
   required Color normal,
   required Color disabled,

@@ -89,6 +89,7 @@ ThemeData applyGiroTheme(
     // O Giro não tem botão elevado: o ElevatedButton fica com o estilo do secundário.
     elevatedButtonTheme: ElevatedButtonThemeData(style: giroOutlinedButtonStyle(GiroButtonSpec(colors), font)),
     textButtonTheme: TextButtonThemeData(style: giroTextButtonStyle(GiroButtonSpec(colors), font)),
+    iconButtonTheme: IconButtonThemeData(style: giroIconButtonStyle(GiroButtonSpec(colors))),
     inputDecorationTheme: giroInputDecorationTheme(giroTextFieldStyle(GiroTextFieldSpec(colors)), font),
     dialogTheme: giroDialogTheme(GiroDialogSpec(colors), font),
     datePickerTheme: giroDatePickerTheme(GiroCalendarSpec(colors), GiroDialogSpec(colors), font),
