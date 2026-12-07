@@ -10,6 +10,7 @@
  */
 import { PIN_PAGE } from './ai-pin';
 import { HUB } from '../components/links';
+import { AI_HUB_TITLE } from '../data/ai-hub';
 
 import type { AiFocus, AiMode } from './ai-prompt';
 
@@ -185,6 +186,13 @@ function score(task: string, entries: AiIndexEntry[]) {
 const RELATED_PER_PAGE = 2;
 /** O que só aparece de passagem (uma palavra no resumo) não entra no foco. */
 const MIN_SCORE = 1.5;
+/**
+ * Rascunho: as páginas que a tarefa chama pelo nome ("inclua acessibilidade e usabilidade")
+ * entram todas, até este número; o limite de `limits.pages` vale para as que ela só deduz.
+ * Não valem as de Giro e IA: falam de usar o Giro, não de interface ("envio de arquivo" não
+ * pede Arquivos para IA).
+ */
+const NAMED_PAGES_MAX = 4;
 
 /**
  * Os componentes e as diretrizes que mais se aplicam à tarefa.
@@ -231,10 +239,16 @@ export function readIntent(task: string, entries: AiIndexEntry[], limits = { com
   const pick = (kind: AiIndexEntry['kind'], limit: number) => {
     const ofKind = ranked.filter((item) => item.entry.kind === kind);
     const floor = Math.max((ofKind[0]?.score ?? 0) / 2, MIN_SCORE);
-    return ofKind.filter((item) => item.score >= floor || (pulled.has(item.entry) && item.score >= MIN_SCORE)).slice(0, limit);
+    const named = (item: { entry: AiIndexEntry; score: number }) =>
+      kind === 'page' && item.score >= NAMED && item.entry.group !== AI_HUB_TITLE;
+    return ofKind
+      .filter((item) => item.score >= floor || named(item) || (pulled.has(item.entry) && item.score >= MIN_SCORE))
+      .slice(0, limit);
   };
   const components = pick('component', limits.components);
-  const pages = pick('page', limits.pages).map((item) => item.entry);
+  const namedUi = namedPages.filter(({ page }) => page.entry.group !== AI_HUB_TITLE).length;
+  const pageLimit = Math.max(limits.pages, Math.min(NAMED_PAGES_MAX, namedUi));
+  const pages = pick('page', pageLimit).map((item) => item.entry);
   const patterns = entries.filter((entry) => entry.group === 'Padrões');
   for (const item of components.filter((found) => found.score >= NAMED)) {
     if (pages.length >= limits.pages) break;
