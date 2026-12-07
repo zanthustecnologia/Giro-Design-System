@@ -72,7 +72,7 @@ Os passos de cada job estão em [`scripts/ci.mjs`](../scripts/ci.mjs). A configu
 ## Ficou vermelha. E agora?
 
 1. No MR, clique na linha com ✗ (`github / node`, `github / flutter` ou `github / storybook`). O log abre no GitHub.
-2. Vá até o fim do log do passo `pnpm ci:...`. A última parte diz qual passo falhou e o comando para repetir só ele, por exemplo:
+2. O topo da página, em **Annotations**, já diz qual passo falhou e o comando para repetir só ele. No log do passo `pnpm ci:...`, cada passo fica dobrado sob o próprio título: abra o que falhou para ver o erro. O fim do log repete o resumo, por exemplo:
 
    ```text
    ✗ Falhou: [1/4] Lint, tipos, testes e build (React, tokens, utilities, MCP e Hub) (212s)

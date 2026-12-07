@@ -75,25 +75,37 @@ if (!steps) {
   console.error(`Job desconhecido: "${job}". Use: ${Object.keys(JOBS).join(', ')}.`);
   process.exit(1);
 }
-// Como no GitLab, que já define CI=true: sem ela, o vitest do React fica esperando mudanças
-// em vez de terminar, e o job nunca acaba na sua máquina.
+// Como no GitHub Actions, que já define CI=true: sem ela, o vitest do React fica esperando
+// mudanças em vez de terminar, e o job nunca acaba na sua máquina.
 process.env.CI = 'true';
 // No job do Flutter, a falta do Flutter é erro (sem isso, o scripts/flutter.mjs só avisa e pula).
 if (job === 'flutter') process.env.GIRO_REQUIRE_FLUTTER = '1';
 
+// No GitHub Actions, o log de cada passo fica dobrado sob o título dele, e o passo que falha
+// aparece no resumo da rodada. Na sua máquina, nada disso é impresso.
+const github = process.env.GITHUB_ACTIONS === 'true';
+// No título da anotação, vírgula e dois-pontos separam campos: vão escapados, como pede o GitHub.
+const escape = (text, property = false) => {
+  const escaped = text.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  return property ? escaped.replace(/:/g, '%3A').replace(/,/g, '%2C') : escaped;
+};
+
 for (const [index, step] of steps.entries()) {
   const label = `[${index + 1}/${steps.length}] ${step.title}`;
-  console.log(`\n▶ ${label}\n`);
+  console.log(github ? `::group::${label}` : `\n▶ ${label}\n`);
   const started = Date.now();
   const ok = step.check
     ? step.check()
     : spawnSync(step.command, { cwd: step.cwd ?? '.', env: step.env, stdio: 'inherit', shell: true }).status === 0;
   const seconds = Math.round((Date.now() - started) / 1000);
+  if (github) console.log('::endgroup::');
   if (!ok) {
+    const again = step.again ?? step.command;
+    if (github) console.log(`::error title=${escape(`Falhou no job ${job}: ${label}`, true)}::${escape(`Para repetir só este passo: ${again}`)}`);
     console.error(`\n✗ Falhou: ${label} (${seconds}s)`);
-    console.error(`  Para repetir só este passo: ${step.again ?? step.command}`);
+    console.error(`  Para repetir só este passo: ${again}`);
     process.exit(1);
   }
-  console.log(`\n✓ ${label} (${seconds}s)`);
+  console.log(`${github ? '' : '\n'}✓ ${label} (${seconds}s)`);
 }
 console.log(`\n✓ Job ${job}: tudo certo.`);
