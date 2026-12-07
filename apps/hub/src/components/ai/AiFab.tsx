@@ -28,6 +28,8 @@ type Work = 'rest' | 'working' | 'ready' | 'error';
 /** Reações curtas: somem sozinhas. */
 type Mood = 'listening' | 'found' | null;
 const MOOD_MS = { listening: 900, found: 1100 };
+/** Rascunho: o tempo mínimo em Trabalhando ao copiar, antes do Pronto. */
+const WORK_MS = 1200;
 /** Rascunho: sem tecla por este tempo, a pessoa parou de digitar e ela responde. */
 const TYPING_MS = 1000;
 
@@ -555,21 +557,32 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   }, [mode, focus]);
 
   const copy = async (text: () => Promise<string>, done: string) => {
+    const began = Date.now();
+    let failed = false;
     setState('working');
     setMessage('');
     try {
+      // Copia na hora (o navegador só deixa copiar logo depois do clique) e mostra o trabalho
+      // até o mínimo de WORK_MS: assim se vê ela trabalhar antes do Pronto.
       await navigator.clipboard.writeText(await text());
+      await new Promise((resolve) => window.setTimeout(resolve, Math.max(0, WORK_MS - (Date.now() - began))));
       setState('ready');
       setMessage(done);
     } catch {
+      failed = true;
       setState('error');
       setMessage(VOICE.blocked);
     }
+    // A frase fica até ela terminar de digitar e dar tempo de ler (a de erro é longa).
+    const line = failed ? VOICE.blocked : done;
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      setState('rest');
-      setMessage('');
-    }, 2600);
+    timer.current = window.setTimeout(
+      () => {
+        setState('rest');
+        setMessage('');
+      },
+      Math.max(2600, line.length * 60 + readMs(line)),
+    );
   };
 
   // No código colado, a tarefa é corrigir o que a conferência achou.
