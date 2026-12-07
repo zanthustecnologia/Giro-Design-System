@@ -47,7 +47,8 @@ export type PersonaEyeStyle = 'dots' | 'big';
  */
 const EYE_STYLES: Record<PersonaEyeStyle, { w: number; h: number; gap: number; corner: number; y: number; travel: number; rise: number; stroke: number; depth: number }> = {
   dots: { w: 2.7, h: 3.7, gap: 3.4, corner: 1, y: -0.7, travel: 0.75, rise: 0.32, stroke: 0.5, depth: 0 },
-  big: { w: 4.4, h: 5.6, gap: 3.3, corner: 0.62, y: -0.3, travel: 0.8, rise: 0.22, stroke: 0.36, depth: 0.12 },
+  // Do tamanho dos pontos, mas quadrados de cantos arredondados.
+  big: { w: 3.3, h: 3.6, gap: 3.4, corner: 0.55, y: -0.7, travel: 0.75, rise: 0.3, stroke: 0.42, depth: 0.1 },
 };
 
 /** A expressão de cada estado (um ato pode trocar por um instante). */
