@@ -262,6 +262,12 @@ svg.persona[data-state='ready'] {
   }
 }
 
+/* Rascunho: a rubrica enquanto a pessoa digita: mais apagada que a fala, sem cursor. */
+.aiconsole__aside {
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
 .aiconsole__say[data-tone='success'] {
   color: var(--color-text-success);
 }

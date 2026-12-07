@@ -181,6 +181,7 @@ A cor vem do CSS, pelo atributo `data-state` no SVG (`svg.persona[data-state]`, 
 - **Duas perguntas, nesta ordem:**
   - **O que levar:** "O Giro inteiro" (o padrão) ou "Só uma tarefa". A caixa de descrição só aparece com a tarefa: ela ainda não entende tudo o que a pessoa escreve, então a caixa não pode ser o principal.
   - **Como levar:** Link ou Texto, com a explicação sempre à vista e o tamanho em tokens.
+- **Enquanto a pessoa digita** a tarefa, a fala dela dá lugar a "(Prestando atenção)", em cor secundária, sem digitação nem cursor, e ela fica no estado Ouvindo. Quando reconhece algo, os olhos ficam felizes por um instante, mas a fala não muda. Um segundo depois da última tecla, ela responde. O leitor de tela não recebe a rubrica, que mudaria a cada pausa.
 - O botão diz o que copia: "Copiar o Giro com links", "Copiar o Giro em texto", "Copiar a tarefa com links" ou "Copiar a tarefa em texto".
 - "Mais opções" guarda "Leve também" (esta página, fixar na sua IA, os arquivos) e as versões.
 - **Testado e descartado:** o console como o balão dela, crescido, com ela parada no canto. Não parecia ela falando lá em cima.

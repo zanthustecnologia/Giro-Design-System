@@ -28,6 +28,8 @@ type Work = 'rest' | 'working' | 'ready' | 'error';
 /** Reações curtas: somem sozinhas. */
 type Mood = 'listening' | 'found' | null;
 const MOOD_MS = { listening: 900, found: 1100 };
+/** Rascunho: sem tecla por este tempo, a pessoa parou de digitar e ela responde. */
+const TYPING_MS = 1000;
 
 /**
  * A apresentação (as falas estão em lib/persona-voice.ts): na primeira vez que o console abre
@@ -248,6 +250,9 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   const [state, setState] = useState<Work>('rest');
   const [mood, setMood] = useState<Mood>(null);
   const [thinking, setThinking] = useState(false);
+  // Rascunho: a pessoa digitou no console há menos de TYPING_MS.
+  const [typing, setTyping] = useState(false);
+  const typingTimer = useRef<number | undefined>(undefined);
   const [message, setMessage] = useState('');
   // O controle que a pessoa está olhando (mouse ou foco): ela explica para que serve.
   const [explaining, setExplaining] = useState<string | null>(null);
@@ -344,6 +349,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
       window.clearTimeout(timer.current);
       window.clearTimeout(moodTimer.current);
       window.clearTimeout(introTimer.current);
+      window.clearTimeout(typingTimer.current);
     },
     [],
   );
@@ -585,13 +591,18 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   const prompt = aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions, appendix, ...extra });
   const current = MODES.find((entry) => entry.value === mode) ?? MODES[0];
   const size = mode === 'text' && !instructions ? '…' : tokensOf(prompt);
-  // O trabalho manda; depois "encontrou", a fala dela, a escuta, a busca e a atenção.
+  // Rascunho: a pessoa está digitando no console. A fala dela dá lugar a "(Prestando atenção)"
+  // e ela ouve; quando a pessoa para, ela responde.
+  const attending = open && typing && state === 'rest' && !message;
+  // O trabalho manda; depois "encontrou", a escuta enquanto a pessoa digita, a fala dela, a busca e a atenção.
   const persona: PersonaState =
     state !== 'rest'
       ? state
       : mood === 'found'
         ? 'found'
-        : (speaking && open) || (bubbleTyping && !open)
+        : attending
+          ? 'listening'
+          : (speaking && open) || (bubbleTyping && !open)
           ? 'speaking'
           : (mood ?? (thinking && open ? 'thinking' : open || hover || line ? 'attention' : 'rest'));
 
@@ -728,7 +739,14 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                   aria-live="polite"
                   data-tone={state === 'ready' ? 'success' : state === 'error' ? 'error' : undefined}
                 >
-                  <Typed text={voice} onDone={spoken} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
+                  {attending ? (
+                    // O leitor de tela não ouve a rubrica: ela mudaria a cada pausa de quem digita.
+                    <span className="aiconsole__aside" aria-hidden="true">
+                      {VOICE.attending}
+                    </span>
+                  ) : (
+                    <Typed text={voice} onDone={spoken} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
+                  )}
                 </p>
               </div>
               <Button variant="text" size="sm" iconOnly icon={<CloseIcon />} ariaLabel="Fechar" onClick={close} />
@@ -797,6 +815,9 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                         const noticed = typedAct(task, event.target.value);
                         if (noticed) signal.current.act = noticed;
                         setDraft(event.target.value);
+                        setTyping(true);
+                        window.clearTimeout(typingTimer.current);
+                        typingTimer.current = window.setTimeout(() => setTyping(false), TYPING_MS);
                         setIntro(INTRO.length - 1);
                         stir(PERSONA_MOTION.impulse.key);
                         if (mood !== 'found') react('listening');

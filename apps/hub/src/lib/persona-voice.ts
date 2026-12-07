@@ -72,6 +72,8 @@ export const VOICE = {
     `Hoje, o React está na ${v.react}, os tokens na ${v.tokens} e o Flutter na ${v.flutter}. O que mudou em cada versão está no Changelog.`,
   noGiro: `${noGiro} Copie e cole na IA para ela refazer com o Giro.`,
   working: 'Montando o texto…',
+  /** Rascunho: enquanto a pessoa digita, no lugar da fala. Uma rubrica, não uma frase dela. */
+  attending: '(Prestando atenção)',
   ready: 'Pronto. Cole na conversa da IA.',
   readyPage: (title: string) => `Pronto: ${title}. Cole na conversa da IA.`,
   blocked: 'O navegador bloqueou a cópia. Baixe o giro-completo.md e anexe na conversa.',
