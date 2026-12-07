@@ -532,6 +532,7 @@ export default function Persona({
     <svg
       ref={svg}
       className="persona"
+      data-state={state}
       width={size}
       height={size}
       viewBox="-24 -24 48 48"

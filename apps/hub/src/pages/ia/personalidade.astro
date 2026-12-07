@@ -370,7 +370,7 @@ const ACCESSIBILITY = [
         {
           PERSONA_ORDER.map((state) => (
             <li class="psheet__cell">
-              <svg class="persona" viewBox="-24 -24 48 48" width="88" height="88" aria-hidden="true" set:html={frame(state)} />
+              <svg class="persona" data-state={state} viewBox="-24 -24 48 48" width="88" height="88" aria-hidden="true" set:html={frame(state)} />
               <p class="psheet__name">{label(state)}</p>
               <p class="psheet__when">{PERSONA_STATES[state].when}</p>
             </li>
@@ -383,7 +383,7 @@ const ACCESSIBILITY = [
           {
             PERSONA_ORDER.map((state) => (
               <li title={label(state)}>
-                <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" aria-hidden="true" set:html={frame(state, '-sm')} />
+                <svg class="persona" data-state={state} viewBox="-24 -24 48 48" width="28" height="28" aria-hidden="true" set:html={frame(state, '-sm')} />
                 <span class="psheet__strip-name">{label(state)}</span>
               </li>
             ))
@@ -447,13 +447,13 @@ const ACCESSIBILITY = [
       <div class="dodont">
         <DoDont good={false} text="Exclamação, desculpa e emoji não dizem o que houve nem o que fazer.">
           <div class="pdoc__say">
-            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-bad')} />
+            <svg class="persona" data-state="error" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-bad')} />
             <p>Ops! Algo deu errado 😕 Tente de novo!</p>
           </div>
         </DoDont>
         <DoDont good text="O que aconteceu e a saída, numa frase.">
           <div class="pdoc__say">
-            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-good')} />
+            <svg class="persona" data-state="error" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-good')} />
             <p>{VOICE.blocked}</p>
           </div>
         </DoDont>
@@ -556,7 +556,7 @@ const ACCESSIBILITY = [
     <section class="fsection" aria-labelledby="cor-e-tamanho">
       <h2 class="fsection__title" id="cor-e-tamanho">Cor e tamanho</h2>
       <p class="fsection__text">
-        Uma cor só: <code>--color-icon-brand</code>. Ela segue a marca do produto e o tema escuro sem nenhum ajuste. Abaixo de 24
+        A cor da marca, <code>--color-icon-brand</code>, e no erro a de alerta, <code>--color-icon-alert</code>. As duas seguem a marca do produto e o tema escuro sem nenhum ajuste. Abaixo de 24
         px, o segundo anel e o eco somem na vista; use a partir de 28.
       </p>
       <table class="gtable gtable--two">
@@ -606,7 +606,7 @@ const ACCESSIBILITY = [
               <tr>
                 <th scope="row">
                   <span class="pdoc__state">
-                    <svg class="persona" viewBox="-24 -24 48 48" width="24" height="24" aria-hidden="true" set:html={frame(state, '-row')} />
+                    <svg class="persona" data-state={state} viewBox="-24 -24 48 48" width="24" height="24" aria-hidden="true" set:html={frame(state, '-row')} />
                     {label(state)}
                   </span>
                 </th>

@@ -34,6 +34,12 @@ body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock 
   overflow: visible;
   color: var(--color-icon-brand);
   pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+/* Rascunho: no erro, ela fica com a cor de alerta e volta à da marca quando passa. */
+svg.persona[data-state='error'] {
+  color: var(--color-icon-alert);
 }
 
 /* ---------- O botão ---------- */
