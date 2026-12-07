@@ -70,7 +70,20 @@ const BODY = {
  * ela faz "uhum": um aceno curto e uma piscada.
  */
 const LISTEN = { step: 0.1, start: -0.5, end: 0.6, pause: 0.6, nod: 26, tilt: 10, tiltRate: 4, waveEvery: 1.1, waveSeconds: 1.1, waveGap: 0.35, waveMax: 3 };
-const TALK = { gap: [0.17, 0.28] as const, strength: [0.45, 1] as const, decay: 7, pulse: 0.05, stretch: 0.05, bob: 1.4, squeeze: 0.3 };
+const TALK = {
+  gap: [0.17, 0.28] as const,
+  strength: [0.45, 1] as const,
+  decay: 7,
+  pulse: 0.05,
+  stretch: 0.09,
+  bob: 2.2,
+  squeeze: 0.45,
+  /** Sílaba forte (acima deste nível): uma onda sai do anel, no máximo uma a cada waveGap s e waveMax ao mesmo tempo. */
+  strong: 0.8,
+  waveGap: 0.45,
+  waveMax: 2,
+  waveSeconds: 0.8,
+};
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 const pick = (items: [PersonaAct, number][]) => {
@@ -114,7 +127,7 @@ export default function Persona({
     if (!element || !g) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const live: PersonaLive = { ...STILL, echoes: [], waves: [] };
+    const live: PersonaLive = { ...STILL, echoes: [], waves: [], talkWaves: [] };
     // Para onde ela quer olhar (olhos) e onde o corpo está indo.
     const eyes = { x: 0, y: 0, tx: 0, ty: 0 };
     const body = { x: 0, y: 0 };
@@ -132,7 +145,7 @@ export default function Persona({
     const ring = { x: 0, y: 0, vx: 0, vy: 0, stretch: 1, vs: 0 };
     const lift = { y: 0, v: 0 };
     let jelly = 0;
-    const talk = { next: 0, level: 0 };
+    const talk = { next: 0, level: 0, lastWave: 0 };
     const bob = { y: 0, v: 0 };
     const listen = { readX: LISTEN.start, lastKey: -Infinity, nodded: true, tilt: 0, side: 1, lastRaw: 0, waveAt: 0, lastWave: 0 };
 
@@ -423,6 +436,7 @@ export default function Persona({
         listen.lastWave = t;
         listen.waveAt = t + LISTEN.waveEvery;
       }
+      live.talkWaves = live.talkWaves.map((progress) => progress + dt / TALK.waveSeconds).filter((progress) => progress < 1);
       live.waves = live.waves.map((progress) => progress + dt / LISTEN.waveSeconds).filter((progress) => progress < 1);
       live.stretch = stretch.value;
       live.jelly = jelly;
@@ -463,6 +477,10 @@ export default function Persona({
         if (current === 'speaking') {
           if (live.impulse > 0.2 && t > talk.next) {
             talk.level = random(...TALK.strength);
+            if (talk.level > TALK.strong && t - talk.lastWave > TALK.waveGap && live.talkWaves.length < TALK.waveMax) {
+              live.talkWaves.push(0);
+              talk.lastWave = t;
+            }
             talk.next = t + random(...TALK.gap);
           }
           live.impulse = talk.level * TALK.pulse;

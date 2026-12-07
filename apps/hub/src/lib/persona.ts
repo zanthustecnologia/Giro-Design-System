@@ -82,6 +82,8 @@ export interface PersonaLive {
   headTilt: number;
   /** Rascunho: o eco ao contrário (ouvindo): ondas que vêm de fora e entram no anel. O progresso de cada uma, de 0 a 1. */
   waves: number[];
+  /** Rascunho: as ondas da fala, saindo do anel nas sílabas fortes. O progresso de cada uma, de 0 a 1. */
+  talkWaves: number[];
   /** Rascunho: a expressão agora (vazio = a do estado). */
   face?: PersonaFace;
   /** Rascunho: as duas chaves do laboratório. */
@@ -107,6 +109,7 @@ export const STILL: PersonaLive = {
   bob: 0,
   headTilt: 0,
   waves: [],
+  talkWaves: [],
   eyes: true,
   soft: true,
 };
@@ -119,7 +122,7 @@ export const STILL: PersonaLive = {
  */
 export const personaStill = (state: PersonaState): PersonaLive =>
   state === 'thinking' ? { ...STILL, spin: 180 } : state === 'speaking'
-      ? { ...STILL, bob: -0.8, blink: 0.2 }
+      ? { ...STILL, bob: -1.4, blink: 0.35, stretch: 1.06, talkWaves: [0.4] }
       : state === 'listening'
         ? { ...STILL, headTilt: 8, lookX: 0.2, lookY: 0.35, waves: [0.35, 0.7] }
         : STILL;
@@ -211,7 +214,7 @@ export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   attention: { ...REST, gaze: 1.8, halo: 0.45 },
   // Falando e ouvindo, a forma continua disco: muda o tamanho e pulsa.
   // Rascunho: falando fica do tamanho do repouso; fala com o corpo (aceno) e os olhos.
-  speaking: { ...REST, halo: 0.3 },
+  speaking: { ...REST, halo: 0 },
   // Rascunho: ouvindo é quieto: cabeça inclinada, olhos no texto e o eco ao contrário entrando no anel.
   listening: { ...REST, shapeW: 19, shapeH: 19, halo: 0 },
   thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, shapeW: 6, shapeH: 6, orbit: 7, spin: 300, gaze: 0, eyes: 0 },
@@ -330,6 +333,16 @@ const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: Pers
  * Rascunho: o eco ao contrário, de quem ouve. O eco (encontrou, pronto) sai do anel; ouvindo,
  * as ondas nascem fora, encolhem até o anel e somem: ela recebe o que a pessoa escreve.
  */
+/** Rascunho: as ondas da fala: saem do anel, finas e mais leves que o eco de encontrar. */
+const talkEcho = (waves: number[]) =>
+  waves
+    .map((progress) => {
+      const eased = 1 - (1 - progress) ** 2;
+      const r = RING + 1 + (PERSONA_GEOMETRY.echoReach - 1) * eased;
+      return `<circle r="${round(r)}" fill="none" stroke="currentColor" stroke-width="0.75" opacity="${round((1 - progress) * 0.45)}"/>`;
+    })
+    .join('');
+
 const inwardEcho = (waves: number[]) =>
   waves
     .map((progress) => {
@@ -379,7 +392,7 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const faceSize = Math.min(w * sx, h * sy);
   const eyes = eyesVisible > 0.01 ? eyesMarkup(face, faceSize, eyesVisible, live) : '';
   const head = `translate(${round(gx + ox)} ${round(gy + oy)}) rotate(${round(live.headTilt)})`;
-  const waves = inwardEcho(live.waves);
+  const waves = inwardEcho(live.waves) + talkEcho(live.talkWaves);
   if (eyes) {
     const mask = `${uid}m`;
     shape = `<defs><mask id="${mask}" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="48"><rect x="-24" y="-24" width="48" height="48" fill="white"/><g transform="${head}">${eyes}</g></mask></defs><g mask="url(#${mask})">${shape}</g>`;
