@@ -67,9 +67,22 @@ export default function PersonaStudio() {
   };
   useEffect(() => stop, []);
 
-  // Falando e Ouvindo: as batidas continuam enquanto o estado estiver na vez.
+  // Ouvindo: alguém digitando de verdade, palavra a palavra (3 a 8 teclas), com pausas.
   useEffect(() => {
-    const beat = BEAT_MS[state];
+    if (state !== 'listening') return;
+    let id = 0;
+    const word = (left: number) => {
+      signals.current.forEach(({ current: signal }) => (signal.impulse = Math.min(1, signal.impulse + PERSONA_MOTION.impulse.key)));
+      const pause = left > 1 ? 90 + Math.random() * 110 : Math.random() < 0.35 ? 900 + Math.random() * 700 : 250 + Math.random() * 250;
+      id = window.setTimeout(() => word(left > 1 ? left - 1 : 3 + Math.floor(Math.random() * 6)), pause);
+    };
+    word(5);
+    return () => window.clearTimeout(id);
+  }, [state]);
+
+  // Falando: as sílabas continuam enquanto o estado estiver na vez.
+  useEffect(() => {
+    const beat = state === 'speaking' ? BEAT_MS.speaking : undefined;
     if (!beat) return;
     const id = window.setInterval(() => {
       if (Math.random() < 0.8)

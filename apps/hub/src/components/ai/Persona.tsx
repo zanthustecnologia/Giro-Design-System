@@ -64,6 +64,12 @@ const BODY = {
  * bate no máximo uma sílaba a cada 170 a 280 ms (umas 4 por segundo), com força variando
  * entre sílaba forte e fraca. O pulso e o esticar são pequenos, como uma boca abrindo.
  */
+/**
+ * Rascunho: ouvir é quieto. Sem pulso a cada tecla: a cabeça inclina, os olhos acompanham o
+ * texto (avançam a cada tecla e voltam no fim da linha) e, quando a pessoa para de digitar,
+ * ela faz "uhum": um aceno curto e uma piscada.
+ */
+const LISTEN = { step: 0.11, start: -0.55, end: 0.7, pause: 0.6, nod: 26, tilt: 10, tiltRate: 4 };
 const TALK = { gap: [0.17, 0.28] as const, strength: [0.45, 1] as const, decay: 7, pulse: 0.05, stretch: 0.05, bob: 1.4, squeeze: 0.3 };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -128,6 +134,7 @@ export default function Persona({
     let jelly = 0;
     const talk = { next: 0, level: 0 };
     const bob = { y: 0, v: 0 };
+    const listen = { readX: LISTEN.start, lastKey: -Infinity, nodded: true, tilt: 0, side: 1, lastRaw: 0 };
 
     const wake = () => {
       if (!dozing) return;
@@ -241,6 +248,11 @@ export default function Persona({
         if (current === 'error') shake = 1;
         // Abriu o console ou o ponteiro chegou: uma piscada de quem nota.
         if (current === 'attention' && previous === 'rest') blinkT = 0;
+        if (current === 'listening') {
+          listen.side = Math.random() < 0.5 ? -1 : 1;
+          listen.readX = LISTEN.start;
+          listen.nodded = true;
+        }
         // Pronto: comemora com um pulinho.
         if (current === 'ready') start('hop');
         else if (!calm) act = undefined;
@@ -294,6 +306,11 @@ export default function Persona({
         wantX *= 0.3;
         wantY *= 0.3;
       }
+      // Ouvindo, os olhos acompanham o texto que a pessoa digita, um pouco abaixo.
+      if (current === 'listening') {
+        wantX = listen.readX;
+        wantY = 0.35;
+      }
       if (t < curious.until) {
         wantX *= 0.3;
         wantY = curious.y * 0.9;
@@ -304,7 +321,7 @@ export default function Persona({
       }
 
       // Os atos: cada um mexe nos olhos, no corpo e na expressão por um tempo.
-      let stretchGoal = 1 + (current === 'speaking' ? talk.level * TALK.stretch : live.impulse * 0.12);
+      let stretchGoal = 1 + (current === 'speaking' ? talk.level * TALK.stretch : current === 'listening' ? 0 : live.impulse * 0.12);
       if (act) {
         act.t += dt;
         const p = act.t;
@@ -397,6 +414,8 @@ export default function Persona({
       bob.v += (300 * (bobGoal - bob.y) - 16 * bob.v) * dt;
       bob.y += bob.v * dt;
       live.bob = bob.y;
+      listen.tilt += ((current === 'listening' ? listen.side * LISTEN.tilt : 0) - listen.tilt) * (1 - Math.exp(-dt * LISTEN.tiltRate));
+      live.headTilt = listen.tilt;
       live.stretch = stretch.value;
       live.jelly = jelly;
       live.ringX = ring.x;
@@ -408,7 +427,25 @@ export default function Persona({
 
       if (signal) {
         live.impulse = signal.current.impulse;
+        // Uma tecla: o estímulo subiu desde o último quadro.
+        const keyed = signal.current.impulse > listen.lastRaw + 0.05;
         signal.current.impulse = Math.max(0, signal.current.impulse - dt * PERSONA_MOTION.impulse.decay);
+        listen.lastRaw = signal.current.impulse;
+        if (current === 'listening') {
+          if (keyed) {
+            listen.readX += LISTEN.step;
+            if (listen.readX > LISTEN.end) listen.readX = LISTEN.start;
+            listen.lastKey = t;
+            listen.nodded = false;
+          }
+          // Parou de digitar: "uhum".
+          if (!listen.nodded && t - listen.lastKey > LISTEN.pause) {
+            listen.nodded = true;
+            bob.v += LISTEN.nod;
+            blinkT = 0;
+          }
+          live.impulse = 0;
+        }
         // Falando: as vogais só dizem que ela está falando; o ritmo é o das sílabas.
         talk.level *= Math.exp(-dt * TALK.decay);
         if (current === 'speaking') {

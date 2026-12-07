@@ -78,6 +78,8 @@ export interface PersonaLive {
   jelly: number;
   /** Rascunho: o aceno da fala: o corpo sobe e desce dentro do anel, no quadro de 48. */
   bob: number;
+  /** Rascunho: a cabeça inclinada, em graus (ouvindo). Gira o corpo e os olhos juntos. */
+  headTilt: number;
   /** Rascunho: a expressão agora (vazio = a do estado). */
   face?: PersonaFace;
   /** Rascunho: as duas chaves do laboratório. */
@@ -101,6 +103,7 @@ export const STILL: PersonaLive = {
   ringStretch: 1,
   jelly: 0,
   bob: 0,
+  headTilt: 0,
   eyes: true,
   soft: true,
 };
@@ -112,7 +115,11 @@ export const STILL: PersonaLive = {
  * posição em que a animação também assenta (PERSONA_PARTS).
  */
 export const personaStill = (state: PersonaState): PersonaLive =>
-  state === 'thinking' ? { ...STILL, spin: 180 } : state === 'speaking' ? { ...STILL, bob: -0.8, blink: 0.2 } : STILL;
+  state === 'thinking' ? { ...STILL, spin: 180 } : state === 'speaking'
+      ? { ...STILL, bob: -0.8, blink: 0.2 }
+      : state === 'listening'
+        ? { ...STILL, headTilt: 10, lookX: 0.2, lookY: 0.35 }
+        : STILL;
 
 /** Uma pose: os números que desenham um estado. */
 export interface PersonaPose {
@@ -202,7 +209,8 @@ export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   // Falando e ouvindo, a forma continua disco: muda o tamanho e pulsa.
   // Rascunho: falando fica do tamanho do repouso; fala com o corpo (aceno) e os olhos.
   speaking: { ...REST, halo: 0.3 },
-  listening: { ...REST, shapeW: 22, shapeH: 22, halo: 0.6 },
+  // Rascunho: ouvindo é quieto: um pouco maior que o repouso, cabeça inclinada, olhos no texto.
+  listening: { ...REST, shapeW: 20, shapeH: 20, halo: 0.6 },
   thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, shapeW: 6, shapeH: 6, orbit: 7, spin: 300, gaze: 0, eyes: 0 },
   found: { ...REST, shapeW: 19, shapeH: 17, corner: 0.6, gaze: 0, glow: 0.35 },
   working: { ...REST, ringSweep: 0.55, ringSegments: 4, shapeW: 11, shapeH: 11, corner: 0.34, spin: 420, gaze: 0, eyes: 0 },
@@ -342,8 +350,8 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const r = (Math.min(w, h) / 2) * corner;
   const rect = (x: number, y: number) =>
     soft
-      ? `<path d="${softBody(w * sx, h * sy, corner, jelly, live.time)}" fill="currentColor" transform="translate(${round(x)} ${round(y)}) rotate(${round(pose.tilt + live.spin)})"/>`
-      : `<rect x="${round(-w / 2)}" y="${round(-h / 2)}" width="${round(w)}" height="${round(h)}" rx="${round(r)}" fill="currentColor" transform="translate(${round(x)} ${round(y)}) rotate(${round(pose.tilt + live.spin)})"/>`;
+      ? `<path d="${softBody(w * sx, h * sy, corner, jelly, live.time)}" fill="currentColor" transform="translate(${round(x)} ${round(y)}) rotate(${round(pose.tilt + live.spin + live.headTilt)})"/>`
+      : `<rect x="${round(-w / 2)}" y="${round(-h / 2)}" width="${round(w)}" height="${round(h)}" rx="${round(r)}" fill="currentColor" transform="translate(${round(x)} ${round(y)}) rotate(${round(pose.tilt + live.spin + live.headTilt)})"/>`;
   // Ao passear, são duas formas opostas: o par mantém a simetria em volta do centro.
   const paired = pose.orbit > 0.3;
   const body = rect(gx + ox, gy + oy) + (paired ? rect(gx - ox, gy - oy) : '');
@@ -354,7 +362,7 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const eyes = eyesVisible > 0.01 ? eyesMarkup(face, Math.min(w * sx, h * sy), eyesVisible, live) : '';
   if (eyes) {
     const mask = `${uid}m`;
-    shape = `<defs><mask id="${mask}" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="48"><rect x="-24" y="-24" width="48" height="48" fill="white"/><g transform="translate(${round(gx + ox)} ${round(gy + oy)})">${eyes}</g></mask></defs><g mask="url(#${mask})">${shape}</g>`;
+    shape = `<defs><mask id="${mask}" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="48"><rect x="-24" y="-24" width="48" height="48" fill="white"/><g transform="translate(${round(gx + ox)} ${round(gy + oy)}) rotate(${round(live.headTilt)})">${eyes}</g></mask></defs><g mask="url(#${mask})">${shape}</g>`;
   }
   const ringTransform = soft
     ? ` transform="translate(${round(live.ringX)} ${round(live.ringY)}) scale(${round(1 / Math.sqrt(live.ringStretch))} ${round(Math.sqrt(live.ringStretch))})"`
