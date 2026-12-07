@@ -30,15 +30,25 @@ const body = new URLSearchParams({
   description: state === 'running' ? 'Rodando no GitHub Actions' : 'Log no GitHub Actions',
 });
 
-try {
-  const response = await fetch(`${GITLAB_API}/projects/${GITLAB_PROJECT}/statuses/${GITHUB_SHA}`, {
-    method: 'POST',
-    headers: { 'PRIVATE-TOKEN': token },
-    body,
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (response.ok) console.log(`GitLab: github / ${GITHUB_JOB} = ${state}.`);
-  else console.log(`::warning::O GitLab recusou o status (${response.status}): ${(await response.text()).slice(0, 200)}`);
-} catch (error) {
-  console.log(`::warning::Não foi possível avisar o GitLab: ${error.message}`);
+// A conexão até o GitLab às vezes cai no meio: tenta três vezes antes de desistir.
+for (const wait of [0, 5, 15]) {
+  if (wait) await new Promise((done) => setTimeout(done, wait * 1000));
+  try {
+    const response = await fetch(`${GITLAB_API}/projects/${GITLAB_PROJECT}/statuses/${GITHUB_SHA}`, {
+      method: 'POST',
+      headers: { 'PRIVATE-TOKEN': token },
+      body,
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (response.ok) {
+      console.log(`GitLab: github / ${GITHUB_JOB} = ${state}.`);
+      process.exit(0);
+    }
+    // Recusa do GitLab (token, permissão): tentar de novo não muda nada.
+    console.log(`::warning::O GitLab recusou o status (${response.status}): ${(await response.text()).slice(0, 200)}`);
+    process.exit(0);
+  } catch (error) {
+    console.log(`Não foi possível avisar o GitLab (${error.cause?.code ?? error.message}).${wait < 15 ? ' Tentando de novo.' : ''}`);
+  }
 }
+console.log('::warning::Não foi possível avisar o GitLab depois de três tentativas.');

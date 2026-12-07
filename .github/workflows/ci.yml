@@ -41,24 +41,24 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Avisar o GitLab que começou
         run: node scripts/gitlab-status.mjs running
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # O que o turbo já conferiu no push anterior não roda de novo.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .turbo/cache
           key: turbo-node-${{ github.sha }}
           restore-keys: turbo-node-
       - run: pnpm ci:node
       # O Hub compilado, para baixar e abrir sem rodar nada.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: success()
         with:
           name: hub
@@ -72,13 +72,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Avisar o GitLab que começou
         run: node scripts/gitlab-status.mjs running
       # Só o Node, para rodar o scripts/ci.mjs: os passos do Flutter não usam as dependências do Node.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
+          # Sem o cache do pnpm: este job não instala o pnpm.
+          package-manager-cache: false
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -86,7 +88,7 @@ jobs:
           cache: true
       - run: node scripts/ci.mjs flutter
       # O Widgetbook compilado, para baixar e abrir sem rodar nada.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: success()
         with:
           name: widgetbook
@@ -100,23 +102,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Avisar o GitLab que começou
         run: node scripts/gitlab-status.mjs running
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .turbo/cache
           key: turbo-storybook-${{ github.sha }}
           restore-keys: turbo-storybook-
       - run: pnpm ci:storybook
       # O Storybook compilado, para baixar e abrir sem rodar nada.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: success()
         with:
           name: storybook
