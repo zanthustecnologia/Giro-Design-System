@@ -87,7 +87,7 @@ svg.persona[data-state='ready'] {
   bottom: calc(100% + 8px);
   padding: 8px 14px;
   border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-lg);
   /* O texto passa por cima do conteúdo: a superfície do console, quase opaca, para ler bem. */
   background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
   backdrop-filter: blur(10px);
@@ -96,7 +96,11 @@ svg.persona[data-state='ready'] {
   font-size: var(--font-size-label-md);
   font-weight: var(--font-weight-title);
   line-height: var(--font-line-height-body-md);
-  white-space: nowrap;
+  /* Frases longas quebram a linha: o balão cresce para a esquerda até 260 px e depois para cima. */
+  width: max-content;
+  max-width: 260px;
+  text-align: left;
+  text-wrap: pretty;
   opacity: 0;
   transform: translateY(6px) scale(0.96);
   transform-origin: bottom right;

@@ -38,6 +38,12 @@ const INTRO = VOICE.intro;
 const INTRO_KEY = 'giro-ai-intro';
 /** Rascunho: ela já disse o nome do botão nesta sessão. */
 const GREET_KEY = 'giro-ai-greet';
+/** Rascunho: as dicas que ela já deu nesta sessão (não repete). */
+const TIPS_KEY = 'giro-ai-tips';
+/** Rascunho: quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
+const IDLE_PLAN = [25, 60, 85];
+/** O nome do botão, que ela diz no balão. */
+const LABEL = 'Usar com IA';
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
 const STALE_KEY = 'giro-ai-stale';
 
@@ -103,26 +109,104 @@ const load = (path: string) => {
 export default function AiFab({ versions, page }: AiFabProps) {
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
   const [hover, setHover] = useState(false);
-  // Rascunho: uma vez por sessão, ela diz o nome do botão sozinha, para ninguém deixar de achar.
-  const [greeting, setGreeting] = useState(false);
-  const greetTimer = useRef<number | undefined>(undefined);
+  /*
+   * Rascunho: o balão do canto. Passando o mouse, ela diz o nome do botão; sozinha, diz uma
+   * frase (`line`): o nome do botão na primeira vez da sessão e, quando ninguém mexe, o que dá
+   * para fazer (ver VOICE.idle).
+   */
+  const [line, setLine] = useState<string | null>(null);
+  const lineTimer = useRef<number | undefined>(undefined);
+  const bubbleText = phase === 'closed' ? (hover ? LABEL : line) : null;
+  const bubble = !!bubbleText;
+  // A última fala fica no balão enquanto ele some; cada fala nova é digitada de novo.
+  const [bubbleLine, setBubbleLine] = useState({ text: LABEL, turn: 0 });
+  const [bubbleTyping, setBubbleTyping] = useState(false);
   useEffect(() => {
-    if (sessionStorage.getItem(GREET_KEY)) return;
-    sessionStorage.setItem(GREET_KEY, '1');
-    greetTimer.current = window.setTimeout(() => setGreeting(true), 1200);
-    return () => window.clearTimeout(greetTimer.current);
-  }, []);
-  const bubble = phase === 'closed' && (hover || greeting);
-  const [bubbleTurn, setBubbleTurn] = useState(0);
-  useEffect(() => {
-    if (bubble) setBubbleTurn((count) => count + 1);
-  }, [bubble]);
-  // Terminou de dizer: o balão fica um pouco para ser lido e some (se não foi o ponteiro que chamou).
-  const greeted = () => {
-    if (!greeting) return;
-    window.clearTimeout(greetTimer.current);
-    greetTimer.current = window.setTimeout(() => setGreeting(false), 2600);
+    if (!bubbleText) return;
+    setBubbleLine((current) => ({ text: bubbleText, turn: current.turn + 1 }));
+    setBubbleTyping(true);
+  }, [bubbleText]);
+  // O que fazer quando ela terminar a fala sozinha (cochilar, depois de avisar).
+  const afterLine = useRef<(() => void) | undefined>(undefined);
+  // Terminou de dizer: o balão fica o tempo de ler e some (se não foi o ponteiro que chamou).
+  const bubbleSaid = () => {
+    setBubbleTyping(false);
+    if (hover || !line) return;
+    window.clearTimeout(lineTimer.current);
+    lineTimer.current = window.setTimeout(() => {
+      setLine(null);
+      afterLine.current?.();
+      afterLine.current = undefined;
+    }, readMs(line));
   };
+  // Para quem está fora do React (os ouvintes da página), o que está valendo agora.
+  const now = useRef({ phase, hover, line });
+  now.current = { phase, hover, line };
+  // Rascunho: ela fala sozinha. Na primeira vez da sessão, o nome do botão; depois, parada há
+  // um tempo, até três frases por página, e cochila depois de avisar. Mexeu de novo: "Voltei."
+  useEffect(() => {
+    // ?falar-rapido encurta as esperas (5 vezes), para testar.
+    const fast = new URLSearchParams(window.location.search).has('falar-rapido') ? 0.2 : 1;
+    const plan = IDLE_PLAN.map((seconds) => seconds * 1000 * fast);
+    const quiet = { at: Date.now(), said: 0, dozing: false };
+    const shown = JSON.parse(sessionStorage.getItem(TIPS_KEY) ?? '[]') as number[];
+    const say = (text: string, then?: () => void) => {
+      window.clearTimeout(lineTimer.current);
+      afterLine.current = then;
+      setLine(text);
+    };
+    const nextTip = () => {
+      const left = VOICE.idle.tips.map((_, index) => index).filter((index) => !shown.includes(index));
+      if (!left.length) return undefined;
+      const index = left[Math.floor(Math.random() * left.length)];
+      shown.push(index);
+      sessionStorage.setItem(TIPS_KEY, JSON.stringify(shown));
+      return VOICE.idle.tips[index];
+    };
+    let greet = 0;
+    if (!sessionStorage.getItem(GREET_KEY)) {
+      sessionStorage.setItem(GREET_KEY, '1');
+      greet = window.setTimeout(() => say(LABEL), 1200);
+    }
+    // Mexer conta como presença; teclar, rolar e clicar também cortam a fala.
+    const active = (event: Event) => {
+      quiet.at = Date.now();
+      if (quiet.dozing) {
+        quiet.dozing = false;
+        signal.current.act = 'wake';
+        say(VOICE.idle.back);
+        return;
+      }
+      if (event.type !== 'pointermove' && now.current.line) setLine(null);
+    };
+    const events = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const;
+    events.forEach((type) => window.addEventListener(type, active, { passive: true }));
+    const tick = window.setInterval(() => {
+      const { phase: current, hover: over, line: talking } = now.current;
+      const typing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
+      if (current !== 'closed' || over || talking || document.hidden || typing || quiet.dozing) return;
+      if (quiet.said >= plan.length || Date.now() - quiet.at < plan[quiet.said]) return;
+      const last = quiet.said === plan.length - 1;
+      const text = last ? VOICE.idle.rest : quiet.said === 0 && page ? VOICE.idle.page(page.title) : nextTip();
+      quiet.said += 1;
+      if (!text) return;
+      say(
+        text,
+        last
+          ? () => {
+              quiet.dozing = true;
+              signal.current.act = 'doze';
+            }
+          : undefined,
+      );
+    }, 1000);
+    return () => {
+      window.clearTimeout(greet);
+      window.clearInterval(tick);
+      events.forEach((type) => window.removeEventListener(type, active));
+    };
+  }, [page]);
+
   const [mode, setMode] = useState<AiMode>('link');
   const [task, setTask] = useState('');
   const [state, setState] = useState<Work>('rest');
@@ -440,9 +524,9 @@ export default function AiFab({ versions, page }: AiFabProps) {
       ? state
       : mood === 'found'
         ? 'found'
-        : speaking && open
+        : (speaking && open) || (bubbleTyping && !open)
           ? 'speaking'
-          : (mood ?? (thinking && open ? 'thinking' : open || hover || greeting ? 'attention' : 'rest'));
+          : (mood ?? (thinking && open ? 'thinking' : open || hover || line ? 'attention' : 'rest'));
 
   // O que ela diz de cada controle.
   const explanations: Record<string, string> = {
@@ -541,8 +625,8 @@ export default function AiFab({ versions, page }: AiFabProps) {
         <span className="aifab__label">Usar com IA</span>
         <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
           {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
-          {bubbleTurn > 0 && (
-            <Typed key={bubbleTurn} text="Usar com IA" onDone={greeted} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
+          {bubbleLine.turn > 0 && (
+            <Typed key={bubbleLine.turn} text={bubbleLine.text} onDone={bubbleSaid} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
           )}
         </span>
       </button>

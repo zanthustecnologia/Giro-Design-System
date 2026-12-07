@@ -107,6 +107,23 @@ export const VOICE = {
     'Eu fico no canto de todas as páginas, no botão Usar com IA.',
     'Escolha um exemplo e eu abro o console com ele.',
   ],
+  /**
+   * Rascunho: o que ela diz sozinha, no balão do canto, quando ninguém mexe. Primeiro o que dá
+   * para fazer na página; depois dicas reais do Giro para IA (sem repetir na sessão); antes de
+   * cochilar, avisa; ao voltarem a mexer, diz que voltou.
+   */
+  idle: {
+    page: (title: string) => `Se precisar, levo ${title} para a sua IA.`,
+    tips: [
+      'Me diga o que vai criar e eu encontro o que o Giro tem para isso.',
+      'Selecione um trecho da página e me chame: eu levo junto.',
+      'Cole um código no console e eu confiro com o Giro.',
+      'Fixe o Giro na sua IA uma vez, e não precisa colar mais nada.',
+      'Se a sua IA não abre links, uso o modo Texto e levo as páginas inteiras.',
+    ],
+    rest: 'Vou descansar um pouco. É só chegar perto.',
+    back: 'Voltei.',
+  },
   /** O botão que abre o console com uma tarefa de exemplo. */
   tryTask: (task: string) => `Abro o console com "${task}" para você ver o que eu encontro.`,
 };

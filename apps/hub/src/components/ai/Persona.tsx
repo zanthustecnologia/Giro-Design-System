@@ -82,14 +82,18 @@ const GLAD_ACTS: [PersonaAct, number][] = [
   ['wiggle', 0.2],
   ['look', 0.2],
 ];
-const BEHAVIOR = {
-  quiet: { actEvery: [20, 45] as const, dozeAfter: 90, acts: [['look', 1]] as [PersonaAct, number][], playful: false },
-  full: {
-    actEvery: [5, 10] as const,
-    dozeAfter: 25,
-    acts: [...IDLE_ACTS, ['spinring', 0.12], ['peek', 0.12]] as [PersonaAct, number][],
-    playful: true,
-  },
+interface Behavior {
+  /** De quanto em quanto tempo (s) ela faz algo sozinha. */
+  actEvery: [number, number];
+  /** Parada há quanto tempo (s), cochila. */
+  dozeAfter: number;
+  acts: [PersonaAct, number][];
+  /** Faz as brincadeiras (só em destaque). */
+  playful: boolean;
+}
+const BEHAVIOR: Record<'quiet' | 'full', Behavior> = {
+  quiet: { actEvery: [20, 45], dozeAfter: 90, acts: [['look', 1]], playful: false },
+  full: { actEvery: [5, 10], dozeAfter: 25, acts: [...IDLE_ACTS, ['spinring', 0.12], ['peek', 0.12]], playful: true },
 };
 /**
  * Rascunho: as reações e o humor.
