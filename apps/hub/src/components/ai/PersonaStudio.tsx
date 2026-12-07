@@ -48,6 +48,7 @@ export default function PersonaStudio() {
   const [state, setState] = useState<PersonaState>('rest');
   const [playing, setPlaying] = useState(false);
   const [eyes, setEyes] = useState(true);
+  const [big, setBig] = useState(true);
   const [soft, setSoft] = useState(true);
   const [dark, setDark] = useState(false);
   // Um sinal por personalidade: o ato e as batidas vão para todas.
@@ -56,6 +57,7 @@ export default function PersonaStudio() {
 
   useEffect(() => {
     setEyes(sketch.eyes);
+    setBig(sketch.eyeStyle === 'big');
     setSoft(sketch.soft);
     setDark(document.documentElement.dataset.theme === 'dark');
   }, []);
@@ -161,6 +163,16 @@ export default function PersonaStudio() {
             onPressedChange={(pressed) => {
               setEyes(pressed);
               setSketch({ eyes: pressed });
+            }}
+          />
+          <ToggleButton
+            mode="simple"
+            size="sm"
+            label="Olhos grandes"
+            pressed={big}
+            onPressedChange={(pressed) => {
+              setBig(pressed);
+              setSketch({ eyeStyle: pressed ? 'big' : 'dots' });
             }}
           />
           <ToggleButton

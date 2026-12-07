@@ -228,13 +228,14 @@ export default function Persona({
       const current = target.current;
       const goal = PERSONA_POSES[current];
       live.eyes = sketch.eyes;
+      live.eyeStyle = sketch.eyeStyle;
       live.soft = sketch.soft;
 
       if (still.matches) {
-        const key = `${current}${sketch.eyes}${sketch.soft}`;
+        const key = `${current}${sketch.eyes}${sketch.eyeStyle}${sketch.soft}`;
         if (drawn !== key) {
           g.removeAttribute('transform');
-          g.innerHTML = personaMarkup(goal, { ...personaStill(current), eyes: sketch.eyes, soft: sketch.soft }, uid, current);
+          g.innerHTML = personaMarkup(goal, { ...personaStill(current), eyes: sketch.eyes, eyeStyle: sketch.eyeStyle, soft: sketch.soft }, uid, current);
           drawn = key;
         }
         previous = current;

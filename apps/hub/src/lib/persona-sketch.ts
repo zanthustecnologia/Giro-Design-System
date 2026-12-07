@@ -6,12 +6,13 @@
  */
 export interface PersonaSketch {
   eyes: boolean;
+  eyeStyle: 'dots' | 'big';
   soft: boolean;
 }
 
 const KEY = 'giro-persona-sketch';
 
-export const sketch: PersonaSketch = { eyes: true, soft: true };
+export const sketch: PersonaSketch = { eyes: true, eyeStyle: 'big', soft: true };
 
 if (typeof window !== 'undefined') {
   try {

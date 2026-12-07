@@ -37,6 +37,19 @@ export const PERSONA_STATES: Record<PersonaState, { label: string; when: string 
  */
 export type PersonaFace = 'open' | 'wide' | 'happy' | 'closed' | 'squint';
 
+/** Rascunho: o desenho dos olhos. */
+export type PersonaEyeStyle = 'dots' | 'big';
+
+/**
+ * Rascunho: as medidas de cada estilo, para a forma de 18. Largura e altura de cada olho, a
+ * distância do centro de cada um ao meio do rosto, o canto, a altura no rosto, quanto o olhar
+ * anda e a espessura do traço nas expressões desenhadas (feliz, fechado, apertado).
+ */
+const EYE_STYLES: Record<PersonaEyeStyle, { w: number; h: number; gap: number; corner: number; y: number; travel: number; rise: number; stroke: number; depth: number }> = {
+  dots: { w: 2.7, h: 3.7, gap: 3.4, corner: 1, y: -0.7, travel: 0.75, rise: 0.32, stroke: 0.5, depth: 0 },
+  big: { w: 4.4, h: 5.6, gap: 3.3, corner: 0.62, y: -0.3, travel: 0.8, rise: 0.22, stroke: 0.36, depth: 0.12 },
+};
+
 /** A expressão de cada estado (um ato pode trocar por um instante). */
 export const PERSONA_FACES: Record<PersonaState, PersonaFace> = {
   rest: 'open',
@@ -86,8 +99,10 @@ export interface PersonaLive {
   talkWaves: number[];
   /** Rascunho: a expressão agora (vazio = a do estado). */
   face?: PersonaFace;
-  /** Rascunho: as duas chaves do laboratório. */
+  /** Rascunho: as chaves do laboratório. */
   eyes: boolean;
+  /** Rascunho: pontos (pequenos e afastados) ou grandes (quadrados de cantos redondos, juntos, quase o rosto todo). */
+  eyeStyle: PersonaEyeStyle;
   soft: boolean;
 }
 
@@ -111,6 +126,7 @@ export const STILL: PersonaLive = {
   waves: [],
   talkWaves: [],
   eyes: true,
+  eyeStyle: 'big',
   soft: true,
 };
 
@@ -208,7 +224,7 @@ const REST: PersonaPose = {
 };
 
 // Rascunho: Encontrou é um quadrado de cantos bem redondos sem giro
-// (era losango, onde os olhos ficavam tortos) e o erro fica com 12 (era 8): cabem os olhos.
+// (era losango, onde os olhos ficavam tortos) e o erro fica com 14 (era 8): cabem os olhos.
 export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   rest: REST,
   attention: { ...REST, gaze: 1.8, halo: 0.45 },
@@ -221,7 +237,7 @@ export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   found: { ...REST, shapeW: 19, shapeH: 17, corner: 0.6, gaze: 0, glow: 0.35 },
   working: { ...REST, ringSweep: 0.55, ringSegments: 4, shapeW: 11, shapeH: 11, corner: 0.34, spin: 420, gaze: 0, eyes: 0 },
   ready: { ...REST, shapeW: 27, shapeH: 27, gaze: 0, glow: 0.5 },
-  error: { ...REST, shapeW: 12, shapeH: 12, gaze: 0 },
+  error: { ...REST, shapeW: 14, shapeH: 14, gaze: 0 },
 };
 
 /** Graus por segundo de giro de uma pose (0 = parada). */
@@ -294,35 +310,42 @@ const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: Pers
   const k = size / 18;
   const show = clamp((size - 9) / 5) * clamp(visible);
   if (show < 0.05) return '';
-  const ew = 2.7 * k * show;
-  const eh = 3.7 * k * show;
-  const gap = 3.4 * k;
+  const style = EYE_STYLES[live.eyeStyle] ?? EYE_STYLES.dots;
+  const ew = style.w * k * show;
+  const eh = style.h * k * show;
+  const gap = style.gap * k;
   // Os olhos vão até perto da borda; o corpo vai menos (gaze), e chega depois.
-  const lx = live.lookX * (size / 2 - gap - ew) * 0.75;
-  const ly = live.lookY * (size / 2) * 0.32 - 0.7 * k;
-  const open = 1 - clamp(live.blink) * 0.88;
-  const stroke = round(Math.max(0.7, ew * 0.5));
+  const lx = live.lookX * (size / 2 - gap - ew / 2) * style.travel;
+  const ly = live.lookY * (size / 2) * style.rise + style.y * k;
+  const open = 1 - clamp(live.blink) * 0.86;
+  const stroke = round(Math.max(0.7, ew * style.stroke));
   const line = (path: string) => `<path d="${path}" fill="none" stroke="black" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`;
   return [-1, 1]
     .map((side) => {
+      // Olhando de lado, o olho daquele lado cresce um pouco e o outro encolhe: dá volume.
+      const depth = 1 + side * live.lookX * style.depth;
+      const w = ew * depth;
+      const h = eh * depth;
       const x = side * gap + lx;
       const y = ly;
       switch (face) {
         case 'happy':
-          return line(`M${round(x - ew * 0.72)} ${round(y + eh * 0.2)}Q${round(x)} ${round(y - eh * 0.75)} ${round(x + ew * 0.72)} ${round(y + eh * 0.2)}`);
+          return line(`M${round(x - w * 0.45)} ${round(y + h * 0.18)}Q${round(x)} ${round(y - h * 0.62)} ${round(x + w * 0.45)} ${round(y + h * 0.18)}`);
         case 'closed':
-          return line(`M${round(x - ew * 0.72)} ${round(y)}Q${round(x)} ${round(y + eh * 0.5)} ${round(x + ew * 0.72)} ${round(y)}`);
+          return line(`M${round(x - w * 0.45)} ${round(y)}Q${round(x)} ${round(y + h * 0.42)} ${round(x + w * 0.45)} ${round(y)}`);
         case 'squint': {
           // >  < : as pontas apontam para o centro do rosto.
-          const tip = x - side * ew * 0.5;
-          const back = x + side * ew * 0.45;
-          return line(`M${round(back)} ${round(y - eh * 0.38)}L${round(tip)} ${round(y)}L${round(back)} ${round(y + eh * 0.38)}`);
+          const tip = x - side * w * 0.32;
+          const back = x + side * w * 0.3;
+          return line(`M${round(back)} ${round(y - h * 0.32)}L${round(tip)} ${round(y)}L${round(back)} ${round(y + h * 0.32)}`);
         }
         default: {
-          const grow = face === 'wide' ? 1.18 : 1;
-          const rw = ew * grow;
-          const rh = Math.max(0.6, eh * grow * open);
-          return `<rect x="${round(x - rw / 2)}" y="${round(y - rh / 2)}" width="${round(rw)}" height="${round(rh)}" rx="${round(Math.min(rw, rh) / 2)}" fill="black"/>`;
+          const grow = face === 'wide' ? 1.12 : 1;
+          const rw = w * grow;
+          // Piscando, o olho achata até virar uma barra.
+          const rh = Math.max(0.6 * k, h * grow * open);
+          const rx = (Math.min(rw, rh) / 2) * style.corner;
+          return `<rect x="${round(x - rw / 2)}" y="${round(y - rh / 2)}" width="${round(rw)}" height="${round(rh)}" rx="${round(rx)}" fill="black"/>`;
         }
       }
     })
@@ -393,8 +416,11 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const eyes = eyesVisible > 0.01 ? eyesMarkup(face, faceSize, eyesVisible, live) : '';
   const head = `translate(${round(gx + ox)} ${round(gy + oy)}) rotate(${round(live.headTilt)})`;
   const waves = inwardEcho(live.waves) + talkEcho(live.talkWaves);
+  let glowMask = '';
   if (eyes) {
     const mask = `${uid}m`;
+    // O brilho atrás do corpo leva os mesmos recortes: senão aparece pelos olhos.
+    glowMask = ` mask="url(#${mask})"`;
     shape = `<defs><mask id="${mask}" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="48"><rect x="-24" y="-24" width="48" height="48" fill="white"/><g transform="${head}">${eyes}</g></mask></defs><g mask="url(#${mask})">${shape}</g>`;
   }
   const ringTransform = soft
@@ -403,7 +429,7 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const outer = `<g${ringTransform}>${ring(RING, pose.ringWidth, pose.ringSweep, pose.ringSegments, -90 - live.spin / 2)}</g>`;
   const halo = clamp(pose.halo);
   const haloRing = halo > 0.01 ? ring(PERSONA_GEOMETRY.halo, 1, 1, 1, 0, ` opacity="${round(halo * 0.45)}"`) : '';
-  return `${glow(uid, pose.glow, body)}${haloRing}${outer}${echo(live.echoes)}${shape}${waves}`;
+  return `<g${glowMask}>${glow(uid, pose.glow, body)}</g>${haloRing}${outer}${echo(live.echoes)}${shape}${waves}`;
 }
 
 /** O SVG completo de um estado, com a cor resolvida: para baixar e levar ao Figma. */
