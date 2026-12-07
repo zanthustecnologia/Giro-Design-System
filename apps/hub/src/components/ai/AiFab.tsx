@@ -36,14 +36,12 @@ const MOOD_MS = { listening: 900, found: 1100 };
  */
 const INTRO = VOICE.intro;
 const INTRO_KEY = 'giro-ai-intro';
-/** Rascunho: ela já disse o nome do botão nesta sessão. */
+/** Rascunho: ela já cumprimentou nesta sessão. */
 const GREET_KEY = 'giro-ai-greet';
 /** Rascunho: as dicas que ela já deu nesta sessão (não repete). */
 const TIPS_KEY = 'giro-ai-tips';
 /** Rascunho: quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
 const IDLE_PLAN = [25, 60, 85];
-/** O nome do botão, que ela diz no balão. */
-const LABEL = 'Usar com IA';
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
 const STALE_KEY = 'giro-ai-stale';
 
@@ -110,16 +108,16 @@ export default function AiFab({ versions, page }: AiFabProps) {
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
   const [hover, setHover] = useState(false);
   /*
-   * Rascunho: o balão do canto. Passando o mouse, ela diz o nome do botão; sozinha, diz uma
-   * frase (`line`): o nome do botão na primeira vez da sessão e, quando ninguém mexe, o que dá
+   * Rascunho: o balão do canto. Passando o mouse, ela oferece ajuda (VOICE.fab); sozinha, diz uma
+   * frase (`line`): o cumprimento na primeira vez da sessão e, quando ninguém mexe, o que dá
    * para fazer (ver VOICE.idle).
    */
   const [line, setLine] = useState<string | null>(null);
   const lineTimer = useRef<number | undefined>(undefined);
-  const bubbleText = phase === 'closed' ? (hover ? LABEL : line) : null;
+  const bubbleText = phase === 'closed' ? (hover ? VOICE.fab.hover : line) : null;
   const bubble = !!bubbleText;
   // A última fala fica no balão enquanto ele some; cada fala nova é digitada de novo.
-  const [bubbleLine, setBubbleLine] = useState({ text: LABEL, turn: 0 });
+  const [bubbleLine, setBubbleLine] = useState({ text: VOICE.fab.hover, turn: 0 });
   const [bubbleTyping, setBubbleTyping] = useState(false);
   useEffect(() => {
     if (!bubbleText) return;
@@ -142,7 +140,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
   // Para quem está fora do React (os ouvintes da página), o que está valendo agora.
   const now = useRef({ phase, hover, line });
   now.current = { phase, hover, line };
-  // Rascunho: ela fala sozinha. Na primeira vez da sessão, o nome do botão; depois, parada há
+  // Rascunho: ela fala sozinha. Na primeira vez da sessão, cumprimenta; depois, parada há
   // um tempo, até três frases por página, e cochila depois de avisar. Mexeu de novo: "Voltei."
   useEffect(() => {
     // ?falar-rapido encurta as esperas (5 vezes), para testar.
@@ -166,7 +164,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
     let greet = 0;
     if (!sessionStorage.getItem(GREET_KEY)) {
       sessionStorage.setItem(GREET_KEY, '1');
-      greet = window.setTimeout(() => say(LABEL), 1200);
+      greet = window.setTimeout(() => say(VOICE.fab.hello), 1200);
     }
     // Mexer conta como presença; teclar, rolar e clicar também cortam a fala.
     const active = (event: Event) => {

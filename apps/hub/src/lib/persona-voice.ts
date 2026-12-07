@@ -112,6 +112,11 @@ export const VOICE = {
    * para fazer na página; depois dicas reais do Giro para IA (sem repetir na sessão); antes de
    * cochilar, avisa; ao voltarem a mexer, diz que voltou.
    */
+  /** Rascunho: o balão do botão do canto. Passando o mouse, e na primeira vez da sessão. */
+  fab: {
+    hover: 'Te ajudo com o Giro?',
+    hello: 'Olá! Te ajudo com o Giro?',
+  },
   idle: {
     page: (title: string) => `Se precisar, levo ${title} para a sua IA.`,
     tips: [
