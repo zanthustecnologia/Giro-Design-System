@@ -209,7 +209,8 @@ export const PERSONA_MOTION = {
   /** Tremida no erro: amplitude no quadro de 48 e quanto cai por segundo. */
   shake: { amplitude: 2.4, decay: 1.8 },
   /** A fala: passo por letra (ms), variação, pausas e o tempo de leitura de uma frase longa. */
-  typing: { minMs: 14, maxMs: 38, sentenceMs: 1500, jitter: [0.6, 1.4] as const, commaMs: 170, periodMs: 340 },
+  // Rascunho: no ritmo de quem fala (umas 15 a 20 letras por segundo), não de quem imprime.
+  typing: { minMs: 45, maxMs: 70, sentenceMs: 3200, jitter: [0.6, 1.4] as const, commaMs: 280, periodMs: 520 },
 };
 
 /** Estados que soltam o eco, a assinatura dela. */
