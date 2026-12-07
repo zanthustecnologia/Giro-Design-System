@@ -134,8 +134,12 @@ A cor continua sendo uma só por vez, de um token: Erro usa `--color-icon-alert`
 ### 8. Ela fala sozinha
 
 - **Ao chegar numa página**, ela comenta a página uma vez por sessão (`apps/hub/src/lib/persona-arrival.ts`, com as frases em `VOICE.arrive`).
-  - O comentário espera 1,2 s sem rolagem nem digitação. Se a pessoa não parar em 10 s, ela desiste.
-  - Algumas páginas têm frase própria; as outras usam a frase do grupo (Estilos, Temas e tokens, Diretrizes, Padrões, Tokens de componente, Giro e IA) ou a do changelog. A Home e as páginas de IA que já têm o console em destaque ficam em silêncio.
+  - O comentário espera uma pausa de 1,2 s sem rolagem, clique ou tecla, por até 30 s. Um campo com foco só a cala enquanto a pessoa digita.
+  - Depois que ela começa, rolar não corta a fala: quem lê rola, e a fala sumia antes de ser lida. Só clique ou tecla interrompem.
+  - Cada página tem a sua frase, em tom de colega de design: uma ideia da página, e não um resumo dela. Exemplo, em Espaçamento na prática: "Espaço também agrupa: o que está perto parece junto." Nada de "diretriz", e nada de "levo para a sua IA" em toda frase.
+  - As páginas de tokens de componente dividem uma frase: "O Button desmontado: as partes e o token de cada uma." Uma página nova, sem frase própria, usa a do grupo dela.
+  - No Changelog, ela diz a versão de cada pacote. O Giro não tem um número só.
+  - A Home e as páginas de IA que já têm o console em destaque ficam em silêncio.
 - **Sem ninguém mexer**, ela fala aos 25, 60 e 85 s: o nome da página, uma dica e, por último, "Vou descansar um pouco. É só chegar perto." Depois cochila.
 - Quando a pessoa volta a mexer, ela acorda e diz "Voltei."
 
