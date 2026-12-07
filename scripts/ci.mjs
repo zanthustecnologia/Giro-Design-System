@@ -33,7 +33,12 @@ const GENERATED = [
 ];
 
 const generatedUpToDate = () => {
-  const changed = spawnSync('git', ['status', '--porcelain', '--', ...GENERATED], { encoding: 'utf8' }).stdout.trim();
+  // Compara o conteúdo (git diff) e procura arquivos novos. O git status não serve: no Windows,
+  // ele marca como mudado um arquivo que só tem outro fim de linha.
+  const git = (...args) => spawnSync('git', args, { encoding: 'utf8' }).stdout.trim();
+  const changed = [git('diff', '--name-only', 'HEAD', '--', ...GENERATED), git('ls-files', '--others', '--exclude-standard', '--', ...GENERATED)]
+    .filter(Boolean)
+    .join('\n');
   if (!changed) return true;
   console.error(`Estes arquivos gerados mudaram no build e não estão no commit:\n${changed}`);
   console.error('Rode "pnpm build" (ou o build do pacote) na sua máquina e faça commit deles.');
@@ -57,7 +62,11 @@ const JOBS = {
     { title: 'Testes do Widgetbook', ...script('apps/widgetbook-flutter', 'test') },
     { title: 'Build web do Widgetbook', ...script('apps/widgetbook-flutter', 'build-widgetbook') },
   ],
-  storybook: [{ title: 'Build do Storybook', ...script('apps/storybook-react', 'build-storybook') }],
+  storybook: [
+    // Numa máquina limpa, o Storybook precisa dos pacotes do workspace já construídos (o dist do React).
+    { title: 'Build dos pacotes que o Storybook usa', command: 'pnpm turbo run build --filter=storybook-react^...' },
+    { title: 'Build do Storybook', ...script('apps/storybook-react', 'build-storybook') },
+  ],
 };
 
 const job = process.argv[2];
@@ -66,6 +75,9 @@ if (!steps) {
   console.error(`Job desconhecido: "${job}". Use: ${Object.keys(JOBS).join(', ')}.`);
   process.exit(1);
 }
+// Como no GitLab, que já define CI=true: sem ela, o vitest do React fica esperando mudanças
+// em vez de terminar, e o job nunca acaba na sua máquina.
+process.env.CI = 'true';
 // No job do Flutter, a falta do Flutter é erro (sem isso, o scripts/flutter.mjs só avisa e pula).
 if (job === 'flutter') process.env.GIRO_REQUIRE_FLUTTER = '1';
 

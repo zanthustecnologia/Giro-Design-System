@@ -54,7 +54,7 @@ São três jobs. Cada um é um comando só, e você pode rodar o mesmo comando n
 | --- | --- | --- |
 | `node` | `pnpm ci:node` | Lint, tipos, testes e build do React, dos tokens, do utilities, do MCP e do Hub; os testes dos scripts de lançamento; as respostas da IA do Hub (mínimo de 90% de acertos); e se os arquivos gerados estão no commit |
 | `flutter` | `pnpm ci:flutter` | O analyzer e os testes do `flutter_giro` e do Widgetbook, e o build web do Widgetbook |
-| `storybook` | `pnpm ci:storybook` | Se o Storybook compila |
+| `storybook` | `pnpm ci:storybook` | Se o Storybook compila (antes, constrói os pacotes que ele usa) |
 
 Os passos de cada job estão em [`scripts/ci.mjs`](../scripts/ci.mjs). A configuração do GitLab está em [`.gitlab-ci.yml`](../.gitlab-ci.yml), comentada.
 
@@ -97,4 +97,5 @@ Não é obrigatório: a CI roda de qualquer jeito. Mas, numa mudança grande, ro
 
 - **Versões:** Node, pnpm e Flutter estão fixos no `.gitlab-ci.yml` (`variables`). Para atualizar, mude ali e confira se o pipeline passa.
 - **Um passo novo:** acrescente em `scripts/ci.mjs`, no job certo. O `.gitlab-ci.yml` não muda.
+- **Testes do React na CI:** rodam com no máximo 2 processos e 20 s por teste (`packages/react/vitest.config.ts`), porque o runner divide a máquina com os outros jobs. Na sua máquina, o limite continua o padrão (5 s).
 - **Cache:** os pacotes do pnpm, do Flutter e o resultado do turbo ficam guardados entre pipelines. Se algo estranho acontecer, limpe em **Build → Pipelines → Clear runner caches**.
