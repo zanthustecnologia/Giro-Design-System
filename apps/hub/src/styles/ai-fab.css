@@ -37,9 +37,13 @@ body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock 
   transition: color 0.3s ease;
 }
 
-/* Rascunho: no erro, ela fica com a cor de alerta e volta à da marca quando passa. */
+/* Rascunho: no erro, ela fica com a cor de alerta; no Pronto, com a de sucesso. Volta à da marca quando passa. */
 svg.persona[data-state='error'] {
   color: var(--color-icon-alert);
+}
+
+svg.persona[data-state='ready'] {
+  color: var(--color-icon-success);
 }
 
 /* ---------- O botão ---------- */
