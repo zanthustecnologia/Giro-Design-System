@@ -204,6 +204,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/popover/README.md",
     "example": "GiroPopover(\n  side: GiroPosition.bottom,\n  content: const Padding(\n    padding: EdgeInsets.all(GiroTokens.spaceInsetMd),\n    child: Text('Entrega prevista para amanhã.'),\n  ),\n  builder: (context, popover) => GiroButton.outlined(\n    text: 'Detalhes',\n    onPressed: popover.toggle,\n  ),\n)\n\n// Aberto pelo app, com o gatilho só como âncora\nfinal popover = GiroPopoverController();\n\nGiroPopover(\n  controller: popover,\n  asAnchor: true,\n  content: dica,\n  builder: (context, _) => campo,\n)\n// popover.open(); popover.close();"
   },
+  "ProgressIndicator": {
+    "status": "theme",
+    "widget": "LinearProgressIndicator",
+    "flutterOnly": true,
+    "widgetbook": "componentes/progressindicator/playground",
+    "readme": "lib/src/components/progress_indicator/README.md",
+    "example": "Column(\n  children: [\n    // Sem saber quanto falta: o indicador corre sem parar.\n    const LinearProgressIndicator(semanticsLabel: 'Carregando pedidos'),\n    // Com o andamento, de 0 a 1.\n    LinearProgressIndicator(value: enviados / total, semanticsLabel: 'Enviando arquivos'),\n    const CircularProgressIndicator(semanticsLabel: 'Carregando'),\n  ],\n)"
+  },
   "Quantity": {
     "status": "giro",
     "widget": "GiroQuantity",
@@ -325,7 +333,6 @@ export const FLUTTER_HIDDEN: string[] = [
 /** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = [
   "Autocomplete",
-  "ProgressIndicator",
   "Slider",
   "TimePicker"
 ];

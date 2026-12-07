@@ -28,6 +28,7 @@ import 'stories/popover/popover_story.dart';
 import 'stories/search/search_story.dart';
 import 'stories/segmented_button/segmented_button_story.dart';
 import 'stories/snackbar/snackbar_story.dart';
+import 'stories/progress_indicator/progress_indicator_story.dart';
 import 'stories/quantity/quantity_story.dart';
 import 'stories/radio/radio_story.dart';
 import 'stories/switch/switch_story.dart';
@@ -71,6 +72,7 @@ List<WidgetbookNode> giroDirectories() => [
           navigationDrawerStory(),
           navigationRailStory(),
           popoverStory(),
+          progressIndicatorStory(),
           quantityStory(),
           radioStory(),
           searchStory(),

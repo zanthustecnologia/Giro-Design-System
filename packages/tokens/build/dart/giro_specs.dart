@@ -1458,6 +1458,34 @@ class GiroPopoverSpec {
   static const double closeRadius = GiroTokens.radiusRound;
 }
 
+/// Tokens do componente (`--progress-indicator-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroProgressIndicatorSpec {
+  const GiroProgressIndicatorSpec(this.colors);
+
+  factory GiroProgressIndicatorSpec.of(BuildContext context) => GiroProgressIndicatorSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--progress-indicator-color`
+  Color get color => colors.interactivePrimaryDefault;
+
+  /// `--progress-indicator-track-color`
+  Color get trackColor => colors.borderSubtle;
+
+  /// `--progress-indicator-radius`
+  static const double radius = GiroTokens.radiusFull;
+
+  /// `--progress-indicator-linear-height`
+  static const double linearHeight = GiroTokens.borderWidthStrong;
+
+  /// `--progress-indicator-circular-size`
+  static const double circularSize = GiroTokens.sizeComponentMd;
+
+  /// `--progress-indicator-circular-stroke-width`
+  static const double circularStrokeWidth = GiroTokens.borderWidthStrong;
+}
+
 /// Tokens do componente (`--quantity-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
 class GiroQuantitySpec {

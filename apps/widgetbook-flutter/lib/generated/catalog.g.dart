@@ -438,6 +438,20 @@ GiroPopover(
 )
 // popover.open(); popover.close();''',
   ),
+  'ProgressIndicator': GiroDoc(
+    widget: 'LinearProgressIndicator',
+    summary: 'Barra ou círculo que mostra que algo está carregando, com o andamento quando se sabe.',
+    example: r'''
+Column(
+  children: [
+    // Sem saber quanto falta: o indicador corre sem parar.
+    const LinearProgressIndicator(semanticsLabel: 'Carregando pedidos'),
+    // Com o andamento, de 0 a 1.
+    LinearProgressIndicator(value: enviados / total, semanticsLabel: 'Enviando arquivos'),
+    const CircularProgressIndicator(semanticsLabel: 'Carregando'),
+  ],
+)''',
+  ),
   'Quantity': GiroDoc(
     widget: 'GiroQuantity',
     summary: 'Campo numérico com botões de mais e menos.',

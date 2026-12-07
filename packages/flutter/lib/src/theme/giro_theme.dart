@@ -17,6 +17,7 @@ import '../components/menu/menu_theme.dart';
 import '../components/navigation_bar/navigation_bar_theme.dart';
 import '../components/navigation_drawer/navigation_drawer_theme.dart';
 import '../components/navigation_rail/navigation_rail_theme.dart';
+import '../components/progress_indicator/progress_indicator_theme.dart';
 import '../components/radio/radio_theme.dart';
 import '../components/search/search_theme.dart';
 import '../components/switch/switch_theme.dart';
@@ -122,6 +123,7 @@ ThemeData applyGiroTheme(
     tooltipTheme: giroTooltipTheme(GiroTooltipSpec(colors), font),
     snackBarTheme: giroSnackBarTheme(GiroToastSpec(colors), font),
     badgeTheme: giroBadgeTheme(GiroBadgeSpec(colors), font),
+    progressIndicatorTheme: giroProgressIndicatorTheme(GiroProgressIndicatorSpec(colors)),
     dividerTheme: giroDividerTheme(GiroDividerSpec(colors)),
     drawerTheme: giroDrawerTheme(GiroDrawerSpec(colors)),
     listTileTheme: giroListTileTheme(GiroListItemSpec(colors), font),

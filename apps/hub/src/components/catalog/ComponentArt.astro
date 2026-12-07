@@ -293,6 +293,16 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
     )
   }
   {
+    name === 'ProgressIndicator' && (
+      <g>
+        <path class="soft" d="M28.5 34.5h103" />
+        <path class="accent" d="M28.5 34.5h58" />
+        <circle class="soft" cx="80" cy="62.5" r="12" />
+        <path class="accent" d="M80 50.5a12 12 0 0 1 12 12" />
+      </g>
+    )
+  }
+  {
     name === 'Quantity' && (
       <g>
         <rect x="40.5" y="34.5" width="79" height="28" rx="6" />

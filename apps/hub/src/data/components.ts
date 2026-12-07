@@ -56,6 +56,7 @@ const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'NavigationDrawer', summary: 'Gaveta lateral com todas as seções do app, para quando não cabem na barra de baixo.' },
   { name: 'NavigationRail', summary: 'Coluna de navegação à esquerda, para janelas largas como tablet e desktop.' },
   { name: 'Popover', summary: 'Painel flutuante com conteúdo interativo, preso a um elemento.', storybook: 'Popover' },
+  { name: 'ProgressIndicator', summary: 'Barra ou círculo que mostra que algo está carregando, com o andamento quando se sabe.' },
   { name: 'Quantity', summary: 'Campo numérico com botões de mais e menos.', storybook: 'Quantity' },
   { name: 'Radio', summary: 'Escolhe exatamente uma opção dentro de um grupo.', storybook: 'Radio' },
   { name: 'Search', summary: 'Campo de busca com botão para limpar.', storybook: 'Search' },

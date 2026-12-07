@@ -426,6 +426,12 @@
   --popover-radius: var(--radius-sm);
   --popover-close-background: var(--color-surface-default);
   --popover-close-radius: var(--radius-round);
+  --progress-indicator-color: var(--color-interactive-primary-default);
+  --progress-indicator-track-color: var(--color-border-subtle);
+  --progress-indicator-radius: var(--radius-full);
+  --progress-indicator-linear-height: var(--border-width-strong);
+  --progress-indicator-circular-size: var(--size-component-md);
+  --progress-indicator-circular-stroke-width: var(--border-width-strong);
   --quantity-gap-sm: var(--space-gap-2xs);
   --quantity-gap-lg: var(--space-gap-xs);
   --quantity-input-font-family: var(--font-family-body);

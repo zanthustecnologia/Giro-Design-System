@@ -26,6 +26,7 @@ final Map<String, Object? Function(ThemeData)> _themeOf = {
   'DataTable': (t) => t.dataTableTheme,
   'Divider': (t) => t.dividerTheme,
   'Drawer': (t) => t.drawerTheme,
+  'LinearProgressIndicator': (t) => t.progressIndicatorTheme,
   'ListTile': (t) => t.listTileTheme,
   'MenuAnchor': (t) => t.menuTheme,
   'NavigationBar': (t) => t.navigationBarTheme,

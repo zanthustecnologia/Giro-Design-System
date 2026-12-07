@@ -150,6 +150,13 @@
       "widgetbook": "componentes/popover/playground",
       "readme": "lib/src/components/popover/README.md"
     },
+    "ProgressIndicator": {
+      "status": "theme",
+      "widget": "LinearProgressIndicator",
+      "flutterOnly": true,
+      "widgetbook": "componentes/progressindicator/playground",
+      "readme": "lib/src/components/progress_indicator/README.md"
+    },
     "Quantity": {
       "status": "giro",
       "widget": "GiroQuantity",
@@ -243,7 +250,6 @@
   ],
   "flutterOnly": [
     "Autocomplete",
-    "ProgressIndicator",
     "Slider",
     "TimePicker"
   ]
