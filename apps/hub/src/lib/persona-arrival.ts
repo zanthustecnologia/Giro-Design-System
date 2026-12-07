@@ -10,7 +10,7 @@ export function personaArrival(pathname: string): string | undefined {
   const path = pathname.replace(/\/$/, '') || '/';
   const fixed = VOICE.arrive.fixed[path];
   if (fixed !== undefined) return fixed || undefined;
-  if (path === '/changelog') return VOICE.arrive.changelog(VERSIONS.react);
+  if (path === '/changelog') return VOICE.arrive.changelog(VERSIONS);
   const page = AI_PAGES.find((entry) => entry.path === path);
   return page ? VOICE.arrive.group(page.group, page.title) : undefined;
 }

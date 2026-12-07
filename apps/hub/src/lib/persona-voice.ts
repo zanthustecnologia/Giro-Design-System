@@ -67,7 +67,9 @@ export const VOICE = {
       : 'Você está no React: volto às props do @giro-ds/react.',
   /** Abriu com um trecho selecionado na página e ainda sem tarefa. */
   excerpt: 'Levo junto o trecho que você selecionou. Me diga o que fazer com ele.',
-  changelog: (version: string) => `A versão atual é a ${version}. O que mudou em cada versão está no Changelog.`,
+  /** Cada pacote tem a própria versão: o Giro não tem um número só. */
+  changelog: (v: { react: string; tokens: string; flutter: string }) =>
+    `Hoje, o React está na ${v.react}, os tokens na ${v.tokens} e o Flutter na ${v.flutter}. O que mudou em cada versão está no Changelog.`,
   noGiro: `${noGiro} Copie e cole na IA para ela refazer com o Giro.`,
   working: 'Montando o texto…',
   ready: 'Pronto. Cole na conversa da IA.',
@@ -172,7 +174,8 @@ export const VOICE = {
       '/ia/revisar': 'A IA acelera, mas o olhar final é seu. Aqui está o que conferir.',
       '/ia/arquivos': 'O Giro inteiro em texto, para qualquer IA ler.',
     } as Record<string, string>,
-    changelog: (version: string) => `O Giro está na ${version}. Aqui você vê o que mudou em cada versão.`,
+    changelog: (v: { react: string; tokens: string; flutter: string }) =>
+      `Cada pacote tem a sua versão: React ${v.react}, tokens ${v.tokens} e Flutter ${v.flutter}.`,
     /** Uma página nova, sem frase própria, fala pelo grupo dela. */
     group: (group: string, title: string) =>
       (({

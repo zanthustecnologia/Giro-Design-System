@@ -626,7 +626,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
       : direct.props.length
         ? VOICE.prop(direct.props[0].component, direct.props)
         : direct.facts.some((fact) => fact.kind === 'changelog')
-          ? VOICE.changelog(versions.react)
+          ? VOICE.changelog(versions)
           : '';
   const answer = isCode
     ? reviewed()
