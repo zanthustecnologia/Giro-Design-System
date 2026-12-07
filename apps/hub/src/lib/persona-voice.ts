@@ -122,29 +122,66 @@ export const VOICE = {
    * Rascunho: o comentário ao chegar numa página (lib/persona-arrival.ts escolhe). Sai do que o
    * Hub sabe da página: páginas com frase própria e, nas outras, uma frase pelo grupo.
    */
+  /**
+   * Rascunho: o que ela comenta ao chegar em cada página. Tom de colega de design: uma ideia da
+   * página, dita com calma, e não um resumo dela. Nada de "diretriz" nem de "levo para a sua IA"
+   * em toda frase. '' = ela fica quieta: o cumprimento basta, ou a página já tem ela falando.
+   */
   arrive: {
-    /** '' = ela fica quieta: o cumprimento basta, ou a página já tem uma personalidade falando. */
     fixed: {
       '/': '',
       '/ia': '',
       '/ia/usar-com-ia': '',
-      '/ia/personalidade': 'Esta página é sobre mim.',
-      '/comece-aqui': 'A sua IA também instala e monta o primeiro componente. Levo esta página para ela.',
-      '/principios': 'Estes princípios guiam cada decisão do Giro. Levo para a sua IA seguir também.',
-      '/componentes': 'Aqui está cada componente no React e no Flutter. Me diga o que vai criar e eu encontro os certos.',
-      '/temas': 'Aqui você monta o tema da sua marca. Os componentes do Giro seguem o tema.',
-      '/fundamentos/icones': 'Clique num ícone para copiar o nome. A IA usa os mesmos nomes.',
-      '/contribua': 'Se faltar algo no Giro, é aqui que se pede.',
+      '/ia/personalidade': 'Esta página é sobre mim. Fique à vontade.',
+      '/comece-aqui': 'Que bom ter você aqui. Em poucos passos, o primeiro componente já aparece na tela.',
+      '/principios': 'Na dúvida entre duas soluções, volte aqui. É daqui que o Giro decide.',
+      '/componentes': 'Todas as peças do Giro, no React e no Flutter. Escolha uma para ver de perto.',
+      '/temas': 'Traga as cores da sua marca e veja os componentes mudarem junto.',
+      '/contribua': 'Se faltou alguma peça no Giro, conte para a gente aqui.',
+      // Estilos
+      '/fundamentos': 'Tokens são decisões de design com nome. Aqui você vê como eles se organizam.',
+      '/fundamentos/cores': 'Cada cor aqui tem um papel. Escolha pelo papel, e o tema escuro vem junto.',
+      '/fundamentos/tipografia': 'Cinco papéis de texto, três tamanhos cada. É o que dá ritmo à leitura.',
+      '/fundamentos/espacamento': 'Todo espaço do Giro cabe numa escala de 4 px. É o respiro entre as coisas.',
+      '/fundamentos/forma': 'Raio, borda e sombra contam o que está em cima do quê.',
+      '/fundamentos/movimento': 'Movimento bom quase não se nota. Aqui estão as durações e as curvas.',
+      '/fundamentos/icones': 'Um clique num ícone copia o nome dele.',
+      // Temas e tokens
+      '/fundamentos/temas': 'Claro, escuro e a marca de cada produto, tudo no mesmo Giro.',
+      '/fundamentos/primitivos': 'Estas são as cores e escalas de base. Nos componentes, quem entra são os tokens semânticos.',
+      '/fundamentos/componentes': 'Aqui está cada componente desmontado: as partes e o token de cada uma.',
+      // Boas práticas
+      '/fundamentos/acessibilidade': 'Um bom design funciona para todo mundo. Contraste, teclado e foco começam aqui.',
+      '/fundamentos/usabilidade': 'Uma ação principal por tela. O resto, a pessoa encontra sem pensar.',
+      '/fundamentos/espacamento-na-pratica': 'Espaço também agrupa: o que está perto parece junto.',
+      '/fundamentos/layout': 'Do celular ao monitor, a página se reorganiza sem perder o fio.',
+      '/fundamentos/toque-e-densidade': 'O dedo pede mais espaço que o mouse. Aqui está quanto.',
+      '/fundamentos/escrita': 'Texto também é design. Um bom botão diz exatamente o que faz.',
+      // Padrões
+      '/fundamentos/navegacao': 'Quem navega quer saber duas coisas: onde está e como volta.',
+      '/fundamentos/formularios': 'Rótulo claro, erro no lugar certo e uma ação para enviar. É assim que um formulário flui.',
+      '/fundamentos/mensagens': 'Toast, Callout ou Dialog: o tamanho do aviso acompanha o tamanho do assunto.',
+      '/fundamentos/estados': 'Carregando, vazio e erro também são telas. Merecem o mesmo cuidado.',
+      '/fundamentos/tabelas-e-filtros': 'Muita informação pede ordem. Busca e filtros levam ao registro certo.',
+      '/fundamentos/visualizacao-de-dados': 'Um bom gráfico responde uma pergunta só, e responde bem.',
+      '/fundamentos/acoes-destrutivas': 'Antes de apagar algo, a pessoa precisa de uma saída: desfazer ou confirmar.',
+      // Giro e IA
+      '/ia/fixar': 'Fixe o Giro uma vez, e toda conversa nova já começa sabendo.',
+      '/ia/mcp': 'Para quem programa com IA: o Giro responde ali mesmo, no editor.',
+      '/ia/pedidos': 'Um bom pedido é meio caminho andado. Aqui tem exemplos.',
+      '/ia/revisar': 'A IA acelera, mas o olhar final é seu. Aqui está o que conferir.',
+      '/ia/arquivos': 'O Giro inteiro em texto, para qualquer IA ler.',
     } as Record<string, string>,
-    changelog: (version: string) => `A versão atual é a ${version}.`,
+    changelog: (version: string) => `O Giro está na ${version}. Aqui você vê o que mudou em cada versão.`,
+    /** Uma página nova, sem frase própria, fala pelo grupo dela. */
     group: (group: string, title: string) =>
       (({
-        Estilos: `Os tokens de ${title.toLowerCase()} estão aqui. A IA usa os nomes, nunca os valores soltos.`,
-        'Temas e tokens': 'Levo esta página para a sua IA entender como os tokens do Giro se organizam.',
-        Diretrizes: 'Esta diretriz vale para qualquer produto. Levo para a sua IA seguir.',
-        Padrões: 'Este padrão junta componentes do Giro. Levo para a sua IA montar igual.',
-        'Tokens de componente': `Estes são os tokens do ${title.replace(/^Tokens de /, '')}. A IA usa estes nomes, sem valores soltos.`,
-        [AI_HUB_GROUP]: 'Aqui eu conto como levo o Giro para a sua IA.',
+        Estilos: `${title} é uma das bases visuais do Giro.`,
+        'Temas e tokens': 'Aqui as decisões de design do Giro viram tokens.',
+        Diretrizes: 'Boas práticas que valem para qualquer produto. Vale ler com calma.',
+        Padrões: 'Um padrão é uma solução que já deu certo, pronta para repetir.',
+        'Tokens de componente': `O ${title.replace(/^Tokens de /, '')} desmontado: as partes e o token de cada uma.`,
+        [AI_HUB_GROUP]: 'Aqui eu conto como o Giro chega na sua IA.',
       }) as Record<string, string>)[group],
   },
   idle: {
