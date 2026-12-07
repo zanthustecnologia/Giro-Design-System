@@ -17,9 +17,10 @@ A personalidade do Giro para IA (o botão "Usar com IA", o console e a recepçã
 
 `pnpm --filter hub exec astro dev --port 4410` e abra `/rascunho/personalidade`. É o estúdio: só ela, sem o resto do Hub.
 
-- Ela grande no centro e, ao lado, nos tamanhos reais: 28 px (canto), 48 px (console) e 88 px (recepção).
+- Ela grande no centro e, ao lado, nos tamanhos reais do Hub.
 - Os nove estados e "Ver uma conversa".
-- Os atos, para disparar um por vez.
+- Os atos, em grupos (Sozinha, Nota você, Humor), para disparar um por vez.
+- A caixa de voz, com as falas de cada estado, e "Converse com ela", para ver as reações ao digitar.
 - As chaves do rascunho, que valem para a página inteira e ficam guardadas no navegador:
   - **Olhos**: com e sem olhos;
   - **Corpo macio**: o corpo novo ou o rígido de hoje;
@@ -54,7 +55,7 @@ Os olhos são **recortes na forma**, por máscara. A marca continua com uma cor 
 - **Os olhos vão na frente.** Eles chegam ao alvo rápido (taxa 22); o corpo vai devagar (taxa 3,2) e só até 85% do caminho.
 - **Sacadas.** Sem ponteiro, o olhar não desliza: pula para um ponto, fica de 0,7 a 2,4 s e pula de novo; em 40% das vezes, volta ao centro.
 - **Piscada.** Com olhos, quem pisca são eles; o corpo só acompanha 6%. Ela pisca ao notar o ponteiro (Repouso → Atenção).
-- **Sem olhos** (Pensando e Trabalhando): a forma vira par ou gira, e o estado é de "cabeça ocupada".
+- **Pensando e Trabalhando também têm olhos.** Pensando olha para cima, de lado, com o anel em dois arcos que giram devagar. Trabalhando olha para baixo, com os olhos meio fechados e o anel em quatro arcos que giram rápido.
 
 Mudanças de pose para caberem os olhos:
 
@@ -95,6 +96,59 @@ Reações ao que acontece:
 | Mudança de estado | Antecipação e ondulação; crescendo, achata antes; encolhendo, estica |
 | Pronto | Comemora com um pulinho |
 
+No canto (menos de 80 px), ela não faz os atos de brincadeira (pulinho, espreguiçar, balançar, cutucão, timidez, girar o anel, espiar): só os discretos e os que respondem à pessoa.
+
+### 4. Ela nota a pessoa
+
+| Acontece | Ela |
+| --- | --- |
+| O ponteiro para em cima dela | Fica tímida e desvia o olhar |
+| Vários cliques seguidos nela | Reage ao cutucão; depois de muitos, fica desconfiada por um tempo |
+| A pessoa rola a página com força | Fica tonta |
+| A pessoa seleciona um texto | Olha para a seleção |
+| A pessoa copia (inclusive pelos botões de copiar do Hub, que avisam com o evento `giro:copied`) | Reage à cópia |
+| A pessoa volta para a aba | Dá as boas-vindas |
+| No campo da tarefa: cola um texto longo, apaga tudo ou escreve uma pergunta | Nota o colar, o apagar e fica curiosa com a pergunta |
+| Depois de um Pronto | Fica animada por um tempo e pula mais |
+
+### 5. Cor dos estados
+
+A cor continua sendo uma só por vez, de um token: Erro usa `--color-icon-alert` (vermelho) e Pronto usa `--color-icon-success` (verde). Os outros estados usam a cor da marca. A cor muda com transição.
+
+### 6. Voz
+
+- Ela digita a fala: de 45 a 70 ms por letra, 280 ms de pausa na vírgula e 520 ms no ponto. A primeira versão era rápida demais para ler.
+- O corpo pulsa a cada sílaba.
+- Todas as falas ficam em `apps/hub/src/lib/persona-voice.ts` (`VOICE`): o console, o estúdio, o balão do canto e os comentários de cada página.
+- No estúdio, a caixa de voz mostra as falas com o tom de cada estado.
+- As falas do balão são afirmações, não perguntas.
+- Para testar sem esperar, `?falar-rapido` na URL divide as esperas por cinco.
+
+### 7. O botão é ela
+
+- O botão do canto é ela, num círculo de 56 px com o mesmo vidro do botão de temas. Sem texto: o nome "Usar com IA" fica só para o leitor de tela.
+- Ela fala num balão acima do botão, para não cobrir o botão de temas. O balão tem uma ponta voltada para ela e salta dela ao aparecer. O fundo do balão é quase opaco: com vidro, o texto ficava ilegível sobre a página.
+- Passando o mouse: "Te ajudo com o Giro."
+- Na primeira vez da sessão: "Olá! Te ajudo com o Giro."
+
+### 8. Ela fala sozinha
+
+- **Ao chegar numa página**, ela comenta a página uma vez por sessão (`apps/hub/src/lib/persona-arrival.ts`, com as frases em `VOICE.arrive`).
+  - O comentário espera 1,2 s sem rolagem nem digitação. Se a pessoa não parar em 10 s, ela desiste.
+  - Algumas páginas têm frase própria; as outras usam a frase do grupo (Estilos, Temas e tokens, Diretrizes, Padrões, Tokens de componente, Giro e IA) ou a do changelog. A Home e as páginas de IA que já têm o console em destaque ficam em silêncio.
+- **Sem ninguém mexer**, ela fala aos 25, 60 e 85 s: o nome da página, uma dica e, por último, "Vou descansar um pouco. É só chegar perto." Depois cochila.
+- Quando a pessoa volta a mexer, ela acorda e diz "Voltei."
+
+### 9. O console
+
+- **Ela sobe.** Ao clicar, o console se abre a partir do círculo dela, no canto, e ela voa até o topo, ao lado da fala. Ao fechar, o console se recolhe ao círculo e ela desce. O voo usa o tempo e a curva da animação do console, lidos do CSS.
+- **Duas perguntas, nesta ordem:**
+  - **O que levar:** "O Giro inteiro" (o padrão) ou "Só uma tarefa". A caixa de descrição só aparece com a tarefa: ela ainda não entende tudo o que a pessoa escreve, então a caixa não pode ser o principal.
+  - **Como levar:** Link ou Texto, com a explicação sempre à vista e o tamanho em tokens.
+- O botão diz o que copia: "Copiar o Giro com links", "Copiar o Giro em texto", "Copiar a tarefa com links" ou "Copiar a tarefa em texto".
+- "Mais opções" guarda "Leve também" (esta página, fixar na sua IA, os arquivos) e as versões.
+- **Testado e descartado:** o console como o balão dela, crescido, com ela parada no canto. Não parecia ela falando lá em cima.
+
 ## As regras da marca que mudam
 
 Hoje, em `/ia/personalidade`:
@@ -108,9 +162,12 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
 
 1. **Olhos ou não.** É a maior alavanca de carisma, mas muda a regra da marca.
 2. **Corpo macio ou rígido.** No rascunho, o macio volta à forma geométrica em repouso; o tremor mínimo de 1% fica sempre.
-3. **Quanto ela age no canto.** Um ato a cada 20 a 45 s pode distrair quem trabalha. Alternativa: no canto, só olhar e piscar; os atos maiores só em destaque.
+3. **Quanto ela age no canto.** No rascunho, ela age no canto sem os atos de brincadeira. Falta ver se um ato a cada 20 a 45 s, mais as falas sozinha, distrai quem trabalha.
 4. **Cochilar no canto.** Ela cochila depois de 90 s parada. Pode passar a ideia de "desligada".
 5. **Os nomes e o tom.** Se ela ganhar rosto, a voz em primeira pessoa (`persona-voice.ts`) pode ficar mais calorosa, sem perder as regras: frases curtas, sem exclamação, sem propaganda.
+6. **O nome dela.** Ficou para depois. Gi, Lume, Pião e ficar sem nome foram descartados.
+7. **Ela e o design.** Sem componente nem plugin no Figma. Faz sentido ela reagir no Hub ao que o Giro tem (por exemplo, nas páginas de componentes e tokens), mas ainda não foi desenhado.
+8. **Só uma tarefa.** Com uma tarefa, o texto copiado ainda leva as instruções gerais do Giro; a tarefa só destaca as páginas que servem. Decidir se "Só uma tarefa" deve levar apenas o que ela encontrou.
 
 ## Para fazer oficialmente, depois do merge da pilha
 
@@ -140,6 +197,15 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
    - nenhum ato pode depender de ser visto.
 8. Desempenho: o SVG é redesenhado a cada quadro (`innerHTML`). Com 64 pontos e a máscara, medir no botão do canto, que fica em todas as páginas. Se pesar, parar a animação quando o botão estiver fora da tela ou a aba estiver escondida, e reduzir os pontos abaixo de 48 px.
 9. O Figma: a folha de estados e de expressões, com aprovação.
+10. Trazer o botão, o balão e o console de `apps/hub/src/components/ai/AiFab.tsx` e `apps/hub/src/styles/ai-fab.css`:
+    - o círculo de vidro;
+    - o balão com ponta;
+    - as falas sozinha e os comentários de cada página, com `persona-arrival.ts` e a ligação em `Layout.astro`;
+    - o voo dela e o console com as duas perguntas;
+    - as cores de Erro e Pronto.
+11. Trazer o evento `giro:copied` de `CopyButton.astro`.
+12. Decidir se `?falar-rapido` fica como ajuda de teste ou sai.
+13. Testar com leitor de tela: o balão é decorativo (`aria-hidden`), e o console precisa anunciar a fala e as duas perguntas.
 
 ## Como saber se ficou vivo
 
