@@ -80,6 +80,12 @@ export interface PersonaLive {
   bob: number;
   /** Rascunho: a cabeça inclinada, em graus (ouvindo). Gira o corpo e os olhos juntos. */
   headTilt: number;
+  /** Rascunho: o ouvido, uma mordida na borda esquerda do corpo (0 = fechado, 1 = aberto). */
+  ear: number;
+  /** Rascunho: o corpo inclinado para o lado, no quadro de 48 (ouvindo: para a direita, abrindo espaço para as ondas). */
+  leanX: number;
+  /** Rascunho: as ondas de som entrando no ouvido: o progresso de cada uma, de 0 a 1. */
+  waves: number[];
   /** Rascunho: a expressão agora (vazio = a do estado). */
   face?: PersonaFace;
   /** Rascunho: as duas chaves do laboratório. */
@@ -104,6 +110,9 @@ export const STILL: PersonaLive = {
   jelly: 0,
   bob: 0,
   headTilt: 0,
+  ear: 0,
+  leanX: 0,
+  waves: [],
   eyes: true,
   soft: true,
 };
@@ -118,7 +127,7 @@ export const personaStill = (state: PersonaState): PersonaLive =>
   state === 'thinking' ? { ...STILL, spin: 180 } : state === 'speaking'
       ? { ...STILL, bob: -0.8, blink: 0.2 }
       : state === 'listening'
-        ? { ...STILL, headTilt: 10, lookX: 0.2, lookY: 0.35 }
+        ? { ...STILL, headTilt: 10, lookX: 0.35, lookY: 0.35, ear: 1, leanX: 2.4, waves: [0.3, 0.65] }
         : STILL;
 
 /** Uma pose: os números que desenham um estado. */
@@ -209,8 +218,9 @@ export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   // Falando e ouvindo, a forma continua disco: muda o tamanho e pulsa.
   // Rascunho: falando fica do tamanho do repouso; fala com o corpo (aceno) e os olhos.
   speaking: { ...REST, halo: 0.3 },
-  // Rascunho: ouvindo é quieto: um pouco maior que o repouso, cabeça inclinada, olhos no texto.
-  listening: { ...REST, shapeW: 20, shapeH: 20, halo: 0.6 },
+  // Rascunho: ouvindo é quieto: cabeça inclinada, olhos no texto, ouvido aberto e o corpo
+  // um pouco menor e para a direita, abrindo espaço para as ondas entrarem pela esquerda.
+  listening: { ...REST, shapeW: 17, shapeH: 17, halo: 0.6 },
   thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, shapeW: 6, shapeH: 6, orbit: 7, spin: 300, gaze: 0, eyes: 0 },
   found: { ...REST, shapeW: 19, shapeH: 17, corner: 0.6, gaze: 0, glow: 0.35 },
   working: { ...REST, ringSweep: 0.55, ringSegments: 4, shapeW: 11, shapeH: 11, corner: 0.34, spin: 420, gaze: 0, eyes: 0 },
@@ -323,13 +333,42 @@ const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: Pers
     .join('');
 };
 
+/**
+ * Rascunho: o ouvido e as ondas. O ouvido é um furo vertical perto da borda esquerda da forma;
+ * as ondas são arcos finos que vêm de fora, encolhem até o ouvido e somem.
+ */
+const EAR = { at: 0.92, r: 1.9, reach: 7.5, spread: 50 };
+const earX = (size: number) => -(size / 2) * EAR.at;
+const earHole = (size: number, ear: number) => {
+  const k = size / 18;
+  const open = clamp(ear);
+  if (open < 0.03 || size < 9) return '';
+  // Um círculo com o centro quase na borda: tira uma mordida do contorno.
+  return `<circle cx="${round(earX(size))}" cy="0" r="${round(EAR.r * k * open)}" fill="black"/>`;
+};
+const soundWaves = (size: number, waves: number[]) => {
+  const x = earX(size);
+  const k = size / 18;
+  const spread = (EAR.spread * Math.PI) / 180;
+  return waves
+    .map((progress) => {
+      // De fora para dentro, mais rápido no fim, aparecendo e sumindo.
+      const r = (1.4 + (EAR.reach - 1.4) * (1 - progress ** 1.4)) * k;
+      const a1 = Math.PI - spread;
+      const a2 = Math.PI + spread;
+      const opacity = Math.sin(Math.PI * clamp(progress)) * 0.85;
+      return `<path d="M${round(x + r * Math.cos(a1))} ${round(r * Math.sin(a1))}A${round(r)} ${round(r)} 0 0 0 ${round(x + r * Math.cos(a2))} ${round(r * Math.sin(a2))}" fill="none" stroke="currentColor" stroke-width="${round(Math.max(0.8, 1.1 * k))}" stroke-linecap="round" opacity="${round(opacity)}"/>`;
+    })
+    .join('');
+};
+
 /** O SVG interno (sem o `<svg>`) de uma pose, no momento `live`. */
 export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string, state?: PersonaState): string {
   const breathe = 1 + Math.sin(live.time * PERSONA_MOTION.breathe.speed) * PERSONA_MOTION.breathe.amount;
   const angle = (live.spin * Math.PI) / 180;
   const ox = Math.cos(angle) * pose.orbit;
   const oy = Math.sin(angle) * pose.orbit;
-  const gx = live.gazeX * pose.gaze;
+  const gx = live.gazeX * pose.gaze + live.leanX;
   const gy = live.gazeY * pose.gaze + live.bob;
   const soft = live.soft;
   // Achatar e esticar com a mesma área: estica na vertical, afina na horizontal.
@@ -359,10 +398,14 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   // Os olhos: recortes na forma, por uma máscara. Só com a forma inteira (sem par) e parada.
   const face = live.face ?? (state ? PERSONA_FACES[state] : 'open');
   const eyesVisible = live.eyes && !paired ? pose.eyes * clamp(1 - Math.abs(pose.spin) / 60) : 0;
-  const eyes = eyesVisible > 0.01 ? eyesMarkup(face, Math.min(w * sx, h * sy), eyesVisible, live) : '';
+  const faceSize = Math.min(w * sx, h * sy);
+  const ear = paired ? '' : earHole(faceSize, live.ear);
+  const eyes = (eyesVisible > 0.01 ? eyesMarkup(face, faceSize, eyesVisible, live) : '') + ear;
+  const head = `translate(${round(gx + ox)} ${round(gy + oy)}) rotate(${round(live.headTilt)})`;
+  const waves = ear && live.waves.length ? `<g transform="${head}">${soundWaves(faceSize, live.waves)}</g>` : '';
   if (eyes) {
     const mask = `${uid}m`;
-    shape = `<defs><mask id="${mask}" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="48"><rect x="-24" y="-24" width="48" height="48" fill="white"/><g transform="translate(${round(gx + ox)} ${round(gy + oy)}) rotate(${round(live.headTilt)})">${eyes}</g></mask></defs><g mask="url(#${mask})">${shape}</g>`;
+    shape = `<defs><mask id="${mask}" maskUnits="userSpaceOnUse" x="-24" y="-24" width="48" height="48"><rect x="-24" y="-24" width="48" height="48" fill="white"/><g transform="${head}">${eyes}</g></mask></defs><g mask="url(#${mask})">${shape}</g>`;
   }
   const ringTransform = soft
     ? ` transform="translate(${round(live.ringX)} ${round(live.ringY)}) scale(${round(1 / Math.sqrt(live.ringStretch))} ${round(Math.sqrt(live.ringStretch))})"`
@@ -370,7 +413,7 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const outer = `<g${ringTransform}>${ring(RING, pose.ringWidth, pose.ringSweep, pose.ringSegments, -90 - live.spin / 2)}</g>`;
   const halo = clamp(pose.halo);
   const haloRing = halo > 0.01 ? ring(PERSONA_GEOMETRY.halo, 1, 1, 1, 0, ` opacity="${round(halo * 0.45)}"`) : '';
-  return `${glow(uid, pose.glow, body)}${haloRing}${outer}${echo(live.echoes)}${shape}`;
+  return `${glow(uid, pose.glow, body)}${haloRing}${outer}${echo(live.echoes)}${shape}${waves}`;
 }
 
 /** O SVG completo de um estado, com a cor resolvida: para baixar e levar ao Figma. */
