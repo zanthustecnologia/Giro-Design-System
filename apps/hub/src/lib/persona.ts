@@ -35,7 +35,7 @@ export const PERSONA_STATES: Record<PersonaState, { label: string; when: string 
  * são recortes na forma, na geometria do Giro: a marca continua com uma cor só e simétrica.
  * Plano completo em docs/persona-viva.md.
  */
-export type PersonaFace = 'open' | 'wide' | 'happy' | 'closed' | 'squint';
+export type PersonaFace = 'open' | 'wide' | 'surprised' | 'happy' | 'closed' | 'squint';
 
 /** Rascunho: o desenho dos olhos. */
 export type PersonaEyeStyle = 'dots' | 'big';
@@ -245,10 +245,10 @@ export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   // Rascunho: ouvindo é quieto: cabeça inclinada, olhos no texto e o eco ao contrário entrando no anel.
   listening: { ...REST, shapeW: 19, shapeH: 19, halo: 0 },
   // Rascunho: pensando e trabalhando mantêm o rosto. Só o anel se divide e gira; os olhos dizem o resto.
-  thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, ringSpin: 170, gaze: 0.5 },
+  thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, ringSpin: 170, gaze: 1 },
   found: { ...REST, shapeW: 19, shapeH: 17, corner: 0.6, gaze: 0, glow: 0.35 },
   working: { ...REST, ringSweep: 0.55, ringSegments: 4, ringSpin: 320, shapeW: 16, shapeH: 16, corner: 0.75, gaze: 0.3 },
-  ready: { ...REST, shapeW: 27, shapeH: 27, gaze: 0, glow: 0.5 },
+  ready: { ...REST, shapeW: 25, shapeH: 25, gaze: 0, glow: 0.5 },
   error: { ...REST, shapeW: 14, shapeH: 14, gaze: 0 },
 };
 
@@ -302,7 +302,7 @@ const softBody = (w: number, h: number, corner: number, jelly: number, time: num
     const s = Math.sin(theta);
     // Ondula só depois de um estímulo; em repouso, o contorno é limpo.
     const wobble =
-      1 + jelly * (0.07 * Math.sin(3 * theta + time * 7.3) + 0.045 * Math.sin(2 * theta - time * 5.1));
+      1 + Math.min(1, jelly) * (0.05 * Math.sin(3 * theta + time * 7.3) + 0.03 * Math.sin(2 * theta - time * 5.1));
     points.push([
       (w / 2) * Math.sign(c) * Math.abs(c) ** (2 / n) * wobble,
       (h / 2) * Math.sign(s) * Math.abs(s) ** (2 / n) * wobble,
@@ -352,11 +352,12 @@ const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: Pers
           return line(`M${round(back)} ${round(y - h * 0.32)}L${round(tip)} ${round(y)}L${round(back)} ${round(y + h * 0.32)}`);
         }
         default: {
-          const grow = face === 'wide' ? 1.12 : 1;
+          // Surpresa (colou, susto): olhos bem maiores e mais redondos.
+          const grow = face === 'surprised' ? 1.38 : face === 'wide' ? 1.12 : 1;
           const rw = w * grow;
           // Piscando, o olho achata até virar uma barra.
           const rh = Math.max(0.6 * k, h * grow * open);
-          const rx = (Math.min(rw, rh) / 2) * style.corner;
+          const rx = (Math.min(rw, rh) / 2) * (face === 'surprised' ? Math.max(style.corner, 0.9) : style.corner);
           return `<rect x="${round(x - rw / 2)}" y="${round(y - rh / 2)}" width="${round(rw)}" height="${round(rh)}" rx="${round(rx)}" fill="black"/>`;
         }
       }

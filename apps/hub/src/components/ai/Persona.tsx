@@ -119,7 +119,7 @@ const BODY = {
  * texto (avançam a cada tecla e voltam no fim da linha) e, quando a pessoa para de digitar,
  * ela faz "uhum": um aceno curto e uma piscada.
  */
-const LISTEN = { step: 0.1, start: -0.5, end: 0.6, pause: 0.6, nod: 26, tilt: 10, tiltRate: 4, waveEvery: 1.1, waveSeconds: 1.1, waveGap: 0.35, waveMax: 3 };
+const LISTEN = { step: 0.1, start: -0.5, end: 0.6, pause: 0.6, nod: 26, tilt: 10, tiltRate: 4, waveEvery: 1.1, waveSeconds: 1.1, waveGap: 0.6, waveMax: 2 };
 const TALK = {
   gap: [0.17, 0.28] as const,
   strength: [0.45, 1] as const,
@@ -226,6 +226,8 @@ export default function Persona({
     };
     const start = (name: PersonaAct | Move) => {
       const t = live.time;
+      // Fez algo (pedido ou sozinha): espera antes de inventar outro ato.
+      actAt = Math.max(actAt, t + random(...behavior.actEvery) * 0.6);
       // No canto, nada de brincadeira.
       if (!behavior.playful && PLAYFUL.includes(name as PersonaAct)) return;
       switch (name) {
@@ -242,7 +244,8 @@ export default function Persona({
           // "Pegou": um aceno curto com olhos felizes.
           wake();
           face = { face: 'happy', until: t + 1.1 };
-          bob.v += LISTEN.nod * 1.4;
+          bob.v += LISTEN.nod * 1.6;
+          stretch.speed -= 3.5;
           jelly += 0.25;
           return;
         case 'welcome': {
@@ -267,7 +270,7 @@ export default function Persona({
           if (erases.count >= 4) face = { face: 'squint', until: t + 0.6 };
           return;
         case 'paste':
-          face = { face: 'wide', until: t + 1.1 };
+          face = { face: 'surprised', until: t + 1.1 };
           listen.readX = LISTEN.end;
           stretch.speed += 5;
           lift.v = Math.min(lift.v, -14);
@@ -289,7 +292,7 @@ export default function Persona({
       }
       act = { name: name as Move, t: 0, side: Math.random() < 0.5 ? -1 : 1 };
       if (name === 'startle') {
-        face = { face: 'wide', until: t + 0.9 };
+        face = { face: 'surprised', until: t + 0.9 };
         stretch.speed += 6;
         lift.v = -24;
         jelly += 0.6;
@@ -558,6 +561,7 @@ export default function Persona({
         wantX = -shy.side * 0.85;
         wantY = 0.6;
       }
+      const shyTilt = isShy ? shy.side * 8 : 0;
       if (dozing) {
         wantX = 0;
         wantY = 0.5;
@@ -592,7 +596,7 @@ export default function Persona({
               lift.y = 0;
               lift.v = 0;
               stretch.speed -= 6;
-              jelly += 0.7;
+              jelly += 0.45;
               act = undefined;
             }
             break;
@@ -684,12 +688,13 @@ export default function Persona({
             // está vendo e volta.
             const side = act.side ?? 1;
             if (p < 1.7) {
-              push = side * 3.4;
-              stretchGoal = 0.93;
+              push = side * 3.8;
+              stretchGoal = 1.1;
+              wobble = side * 12 * Math.min(1, p / 0.4);
               wantX = side;
               wantY = p < 0.7 ? 0 : p < 1.1 ? -0.6 : 0.5;
             } else if (p < 2.2) {
-              push = side * 2;
+              push = side * 1.5;
               [wantX, wantY] = [0, 0];
               if (p - dt < 1.7) blinkT = 0;
             } else act = undefined;
@@ -741,8 +746,8 @@ export default function Persona({
         lift.y = Math.min(0, lift.y + lift.v * dt);
         if (lift.y >= 0 && lift.v > 0 && act?.name !== 'hop') lift.v = 0;
       }
-      jelly *= Math.exp(-dt * 2.4);
-      const ringGoal = { x: live.gazeX * pose.gaze * 0.35, y: live.gazeY * pose.gaze * 0.35, stretch: 1 + (stretch.value - 1) * 0.45 };
+      jelly = Math.min(1.2, jelly) * Math.exp(-dt * 2.4);
+      const ringGoal = { x: live.gazeX * pose.gaze * 0.35, y: live.gazeY * pose.gaze * 0.35, stretch: 1 + (stretch.value - 1) * 0.25 };
       ring.vx += (BODY.ring.stiffness * (ringGoal.x - ring.x) - BODY.ring.damping * ring.vx) * dt;
       ring.vy += (BODY.ring.stiffness * (ringGoal.y - ring.y) - BODY.ring.damping * ring.vy) * dt;
       ring.vs += (BODY.ring.stiffness * (ringGoal.stretch - ring.stretch) - BODY.ring.damping * ring.vs) * dt;
@@ -756,7 +761,7 @@ export default function Persona({
       // A cabeça inclina ouvindo e mais ainda curiosa (perguntou); tonta, balança.
       const tiltGoal = (current === 'listening' ? listen.side * LISTEN.tilt : 0) + (t < cock.until ? listen.side * REACT.curiousTilt : 0);
       listen.tilt += (tiltGoal - listen.tilt) * (1 - Math.exp(-dt * LISTEN.tiltRate));
-      live.headTilt = listen.tilt + wobble;
+      live.headTilt = listen.tilt + wobble + shyTilt;
       // Afastar-se (cutucada) e voltar devagar.
       if (t > dodge.until) dodge.goal = 0;
       dodge.v += (60 * (dodge.goal - dodge.x) - 9 * dodge.v) * dt;
