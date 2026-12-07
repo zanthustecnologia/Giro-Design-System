@@ -116,6 +116,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/dialogs/README.md",
     "example": "showGiroDialog(\n  context: context,\n  title: 'Excluir item?',\n  bodyContent: 'Esta ação não pode ser desfeita.',\n  textPrimaryAction: 'Excluir',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: excluir,\n);\n\n// Com um campo no corpo\nshowGiroDialog<void>(\n  context: context,\n  title: 'Renomear lista',\n  content: const GiroTextField(label: 'Nome'),\n  textPrimaryAction: 'Salvar',\n  textSecondaryAction: 'Cancelar',\n  onPrimaryAction: salvar,\n);"
   },
+  "Divider": {
+    "status": "theme",
+    "widget": "Divider",
+    "flutterOnly": true,
+    "widgetbook": "componentes/divider/playground",
+    "readme": "lib/src/components/divider/README.md",
+    "example": "Column(\n  children: [\n    const ListTile(title: Text('Pedidos')),\n    const ListTile(title: Text('Produtos')),\n    const Divider(),\n    const ListTile(title: Text('Ajustes')),\n  ],\n)"
+  },
   "Drawer": {
     "status": "giro",
     "widget": "GiroDrawer",
@@ -317,7 +325,6 @@ export const FLUTTER_HIDDEN: string[] = [
 /** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = [
   "Autocomplete",
-  "Divider",
   "ProgressIndicator",
   "Slider",
   "TimePicker"

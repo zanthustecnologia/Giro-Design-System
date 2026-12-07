@@ -732,6 +732,25 @@ class GiroDialogSpec {
   static const FontWeight descriptionFontWeight = GiroTokens.fontWeightBody;
 }
 
+/// Tokens do componente (`--divider-*`). As cores vêm do [GiroColorScheme]
+/// do tema; as medidas são constantes.
+class GiroDividerSpec {
+  const GiroDividerSpec(this.colors);
+
+  factory GiroDividerSpec.of(BuildContext context) => GiroDividerSpec(GiroColorScheme.of(context));
+
+  final GiroColorScheme colors;
+
+  /// `--divider-color`
+  Color get color => colors.borderSubtle;
+
+  /// `--divider-thickness`
+  static const double thickness = GiroTokens.borderWidthDefault;
+
+  /// `--divider-space`
+  static const double space = GiroTokens.spaceStackMd;
+}
+
 /// Tokens do componente (`--drawer-*`). As cores vêm do [GiroColorScheme]
 /// do tema; as medidas são constantes.
 class GiroDrawerSpec {

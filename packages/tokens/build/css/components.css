@@ -213,6 +213,9 @@
   --dialog-description-font-family: var(--font-family-body);
   --dialog-description-font-size: var(--font-size-body-md);
   --dialog-description-font-weight: var(--font-weight-body);
+  --divider-color: var(--color-border-subtle);
+  --divider-thickness: var(--border-width-default);
+  --divider-space: var(--space-stack-md);
   --drawer-scrollbar-thumb: var(--color-border-strong);
   --drawer-overlay: var(--color-scrim);
   --drawer-background: var(--color-surface-default);

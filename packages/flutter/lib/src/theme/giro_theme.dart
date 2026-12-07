@@ -10,6 +10,7 @@ import '../components/checkbox/checkbox_theme.dart';
 import '../components/date_picker/date_picker_theme.dart';
 import '../components/chips/chips_theme.dart';
 import '../components/dialogs/dialog_theme.dart';
+import '../components/divider/divider_theme.dart';
 import '../components/drawer/drawer_theme.dart';
 import '../components/list_item/list_item_theme.dart';
 import '../components/menu/menu_theme.dart';
@@ -70,7 +71,7 @@ ThemeData applyGiroTheme(
     // Cores que o ThemeData tira do esquema só no construtor: o copyWith manteria as de [base].
     canvasColor: keepColorScheme ? null : colors.surfaceDefault,
     cardColor: keepColorScheme ? null : colors.surfaceDefault,
-    dividerColor: keepColorScheme ? null : colors.borderSubtle,
+    dividerColor: keepColorScheme ? null : GiroDividerSpec(colors).color,
     textTheme: textTheme,
     // O Giro não tem densidade: tem o tamanho dos tokens em qualquer plataforma. Sem
     // isto, no desktop e na web o Material encolhe chips, listas e botões de ícone.
@@ -121,6 +122,7 @@ ThemeData applyGiroTheme(
     tooltipTheme: giroTooltipTheme(GiroTooltipSpec(colors), font),
     snackBarTheme: giroSnackBarTheme(GiroToastSpec(colors), font),
     badgeTheme: giroBadgeTheme(GiroBadgeSpec(colors), font),
+    dividerTheme: giroDividerTheme(GiroDividerSpec(colors)),
     drawerTheme: giroDrawerTheme(GiroDrawerSpec(colors)),
     listTileTheme: giroListTileTheme(GiroListItemSpec(colors), font),
     expansionTileTheme: giroExpansionTileTheme(GiroListItemSpec(colors)),

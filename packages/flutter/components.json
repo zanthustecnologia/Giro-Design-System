@@ -80,6 +80,13 @@
       "widgetbook": "componentes/dialog/playground",
       "readme": "lib/src/components/dialogs/README.md"
     },
+    "Divider": {
+      "status": "theme",
+      "widget": "Divider",
+      "flutterOnly": true,
+      "widgetbook": "componentes/divider/playground",
+      "readme": "lib/src/components/divider/README.md"
+    },
     "Drawer": {
       "status": "giro",
       "widget": "GiroDrawer",
@@ -236,7 +243,6 @@
   ],
   "flutterOnly": [
     "Autocomplete",
-    "Divider",
     "ProgressIndicator",
     "Slider",
     "TimePicker"

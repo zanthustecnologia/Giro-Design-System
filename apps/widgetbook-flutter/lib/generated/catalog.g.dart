@@ -203,6 +203,19 @@ showGiroDialog<void>(
   onPrimaryAction: salvar,
 );''',
   ),
+  'Divider': GiroDoc(
+    widget: 'Divider',
+    summary: 'Linha fina que separa grupos de conteúdo numa lista, num menu ou num painel.',
+    example: r'''
+Column(
+  children: [
+    const ListTile(title: Text('Pedidos')),
+    const ListTile(title: Text('Produtos')),
+    const Divider(),
+    const ListTile(title: Text('Ajustes')),
+  ],
+)''',
+  ),
   'Drawer': GiroDoc(
     widget: 'GiroDrawer',
     summary: 'Painel lateral para conteúdo secundário, formulários ou filtros.',

@@ -45,6 +45,7 @@ const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'Container', summary: 'Envolve o conteúdo principal da página, com margens responsivas.', storybook: 'Container' },
   { name: 'DatePicker', summary: 'Campo de data que aceita digitação ou escolha no calendário.', storybook: 'Date Picker' },
   { name: 'Dialog', summary: 'Janela que pede uma decisão ou confirmação antes de seguir.', storybook: 'Dialog' },
+  { name: 'Divider', summary: 'Linha fina que separa grupos de conteúdo numa lista, num menu ou num painel.' },
   { name: 'Drawer', summary: 'Painel lateral para conteúdo secundário, formulários ou filtros.', storybook: 'Drawer' },
   { name: 'FileUpload', summary: 'Área para enviar arquivos com clique ou arrastando.', storybook: 'FileUpload' },
   { name: 'Filter', summary: 'Botão que abre um painel de opções para filtrar listas e tabelas.', storybook: 'Filter' },

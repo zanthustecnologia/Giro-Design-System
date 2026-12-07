@@ -24,6 +24,7 @@ final Map<String, Object? Function(ThemeData)> _themeOf = {
   'Checkbox': (t) => t.checkboxTheme,
   'Chip': (t) => t.chipTheme,
   'DataTable': (t) => t.dataTableTheme,
+  'Divider': (t) => t.dividerTheme,
   'Drawer': (t) => t.drawerTheme,
   'ListTile': (t) => t.listTileTheme,
   'MenuAnchor': (t) => t.menuTheme,

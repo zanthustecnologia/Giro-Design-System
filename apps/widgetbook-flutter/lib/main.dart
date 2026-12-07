@@ -15,6 +15,7 @@ import 'stories/checkbox/checkbox_story.dart';
 import 'stories/chips/chips_story.dart';
 import 'stories/date_picker/date_picker_story.dart';
 import 'stories/dialogs/dialogs_story.dart';
+import 'stories/divider/divider_story.dart';
 import 'stories/drawer/drawer_story.dart';
 import 'stories/file_upload/file_upload_story.dart';
 import 'stories/filter/filter_story.dart';
@@ -60,6 +61,7 @@ List<WidgetbookNode> giroDirectories() => [
           chipsStory(),
           datePickerStory(),
           dialogsStory(),
+          dividerStory(),
           drawerStory(),
           fileUploadStory(),
           filterStory(),
