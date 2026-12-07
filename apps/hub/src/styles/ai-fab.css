@@ -49,39 +49,46 @@ svg.persona[data-state='ready'] {
 /* ---------- O botão ---------- */
 
 /*
- * Rascunho: ela é o botão. Sem pílula nem borda: só ela, sobre uma névoa redonda da superfície
- * (sem contorno) que a separa do conteúdo por baixo. O nome do botão vira a fala dela, num balão.
+ * Rascunho: ela é o botão, num círculo do mesmo vidro do aviso de tema ao lado (sem cor de
+ * fundo, só desfoque, borda fina e sombra leve). O nome do botão vira a fala dela, num balão.
  */
 .aifab {
   position: relative;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   padding: 0;
-  border: 0;
   border-radius: var(--radius-full);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-surface-default) 88%, transparent) 70%, transparent);
+  background: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  box-shadow: var(--shadow-raised);
   color: var(--color-text-primary);
   font: inherit;
   cursor: pointer;
   animation: aifab-in var(--motion-duration-appear) var(--motion-easing-enter);
 }
 
-/* O foco do teclado: um anel em volta dela. */
+/* O foco do teclado: um anel em volta do círculo. */
 .aifab:focus-visible {
   outline: var(--border-width-focus) solid var(--color-focus-ring-default);
-  outline-offset: -4px;
+  outline-offset: 2px;
 }
 
-/* O balão: a mesma superfície e a mesma letra da voz do console, à esquerda dela. */
+/*
+ * O balão: a superfície e a letra da voz do console, acima dela (não cobre o aviso de tema ao
+ * lado), alinhado à direita e crescendo para a esquerda.
+ */
 .aifab__bubble {
   position: absolute;
-  top: 50%;
-  right: calc(100% - 4px);
+  right: 0;
+  bottom: calc(100% + 8px);
   padding: 8px 14px;
   border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   border-radius: var(--radius-full);
+  /* O texto passa por cima do conteúdo: a superfície do console, quase opaca, para ler bem. */
   background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -91,8 +98,8 @@ svg.persona[data-state='ready'] {
   line-height: var(--font-line-height-body-md);
   white-space: nowrap;
   opacity: 0;
-  transform: translate(8px, -50%) scale(0.96);
-  transform-origin: right center;
+  transform: translateY(6px) scale(0.96);
+  transform-origin: bottom right;
   pointer-events: none;
   transition:
     opacity var(--motion-duration-interact) ease,
@@ -101,7 +108,7 @@ svg.persona[data-state='ready'] {
 
 .aifab__bubble[data-show] {
   opacity: 1;
-  transform: translate(0, -50%);
+  transform: none;
 }
 
 /* Vazio, o balão não ocupa espaço nem aparece. */
@@ -570,10 +577,6 @@ svg.persona[data-state='ready'] {
   body:has(.header--scrolled) .hubdock {
     right: var(--hub-gutter-mobile);
     bottom: var(--hub-gutter-mobile);
-  }
-
-  .aifab {
-    padding: 8px;
   }
 
   .aiconsole {
