@@ -2,8 +2,10 @@ import { Button, ToggleButton } from '@giro-ds/react';
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 
 import Persona, { type PersonaAct, type PersonaSignal } from './Persona';
+import Typed from './Typed';
 import { PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, type PersonaState } from '../../lib/persona';
 import { setSketch, sketch, typedAct } from '../../lib/persona-sketch';
+import { readMs, VOICE } from '../../lib/persona-voice';
 
 /**
  * RASCUNHO (branch sketch/persona-viva, não vai para merge): o estúdio da personalidade, só
@@ -11,17 +13,20 @@ import { setSketch, sketch, typedAct } from '../../lib/persona-sketch';
  * as chaves de olhos e corpo macio, e o tema. Plano em docs/persona-viva.md.
  */
 
-/** Uma conversa de exemplo: o que acontece de abrir o console até copiar. */
-const SCRIPT: { state: PersonaState; ms: number }[] = [
-  { state: 'attention', ms: 800 },
-  { state: 'speaking', ms: 1400 },
-  { state: 'listening', ms: 1800 },
-  { state: 'thinking', ms: 1400 },
-  { state: 'found', ms: 1100 },
-  { state: 'listening', ms: 1000 },
-  { state: 'working', ms: 1200 },
-  { state: 'ready', ms: 1800 },
-  { state: 'rest', ms: 0 },
+/**
+ * A voz dela: as mesmas falas do console (lib/persona-voice.ts), digitadas no ritmo de quem
+ * fala. `state` é o estado que fica enquanto ela fala (sem ele, ela fala em Falando e depois
+ * volta a Atenção).
+ */
+const LINES: { label: string; lines: string[]; state?: PersonaState }[] = [
+  { label: 'Apresentar-se', lines: VOICE.intro },
+  { label: 'Explicar um controle', lines: [VOICE.explain.copy] },
+  { label: 'Responder um token', lines: [VOICE.token([{ name: '--color-text-alert', description: 'Texto contextual de alerta' }])], state: 'found' },
+  { label: 'Encontrou', lines: [VOICE.found(['Button', 'Select'])], state: 'found' },
+  { label: 'Conferindo código', lines: [VOICE.reviewing], state: 'thinking' },
+  { label: 'Montando', lines: [VOICE.working], state: 'working' },
+  { label: 'Pronto', lines: [VOICE.ready], state: 'ready' },
+  { label: 'Bloqueou', lines: [VOICE.blocked], state: 'error' },
 ];
 
 /** Batidas de quem fala (sílabas) e de quem digita (teclas). */
@@ -86,6 +91,13 @@ export default function PersonaStudio() {
   // Um sinal por personalidade: o ato e as batidas vão para todas.
   const signals = useRef<MutableRefObject<PersonaSignal>[]>([...Array(SIZES.length + 1)].map(() => ({ current: { impulse: 0 } })));
   const timers = useRef<number[]>([]);
+  // A voz: a frase da vez (n muda a cada fala, para a mesma frase ser digitada de novo).
+  const [voice, setVoice] = useState({ text: VOICE.intro[VOICE.intro.length - 1], n: 0 });
+  const talking = useRef(false);
+  const hold = useRef<PersonaState | undefined>(undefined);
+  const heard = useRef<(() => void) | undefined>(undefined);
+  // Cada roteiro (conversa, fala) tem um número; parar troca o número e os passos pendentes desistem.
+  const run = useRef(0);
 
   useEffect(() => {
     setEyes(sketch.eyes);
@@ -95,9 +107,45 @@ export default function PersonaStudio() {
   }, []);
 
   const stop = () => {
+    run.current += 1;
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current = [];
     setPlaying(false);
+  };
+
+  /** Espera; diz se o roteiro ainda vale. */
+  const wait = (ms: number, id: number) =>
+    new Promise<boolean>((resolve) => timers.current.push(window.setTimeout(() => resolve(run.current === id), ms)));
+  /** Fala uma frase e espera terminar de digitar; diz se o roteiro ainda vale. */
+  const say = (text: string, id: number, state?: PersonaState) =>
+    new Promise<boolean>((resolve) => {
+      if (run.current !== id) return resolve(false);
+      heard.current = () => resolve(run.current === id);
+      talking.current = true;
+      hold.current = state;
+      setState(state ?? 'speaking');
+      setVoice((current) => ({ text, n: current.n + 1 }));
+    });
+  // Cada sílaba digitada é uma batida nela.
+  const syllable = () => {
+    if (!talking.current) return;
+    signals.current.forEach(({ current: signal }) => (signal.impulse = Math.max(signal.impulse, PERSONA_MOTION.impulse.syllable)));
+  };
+  const spoken = () => {
+    if (!talking.current) return;
+    talking.current = false;
+    if (!hold.current) setState((current) => (current === 'speaking' ? 'attention' : current));
+    const resolve = heard.current;
+    heard.current = undefined;
+    resolve?.();
+  };
+  const speak = async (lines: string[], state?: PersonaState) => {
+    stop();
+    const id = run.current;
+    for (const [index, line] of lines.entries()) {
+      if (!(await say(line, id, state))) return;
+      if (index < lines.length - 1 && !(await wait(readMs(line), id))) return;
+    }
   };
   useEffect(() => stop, []);
 
@@ -114,9 +162,9 @@ export default function PersonaStudio() {
     return () => window.clearTimeout(id);
   }, [state, typing]);
 
-  // Falando: as sílabas continuam enquanto o estado estiver na vez.
+  // Falando pelo botão de estado (sem frase): sílabas simuladas enquanto o estado estiver na vez.
   useEffect(() => {
-    const beat = state === 'speaking' ? BEAT_MS.speaking : undefined;
+    const beat = state === 'speaking' && !talking.current ? BEAT_MS.speaking : undefined;
     if (!beat) return;
     const id = window.setInterval(() => {
       if (Math.random() < 0.8)
@@ -125,15 +173,30 @@ export default function PersonaStudio() {
     return () => window.clearInterval(id);
   }, [state]);
 
-  const play = () => {
+  // Uma conversa de exemplo, de abrir o console até copiar, com a voz dela.
+  const play = async () => {
     stop();
+    const id = run.current;
     setPlaying(true);
-    let at = 0;
-    for (const step of SCRIPT) {
-      timers.current.push(window.setTimeout(() => setState(step.state), at));
-      at += step.ms;
-    }
-    timers.current.push(window.setTimeout(() => setPlaying(false), at));
+    const enter = (next: PersonaState, ms: number) => {
+      setState(next);
+      return wait(ms, id);
+    };
+    const steps: (() => Promise<boolean>)[] = [
+      () => enter('attention', 700),
+      ...VOICE.intro.flatMap((line) => [() => say(line, id), () => wait(readMs(line), id)]),
+      () => enter('listening', 2200),
+      () => enter('thinking', 1300),
+      () => say(VOICE.found(['Button', 'Select']), id, 'found'),
+      () => wait(1500, id),
+      () => say(VOICE.working, id, 'working'),
+      () => wait(1100, id),
+      () => say(VOICE.ready, id, 'ready'),
+      () => wait(2400, id),
+    ];
+    for (const step of steps) if (!(await step())) return;
+    setState('rest');
+    setPlaying(false);
   };
 
   const send = (name: PersonaAct) => signals.current.forEach(({ current: signal }) => (signal.act = name));
@@ -165,7 +228,16 @@ export default function PersonaStudio() {
     <div className="pstudio">
       <div className="pstudio__stage">
         <Persona state={state} size={320} signal={signals.current[0]} />
-        <p className="pstudio__now" aria-live="polite">
+        {/* A caixa de voz, como no console: o tom muda no Pronto e no erro. */}
+        <p
+          className="pstudio__voice"
+          role="status"
+          aria-live="polite"
+          data-tone={state === 'ready' ? 'success' : state === 'error' ? 'error' : undefined}
+        >
+          <Typed key={voice.n} text={voice.text} onDone={spoken} onSyllable={syllable} />
+        </p>
+        <p className="pstudio__now">
           {PERSONA_STATES[state].label}
         </p>
       </div>
@@ -197,6 +269,14 @@ export default function PersonaStudio() {
           <Button size="sm" variant="outlined" loading={playing} onClick={play}>
             Ver uma conversa
           </Button>
+        </div>
+        <div className="pstudio__row" role="group" aria-label="Voz">
+          <span className="pstudio__label">Voz</span>
+          {LINES.map(({ label, lines, state: next }) => (
+            <Button key={label} size="sm" variant="text" onClick={() => speak(lines, next)}>
+              {label}
+            </Button>
+          ))}
         </div>
         {ACT_GROUPS.map((group) => (
           <div key={group.label} className="pstudio__row" role="group" aria-label={group.label}>

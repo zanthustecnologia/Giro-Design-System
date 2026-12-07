@@ -31,6 +31,27 @@
   min-height: 380px;
 }
 
+/* A caixa de voz: a mesma tipografia da fala no console, centrada, com altura de três linhas. */
+.pstudio__voice {
+  max-width: 30rem;
+  min-height: calc(var(--font-line-height-body-md) * 3);
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-title);
+  line-height: var(--font-line-height-body-md);
+  color: var(--color-text-primary);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.pstudio__voice[data-tone='success'] {
+  color: var(--color-text-success);
+}
+
+.pstudio__voice[data-tone='error'] {
+  color: var(--color-text-alert);
+}
+
 .pstudio__now {
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
   font-size: var(--font-size-label-sm);
