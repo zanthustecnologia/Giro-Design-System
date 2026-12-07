@@ -222,6 +222,13 @@
       "widgetbook": "componentes/textfield/playground",
       "readme": "lib/src/components/text_field/README.md"
     },
+    "TimePicker": {
+      "status": "theme",
+      "widget": "showTimePicker",
+      "flutterOnly": true,
+      "widgetbook": "componentes/timepicker/playground",
+      "readme": "lib/src/components/time_picker/README.md"
+    },
     "Toast": {
       "status": "giro",
       "widget": "GiroToast",
@@ -256,7 +263,6 @@
     "Stepper"
   ],
   "flutterOnly": [
-    "Autocomplete",
-    "TimePicker"
+    "Autocomplete"
   ]
 }

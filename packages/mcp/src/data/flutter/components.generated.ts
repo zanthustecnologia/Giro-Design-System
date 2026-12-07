@@ -103,7 +103,7 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "widget": "showDatePicker",
     "widgetbook": "componentes/datepicker/playground",
     "readme": "lib/src/components/date_picker/README.md",
-    "example": "final data = await showDatePicker(\n  context: context,\n  firstDate: DateTime(2020),\n  lastDate: DateTime(2030),\n);\n\nfinal hora = await showTimePicker(\n  context: context,\n  initialTime: TimeOfDay.now(),\n);"
+    "example": "final data = await showDatePicker(\n  context: context,\n  firstDate: DateTime(2020),\n  lastDate: DateTime(2030),\n);"
   },
   "Dialog": {
     "status": "giro",
@@ -296,6 +296,14 @@ export const FLUTTER_COMPONENTS: Record<string, FlutterComponent> = {
     "readme": "lib/src/components/text_field/README.md",
     "example": "GiroTextField(\n  label: 'E-mail',\n  hintText: 'exemplo@giro.com',\n  helperText: 'Usado para entrar.',\n  required: true,\n  onChanged: (value) => print(value),\n)"
   },
+  "TimePicker": {
+    "status": "theme",
+    "widget": "showTimePicker",
+    "flutterOnly": true,
+    "widgetbook": "componentes/timepicker/playground",
+    "readme": "lib/src/components/time_picker/README.md",
+    "example": "final hora = await showTimePicker(\n  context: context,\n  helpText: 'Horário de entrega',\n  initialTime: TimeOfDay.now(),\n  switchToInputEntryModeIcon: const Icon(FluentIcons.keyboard_24_regular),\n  switchToTimerEntryModeIcon: const Icon(FluentIcons.clock_24_regular),\n);\nif (hora != null) agendar(hora);"
+  },
   "Toast": {
     "status": "giro",
     "widget": "GiroToast",
@@ -340,6 +348,5 @@ export const FLUTTER_HIDDEN: string[] = [
 
 /** Widgets do Material que só existem no Flutter e o Giro ainda vai integrar. */
 export const FLUTTER_ONLY: string[] = [
-  "Autocomplete",
-  "TimePicker"
+  "Autocomplete"
 ];

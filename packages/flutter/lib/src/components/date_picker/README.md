@@ -1,6 +1,6 @@
-# Seletores de data e hora
+# Seletor de data
 
-Tema dos seletores de data e de hora do Material. Não há componente próprio: `showDatePicker`, `showDateRangePicker` e `showTimePicker` saem com o Giro pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter.
+Tema dos seletores de data do Material. Não há componente próprio: `showDatePicker` e `showDateRangePicker` saem com o Giro pelo `applyGiroTheme`, com a API e o comportamento nativos do Flutter. O seletor de hora (`showTimePicker`) tem o README dele, em `lib/src/components/time_picker/README.md`.
 
 ## Tokens e tema
 
@@ -13,11 +13,6 @@ final data = await showDatePicker(
   context: context,
   firstDate: DateTime(2020),
   lastDate: DateTime(2030),
-);
-
-final hora = await showTimePicker(
-  context: context,
-  initialTime: TimeOfDay.now(),
 );
 ```
 
@@ -49,16 +44,11 @@ O `initialDateRange` marca um período ao abrir. Os parâmetros de limite, de di
 | Dia escolhido | `selectedBackground` e `selectedColor` |
 | Hoje | `todayColor`, com borda `selectedBorder` |
 | Intervalo | `rangeBackground` |
-| Hora e minuto, AM/PM escolhidos | `rangeBackground` |
-| Ponteiro do relógio | `selectedBackground` |
 
 ## Decisões
 
 **Por que o cabeçalho usa o título do diálogo?**
 O Material usa o `headlineLarge` no cabeçalho. Na caixa estreita do seletor, o título grande e em negrito quebra a linha ("Sáb., 5 de / dez."). O título do diálogo do Giro cabe e tem a mesma hierarquia dos outros diálogos.
-
-**Por que o AM/PM usa a marca?**
-O Material pinta o período escolhido com a cor terciária, que o Giro não tem. O `applyGiroTheme` põe a marca na terciária, e o seletor usa o fundo de marca suave, o mesmo do intervalo de datas.
 
 ## Ícones
 

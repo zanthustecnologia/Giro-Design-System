@@ -67,6 +67,7 @@ const ENTRIES: Omit<CatalogEntry, 'flutter'>[] = [
   { name: 'Table', summary: 'Tabela de dados com ordenação e seleção de linhas.', storybook: 'TableV2' },
   { name: 'TextArea', summary: 'Campo de texto com várias linhas, para textos longos.', storybook: 'TextArea' },
   { name: 'TextField', summary: 'Campo de texto de uma linha, com validação e ícones.', storybook: 'TextField' },
+  { name: 'TimePicker', summary: 'Seletor de hora num diálogo, com relógio ou digitação.' },
   { name: 'Toast', summary: 'Mensagem curta e temporária sobre o resultado de uma ação.', storybook: 'Toast' },
   { name: 'ToggleButton', summary: 'Botão que alterna entre ligado e desligado, sozinho ou em grupo.', storybook: 'ToggleButton' },
   { name: 'Tooltip', summary: 'Texto de apoio que aparece ao passar o mouse ou focar um elemento.', storybook: 'Tooltip' },

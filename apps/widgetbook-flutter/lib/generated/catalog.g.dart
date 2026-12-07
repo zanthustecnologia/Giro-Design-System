@@ -173,11 +173,6 @@ final data = await showDatePicker(
   context: context,
   firstDate: DateTime(2020),
   lastDate: DateTime(2030),
-);
-
-final hora = await showTimePicker(
-  context: context,
-  initialTime: TimeOfDay.now(),
 );''',
   ),
   'Dialog': GiroDoc(
@@ -619,6 +614,19 @@ GiroTextField(
   required: true,
   onChanged: (value) => print(value),
 )''',
+  ),
+  'TimePicker': GiroDoc(
+    widget: 'showTimePicker',
+    summary: 'Seletor de hora num diálogo, com relógio ou digitação.',
+    example: r'''
+final hora = await showTimePicker(
+  context: context,
+  helpText: 'Horário de entrega',
+  initialTime: TimeOfDay.now(),
+  switchToInputEntryModeIcon: const Icon(FluentIcons.keyboard_24_regular),
+  switchToTimerEntryModeIcon: const Icon(FluentIcons.clock_24_regular),
+);
+if (hora != null) agendar(hora);''',
   ),
   'Toast': GiroDoc(
     widget: 'GiroToast',
