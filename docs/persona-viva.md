@@ -1,6 +1,8 @@
 # Personalidade viva: rascunho
 
-> **Branch de rascunho.** `sketch/persona-viva` é só local: não vai para o GitLab e não entra em merge. Ela serve para experimentar e para registrar o que fazer oficialmente depois que os MRs !296, !297, !299 e !300 entrarem. Quando o trabalho oficial começar, a branch é apagada.
+> **Branch de rascunho.** `sketch/persona-viva` é só local: não vai para o GitLab e não entra em merge. Ela serve para experimentar e para registrar o que fazer oficialmente depois que os MRs !296, !297, !299 e !300 entrarem. A branch só é apagada depois que o trabalho oficial ficar igual ao esboço.
+
+> **A referência é o código do esboço.** Este documento explica o porquê de cada decisão e onde está cada parte, mas não repete todos os números. Antes de apagar a branch, guarde o esboço fora do repositório (por exemplo, `git format-patch developer..sketch/persona-viva -o <pasta fora do repo>`).
 
 ## O objetivo
 
@@ -42,7 +44,9 @@ O laboratório de `/ia/personalidade` e o botão do canto do Hub também usam o 
 
 ### 2. Expressão
 
-Os olhos são **recortes na forma**, por máscara. A marca continua com uma cor só e simétrica. Medidas para a forma de 18: cada olho tem 2,7 × 3,7, separados por 3,4 do centro. Crescem e encolhem com a forma, e somem quando ela fica menor que 9, vira par ou gira.
+Os olhos são **recortes na forma**, por máscara. A marca continua com uma cor só e simétrica. Crescem e encolhem com a forma, e somem quando ela fica menor que 9.
+
+Há dois estilos em `EYE_STYLES` (`persona.ts`). O escolhido é o **quadrado de cantos arredondados** (`big`): para a forma de 18, cada olho tem 3,3 × 3,6, a 2,9 do centro, com 72% de canto. Olhando de lado, o olho daquele lado cresce 10% e o outro encolhe, para dar volume. O outro estilo (`dots`, pontos de 2,7 × 3,7) fica só para comparar e não vai para o oficial.
 
 | Expressão | Desenho | Quando |
 | --- | --- | --- |
@@ -51,11 +55,18 @@ Os olhos são **recortes na forma**, por máscara. A marca continua com uma cor 
 | Feliz | Dois arcos para cima (`^ ^`) | Encontrou, Pronto, clique nela |
 | Fechada | Dois arcos para baixo | Cochilando, espreguiçando |
 | Apertada | `> <` | Erro |
+| Surpresa | Aberta, 38% maior e mais redonda | Colar um texto longo, susto |
 
 - **Os olhos vão na frente.** Eles chegam ao alvo rápido (taxa 22); o corpo vai devagar (taxa 3,2) e só até 85% do caminho.
 - **Sacadas.** Sem ponteiro, o olhar não desliza: pula para um ponto, fica de 0,7 a 2,4 s e pula de novo; em 40% das vezes, volta ao centro.
 - **Piscada.** Com olhos, quem pisca são eles; o corpo só acompanha 6%. Ela pisca ao notar o ponteiro (Repouso → Atenção).
 - **Pensando e Trabalhando também têm olhos.** Pensando olha para cima, de lado, com o anel em dois arcos que giram devagar. Trabalhando olha para baixo, com os olhos meio fechados e o anel em quatro arcos que giram rápido.
+
+### Falar e ouvir
+
+- **Falando:** a fala vem em sílabas, num ritmo irregular (de 0,17 a 0,28 s, com força variada). A cada sílaba, ela acena com a cabeça, estica um pouco e aperta os olhos. Nas sílabas fortes, sai uma onda do anel para fora. Não há boca: as tentativas com boca foram descartadas.
+- **Ouvindo:** a cabeça inclina para o lado, os olhos acompanham o texto e ela acena nas pausas. O eco do anel vem de fora para dentro (o contrário de falar), com no máximo duas ondas ao mesmo tempo.
+- Os números estão em `TALK` e `LISTEN` (`Persona.tsx`).
 
 Mudanças de pose para caberem os olhos:
 
@@ -64,6 +75,9 @@ Mudanças de pose para caberem os olhos:
 | Falando | 13 | 15 |
 | Encontrou | losango de 15, cantos 34% | 19 × 17, cantos 60%, sem giro |
 | Erro | 8 | 12 |
+| Pronto | — | 25 |
+
+O anel também mudou: em Pensando, dois arcos que giram a 170° por segundo; em Trabalhando, quatro arcos a 320° por segundo (`ringSpin`). O eco do anel ficou mais forte (traço de 1,6, opacidade 0,9).
 
 ### 3. Vontade própria
 
@@ -83,7 +97,16 @@ Nos estados calmos (Repouso e Atenção), ela faz coisas sozinha. A intensidade 
 | Susto | Olhos arregalados, pulinho curto e ondulação | 0,9 s |
 | Cochilar | Olhos fechados, olha para baixo, respira devagar (achata e estica 5%) | até acordar |
 
-O que ela sorteia sozinha, com o peso de cada um: olhar em volta 40%, balançar 20%, espreguiçar 20%, pulinho 20%.
+| Girar o anel | Empurra o anel, que gira; acompanha com os olhos até ele parar e termina com olhos felizes | até o anel parar |
+| Espiar | Encosta na borda do anel, olha para fora, para cima e para baixo, confere quem está vendo e volta | 2,2 s |
+
+O que ela sorteia sozinha, com o peso de cada um: olhar em volta 40%, balançar 20%, espreguiçar 20%, pulinho 20%. Em destaque, entram também girar o anel e espiar (12% cada). Animada (depois de um Pronto): pulinho 60%, balançar 20%, olhar em volta 20%.
+
+Dois atos fazem parte de outros:
+- **Bocejo:** em destaque, antes de cochilar, ela estica para cima de olhos fechados, treme e afunda. No canto, só fecha os olhos.
+- **Volta inteira:** cutucadas seguidas. Na primeira, ela pula; na terceira, se afasta de olhos apertados; na quinta, dá uma volta inteira.
+
+Entre um ato e outro há um intervalo mínimo, para um ato sozinho não emendar num ato pedido.
 
 Reações ao que acontece:
 
@@ -113,7 +136,7 @@ No canto (menos de 80 px), ela não faz os atos de brincadeira (pulinho, espregu
 
 ### 5. Cor dos estados
 
-A cor continua sendo uma só por vez, de um token: Erro usa `--color-icon-alert` (vermelho) e Pronto usa `--color-icon-success` (verde). Os outros estados usam a cor da marca. A cor muda com transição.
+A cor vem do CSS, pelo atributo `data-state` no SVG (`svg.persona[data-state]`, em `ai-fab.css`), e o desenho usa `currentColor`. A cor continua sendo uma só por vez, de um token: Erro usa `--color-icon-alert` (vermelho) e Pronto usa `--color-icon-success` (verde). Os outros estados usam a cor da marca. A cor muda com transição.
 
 ### 6. Voz
 
@@ -187,7 +210,7 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
    - o comportamento (`BEHAVIOR`, `IDLE_ACTS`);
    - as molas do corpo (`BODY`).
    - As medidas devem ir para `PERSONA_MOTION`, em `persona.ts`, que é a fonte única que a página de documentação lê.
-4. Tirar as chaves do rascunho (`persona-sketch.ts`): a decisão fica fixa no código.
+4. Tirar as chaves do rascunho (`persona-sketch.ts`): olhos ligados, estilo `big` e corpo macio ficam fixos no código. Mas duas coisas desse arquivo **não são chave e precisam mudar de lugar**: `typedAct` (o que ela nota no texto digitado) e `PERSONA_COPIED_EVENT` (`giro:copied`).
 5. Decidir se o estúdio vira parte do laboratório de `/ia/personalidade` ou some.
 6. Atualizar `/ia/personalidade`:
    - a regra da marca;
@@ -209,8 +232,11 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
     - as cores de Erro e Pronto.
 11. Trazer o evento `giro:copied` de `CopyButton.astro`.
 12. Decidir se `?falar-rapido` fica como ajuda de teste ou sai.
-13. Testar com leitor de tela: o balão é decorativo (`aria-hidden`), e o console precisa anunciar a fala e as duas perguntas.
-14. **Corrigir um erro que já existe:** quando alguém pergunta pela versão, o console responde "A versão atual é a 12.8.1". Esse número é só do pacote React. A resposta precisa trazer a versão de cada pacote (React, tokens e Flutter). O erro está em `VOICE.changelog` nas branches da pilha (`refactor/hub-tokens-migration`, `ci/pipeline`, `feat/flutter-aicher`); no rascunho já foi corrigido.
+13. Trazer as mudanças de voz em `persona-voice.ts` que não são do balão: a terceira frase da apresentação ("Escolha o que levar e como. Depois é só copiar."), a frase de quando a pessoa está numa página ("Se levar uma tarefa, levo esta página junto.") e as duas frases de versão.
+14. Trazer o que o esboço já mudou em `/ia/personalidade`: o `data-state` nos quadros parados (para as cores), o texto de movimento com o giro do anel e o texto de cor citando os três tokens. Depois, completar a página como no item 6.
+15. Testar o que o esboço não testou: movimento reduzido nos atos novos e no voo dela, um celular de verdade, e o desempenho no botão do canto (item 8).
+16. Testar com leitor de tela: o balão é decorativo (`aria-hidden`), e o console precisa anunciar a fala e as duas perguntas.
+17. **Corrigir um erro que já existe:** quando alguém pergunta pela versão, o console responde "A versão atual é a 12.8.1". Esse número é só do pacote React. A resposta precisa trazer a versão de cada pacote (React, tokens e Flutter). O erro está em `VOICE.changelog` nas branches da pilha (`refactor/hub-tokens-migration`, `ci/pipeline`, `feat/flutter-aicher`); no rascunho já foi corrigido.
 
 ## Como saber se ficou vivo
 
