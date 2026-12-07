@@ -74,6 +74,10 @@ export const VOICE = {
   working: 'Montando o texto…',
   /** Rascunho: enquanto a pessoa digita, no lugar da fala. Uma rubrica, não uma frase dela. */
   attending: '(Prestando atenção)',
+  /** Rascunho: a pessoa parou de digitar; ela pensa um instante antes de responder. */
+  pondering: '(Pensando)',
+  /** Rascunho: as páginas do Giro não vieram (modo Texto). */
+  loadFailed: 'Não consegui baixar as páginas do Giro. Confira a conexão e tente de novo, ou use o modo Link.',
   ready: 'Pronto. Cole na conversa da IA.',
   readyPage: (title: string) => `Pronto: ${title}. Cole na conversa da IA.`,
   blocked: 'O navegador bloqueou a cópia. Baixe o giro-completo.md e anexe na conversa.',

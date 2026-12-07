@@ -181,7 +181,13 @@ A cor vem do CSS, pelo atributo `data-state` no SVG (`svg.persona[data-state]`, 
 - **Duas perguntas, nesta ordem:**
   - **O que levar:** "O Giro inteiro" (o padrão) ou "Só uma tarefa". A caixa de descrição só aparece com a tarefa: ela ainda não entende tudo o que a pessoa escreve, então a caixa não pode ser o principal.
   - **Como levar:** Link ou Texto, com a explicação sempre à vista e o tamanho em tokens.
-- **Enquanto a pessoa digita** a tarefa, a fala dela dá lugar a "(Prestando atenção)", em cor secundária, sem digitação nem cursor, e ela fica no estado Ouvindo. Quando reconhece algo, os olhos ficam felizes por um instante, mas a fala não muda. Um segundo depois da última tecla, ela responde. O leitor de tela não recebe a rubrica, que mudaria a cada pausa.
+- **Na tarefa, o ritmo é o de uma conversa: Ouvindo → Pensando → Encontrou → Falando.**
+  - Enquanto a pessoa digita, a fala dela dá lugar a "(Prestando atenção)", em cor secundária, sem digitação nem cursor, e ela fica em Ouvindo.
+  - Um segundo depois da última tecla, ela pensa por 0,8 s: "(Pensando)", no estado Pensando.
+  - Se achou algo novo, fica em Encontrou (olhos felizes) e então responde. Antes, o "encontrei" piscava no meio da digitação.
+  - O leitor de tela não recebe as rubricas, que mudariam a cada pausa.
+  - Antes disso, Pensando só aparecia nos carregamentos, que costumam ser instantâneos: quase nunca se via.
+- **Erro só para falha de verdade:** o navegador bloqueou a cópia, ou as páginas do Giro não vieram no modo Texto ("Não consegui baixar as páginas do Giro. Confira a conexão e tente de novo, ou use o modo Link."). Antes, sem as páginas, o texto saía incompleto e sem aviso. Uma página que falhou não fica guardada como falha: a próxima vez tenta de novo. "O Giro não tem esse componente" não é erro: é informação, e segue como fala.
 - **Ao copiar**, ela fica em Trabalhando ("Montando o texto…") por pelo menos 1,2 s e depois vai para Pronto. A cópia acontece na hora; só o estado espera, porque o navegador só deixa copiar logo depois do clique. A frase final (a de Pronto ou a de Erro) fica até ela terminar de digitar e dar tempo de ler: antes, a de erro sumia no meio.
 - O botão diz o que copia: "Copiar o Giro com links", "Copiar o Giro em texto", "Copiar a tarefa com links" ou "Copiar a tarefa em texto".
 - "Mais opções" guarda "Leve também" (esta página, fixar na sua IA, os arquivos) e as versões.

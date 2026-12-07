@@ -30,8 +30,10 @@ type Mood = 'listening' | 'found' | null;
 const MOOD_MS = { listening: 900, found: 1100 };
 /** Rascunho: o tempo mínimo em Trabalhando ao copiar, antes do Pronto. */
 const WORK_MS = 1200;
-/** Rascunho: sem tecla por este tempo, a pessoa parou de digitar e ela responde. */
+/** Rascunho: sem tecla por este tempo, a pessoa parou de digitar. */
 const TYPING_MS = 1000;
+/** Rascunho: quanto ela pensa depois que a pessoa para, antes de encontrar e responder. */
+const PONDER_MS = 800;
 
 /**
  * A apresentação (as falas estão em lib/persona-voice.ts): na primeira vez que o console abre
@@ -106,6 +108,8 @@ const cache = new Map<string, Promise<string>>();
 const load = (path: string) => {
   const pending = cache.get(path) ?? fetch(path).then((response) => (response.ok ? response.text() : Promise.reject()));
   cache.set(path, pending);
+  // Rascunho: o que falhou não fica guardado; a próxima vez tenta de novo.
+  pending.catch(() => cache.get(path) === pending && cache.delete(path));
   return pending;
 };
 
@@ -255,6 +259,10 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   // Rascunho: a pessoa digitou no console há menos de TYPING_MS.
   const [typing, setTyping] = useState(false);
   const typingTimer = useRef<number | undefined>(undefined);
+  // Rascunho: depois de digitar, ela pensa (PONDER_MS); o "encontrei" espera o fim.
+  const [pondering, setPondering] = useState(false);
+  const ponderTimer = useRef<number | undefined>(undefined);
+  const pendingFound = useRef(false);
   const [message, setMessage] = useState('');
   // O controle que a pessoa está olhando (mouse ou foco): ela explica para que serve.
   const [explaining, setExplaining] = useState<string | null>(null);
@@ -352,6 +360,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
       window.clearTimeout(moodTimer.current);
       window.clearTimeout(introTimer.current);
       window.clearTimeout(typingTimer.current);
+      window.clearTimeout(ponderTimer.current);
     },
     [],
   );
@@ -531,11 +540,30 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   useEffect(() => {
     const keys = new Set([...focus.map((item) => item.markdown), ...answers]);
     if ([...keys].some((key) => !found.current.has(key))) {
-      stir(0.6);
-      react('found');
+      // Enquanto a pessoa digita ou ela pensa, guarda: encontra depois de pensar.
+      if (typing || pondering) pendingFound.current = true;
+      else {
+        stir(0.6);
+        react('found');
+      }
     }
     found.current = keys;
-  }, [focus, answers]);
+  }, [focus, answers, typing, pondering]);
+
+  /** Rascunho: o estado final (Pronto ou Erro) com a frase, até dar tempo de ler. */
+  const settle = useCallback((next: 'ready' | 'error', line: string) => {
+    setState(next);
+    setMessage(line);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(
+      () => {
+        setState('rest');
+        setMessage('');
+      },
+      Math.max(2600, line.length * 60 + readMs(line)),
+    );
+  }, []);
+  const fail = useCallback((line: string) => settle('error', line), [settle]);
 
   // No modo Texto, as instruções e as páginas do foco vão inteiras: baixa antes, para o
   // tamanho mostrado ser o do texto copiado.
@@ -549,42 +577,40 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
         setInstructions(text);
         setAppendix(pages);
       })
-      .catch(() => alive && setAppendix([]))
+      .catch(() => {
+        if (!alive) return;
+        setAppendix([]);
+        // Rascunho: sem as páginas, o texto copiado sairia incompleto: é erro, e ela avisa.
+        fail(VOICE.loadFailed);
+      })
       .finally(() => alive && setThinking(false));
     return () => {
       alive = false;
     };
-  }, [mode, focus]);
+  }, [mode, focus, fail]);
 
   const copy = async (text: () => Promise<string>, done: string) => {
     const began = Date.now();
-    let failed = false;
     setState('working');
     setMessage('');
+    // Sem as páginas, não há o que copiar: o erro é de baixar, não do navegador.
+    let content: string;
+    try {
+      content = await text();
+    } catch {
+      fail(VOICE.loadFailed);
+      return;
+    }
     try {
       // Copia na hora (o navegador só deixa copiar logo depois do clique) e mostra o trabalho
       // até o mínimo de WORK_MS: assim se vê ela trabalhar antes do Pronto.
-      await navigator.clipboard.writeText(await text());
+      await navigator.clipboard.writeText(content);
       await new Promise((resolve) => window.setTimeout(resolve, Math.max(0, WORK_MS - (Date.now() - began))));
-      setState('ready');
-      setMessage(done);
+      settle('ready', done);
     } catch {
-      failed = true;
-      setState('error');
-      setMessage(VOICE.blocked);
+      fail(VOICE.blocked);
     }
-    // A frase fica até ela terminar de digitar e dar tempo de ler (a de erro é longa).
-    const line = failed ? VOICE.blocked : done;
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(
-      () => {
-        setState('rest');
-        setMessage('');
-      },
-      Math.max(2600, line.length * 60 + readMs(line)),
-    );
   };
-
   // No código colado, a tarefa é corrigir o que a conferência achou.
   const promptTask = isCode ? reviewTask(task, review?.lines ?? []) : task;
   // O que vai em todo texto copiado, além da tarefa: a plataforma e o trecho selecionado.
@@ -606,7 +632,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   const size = mode === 'text' && !instructions ? '…' : tokensOf(prompt);
   // Rascunho: a pessoa está digitando no console. A fala dela dá lugar a "(Prestando atenção)"
   // e ela ouve; quando a pessoa para, ela responde.
-  const attending = open && typing && state === 'rest' && !message;
+  const attending = open && (typing || pondering) && state === 'rest' && !message;
   // O trabalho manda; depois "encontrou", a escuta enquanto a pessoa digita, a fala dela, a busca e a atenção.
   const persona: PersonaState =
     state !== 'rest'
@@ -614,7 +640,9 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
       : mood === 'found'
         ? 'found'
         : attending
-          ? 'listening'
+          ? pondering
+            ? 'thinking'
+            : 'listening'
           : (speaking && open) || (bubbleTyping && !open)
           ? 'speaking'
           : (mood ?? (thinking && open ? 'thinking' : open || hover || line ? 'attention' : 'rest'));
@@ -755,7 +783,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                   {attending ? (
                     // O leitor de tela não ouve a rubrica: ela mudaria a cada pausa de quem digita.
                     <span className="aiconsole__aside" aria-hidden="true">
-                      {VOICE.attending}
+                      {pondering ? VOICE.pondering : VOICE.attending}
                     </span>
                   ) : (
                     <Typed text={voice} onDone={spoken} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
@@ -829,8 +857,23 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                         if (noticed) signal.current.act = noticed;
                         setDraft(event.target.value);
                         setTyping(true);
+                        setPondering(false);
                         window.clearTimeout(typingTimer.current);
-                        typingTimer.current = window.setTimeout(() => setTyping(false), TYPING_MS);
+                        window.clearTimeout(ponderTimer.current);
+                        // Parou de digitar: pensa um instante; depois encontra (se achou algo
+                        // novo) e responde.
+                        typingTimer.current = window.setTimeout(() => {
+                          setTyping(false);
+                          setPondering(true);
+                          ponderTimer.current = window.setTimeout(() => {
+                            setPondering(false);
+                            if (pendingFound.current) {
+                              pendingFound.current = false;
+                              stir(0.6);
+                              react('found');
+                            }
+                          }, PONDER_MS);
+                        }, TYPING_MS);
                         setIntro(INTRO.length - 1);
                         stir(PERSONA_MOTION.impulse.key);
                         if (mood !== 'found') react('listening');
