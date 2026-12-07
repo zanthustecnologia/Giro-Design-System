@@ -10,14 +10,24 @@ import {
   personaStill,
   spinOf,
   STILL,
+  type PersonaFace,
   type PersonaLive,
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
+import { sketch } from '../../lib/persona-sketch';
+
+/**
+ * Rascunho: os atos dela, sozinha ou pedidos pelo laboratório. Olhar em volta, pulinho,
+ * espreguiçar, balançar, susto, cochilar e acordar.
+ */
+export type PersonaAct = 'look' | 'hop' | 'stretch' | 'wiggle' | 'startle' | 'doze' | 'wake';
 
 export interface PersonaSignal {
   /** Estímulo de 0 a 1 (tecla, sílaba da fala). Quem segura o sinal o faz decair. */
   impulse: number;
+  /** Rascunho: um ato pedido de fora (o laboratório). Ela faz e limpa. */
+  act?: PersonaAct;
 }
 
 /** As medidas do movimento estão em lib/persona.ts (PERSONA_MOTION), com a geometria. */
@@ -26,10 +36,49 @@ const { spring: SPRING, anticipation, blink, shake: SHAKE } = PERSONA_MOTION;
 const SIZES: (keyof PersonaPose)[] = ['shapeW', 'shapeH'];
 
 /**
+ * Rascunho: o comportamento. No canto (pequena), ela age pouco, para não tirar a atenção de
+ * quem trabalha; em destaque (laboratório, recepção), age mais.
+ */
+const BEHAVIOR = {
+  quiet: { actEvery: [20, 45] as const, dozeAfter: 90 },
+  full: { actEvery: [5, 10] as const, dozeAfter: 25 },
+};
+/** Os atos que ela escolhe sozinha, com o peso de cada um. */
+const IDLE_ACTS: [PersonaAct, number][] = [
+  ['look', 0.4],
+  ['wiggle', 0.2],
+  ['stretch', 0.2],
+  ['hop', 0.2],
+];
+/** Rascunho: as molas do corpo. Mais soltas que a da pose: é o que dá o balanço. */
+const BODY = {
+  stretch: { stiffness: 240, damping: 8 },
+  ring: { stiffness: 110, damping: 9 },
+  gravity: 320,
+  /** Os olhos vão rápido (sacada); o corpo vai devagar, depois deles. */
+  eyesRate: 22,
+  bodyRate: 3.2,
+};
+
+const random = (min: number, max: number) => min + Math.random() * (max - min);
+const pick = (items: [PersonaAct, number][]) => {
+  let roll = Math.random() * items.reduce((sum, [, weight]) => sum + weight, 0);
+  for (const [item, weight] of items) {
+    roll -= weight;
+    if (roll <= 0) return item;
+  }
+  return items[0][0];
+};
+
+/**
  * A personalidade do Giro para IA, viva. Desenha a pose do estado (lib/persona.ts) e passa
  * de uma pose à outra por mola, com antecipação; olha para o ponteiro (e, sem ponteiro, o
  * olhar passeia), pisca em repouso, pulsa com os estímulos, solta um eco ao encontrar e ao
  * terminar, e treme no erro. Com movimento reduzido, mostra o quadro parado de cada estado.
+ *
+ * Rascunho: o corpo achata e estica, ondula e balança; o anel chega atrasado; os olhos vão
+ * na frente do corpo, em sacadas; e ela tem vontade própria: olha em volta, se espreguiça,
+ * dá pulinhos, cochila quando ninguém mexe e acorda quando o ponteiro chega perto.
  */
 export default function Persona({
   state = 'rest',
@@ -45,6 +94,7 @@ export default function Persona({
   const target = useRef(state);
   target.current = state;
   const uid = `persona${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const behavior = size >= 80 ? BEHAVIOR.full : BEHAVIOR.quiet;
 
   useEffect(() => {
     const element = svg.current;
@@ -52,23 +102,89 @@ export default function Persona({
     if (!element || !g) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const gaze = { x: 0, y: 0, tx: 0, ty: 0, moved: 0 };
+    const live: PersonaLive = { ...STILL, echoes: [] };
+    // Para onde ela quer olhar (olhos) e onde o corpo está indo.
+    const eyes = { x: 0, y: 0, tx: 0, ty: 0 };
+    const body = { x: 0, y: 0 };
+    let pointerAt = -Infinity;
+    let activeAt = 0;
+    let dozing = false;
+    let dozeLock = 0;
+    let saccadeAt = 0;
+    let curious = { y: 0, until: 0 };
+    let face: { face: PersonaFace; until: number } | undefined;
+    let act: { name: PersonaAct; t: number; airborne?: boolean } | undefined;
+    let actAt = random(...behavior.actEvery) * 0.5;
+    // As molas do corpo.
+    const stretch = { value: 1, speed: 0 };
+    const ring = { x: 0, y: 0, vx: 0, vy: 0, stretch: 1, vs: 0 };
+    const lift = { y: 0, v: 0 };
+    let jelly = 0;
+
+    const wake = () => {
+      if (!dozing) return;
+      dozing = false;
+      start('startle');
+    };
+    const start = (name: PersonaAct) => {
+      if (name === 'doze') {
+        dozing = true;
+        dozeLock = live.time + 3;
+        act = undefined;
+        return;
+      }
+      if (name === 'wake') {
+        dozing = true;
+        wake();
+        return;
+      }
+      act = { name, t: 0 };
+      if (name === 'startle') {
+        face = { face: 'wide', until: live.time + 0.9 };
+        stretch.speed += 6;
+        lift.v = -24;
+        jelly += 0.6;
+      }
+      if (name === 'wiggle') jelly = Math.max(jelly, 1);
+    };
+
     const onPointer = (event: PointerEvent) => {
       const rect = element.getBoundingClientRect();
       const dx = event.clientX - (rect.left + rect.width / 2);
       const dy = event.clientY - (rect.top + rect.height / 2);
       const distance = Math.hypot(dx, dy) || 1;
       const reach = Math.min(1, distance / 160);
-      gaze.tx = (dx / distance) * reach;
-      gaze.ty = (dy / distance) * reach;
-      gaze.moved = performance.now();
+      eyes.tx = (dx / distance) * reach;
+      eyes.ty = (dy / distance) * reach;
+      pointerAt = live.time;
+      activeAt = live.time;
+      // Cochilando, só acorda se o ponteiro chegar perto.
+      if (dozing && live.time > dozeLock && distance < 260) wake();
     };
+    const onScroll = () => {
+      activeAt = live.time;
+      if (dozing && live.time > dozeLock) wake();
+      const y = window.scrollY;
+      curious = { y: Math.sign(y - lastScroll) || curious.y, until: live.time + 0.7 };
+      lastScroll = y;
+    };
+    let lastScroll = window.scrollY;
+    // Um clique nela: pulinho e olhos felizes.
+    const onPress = () => {
+      wake();
+      start('hop');
+      face = { face: 'happy', until: live.time + 0.9 };
+    };
+    // O tema trocou: susto.
+    const theme = new MutationObserver(() => start('startle'));
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('pointermove', onPointer, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    element.addEventListener('pointerdown', onPress);
 
     const pose: PersonaPose = { ...PERSONA_POSES[target.current] };
     const keys = Object.keys(pose) as (keyof PersonaPose)[];
     const speed = Object.fromEntries(keys.map((key) => [key, 0])) as Record<keyof PersonaPose, number>;
-    const live: PersonaLive = { ...STILL, echoes: [] };
     let previous = target.current;
     let drawn = '';
     let shake = 0;
@@ -83,31 +199,49 @@ export default function Persona({
       last = now;
       const current = target.current;
       const goal = PERSONA_POSES[current];
+      live.eyes = sketch.eyes;
+      live.soft = sketch.soft;
 
       if (still.matches) {
-        if (drawn !== current) {
+        const key = `${current}${sketch.eyes}${sketch.soft}`;
+        if (drawn !== key) {
           g.removeAttribute('transform');
-          g.innerHTML = personaMarkup(goal, personaStill(current), uid);
-          drawn = current;
+          g.innerHTML = personaMarkup(goal, { ...personaStill(current), eyes: sketch.eyes, soft: sketch.soft }, uid, current);
+          drawn = key;
         }
         previous = current;
         frame = requestAnimationFrame(tick);
         return;
       }
       drawn = '';
+      live.time += dt;
+      const t = live.time;
+      const calm = PERSONA_CALM.includes(current);
 
-      // Mudou de estado: antecipação, eco e tremida.
+      // Mudou de estado: antecipação, eco, tremida e o corpo reage.
       if (current !== previous) {
+        let growth = 0;
         for (const key of SIZES) {
-          const growth = goal[key] - pose[key];
-          if (growth > anticipation.growth) speed[key] = -growth * anticipation.kick;
+          const delta = goal[key] - pose[key];
+          growth = Math.max(growth, delta);
+          if (delta > anticipation.growth) speed[key] = -delta * anticipation.kick;
         }
+        // Cresce: achata antes (antecipação); encolhe: estica um instante.
+        stretch.speed += growth > 2 ? -5 : 3;
+        jelly += 0.45;
         if (PERSONA_ECHO_ON.includes(current)) live.echoes.push(0);
         if (current === 'error') shake = 1;
+        // Abriu o console ou o ponteiro chegou: uma piscada de quem nota.
+        if (current === 'attention' && previous === 'rest') blinkT = 0;
+        // Pronto: comemora com um pulinho.
+        if (current === 'ready') start('hop');
+        else if (!calm) act = undefined;
+        if (!calm) dozing = false;
+        activeAt = t;
         previous = current;
       }
 
-      // Mola, em passos curtos para ficar estável em qualquer taxa de quadros.
+      // Mola da pose, em passos curtos para ficar estável em qualquer taxa de quadros.
       for (let left = dt; left > 0; left -= 1 / 240) {
         const h = Math.min(left, 1 / 240);
         for (const key of keys) {
@@ -117,7 +251,6 @@ export default function Persona({
         }
       }
 
-      live.time += dt;
       // Gira enquanto o estado pede; ao parar, termina a volta e assenta na posição de repouso.
       if (spinOf(goal) > 1) live.spin += Math.max(0, spinOf(pose)) * dt;
       else {
@@ -127,48 +260,160 @@ export default function Persona({
       }
       if (live.spin > 3600) live.spin -= 3600;
 
-      // Sem ponteiro por um tempo, o olhar passeia devagar.
-      const calm = PERSONA_CALM.includes(current);
-      if (calm && now - gaze.moved > PERSONA_MOTION.wanderAfterMs) {
-        gaze.tx = 0.6 * Math.sin(live.time * 0.37);
-        gaze.ty = 0.45 * Math.sin(live.time * 0.53 + 1);
+      // Vontade própria: em estado calmo, de vez em quando faz algo; parada por muito tempo, cochila.
+      if (calm && !dozing && !act && t > actAt) {
+        start(pick(IDLE_ACTS));
+        actAt = t + random(...behavior.actEvery);
       }
-      const ease = 1 - Math.exp(-dt * 6);
-      gaze.x += (gaze.tx - gaze.x) * ease;
-      gaze.y += (gaze.ty - gaze.y) * ease;
-      live.gazeX = gaze.x;
-      live.gazeY = gaze.y;
+      if (calm && !dozing && t - activeAt > behavior.dozeAfter) start('doze');
 
-      // Piscada: de vez em quando, às vezes dupla.
-      if (calm && blinkT < 0 && live.time > blinkAt) blinkT = 0;
+      // Para onde os olhos querem ir.
+      let wantX = eyes.tx;
+      let wantY = eyes.ty;
+      if (t - pointerAt > PERSONA_MOTION.wanderAfterMs / 1000 || !calm) {
+        // Sem ponteiro, o olhar passeia em sacadas: pula para um ponto, fica, pula de novo.
+        if (t > saccadeAt) {
+          const center = Math.random() < 0.4;
+          eyes.tx = center ? 0 : random(-0.8, 0.8);
+          eyes.ty = center ? 0 : random(-0.5, 0.5);
+          saccadeAt = t + random(0.7, 2.4);
+        }
+        wantX = eyes.tx;
+        wantY = eyes.ty;
+      }
+      if (t < curious.until) {
+        wantX *= 0.3;
+        wantY = curious.y * 0.9;
+      }
+      if (dozing) {
+        wantX = 0;
+        wantY = 0.5;
+      }
+
+      // Os atos: cada um mexe nos olhos, no corpo e na expressão por um tempo.
+      let stretchGoal = 1 + live.impulse * 0.12;
+      if (act) {
+        act.t += dt;
+        const p = act.t;
+        switch (act.name) {
+          case 'look':
+            if (p < 0.2) [wantX, wantY] = [0, 0];
+            else if (p < 1) [wantX, wantY] = [-0.95, -0.15];
+            else if (p < 1.8) [wantX, wantY] = [0.95, -0.15];
+            else [wantX, wantY] = [0, 0];
+            if (p > 1.8 && p - dt <= 1.8) blinkT = 0;
+            if (p > 2.3) act = undefined;
+            break;
+          case 'hop':
+            if (p < 0.14) stretchGoal = 0.8;
+            else if (!act.airborne) {
+              act.airborne = true;
+              lift.v = -40;
+              stretch.speed += 7;
+            } else if (lift.y >= 0 && lift.v >= 0) {
+              lift.y = 0;
+              lift.v = 0;
+              stretch.speed -= 6;
+              jelly += 0.7;
+              act = undefined;
+            }
+            break;
+          case 'stretch':
+            face = { face: 'closed', until: t + 0.1 };
+            [wantX, wantY] = [0, -0.6];
+            if (p < 1.2) stretchGoal = 1.3;
+            else if (p - dt < 1.2) {
+              stretch.speed -= 4;
+              jelly += 0.6;
+            }
+            if (p > 1.9) act = undefined;
+            break;
+          case 'wiggle':
+            jelly = Math.max(jelly, 0.9 - p * 0.5);
+            if (p > 1.2) act = undefined;
+            break;
+          case 'startle':
+            if (p > 0.9) act = undefined;
+            break;
+          default:
+            act = undefined;
+        }
+      }
+      if (dozing) stretchGoal = 0.94 + 0.05 * Math.sin(t * 1.3);
+
+      // Olhos rápidos; o corpo vai depois, mais devagar e menos longe.
+      const eyeEase = 1 - Math.exp(-dt * BODY.eyesRate);
+      eyes.x += (wantX - eyes.x) * eyeEase;
+      eyes.y += (wantY - eyes.y) * eyeEase;
+      const bodyEase = 1 - Math.exp(-dt * BODY.bodyRate);
+      body.x += (wantX * 0.85 - body.x) * bodyEase;
+      body.y += (wantY * 0.85 - body.y) * bodyEase;
+      live.lookX = eyes.x;
+      live.lookY = eyes.y;
+      live.gazeX = body.x;
+      live.gazeY = body.y;
+
+      // Piscada: de vez em quando, às vezes dupla. Cochilando, os olhos já estão fechados.
+      if (calm && !dozing && blinkT < 0 && t > blinkAt) blinkT = 0;
       if (blinkT >= 0) {
         blinkT += dt;
         live.blink = blinkT < blink.seconds ? Math.sin((Math.PI * blinkT) / blink.seconds) : 0;
         if (blinkT >= blink.seconds) {
           blinkT = -1;
-          blinkAt = live.time + (Math.random() < blink.double ? 0.12 : blinkMin + Math.random() * (blinkMax - blinkMin));
+          blinkAt = t + (Math.random() < blink.double ? 0.12 : blinkMin + Math.random() * (blinkMax - blinkMin));
         }
       } else live.blink = 0;
+
+      // O corpo: achatar e esticar, o pulo, a ondulação e o anel atrasado.
+      stretch.speed += (BODY.stretch.stiffness * (stretchGoal - stretch.value) - BODY.stretch.damping * stretch.speed) * dt;
+      stretch.value += stretch.speed * dt;
+      if (act?.name === 'hop' || lift.y < 0 || lift.v !== 0) {
+        lift.v += BODY.gravity * dt;
+        lift.y = Math.min(0, lift.y + lift.v * dt);
+        if (lift.y >= 0 && lift.v > 0 && act?.name !== 'hop') lift.v = 0;
+      }
+      jelly = Math.max(0.12, jelly * Math.exp(-dt * 2.4));
+      const ringGoal = { x: live.gazeX * pose.gaze * 0.35, y: live.gazeY * pose.gaze * 0.35, stretch: 1 + (stretch.value - 1) * 0.45 };
+      ring.vx += (BODY.ring.stiffness * (ringGoal.x - ring.x) - BODY.ring.damping * ring.vx) * dt;
+      ring.vy += (BODY.ring.stiffness * (ringGoal.y - ring.y) - BODY.ring.damping * ring.vy) * dt;
+      ring.vs += (BODY.ring.stiffness * (ringGoal.stretch - ring.stretch) - BODY.ring.damping * ring.vs) * dt;
+      ring.x += ring.vx * dt;
+      ring.y += ring.vy * dt;
+      ring.stretch += ring.vs * dt;
+      live.stretch = stretch.value;
+      live.jelly = jelly;
+      live.ringX = ring.x;
+      live.ringY = ring.y;
+      live.ringStretch = ring.stretch;
+      live.face = face && t < face.until ? face.face : dozing ? 'closed' : undefined;
 
       live.echoes = live.echoes.map((progress) => progress + dt / PERSONA_MOTION.echoSeconds).filter((progress) => progress < 1);
 
       if (signal) {
         live.impulse = signal.current.impulse;
         signal.current.impulse = Math.max(0, signal.current.impulse - dt * PERSONA_MOTION.impulse.decay);
+        if (signal.current.act) {
+          start(signal.current.act);
+          signal.current.act = undefined;
+          activeAt = t;
+        }
       } else live.impulse = 0;
       shake = Math.max(0, shake - dt * SHAKE.decay);
 
-      g.setAttribute('transform', `translate(${(Math.sin(live.time * 50) * shake * SHAKE.amplitude).toFixed(2)} 0)`);
-      g.innerHTML = personaMarkup(pose, live, uid);
+      g.setAttribute('transform', `translate(${(Math.sin(t * 50) * shake * SHAKE.amplitude).toFixed(2)} ${live.soft ? lift.y.toFixed(2) : 0})`);
+      g.innerHTML = personaMarkup(pose, live, uid, current);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(frame);
+      theme.disconnect();
       window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('scroll', onScroll);
+      element.removeEventListener('pointerdown', onPress);
     };
-  }, [signal, uid]);
+  }, [signal, uid, behavior]);
 
   return (
     <svg

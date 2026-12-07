@@ -1,0 +1,38 @@
+---
+/*
+ * RASCUNHO (branch sketch/persona-viva, não vai para merge): a personalidade sozinha, sem o
+ * cabeçalho, o menu e o resto do Hub, para trabalhar só nela. Plano em docs/persona-viva.md.
+ */
+import '@giro-ds/tokens/build/css/giro-tokens.css';
+import '@giro-ds/react/dist/styles.css';
+import '../../styles/global.css';
+import '../../styles/ai-fab.css';
+import '../../styles/persona-studio.css';
+import PersonaStudio from '../../components/ai/PersonaStudio';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Personalidade · rascunho</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem('giro-hub-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.dataset.theme = 'dark';
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <main class="pstudio-page">
+      <PersonaStudio client:only="react" />
+    </main>
+  </body>
+</html>

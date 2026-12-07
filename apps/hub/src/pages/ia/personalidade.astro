@@ -33,7 +33,7 @@ import '../../styles/persona.css';
  * Mudou lá, muda aqui.
  */
 
-const frame = (state: PersonaState, suffix = '') => personaMarkup(PERSONA_POSES[state], personaStill(state), `doc-${state}${suffix}`);
+const frame = (state: PersonaState, suffix = '') => personaMarkup(PERSONA_POSES[state], personaStill(state), `doc-${state}${suffix}`, state);
 const label = (state: PersonaState) => PERSONA_STATES[state].label;
 const labels = (states: PersonaState[]) => states.map(label).join(' e ');
 
@@ -48,7 +48,7 @@ const { rest: REST } = PERSONA_POSES;
 
 // O desenho: a pose de Atenção (com o segundo anel) e um eco parado, só para mostrar onde ele passa.
 const echoRadius = g.ring + g.echoReach;
-const anatomyFigure = `${personaMarkup(PERSONA_POSES.attention, STILL, 'doc-anatomy')}<circle r="${echoRadius}" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="1.5 1.5"/>`;
+const anatomyFigure = `${personaMarkup(PERSONA_POSES.attention, STILL, 'doc-anatomy', 'attention')}<circle r="${echoRadius}" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="1.5 1.5"/>`;
 // Marcadores: o ponto da parte e onde fica o número.
 const at = (radius: number, degrees: number) => {
   const angle = (degrees * Math.PI) / 180;
