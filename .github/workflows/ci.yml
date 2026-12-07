@@ -1,13 +1,19 @@
 # CI do Giro: confere cada push, em qualquer branch. Não publica nada.
 #
 # Roda no GitHub Actions, no espelho do GitLab, para não pesar no servidor do GitLab. O resultado
-# de cada job volta para o commit no GitLab (scripts/gitlab-status.mjs) e aparece no MR como
-# "github / node", "github / flutter" e "github / storybook".
+# de cada job volta para o commit no GitLab e aparece no MR como "github / node",
+# "github / flutter" e "github / storybook".
 #
-# Cada job roda um único comando, que também roda na sua máquina (os passos estão em scripts/ci.mjs):
+# Os jobs que conferem rodam um único comando, que também roda na sua máquina (os passos estão
+# em scripts/ci.mjs):
 #   node       pnpm ci:node        React, tokens, utilities, MCP e Hub
 #   flutter    pnpm ci:flutter     flutter_giro e Widgetbook
 #   storybook  pnpm ci:storybook   o build do Storybook
+#
+# Dois jobs pequenos falam com o GitLab (scripts/gitlab-status.mjs), fora dos que conferem: se o
+# GitLab não responder, a CI não espera por ele.
+#   gitlab-inicio   marca os três como "rodando", ao lado deles
+#   gitlab          grava o resultado dos três, depois deles
 #
 # Como ler o resultado e o que fazer quando fica vermelho: docs/ci.md.
 
@@ -31,10 +37,6 @@ permissions:
 env:
   NODE_VERSION: '24.15.0'
   FLUTTER_VERSION: '3.44.0'
-  # Para onde vai o resultado de cada job (scripts/gitlab-status.mjs).
-  GITLAB_API: https://gitlab.zanthus.com.br/api/v4
-  GITLAB_PROJECT: '577'
-  GITLAB_STATUS_TOKEN: ${{ secrets.GITLAB_STATUS_TOKEN }}
 
 jobs:
   node:
@@ -42,13 +44,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - name: Avisar o GitLab que começou
-        run: node scripts/gitlab-status.mjs running
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
+      # O setup-node transforma cada aviso do ESLint numa anotação da rodada. Os avisos ficam só
+      # no log, e as anotações mostram o que falhou.
+      - name: Avisos do ESLint só no log
+        run: |
+          echo "::remove-matcher owner=eslint-compact::"
+          echo "::remove-matcher owner=eslint-stylish::"
       - run: pnpm install --frozen-lockfile
       # O que o turbo já conferiu no push anterior não roda de novo.
       - uses: actions/cache@v6
@@ -64,17 +70,12 @@ jobs:
           name: hub
           path: apps/hub/dist/
           retention-days: 7
-      - name: Avisar o GitLab do resultado
-        if: always()
-        run: node scripts/gitlab-status.mjs ${{ job.status }}
 
   flutter:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - name: Avisar o GitLab que começou
-        run: node scripts/gitlab-status.mjs running
       # Só o Node, para rodar o scripts/ci.mjs: os passos do Flutter não usam as dependências do Node.
       - uses: actions/setup-node@v7
         with:
@@ -94,17 +95,12 @@ jobs:
           name: widgetbook
           path: apps/widgetbook-flutter/build/web/
           retention-days: 7
-      - name: Avisar o GitLab do resultado
-        if: always()
-        run: node scripts/gitlab-status.mjs ${{ job.status }}
 
   storybook:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - name: Avisar o GitLab que começou
-        run: node scripts/gitlab-status.mjs running
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -124,6 +120,37 @@ jobs:
           name: storybook
           path: apps/storybook-react/storybook-static/
           retention-days: 7
-      - name: Avisar o GitLab do resultado
-        if: always()
-        run: node scripts/gitlab-status.mjs ${{ job.status }}
+
+  # Marca os três jobs como "rodando" no GitLab, ao mesmo tempo que eles. Se o GitLab não
+  # responder em meio minuto, desiste sem falhar: o resultado final é do job "gitlab".
+  # O token do GitLab só existe nestes dois jobs, que não rodam código de dependências.
+  # O Node que vem na máquina do GitHub basta para o script, que não usa pacotes.
+  gitlab-inicio:
+    name: 'GitLab: rodando'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GITLAB_API: https://gitlab.zanthus.com.br/api/v4
+      GITLAB_PROJECT: '577'
+      GITLAB_STATUS_TOKEN: ${{ secrets.GITLAB_STATUS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/gitlab-status.mjs start node flutter storybook
+
+  # Grava no GitLab o resultado dos três jobs, quando terminam. Insiste por uns 10 minutos se o
+  # GitLab não responder; se nem assim conseguir, fica ✗, e "Re-run failed jobs" repete só ele.
+  gitlab:
+    name: 'GitLab: resultado'
+    needs: [gitlab-inicio, node, flutter, storybook]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GITLAB_API: https://gitlab.zanthus.com.br/api/v4
+      GITLAB_PROJECT: '577'
+      GITLAB_STATUS_TOKEN: ${{ secrets.GITLAB_STATUS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/gitlab-status.mjs finish node flutter storybook
+        env:
+          RESULTS: ${{ toJSON(needs) }}
