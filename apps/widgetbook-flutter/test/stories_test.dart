@@ -20,6 +20,20 @@ void main() {
     expect(find.text('Salvar'), findsWidgets);
   });
 
+  testWidgets('o Início do topo da lista volta para a página inicial', (tester) async {
+    tester.view.physicalSize = const Size(1600, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const WidgetbookApp(initialRoute: '/?path=componentes/button/playground'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Giro no Flutter'), findsNothing);
+
+    await tester.tap(find.text('Início'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Giro no Flutter'), findsOneWidget);
+  });
+
   for (final path in paths) {
     testWidgets('abre $path', (tester) async {
       tester.view.physicalSize = const Size(1600, 1000);

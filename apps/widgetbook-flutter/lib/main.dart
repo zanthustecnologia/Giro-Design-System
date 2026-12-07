@@ -3,6 +3,7 @@ import 'package:flutter_giro/flutter_giro.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'docs/home_page.dart';
+import 'docs/nav_header.dart';
 import 'docs/usage_story.dart';
 
 import 'stories/app_bar/app_bar_story.dart';
@@ -108,6 +109,7 @@ class WidgetbookApp extends StatelessWidget {
     return Widgetbook.material(
       initialRoute: initialRoute,
       home: const GiroHomePage(),
+      header: const GiroNavHeader(),
       directories: giroDirectories(),
       addons: [
         ThemeAddon<ThemeData>(
