@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 
 import Persona, { type PersonaAct, type PersonaSignal } from './Persona';
 import { PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, type PersonaState } from '../../lib/persona';
-import { setSketch, sketch } from '../../lib/persona-sketch';
+import { setSketch, sketch, typedAct } from '../../lib/persona-sketch';
 
 /**
  * RASCUNHO (branch sketch/persona-viva, não vai para merge): o estúdio da personalidade, só
@@ -27,14 +27,42 @@ const SCRIPT: { state: PersonaState; ms: number }[] = [
 /** Batidas de quem fala (sílabas) e de quem digita (teclas). */
 const BEAT_MS: Partial<Record<PersonaState, number>> = { speaking: 110, listening: 170 };
 
-const ACTS: { act: PersonaAct; label: string }[] = [
-  { act: 'look', label: 'Olhar em volta' },
-  { act: 'hop', label: 'Pulinho' },
-  { act: 'stretch', label: 'Espreguiçar' },
-  { act: 'wiggle', label: 'Balançar' },
-  { act: 'startle', label: 'Susto' },
-  { act: 'doze', label: 'Cochilar' },
-  { act: 'wake', label: 'Acordar' },
+/** Os atos, em grupos. `state` é o estado em que o ato faz sentido (o padrão é Repouso). */
+const ACT_GROUPS: { label: string; acts: { act: PersonaAct; label: string; state?: PersonaState }[] }[] = [
+  {
+    label: 'Sozinha',
+    acts: [
+      { act: 'look', label: 'Olhar em volta' },
+      { act: 'hop', label: 'Pulinho' },
+      { act: 'stretch', label: 'Espreguiçar' },
+      { act: 'wiggle', label: 'Balançar' },
+      { act: 'spinring', label: 'Empurrar o anel' },
+      { act: 'peek', label: 'Espiar' },
+      { act: 'doze', label: 'Bocejar e cochilar' },
+      { act: 'wake', label: 'Acordar' },
+    ],
+  },
+  {
+    label: 'Nota você',
+    acts: [
+      { act: 'copied', label: 'Copiou' },
+      { act: 'welcome', label: 'Voltou à aba' },
+      { act: 'dizzy', label: 'Rolou rápido' },
+      { act: 'curious', label: 'Perguntou', state: 'listening' },
+      { act: 'erase', label: 'Apagou', state: 'listening' },
+      { act: 'paste', label: 'Colou', state: 'listening' },
+      { act: 'poke', label: 'Cutucar' },
+      { act: 'shy', label: 'Tímida' },
+      { act: 'startle', label: 'Susto' },
+    ],
+  },
+  {
+    label: 'Humor',
+    acts: [
+      { act: 'wary', label: 'Depois de um erro' },
+      { act: 'glad', label: 'Depois de um Pronto' },
+    ],
+  },
 ];
 
 /** Os tamanhos em que ela aparece no Hub. */
@@ -51,6 +79,10 @@ export default function PersonaStudio() {
   const [big, setBig] = useState(true);
   const [soft, setSoft] = useState(true);
   const [dark, setDark] = useState(false);
+  // O campo de conversa: digitando nele, ela ouve de verdade (sem a digitação simulada).
+  const [text, setText] = useState('');
+  const [typing, setTyping] = useState(false);
+  const typingTimer = useRef<number | undefined>(undefined);
   // Um sinal por personalidade: o ato e as batidas vão para todas.
   const signals = useRef<MutableRefObject<PersonaSignal>[]>([...Array(SIZES.length + 1)].map(() => ({ current: { impulse: 0 } })));
   const timers = useRef<number[]>([]);
@@ -71,7 +103,7 @@ export default function PersonaStudio() {
 
   // Ouvindo: alguém digitando de verdade, palavra a palavra (3 a 8 teclas), com pausas.
   useEffect(() => {
-    if (state !== 'listening') return;
+    if (state !== 'listening' || typing) return;
     let id = 0;
     const word = (left: number) => {
       signals.current.forEach(({ current: signal }) => (signal.impulse = Math.min(1, signal.impulse + PERSONA_MOTION.impulse.key)));
@@ -80,7 +112,7 @@ export default function PersonaStudio() {
     };
     word(5);
     return () => window.clearTimeout(id);
-  }, [state]);
+  }, [state, typing]);
 
   // Falando: as sílabas continuam enquanto o estado estiver na vez.
   useEffect(() => {
@@ -104,11 +136,30 @@ export default function PersonaStudio() {
     timers.current.push(window.setTimeout(() => setPlaying(false), at));
   };
 
-  const act = (name: PersonaAct) => {
+  const send = (name: PersonaAct) => signals.current.forEach(({ current: signal }) => (signal.act = name));
+  const act = (name: PersonaAct, next: PersonaState = 'rest') => {
     stop();
-    setState('rest');
-    signals.current.forEach(({ current: signal }) => (signal.act = name));
+    setState(next);
+    send(name);
   };
+
+  // Conversa de verdade: cada tecla é um estímulo; ela nota pergunta, apagar e colar. Parou de
+  // digitar por um tempo, volta ao repouso.
+  const type = (value: string) => {
+    stop();
+    const noticed = typedAct(text, value);
+    if (noticed) send(noticed);
+    signals.current.forEach(({ current: signal }) => (signal.impulse = Math.min(1, signal.impulse + PERSONA_MOTION.impulse.key)));
+    setText(value);
+    setTyping(true);
+    setState('listening');
+    window.clearTimeout(typingTimer.current);
+    typingTimer.current = window.setTimeout(() => {
+      setTyping(false);
+      setState('rest');
+    }, 2500);
+  };
+  useEffect(() => () => window.clearTimeout(typingTimer.current), []);
 
   return (
     <div className="pstudio">
@@ -147,12 +198,32 @@ export default function PersonaStudio() {
             Ver uma conversa
           </Button>
         </div>
-        <div className="pstudio__row" role="group" aria-label="Atos">
-          {ACTS.map(({ act: name, label }) => (
-            <Button key={name} size="sm" variant="text" onClick={() => act(name)}>
-              {label}
-            </Button>
-          ))}
+        {ACT_GROUPS.map((group) => (
+          <div key={group.label} className="pstudio__row" role="group" aria-label={group.label}>
+            <span className="pstudio__label">{group.label}</span>
+            {group.acts.map(({ act: name, label, state: next }) => (
+              <Button key={name} size="sm" variant="text" onClick={() => act(name, next)}>
+                {label}
+              </Button>
+            ))}
+          </div>
+        ))}
+        <div className="pstudio__try">
+          <label className="pstudio__label" htmlFor="pstudio-talk">
+            Converse com ela
+          </label>
+          <textarea
+            id="pstudio-talk"
+            className="pstudio__input"
+            rows={2}
+            value={text}
+            placeholder="Digite, termine com ?, apague bastante ou cole um texto grande…"
+            onChange={(event) => type(event.target.value)}
+          />
+          <p className="pstudio__hint">
+            Selecione um trecho desta frase e copie com Ctrl+C. Clique nela várias vezes seguidas. Pare o ponteiro em cima dela
+            grande. Troque de aba e volte depois de 8 segundos. No canto (28 px), as brincadeiras não acontecem.
+          </p>
         </div>
         <div className="pstudio__row" role="group" aria-label="Rascunho">
           <ToggleButton

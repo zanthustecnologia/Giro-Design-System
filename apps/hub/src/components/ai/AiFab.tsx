@@ -17,6 +17,7 @@ import {
 import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '../../lib/ai-pin';
 import { AI_FILES, SITE, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
 import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
+import { typedAct } from '../../lib/persona-sketch';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
 
@@ -580,6 +581,9 @@ export default function AiFab({ versions, page }: AiFabProps) {
                   rows={3}
                   value={task}
                   onChange={(event) => {
+                    // Rascunho: ela nota a pergunta, o apagar e o colar.
+                    const noticed = typedAct(task, event.target.value);
+                    if (noticed) signal.current.act = noticed;
                     setTask(event.target.value);
                     setIntro(INTRO.length - 1);
                     stir(PERSONA_MOTION.impulse.key);

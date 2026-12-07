@@ -78,6 +78,41 @@
   overflow: visible;
 }
 
+/* No estúdio dá para clicar nela (cutucar); no Hub, ela não pega o clique. */
+.pstudio__stage .persona {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pstudio__label {
+  min-width: 88px;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-secondary);
+}
+
+.pstudio__try {
+  display: grid;
+  gap: var(--space-stack-xs);
+}
+
+.pstudio__input {
+  width: 100%;
+  padding: var(--space-inset-sm);
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-background-default);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  resize: vertical;
+}
+
+.pstudio__hint {
+  margin: 0;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
 @media (max-width: 720px) {
   .pstudio {
     grid-template-columns: 1fr;

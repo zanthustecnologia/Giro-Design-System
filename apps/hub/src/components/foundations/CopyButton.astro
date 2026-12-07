@@ -34,6 +34,8 @@ const variable = `var(${cssVar(Astro.props.path)})`;
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       button.dataset.copied = '';
+      // Rascunho (persona viva): a personalidade comemora a cópia.
+      window.dispatchEvent(new Event('giro:copied'));
       status.textContent = `Copiado: ${button.dataset.copy}`;
       setTimeout(() => {
         delete button.dataset.copied;

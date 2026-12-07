@@ -15,13 +15,43 @@ import {
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
-import { sketch } from '../../lib/persona-sketch';
+import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
- * Rascunho: os atos dela, sozinha ou pedidos pelo laboratório. Olhar em volta, pulinho,
- * espreguiçar, balançar, susto, cochilar e acordar.
+ * Rascunho: os atos dela, sozinha ou pedidos de fora (o estúdio, o console, a página).
+ * - Sozinha: olhar em volta, pulinho, espreguiçar, balançar, susto, cochilar (com bocejo) e acordar.
+ * - Notando a pessoa: copiou (aceno feliz), voltou à aba (boas-vindas), rolou rápido (tonta),
+ *   perguntou (cabeça inclinada), apagou (os olhos voltam), colou (olhos arregalados),
+ *   cutucou (pula; de novo, se afasta; na quinta, dá uma volta) e tímida (ponteiro parado em cima).
+ * - Humor, uma memória curta: cautelosa depois de um erro, animada depois de um Pronto.
+ * - Brincando (só em destaque): empurrar o anel e espiar pela borda.
  */
-export type PersonaAct = 'look' | 'hop' | 'stretch' | 'wiggle' | 'startle' | 'doze' | 'wake';
+export type PersonaAct =
+  | 'look'
+  | 'hop'
+  | 'stretch'
+  | 'wiggle'
+  | 'startle'
+  | 'doze'
+  | 'wake'
+  | 'copied'
+  | 'welcome'
+  | 'dizzy'
+  | 'curious'
+  | 'erase'
+  | 'paste'
+  | 'poke'
+  | 'shy'
+  | 'wary'
+  | 'glad'
+  | 'spinring'
+  | 'peek';
+
+/** Os atos com linha do tempo (os outros são instantâneos). Bocejo e volta inteira são internos. */
+type Move = 'look' | 'hop' | 'stretch' | 'wiggle' | 'startle' | 'dizzy' | 'yawn' | 'twirl' | 'spinring' | 'peek';
+
+/** No canto, ela não faz os atos de brincadeira: só os discretos e os que respondem à pessoa. */
+const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinring', 'peek'];
 
 export interface PersonaSignal {
   /** Estímulo de 0 a 1 (tecla, sílaba da fala). Quem segura o sinal o faz decair. */
@@ -46,10 +76,30 @@ const IDLE_ACTS: [PersonaAct, number][] = [
   ['stretch', 0.2],
   ['hop', 0.2],
 ];
+/** Animada (depois de um Pronto): pula mais. */
+const GLAD_ACTS: [PersonaAct, number][] = [
+  ['hop', 0.6],
+  ['wiggle', 0.2],
+  ['look', 0.2],
+];
 const BEHAVIOR = {
-  quiet: { actEvery: [20, 45] as const, dozeAfter: 90, acts: [['look', 1]] as [PersonaAct, number][] },
-  full: { actEvery: [5, 10] as const, dozeAfter: 25, acts: IDLE_ACTS },
+  quiet: { actEvery: [20, 45] as const, dozeAfter: 90, acts: [['look', 1]] as [PersonaAct, number][], playful: false },
+  full: {
+    actEvery: [5, 10] as const,
+    dozeAfter: 25,
+    acts: [...IDLE_ACTS, ['spinring', 0.12], ['peek', 0.12]] as [PersonaAct, number][],
+    playful: true,
+  },
 };
+/**
+ * Rascunho: as reações e o humor.
+ * - away: quanto tempo fora da aba para ganhar boas-vindas (no oficial, uns 60 s).
+ * - dizzy: quanto de rolagem rápida a deixa tonta.
+ * - shyAfter: quanto tempo o ponteiro parado em cima dela até ela ficar tímida.
+ * - poke: a janela das cutucadas seguidas; na 3ª ela se afasta, na 5ª dá uma volta.
+ * - wary e glad: quanto dura o humor depois de um erro e depois de um Pronto.
+ */
+const REACT = { away: 8, dizzy: 0.35, shyAfter: 1.5, poke: 2.5, wary: 7, glad: 10, curious: 1.8, curiousTilt: 14 };
 /** Rascunho: as molas do corpo. Mais soltas que a da pose: é o que dá o balanço. */
 const BODY = {
   stretch: { stiffness: 240, damping: 8 },
@@ -138,7 +188,22 @@ export default function Persona({
     let saccadeAt = 0;
     let curious = { y: 0, until: 0 };
     let face: { face: PersonaFace; until: number } | undefined;
-    let act: { name: PersonaAct; t: number; airborne?: boolean } | undefined;
+    let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean } | undefined;
+    // Humor, reações e brincadeiras.
+    let mood: { kind: 'wary' | 'glad'; until: number } | undefined;
+    const pokes = { count: 0, at: -Infinity };
+    const dodge = { x: 0, v: 0, goal: 0, until: 0 };
+    const scale = { value: 1 };
+    let shy = { until: 0, side: 1 };
+    let hoverSince: number | undefined;
+    let pointerSide = 1;
+    let cock = { until: 0 };
+    const erases = { count: 0, at: -Infinity };
+    const dizzy = { level: 0, lastScroll: -Infinity };
+    let ringOpen = false;
+    let ringVel = 0;
+    let twirl = 0;
+    let hiddenAt = 0;
     let actAt = random(...behavior.actEvery) * 0.5;
     // As molas do corpo.
     const stretch = { value: 1, speed: 0 };
@@ -154,26 +219,105 @@ export default function Persona({
       dozing = false;
       start('startle');
     };
-    const start = (name: PersonaAct) => {
-      if (name === 'doze') {
-        dozing = true;
-        dozeLock = live.time + 3;
-        act = undefined;
-        return;
+    const fallAsleep = () => {
+      dozing = true;
+      dozeLock = live.time + 3;
+      act = undefined;
+    };
+    const start = (name: PersonaAct | Move) => {
+      const t = live.time;
+      // No canto, nada de brincadeira.
+      if (!behavior.playful && PLAYFUL.includes(name as PersonaAct)) return;
+      switch (name) {
+        case 'doze':
+          // Em destaque, boceja antes; no canto, só fecha os olhos.
+          if (behavior.playful) act = { name: 'yawn', t: 0 };
+          else fallAsleep();
+          return;
+        case 'wake':
+          dozing = true;
+          wake();
+          return;
+        case 'copied':
+          // "Pegou": um aceno curto com olhos felizes.
+          wake();
+          face = { face: 'happy', until: t + 1.1 };
+          bob.v += LISTEN.nod * 1.4;
+          jelly += 0.25;
+          return;
+        case 'welcome': {
+          // Voltou à aba: acorda feliz; em destaque, com um pulinho.
+          const wasDozing = dozing;
+          dozing = false;
+          face = { face: 'happy', until: t + 1.4 };
+          if (behavior.playful) act = { name: 'hop', t: 0 };
+          else bob.v += LISTEN.nod;
+          if (wasDozing) stretch.speed += 4;
+          return;
+        }
+        case 'curious':
+          cock = { until: t + REACT.curious };
+          face = { face: 'wide', until: t + 0.6 };
+          return;
+        case 'erase':
+          // Os olhos voltam pelo texto; apagando muito, aperta os olhos ("hum").
+          listen.readX = Math.max(LISTEN.start, listen.readX - 0.25);
+          erases.count = t - erases.at < 1 ? erases.count + 1 : 1;
+          erases.at = t;
+          if (erases.count >= 4) face = { face: 'squint', until: t + 0.6 };
+          return;
+        case 'paste':
+          face = { face: 'wide', until: t + 1.1 };
+          listen.readX = LISTEN.end;
+          stretch.speed += 5;
+          lift.v = Math.min(lift.v, -14);
+          jelly += 0.5;
+          return;
+        case 'poke':
+          poke();
+          return;
+        case 'shy':
+          shy = { until: t + 2.5, side: Math.random() < 0.5 ? -1 : 1 };
+          return;
+        case 'wary':
+          mood = { kind: 'wary', until: t + REACT.wary };
+          return;
+        case 'glad':
+          mood = { kind: 'glad', until: t + REACT.glad };
+          actAt = Math.min(actAt, t + 1.5);
+          return;
       }
-      if (name === 'wake') {
-        dozing = true;
-        wake();
-        return;
-      }
-      act = { name, t: 0 };
+      act = { name: name as Move, t: 0, side: Math.random() < 0.5 ? -1 : 1 };
       if (name === 'startle') {
-        face = { face: 'wide', until: live.time + 0.9 };
+        face = { face: 'wide', until: t + 0.9 };
         stretch.speed += 6;
         lift.v = -24;
         jelly += 0.6;
       }
       if (name === 'wiggle') jelly = Math.max(jelly, 1);
+      if (name === 'spinring') ringOpen = true;
+    };
+    // Cutucadas seguidas: pula; na 3ª, se afasta de olhos apertados; na 5ª, dá uma volta inteira.
+    const poke = () => {
+      wake();
+      const t = live.time;
+      pokes.count = t - pokes.at < REACT.poke ? pokes.count + 1 : 1;
+      pokes.at = t;
+      activeAt = t;
+      if (pokes.count >= 5) {
+        pokes.count = 0;
+        act = { name: 'twirl', t: 0 };
+        return;
+      }
+      if (pokes.count >= 3) {
+        face = { face: 'squint', until: t + 1.3 };
+        dodge.goal = (Math.random() < 0.5 ? -1 : 1) * 3;
+        dodge.until = t + 1.4;
+        jelly += 0.5;
+        return;
+      }
+      act = { name: 'hop', t: 0 };
+      face = { face: 'happy', until: t + 0.9 };
     };
 
     const onPointer = (event: PointerEvent) => {
@@ -186,6 +330,11 @@ export default function Persona({
       eyes.ty = (dy / distance) * reach;
       pointerAt = live.time;
       activeAt = live.time;
+      pointerSide = Math.sign(dx) || pointerSide;
+      // Ponteiro em cima dela: conta o tempo para a timidez.
+      const over = distance < rect.width * 0.55;
+      if (!over) hoverSince = undefined;
+      else if (hoverSince === undefined) hoverSince = live.time;
       // Cochilando, só acorda se o ponteiro chegar perto.
       if (dozing && live.time > dozeLock && distance < 260) wake();
     };
@@ -194,14 +343,35 @@ export default function Persona({
       if (dozing && live.time > dozeLock) wake();
       const y = window.scrollY;
       curious = { y: Math.sign(y - lastScroll) || curious.y, until: live.time + 0.7 };
+      // Rolagem rápida enche a tontura.
+      dizzy.level = Math.min(1, dizzy.level + Math.abs(y - lastScroll) / 2500);
+      dizzy.lastScroll = live.time;
       lastScroll = y;
     };
     let lastScroll = window.scrollY;
-    // Um clique nela: pulinho e olhos felizes.
-    const onPress = () => {
-      wake();
-      start('hop');
-      face = { face: 'happy', until: live.time + 0.9 };
+    // Um clique nela: as cutucadas.
+    const onPress = () => start('poke');
+    // Copiou algo na página: aceno feliz.
+    const onCopy = () => start('copied');
+    // Voltou à aba depois de um tempo: boas-vindas.
+    const onVisible = () => {
+      if (document.hidden) hiddenAt = performance.now();
+      else if (hiddenAt && (performance.now() - hiddenAt) / 1000 > REACT.away) start('welcome');
+    };
+    // Selecionou um texto: ela olha para a seleção.
+    const onSelect = () => {
+      const chosen = document.getSelection();
+      if (!chosen || chosen.isCollapsed || !chosen.rangeCount) return;
+      const box = chosen.getRangeAt(0).getBoundingClientRect();
+      if (!box.width && !box.height) return;
+      const rect = element.getBoundingClientRect();
+      const dx = box.left + box.width / 2 - (rect.left + rect.width / 2);
+      const dy = box.top + box.height / 2 - (rect.top + rect.height / 2);
+      const distance = Math.hypot(dx, dy) || 1;
+      eyes.tx = dx / distance;
+      eyes.ty = dy / distance;
+      pointerAt = live.time + 1.2;
+      activeAt = live.time;
     };
     // O tema trocou: susto.
     const theme = new MutationObserver(() => start('startle'));
@@ -209,6 +379,10 @@ export default function Persona({
     window.addEventListener('pointermove', onPointer, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     element.addEventListener('pointerdown', onPress);
+    document.addEventListener('copy', onCopy);
+    window.addEventListener(PERSONA_COPIED_EVENT, onCopy);
+    document.addEventListener('visibilitychange', onVisible);
+    document.addEventListener('selectionchange', onSelect);
 
     const pose: PersonaPose = { ...PERSONA_POSES[target.current] };
     const keys = Object.keys(pose) as (keyof PersonaPose)[];
@@ -226,7 +400,8 @@ export default function Persona({
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const current = target.current;
-      const goal = PERSONA_POSES[current];
+      // Brincando com o anel, ele se abre em partes para dar para ver o giro.
+      const goal = ringOpen && PERSONA_CALM.includes(current) ? { ...PERSONA_POSES[current], ringSweep: 0.78, ringSegments: 3 } : PERSONA_POSES[current];
       live.eyes = sketch.eyes;
       live.eyeStyle = sketch.eyeStyle;
       live.soft = sketch.soft;
@@ -269,10 +444,17 @@ export default function Persona({
           listen.readX = LISTEN.start;
           listen.nodded = true;
         }
+        // Humor: sai do erro cautelosa; o Pronto a deixa animada. Um erro desfaz a animação.
+        if (previous === 'error' && current !== 'error') mood = { kind: 'wary', until: t + REACT.wary };
+        if (current === 'error') mood = undefined;
+        if (current === 'ready') mood = { kind: 'glad', until: t + REACT.glad };
         // Pronto: comemora com um pulinho.
-        if (current === 'ready') start('hop');
+        if (current === 'ready') act = { name: 'hop', t: 0 };
         else if (!calm) act = undefined;
-        if (!calm) dozing = false;
+        if (!calm) {
+          dozing = false;
+          ringOpen = false;
+        }
         activeAt = t;
         previous = current;
       }
@@ -298,12 +480,34 @@ export default function Persona({
       // Só o anel gira (Pensando, Trabalhando).
       live.ringTurn = (live.ringTurn + Math.max(0, pose.ringSpin) * dt) % 360;
 
+      // Só o anel gira, empurrado por ela (brincadeira): perde velocidade aos poucos.
+      ringVel *= Math.exp(-dt * 1.1);
+      live.ringTurn = (live.ringTurn + ringVel * dt) % 360;
+
+      // O humor passa sozinho.
+      if (mood && t > mood.until) mood = undefined;
+      const wary = mood?.kind === 'wary';
+      const glad = mood?.kind === 'glad';
+
       // Vontade própria: em estado calmo, de vez em quando faz algo; parada por muito tempo, cochila.
+      // Cautelosa, não brinca; animada, brinca mais e pula mais.
       if (calm && !dozing && !act && t > actAt) {
-        start(pick(behavior.acts));
-        actAt = t + random(...behavior.actEvery);
+        if (!wary) start(pick(glad && behavior.playful ? GLAD_ACTS : behavior.acts));
+        actAt = t + random(...behavior.actEvery) * (glad ? 0.4 : 1);
       }
-      if (calm && !dozing && t - activeAt > behavior.dozeAfter) start('doze');
+      if (calm && !dozing && act?.name !== 'yawn' && t - activeAt > behavior.dozeAfter) start('doze');
+
+      // Tímida: o ponteiro parado em cima dela (só em destaque) ou pedido pelo estúdio.
+      const hovered = behavior.playful && calm && hoverSince !== undefined && t - hoverSince > REACT.shyAfter;
+      if (hovered) shy = { until: t + 0.3, side: pointerSide };
+      const isShy = t < shy.until;
+
+      // Tontura: depois de rolar rápido, quando a rolagem para.
+      dizzy.level *= Math.exp(-dt * 0.8);
+      if (dizzy.level > REACT.dizzy && t - dizzy.lastScroll > 0.25 && act?.name !== 'dizzy') {
+        act = { name: 'dizzy', t: 0 };
+        dizzy.level = 0;
+      }
 
       // Para onde os olhos querem ir.
       let wantX = eyes.tx;
@@ -345,6 +549,15 @@ export default function Persona({
         wantX *= 0.3;
         wantY = curious.y * 0.9;
       }
+      // Cautelosa: olha mais para baixo.
+      if (wary && calm) wantY = Math.min(1, wantY * 0.5 + 0.45);
+      // Curiosa (perguntou): olha um pouco para cima.
+      if (t < cock.until) wantY = Math.min(wantY, -0.3);
+      // Tímida: desvia o olhar para baixo, para o lado oposto ao ponteiro.
+      if (isShy) {
+        wantX = -shy.side * 0.85;
+        wantY = 0.6;
+      }
       if (dozing) {
         wantX = 0;
         wantY = 0.5;
@@ -352,6 +565,11 @@ export default function Persona({
 
       // Os atos: cada um mexe nos olhos, no corpo e na expressão por um tempo.
       let stretchGoal = 1 + (current === 'speaking' ? talk.level * TALK.stretch : current === 'listening' ? 0 : live.impulse * 0.12);
+      // O corpo pode ir além do olhar (espiar pela borda).
+      let push = 0;
+      let wobble = 0;
+      // Olhos meio fechados por um ato ou humor (bocejo, timidez, cautela).
+      let squeeze = isShy ? 0.3 : wary && calm ? 0.15 : 0;
       if (act) {
         act.t += dt;
         const p = act.t;
@@ -395,18 +613,102 @@ export default function Persona({
           case 'startle':
             if (p > 0.9) act = undefined;
             break;
+          case 'dizzy': {
+            // Tonta: os olhos rodam e a cabeça balança, cada vez menos.
+            const fade = Math.max(0, 1 - p / 1.5);
+            wantX = Math.cos(p * 11) * 0.7 * fade;
+            wantY = Math.sin(p * 11) * 0.7 * fade;
+            wobble = Math.sin(p * 9) * 9 * fade;
+            jelly = Math.max(jelly, 0.7 * fade);
+            if (p > 1.5) {
+              act = undefined;
+              blinkT = 0;
+            }
+            break;
+          }
+          case 'yawn':
+            // Bocejo: estica para cima de olhos fechados, treme no alto, afunda e cochila.
+            if (p < 1) {
+              stretchGoal = 1.28;
+              face = { face: 'closed', until: t + 0.1 };
+              [wantX, wantY] = [0, -0.5];
+              if (p > 0.7) jelly = Math.max(jelly, 0.35);
+            } else if (p < 1.5) {
+              stretchGoal = 0.86;
+              squeeze = 0.6;
+            } else {
+              stretchGoal = 0.92;
+              face = { face: 'closed', until: t + 0.1 };
+              if (p > 2.2) fallAsleep();
+            }
+            break;
+          case 'twirl': {
+            // Na quinta cutucada: uma volta inteira, de olhos apertados.
+            const k = Math.min(1, p / 0.75);
+            twirl = 360 * (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+            face = { face: 'squint', until: t + 0.6 };
+            if (p > 0.75) {
+              twirl = 0;
+              jelly += 0.6;
+              stretch.speed -= 4;
+              act = undefined;
+            }
+            break;
+          }
+          case 'spinring': {
+            // Empurra o anel e acompanha com os olhos até ele parar.
+            const side = act.side ?? 1;
+            if (p < 0.35) {
+              [wantX, wantY] = [side * 0.9, -0.2];
+              push = side * 1.5;
+              stretchGoal = 0.92;
+            } else if (!act.pushed) {
+              act.pushed = true;
+              ringVel = -side * 620;
+              jelly += 0.45;
+              stretch.speed += 3;
+            } else {
+              const angle = ((-90 - live.ringTurn) * Math.PI) / 180;
+              [wantX, wantY] = [Math.cos(angle) * 0.85, Math.sin(angle) * 0.85];
+              if (Math.abs(ringVel) < 25) {
+                ringOpen = false;
+                ringVel = 0;
+                face = { face: 'happy', until: t + 0.8 };
+                act = undefined;
+              }
+            }
+            break;
+          }
+          case 'peek': {
+            // Espia: encosta na borda do anel, olha para fora, para cima e para baixo, confere quem
+            // está vendo e volta.
+            const side = act.side ?? 1;
+            if (p < 1.7) {
+              push = side * 3.4;
+              stretchGoal = 0.93;
+              wantX = side;
+              wantY = p < 0.7 ? 0 : p < 1.1 ? -0.6 : 0.5;
+            } else if (p < 2.2) {
+              push = side * 2;
+              [wantX, wantY] = [0, 0];
+              if (p - dt < 1.7) blinkT = 0;
+            } else act = undefined;
+            break;
+          }
           default:
             act = undefined;
         }
       }
       if (dozing) stretchGoal = 0.94 + 0.05 * Math.sin(t * 1.3);
+      if (ringOpen && act?.name !== 'spinring') ringOpen = false;
 
       // Olhos rápidos; o corpo vai depois, mais devagar e menos longe.
-      const eyeEase = 1 - Math.exp(-dt * BODY.eyesRate);
+      // Rolando rápido, os olhos atrasam (começa a tontura).
+      const eyeEase = 1 - Math.exp(-dt * BODY.eyesRate * (1 - dizzy.level * 0.8));
       eyes.x += (wantX - eyes.x) * eyeEase;
       eyes.y += (wantY - eyes.y) * eyeEase;
-      const bodyEase = 1 - Math.exp(-dt * BODY.bodyRate);
-      body.x += (wantX * 0.85 - body.x) * bodyEase;
+      const bodyEase = 1 - Math.exp(-dt * BODY.bodyRate * (push ? 2 : 1));
+      body.x += (wantX * 0.85 + push - body.x) * bodyEase;
       body.y += (wantY * 0.85 - body.y) * bodyEase;
       live.lookX = eyes.x;
       live.lookY = eyes.y;
@@ -414,7 +716,11 @@ export default function Persona({
       live.gazeY = body.y;
 
       // Piscada: de vez em quando, às vezes dupla. Cochilando, os olhos já estão fechados.
-      if (calm && !dozing && blinkT < 0 && t > blinkAt) blinkT = 0;
+      if (calm && !dozing && blinkT < 0 && t > blinkAt) {
+        blinkT = 0;
+        // Animada, pisca feliz.
+        if (glad) face = { face: 'happy', until: t + 0.4 };
+      }
       if (blinkT >= 0) {
         blinkT += dt;
         live.blink = blinkT < blink.seconds ? Math.sin((Math.PI * blinkT) / blink.seconds) : 0;
@@ -425,6 +731,7 @@ export default function Persona({
       } else live.blink = 0;
       // Trabalhando: os olhos ficam um pouco apertados, concentrados.
       if (current === 'working') live.blink = Math.max(live.blink, 0.3);
+      live.blink = Math.max(live.blink, squeeze);
 
       // O corpo: achatar e esticar, o pulo, a ondulação e o anel atrasado.
       stretch.speed += (BODY.stretch.stiffness * (stretchGoal - stretch.value) - BODY.stretch.damping * stretch.speed) * dt;
@@ -446,8 +753,16 @@ export default function Persona({
       bob.v += (300 * (bobGoal - bob.y) - 16 * bob.v) * dt;
       bob.y += bob.v * dt;
       live.bob = bob.y;
-      listen.tilt += ((current === 'listening' ? listen.side * LISTEN.tilt : 0) - listen.tilt) * (1 - Math.exp(-dt * LISTEN.tiltRate));
-      live.headTilt = listen.tilt;
+      // A cabeça inclina ouvindo e mais ainda curiosa (perguntou); tonta, balança.
+      const tiltGoal = (current === 'listening' ? listen.side * LISTEN.tilt : 0) + (t < cock.until ? listen.side * REACT.curiousTilt : 0);
+      listen.tilt += (tiltGoal - listen.tilt) * (1 - Math.exp(-dt * LISTEN.tiltRate));
+      live.headTilt = listen.tilt + wobble;
+      // Afastar-se (cutucada) e voltar devagar.
+      if (t > dodge.until) dodge.goal = 0;
+      dodge.v += (60 * (dodge.goal - dodge.x) - 9 * dodge.v) * dt;
+      dodge.x += dodge.v * dt;
+      // Encolhe tímida ou cautelosa.
+      scale.value += ((isShy ? 0.88 : wary && calm ? 0.92 : 1) - scale.value) * (1 - Math.exp(-dt * 5));
       // Ouvindo: o eco ao contrário entra no anel, um de tempos em tempos e um a cada tecla.
       if (current === 'listening' && t > listen.waveAt && t - listen.lastKey > LISTEN.pause && live.waves.length < LISTEN.waveMax) {
         live.waves.push(0);
@@ -513,7 +828,11 @@ export default function Persona({
       } else live.impulse = 0;
       shake = Math.max(0, shake - dt * SHAKE.decay);
 
-      g.setAttribute('transform', `translate(${(Math.sin(t * 50) * shake * SHAKE.amplitude).toFixed(2)} ${live.soft ? lift.y.toFixed(2) : 0})`);
+      const shift = Math.sin(t * 50) * shake * SHAKE.amplitude + dodge.x + (isShy ? -shy.side * 1.2 : 0);
+      g.setAttribute(
+        'transform',
+        `translate(${shift.toFixed(2)} ${live.soft ? lift.y.toFixed(2) : 0}) rotate(${twirl.toFixed(1)}) scale(${scale.value.toFixed(3)})`,
+      );
       g.innerHTML = personaMarkup(pose, live, uid, current);
       frame = requestAnimationFrame(tick);
     };
@@ -525,6 +844,10 @@ export default function Persona({
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('scroll', onScroll);
       element.removeEventListener('pointerdown', onPress);
+      document.removeEventListener('copy', onCopy);
+      window.removeEventListener(PERSONA_COPIED_EVENT, onCopy);
+      document.removeEventListener('visibilitychange', onVisible);
+      document.removeEventListener('selectionchange', onSelect);
     };
   }, [signal, uid, behavior]);
 
