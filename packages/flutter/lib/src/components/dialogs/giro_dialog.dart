@@ -127,10 +127,12 @@ Future<T?> showGiroDialog<T>({
   VoidCallback? onPrimaryAction,
   VoidCallback? onSecondaryAction,
   bool barrierDismissible = true,
+  bool useRootNavigator = true,
 }) {
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
+    useRootNavigator: useRootNavigator,
     barrierColor: giroDialogBarrier(GiroDialogSpec.of(context)),
     builder: (dialogContext) => GiroDialog(
       title: title,

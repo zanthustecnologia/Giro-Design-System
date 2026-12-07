@@ -43,6 +43,6 @@ showGiroDialog<void>(
 
 ## Notas
 
-**Abrir.** O `showGiroDialog` abre o diálogo, devolve um `Future` e fecha com o `Navigator`.
+**Abrir.** O `showGiroDialog` abre o diálogo, devolve um `Future` e fecha com o `Navigator`. Por padrão abre no `Navigator` raiz, acima de todo o app; com `useRootNavigator: false`, abre no `Navigator` mais próximo, como num painel com navegação própria.
 
 **Corpo.** O `bodyContent` é texto, com o estilo da descrição. O `content` recebe qualquer widget e fica abaixo do texto, na mesma área com rolagem.
