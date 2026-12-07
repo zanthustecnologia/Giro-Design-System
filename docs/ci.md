@@ -4,9 +4,51 @@ A CI roda sozinha, no GitLab, as mesmas conferências que você roda na sua máq
 
 No MR, o resultado aparece como ✓ (passou) ou ✗ (falhou). Por enquanto, um ✗ não impede o merge, mas avisa que algo quebrou.
 
+## Pipeline, job e passo
+
+Três palavras aparecem no GitLab. Uma dentro da outra:
+
+- **Pipeline** é a rodada inteira da CI para um push. É ela que aparece no MR como ✓ ou ✗.
+- **Job** é uma tarefa do pipeline. Cada job roda numa máquina limpa, só dele, montada a partir de uma imagem com as ferramentas certas (Node ou Flutter). Ele baixa o código do commit, instala o que precisa, roda um comando e termina. Se o comando termina sem erro, o job fica ✓; se não, ✗.
+- **Passo** é cada conferência dentro de um job. O job `flutter`, por exemplo, tem cinco passos: analyzer do pacote, testes do pacote, analyzer do Widgetbook, testes do Widgetbook e build web. Se um passo falha, os passos seguintes daquele job não rodam.
+
+O pipeline só fica ✓ quando todos os jobs ficam ✓.
+
+### Para que servem jobs separados
+
+- **Rodam ao mesmo tempo.** Os três jobs começam juntos, e o pipeline leva o tempo do mais lento, não a soma dos três.
+- **Cada um tem só o que precisa.** O job `flutter` roda na imagem do Flutter e não instala as dependências do Node; os jobs `node` e `storybook` rodam na imagem do Node e não precisam do Flutter.
+- **Dizem onde está o problema.** Um ✗ no job `flutter` aponta para o Flutter, sem ler o log inteiro.
+- **Um não derruba o outro.** Se o `storybook` falha, o `node` e o `flutter` continuam e mostram o resultado deles.
+
+### O que um job faz, do começo ao fim
+
+O job `node`, por exemplo:
+
+1. O GitLab pega uma máquina livre (o *runner*) e abre nela a imagem `node:24.15.0`.
+2. Baixa o código do commit do MR.
+3. Traz do cache os pacotes e o que o turbo já conferiu no pipeline anterior.
+4. Roda `pnpm install`.
+5. Roda `pnpm ci:node`, que faz os quatro passos do job.
+6. Guarda o Hub compilado por 7 dias, para abrir pelo MR (**View exposed artifact**).
+7. Termina como ✓ ou ✗, e a máquina é descartada.
+
+### Exemplos
+
+| Você fez | Job que fica ✗ | Passo que falha |
+| --- | --- | --- |
+| Mudou o valor de um token e não rodou `pnpm build` | `node` | Arquivos gerados em dia |
+| Quebrou um teste do `Button` no React | `node` | Lint, tipos, testes e build |
+| Mudou um texto do Hub e a IA passou a errar perguntas | `node` | Respostas da IA do Hub |
+| Mudou o `GiroButton` e um teste do Flutter deixou de passar | `flutter` | Testes do flutter_giro |
+| Deixou um import sem uso num arquivo Dart | `flutter` | Analyzer (infos também falham) |
+| Pôs no `.storybook/main.js` um addon que não está instalado | `storybook` | Build do Storybook |
+
+Nos três primeiros casos, os jobs `flutter` e `storybook` continuam ✓: o problema está só no `node`.
+
 ## O que ela confere
 
-São três jobs, que rodam ao mesmo tempo. Cada um é um comando só, e você pode rodar o mesmo comando na sua máquina.
+São três jobs. Cada um é um comando só, e você pode rodar o mesmo comando na sua máquina.
 
 | Job | Comando | O que confere |
 | --- | --- | --- |
