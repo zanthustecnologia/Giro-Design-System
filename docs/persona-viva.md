@@ -228,7 +228,7 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
    - as molas do corpo (`BODY`).
    - As medidas devem ir para `PERSONA_MOTION`, em `persona.ts`, que é a fonte única que a página de documentação lê.
 4. Tirar as chaves do rascunho (`persona-sketch.ts`): olhos ligados, estilo `big` e corpo macio ficam fixos no código. Mas duas coisas desse arquivo **não são chave e precisam mudar de lugar**: `typedAct` (o que ela nota no texto digitado) e `PERSONA_COPIED_EVENT` (`giro:copied`).
-5. Decidir se o estúdio vira parte do laboratório de `/ia/personalidade` ou some.
+5. **Guardar o estúdio** (`/rascunho/personalidade`, com `PersonaStudio.tsx` e `persona-studio.css`): ele fica, para a evolução da personalidade depois, mas **só o Felipe acessa**. O Hub é estático: uma página publicada, mesmo sem link e fora do sitemap, fica aberta para quem souber o endereço. Por isso, a recomendação é o estúdio existir **só no servidor de desenvolvimento** (fora do build publicado). A alternativa é colocá-lo atrás de login, como o `/admin`. As chaves de comparação (olhos, estilo, corpo) podem continuar no estúdio, sem valer para o resto do Hub.
 6. Atualizar `/ia/personalidade`:
    - a regra da marca;
    - uma seção "Expressões", com a folha dos olhos;
