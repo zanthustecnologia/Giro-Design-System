@@ -335,7 +335,8 @@ const inwardEcho = (waves: number[]) =>
     .map((progress) => {
       const eased = progress ** 1.6;
       const r = RING + PERSONA_GEOMETRY.echoReach * (1 - eased);
-      return `<circle r="${round(r)}" fill="none" stroke="currentColor" stroke-width="1" opacity="${round(Math.sin(Math.PI * clamp(progress)) * 0.7)}"/>`;
+      const opacity = Math.sin(Math.PI * clamp(progress) ** 0.7) * (1 - clamp(progress)) ** 0.5 * 0.5 / 0.62;
+      return `<circle r="${round(r)}" fill="none" stroke="currentColor" stroke-width="0.75" opacity="${round(Math.min(0.5, opacity))}"/>`;
     })
     .join('');
 
