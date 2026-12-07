@@ -42,6 +42,8 @@ const GREET_KEY = 'giro-ai-greet';
 const TIPS_KEY = 'giro-ai-tips';
 /** Rascunho: as páginas que ela já comentou nesta sessão (não repete). */
 const ARRIVED_KEY = 'giro-ai-arrived';
+/** Rascunho: por quanto tempo o comentário da chegada espera uma pausa da pessoa. */
+const ARRIVE_WAIT_MS = 30000;
 /** Rascunho: quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
 const IDLE_PLAN = [25, 60, 85];
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
@@ -172,32 +174,38 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
       greet = window.setTimeout(() => say(VOICE.fab.hello), 1200);
     }
     // Ao chegar: um comentário sobre a página, uma vez por página na sessão, depois de uns
-    // segundos (e depois do cumprimento). Se a pessoa estiver rolando ou digitando, espera; se
-    // demorar demais, desiste. Conta como a primeira das falas da página.
+    // segundos (e depois do cumprimento). Se a pessoa estiver rolando ou digitando, espera a
+    // primeira pausa, por até 30 s (numa página longa, ela entra rolando). Conta como a primeira
+    // das falas da página.
     const path = window.location.pathname.replace(/\/$/, '') || '/';
     const visited = JSON.parse(sessionStorage.getItem(ARRIVED_KEY) ?? '[]') as string[];
     const arrive = arrival && !visited.includes(path) ? { at: Date.now() + (greeting ? 5500 : 2500) * fast, text: arrival } : undefined;
     let busyAt = 0;
-    // Mexer conta como presença; teclar, rolar e clicar também cortam a fala.
+    let typedAt = 0;
+    // Mexer conta como presença; rolar adia a próxima fala; teclar e clicar cortam a que está no
+    // ar. Rolar não corta: quem lê rola, e a fala sumia antes de ser lida.
     const active = (event: Event) => {
       quiet.at = Date.now();
       if (event.type !== 'pointermove') busyAt = Date.now();
+      if (event.type === 'keydown') typedAt = Date.now();
       if (quiet.dozing) {
         quiet.dozing = false;
         signal.current.act = 'wake';
         say(VOICE.idle.back);
         return;
       }
-      if (event.type !== 'pointermove' && now.current.line) setLine(null);
+      if ((event.type === 'keydown' || event.type === 'pointerdown') && now.current.line) setLine(null);
     };
     const events = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const;
     events.forEach((type) => window.addEventListener(type, active, { passive: true }));
     const tick = window.setInterval(() => {
       const { phase: current, hover: over, line: talking } = now.current;
-      const typing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
+      // Um campo com foco só a cala enquanto a pessoa digita: o filtro escolhido não conta.
+      const typing =
+        Date.now() - typedAt < 4000 && document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
       if (current !== 'closed' || over || talking || document.hidden || typing || quiet.dozing) return;
       if (arrive && !quiet.said && Date.now() >= arrive.at) {
-        if (Date.now() > arrive.at + 10000) quiet.said = 1;
+        if (Date.now() > arrive.at + ARRIVE_WAIT_MS) quiet.said = 1;
         else if (Date.now() - busyAt > 1200) {
           quiet.said = 1;
           visited.push(path);
