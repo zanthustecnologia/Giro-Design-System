@@ -87,9 +87,15 @@ export function aiPrompt({
   const gaps = missing.length
     ? [`O Giro não tem: ${missing.join(', ')}. Não crie esses componentes; se a tarefa precisar deles, me diga e proponha uma saída com o que existe no Giro.`]
     : [];
+  // As páginas dos componentes já vêm do Flutter; uma do React só sobra quando o componente não
+  // existe no Flutter, e aí a IA é avisada.
+  const reactPages = focus.some((page) => page.markdown.startsWith('/ai/componentes/'));
   const flutter =
     platform === 'flutter'
-      ? ['', 'Plataforma: Flutter, com o pacote flutter_giro e applyGiroTheme. Use o widget do Giro quando ele existir; senão, o do Material com o tema do Giro. As props das páginas são do React: no Flutter, confira o widget.']
+      ? [
+          '',
+          `Plataforma: Flutter, com o pacote flutter_giro e applyGiroTheme. Use o widget do Giro quando ele existir; senão, o do Material com o tema do Giro.${reactPages ? ' As páginas em /ai/componentes/ são do React: no Flutter, confira o widget.' : ''}`,
+        ]
       : [];
   const selected = excerpt?.text.trim()
     ? ['', `Trecho que selecionei${excerpt.page ? ` em ${excerpt.page}` : ''}:`, ...excerpt.text.trim().split('\n').map((line) => `> ${line}`)]

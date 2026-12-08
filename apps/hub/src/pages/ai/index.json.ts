@@ -4,6 +4,12 @@ import { AI_FLUTTER, flutterMarkdown } from '../../lib/ai-docs';
 /** A primeira linha da descrição de uma prop: o console mostra só ela. */
 const firstLine = (text = '') => text.split(/\r?\n/)[0].trim();
 
+/** O arquivo para IA do widget no Flutter, quando ele existe. */
+const flutterFile = (widget?: string) => {
+  const component = widget ? AI_FLUTTER.find((item) => item.widget === widget) : undefined;
+  return component && flutterMarkdown(component);
+};
+
 /** Prop descontinuada: fica fora da resposta, como fica fora do código. */
 const deprecated = (text = '') => /@deprecated|descontinuad/i.test(text);
 
@@ -27,7 +33,11 @@ export function GET() {
       props: component.props
         .filter((prop) => !('deprecated' in prop && prop.deprecated) && !deprecated(prop.description))
         .map((prop) => ({ name: prop.name, description: firstLine(prop.description) })),
-      flutter: component.flutter && { status: component.flutter.status, widget: component.flutter.widget },
+      flutter: component.flutter && {
+        status: component.flutter.status,
+        widget: component.flutter.widget,
+        markdown: flutterFile(component.flutter.widget),
+      },
     })),
     flutter: AI_FLUTTER.map((component) => ({
       name: component.name,

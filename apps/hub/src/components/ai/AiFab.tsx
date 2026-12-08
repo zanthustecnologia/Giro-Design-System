@@ -517,9 +517,15 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // O que a tarefa pede, encontrado no índice. Cada achado novo acende o núcleo.
   const focus: AiFocus[] = useMemo(() => {
     if (isCode) {
-      return entries
-        .filter((entry) => entry.kind === 'component' && review?.components.includes(entry.title))
-        .map((entry) => ({ title: entry.title, markdown: entry.markdown }));
+      // No React, a conferência dá o nome do componente; no Dart, o widget (`GiroButton`), e
+      // a página vai ser a do Flutter.
+      const used = new Set(review?.components ?? []);
+      return entries.flatMap((entry) => {
+        if (entry.kind !== 'component') return [];
+        if (used.has(entry.title)) return [{ title: entry.title, markdown: entry.markdown }];
+        const flutter = entry.flutter?.widget && used.has(entry.flutter.widget) ? entry.flutter.markdown : undefined;
+        return flutter ? [{ title: entry.title, markdown: flutter }] : [];
+      });
     }
     return reading.focus;
   }, [isCode, review, entries, reading]);

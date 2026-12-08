@@ -34,7 +34,7 @@ export interface AiIndexEntry {
   /** Componentes: as props lidas do código. */
   props?: AiProp[];
   /** Componentes: a situação no Flutter (data/components.ts). */
-  flutter?: { status: 'giro' | 'theme' | 'material' | 'missing'; widget?: string };
+  flutter?: { status: 'giro' | 'theme' | 'material' | 'missing'; widget?: string; markdown?: string };
 }
 
 /** Palavras que não dizem nada sobre a tarefa. */
@@ -598,10 +598,12 @@ export function readTask(task: string, entries: AiIndexEntry[], context?: AiInde
       if (entry && !focus.some((item) => item.markdown === entry.markdown)) focus.push({ title: entry.title, markdown: entry.markdown });
     }
   }
-  // No Flutter (citado ou lembrado), cada componente do foco diz o widget que serve.
+  // No Flutter (citado ou lembrado), cada componente do foco diz o widget que serve e leva a
+  // página dele no Flutter, quando existe. Sem ela, fica a do React.
   if ((platformOf(task) ?? platform) === 'flutter') {
     for (const item of focus) {
       const entry = entries.find((candidate) => candidate.kind === 'component' && candidate.markdown === item.markdown);
+      if (entry?.flutter?.markdown) item.markdown = entry.flutter.markdown;
       if (!entry?.flutter || facts.some((fact) => fact.kind === 'flutter' && fact.component === entry.title)) continue;
       facts.push({
         id: `flutter:${entry.title}:${entry.flutter.status}`,
