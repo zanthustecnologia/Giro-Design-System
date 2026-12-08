@@ -69,13 +69,16 @@ export default function PersonaGuide({ lines, size = 88 }: Props) {
         <Persona state={state} size={size} signal={signal} secrets="reception" />
       </div>
       <p className="pguide__say" aria-live="polite">
-        <Typed
-          text={text}
-          onDone={done}
-          onSyllable={() => {
-            signal.current.impulse = Math.max(signal.current.impulse, PERSONA_MOTION.impulse.syllable);
-          }}
-        />
+        {/* Um só bloco, centralizado na altura reservada: o texto e o cursor ficam juntos. */}
+        <span className="pguide__line">
+          <Typed
+            text={text}
+            onDone={done}
+            onSyllable={() => {
+              signal.current.impulse = Math.max(signal.current.impulse, PERSONA_MOTION.impulse.syllable);
+            }}
+          />
+        </span>
       </p>
     </div>
   );

@@ -36,7 +36,11 @@
   -webkit-touch-callout: none;
 }
 
+/* A altura de três linhas fica reservada (a caixa não pula enquanto ela digita), e a fala
+   fica no meio dela, na altura da personalidade. */
 .pguide__say {
+  display: flex;
+  align-items: center;
   min-height: 3lh;
   font-size: var(--font-size-body-lg);
   line-height: 1.5;
