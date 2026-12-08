@@ -788,7 +788,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       >
         {/* Rascunho: ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
         <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} secrets="corner" />
-        <span className="aifab__label">Usar com IA</span>
+        <span className="aifab__label">Leve o Giro para a sua IA</span>
         <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
           {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
           {bubbleLine.turn > 0 && (

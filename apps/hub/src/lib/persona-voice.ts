@@ -113,7 +113,7 @@ export const VOICE = {
   } as Record<string, string>,
   /** Na página Usar com IA: ela se apresenta e convida a experimentar. A última frase fica. */
   usePage: [
-    'Eu fico no canto de todas as páginas, no botão Usar com IA.',
+    'Eu fico no botão do canto, em todas as páginas.',
     'Escolha um exemplo e eu abro o console com ele.',
   ],
   /**
