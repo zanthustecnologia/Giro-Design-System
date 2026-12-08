@@ -92,6 +92,9 @@ export const SECRETS = {
   mosca: { where: ['corner', 'reception'], cues: [cue('fly', { variant: 'catch' })], rare: true },
   'espirro-forte': { where: ['corner', 'reception'], cues: [cue('sneeze', { variant: 'big' })], rare: true },
   ronco: { where: ['corner', 'reception'], cues: [cue('doze', { variant: 'snore' })], rare: true },
+  // Celular, só onde os sensores não pedem permissão (no iOS, chacoalhar não existe).
+  chacoalhar: { where: ['corner'], cues: [cue('dizzy')] },
+  virar: { where: ['corner'], cues: [cue('glance', { x: 1, y: 0, side: 1 })] },
 } satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
@@ -151,6 +154,8 @@ export function cuesFor(id: SecretId, detail: SecretDetail = {}): PersonaCue[] {
   if ((id === 'setas' || id === 'tab') && (detail.x || detail.y)) return [cue('glance', { x: detail.x, y: detail.y })];
   // Esconde-esconde: o ponteiro voltou; ela olha para ele e dá um pulinho.
   if (id === 'esconde' && detail.after) return [cue('cheer', { side: detail.side ?? 1 })];
+  // Virou o celular: ela gira junto e olha para o lado da volta.
+  if (id === 'virar' && detail.side) return [cue('glance', { x: detail.side, y: 0, side: detail.side })];
   if (id === 'saudacao') return !detail.fits ? [cue('look')] : detail.night ? [cue('doze')] : SECRETS.saudacao.cues;
   const secret: Secret = SECRETS[id];
   return secret.cues;
@@ -321,7 +326,7 @@ let reloadsCounted = false;
 const DETECTORS: (() => () => void)[] = [
   // A janela ficou bem estreita (passou de mais de 360 px para menos): ela se espreme. Abrir já
   // estreita não conta. Quando a janela volta a ter mais de 480 px, ela respira aliviada.
-  // Tela cheia (pelo navegador ou do tamanho da tela): ela se espreguiça, feliz com o espaço.
+  // Tela cheia (pelo navegador ou, com mouse, a janela do tamanho da tela): ela se espreguiça.
   () => {
     let last = window.innerWidth;
     let squeezed = false;
@@ -336,7 +341,9 @@ const DETECTORS: (() => () => void)[] = [
         emitSecret('estreita', { after: true }, true);
       }
       last = width;
-      const fills = !!document.fullscreenElement || (width >= screen.width && window.innerHeight >= screen.height - 1);
+      // No toque (celular, tablet), a janela já ocupa a tela: só vale a tela cheia de verdade.
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
+      const fills = !!document.fullscreenElement || (!coarse && width >= screen.width && window.innerHeight >= screen.height - 1);
       if (fills && !full) emitSecret('tela-cheia');
       full = fills;
     };
@@ -435,6 +442,35 @@ const DETECTORS: (() => () => void)[] = [
       document.removeEventListener('mouseout', onOut);
       document.removeEventListener('mouseover', onBack);
     };
+  },
+  // O celular: chacoalhar (dois picos acima de 18 m/s² em 1 s) e virar de lado. Ela nunca pede
+  // permissão: onde o sensor de movimento exige (iOS), os eventos não chegam e chacoalhar não existe.
+  () => {
+    const offs: (() => void)[] = [];
+    if ('DeviceMotionEvent' in window) {
+      const peaks: number[] = [];
+      const onMotion = (event: DeviceMotionEvent) => {
+        const a = event.acceleration;
+        if (document.hidden || !a || Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0) < 18) return;
+        const now = Date.now();
+        // O mesmo pico chega em várias leituras seguidas.
+        if (peaks.length && now - peaks[peaks.length - 1] < 150) return;
+        peaks.push(now);
+        while (peaks.length && now - peaks[0] > 1000) peaks.shift();
+        if (peaks.length < 2) return;
+        peaks.length = 0;
+        emitSecret('chacoalhar');
+      };
+      window.addEventListener('devicemotion', onMotion, { passive: true });
+      offs.push(() => window.removeEventListener('devicemotion', onMotion));
+    }
+    const orientation = typeof screen !== 'undefined' ? screen.orientation : undefined;
+    if (orientation) {
+      const onTurn = () => emitSecret('virar', { side: orientation.angle === 90 ? -1 : 1 });
+      orientation.addEventListener('change', onTurn);
+      offs.push(() => orientation.removeEventListener('change', onTurn));
+    }
+    return () => offs.forEach((off) => off());
   },
   // Recarregou três vezes em 20 s: ela chega tonta. Conta uma vez por carregamento.
   () => {

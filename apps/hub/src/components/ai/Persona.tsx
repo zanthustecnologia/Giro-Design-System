@@ -1411,9 +1411,12 @@ export default function Persona({
             }
             break;
           case 'glance':
-            // Olha para um lado (a seta, o foco) por 1 s e pisca ao voltar.
+            // Olha para um lado (a seta, o foco) por 1 s e pisca ao voltar. Com um lado (virou o
+            // celular), gira junto com uma mola, passa um pouco e volta.
             [wantX, wantY] = [act.cue?.x ?? 0, act.cue?.y ?? 0];
-            if (p > 1) {
+            if (act.cue?.side) twirl = act.cue.side * 24 * Math.sin(Math.min(1, p / 0.25) * Math.PI * 0.6) * Math.max(0, Math.min(1, (1.2 - p) / 0.3));
+            if (p > 1.2 || (!act.cue?.side && p > 1)) {
+              twirl = 0;
               blinkT = 0;
               act = undefined;
             }
