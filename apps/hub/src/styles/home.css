@@ -438,15 +438,22 @@
   padding-bottom: var(--space-container-md);
 }
 
-/* Linha do tempo: nó cheio para a vigente, vazado e tracejado para a próxima. */
+/*
+ * Linha do tempo: nó cheio para a vigente, vazado e tracejado para a próxima.
+ * Fica no rótulo, e não na coluna: a coluna posicionada prenderia a área clicável do link
+ * (o ::after de .tile__link) à metade esquerda do card.
+ */
 .generation {
-  position: relative;
   display: flex;
   flex-direction: column;
+}
+
+.generation > .tile__label {
+  position: relative;
   padding-top: 36px;
 }
 
-.generation::before {
+.generation > .tile__label::before {
   content: '';
   position: absolute;
   top: 0;
@@ -458,7 +465,7 @@
   background: var(--color-text-primary);
 }
 
-.generation::after {
+.generation > .tile__label::after {
   content: '';
   position: absolute;
   top: 6px;
@@ -471,13 +478,13 @@
   padding-right: 56px;
 }
 
-.generation--next::before {
+.generation--next > .tile__label::before {
   border: 1.5px solid var(--color-text-primary);
   background: var(--color-surface-default);
 }
 
-.generation--next::after {
-  right: 0;
+.generation--next > .tile__label::after {
+  right: -56px;
   border-top-style: dashed;
   border-top-color: var(--color-border-default);
 }
@@ -639,7 +646,7 @@
     padding-right: 0;
   }
 
-  .generation::after {
+  .generation > .tile__label::after {
     display: none;
   }
 
