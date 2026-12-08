@@ -67,6 +67,18 @@ function mentions(markdown, names) {
     .map(([name]) => name);
 }
 
+/**
+ * O markdown de uma página do índice, como a IA recebe: o título, a linha de origem e o
+ * conteúdo do <main>. `markdown` é só o conteúdo (para o mapa de relações).
+ */
+function pageMarkdown(html, page, site) {
+  const { markdown } = htmlToMarkdown(html, { site, path: page.path });
+  const source = `> Giro Design System · página: ${site}${page.path} · markdown: ${site}${page.markdown}`;
+  const lines = markdown.split('\n');
+  const body = lines[0].startsWith('# ') ? [lines[0], '', source, ...lines.slice(1)] : [`# ${page.title}`, '', source, '', ...lines];
+  return { markdown, text: `${body.join('\n')}\n` };
+}
+
 const listMarkdown = (dir) =>
   readdirSync(dir, { recursive: true })
     .map((file) => path.join(dir, String(file)))
@@ -76,6 +88,29 @@ export default function aiContext() {
   return {
     name: 'giro-ai-context',
     hooks: {
+      // No servidor de desenvolvimento, o markdown das páginas (/fundamentos/cores.md) não
+      // existe em disco: sai na hora, da página servida, pela mesma conversão do build. Assim
+      // o modo Texto do console funciona também em desenvolvimento.
+      'astro:server:setup': ({ server, logger }) => {
+        server.middlewares.use(async (req, res, next) => {
+          const pathname = (req.url ?? '').split('?')[0];
+          if (req.method !== 'GET' || !pathname.endsWith('.md') || pathname.startsWith('/ai/')) return next();
+          try {
+            const origin = `http://${req.headers.host}`;
+            const index = await (await fetch(`${origin}/ai/index.json`)).json();
+            const page = index.pages.find((item) => item.markdown === decodeURI(pathname));
+            if (!page) return next();
+            const response = await fetch(`${origin}${page.path}`);
+            if (!response.ok) return next();
+            const { text } = pageMarkdown(await response.text(), page, index.site);
+            res.writeHead(200, { 'Content-Type': 'text/markdown; charset=utf-8' });
+            res.end(text);
+          } catch (error) {
+            logger.warn(`markdown de ${pathname}: ${error.message}`);
+            next();
+          }
+        });
+      },
       'astro:build:done': async ({ dir, logger }) => {
         const out = fileURLToPath(dir);
         const indexFile = path.join(out, 'ai/index.json');
@@ -99,17 +134,15 @@ export default function aiContext() {
             continue;
           }
           let markdown;
+          let text;
           try {
-            ({ markdown } = htmlToMarkdown(readFileSync(html, 'utf8'), { site, path: page.path }));
+            ({ markdown, text } = pageMarkdown(readFileSync(html, 'utf8'), page, site));
           } catch (error) {
             errors.push(`página sem conteúdo legível: ${page.path} (${error.message})`);
             continue;
           }
-          const source = `> Giro Design System · página: ${site}${page.path} · markdown: ${site}${page.markdown}`;
-          const lines = markdown.split('\n');
-          const body = lines[0].startsWith('# ') ? [lines[0], '', source, ...lines.slice(1)] : [`# ${page.title}`, '', source, '', ...lines];
           const file = path.join(out, page.markdown);
-          writeFileSync(file, `${body.join('\n')}\n`);
+          writeFileSync(file, text);
           pageFiles.push(file);
           if (RELATED_GROUPS.includes(page.group)) page.components = mentions(markdown, componentNames);
         }
