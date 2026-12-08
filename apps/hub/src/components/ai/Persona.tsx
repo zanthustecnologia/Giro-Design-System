@@ -204,6 +204,31 @@ const GESTURE = { hold: 350, drag: 8, reach: 7, fling: 0.6, clicks: 20, clicksMs
 const PAINT_MS = 3000;
 /** Pequena (abaixo de 80 px), um quadro a cada 1/30 s (com folga para a tela de 60 Hz). */
 const SMALL_FRAME_MS = 1000 / 30 - 4;
+/** Abaixo deste contraste com o fundo da página, a cor copiada some nela. */
+const PAINT_MIN_CONTRAST = 1.5;
+
+/** A cor de verdade (rgb) de qualquer cor CSS, desenhando um ponto. */
+const rgbOf = (() => {
+  let context: CanvasRenderingContext2D | null | undefined;
+  return (color: string) => {
+    context ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!context || !color) return undefined;
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+    return a ? [r, g, b] : undefined;
+  };
+})();
+/** O contraste entre duas cores (WCAG). */
+const contrastOf = (a: number[], b: number[]) => {
+  const luminance = ([r, g, bl]: number[]) => {
+    const linear = (value: number) => ((value /= 255) <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(bl);
+  };
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+};
 
 /** Os raros que ela escolhe sozinha (segredos) e o peso de cada um no sorteio. */
 const RARE_ACTS: [PersonaAct, SecretId][] = [
@@ -673,9 +698,19 @@ export default function Persona({
     const paint = (color: string) => {
       const svgElement = element as unknown as SVGSVGElement;
       svgElement.style.color = color;
+      // Quase a cor do fundo da página (branco no claro, preto no escuro): ela marca, e o
+      // botão põe o círculo atrás dela na superfície invertida, como uma amostra (ai-fab.css).
+      // A cor vem do token: a do elemento ainda está na transição.
+      const root = getComputedStyle(document.documentElement);
+      const name = color.match(/^var\((--[^)]+)\)$/)?.[1];
+      const own = rgbOf(name ? root.getPropertyValue(name).trim() : color);
+      const page = rgbOf(root.getPropertyValue('--color-background-default').trim());
+      if (own && page && contrastOf(own, page) < PAINT_MIN_CONTRAST) svgElement.dataset.backdrop = 'inverse';
+      else delete svgElement.dataset.backdrop;
       window.clearTimeout(paintTimer);
       paintTimer = window.setTimeout(() => {
         svgElement.style.color = '';
+        delete svgElement.dataset.backdrop;
       }, PAINT_MS);
     };
     // Voltou à aba depois de um tempo: boas-vindas.
@@ -1628,6 +1663,7 @@ export default function Persona({
       // A cor do token não fica presa se o efeito recomeçar no meio dela.
       window.clearTimeout(paintTimer);
       (element as unknown as SVGSVGElement).style.color = '';
+      delete (element as unknown as SVGSVGElement).dataset.backdrop;
       window.clearTimeout(fireworks);
       document.removeEventListener('copy', onCopy);
       window.removeEventListener(PERSONA_COPIED_EVENT, onCopy);

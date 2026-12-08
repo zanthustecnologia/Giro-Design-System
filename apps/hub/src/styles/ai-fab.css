@@ -73,6 +73,16 @@ svg.persona[data-state='ready'] {
   touch-action: none;
   user-select: none;
   -webkit-touch-callout: none;
+  transition: background-color 0.3s ease;
+}
+
+/*
+ * Um segredo. Copiou um token de cor quase igual ao fundo da página (branco no tema claro,
+ * preto no escuro): enquanto ela está dessa cor, o vidro atrás dela fica na superfície
+ * invertida, como uma amostra. Volta junto com a cor dela.
+ */
+.aifab:has(svg.persona[data-backdrop='inverse']) {
+  background-color: var(--color-background-inverse);
 }
 
 /* O foco do teclado: um anel em volta do círculo. */
