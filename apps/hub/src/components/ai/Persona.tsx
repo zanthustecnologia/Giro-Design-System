@@ -15,6 +15,7 @@ import {
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
+import { cuesFor, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
 import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
@@ -82,6 +83,8 @@ export interface PersonaSignal {
   impulse: number;
   /** Rascunho: um ato pedido de fora (o laboratório). Ela faz e limpa. */
   act?: PersonaAct;
+  /** Rascunho: uma sequência pedida de fora (um segredo). Ela faz um passo depois do outro e limpa. */
+  cues?: PersonaCue[];
 }
 
 /** As medidas do movimento estão em lib/persona.ts (PERSONA_MOTION), com a geometria. */
@@ -206,10 +209,13 @@ export default function Persona({
   state = 'rest',
   size = 32,
   signal,
+  secrets,
 }: {
   state?: PersonaState;
   size?: number;
   signal?: MutableRefObject<PersonaSignal>;
+  /** Rascunho: onde ela está, para os segredos (lib/persona-secrets.ts). Sem isso, ela não tem segredos. */
+  secrets?: SecretPlace | 'studio';
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const group = useRef<SVGGElement>(null);
@@ -217,6 +223,9 @@ export default function Persona({
   target.current = state;
   const uid = `persona${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const behavior = size >= 80 ? BEHAVIOR.full : BEHAVIOR.quiet;
+  // Rascunho: os segredos que a página detecta chegam aqui; o efeito abaixo decide o que ela faz.
+  const fire = useRef<((id: SecretId, detail: SecretDetail) => void) | undefined>(undefined);
+  usePersonaSecrets(secrets, fire);
 
   useEffect(() => {
     const element = svg.current;
@@ -235,7 +244,9 @@ export default function Persona({
     let saccadeAt = 0;
     let curious = { y: 0, until: 0 };
     let face: { face: PersonaFace; until: number } | undefined;
-    let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean } | undefined;
+    let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean; cue?: PersonaCue } | undefined;
+    // Rascunho: os passos de um segredo, um depois do outro.
+    let queue: PersonaCue[] = [];
     // O último ato que ela escolheu sozinha: o próximo é outro.
     let lastIdle: PersonaAct | undefined;
     // Humor, reações e brincadeiras.
@@ -273,16 +284,17 @@ export default function Persona({
       dozeLock = live.time + 3;
       act = undefined;
     };
-    const start = (name: PersonaAct | Move) => {
+    // Um segredo é sempre pedido (`cue`): vale também no canto, com as brincadeiras.
+    const start = (name: PersonaAct | Move, cue?: PersonaCue) => {
       const t = live.time;
       // Fez algo (pedido ou sozinha): espera antes de inventar outro ato.
       actAt = Math.max(actAt, t + random(...behavior.actEvery) * 0.6);
       // No canto, as brincadeiras só se forem dos atos dela (não as reações à pessoa).
-      if (!behavior.playful && PLAYFUL.includes(name as PersonaAct) && !behavior.acts.some(([own]) => own === name)) return;
+      if (!cue && !behavior.playful && PLAYFUL.includes(name as PersonaAct) && !behavior.acts.some(([own]) => own === name)) return;
       switch (name) {
         case 'doze':
           // Em destaque, boceja antes; no canto, só fecha os olhos.
-          if (behavior.playful) act = { name: 'yawn', t: 0 };
+          if (behavior.playful || cue) act = { name: 'yawn', t: 0, cue };
           else fallAsleep();
           return;
         case 'wake':
@@ -339,7 +351,7 @@ export default function Persona({
           actAt = Math.min(actAt, t + 1.5);
           return;
       }
-      act = { name: name as Move, t: 0, side: Math.random() < 0.5 ? -1 : 1 };
+      act = { name: name as Move, t: 0, side: cue?.side ?? (Math.random() < 0.5 ? -1 : 1), cue };
       if (name === 'startle') {
         face = { face: 'surprised', until: t + 0.9 };
         stretch.speed += 6;
@@ -349,6 +361,17 @@ export default function Persona({
       if (name === 'wiggle') jelly = Math.max(jelly, 1);
       if (name === 'spinring') ringOpen = true;
     };
+    // Rascunho: um segredo começa agora; o que ela fazia para.
+    const play = (cues: PersonaCue[]) => {
+      if (!cues.length) return;
+      act = undefined;
+      twirl = 0;
+      if (dozing && cues[0].act !== 'doze') dozing = false;
+      activeAt = live.time;
+      queue = [...cues];
+    };
+    fire.current = (id, detail) => play(cuesFor(id, detail));
+
     // Cutucadas seguidas: pula; na 3ª, se afasta de olhos apertados; na 5ª, dá uma volta inteira.
     const poke = () => {
       wake();
@@ -554,6 +577,11 @@ export default function Persona({
         actAt = t + random(...behavior.actEvery) * (glad ? 0.4 : 1);
       }
       if (calm && !dozing && act?.name !== 'yawn' && t - activeAt > behavior.dozeAfter) start('doze');
+      // Rascunho: o próximo passo de um segredo, quando o anterior termina.
+      if (queue.length && !act) {
+        const next = queue.shift() as PersonaCue;
+        start(next.act, next);
+      }
 
       // Tímida: o ponteiro parado em cima dela (só em destaque) ou pedido pelo estúdio.
       const hovered = behavior.playful && calm && hoverSince !== undefined && t - hoverSince > REACT.shyAfter;
@@ -994,6 +1022,10 @@ export default function Persona({
           signal.current.act = undefined;
           activeAt = t;
         }
+        if (signal.current.cues) {
+          play(signal.current.cues);
+          signal.current.cues = undefined;
+        }
       } else live.impulse = 0;
       shake = Math.max(0, shake - dt * SHAKE.decay);
 
@@ -1017,6 +1049,7 @@ export default function Persona({
       window.removeEventListener(PERSONA_COPIED_EVENT, onCopy);
       document.removeEventListener('visibilitychange', onVisible);
       document.removeEventListener('selectionchange', onSelect);
+      fire.current = undefined;
     };
   }, [signal, uid, behavior]);
 
