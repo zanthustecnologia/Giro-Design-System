@@ -20,7 +20,7 @@ import {
 import { claimSecret, cuesFor, moodForced, moodOf, rareLeft, secretHere, spendRare, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
 
 /**
- * Rascunho: os atos dela, sozinha ou pedidos de fora (o estúdio, o console, a página).
+ * Os atos dela, sozinha ou pedidos de fora (o estúdio, o console, a página).
  * - Sozinha: olhar em volta, pulinho, espreguiçar, balançar, susto, cochilar (com bocejo) e acordar.
  * - Notando a pessoa: copiou (aceno feliz), voltou à aba (boas-vindas), rolou rápido (tonta),
  *   perguntou (cabeça inclinada), apagou (os olhos voltam), colou (olhos arregalados),
@@ -55,7 +55,7 @@ export type PersonaAct =
   | 'nodoff'
   | 'idea'
   | 'squish'
-  // Rascunho: os atos dos segredos (lib/persona-secrets.ts).
+  // Os atos dos segredos (lib/persona-secrets.ts).
   | 'phone'
   | 'cheer'
   | 'laugh'
@@ -116,11 +116,11 @@ const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinr
 export interface PersonaSignal {
   /** Estímulo de 0 a 1 (tecla, sílaba da fala). Quem segura o sinal o faz decair. */
   impulse: number;
-  /** Rascunho: um ato pedido de fora (o laboratório). Ela faz e limpa. */
+  /** Um ato pedido de fora (o laboratório). Ela faz e limpa. */
   act?: PersonaAct;
-  /** Rascunho: uma sequência pedida de fora (um segredo). Ela faz um passo depois do outro e limpa. */
+  /** Uma sequência pedida de fora (um segredo). Ela faz um passo depois do outro e limpa. */
   cues?: PersonaCue[];
-  /** Rascunho: uma cor para ela vestir por uns segundos (o segredo da cor, no estúdio). */
+  /** Uma cor para ela vestir por uns segundos (o segredo da cor, no estúdio). */
   paint?: string;
 }
 
@@ -130,7 +130,7 @@ const { spring: SPRING, anticipation, blink, shake: SHAKE } = PERSONA_MOTION;
 const SIZES: (keyof PersonaPose)[] = ['shapeW', 'shapeH'];
 
 /**
- * Rascunho: o comportamento. No canto (pequena), ela age pouco, para não tirar a atenção de
+ * O comportamento. No canto (pequena), ela age pouco, para não tirar a atenção de
  * quem trabalha; em destaque (laboratório, recepção), age mais.
  */
 /**
@@ -169,13 +169,13 @@ interface Behavior {
   playful: boolean;
 }
 const BEHAVIOR: Record<'quiet' | 'full', Behavior> = {
-  // Rascunho: no canto, ela também brinca (a pedido: parada, ela era previsível demais), mas
+  // No canto, ela também brinca (a pedido: parada, ela era previsível demais), mas
   // com mais intervalo. As reações de brincadeira à pessoa (timidez, cutucão) seguem só em destaque.
   quiet: { actEvery: [8, 18], dozeAfter: 180, acts: IDLE_ACTS, playful: false },
   full: { actEvery: [4, 9], dozeAfter: 40, acts: IDLE_ACTS, playful: true },
 };
 /**
- * Rascunho: as reações e o humor.
+ * As reações e o humor.
  * - away: quanto tempo fora da aba para ganhar boas-vindas (no oficial, uns 60 s).
  * - dizzy: quanto de rolagem rápida a deixa tonta.
  * - shyAfter: quanto tempo o ponteiro parado em cima dela até ela ficar tímida.
@@ -183,7 +183,7 @@ const BEHAVIOR: Record<'quiet' | 'full', Behavior> = {
  * - wary e glad: quanto dura o humor depois de um erro e depois de um Pronto.
  */
 const REACT = { away: 8, dizzy: 0.35, shyAfter: 1.5, poke: 2.5, wary: 7, glad: 10, curious: 1.8, curiousTilt: 14 };
-/** Rascunho: as molas do corpo. Mais soltas que a da pose: é o que dá o balanço. */
+/** As molas do corpo. Mais soltas que a da pose: é o que dá o balanço. */
 const BODY = {
   stretch: { stiffness: 240, damping: 8 },
   ring: { stiffness: 110, damping: 9 },
@@ -193,12 +193,12 @@ const BODY = {
   bodyRate: 3.2,
 };
 /**
- * Rascunho: a fala no ritmo de quem fala. O texto chega a uma vogal a cada 50 a 80 ms; ela
+ * A fala no ritmo de quem fala. O texto chega a uma vogal a cada 50 a 80 ms; ela
  * bate no máximo uma sílaba a cada 170 a 280 ms (umas 4 por segundo), com força variando
  * entre sílaba forte e fraca. O pulso e o esticar são pequenos, como uma boca abrindo.
  */
 /**
- * Rascunho: ouvir é quieto. Sem pulso a cada tecla: a cabeça inclina, os olhos acompanham o
+ * Ouvir é quieto. Sem pulso a cada tecla: a cabeça inclina, os olhos acompanham o
  * texto (avançam a cada tecla e voltam no fim da linha) e, quando a pessoa para de digitar,
  * ela faz "uhum": um aceno curto e uma piscada.
  */
@@ -219,16 +219,16 @@ const TALK = {
 };
 
 /**
- * Rascunho: os gestos dos segredos. Segurar e arrastar só começam depois de um toque longo
+ * Os gestos dos segredos. Segurar e arrastar só começam depois de um toque longo
  * (hold, ms) ou de um arrasto maior que drag (px). Puxada, ela vai até reach (no quadro de 48)
  * e volta pela mola; solta rápido (fling, px/ms), vira estilingue.
  */
 const GESTURE = { hold: 350, drag: 8, reach: 7, fling: 0.6, clicks: 20, clicksMs: 10000, near: 12, nearMs: 400 };
 
-/** Rascunho: quanto tempo ela fica com a cor do token copiado (ms). */
+/** Quanto tempo ela fica com a cor do token copiado (ms). */
 const PAINT_MS = 3000;
 
-/** Rascunho: a cor de verdade (rgb) de qualquer cor CSS, desenhando um ponto. */
+/** A cor de verdade (rgb) de qualquer cor CSS, desenhando um ponto. */
 const rgbOf = (() => {
   let context: CanvasRenderingContext2D | null | undefined;
   return (color: string) => {
@@ -254,7 +254,7 @@ const backdropOf = (element: Element) => {
   return document.documentElement.dataset.theme === 'dark' ? [0, 0, 0] : [255, 255, 255];
 };
 
-/** Rascunho: os raros que ela escolhe sozinha (segredos) e o peso de cada um no sorteio. */
+/** Os raros que ela escolhe sozinha (segredos) e o peso de cada um no sorteio. */
 const RARE_ACTS: [PersonaAct, SecretId][] = [
   ['hiccup', 'soluco'],
   ['bubble', 'bolha'],
@@ -281,7 +281,7 @@ const pick = (items: [PersonaAct, number][]) => {
  * olhar passeia), pisca em repouso, pulsa com os estímulos, solta um eco ao encontrar e ao
  * terminar, e treme no erro. Com movimento reduzido, mostra o quadro parado de cada estado.
  *
- * Rascunho: o corpo achata e estica, ondula e balança; o anel chega atrasado; os olhos vão
+ * O corpo achata e estica, ondula e balança; o anel chega atrasado; os olhos vão
  * na frente do corpo, em sacadas; e ela tem vontade própria: olha em volta, se espreguiça,
  * dá pulinhos, cochila quando ninguém mexe e acorda quando o ponteiro chega perto.
  */
@@ -294,7 +294,7 @@ export default function Persona({
   state?: PersonaState;
   size?: number;
   signal?: MutableRefObject<PersonaSignal>;
-  /** Rascunho: onde ela está, para os segredos (lib/persona-secrets.ts). Sem isso, ela não tem segredos. */
+  /** Onde ela está, para os segredos (lib/persona-secrets.ts). Sem isso, ela não tem segredos. */
   secrets?: SecretPlace | 'studio';
 }) {
   const svg = useRef<SVGSVGElement>(null);
@@ -303,7 +303,7 @@ export default function Persona({
   target.current = state;
   const uid = `persona${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const behavior = size >= 80 ? BEHAVIOR.full : BEHAVIOR.quiet;
-  // Rascunho: os segredos que a página detecta chegam aqui; o efeito abaixo decide o que ela faz.
+  // Os segredos que a página detecta chegam aqui; o efeito abaixo decide o que ela faz.
   const fire = useRef<((id: SecretId, detail: SecretDetail) => void) | undefined>(undefined);
   usePersonaSecrets(secrets, fire);
 
@@ -325,15 +325,15 @@ export default function Persona({
     let curious = { y: 0, until: 0 };
     let face: { face: PersonaFace; until: number } | undefined;
     let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean; cue?: PersonaCue; n?: number; next?: number } | undefined;
-    // Rascunho: os passos de um segredo, um depois do outro.
+    // Os passos de um segredo, um depois do outro.
     let queue: PersonaCue[] = [];
-    // Rascunho: quando ela fez algo pela última vez (desfazer só vale logo depois).
+    // Quando ela fez algo pela última vez (desfazer só vale logo depois).
     let lastActAt = -Infinity;
-    // Rascunho: o humor da hora (segredos): pesa nos atos e no cochilo. Revisto a cada minuto.
+    // O humor da hora (segredos): pesa nos atos e no cochilo. Revisto a cada minuto.
     let hourMood = secrets ? moodOf() : undefined;
     let moodAt = 0;
     const FIREWORKS_KEY = 'giro-persona-fireworks';
-    // Rascunho: os raros. Roncando (um segredo), um eco lento a cada respiração; o anel que saiu
+    // Os raros. Roncando (um segredo), um eco lento a cada respiração; o anel que saiu
     // rolando no espirro forte; as bolhas de sabão.
     let snoring = false;
     // Ronco pedido (o estúdio): espera o bocejo acabar e ela dormir.
@@ -462,7 +462,7 @@ export default function Persona({
       if (name === 'wiggle') jelly = Math.max(jelly, 1);
       if (name === 'spinring') ringOpen = true;
     };
-    // Rascunho: um pulo dentro de um ato, a partir do instante `at`. Diz quando ela aterrissa.
+    // Um pulo dentro de um ato, a partir do instante `at`. Diz quando ela aterrissa.
     const jump = (a: NonNullable<typeof act>, at: number, power: number) => {
       if (!a.airborne) {
         if (a.t >= at) {
@@ -479,7 +479,7 @@ export default function Persona({
       jelly += 0.45;
       return true;
     };
-    // Rascunho: um segredo começa agora; o que ela fazia para.
+    // Um segredo começa agora; o que ela fazia para.
     const play = (cues: PersonaCue[]) => {
       if (!cues.length) return;
       act = undefined;
@@ -510,7 +510,7 @@ export default function Persona({
       }
       play(cuesFor(id, detail));
     };
-    // Rascunho: um segredo dos gestos sobre ela: só nela, não nas outras da página.
+    // Um segredo dos gestos sobre ela: só nela, não nas outras da página.
     const place = secrets;
     const here = (id: SecretId) => !!place && secretHere(id, place);
     const local = (id: SecretId, detail?: SecretDetail) => {
@@ -570,7 +570,7 @@ export default function Persona({
       if (dozing && live.time > dozeLock && distance < 260) wake();
       if (place) secretPointer(event, rect, dx, dy, distance, over);
     };
-    // Rascunho: os segredos do ponteiro: puxar, carinho, cócegas, dar a volta e chegar perto do rosto.
+    // Os segredos do ponteiro: puxar, carinho, cócegas, dar a volta e chegar perto do rosto.
     const secretPointer = (event: PointerEvent, rect: DOMRect, dx: number, dy: number, distance: number, over: boolean) => {
       const now = performance.now();
       const unit = 48 / (rect.width || 48);
@@ -648,7 +648,7 @@ export default function Persona({
     let lastScroll = window.scrollY;
     // Um clique nela: as cutucadas.
     const onPress = () => start('poke');
-    // Rascunho: depois de segurar ou puxar, o clique de soltar não conta como clique (só na recepção: no botão do canto, o clique sempre abre o console).
+    // Depois de segurar ou puxar, o clique de soltar não conta como clique (só na recepção: no botão do canto, o clique sempre abre o console).
     const swallow = (event: Event) => event.stopPropagation();
     const onDown = (event: Event) => {
       const down = event as PointerEvent;
@@ -709,7 +709,7 @@ export default function Persona({
       ringOpenUntil = live.time + 1.2;
     };
     // Copiou algo na página: aceno feliz.
-    // Rascunho: copiou um token de cor (o botão de copiar diz qual): ela fica dessa cor por uns segundos.
+    // Copiou um token de cor (o botão de copiar diz qual): ela fica dessa cor por uns segundos.
     const onCopy = (event: Event) => {
       start('copied');
       const value = (event as CustomEvent<{ token?: string; value?: string }>).detail?.value;
@@ -755,7 +755,7 @@ export default function Persona({
       pointerAt = live.time + 1.2;
       activeAt = live.time;
     };
-    // O tema trocou: susto. Rascunho: às vezes, um segredo no lugar (festa, cochilo).
+    // O tema trocou: susto. Às vezes, um segredo no lugar (festa, cochilo).
     const theme = new MutationObserver(() => {
       const id = place ? themeSecret() : undefined;
       if (id && here(id) && claimSecret(id)) play(cuesFor(id));
@@ -775,7 +775,7 @@ export default function Persona({
     document.addEventListener('visibilitychange', onVisible);
     document.addEventListener('selectionchange', onSelect);
 
-    // Rascunho: no primeiro dia útil do ano, fogos na primeira aparição do dia.
+    // No primeiro dia útil do ano, fogos na primeira aparição do dia.
     let fireworks = 0;
     if (hourMood?.newYear) {
       try {
@@ -858,7 +858,7 @@ export default function Persona({
         if (current === 'ready') mood = { kind: 'glad', until: t + REACT.glad };
         // Pronto: comemora com um pulinho.
         if (current === 'ready') act = { name: 'hop', t: 0 };
-        // Rascunho: o ato de um segredo (com `cue`) vai até o fim. No console, a palavra dispara
+        // O ato de um segredo (com `cue`) vai até o fim. No console, a palavra dispara
         // na pausa da digitação, junto com a troca de ouvindo para pensando e falando.
         else if (!calm && !act?.cue && !queue.length) act = undefined;
         if (!calm) {
@@ -910,9 +910,9 @@ export default function Persona({
       if (calm && !dozing && !act && t > actAt) {
         if (!wary) {
           const own = glad && behavior.playful ? GLAD_ACTS : behavior.acts;
-          // Rascunho: o humor da hora muda o peso de cada ato.
+          // O humor da hora muda o peso de cada ato.
           const pool = own.map(([name, weight]): [PersonaAct, number] => [name, weight * (hourMood?.weights[name] ?? 1)]);
-          // Rascunho: os raros (segredos) entram com peso baixo, no máximo um por sessão.
+          // Os raros (segredos) entram com peso baixo, no máximo um por sessão.
           const rares = secrets && rareLeft() ? RARE_ACTS.filter(([, id]) => here(id)) : [];
           let next = pick([...pool, ...rares.map(([name]): [PersonaAct, number] => [name, RARE_WEIGHT])]);
           for (let tries = 0; next === lastIdle && tries < 6; tries++) next = pick(pool);
@@ -932,7 +932,7 @@ export default function Persona({
         actAt = t + random(...behavior.actEvery) * (glad ? 0.4 : 1);
       }
       if (calm && !dozing && act?.name !== 'yawn' && t - activeAt > behavior.dozeAfter * (hourMood?.dozeFactor ?? 1)) start('doze');
-      // Rascunho: o próximo passo de um segredo, quando o anterior termina.
+      // O próximo passo de um segredo, quando o anterior termina.
       if (queue.length && !act) {
         const next = queue.shift() as PersonaCue;
         start(next.act, next);
@@ -1166,12 +1166,12 @@ export default function Persona({
               lift.v = 0;
               jelly += 0.4;
               face = { face: 'happy', until: t + 0.9 };
-              // Rascunho: pegou a mosca (um raro): fica orgulhosa.
+              // Pegou a mosca (um raro): fica orgulhosa.
               if (act.cue?.variant === 'catch') mood = { kind: 'glad', until: t + REACT.glad };
               act = undefined;
             } else {
               [wantX, wantY] = [0, -0.8];
-              // Rascunho: no alto do pulo, "nhac": fecha os olhos e achata.
+              // No alto do pulo, "nhac": fecha os olhos e achata.
               if (act.cue?.variant === 'catch' && !act.pushed && lift.v > -4) {
                 act.pushed = true;
                 face = { face: 'closed', until: t + 0.3 };
@@ -1212,7 +1212,7 @@ export default function Persona({
               face = { face: 'squint', until: t + 0.35 };
               if (live.talkWaves.length < TALK.waveMax) live.talkWaves.push(0);
             } else if (act.cue?.variant === 'big') {
-              // Rascunho: o espirro forte (um raro): o anel sai rolando para a esquerda; ela olha,
+              // O espirro forte (um raro): o anel sai rolando para a esquerda; ela olha,
               // vai buscar com pulinhos e ele volta ao lugar.
               if (crossed(p, dt, 1.2)) roll.goal = -(place === 'corner' ? 6 : Math.min(24, (40 * 48) / size));
               if (p > 1.2 && p < 2.4) [wantX, wantY] = [-1, 0.2];
@@ -1460,7 +1460,7 @@ export default function Persona({
         }
       }
       if (dozing) stretchGoal = 0.94 + 0.05 * Math.sin(t * 1.3);
-      // Rascunho: cochilando há mais de 20 s, às vezes ronca (um raro): um eco lento a cada respiração.
+      // Cochilando há mais de 20 s, às vezes ronca (um raro): um eco lento a cada respiração.
       if (dozing && !snoring && secrets && t - dozeSince > 20 && here('ronco') && rareLeft()) {
         snoring = true;
         spendRare('ronco');
@@ -1469,7 +1469,7 @@ export default function Persona({
       else if (snoring && Math.floor((t * 1.3) / (2 * Math.PI)) !== Math.floor(((t - dt) * 1.3) / (2 * Math.PI)) && live.talkWaves.length < TALK.waveMax)
         live.talkWaves.push(0);
       if (ringOpen && act?.name !== 'spinring' && t > ringOpenUntil) ringOpen = false;
-      // Rascunho: segurada, vira massinha e achata enquanto o botão estiver pressionado.
+      // Segurada, vira massinha e achata enquanto o botão estiver pressionado.
       if (hold.held && !hold.drag) {
         stretchGoal = 0.72;
         squeeze = Math.max(squeeze, 0.5);
@@ -1587,7 +1587,7 @@ export default function Persona({
         listen.lastRaw = signal.current.impulse;
         if (current === 'listening') {
           if (keyed) {
-            // Rascunho: cochilou (tchau, boa noite) e a pessoa voltou a digitar: acorda.
+            // Cochilou (tchau, boa noite) e a pessoa voltou a digitar: acorda.
             if (dozing) dozing = false;
             if (t - listen.lastWave > LISTEN.waveGap && live.waves.length < LISTEN.waveMax) {
               live.waves.push(0);

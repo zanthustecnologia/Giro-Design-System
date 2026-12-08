@@ -72,11 +72,11 @@ export const VOICE = {
     `Hoje, o React está na ${v.react}, os tokens na ${v.tokens} e o Flutter na ${v.flutter}. O que mudou em cada versão está no Changelog.`,
   noGiro: `${noGiro} Copie e cole na IA para ela refazer com o Giro.`,
   working: 'Montando o texto…',
-  /** Rascunho: enquanto a pessoa digita, no lugar da fala. Uma rubrica, não uma frase dela. */
+  /** Enquanto a pessoa digita, no lugar da fala. Uma rubrica, não uma frase dela. */
   attending: '(Prestando atenção)',
-  /** Rascunho: a pessoa parou de digitar; ela pensa um instante antes de responder. */
+  /** A pessoa parou de digitar; ela pensa um instante antes de responder. */
   pondering: '(Pensando)',
-  /** Rascunho: as páginas do Giro não vieram (modo Texto). */
+  /** As páginas do Giro não vieram (modo Texto). */
   loadFailed: 'Não consegui baixar as páginas do Giro. Confira a conexão e tente de novo, ou use o modo Link.',
   ready: 'Pronto. Cole na conversa da IA.',
   readyPage: (title: string) => `Pronto: ${title}. Cole na conversa da IA.`,
@@ -117,22 +117,22 @@ export const VOICE = {
     'Escolha um exemplo e eu abro o console com ele.',
   ],
   /**
-   * Rascunho: o que ela diz sozinha, no balão do canto, quando ninguém mexe. Primeiro o que dá
+   * O que ela diz sozinha, no balão do canto, quando ninguém mexe. Primeiro o que dá
    * para fazer na página; depois dicas reais do Giro para IA (sem repetir na sessão); antes de
    * cochilar, avisa; ao voltarem a mexer, diz que voltou.
    */
-  /** Rascunho: o balão do botão do canto. Passando o mouse, e na primeira vez da sessão. */
+  /** O balão do botão do canto. Passando o mouse, e na primeira vez da sessão. */
   fab: {
     hover: 'Te ajudo com o Giro.',
     /** A quebra de linha depois do nome é de propósito: inteira, a frase não cabe no balão. */
     hello: 'Olá! Eu sou a Chu.\nTe ajudo com o Giro.',
   },
   /**
-   * Rascunho: o comentário ao chegar numa página (lib/persona-arrival.ts escolhe). Sai do que o
+   * O comentário ao chegar numa página (lib/persona-arrival.ts escolhe). Sai do que o
    * Hub sabe da página: páginas com frase própria e, nas outras, uma frase pelo grupo.
    */
   /**
-   * Rascunho: o que ela comenta ao chegar em cada página. Tom de colega de design: uma ideia da
+   * O que ela comenta ao chegar em cada página. Tom de colega de design: uma ideia da
    * página, dita com calma, e não um resumo dela. Nada de "diretriz" nem de "levo para a sua IA"
    * em toda frase. '' = ela fica quieta: o cumprimento basta, ou a página já tem ela falando.
    */

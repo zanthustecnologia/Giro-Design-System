@@ -51,7 +51,7 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 // Giro para IA: as versões que a IA recebe e a página aberta, se tiver markdown.
 const aiCurrent = AI_PAGES.find((page) => page.path === (Astro.url.pathname.replace(/\/$/, '') || '/'));
 const aiPage = aiCurrent && { title: aiCurrent.title, markdown: pageMarkdown(aiCurrent.path) };
-// Rascunho: o que a personalidade comenta ao chegar nesta página.
+// O que a personalidade comenta ao chegar nesta página.
 const arrival = personaArrival(Astro.url.pathname);
 
 // Logo no HTML: o texto usa currentColor para acompanhar o tema.

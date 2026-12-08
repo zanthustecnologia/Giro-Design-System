@@ -32,17 +32,16 @@ export const PERSONA_STATES: Record<PersonaState, { label: string; when: string 
 };
 
 /**
- * RASCUNHO (branch sketch/persona-viva, não vai para merge): a expressão dos olhos. Os olhos
- * são recortes na forma, na geometria do Giro: a marca continua com uma cor só e simétrica.
- * Plano completo em docs/persona-viva.md.
+ * A expressão dos olhos. Os olhos são recortes na forma, na geometria do Giro: a marca
+ * continua com uma cor só e simétrica. As decisões estão em docs/persona-viva.md.
  */
 export type PersonaFace = 'open' | 'wide' | 'surprised' | 'happy' | 'closed' | 'squint';
 
-/** Rascunho: o desenho dos olhos. */
+/** O desenho dos olhos. */
 export type PersonaEyeStyle = 'dots' | 'big';
 
 /**
- * Rascunho: as medidas de cada estilo, para a forma de 18. Largura e altura de cada olho, a
+ * As medidas de cada estilo, para a forma de 18. Largura e altura de cada olho, a
  * distância do centro de cada um ao meio do rosto, o canto, a altura no rosto, quanto o olhar
  * anda e a espessura do traço nas expressões desenhadas (feliz, fechado, apertado).
  */
@@ -80,37 +79,37 @@ export interface PersonaLive {
   blink: number;
   /** Ecos que saem do anel ao encontrar e ao terminar: o progresso de cada um, de 0 a 1. */
   echoes: number[];
-  /** Rascunho: para onde os olhos olham (-1 a 1). Vão na frente; o corpo segue depois. */
+  /** Para onde os olhos olham (-1 a 1). Vão na frente; o corpo segue depois. */
   lookX: number;
   lookY: number;
-  /** Rascunho: achatar e esticar. 1 = normal; acima de 1 estica na vertical e afina, com a mesma área. */
+  /** Achatar e esticar. 1 = normal; acima de 1 estica na vertical e afina, com a mesma área. */
   stretch: number;
-  /** Rascunho: o anel atrasado em relação ao corpo, no quadro de 48, e o quanto ele estica. */
+  /** O anel atrasado em relação ao corpo, no quadro de 48, e o quanto ele estica. */
   ringX: number;
   ringY: number;
   ringStretch: number;
-  /** Rascunho: o contorno ondula como gelatina (0 = parado). */
+  /** O contorno ondula como gelatina (0 = parado). */
   jelly: number;
-  /** Rascunho: o aceno da fala: o corpo sobe e desce dentro do anel, no quadro de 48. */
+  /** O aceno da fala: o corpo sobe e desce dentro do anel, no quadro de 48. */
   bob: number;
-  /** Rascunho: quanto o anel já girou sozinho, em graus. */
+  /** Quanto o anel já girou sozinho, em graus. */
   ringTurn: number;
-  /** Rascunho: a cabeça inclinada, em graus (ouvindo). Gira o corpo e os olhos juntos. */
+  /** A cabeça inclinada, em graus (ouvindo). Gira o corpo e os olhos juntos. */
   headTilt: number;
-  /** Rascunho: o eco ao contrário (ouvindo): ondas que vêm de fora e entram no anel. O progresso de cada uma, de 0 a 1. */
+  /** O eco ao contrário (ouvindo): ondas que vêm de fora e entram no anel. O progresso de cada uma, de 0 a 1. */
   waves: number[];
-  /** Rascunho: as ondas da fala, saindo do anel nas sílabas fortes. O progresso de cada uma, de 0 a 1. */
+  /** As ondas da fala, saindo do anel nas sílabas fortes. O progresso de cada uma, de 0 a 1. */
   talkWaves: number[];
-  /** Rascunho: a expressão agora (vazio = a do estado). */
+  /** A expressão agora (vazio = a do estado). */
   face?: PersonaFace;
-  /** Rascunho: vesga (um segredo): 0 = normal, 1 = os olhos juntos no meio. */
+  /** Vesga (um segredo): 0 = normal, 1 = os olhos juntos no meio. */
   cross?: number;
-  /** Rascunho: bolhas de sabão (um segredo): o progresso de cada uma, de 0 a 1, e até onde sobem. */
+  /** Bolhas de sabão (um segredo): o progresso de cada uma, de 0 a 1, e até onde sobem. */
   bubbles?: number[];
   bubbleRise?: number;
-  /** Rascunho: as chaves do laboratório. */
+  /** As chaves do laboratório. */
   eyes: boolean;
-  /** Rascunho: pontos (pequenos e afastados) ou grandes (quadrados de cantos redondos, juntos, quase o rosto todo). */
+  /** Pontos (pequenos e afastados) ou grandes (quadrados de cantos redondos, juntos, quase o rosto todo). */
   eyeStyle: PersonaEyeStyle;
   soft: boolean;
 }
@@ -179,9 +178,9 @@ export interface PersonaPose {
   glow: number;
   /** O segundo anel, fino, por fora (0 = apagado). */
   halo: number;
-  /** Rascunho: só o anel gira, em graus por segundo (Pensando, Trabalhando); o corpo e o rosto ficam. */
+  /** Só o anel gira, em graus por segundo (Pensando, Trabalhando); o corpo e o rosto ficam. */
   ringSpin: number;
-  /** Rascunho: os olhos (0 = sem olhos; some quando a forma vira par ou gira). */
+  /** Os olhos (0 = sem olhos; some quando a forma vira par ou gira). */
   eyes: number;
 }
 
@@ -215,7 +214,7 @@ export const PERSONA_MOTION = {
   /** Tremida no erro: amplitude no quadro de 48 e quanto cai por segundo. */
   shake: { amplitude: 2.4, decay: 1.8 },
   /** A fala: passo por letra (ms), variação, pausas e o tempo de leitura de uma frase longa. */
-  // Rascunho: no ritmo de quem fala (umas 15 a 20 letras por segundo), não de quem imprime.
+  // No ritmo de quem fala (umas 15 a 20 letras por segundo), não de quem imprime.
   typing: { minMs: 45, maxMs: 70, sentenceMs: 3200, jitter: [0.6, 1.4] as const, commaMs: 280, periodMs: 520 },
 };
 
@@ -241,17 +240,17 @@ const REST: PersonaPose = {
   eyes: 1,
 };
 
-// Rascunho: Encontrou é um quadrado de cantos bem redondos sem giro
+// Encontrou é um quadrado de cantos bem redondos sem giro
 // (era losango, onde os olhos ficavam tortos) e o erro fica com 14 (era 8): cabem os olhos.
 export const PERSONA_POSES: Record<PersonaState, PersonaPose> = {
   rest: REST,
   attention: { ...REST, gaze: 1.8, halo: 0.45 },
   // Falando e ouvindo, a forma continua disco: muda o tamanho e pulsa.
-  // Rascunho: falando fica do tamanho do repouso; fala com o corpo (aceno) e os olhos.
+  // Falando fica do tamanho do repouso; fala com o corpo (aceno) e os olhos.
   speaking: { ...REST, halo: 0 },
-  // Rascunho: ouvindo é quieto: cabeça inclinada, olhos no texto e o eco ao contrário entrando no anel.
+  // Ouvindo é quieto: cabeça inclinada, olhos no texto e o eco ao contrário entrando no anel.
   listening: { ...REST, shapeW: 19, shapeH: 19, halo: 0 },
-  // Rascunho: pensando e trabalhando mantêm o rosto. Só o anel se divide e gira; os olhos dizem o resto.
+  // Pensando e trabalhando mantêm o rosto. Só o anel se divide e gira; os olhos dizem o resto.
   thinking: { ...REST, ringSweep: 0.72, ringSegments: 2, ringSpin: 170, gaze: 1 },
   found: { ...REST, shapeW: 19, shapeH: 17, corner: 0.6, gaze: 0, glow: 0.35 },
   working: { ...REST, ringSweep: 0.55, ringSegments: 4, ringSpin: 320, shapeW: 16, shapeH: 16, corner: 0.75, gaze: 0.3 },
@@ -296,7 +295,7 @@ const glow = (uid: string, amount: number, body: string) =>
     : '';
 
 /**
- * Rascunho: o contorno macio. Uma superelipse (cantos 1 = círculo, 0 = quase quadrado) com
+ * O contorno macio. Uma superelipse (cantos 1 = círculo, 0 = quase quadrado) com
  * uma ondulação que se move pelo contorno, como gelatina. 64 pontos ligados por curvas.
  */
 const softBody = (w: number, h: number, corner: number, jelly: number, time: number) => {
@@ -322,7 +321,7 @@ const softBody = (w: number, h: number, corner: number, jelly: number, time: num
 };
 
 /**
- * Rascunho: os olhos, desenhados em preto numa máscara (viram recortes na forma). Medidas
+ * Os olhos, desenhados em preto numa máscara (viram recortes na forma). Medidas
  * para a forma de 18; crescem e encolhem com ela, e somem abaixo de 9.
  */
 const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: PersonaLive) => {
@@ -373,10 +372,10 @@ const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: Pers
 };
 
 /**
- * Rascunho: o eco ao contrário, de quem ouve. O eco (encontrou, pronto) sai do anel; ouvindo,
+ * O eco ao contrário, de quem ouve. O eco (encontrou, pronto) sai do anel; ouvindo,
  * as ondas nascem fora, encolhem até o anel e somem: ela recebe o que a pessoa escreve.
  */
-/** Rascunho: as ondas da fala: saem do anel, finas e mais leves que o eco de encontrar. */
+/** As ondas da fala: saem do anel, finas e mais leves que o eco de encontrar. */
 const talkEcho = (waves: number[]) =>
   waves
     .map((progress) => {
@@ -387,7 +386,7 @@ const talkEcho = (waves: number[]) =>
     .join('');
 
 /**
- * Rascunho: a bolha de sabão (um segredo): um círculo vazado, na cor dela e fora da forma, como
+ * A bolha de sabão (um segredo): um círculo vazado, na cor dela e fora da forma, como
  * o eco. Sobe balançando e, no fim, estoura num eco pequeno.
  */
 const bubbleMarkup = (bubbles: number[], rise: number) =>

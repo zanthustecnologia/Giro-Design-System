@@ -28,13 +28,13 @@ type Work = 'rest' | 'working' | 'ready' | 'error';
 /** Reações curtas: somem sozinhas. */
 type Mood = 'listening' | 'found' | null;
 const MOOD_MS = { listening: 900, found: 1100 };
-/** Rascunho: o tempo mínimo em Trabalhando ao copiar, antes do Pronto. */
+/** O tempo mínimo em Trabalhando ao copiar, antes do Pronto. */
 const WORK_MS = 1200;
-/** Rascunho: sem tecla por este tempo, a pessoa parou de digitar. */
+/** Sem tecla por este tempo, a pessoa parou de digitar. */
 const TYPING_MS = 1000;
-/** Rascunho: quanto ela pensa depois que a pessoa para, antes de encontrar e responder. */
+/** Quanto ela pensa depois que a pessoa para, antes de encontrar e responder. */
 const PONDER_MS = 800;
-/** Rascunho: quanto o ato de uma palavra secreta fica sozinho na tela, antes de ela pensar. */
+/** Quanto o ato de uma palavra secreta fica sozinho na tela, antes de ela pensar. */
 const SECRET_HOLD_MS = 1800;
 
 /**
@@ -44,18 +44,18 @@ const SECRET_HOLD_MS = 1800;
  */
 const INTRO = VOICE.intro;
 const INTRO_KEY = 'giro-ai-intro';
-/** Rascunho: ela já cumprimentou nesta sessão. */
+/** Ela já cumprimentou nesta sessão. */
 const GREET_KEY = 'giro-ai-greet';
-/** Rascunho: as dicas que ela já deu nesta sessão (não repete). */
+/** As dicas que ela já deu nesta sessão (não repete). */
 const TIPS_KEY = 'giro-ai-tips';
-/** Rascunho: as páginas que ela já comentou nesta sessão (não repete). */
+/** As páginas que ela já comentou nesta sessão (não repete). */
 const ARRIVED_KEY = 'giro-ai-arrived';
-/** Rascunho: por quanto tempo o comentário da chegada espera uma pausa da pessoa. */
+/** Por quanto tempo o comentário da chegada espera uma pausa da pessoa. */
 const ARRIVE_WAIT_MS = 30000;
-/** Rascunho: quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
-// Rascunho: ela fala sozinha aos 25 e aos 75 s; só depois de 3 min parada é que vai descansar.
+/** Quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
+// Ela fala sozinha aos 25 e aos 75 s; só depois de 3 min parada é que vai descansar.
 const IDLE_PLAN = [25, 75, 180];
-/** Rascunho: as páginas de componentes visitadas na sessão e se ela já comemorou. */
+/** As páginas de componentes visitadas na sessão e se ela já comemorou. */
 const COMPONENTS_KEY = 'giro-persona-components';
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
 const STALE_KEY = 'giro-ai-stale';
@@ -64,9 +64,9 @@ export interface AiFabProps {
   versions: { react: string; tokens: string; flutter: string };
   /** A página aberta, quando ela tem versão em markdown. */
   page?: { title: string; markdown: string };
-  /** Rascunho: o que ela comenta ao chegar nesta página (lib/persona-arrival.ts). */
+  /** O que ela comenta ao chegar nesta página (lib/persona-arrival.ts). */
   arrival?: string;
-  /** Rascunho: os endereços (slugs) das páginas de componentes (um segredo: visitar todas). */
+  /** Os endereços (slugs) das páginas de componentes (um segredo: visitar todas). */
   componentPages?: string[];
 }
 
@@ -114,7 +114,7 @@ const cache = new Map<string, Promise<string>>();
 const load = (path: string) => {
   const pending = cache.get(path) ?? fetch(path).then((response) => (response.ok ? response.text() : Promise.reject()));
   cache.set(path, pending);
-  // Rascunho: o que falhou não fica guardado; a próxima vez tenta de novo.
+  // O que falhou não fica guardado; a próxima vez tenta de novo.
   pending.catch(() => cache.get(path) === pending && cache.delete(path));
   return pending;
 };
@@ -129,7 +129,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
   const [hover, setHover] = useState(false);
   /*
-   * Rascunho: o balão do canto. Passando o mouse, ela oferece ajuda (VOICE.fab); sozinha, diz uma
+   * O balão do canto. Passando o mouse, ela oferece ajuda (VOICE.fab); sozinha, diz uma
    * frase (`line`): o cumprimento na primeira vez da sessão e, quando ninguém mexe, o que dá
    * para fazer (ver VOICE.idle).
    */
@@ -161,7 +161,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // Para quem está fora do React (os ouvintes da página), o que está valendo agora.
   const now = useRef({ phase, hover, line });
   now.current = { phase, hover, line };
-  // Rascunho: ela fala sozinha. Na primeira vez da sessão, cumprimenta; depois, parada há
+  // Ela fala sozinha. Na primeira vez da sessão, cumprimenta; depois, parada há
   // um tempo, até três frases por página, e cochila depois de avisar. Mexeu de novo: "Voltei."
   useEffect(() => {
     // ?falar-rapido encurta as esperas (5 vezes), para testar. Só no servidor de desenvolvimento.
@@ -253,7 +253,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
 
   const [mode, setMode] = useState<AiMode>('link');
   /*
-   * Rascunho: o que levar. O Giro inteiro é o padrão; a tarefa é opcional, porque ela ainda
+   * O que levar. O Giro inteiro é o padrão; a tarefa é opcional, porque ela ainda
    * não entende tudo o que a pessoa escreve. O texto fica guardado ao voltar para o Giro inteiro.
    */
   const [scope, setScope] = useState<'whole' | 'task'>('whole');
@@ -262,12 +262,12 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const [state, setState] = useState<Work>('rest');
   const [mood, setMood] = useState<Mood>(null);
   const [thinking, setThinking] = useState(false);
-  // Rascunho: a pessoa digitou no console há menos de TYPING_MS.
+  // A pessoa digitou no console há menos de TYPING_MS.
   const [typing, setTyping] = useState(false);
   const typingTimer = useRef<number | undefined>(undefined);
-  // Rascunho: depois de digitar, ela pensa (PONDER_MS); o "encontrei" espera o fim.
+  // Depois de digitar, ela pensa (PONDER_MS); o "encontrei" espera o fim.
   const [pondering, setPondering] = useState(false);
-  // Rascunho: o ato de uma palavra secreta na tela: ela fica só atenta (sem ouvir, pensar nem falar).
+  // O ato de uma palavra secreta na tela: ela fica só atenta (sem ouvir, pensar nem falar).
   const [holding, setHolding] = useState(false);
   const ponderTimer = useRef<number | undefined>(undefined);
   const pendingFound = useRef(false);
@@ -294,15 +294,15 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const fab = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  // Rascunho: o lugar dela no console. Ao abrir, ela sobe do canto até aqui; ao fechar, desce.
+  // O lugar dela no console. Ao abrir, ela sobe do canto até aqui; ao fechar, desce.
   const core = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const found = useRef(new Set<string>());
   const titleId = useId();
   const open = phase === 'open';
 
-  // Rascunho: um segredo do console (lib/persona-secrets.ts): ela faz, se não disparou há pouco.
-  // Rascunho: até quando o ato de uma palavra secreta está na tela. Pensar e responder esperam
+  // Um segredo do console (lib/persona-secrets.ts): ela faz, se não disparou há pouco.
+  // Até quando o ato de uma palavra secreta está na tela. Pensar e responder esperam
   // por ele: o anel de quem pensa e fala encobre o ato (no "giro", são o mesmo movimento).
   const secretUntil = useRef(0);
   const secret = (id: SecretId, detail?: SecretDetail) => {
@@ -310,7 +310,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     signal.current.cues = cuesFor(id, detail);
     secretUntil.current = Date.now() + SECRET_HOLD_MS;
   };
-  // Rascunho: Enter seguidos com o campo vazio.
+  // Enter seguidos com o campo vazio.
   const enters = useRef({ count: 0, at: 0 });
 
   const stir = (amount: number) => {
@@ -339,7 +339,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   };
 
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
-  // Rascunho: um segredo. Na última página de componentes que faltava na sessão, ela comemora.
+  // Um segredo. Na última página de componentes que faltava na sessão, ela comemora.
   useEffect(() => {
     const slug = window.location.pathname.match(/^\/fundamentos\/componentes\/([^/]+)/)?.[1];
     // Só contam as páginas que existem (um endereço errado não conta).
@@ -420,7 +420,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   }, []);
 
   /*
-   * Rascunho: ela sobe do canto até o topo do console e desce de volta ao fechar, no tempo e
+   * Ela sobe do canto até o topo do console e desce de volta ao fechar, no tempo e
    * na curva da animação do próprio console (lidos do CSS, para não haver dois números).
    */
   useLayoutEffect(() => {
@@ -593,7 +593,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     found.current = keys;
   }, [focus, answers, typing, pondering]);
 
-  /** Rascunho: o estado final (Pronto ou Erro) com a frase, até dar tempo de ler. */
+  /** O estado final (Pronto ou Erro) com a frase, até dar tempo de ler. */
   const settle = useCallback((next: 'ready' | 'error', line: string) => {
     setState(next);
     setMessage(line);
@@ -623,7 +623,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       .catch(() => {
         if (!alive) return;
         setAppendix([]);
-        // Rascunho: sem as páginas, o texto copiado sairia incompleto: é erro, e ela avisa.
+        // Sem as páginas, o texto copiado sairia incompleto: é erro, e ela avisa.
         fail(VOICE.loadFailed);
       })
       .finally(() => alive && setThinking(false));
@@ -673,7 +673,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const prompt = aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions, appendix, ...extra });
   const current = MODES.find((entry) => entry.value === mode) ?? MODES[0];
   const size = mode === 'text' && !instructions ? '…' : tokensOf(prompt);
-  // Rascunho: a pessoa está digitando no console. A fala dela dá lugar a "(Prestando atenção)"
+  // A pessoa está digitando no console. A fala dela dá lugar a "(Prestando atenção)"
   // e ela ouve; quando a pessoa para, ela responde.
   const attending = open && (typing || pondering) && state === 'rest' && !message;
   // O trabalho manda; depois "encontrou", a escuta enquanto a pessoa digita, a fala dela, a busca e a atenção.
@@ -777,7 +777,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
         className="aifab"
         aria-haspopup="dialog"
         aria-expanded={open}
-        // Rascunho: com o console aberto, ela está lá em cima; o botão some sem animar.
+        // Com o console aberto, ela está lá em cima; o botão some sem animar.
         data-hidden={phase !== 'closed' || undefined}
         onClick={() => setPhase('open')}
         onMouseEnter={() => setHover(true)}
@@ -785,7 +785,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
       >
-        {/* Rascunho: ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
+        {/* Ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
         <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} secrets="corner" />
         <span className="aifab__label">Leve o Giro para a sua IA</span>
         <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
@@ -857,7 +857,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                 </figure>
               )}
 
-              {/* Rascunho: duas perguntas, nesta ordem. O que levar (o Giro inteiro é o padrão,
+              {/* Duas perguntas, nesta ordem. O que levar (o Giro inteiro é o padrão,
                   a tarefa é opcional) e como levar (link ou texto). */}
               <section className="aiconsole__step" aria-labelledby={`${titleId}-what`}>
                 <p className="aiconsole__label" id={`${titleId}-what`}>
@@ -897,11 +897,11 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                       rows={3}
                       value={draft}
                       onChange={(event) => {
-                        // Rascunho: ela nota a pergunta, o apagar e o colar.
+                        // Ela nota a pergunta, o apagar e o colar.
                         const value = event.target.value;
                         const noticed = typedAct(task, value);
                         if (noticed) signal.current.act = noticed;
-                        // Rascunho: uma palavra secreta que acabou de ser digitada.
+                        // Uma palavra secreta que acabou de ser digitada.
                         const word = secretWord(task, value);
                         if (word) secret(word.id, word.detail);
                         setDraft(event.target.value);
@@ -929,7 +929,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                               }
                             }, PONDER_MS);
                           };
-                          // Rascunho: com um segredo na tela, ela fica só atenta até ele acabar.
+                          // Com um segredo na tela, ela fica só atenta até ele acabar.
                           const hold = secretUntil.current - Date.now();
                           if (hold <= 0) return ponder();
                           setHolding(true);
@@ -948,7 +948,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                           copyPrompt();
                           return;
                         }
-                        // Rascunho: três Enter seguidos com o campo vazio: ela fica impaciente.
+                        // Três Enter seguidos com o campo vazio: ela fica impaciente.
                         if (event.key !== 'Enter' || event.shiftKey || draft.trim()) return;
                         const now = Date.now();
                         enters.current = { count: now - enters.current.at < 2000 ? enters.current.count + 1 : 1, at: now };
@@ -1035,7 +1035,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                 </span>
               </div>
 
-              {/* Rascunho: o resto fica a um clique. */}
+              {/* O resto fica a um clique. */}
               <details className="aiconsole__more">
                 <summary>Mais opções</summary>
                 <div className="aiconsole__more-body">

@@ -9,9 +9,9 @@ import { SECRET_GROUPS, SECRET_NOTES } from '../../lib/persona-secrets-studio';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
 /**
- * RASCUNHO (branch sketch/persona-viva, não vai para merge): o estúdio da personalidade, só
- * ela, sem o resto do Hub. Grande no centro e nos tamanhos de verdade ao lado; estados, atos,
- * as chaves de olhos e corpo macio, e o tema. Plano em docs/persona-viva.md.
+ * O estúdio da Chu (só no servidor de desenvolvimento): ela sozinha, sem o resto do Hub.
+ * Grande no centro e nos tamanhos de verdade ao lado; estados, atos, falas, segredos, as
+ * chaves de comparação (olhos e corpo macio) e o tema. As decisões estão em docs/persona-viva.md.
  */
 
 /**

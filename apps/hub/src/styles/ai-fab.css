@@ -37,7 +37,7 @@ body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock 
   transition: color 0.3s ease;
 }
 
-/* Rascunho: no erro, ela fica com a cor de alerta; no Pronto, com a de sucesso. Volta à da marca quando passa. */
+/* No erro, ela fica com a cor de alerta; no Pronto, com a de sucesso. Volta à da marca quando passa. */
 svg.persona[data-state='error'] {
   color: var(--color-icon-alert);
 }
@@ -47,7 +47,7 @@ svg.persona[data-state='ready'] {
 }
 
 /*
- * Rascunho: um segredo. Copiou um token de cor quase igual ao fundo: enquanto ela está dessa
+ * Um segredo. Copiou um token de cor quase igual ao fundo: enquanto ela está dessa
  * cor, ganha um contorno fino na cor do texto, para não sumir.
  */
 svg.persona[data-outline] {
@@ -58,7 +58,7 @@ svg.persona[data-outline] {
 /* ---------- O botão ---------- */
 
 /*
- * Rascunho: ela é o botão, num círculo do mesmo vidro do aviso de tema ao lado (sem cor de
+ * Ela é o botão, num círculo do mesmo vidro do aviso de tema ao lado (sem cor de
  * fundo, só desfoque, borda fina e sombra leve). O nome do botão vira a fala dela, num balão.
  */
 .aifab {
@@ -78,7 +78,7 @@ svg.persona[data-outline] {
   font: inherit;
   cursor: pointer;
   animation: aifab-in var(--motion-duration-appear) var(--motion-easing-enter);
-  /* Rascunho: dá para segurar e puxar no toque, sem rolar a página nem abrir o menu do toque longo. */
+  /* Dá para segurar e puxar no toque, sem rolar a página nem abrir o menu do toque longo. */
   touch-action: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -178,7 +178,7 @@ svg.persona[data-outline] {
   }
 }
 
-/* Rascunho: com o console aberto, ela está lá em cima; o botão some sem animar, quem anima é o voo dela. */
+/* Com o console aberto, ela está lá em cima; o botão some sem animar, quem anima é o voo dela. */
 .aifab[data-hidden] {
   opacity: 0;
   pointer-events: none;
@@ -277,7 +277,7 @@ svg.persona[data-outline] {
   }
 }
 
-/* Rascunho: a rubrica enquanto a pessoa digita: mais apagada que a fala, sem cursor. */
+/* A rubrica enquanto a pessoa digita: mais apagada que a fala, sem cursor. */
 .aiconsole__aside {
   font-weight: var(--font-weight-body);
   color: var(--color-text-secondary);
@@ -314,7 +314,7 @@ svg.persona[data-outline] {
 
 /* O campo: o mesmo desenho dos campos do Giro, com a barra de ações por dentro. */
 
-/* Rascunho: cada pergunta (o que levar, como levar) com a dica embaixo. */
+/* Cada pergunta (o que levar, como levar) com a dica embaixo. */
 .aiconsole__step {
   display: flex;
   flex-direction: column;
@@ -601,7 +601,7 @@ svg.persona[data-outline] {
 }
 
 /*
- * Rascunho: Mais opções. O modo (Link ou Texto) aparece no título; dentro, o modo, o tamanho do
+ * Mais opções. O modo (Link ou Texto) aparece no título; dentro, o modo, o tamanho do
  * texto, Leve também e as versões.
  */
 .aiconsole__more {
@@ -679,7 +679,7 @@ svg.persona[data-outline] {
 }
 
 /*
- * Rascunho: o console se abre do círculo dela, no canto, enquanto ela sobe até o topo; ao
+ * O console se abre do círculo dela, no canto, enquanto ela sobe até o topo; ao
  * fechar, ele se recolhe ao círculo e ela desce junto.
  */
 @keyframes aiconsole-in {

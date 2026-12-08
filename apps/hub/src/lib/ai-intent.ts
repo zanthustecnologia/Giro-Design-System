@@ -187,7 +187,7 @@ const RELATED_PER_PAGE = 2;
 /** O que só aparece de passagem (uma palavra no resumo) não entra no foco. */
 const MIN_SCORE = 1.5;
 /**
- * Rascunho: as páginas que a tarefa chama pelo nome ("inclua acessibilidade e usabilidade")
+ * As páginas que a tarefa chama pelo nome ("inclua acessibilidade e usabilidade")
  * entram todas, até este número; o limite de `limits.pages` vale para as que ela só deduz.
  * Não valem as de Giro e IA: falam de usar o Giro, não de interface ("envio de arquivo" não
  * pede Arquivos para IA).
