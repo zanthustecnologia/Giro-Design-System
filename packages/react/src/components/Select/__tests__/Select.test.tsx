@@ -1920,6 +1920,60 @@ describe('Select Component', () => {
 
       expect(screen.getByTestId('checkbox-item-1')).toHaveFocus();
     });
+
+    it('ArrowUp no primeiro item devolve o foco ao campo de busca', async () => {
+      await openCheckboxSelect({ search: true });
+      const item1 = screen.getByTestId('checkbox-item-1');
+      item1.focus();
+
+      fireEvent.keyDown(item1, { key: 'ArrowUp' });
+
+      expect(screen.getByTestId('select-search')).toHaveFocus();
+    });
+
+    it('ArrowUp fora do primeiro item continua navegando entre os itens com busca', async () => {
+      await openCheckboxSelect({ search: true });
+      const item2 = screen.getByTestId('checkbox-item-2');
+      item2.focus();
+
+      fireEvent.keyDown(item2, { key: 'ArrowUp' });
+
+      expect(screen.getByTestId('checkbox-item-1')).toHaveFocus();
+    });
+
+    it('ArrowUp no primeiro item sem busca mantém o foco no item', async () => {
+      await openCheckboxSelect();
+      const item1 = screen.getByTestId('checkbox-item-1');
+      item1.focus();
+
+      fireEvent.keyDown(item1, { key: 'ArrowUp' });
+
+      expect(item1).toHaveFocus();
+    });
+
+    it('ArrowUp no primeiro item da variante text devolve o foco ao campo de busca', async () => {
+      render(<Select items={mockItems} variant="text" search data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      const [firstOption] = await screen.findAllByRole('option');
+
+      fireEvent.keyDown(firstOption, { key: 'ArrowUp' });
+
+      expect(screen.getByTestId('select-search')).toHaveFocus();
+    });
+
+    it('mantém o foco no campo de busca com ArrowDown/ArrowUp quando não há resultados', async () => {
+      await openCheckboxSelect({ search: true });
+      const searchInput = screen.getByTestId('select-search') as HTMLInputElement;
+      searchInput.focus();
+      fireEvent.change(searchInput, { target: { value: 'zzz' } });
+      expect(await screen.findByText('Nenhum resultado encontrado')).toBeInTheDocument();
+
+      fireEvent.keyDown(searchInput, { key: 'ArrowDown' });
+      expect(searchInput).toHaveFocus();
+
+      fireEvent.keyDown(searchInput, { key: 'ArrowUp' });
+      expect(searchInput).toHaveFocus();
+    });
   });
 
   describe('Itens com filhos', () => {

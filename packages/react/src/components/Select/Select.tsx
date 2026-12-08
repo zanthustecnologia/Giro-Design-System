@@ -157,6 +157,11 @@ const Select: React.FC<SelectProps> = ({
     }
     
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (filteredItems.length === 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       e.currentTarget.blur();
       return;
     }
@@ -186,13 +191,22 @@ const Select: React.FC<SelectProps> = ({
     variant === 'checkbox' || items.some((item) => item.children && item.children.length > 0);
 
   const handleContentKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!hasCustomRows || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
 
     const rows = getNavigableRows(e.currentTarget);
     if (rows.length === 0) return;
 
     const currentRow = (e.target as HTMLElement).closest<HTMLElement>(ROW_SELECTOR);
     const currentIndex = currentRow ? rows.indexOf(currentRow) : -1;
+
+    const searchInput = refs.searchInputRef.current;
+    if (search && searchInput && e.key === 'ArrowUp' && currentIndex === 0) {
+      e.preventDefault();
+      searchInput.focus();
+      return;
+    }
+
+    if (!hasCustomRows) return;
     const lastIndex = rows.length - 1;
 
     let nextIndex: number;
