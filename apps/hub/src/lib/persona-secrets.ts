@@ -65,7 +65,8 @@ export const SECRETS = {
   rodinha: { where: ['corner', 'reception'], cues: [cue('spinring')], cooldown: 0 },
   vesga: { where: ['corner', 'reception'], cues: [cue('cross')] },
   // No Hub. A cor do token copiado pinta ela inteira (Persona.tsx).
-  cor: { where: ['corner'], cues: [cue('copied')] },
+  // Cada cópia é um gesto da pessoa: ela fica da cor de cada token copiado, sem intervalo.
+  cor: { where: ['corner'], cues: [cue('copied')], cooldown: 0 },
   componentes: { where: ['corner'], cues: [cue('party')] },
   estreita: { where: ['corner'], cues: [cue('squeeze')] },
   'duas-janelas': { where: ['corner'], cues: [cue('cheer')] },
