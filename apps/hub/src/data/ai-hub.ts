@@ -42,7 +42,7 @@ export const AI_HUB_PAGES: AiHubPage[] = [
     slug: 'usar-com-ia',
     label: 'Usar com IA',
     description:
-      'O botão do canto de todas as páginas: escreva a tarefa e cole na sua IA o texto com o que se aplica do Giro.',
+      'O botão Leve o Giro para a sua IA, no canto de todas as páginas: escreva a tarefa e cole na sua IA o texto com o que se aplica do Giro.',
     group: 'levar',
     audience: 'Qualquer chat',
     ready: true,

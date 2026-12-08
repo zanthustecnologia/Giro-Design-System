@@ -84,7 +84,7 @@ export const VOICE = {
   /** Ao passar o mouse ou o foco num controle, ela diz para que ele serve. */
   explain: {
     link: 'Link: a IA recebe a tarefa e os links do Giro, e lê as páginas na web. Para ChatGPT, Claude e Gemini.',
-    text: 'Texto: levo as páginas inteiras no texto copiado. Para IAs que não abrem links, como Copilot e Adapta.',
+    text: 'Texto: levo as páginas inteiras no texto copiado, sempre com Cores, Espaçamento e Acessibilidade. Para IAs que não abrem links, como Copilot e Adapta.',
     copy: 'Copio a tarefa com o que encontrei no Giro. Depois é só colar na sua IA.',
     copyEmpty: 'Sem tarefa, copio o Giro inteiro, para a IA conhecer o sistema antes de você pedir.',
     page: (title: string) => `Copio a página ${title} para você perguntar sobre ela na sua IA.`,
