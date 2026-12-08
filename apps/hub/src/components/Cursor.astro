@@ -79,6 +79,8 @@ import '../styles/cursor.css';
       shape.style.clipPath = clipTop
         ? `polygon(-12px ${clipTop}px, calc(100% + 12px) ${clipTop}px, calc(100% + 12px) calc(100% + 12px), -12px calc(100% + 12px))`
         : '';
+      // Moldura (ou voltando a anel) fica sob o que flutua, como o console da IA; o anel, por cima.
+      cursor.classList.toggle('is-framing', card !== null || cur.r < t.r - 1);
       dot.style.transform = `translate3d(${mouse.x - 2}px, ${mouse.y - 2}px, 0)`;
       // A moldura segue o card na rolagem: enquanto houver card, o laço continua.
       running = moving || card !== null;

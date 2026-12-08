@@ -26,6 +26,14 @@ html.has-cursor select {
   transition: opacity 0.2s ease;
 }
 
+/*
+ * Como moldura de um card, ela é do conteúdo da página: passa por baixo do que flutua
+ * sobre ele (o dock e o console da IA, em 50, e o header, em 100). Como anel, fica por cima de tudo.
+ */
+.cursor.is-framing {
+  z-index: 40;
+}
+
 .cursor.is-hidden,
 .cursor.is-native {
   opacity: 0;
