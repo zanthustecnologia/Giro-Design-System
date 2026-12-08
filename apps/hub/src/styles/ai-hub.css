@@ -28,6 +28,14 @@
   color: var(--color-icon-brand);
 }
 
+/* Rascunho: na recepção, dá para mexer com ela (cutucar, segurar, puxar, dar a volta). */
+.pguide__core .persona {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 .pguide__say {
   min-height: 3lh;
   font-size: var(--font-size-body-lg);

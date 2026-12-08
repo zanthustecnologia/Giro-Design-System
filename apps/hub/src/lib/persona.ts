@@ -102,6 +102,8 @@ export interface PersonaLive {
   talkWaves: number[];
   /** Rascunho: a expressão agora (vazio = a do estado). */
   face?: PersonaFace;
+  /** Rascunho: vesga (um segredo): 0 = normal, 1 = os olhos juntos no meio. */
+  cross?: number;
   /** Rascunho: as chaves do laboratório. */
   eyes: boolean;
   /** Rascunho: pontos (pequenos e afastados) ou grandes (quadrados de cantos redondos, juntos, quase o rosto todo). */
@@ -339,7 +341,7 @@ const eyesMarkup = (face: PersonaFace, size: number, visible: number, live: Pers
       const depth = 1 + side * live.lookX * style.depth;
       const w = ew * depth;
       const h = eh * depth;
-      const x = side * gap + lx;
+      const x = side * gap * (1 - 0.5 * clamp(live.cross ?? 0)) + lx;
       const y = ly;
       switch (face) {
         case 'happy':

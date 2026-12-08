@@ -15,7 +15,7 @@ import {
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
-import { cuesFor, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
+import { claimSecret, cuesFor, secretHere, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
 import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
@@ -59,7 +59,12 @@ export type PersonaAct =
   | 'cheer'
   | 'laugh'
   | 'dance'
-  | 'stomp';
+  | 'stomp'
+  | 'faint'
+  | 'pet'
+  | 'turn'
+  | 'cross'
+  | 'sling';
 
 /** Os atos com linha do tempo (os outros são instantâneos). Bocejo e volta inteira são internos. */
 type Move =
@@ -84,7 +89,12 @@ type Move =
   | 'cheer'
   | 'laugh'
   | 'dance'
-  | 'stomp';
+  | 'stomp'
+  | 'faint'
+  | 'pet'
+  | 'turn'
+  | 'cross'
+  | 'sling';
 
 /** No canto, ela não faz os atos de brincadeira: só os discretos e os que respondem à pessoa. */
 const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinring', 'peek'];
@@ -191,6 +201,13 @@ const TALK = {
   waveMax: 2,
   waveSeconds: 0.8,
 };
+
+/**
+ * Rascunho: os gestos dos segredos. Segurar e arrastar só começam depois de um toque longo
+ * (hold, ms) ou de um arrasto maior que drag (px). Puxada, ela vai até reach (no quadro de 48)
+ * e volta pela mola; solta rápido (fling, px/ms), vira estilingue.
+ */
+const GESTURE = { hold: 350, drag: 8, reach: 7, fling: 0.6, clicks: 20, clicksMs: 10000, near: 12, nearMs: 400 };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 /** O ato passou deste instante (s) neste quadro. */
@@ -399,6 +416,23 @@ export default function Persona({
       queue = [...cues];
     };
     fire.current = (id, detail) => play(cuesFor(id, detail));
+    // Rascunho: um segredo dos gestos sobre ela: só nela, não nas outras da página.
+    const place = secrets;
+    const here = (id: SecretId) => !!place && secretHere(id, place);
+    const local = (id: SecretId, detail?: SecretDetail) => {
+      if (here(id) && claimSecret(id)) play(cuesFor(id, detail));
+    };
+    // No canto, quem recebe o clique é o botão; em destaque, é ela.
+    const hitArea: Element = (place === 'corner' && element.closest('button')) || element;
+    const hold = { down: false, pointer: -1, x: 0, y: 0, held: false, drag: false, timer: 0, vx: 0, vy: 0, lx: 0, ly: 0, lt: 0 };
+    const pull = { x: 0, y: 0, vx: 0, vy: 0, gx: 0, gy: 0, slow: false };
+    const clicks: number[] = [];
+    const strokes = { pet: [] as number[], tickle: [] as number[], dir: 0, lx: 0, lt: 0 };
+    const circle = { sum: 0, angle: 0, at: 0 };
+    // Perto do rosto: desde quando e onde o ponteiro parou.
+    const near = { since: undefined as number | undefined, x: 0, y: 0 };
+    let ringOpenUntil = 0;
+    let crossing = 0;
 
     // Cutucadas seguidas: pula; na 3ª, se afasta de olhos apertados; na 5ª, dá uma volta inteira.
     const poke = () => {
@@ -440,6 +474,72 @@ export default function Persona({
       else if (hoverSince === undefined) hoverSince = live.time;
       // Cochilando, só acorda se o ponteiro chegar perto.
       if (dozing && live.time > dozeLock && distance < 260) wake();
+      if (place) secretPointer(event, rect, dx, dy, distance, over);
+    };
+    // Rascunho: os segredos do ponteiro: puxar, carinho, cócegas, dar a volta e chegar perto do rosto.
+    const secretPointer = (event: PointerEvent, rect: DOMRect, dx: number, dy: number, distance: number, over: boolean) => {
+      const now = performance.now();
+      const unit = 48 / (rect.width || 48);
+      if (hold.down && event.pointerId === hold.pointer) {
+        const elapsed = Math.max(1, now - hold.lt);
+        hold.vx = (event.clientX - hold.lx) / elapsed;
+        hold.vy = (event.clientY - hold.ly) / elapsed;
+        Object.assign(hold, { lx: event.clientX, ly: event.clientY, lt: now });
+        const px = event.clientX - hold.x;
+        const py = event.clientY - hold.y;
+        if (!hold.drag && Math.hypot(px, py) > GESTURE.drag && here('puxar') && claimSecret('puxar')) {
+          hold.drag = true;
+          window.clearTimeout(hold.timer);
+          wake();
+        }
+        if (hold.drag) {
+          // Elástico: quanto mais longe, menos ela cede.
+          const length = Math.hypot(px, py) * unit || 1;
+          const reach = GESTURE.reach * Math.tanh(length / GESTURE.reach);
+          pull.gx = (px * unit * reach) / length;
+          pull.gy = (py * unit * reach) / length;
+        }
+        return;
+      }
+      const vx = (event.clientX - strokes.lx) / Math.max(1, now - strokes.lt);
+      const dir = Math.abs(vx) > 0.02 ? Math.sign(vx) : strokes.dir;
+      const turned = over && strokes.dir !== 0 && dir !== strokes.dir;
+      strokes.dir = dir;
+      strokes.lx = event.clientX;
+      strokes.lt = now;
+      if (turned) {
+        // Devagar, de um lado para o outro, três vezes: carinho. Rápido e curto: cócegas.
+        const list = Math.abs(vx) < 0.25 ? strokes.pet : strokes.tickle;
+        list.push(now);
+        while (strokes.pet.length && now - strokes.pet[0] > 4000) strokes.pet.shift();
+        while (strokes.tickle.length && now - strokes.tickle[0] > 700) strokes.tickle.shift();
+        if (strokes.pet.length >= 3) {
+          strokes.pet.length = 0;
+          local('carinho', { side: pointerSide });
+        }
+        if (strokes.tickle.length >= 5 && now - strokes.tickle[0] > 500) {
+          strokes.tickle.length = 0;
+          local('cocegas');
+        }
+      }
+      // Duas voltas inteiras do ponteiro em volta dela: fica tonta.
+      const angle = Math.atan2(dy, dx);
+      if (distance > rect.width * 0.3 && distance < rect.width * 2.2 && now - circle.at < 1500) {
+        let delta = angle - circle.angle;
+        if (delta > Math.PI) delta -= 2 * Math.PI;
+        if (delta < -Math.PI) delta += 2 * Math.PI;
+        circle.sum += delta;
+        if (Math.abs(circle.sum) >= 4 * Math.PI) {
+          circle.sum = 0;
+          local('volta');
+        }
+      } else circle.sum = 0;
+      circle.angle = angle;
+      circle.at = now;
+      // Bem perto do rosto, parado: vesga (o quadro confere o tempo). Mexeu, conta de novo.
+      if (distance > GESTURE.near) near.since = undefined;
+      else if (near.since === undefined || Math.hypot(event.clientX - near.x, event.clientY - near.y) > 2)
+        Object.assign(near, { since: now, x: event.clientX, y: event.clientY });
     };
     const onScroll = () => {
       activeAt = live.time;
@@ -454,6 +554,66 @@ export default function Persona({
     let lastScroll = window.scrollY;
     // Um clique nela: as cutucadas.
     const onPress = () => start('poke');
+    // Rascunho: depois de segurar ou puxar, o clique de soltar não abre o console.
+    const swallow = (event: Event) => event.stopPropagation();
+    const onDown = (event: Event) => {
+      const down = event as PointerEvent;
+      if (down.button !== 0 || !place) return;
+      // Vinte cliques em dez segundos: ela finge que desmaia.
+      const now = performance.now();
+      clicks.push(now);
+      while (clicks.length && now - clicks[0] > GESTURE.clicksMs) clicks.shift();
+      if (clicks.length >= GESTURE.clicks) {
+        clicks.length = 0;
+        local('cliques');
+      }
+      if (!here('segurar') && !here('puxar')) return;
+      Object.assign(hold, { down: true, pointer: down.pointerId, x: down.clientX, y: down.clientY, held: false, drag: false, lx: down.clientX, ly: down.clientY, lt: now, vx: 0, vy: 0 });
+      window.clearTimeout(hold.timer);
+      hold.timer = window.setTimeout(() => {
+        if (hold.down && !hold.drag && here('segurar') && claimSecret('segurar')) {
+          hold.held = true;
+          wake();
+          jelly += 0.4;
+        }
+      }, GESTURE.hold);
+    };
+    const onUp = (event: PointerEvent) => {
+      if (!hold.down || event.pointerId !== hold.pointer) return;
+      window.clearTimeout(hold.timer);
+      const t = live.time;
+      if (hold.drag) {
+        pull.gx = 0;
+        pull.gy = 0;
+        // Solta rápido: estilingue, pula feliz. Devagar: volta macia.
+        if (Math.hypot(hold.vx, hold.vy) > GESTURE.fling) {
+          pull.slow = false;
+          lift.v = -30;
+          jelly += 0.8;
+          face = { face: 'happy', until: t + 1 };
+        } else pull.slow = true;
+      } else if (hold.held) {
+        stretch.speed += 6;
+        jelly += 0.7;
+      }
+      if (hold.drag || hold.held) {
+        hitArea.addEventListener('click', swallow, { capture: true, once: true });
+        window.setTimeout(() => hitArea.removeEventListener('click', swallow, { capture: true }), 500);
+      }
+      Object.assign(hold, { down: false, held: false, drag: false });
+    };
+    // Botão direito nela: vira de costas. O menu do navegador abre normalmente.
+    const onMenu = () => {
+      if (!hold.down) local('costas');
+    };
+    // A rodinha em cima dela gira o anel, no sentido e na velocidade dela. A página rola.
+    const onWheel = (event: Event) => {
+      if (!here('rodinha') || !claimSecret('rodinha')) return;
+      const delta = (event as WheelEvent).deltaY;
+      ringVel = Math.max(-1500, Math.min(1500, ringVel - delta * 4));
+      ringOpen = true;
+      ringOpenUntil = live.time + 1.2;
+    };
     // Copiou algo na página: aceno feliz.
     const onCopy = () => start('copied');
     // Voltou à aba depois de um tempo: boas-vindas.
@@ -482,6 +642,11 @@ export default function Persona({
     window.addEventListener('pointermove', onPointer, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     element.addEventListener('pointerdown', onPress);
+    hitArea.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    hitArea.addEventListener('contextmenu', onMenu);
+    hitArea.addEventListener('wheel', onWheel, { passive: true });
     document.addEventListener('copy', onCopy);
     window.addEventListener(PERSONA_COPIED_EVENT, onCopy);
     document.addEventListener('visibilitychange', onVisible);
@@ -685,6 +850,8 @@ export default function Persona({
       let wobble = 0;
       // Olhos meio fechados por um ato ou humor (bocejo, timidez, cautela).
       let squeeze = isShy ? 0.3 : wary && calm ? 0.15 : 0;
+      let hideEyes = false;
+      crossing = 0;
       if (act) {
         act.t += dt;
         const p = act.t;
@@ -979,12 +1146,83 @@ export default function Persona({
             }
             if (p > 1.5) act = undefined;
             break;
+          case 'faint':
+            // Finge que desmaia: amolece, achata de olhos fechados e fica assim 1,5 s.
+            face = { face: 'closed', until: t + 0.1 };
+            [wantX, wantY] = [0, 0.6];
+            stretchGoal = p < 0.25 ? 0.9 : 0.64;
+            if (crossed(p, dt, 0.25)) jelly += 0.6;
+            if (p > 1.75) act = undefined;
+            break;
+          case 'pet': {
+            // Carinho: fecha os olhos, feliz, e inclina na direção do ponteiro.
+            const k = Math.min(1, p / 0.3) * Math.min(1, Math.max(0, (1.6 - p) / 0.3));
+            face = { face: 'happy', until: t + 0.2 };
+            wobble = side(act) * 11 * k;
+            [wantX, wantY] = [side(act) * 0.4 * k, 0.1];
+            stretchGoal = 1 - 0.05 * k;
+            if (p > 1.6) act = undefined;
+            break;
+          }
+          case 'turn':
+            // De costas: afina ao virar, fica só o corpo (sem olhos) e vira de volta.
+            if (p < 0.15 || (p > 1.65 && p < 1.8)) stretchGoal = 1.35;
+            if (p > 0.1 && p < 1.7) hideEyes = true;
+            if (crossed(p, dt, 1.7)) jelly += 0.4;
+            if (p > 1.9) act = undefined;
+            break;
+          case 'cross': {
+            // Vesga: os olhos se juntam no meio, e ela pisca para desvesgar.
+            crossing = Math.min(1, p / 0.25) * Math.min(1, Math.max(0, (1.4 - p) / 0.25));
+            [wantX, wantY] = [0, 0];
+            if (crossed(p, dt, 1.4)) blinkT = 0;
+            if (p > 1.4) act = undefined;
+            break;
+          }
+          case 'sling':
+            // O estilingue, sem o gesto (o estúdio): é puxada de lado e solta.
+            if (p < 0.6) {
+              pull.gx = -GESTURE.reach * 0.85 * side(act) * Math.min(1, p / 0.4);
+              pull.gy = GESTURE.reach * 0.35 * Math.min(1, p / 0.4);
+            } else if (!act.pushed) {
+              act.pushed = true;
+              pull.gx = 0;
+              pull.gy = 0;
+              pull.slow = false;
+              lift.v = -30;
+              jelly += 0.8;
+              face = { face: 'happy', until: t + 1 };
+            } else if (p > 1.6) act = undefined;
+            break;
           default:
             act = undefined;
         }
       }
       if (dozing) stretchGoal = 0.94 + 0.05 * Math.sin(t * 1.3);
-      if (ringOpen && act?.name !== 'spinring') ringOpen = false;
+      if (ringOpen && act?.name !== 'spinring' && t > ringOpenUntil) ringOpen = false;
+      // Rascunho: segurada, vira massinha e achata enquanto o botão estiver pressionado.
+      if (hold.held && !hold.drag) {
+        stretchGoal = 0.72;
+        squeeze = Math.max(squeeze, 0.5);
+        jelly = Math.max(jelly, 0.3);
+      }
+      // Puxada: estica na direção do ponteiro e olha para lá; solta, volta pela mola.
+      const pullSpring = pull.slow ? 20 : 7;
+      pull.vx += (170 * (pull.gx - pull.x) - pullSpring * pull.vx) * dt;
+      pull.vy += (170 * (pull.gy - pull.y) - pullSpring * pull.vy) * dt;
+      pull.x += pull.vx * dt;
+      pull.y += pull.vy * dt;
+      const pulled = Math.hypot(pull.x, pull.y);
+      if (pulled > 0.3) {
+        stretchGoal += ((Math.abs(pull.y) - Math.abs(pull.x)) / GESTURE.reach) * 0.25;
+        wobble += pull.x * 2;
+        if (hold.drag) [wantX, wantY] = [pull.x / pulled, pull.y / pulled];
+      }
+      // Bem perto do rosto e parado: vesga.
+      if (near.since !== undefined && performance.now() - near.since > GESTURE.nearMs) {
+        near.since = Infinity;
+        local('vesga');
+      }
 
       // Olhos rápidos; o corpo vai depois, mais devagar e menos longe.
       // Rolando rápido, os olhos atrasam (começa a tontura).
@@ -1061,6 +1299,8 @@ export default function Persona({
       live.ringY = ring.y;
       live.ringStretch = ring.stretch;
       live.face = face && t < face.until ? face.face : dozing ? 'closed' : undefined;
+      live.cross = crossing;
+      if (hideEyes) live.eyes = false;
 
       live.echoes = live.echoes.map((progress) => progress + dt / PERSONA_MOTION.echoSeconds).filter((progress) => progress < 1);
 
@@ -1121,7 +1361,7 @@ export default function Persona({
       const shift = Math.sin(t * 50) * shake * SHAKE.amplitude + dodge.x + (isShy ? -shy.side * 1.2 : 0);
       g.setAttribute(
         'transform',
-        `translate(${shift.toFixed(2)} ${live.soft ? lift.y.toFixed(2) : 0}) rotate(${twirl.toFixed(1)}) scale(${scale.value.toFixed(3)})`,
+        `translate(${(shift + pull.x).toFixed(2)} ${((live.soft ? lift.y : 0) + pull.y).toFixed(2)}) rotate(${twirl.toFixed(1)}) scale(${scale.value.toFixed(3)})`,
       );
       g.innerHTML = personaMarkup(pose, live, uid, current);
       frame = requestAnimationFrame(tick);
@@ -1134,13 +1374,20 @@ export default function Persona({
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('scroll', onScroll);
       element.removeEventListener('pointerdown', onPress);
+      hitArea.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      hitArea.removeEventListener('contextmenu', onMenu);
+      hitArea.removeEventListener('wheel', onWheel);
+      hitArea.removeEventListener('click', swallow, { capture: true });
+      window.clearTimeout(hold.timer);
       document.removeEventListener('copy', onCopy);
       window.removeEventListener(PERSONA_COPIED_EVENT, onCopy);
       document.removeEventListener('visibilitychange', onVisible);
       document.removeEventListener('selectionchange', onSelect);
       fire.current = undefined;
     };
-  }, [signal, uid, behavior]);
+  }, [signal, uid, behavior, secrets]);
 
   return (
     <svg

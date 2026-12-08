@@ -66,7 +66,7 @@ export default function PersonaGuide({ lines, size = 88 }: Props) {
   return (
     <div className="pguide">
       <div className="pguide__core">
-        <Persona state={state} size={size} signal={signal} />
+        <Persona state={state} size={size} signal={signal} secrets="reception" />
       </div>
       <p className="pguide__say" aria-live="polite">
         <Typed

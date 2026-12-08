@@ -54,6 +54,16 @@ export const SECRETS = {
   saudacao: { where: ['console'], cues: [cue('glad'), cue('cheer')] },
   atchim: { where: ['console'], cues: [cue('sneeze')] },
   enter3: { where: ['console'], cues: [cue('stomp')] },
+  // Gestos com ela. Segurar, puxar e a rodinha são manipulação direta: sem intervalo.
+  cliques: { where: ['reception'], cues: [cue('faint'), cue('sneeze')] },
+  segurar: { where: ['corner', 'reception'], cues: [cue('squish')], cooldown: 0 },
+  puxar: { where: ['corner', 'reception'], cues: [cue('sling')], cooldown: 0 },
+  carinho: { where: ['corner', 'reception'], cues: [cue('pet')] },
+  cocegas: { where: ['corner', 'reception'], cues: [cue('laugh')] },
+  volta: { where: ['reception'], cues: [cue('dizzy')] },
+  costas: { where: ['corner', 'reception'], cues: [cue('turn')] },
+  rodinha: { where: ['corner', 'reception'], cues: [cue('spinring')], cooldown: 0 },
+  vesga: { where: ['corner', 'reception'], cues: [cue('cross')] },
 } satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
@@ -101,6 +111,8 @@ export function emitSecret(id: SecretId, detail: SecretDetail = {}, free = false
 /** O que ela faz para um segredo. Alguns dependem do momento. */
 export function cuesFor(id: SecretId, detail: SecretDetail = {}): PersonaCue[] {
   // Bom dia de manhã: feliz. Boa noite à noite: boceja e cochila. Fora da hora: confusa.
+  // O carinho: ela inclina para o lado do ponteiro.
+  if (id === 'carinho' && detail.side) return [cue('pet', { side: detail.side })];
   if (id === 'saudacao') return !detail.fits ? [cue('look')] : detail.night ? [cue('doze')] : SECRETS.saudacao.cues;
   const secret: Secret = SECRETS[id];
   return secret.cues;
