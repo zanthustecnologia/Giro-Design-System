@@ -17,6 +17,7 @@ import {
 import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '../../lib/ai-pin';
 import { AI_FILES, SITE, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
 import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
+import { claimSecret, cuesFor, secretWord, type SecretId, type SecretDetail } from '../../lib/persona-secrets';
 import { typedAct } from '../../lib/persona-sketch';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
@@ -292,6 +293,13 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   const found = useRef(new Set<string>());
   const titleId = useId();
   const open = phase === 'open';
+
+  // Rascunho: um segredo do console (lib/persona-secrets.ts): ela faz, se não disparou há pouco.
+  const secret = (id: SecretId, detail?: SecretDetail) => {
+    if (claimSecret(id)) signal.current.cues = cuesFor(id, detail);
+  };
+  // Rascunho: Enter seguidos com o campo vazio.
+  const enters = useRef({ count: 0, at: 0 });
 
   const stir = (amount: number) => {
     signal.current.impulse = Math.min(1, signal.current.impulse + amount);
@@ -741,7 +749,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
         onBlur={() => setHover(false)}
       >
         {/* Rascunho: ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
-        <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} />
+        <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} secrets="corner" />
         <span className="aifab__label">Usar com IA</span>
         <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
           {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
@@ -766,7 +774,7 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
           <div className="aiconsole__scroll">
             <header className="aiconsole__head">
               <div className="aiconsole__core" ref={core}>
-                <Persona state={persona} size={56} signal={signal} />
+                <Persona state={persona} size={56} signal={signal} secrets="console" />
               </div>
               <div className="aiconsole__speech">
                 {/* O nome é o título do console para o leitor de tela; na vista, quem fala é ela. */}
@@ -853,8 +861,12 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                       value={draft}
                       onChange={(event) => {
                         // Rascunho: ela nota a pergunta, o apagar e o colar.
-                        const noticed = typedAct(task, event.target.value);
+                        const value = event.target.value;
+                        const noticed = typedAct(task, value);
                         if (noticed) signal.current.act = noticed;
+                        // Rascunho: uma palavra secreta que acabou de ser digitada.
+                        const word = secretWord(task, value);
+                        if (word) secret(word.id, word.detail);
                         setDraft(event.target.value);
                         setTyping(true);
                         setPondering(false);
@@ -863,6 +875,9 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                         // Parou de digitar: pensa um instante; depois encontra (se achou algo
                         // novo) e responde.
                         typingTimer.current = window.setTimeout(() => {
+                          // A última palavra também conta quando a pessoa para de digitar.
+                          const last = secretWord(value, `${value} `);
+                          if (last) secret(last.id, last.detail);
                           setTyping(false);
                           setPondering(true);
                           ponderTimer.current = window.setTimeout(() => {
@@ -882,6 +897,15 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
                         if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
                           event.preventDefault();
                           copyPrompt();
+                          return;
+                        }
+                        // Rascunho: três Enter seguidos com o campo vazio: ela fica impaciente.
+                        if (event.key !== 'Enter' || event.shiftKey || draft.trim()) return;
+                        const now = Date.now();
+                        enters.current = { count: now - enters.current.at < 2000 ? enters.current.count + 1 : 1, at: now };
+                        if (enters.current.count >= 3) {
+                          enters.current.count = 0;
+                          secret('enter3');
                         }
                       }}
                     />

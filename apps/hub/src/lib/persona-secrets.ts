@@ -36,8 +36,25 @@ export interface Secret {
 /** Cada segredo dispara no máximo uma vez neste intervalo (ms). */
 export const SECRET_COOLDOWN = 30_000;
 
+const cue = (act: PersonaAct, extra: Omit<PersonaCue, 'act'> = {}): PersonaCue => ({ act, ...extra });
+
+/** O nome dela. Vazio enquanto não for decidido: o segredo do nome fica desligado. */
+export const PERSONA_NAME = '';
+
 /** A lista. A ordem é a do estúdio. */
-export const SECRETS = {} satisfies Record<string, Secret>;
+export const SECRETS = {
+  // Palavras no campo da tarefa, no console.
+  alo: { where: ['console'], cues: [cue('phone')] },
+  nome: { where: ['console'], cues: [cue('shy')] },
+  obrigado: { where: ['console'], cues: [cue('cheer')] },
+  tchau: { where: ['console'], cues: [cue('copied'), cue('doze')] },
+  giro: { where: ['console'], cues: [cue('spinring')] },
+  risada: { where: ['console'], cues: [cue('laugh')] },
+  danca: { where: ['console'], cues: [cue('dance')] },
+  saudacao: { where: ['console'], cues: [cue('glad'), cue('cheer')] },
+  atchim: { where: ['console'], cues: [cue('sneeze')] },
+  enter3: { where: ['console'], cues: [cue('stomp')] },
+} satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
 
@@ -47,8 +64,9 @@ export interface SecretDetail {
   y?: number;
   side?: number;
   target?: Element;
-  /** Bom dia ou boa noite que combina com a hora. */
+  /** Bom dia ou boa noite que combina com a hora; `night` é o boa noite. */
   fits?: boolean;
+  night?: boolean;
   /** A segunda parte de um segredo (o ponteiro voltou, a janela alargou). */
   after?: boolean;
 }
@@ -82,9 +100,46 @@ export function emitSecret(id: SecretId, detail: SecretDetail = {}, free = false
 
 /** O que ela faz para um segredo. Alguns dependem do momento. */
 export function cuesFor(id: SecretId, detail: SecretDetail = {}): PersonaCue[] {
-  void detail;
+  // Bom dia de manhã: feliz. Boa noite à noite: boceja e cochila. Fora da hora: confusa.
+  if (id === 'saudacao') return !detail.fits ? [cue('look')] : detail.night ? [cue('doze')] : SECRETS.saudacao.cues;
   const secret: Secret = SECRETS[id];
   return secret.cues;
+}
+
+/** Sem maiúsculas nem acentos: "Alô" e "alo" são a mesma palavra. */
+const fold = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+/** As palavras do console. Inteiras: "giroscópio" não é "giro"; "alôô" ainda é "alô". */
+const WORDS: [SecretId, RegExp][] = [
+  ['alo', /^alo+$/],
+  ['obrigado', /^obrigad[oa]+$/],
+  ['tchau', /^tchau+$/],
+  ['risada', /^(k{3,}|(ha){2,}h?)$/],
+  ['danca', /^danca+$/],
+  ['atchim', /^atchi+m+$/],
+];
+
+/**
+ * A palavra que a pessoa acabou de digitar no campo da tarefa, se for um segredo. Uma palavra
+ * acaba no espaço, na pontuação ou na quebra de linha. "Giro" só vale sozinho no campo, porque
+ * aparece nas tarefas de verdade.
+ */
+export function secretWord(before: string, after: string, hour = new Date().getHours()): { id: SecretId; detail?: SecretDetail } | undefined {
+  if (after.length <= before.length) return undefined;
+  const text = fold(after);
+  if (!/[^a-z0-9]$/.test(text)) return undefined;
+  const words = text.split(/[^a-z0-9]+/).filter(Boolean);
+  const last = words.at(-1);
+  if (!last) return undefined;
+  const pair = words.slice(-2).join(' ');
+  if (pair === 'bom dia' || pair === 'boa noite') {
+    const night = pair === 'boa noite';
+    return { id: 'saudacao', detail: { night, fits: night ? hour >= 18 || hour < 5 : hour >= 5 && hour < 12 } };
+  }
+  if (words.length === 1 && last === 'giro') return { id: 'giro' };
+  if (PERSONA_NAME && last === fold(PERSONA_NAME)) return { id: 'nome' };
+  const found = WORDS.find(([, pattern]) => pattern.test(last));
+  return found && { id: found[0] };
 }
 
 /**

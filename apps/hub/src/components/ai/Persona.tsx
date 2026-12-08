@@ -53,7 +53,13 @@ export type PersonaAct =
   | 'sneeze'
   | 'nodoff'
   | 'idea'
-  | 'squish';
+  | 'squish'
+  // Rascunho: os atos dos segredos (lib/persona-secrets.ts).
+  | 'phone'
+  | 'cheer'
+  | 'laugh'
+  | 'dance'
+  | 'stomp';
 
 /** Os atos com linha do tempo (os outros são instantâneos). Bocejo e volta inteira são internos. */
 type Move =
@@ -73,7 +79,12 @@ type Move =
   | 'sneeze'
   | 'nodoff'
   | 'idea'
-  | 'squish';
+  | 'squish'
+  | 'phone'
+  | 'cheer'
+  | 'laugh'
+  | 'dance'
+  | 'stomp';
 
 /** No canto, ela não faz os atos de brincadeira: só os discretos e os que respondem à pessoa. */
 const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinring', 'peek'];
@@ -244,7 +255,7 @@ export default function Persona({
     let saccadeAt = 0;
     let curious = { y: 0, until: 0 };
     let face: { face: PersonaFace; until: number } | undefined;
-    let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean; cue?: PersonaCue } | undefined;
+    let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean; cue?: PersonaCue; n?: number } | undefined;
     // Rascunho: os passos de um segredo, um depois do outro.
     let queue: PersonaCue[] = [];
     // O último ato que ela escolheu sozinha: o próximo é outro.
@@ -360,6 +371,23 @@ export default function Persona({
       }
       if (name === 'wiggle') jelly = Math.max(jelly, 1);
       if (name === 'spinring') ringOpen = true;
+    };
+    // Rascunho: um pulo dentro de um ato, a partir do instante `at`. Diz quando ela aterrissa.
+    const jump = (a: NonNullable<typeof act>, at: number, power: number) => {
+      if (!a.airborne) {
+        if (a.t >= at) {
+          a.airborne = true;
+          lift.v = -power;
+          stretch.speed += power / 5.5;
+        }
+        return false;
+      }
+      if (lift.y < 0 || lift.v < 0) return false;
+      lift.y = 0;
+      lift.v = 0;
+      stretch.speed -= 6;
+      jelly += 0.45;
+      return true;
     };
     // Rascunho: um segredo começa agora; o que ela fazia para.
     const play = (cues: PersonaCue[]) => {
@@ -892,6 +920,65 @@ export default function Persona({
               act = undefined;
             }
             break;
+          case 'phone':
+            // Alô: trim-trim, dois tremores curtos do corpo e do anel; depois atende com um
+            // pulinho, de olhos atentos.
+            if (p < 0.32 || (p > 0.55 && p < 0.87)) {
+              shake = Math.max(shake, 0.55);
+              wobble = Math.sin(p * 80) * 5;
+              jelly = Math.max(jelly, 0.5);
+            } else if (p > 1.1) {
+              face = { face: 'wide', until: t + 0.9 };
+              [wantX, wantY] = [0, -0.2];
+              if (p < 1.22) stretchGoal = 0.84;
+              else if (jump(act, 1.22, 30)) act = undefined;
+            }
+            break;
+          case 'cheer': {
+            // Pulinho feliz. Com um lado (a outra janela, o ponteiro que voltou), olha antes.
+            const lead = act.cue?.side ? 0.45 : 0;
+            if (act.cue?.side) [wantX, wantY] = [act.cue.side * 0.9, -0.1];
+            if (p < lead) break;
+            if (p < lead + 0.12) stretchGoal = 0.82;
+            else {
+              face = { face: 'happy', until: t + 0.7 };
+              if (jump(act, lead + 0.12, 34)) act = undefined;
+            }
+            break;
+          }
+          case 'laugh':
+            // Ri: olhos felizes, balança rápido e sacode em pulinhos curtos.
+            face = { face: 'happy', until: t + 0.3 };
+            wobble = Math.sin(p * 24) * 6 * Math.max(0, 1 - p / 1.5);
+            jelly = Math.max(jelly, 0.55);
+            if (Math.floor(p / 0.17) !== Math.floor((p - dt) / 0.17)) bob.v += LISTEN.nod * 0.55;
+            if (p > 1.5) act = undefined;
+            break;
+          case 'dance': {
+            // Dança: balança de um lado para o outro no ritmo e dá um pulinho a cada batida.
+            const beat = 0.6;
+            face = { face: 'happy', until: t + 0.3 };
+            wobble = Math.sin((p / beat) * Math.PI) * 11;
+            [wantX, wantY] = [Math.sin((p / beat) * Math.PI) * 0.6, -0.1];
+            if (Math.floor(p / beat) !== Math.floor((p - dt) / beat)) {
+              lift.v = -18;
+              stretch.speed += 3;
+              jelly += 0.2;
+            }
+            if (p > 3) act = undefined;
+            break;
+          }
+          case 'stomp':
+            // Impaciente: olhos apertados e batidas curtas, como quem bate o pé.
+            face = { face: 'squint', until: t + 0.3 };
+            wantY = 0.3;
+            wobble = Math.sin(p * 14) * 3;
+            if (Math.floor(p / 0.24) !== Math.floor((p - dt) / 0.24)) {
+              lift.v = -11;
+              stretch.speed -= 3;
+            }
+            if (p > 1.5) act = undefined;
+            break;
           default:
             act = undefined;
         }
@@ -985,6 +1072,8 @@ export default function Persona({
         listen.lastRaw = signal.current.impulse;
         if (current === 'listening') {
           if (keyed) {
+            // Rascunho: cochilou (tchau, boa noite) e a pessoa voltou a digitar: acorda.
+            if (dozing) dozing = false;
             if (t - listen.lastWave > LISTEN.waveGap && live.waves.length < LISTEN.waveMax) {
               live.waves.push(0);
               listen.lastWave = t;
