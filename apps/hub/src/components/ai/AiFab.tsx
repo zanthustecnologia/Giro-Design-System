@@ -664,7 +664,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const promptTask = isCode ? reviewTask(task, review?.lines ?? []) : task;
   // O que vai em todo texto copiado, além da tarefa: a plataforma e o trecho selecionado.
   const extra = {
-    platform,
+    // No código colado, a plataforma é a do código (Dart é Flutter), não a lembrada.
+    platform: isCode ? (review?.platform ?? platform) : platform,
     excerpt: excerpt ? { text: excerpt, page: page?.title } : undefined,
   };
   const buildPrompt = async () => {

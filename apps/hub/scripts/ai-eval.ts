@@ -22,7 +22,11 @@ if (!existsSync(indexFile)) {
   process.exit(1);
 }
 const entries = intentEntries(JSON.parse(readFileSync(indexFile, 'utf8')));
-const kindOf = new Map(entries.map((entry) => [entry.markdown, entry.kind]));
+// No Flutter, o foco leva a página do widget (/ai/flutter/…): ela também é do componente.
+const kindOf = new Map([
+  ...entries.map((entry) => [entry.markdown, entry.kind] as const),
+  ...entries.flatMap((entry) => (entry.flutter?.markdown ? [[entry.flutter.markdown, entry.kind] as const] : [])),
+]);
 
 /** Uma resposta ou uma expectativa, como um conjunto de itens com o tipo na frente. */
 const asSet = (expectation: Expectation = {}) =>

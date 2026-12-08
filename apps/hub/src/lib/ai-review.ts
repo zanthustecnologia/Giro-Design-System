@@ -20,7 +20,9 @@ import { auditUsage, type UsageFinding } from '../../../../packages/mcp/src/lib/
 export type { ReviewCounts };
 
 export interface CodeReview {
-  /** Componentes do Giro usados no código. */
+  /** A plataforma do código: Dart é Flutter; o resto, React. */
+  platform: 'react' | 'flutter';
+  /** Componentes do Giro usados no código (no Flutter, o nome do widget). */
   components: string[];
   /** Cada ponto a corrigir, numa linha, para o texto copiado. */
   lines: string[];
@@ -55,6 +57,7 @@ function reviewDart(code: string): CodeReview {
   const tokens = findings.filter(isToken);
   const giro = Object.values(FLUTTER_COMPONENTS).flatMap((entry) => (entry.status === 'giro' && entry.widget ? [entry.widget] : []));
   return {
+    platform: 'flutter',
     components: giro.filter((widget) => new RegExp(`\\b${widget}\\b`).test(code)),
     // Sem o ícone na frente; nas diretrizes, a regra junto, como nas do React.
     lines: findings.map((finding) => {
@@ -74,6 +77,7 @@ export function reviewCode(code: string): CodeReview {
   const css = auditCssFindings(code);
   const guidelines = auditGuidelines(code);
   return {
+    platform: 'react',
     components: usage.components,
     // As linhas de CSS vêm do MCP com um ícone na frente; no texto copiado, sem ele.
     lines: [...usage.findings.map(line), ...guidelines.map(guidelineLine), ...css.map((issue) => issue.text.replace(/^\S+\s+/, ''))],

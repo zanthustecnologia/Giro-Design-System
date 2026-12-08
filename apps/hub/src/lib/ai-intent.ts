@@ -35,6 +35,8 @@ export interface AiIndexEntry {
   props?: AiProp[];
   /** Componentes: a situação no Flutter (data/components.ts). */
   flutter?: { status: 'giro' | 'theme' | 'material' | 'missing'; widget?: string; markdown?: string };
+  /** Componente que só existe no Flutter: só vale numa tarefa em Flutter. */
+  flutterOnly?: boolean;
 }
 
 /** Palavras que não dizem nada sobre a tarefa. */
@@ -80,6 +82,18 @@ const ALSO_KNOWN_AS: Record<string, string> = {
   ToggleButton: 'alternar alternância segmentado',
   Tooltip: 'dica',
   VerificationCode: 'código',
+  // Só no Flutter.
+  AppBar: 'barra superior topo cabeçalho',
+  Autocomplete: 'autocompletar sugestões busca',
+  BottomSheet: 'folha inferior painel',
+  Divider: 'divisor separador',
+  NavigationBar: 'barra navegação inferior',
+  NavigationDrawer: 'menu lateral gaveta navegação',
+  NavigationRail: 'trilho navegação lateral',
+  ProgressIndicator: 'progresso spinner',
+  Slider: 'deslizante range',
+  TabBar: 'aba abas tab tabs',
+  TimePicker: 'hora horário',
   'Ações destrutivas': 'excluir exclusão apagar remover descartar',
   Formulários: 'cadastro cadastrar login entrar',
   'Tabelas e filtros': 'listagem',
@@ -125,10 +139,24 @@ const stems = (text: string) => wordsOf(text).filter((word) => word.length >= 3 
 export function intentEntries(index: {
   pages: { title: string; description: string; group: string; markdown: string; components?: string[] }[];
   components: { name: string; summary: string; markdown: string; props?: AiProp[]; flutter?: AiIndexEntry['flutter'] }[];
+  flutter?: { name: string; widget: string; status: string; flutterOnly?: boolean; summary?: string; markdown: string }[];
   tokens?: { name: string; description?: string }[];
   files?: { tokens: string };
 }): AiIndexEntry[] {
   return [
+    // Os que só existem no Flutter: entram com a página do Flutter e só valem lá (readTask).
+    ...(index.flutter ?? [])
+      .filter((component) => component.flutterOnly)
+      .map((component) => ({
+        title: component.name,
+        names: `${splitName(component.name)} ${splitName(component.widget)} ${ALSO_KNOWN_AS[component.name] ?? ''}`,
+        text: component.summary ?? '',
+        markdown: component.markdown,
+        kind: 'component' as const,
+        props: [],
+        flutter: { status: component.status as NonNullable<AiIndexEntry['flutter']>['status'], widget: component.widget, markdown: component.markdown },
+        flutterOnly: true,
+      })),
     ...index.components.map((component) => ({
       title: component.name,
       names: `${splitName(component.name)} ${ALSO_KNOWN_AS[component.name] ?? ''}`,
@@ -272,12 +300,12 @@ const mainComponent = (task: string, entries: AiIndexEntry[]) => {
  * que cobre o assunto, quando há uma (abas → Navegação, gráfico → Visualização de dados).
  */
 export const GAPS: { label: string; words: string[]; names: string[]; page?: string }[] = [
-  { label: 'abas', words: ['aba', 'abas', 'tab', 'tabs'], names: ['Tabs', 'Tab'], page: 'Navegação' },
+  { label: 'abas', words: ['aba', 'abas', 'tab', 'tabs'], names: ['Tabs', 'Tab', 'TabBar'], page: 'Navegação' },
   { label: 'acordeão', words: ['acordeao', 'accordion', 'sanfona'], names: ['Accordion'] },
   { label: 'carrossel', words: ['carrossel', 'carousel'], names: ['Carousel'] },
   { label: 'etapas', words: ['stepper', 'etapa', 'etapas', 'wizard'], names: ['Stepper', 'Steps'], page: 'Navegação' },
   { label: 'controle deslizante', words: ['slider', 'deslizante', 'range'], names: ['Slider'] },
-  { label: 'barra de progresso', words: ['progresso', 'progress'], names: ['Progress', 'ProgressBar'] },
+  { label: 'barra de progresso', words: ['progresso', 'progress'], names: ['Progress', 'ProgressBar', 'ProgressIndicator'] },
   { label: 'trilha de navegação', words: ['breadcrumb', 'breadcrumbs', 'migalhas'], names: ['Breadcrumb'], page: 'Navegação' },
   { label: 'árvore', words: ['arvore', 'tree', 'treeview'], names: ['Tree', 'TreeView'] },
   { label: 'linha do tempo', words: ['timeline'], names: ['Timeline'] },
@@ -569,6 +597,8 @@ export interface AiReading {
  * e a avaliação (scripts/ai-eval.ts) usam esta função, então a nota mede o que a pessoa vê.
  */
 export function readTask(task: string, entries: AiIndexEntry[], context?: AiIndexEntry, platform?: Platform): AiReading {
+  // O que só existe no Flutter só vale numa tarefa em Flutter: no React, "abas" é lacuna.
+  if ((platformOf(task) ?? platform) !== 'flutter') entries = entries.filter((entry) => !entry.flutterOnly);
   const gaps = readGaps(task, entries);
   const main = mainComponent(task, entries);
   // "A cor de fundo do botão" é do Button: a página dele traz o contrato de tokens, e um token

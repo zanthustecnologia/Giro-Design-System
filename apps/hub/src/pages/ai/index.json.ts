@@ -42,6 +42,9 @@ export function GET() {
     flutter: AI_FLUTTER.map((component) => ({
       name: component.name,
       widget: component.widget,
+      status: component.status,
+      flutterOnly: component.flutterOnly,
+      summary: component.summary,
       markdown: flutterMarkdown(component),
     })),
     tokens: AI_TOKENS.map((token) => ({ name: token.name, description: token.description })),

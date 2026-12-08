@@ -13,7 +13,20 @@
  * - tokens: nomes CSS (`--color-text-alert`);
  * - props: `Componente.prop`;
  * - answers: fatos que a resposta precisa dizer (`flutter:Calendar:missing`, `changelog`).
+ *   A situação no Flutter vem de `flutter('Calendar')`, que lê o components.json do pacote.
  */
+import { readFileSync } from 'node:fs';
+
+const FLUTTER: Record<string, { status: string }> = JSON.parse(
+  readFileSync(new URL('../../../../packages/flutter/components.json', import.meta.url), 'utf8'),
+).components;
+
+/** `flutter:Menu:giro`: a situação vem do components.json, a mesma fonte do catálogo. */
+function flutter(name: string) {
+  const status = FLUTTER[name]?.status;
+  if (!status) throw new Error(`[ai-eval] ${name} não está em packages/flutter/components.json`);
+  return `flutter:${name}:${status}`;
+}
 
 export type Who = 'desenvolvimento' | 'design' | 'produto' | 'chegando';
 export type Kind = 'criar' | 'existe' | 'token' | 'como' | 'plataforma' | 'versao' | 'comecar';
@@ -109,21 +122,24 @@ export const QUESTIONS: Question[] = [
   { q: 'Como fecho o Modal clicando fora?', who: 'desenvolvimento', kind: 'como', expect: { components: ['Modal'], props: ['Modal.closeOnOverlayClick'] } },
 
   /* ---------- Em qual plataforma? ---------- */
-  { q: 'O Calendar existe no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Calendar'], answers: ['flutter:Calendar:missing'] } },
-  { q: 'Tem Button no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Button'], answers: ['flutter:Button:giro'] } },
+  { q: 'O Calendar existe no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Calendar'], answers: [flutter('Calendar')] } },
+  { q: 'Tem Button no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Button'], answers: [flutter('Button')] } },
   // Uma pergunta por situação do components.json: giro, theme, material e missing.
-  { q: 'Tem Select no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Select'], answers: ['flutter:Select:giro'] } },
-  { q: 'Posso usar o Menu no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Menu'], answers: ['flutter:Menu:theme'] } },
-  { q: 'Checkbox no Flutter', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Checkbox'], answers: ['flutter:Checkbox:theme'] } },
-  { q: 'Como mostro um Toast no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Toast'], answers: ['flutter:Toast:giro'] } },
-  { q: 'Dá para usar Avatar no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Avatar'], answers: ['flutter:Avatar:giro'] } },
-  { q: 'Existe Quantity no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Quantity'], answers: ['flutter:Quantity:giro'] } },
+  { q: 'Tem Select no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Select'], answers: [flutter('Select')] } },
+  { q: 'Posso usar o Menu no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Menu'], answers: [flutter('Menu')] } },
+  { q: 'Checkbox no Flutter', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Checkbox'], answers: [flutter('Checkbox')] } },
+  { q: 'Como mostro um Toast no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Toast'], answers: [flutter('Toast')] } },
+  { q: 'Dá para usar Avatar no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Avatar'], answers: [flutter('Avatar')] } },
+  { q: 'Existe Quantity no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Quantity'], answers: [flutter('Quantity')] } },
+  // Os que só existem no Flutter: lá existem; no React, a pergunta das abas continua lacuna.
+  { q: 'Tem Slider no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Slider'], answers: [flutter('Slider')] } },
+  { q: 'Abas para dados e histórico do cliente no app Flutter', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['TabBar'] }, ok: { pages: ['Navegação'] } },
   // Uma tarefa em Flutter traz a situação de cada componente que ela usa.
   {
     q: 'Tela de login em Flutter com e-mail e senha',
     who: 'desenvolvimento',
     kind: 'plataforma',
-    expect: { components: ['TextField', 'Button'], pages: ['Formulários'], answers: ['flutter:TextField:giro', 'flutter:Button:giro'] },
+    expect: { components: ['TextField', 'Button'], pages: ['Formulários'], answers: [flutter('TextField'), flutter('Button')] },
   },
   { q: 'Cor do texto de erro no Flutter', who: 'desenvolvimento', kind: 'plataforma', expect: { tokens: ['--color-text-alert'] } },
 

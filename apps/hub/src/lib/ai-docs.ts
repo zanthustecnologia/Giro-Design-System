@@ -141,9 +141,18 @@ export interface AiFlutterComponent {
   widget: string;
   status: 'giro' | 'theme' | 'material' | 'missing';
   flutterOnly: boolean;
+  /** O primeiro parágrafo do README, numa linha. */
+  summary: string;
   /** O README do componente, com os links relativos trocados por endereços do repositório. */
   readme: string;
 }
+
+/** O primeiro parágrafo depois do título, sem as marcas de ênfase. */
+const firstParagraph = (readme: string) =>
+  (readme.split(/\n\s*\n/).find((block) => block.trim() && !block.trim().startsWith('#')) ?? '')
+    .replace(/\*\*|`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
@@ -165,7 +174,17 @@ export const AI_FLUTTER: AiFlutterComponent[] = Object.entries(
       }
       return `](${GITHUB}/blob/developer/${FLUTTER_ROOT}/${resolved.join('/')}${anchor})`;
     });
-    return [{ name, slug: kebab(name), widget: entry.widget ?? name, status: entry.status, flutterOnly: Boolean(entry.flutterOnly), readme }];
+    return [
+      {
+        name,
+        slug: kebab(name),
+        widget: entry.widget ?? name,
+        status: entry.status,
+        flutterOnly: Boolean(entry.flutterOnly),
+        summary: firstParagraph(readme),
+        readme,
+      },
+    ];
   })
   .sort((a, b) => a.name.localeCompare(b.name));
 
