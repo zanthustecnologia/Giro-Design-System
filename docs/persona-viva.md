@@ -19,18 +19,19 @@ A personalidade do Giro para IA (o botão "Usar com IA", o console e a recepçã
 
 ## Onde ver
 
-`pnpm --filter hub exec astro dev --port 4410` e abra `/rascunho/personalidade`. É o estúdio: só ela, sem o resto do Hub.
+`pnpm --filter hub exec astro dev --port 4410` e abra `/rascunho/personalidade`. É o estúdio: só ela, sem o resto do Hub. **Ele só existe no servidor de desenvolvimento**: `apps/hub/integrations/persona-studio.mjs` injeta a rota a partir de `apps/hub/src/studio/personalidade.astro` só no `astro dev`, e o build publicado não tem o estúdio nem as notas dos segredos.
 
 - Ela grande no centro e, ao lado, nos tamanhos reais do Hub.
 - Os nove estados e "Ver uma conversa".
 - Os atos, em grupos (Sozinha, Nota você, Humor), para disparar um por vez.
 - A caixa de voz, com as falas de cada estado, e "Converse com ela", para ver as reações ao digitar.
-- As chaves do rascunho, que valem para a página inteira e ficam guardadas no navegador:
+- Os segredos, para disparar um por vez.
+- "Comparar", que vale só para a página do estúdio, sem guardar nada:
   - **Olhos**: com e sem olhos;
-  - **Corpo macio**: o corpo novo ou o rígido de hoje;
+  - **Corpo macio**: o corpo novo ou o rígido de antes;
   - **Tema escuro**.
 
-O laboratório de `/ia/personalidade` e o botão do canto do Hub também usam o motor novo.
+No resto do Hub, a aparência dela é fixa (`PERSONA_LOOK`, em `apps/hub/src/lib/persona.ts`): olhos grandes e corpo macio. A página `/ia/personalidade` e o botão do canto usam o mesmo motor.
 
 ## O que o rascunho tem
 
@@ -197,25 +198,31 @@ A cor vem do CSS, pelo atributo `data-state` no SVG (`svg.persona[data-state]`, 
 
 ## As regras da marca que mudam
 
-Hoje, em `/ia/personalidade`:
+Antes, em `/ia/personalidade`:
 
 - "Nada além do anel e da forma: sem texto, ícone ou segunda cor dentro."
 - O quadro parado de Pensando foi desenhado para não lembrar um rosto.
 
-Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, recortados nela: nunca outra cor, texto ou ícone."** A simetria e a cor única continuam.
+Com os olhos aprovados, a regra virou: **"Dentro da forma, só os olhos, recortados nela: nunca outra cor, texto ou ícone."** A simetria e a cor única continuam.
 
-## Decisões em aberto
+## Decisões
 
-1. **Olhos ou não.** É a maior alavanca de carisma, mas muda a regra da marca.
-2. **Corpo macio ou rígido.** No rascunho, o macio volta à forma geométrica em repouso; o tremor mínimo de 1% fica sempre.
-3. **Quanto ela age no canto.** No rascunho, ela faz todos os atos no canto, a cada 8 a 18 s. Falta ver, com uso de verdade, se isso e as falas sozinha distraem quem trabalha.
-4. **Cochilar no canto.** Ela cochila depois de 90 s parada. Pode passar a ideia de "desligada".
-5. **Os nomes e o tom.** Se ela ganhar rosto, a voz em primeira pessoa (`persona-voice.ts`) pode ficar mais calorosa, sem perder as regras: frases curtas, sem exclamação, sem propaganda.
-6. **O nome dela: Chu.** Decidido em 08/12/2026 (Gi, Lume, Pião e ficar sem nome foram descartados). Ela se apresenta pelo nome no cumprimento do canto (com a linha quebrada depois do nome, para caber no balão), na apresentação do console e na recepção de Giro e IA; escrever "Chu" no console a deixa tímida. O botão do canto passou a se chamar "Leve o Giro para a sua IA" (a ferramenta, a página e o menu continuam "Usar com IA"). Falta o texto de `/ia/personalidade` falar dela pelo nome.
-7. **Ela e o design.** Sem componente nem plugin no Figma. Faz sentido ela reagir no Hub ao que o Giro tem (por exemplo, nas páginas de componentes e tokens), mas ainda não foi desenhado.
-8. **Só uma tarefa.** Com uma tarefa, o texto copiado ainda leva as instruções gerais do Giro; a tarefa só destaca as páginas que servem. Decidir se "Só uma tarefa" deve levar apenas o que ela encontrou.
+Fechadas em 08/12/2026: a Chu está fechada, sem coisas novas. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/lib/persona.ts`).
+
+1. **Olhos: sim.** Olhos grandes, recortados na forma. A regra da marca mudou em `/ia/personalidade`, como em "As regras da marca que mudam".
+2. **Corpo macio: sim.** Volta à forma geométrica em repouso; o tremor mínimo de 1% fica sempre.
+3. **Quanto ela age no canto: como no esboço.** Um ato a cada 8 a 18 s (`idle.corner.every`), sem repetir o anterior. A reação a quem sai e volta à aba passou de 8 s fora para 60 s (`REACT.away`), para não reagir a cada troca rápida de aba. Ver com uso de verdade se distrai quem trabalha.
+4. **Cochilar: sim.** No canto, depois de 180 s parada (`idle.corner.dozeAfter`); em destaque, depois de 40 s (`idle.featured.dozeAfter`).
+5. **O tom: como no esboço.** Primeira pessoa e frases curtas, sem propaganda. A apresentação tem exclamação ("Olá! Eu sou a Chu."); o resto, não.
+6. **O nome dela: Chu.** Decidido em 08/12/2026 (Gi, Lume, Pião e ficar sem nome foram descartados). Ela se apresenta pelo nome no cumprimento do canto (com a linha quebrada depois do nome, para caber no balão), na apresentação do console e na recepção de Giro e IA; escrever "Chu" no console a deixa tímida. O botão do canto passou a se chamar "Leve o Giro para a sua IA" (a ferramenta, a página e o menu continuam "Usar com IA"). `/ia/personalidade` fala dela pelo nome.
+7. **Ela e o design: parado.** Sem componente nem plugin no Figma. Faz sentido ela reagir no Hub ao que o Giro tem (por exemplo, nas páginas de componentes e tokens), mas fica para depois.
+8. **Só uma tarefa: fica como está.** O texto copiado leva as instruções gerais do Giro; a tarefa só destaca as páginas que servem.
+9. **O estúdio e `?falar-rapido`: só no servidor de desenvolvimento.**
+10. **A folha no Figma: depois do MR.**
 
 ## Antes do MR, depois do merge da pilha
+
+> **Situação em 08/12/2026.** O que dava para fazer no esboço já foi feito: itens 2 a 6, 8, 12, 14, e os testes automáticos dos itens 15 e 16 (ver as notas em cada um). Os itens 7, 10, 11, 13, 17 e 18 são código que já está no esboço e só precisa vir junto na branch nova. Falta o item 1 (depois do merge da pilha), o item 9 (depois do MR) e os testes manuais dos itens 15 e 16.
 
 1. Uma branch nova a partir do esboço, trazida para a `developer`, com os commits reorganizados por tema. Rodar o build, o lint, os tipos e o `eval:ai` do Hub (a CI exige no mínimo 90%): a escolha das páginas mudou (item 18).
 2. Trazer de `apps/hub/src/lib/persona.ts`:
@@ -223,26 +230,27 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
    - os olhos (`eyesMarkup` e `PERSONA_FACES`);
    - o anel atrasado;
    - os campos novos de `PersonaLive` e `PersonaPose`.
-   - Tirar os comentários "Rascunho".
+   - Tirar os comentários "Rascunho". **Feito.**
 3. Trazer de `apps/hub/src/components/ai/Persona.tsx`:
    - os atos;
    - o comportamento (`BEHAVIOR`, `IDLE_ACTS`);
    - as molas do corpo (`BODY`).
-   - As medidas devem ir para `PERSONA_MOTION`, em `persona.ts`, que é a fonte única que a página de documentação lê.
-4. Tirar as chaves do rascunho (`persona-sketch.ts`): olhos ligados, estilo `big` e corpo macio ficam fixos no código. Mas duas coisas desse arquivo **não são chave e precisam mudar de lugar**: `typedAct` (o que ela nota no texto digitado) e `PERSONA_COPIED_EVENT` (`giro:copied`).
-5. **Guardar o estúdio** (`/rascunho/personalidade`, com `PersonaStudio.tsx` e `persona-studio.css`): ele fica, para a evolução da personalidade depois, mas **só o Felipe acessa**. O Hub é estático: uma página publicada, mesmo sem link e fora do sitemap, fica aberta para quem souber o endereço. Por isso, a recomendação é o estúdio existir **só no servidor de desenvolvimento** (fora do build publicado). A alternativa é colocá-lo atrás de login, como o `/admin`. As chaves de comparação (olhos, estilo, corpo) podem continuar no estúdio, sem valer para o resto do Hub. Fechar o estúdio também esconde a lista dos segredos: os nomes e o que dispara cada um estão em `persona-secrets-studio.ts`, que só o estúdio importa.
+   - As medidas devem ir para `PERSONA_MOTION`, em `persona.ts`, que é a fonte única que a página de documentação lê. **Feito:** `PERSONA_MOTION.body`, `idle` e `idleActs`.
+4. Tirar as chaves do rascunho (`persona-sketch.ts`): olhos ligados, estilo `big` e corpo macio ficam fixos no código. Mas duas coisas desse arquivo **não são chave e precisam mudar de lugar**: `typedAct` (o que ela nota no texto digitado) e `PERSONA_COPIED_EVENT` (`giro:copied`). **Feito:** `persona-sketch.ts` saiu; a aparência é `PERSONA_LOOK`, e `typedAct` e `PERSONA_COPIED_EVENT` foram para `persona.ts`.
+5. **Feito: só no servidor de desenvolvimento** (ver "Onde ver"). **Guardar o estúdio** (`/rascunho/personalidade`, com `PersonaStudio.tsx` e `persona-studio.css`): ele fica, para a evolução da personalidade depois, mas **só o Felipe acessa**. O Hub é estático: uma página publicada, mesmo sem link e fora do sitemap, fica aberta para quem souber o endereço. Por isso, a recomendação é o estúdio existir **só no servidor de desenvolvimento** (fora do build publicado). A alternativa é colocá-lo atrás de login, como o `/admin`. As chaves de comparação (olhos, estilo, corpo) podem continuar no estúdio, sem valer para o resto do Hub. Fechar o estúdio também esconde a lista dos segredos: os nomes e o que dispara cada um estão em `persona-secrets-studio.ts`, que só o estúdio importa.
 6. Atualizar `/ia/personalidade`:
    - a regra da marca;
    - uma seção "Expressões", com a folha dos olhos;
    - uma seção "Vontade própria", com os atos e as reações;
    - as tabelas de Movimento e de Replicar com os números novos.
    - Os números vêm do código, como hoje.
+   - **Feito**, e a página fala da Chu pelo nome.
 7. Acessibilidade, que já vale e precisa continuar:
    - a personalidade é decorativa (`aria-hidden`);
    - com movimento reduzido, cada estado é um quadro parado, agora com a expressão do estado;
    - nenhum ato pode depender de ser visto.
-8. Desempenho: o SVG é redesenhado a cada quadro (`innerHTML`). Com 64 pontos e a máscara, medir no botão do canto, que fica em todas as páginas. Se pesar, parar a animação quando o botão estiver fora da tela ou a aba estiver escondida, e reduzir os pontos abaixo de 48 px.
-9. O Figma: a folha de estados e de expressões, com aprovação.
+8. Desempenho: o SVG é redesenhado a cada quadro (`innerHTML`). Com 64 pontos e a máscara, medir no botão do canto, que fica em todas as páginas. Se pesar, parar a animação quando o botão estiver fora da tela ou a aba estiver escondida, e reduzir os pontos abaixo de 48 px. **Feito:** abaixo de 80 px ela desenha a 30 quadros por segundo, para quando sai da tela e só troca o SVG quando ele muda. Medido no build publicado, numa página parada: o trabalho da página caiu de 269 para 118 ms por segundo, e o recálculo de estilo de 120 para 41.
+9. O Figma: a folha de estados e de expressões, com aprovação. **Fica para depois do MR.**
 10. Trazer o botão, o balão e o console de `apps/hub/src/components/ai/AiFab.tsx` e `apps/hub/src/styles/ai-fab.css`:
     - o círculo de vidro;
     - o balão com ponta;
@@ -250,11 +258,11 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
     - o voo dela e o console com as duas perguntas;
     - as cores de Erro e Pronto.
 11. Trazer o evento `giro:copied` de `CopyButton.astro`.
-12. Decidir se `?falar-rapido` fica como ajuda de teste ou sai.
+12. Decidir se `?falar-rapido` fica como ajuda de teste ou sai. **Feito:** fica, só no servidor de desenvolvimento (`import.meta.env.DEV`).
 13. Trazer as mudanças de voz em `persona-voice.ts` que não são do balão: a terceira frase da apresentação ("Escolha o que levar e como. Depois é só copiar."), a frase de quando a pessoa está numa página ("Se levar uma tarefa, levo esta página junto.") e as duas frases de versão.
 14. Trazer o que o esboço já mudou em `/ia/personalidade`: o `data-state` nos quadros parados (para as cores), o texto de movimento com o giro do anel e o texto de cor citando os três tokens. Depois, completar a página como no item 6.
-15. Testar o que o esboço não testou: movimento reduzido nos atos novos e no voo dela, um celular de verdade, e o desempenho no botão do canto (item 8).
-16. Testar com leitor de tela: o balão é decorativo (`aria-hidden`), e o console precisa anunciar a fala e as duas perguntas.
+15. Testar o que o esboço não testou: movimento reduzido nos atos novos e no voo dela, um celular de verdade, e o desempenho no botão do canto (item 8). **Feito no navegador automático:** com movimento reduzido, nenhum ato e nenhuma animação ao abrir o console; o desempenho está no item 8. **Falta o celular de verdade.**
+16. Testar com leitor de tela: o balão é decorativo (`aria-hidden`), e o console precisa anunciar a fala e as duas perguntas. **Feito na árvore de acessibilidade:** o SVG dela fica escondido; o console é um `dialog` "Giro para IA", com a fala numa região `status` (lida uma vez, pela cópia `sr-only`; o texto digitado fica escondido) e as duas perguntas como regiões "O que levar" e "Como levar". **Falta ouvir num leitor de tela de verdade.**
 17. **Corrigir um erro que já existe:** quando alguém pergunta pela versão, o console responde "A versão atual é a 12.8.1". Esse número é só do pacote React. A resposta precisa trazer a versão de cada pacote (React, tokens e Flutter). O erro está em `VOICE.changelog` nas branches da pilha (`refactor/hub-tokens-migration`, `ci/pipeline`, `feat/flutter-aicher`); no rascunho já foi corrigido.
 18. **Corrigir outro erro que já existe:** ela destaca no máximo duas páginas por tarefa (`readIntent`, em `apps/hub/src/lib/ai-intent.ts`). Em "Um formulário com envio de arquivo. Inclua acessibilidade e usabilidade", Usabilidade ficava de fora, mesmo pedida pelo nome. No rascunho, as páginas chamadas pelo nome entram todas, até quatro, menos as de Giro e IA ("envio de arquivo" puxava Arquivos para IA). O limite de duas continua para as que ela só deduz. Conferido no console com outras seis tarefas (login, notificações, listagem, cadastro com várias páginas pedidas, fixar no Copilot, confirmação de exclusão): os destaques ficaram certos. Não comparei com o resultado de antes. Como o código não tem testes, vale criar testes com essas tarefas.
 
