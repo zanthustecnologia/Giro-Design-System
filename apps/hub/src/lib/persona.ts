@@ -216,6 +216,32 @@ export const PERSONA_MOTION = {
   /** A fala: passo por letra (ms), variação, pausas e o tempo de leitura de uma frase longa. */
   // No ritmo de quem fala (umas 15 a 20 letras por segundo), não de quem imprime.
   typing: { minMs: 45, maxMs: 70, sentenceMs: 3200, jitter: [0.6, 1.4] as const, commaMs: 280, periodMs: 520 },
+  /**
+   * O corpo macio: a mola do esticar, a do anel (que chega por último) e a gravidade dos pulos.
+   * Os olhos vão rápido (sacada); o corpo vai devagar, depois deles.
+   */
+  body: { stretch: { stiffness: 240, damping: 8 }, ring: { stiffness: 110, damping: 9 }, gravity: 320, eyesRate: 22, bodyRate: 3.2 },
+  /**
+   * Vontade própria: de quanto em quanto tempo (s) ela faz algo sozinha e depois de quanto
+   * tempo parada ela cochila. No canto (pequena) e em destaque (a recepção, o laboratório).
+   */
+  idle: { corner: { every: [8, 18] as const, dozeAfter: 180 }, featured: { every: [4, 9] as const, dozeAfter: 40 } },
+  /** O que ela faz sozinha e o peso de cada ato no sorteio. */
+  idleActs: [
+    ['look', 0.18],
+    ['blink2', 0.12],
+    ['wiggle', 0.1],
+    ['hum', 0.1],
+    ['fly', 0.09],
+    ['hop', 0.08],
+    ['idea', 0.07],
+    ['squish', 0.06],
+    ['spinring', 0.06],
+    ['peek', 0.06],
+    ['stretch', 0.05],
+    ['nodoff', 0.04],
+    ['sneeze', 0.03],
+  ] as [PersonaAct, number][],
 };
 
 /** Estados que soltam o eco, a assinatura dela. */

@@ -130,29 +130,11 @@ const { spring: SPRING, anticipation, blink, shake: SHAKE } = PERSONA_MOTION;
 const SIZES: (keyof PersonaPose)[] = ['shapeW', 'shapeH'];
 
 /**
- * O comportamento. No canto (pequena), ela age pouco, para não tirar a atenção de
- * quem trabalha; em destaque (laboratório, recepção), age mais.
+ * O comportamento: no canto (pequena), ela age menos, para não tirar a atenção de quem
+ * trabalha; em destaque (laboratório, recepção), age mais. Os atos que ela escolhe sozinha e os
+ * tempos estão em PERSONA_MOTION (idle e idleActs). Ela nunca repete o ato anterior.
  */
-/**
- * Os atos que ela escolhe sozinha, com o peso de cada um. Os comuns são pequenos (olhar,
- * piscar, balançar); os raros são as surpresas (espirro, quase cochilar). Ela nunca repete o
- * ato anterior.
- */
-const IDLE_ACTS: [PersonaAct, number][] = [
-  ['look', 0.18],
-  ['blink2', 0.12],
-  ['wiggle', 0.1],
-  ['hum', 0.1],
-  ['fly', 0.09],
-  ['hop', 0.08],
-  ['idea', 0.07],
-  ['squish', 0.06],
-  ['spinring', 0.06],
-  ['peek', 0.06],
-  ['stretch', 0.05],
-  ['nodoff', 0.04],
-  ['sneeze', 0.03],
-];
+const IDLE_ACTS = PERSONA_MOTION.idleActs;
 /** Animada (depois de um Pronto): pula mais. */
 const GLAD_ACTS: [PersonaAct, number][] = [
   ['hop', 0.6],
@@ -171,27 +153,20 @@ interface Behavior {
 const BEHAVIOR: Record<'quiet' | 'full', Behavior> = {
   // No canto, ela também brinca (a pedido: parada, ela era previsível demais), mas
   // com mais intervalo. As reações de brincadeira à pessoa (timidez, cutucão) seguem só em destaque.
-  quiet: { actEvery: [8, 18], dozeAfter: 180, acts: IDLE_ACTS, playful: false },
-  full: { actEvery: [4, 9], dozeAfter: 40, acts: IDLE_ACTS, playful: true },
+  quiet: { actEvery: [...PERSONA_MOTION.idle.corner.every], dozeAfter: PERSONA_MOTION.idle.corner.dozeAfter, acts: IDLE_ACTS, playful: false },
+  full: { actEvery: [...PERSONA_MOTION.idle.featured.every], dozeAfter: PERSONA_MOTION.idle.featured.dozeAfter, acts: IDLE_ACTS, playful: true },
 };
 /**
  * As reações e o humor.
- * - away: quanto tempo fora da aba para ganhar boas-vindas (no oficial, uns 60 s).
+ * - away: quanto tempo (s) fora da aba para ganhar boas-vindas.
  * - dizzy: quanto de rolagem rápida a deixa tonta.
  * - shyAfter: quanto tempo o ponteiro parado em cima dela até ela ficar tímida.
  * - poke: a janela das cutucadas seguidas; na 3ª ela se afasta, na 5ª dá uma volta.
  * - wary e glad: quanto dura o humor depois de um erro e depois de um Pronto.
  */
-const REACT = { away: 8, dizzy: 0.35, shyAfter: 1.5, poke: 2.5, wary: 7, glad: 10, curious: 1.8, curiousTilt: 14 };
-/** As molas do corpo. Mais soltas que a da pose: é o que dá o balanço. */
-const BODY = {
-  stretch: { stiffness: 240, damping: 8 },
-  ring: { stiffness: 110, damping: 9 },
-  gravity: 320,
-  /** Os olhos vão rápido (sacada); o corpo vai devagar, depois deles. */
-  eyesRate: 22,
-  bodyRate: 3.2,
-};
+const REACT = { away: 60, dizzy: 0.35, shyAfter: 1.5, poke: 2.5, wary: 7, glad: 10, curious: 1.8, curiousTilt: 14 };
+/** As molas do corpo (em PERSONA_MOTION). Mais soltas que a da pose: é o que dá o balanço. */
+const BODY = PERSONA_MOTION.body;
 /**
  * A fala no ritmo de quem fala. O texto chega a uma vogal a cada 50 a 80 ms; ela
  * bate no máximo uma sílaba a cada 170 a 280 ms (umas 4 por segundo), com força variando
