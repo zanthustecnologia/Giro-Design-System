@@ -857,7 +857,9 @@ export default function Persona({
         if (current === 'ready') mood = { kind: 'glad', until: t + REACT.glad };
         // Pronto: comemora com um pulinho.
         if (current === 'ready') act = { name: 'hop', t: 0 };
-        else if (!calm) act = undefined;
+        // Rascunho: o ato de um segredo (com `cue`) vai até o fim. No console, a palavra dispara
+        // na pausa da digitação, junto com a troca de ouvindo para pensando e falando.
+        else if (!calm && !act?.cue && !queue.length) act = undefined;
         if (!calm) {
           dozing = false;
           ringOpen = false;

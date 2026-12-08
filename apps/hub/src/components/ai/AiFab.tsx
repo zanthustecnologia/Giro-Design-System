@@ -35,6 +35,8 @@ const WORK_MS = 1200;
 const TYPING_MS = 1000;
 /** Rascunho: quanto ela pensa depois que a pessoa para, antes de encontrar e responder. */
 const PONDER_MS = 800;
+/** Rascunho: quanto o ato de uma palavra secreta fica sozinho na tela, antes de ela pensar. */
+const SECRET_HOLD_MS = 1800;
 
 /**
  * A apresentação (as falas estão em lib/persona-voice.ts): na primeira vez que o console abre
@@ -266,6 +268,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const typingTimer = useRef<number | undefined>(undefined);
   // Rascunho: depois de digitar, ela pensa (PONDER_MS); o "encontrei" espera o fim.
   const [pondering, setPondering] = useState(false);
+  // Rascunho: o ato de uma palavra secreta na tela: ela fica só atenta (sem ouvir, pensar nem falar).
+  const [holding, setHolding] = useState(false);
   const ponderTimer = useRef<number | undefined>(undefined);
   const pendingFound = useRef(false);
   const [message, setMessage] = useState('');
@@ -299,8 +303,13 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const open = phase === 'open';
 
   // Rascunho: um segredo do console (lib/persona-secrets.ts): ela faz, se não disparou há pouco.
+  // Rascunho: até quando o ato de uma palavra secreta está na tela. Pensar e responder esperam
+  // por ele: o anel de quem pensa e fala encobre o ato (no "giro", são o mesmo movimento).
+  const secretUntil = useRef(0);
   const secret = (id: SecretId, detail?: SecretDetail) => {
-    if (claimSecret(id)) signal.current.cues = cuesFor(id, detail);
+    if (!claimSecret(id)) return;
+    signal.current.cues = cuesFor(id, detail);
+    secretUntil.current = Date.now() + SECRET_HOLD_MS;
   };
   // Rascunho: Enter seguidos com o campo vazio.
   const enters = useRef({ count: 0, at: 0 });
@@ -672,7 +681,9 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const persona: PersonaState =
     state !== 'rest'
       ? state
-      : mood === 'found'
+      : holding && open
+        ? 'attention'
+        : mood === 'found'
         ? 'found'
         : attending
           ? pondering
@@ -897,6 +908,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                         setDraft(event.target.value);
                         setTyping(true);
                         setPondering(false);
+                        setHolding(false);
                         window.clearTimeout(typingTimer.current);
                         window.clearTimeout(ponderTimer.current);
                         // Parou de digitar: pensa um instante; depois encontra (se achou algo
@@ -907,15 +919,25 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                           const last = value.length > task.length && secretWord(value, `${value} `);
                           if (last) secret(last.id, last.detail);
                           setTyping(false);
-                          setPondering(true);
+                          const ponder = () => {
+                            setPondering(true);
+                            ponderTimer.current = window.setTimeout(() => {
+                              setPondering(false);
+                              if (pendingFound.current) {
+                                pendingFound.current = false;
+                                stir(0.6);
+                                react('found');
+                              }
+                            }, PONDER_MS);
+                          };
+                          // Rascunho: com um segredo na tela, ela fica só atenta até ele acabar.
+                          const hold = secretUntil.current - Date.now();
+                          if (hold <= 0) return ponder();
+                          setHolding(true);
                           ponderTimer.current = window.setTimeout(() => {
-                            setPondering(false);
-                            if (pendingFound.current) {
-                              pendingFound.current = false;
-                              stir(0.6);
-                              react('found');
-                            }
-                          }, PONDER_MS);
+                            setHolding(false);
+                            ponder();
+                          }, hold);
                         }, TYPING_MS);
                         setIntro(INTRO.length - 1);
                         stir(PERSONA_MOTION.impulse.key);
