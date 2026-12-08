@@ -4,6 +4,7 @@
  * pedido. lib/ai.ts reexporta daqui.
  */
 import { HUB_SITE } from '../../../../packages/mcp/src/data/guidelines';
+import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
 
 /**
  * Endereço público do Hub. Os links do markdown saem absolutos: a IA lê fora do site. Vem do
@@ -29,9 +30,29 @@ export interface AiFocus {
 }
 
 /**
+ * Os fundamentos que valem para qualquer interface. No modo texto, a IA não abre links: estas
+ * páginas vão sempre completas, além das da tarefa.
+ */
+export const AI_CORE_PAGES: AiFocus[] = ['cores', 'espacamento', 'acessibilidade'].map((slug) => {
+  const page = FOUNDATION_PAGES.find((entry) => entry.slug === slug && entry.ready);
+  if (!page) throw new Error(`[ai-prompt] Fundamento principal sem página: ${slug}`);
+  return { title: page.label, markdown: `${foundationHref(slug)}.md` };
+});
+
+/** As páginas que vão completas no modo texto: as da tarefa e, depois, as principais que faltam. */
+export const textPages = (focus: AiFocus[]) => [
+  ...focus,
+  ...AI_CORE_PAGES.filter((core) => !focus.some((page) => page.markdown === core.markdown)),
+];
+
+/** `['A', 'B', 'C']` → `A, B e C`. */
+const listOf = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} e ${items.at(-1)}` : items.join(''));
+
+/**
  * O pedido colado na IA. No modo link, a IA abre as instruções e começa pelas páginas do
  * foco; se não conseguir abrir um link, diz isso em vez de supor. No modo texto, vão junto
- * as instruções (`instructions`) e as páginas do foco inteiras (`appendix`), para a IA que
+ * as instruções (`instructions`) e, inteiras, as páginas de `textPages(focus)` (`appendix`): as
+ * do foco e os fundamentos principais, para a IA que
  * não abre links ter as props de cada componente da tarefa. `missing` é o que a tarefa pede e
  * o Giro não tem: a IA é avisada para não inventar e perguntar. `answers` são as respostas diretas
  * que o console já achou (o token, a prop, a situação no Flutter), para a IA usar as mesmas.
@@ -91,7 +112,7 @@ export function aiPrompt({
   }
   return [
     'Siga o Giro Design System em tudo o que gerar nesta conversa, conforme as instruções abaixo.',
-    focus.length ? `As páginas de ${focus.map((page) => page.title).join(', ')} vão completas no fim.` : '',
+    `As páginas de ${listOf(textPages(focus).map((page) => page.title))} vão completas no fim.`,
     ...gaps,
     ...flutter,
     ...known,

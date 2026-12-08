@@ -15,7 +15,7 @@ import {
   type Platform,
 } from '../../lib/ai-intent';
 import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '../../lib/ai-pin';
-import { AI_FILES, SITE, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
+import { AI_FILES, SITE, aiPrompt, reviewTask, textPages, type AiFocus, type AiMode } from '../../lib/ai-prompt';
 import { PERSONA_MOTION, typedAct, type PersonaState } from '../../lib/persona';
 import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from '../../lib/persona-secrets';
 import { readMs, VOICE } from '../../lib/persona-voice';
@@ -608,13 +608,13 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   }, []);
   const fail = useCallback((line: string) => settle('error', line), [settle]);
 
-  // No modo Texto, as instruções e as páginas do foco vão inteiras: baixa antes, para o
-  // tamanho mostrado ser o do texto copiado.
+  // No modo Texto, as instruções, as páginas do foco e os fundamentos principais vão inteiros:
+  // baixa antes, para o tamanho mostrado ser o do texto copiado.
   useEffect(() => {
     if (mode !== 'text') return;
     let alive = true;
     setThinking(true);
-    Promise.all([load(AI_FILES.instructions), ...focus.map((item) => load(item.markdown))])
+    Promise.all([load(AI_FILES.instructions), ...textPages(focus).map((item) => load(item.markdown))])
       .then(([text, ...pages]) => {
         if (!alive) return;
         setInstructions(text);
@@ -663,7 +663,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   };
   const buildPrompt = async () => {
     if (mode === 'link') return aiPrompt({ task: promptTask, mode, focus, missing, answers, ...extra });
-    const [text, ...pages] = await Promise.all([load(AI_FILES.instructions), ...focus.map((item) => load(item.markdown))]);
+    const [text, ...pages] = await Promise.all([load(AI_FILES.instructions), ...textPages(focus).map((item) => load(item.markdown))]);
     return aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions: text, appendix: pages, ...extra });
   };
 
