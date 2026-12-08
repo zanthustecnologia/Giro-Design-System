@@ -12,6 +12,7 @@
  * desenham com `markup`, então o que se vê na folha é o que roda. Geometria num quadro de
  * 48 × 48, com o centro em (0, 0). A cor é `currentColor` (a cor da marca, ver ai-fab.css).
  */
+import type { PersonaAct } from '../components/ai/Persona';
 
 export type PersonaState = 'rest' | 'attention' | 'speaking' | 'listening' | 'thinking' | 'found' | 'working' | 'ready' | 'error';
 
@@ -471,3 +472,30 @@ export function personaSvg(state: PersonaState, color: string, size = 96): strin
   const body = personaMarkup(PERSONA_POSES[state], personaStill(state), `persona-${state}`, state);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="-24 -24 48 48" overflow="visible" style="color:${color}">${body}</svg>`;
 }
+
+/** Como a Chu é desenhada: os olhos, o estilo deles e o corpo macio. */
+export interface PersonaLook {
+  eyes: boolean;
+  eyeStyle: PersonaEyeStyle;
+  soft: boolean;
+}
+
+/**
+ * O visual da Chu no Hub: olhos grandes e corpo macio. Só o estúdio (que existe só no servidor
+ * de desenvolvimento) troca estes valores, para comparar, e só na página dele.
+ */
+export const PERSONA_LOOK: PersonaLook = { eyes: true, eyeStyle: 'big', soft: true };
+
+/**
+ * O que ela nota no texto digitado no console. Colar um bloco grande arregala os olhos; apagar
+ * faz os olhos voltarem; terminar com "?" inclina a cabeça, curiosa.
+ */
+export function typedAct(before: string, after: string): PersonaAct | undefined {
+  if (after.length - before.length >= 40) return 'paste';
+  if (after.length < before.length) return 'erase';
+  if (after.trimEnd().endsWith('?') && !before.trimEnd().endsWith('?')) return 'curious';
+  return undefined;
+}
+
+/** O botão de copiar (CopyButton.astro) avisa por este evento; o Ctrl+C chega pelo "copy". */
+export const PERSONA_COPIED_EVENT = 'giro:copied';

@@ -2,7 +2,9 @@ import { useEffect, useId, useRef, type MutableRefObject } from 'react';
 
 import {
   PERSONA_CALM,
+  PERSONA_COPIED_EVENT,
   PERSONA_ECHO_ON,
+  PERSONA_LOOK,
   PERSONA_MOTION,
   PERSONA_PARTS,
   PERSONA_POSES,
@@ -16,7 +18,6 @@ import {
   type PersonaState,
 } from '../../lib/persona';
 import { claimSecret, cuesFor, moodForced, moodOf, rareLeft, secretHere, spendRare, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
-import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
  * Rascunho: os atos dela, sozinha ou pedidos de fora (o estúdio, o console, a página).
@@ -809,15 +810,15 @@ export default function Persona({
       const current = target.current;
       // Brincando com o anel, ele se abre em partes para dar para ver o giro.
       const goal = ringOpen && PERSONA_CALM.includes(current) ? { ...PERSONA_POSES[current], ringSweep: 0.78, ringSegments: 3 } : PERSONA_POSES[current];
-      live.eyes = sketch.eyes;
-      live.eyeStyle = sketch.eyeStyle;
-      live.soft = sketch.soft;
+      live.eyes = PERSONA_LOOK.eyes;
+      live.eyeStyle = PERSONA_LOOK.eyeStyle;
+      live.soft = PERSONA_LOOK.soft;
 
       if (still.matches) {
-        const key = `${current}${sketch.eyes}${sketch.eyeStyle}${sketch.soft}`;
+        const key = `${current}${PERSONA_LOOK.eyes}${PERSONA_LOOK.eyeStyle}${PERSONA_LOOK.soft}`;
         if (drawn !== key) {
           g.removeAttribute('transform');
-          g.innerHTML = personaMarkup(goal, { ...personaStill(current), eyes: sketch.eyes, eyeStyle: sketch.eyeStyle, soft: sketch.soft }, uid, current);
+          g.innerHTML = personaMarkup(goal, { ...personaStill(current), eyes: PERSONA_LOOK.eyes, eyeStyle: PERSONA_LOOK.eyeStyle, soft: PERSONA_LOOK.soft }, uid, current);
           drawn = key;
         }
         previous = current;

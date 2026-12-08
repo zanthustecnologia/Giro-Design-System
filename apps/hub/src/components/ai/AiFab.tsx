@@ -16,9 +16,8 @@ import {
 } from '../../lib/ai-intent';
 import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '../../lib/ai-pin';
 import { AI_FILES, SITE, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
-import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
+import { PERSONA_MOTION, typedAct, type PersonaState } from '../../lib/persona';
 import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from '../../lib/persona-secrets';
-import { typedAct } from '../../lib/persona-sketch';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
 

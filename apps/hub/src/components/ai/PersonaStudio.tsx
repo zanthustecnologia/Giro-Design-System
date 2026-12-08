@@ -3,10 +3,9 @@ import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 
 import Persona, { type PersonaAct, type PersonaSignal } from './Persona';
 import Typed from './Typed';
-import { PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, type PersonaState } from '../../lib/persona';
+import { PERSONA_LOOK, PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, typedAct, type PersonaState } from '../../lib/persona';
 import { cuesFor, forceMood, secretsStill, SECRETS, type SecretId } from '../../lib/persona-secrets';
 import { SECRET_GROUPS, SECRET_NOTES } from '../../lib/persona-secrets-studio';
-import { setSketch, sketch, typedAct } from '../../lib/persona-sketch';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
 /**
@@ -123,9 +122,9 @@ export default function PersonaStudio() {
   const run = useRef(0);
 
   useEffect(() => {
-    setEyes(sketch.eyes);
-    setBig(sketch.eyeStyle === 'big');
-    setSoft(sketch.soft);
+    setEyes(PERSONA_LOOK.eyes);
+    setBig(PERSONA_LOOK.eyeStyle === 'big');
+    setSoft(PERSONA_LOOK.soft);
     setDark(document.documentElement.dataset.theme === 'dark');
     setStill(secretsStill());
   }, []);
@@ -378,7 +377,7 @@ export default function PersonaStudio() {
             grande. Troque de aba e volte depois de 8 segundos. No canto (28 px), as brincadeiras não acontecem.
           </p>
         </div>
-        <div className="pstudio__row" role="group" aria-label="Rascunho">
+        <div className="pstudio__row" role="group" aria-label="Comparar">
           <ToggleButton
             mode="simple"
             size="sm"
@@ -386,7 +385,7 @@ export default function PersonaStudio() {
             pressed={eyes}
             onPressedChange={(pressed) => {
               setEyes(pressed);
-              setSketch({ eyes: pressed });
+              PERSONA_LOOK.eyes = pressed;
             }}
           />
           <ToggleButton
@@ -396,7 +395,7 @@ export default function PersonaStudio() {
             pressed={big}
             onPressedChange={(pressed) => {
               setBig(pressed);
-              setSketch({ eyeStyle: pressed ? 'big' : 'dots' });
+              PERSONA_LOOK.eyeStyle = pressed ? 'big' : 'dots';
             }}
           />
           <ToggleButton
@@ -406,7 +405,7 @@ export default function PersonaStudio() {
             pressed={soft}
             onPressedChange={(pressed) => {
               setSoft(pressed);
-              setSketch({ soft: pressed });
+              PERSONA_LOOK.soft = pressed;
             }}
           />
           <ToggleButton
