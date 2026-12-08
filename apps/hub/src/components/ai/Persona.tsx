@@ -15,7 +15,7 @@ import {
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
-import { claimSecret, cuesFor, secretHere, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
+import { claimSecret, cuesFor, secretHere, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
 import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
@@ -66,7 +66,10 @@ export type PersonaAct =
   | 'cross'
   | 'sling'
   | 'party'
-  | 'squeeze';
+  | 'squeeze'
+  | 'twirl'
+  | 'glance'
+  | 'rewind';
 
 /** Os atos com linha do tempo (os outros são instantâneos). Bocejo e volta inteira são internos. */
 type Move =
@@ -98,7 +101,9 @@ type Move =
   | 'cross'
   | 'sling'
   | 'party'
-  | 'squeeze';
+  | 'squeeze'
+  | 'glance'
+  | 'rewind';
 
 /** No canto, ela não faz os atos de brincadeira: só os discretos e os que respondem à pessoa. */
 const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinring', 'peek'];
@@ -310,6 +315,8 @@ export default function Persona({
     let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean; cue?: PersonaCue; n?: number } | undefined;
     // Rascunho: os passos de um segredo, um depois do outro.
     let queue: PersonaCue[] = [];
+    // Rascunho: quando ela fez algo pela última vez (desfazer só vale logo depois).
+    let lastActAt = -Infinity;
     // O último ato que ela escolheu sozinha: o próximo é outro.
     let lastIdle: PersonaAct | undefined;
     // Humor, reações e brincadeiras.
@@ -350,6 +357,7 @@ export default function Persona({
     // Um segredo é sempre pedido (`cue`): vale também no canto, com as brincadeiras.
     const start = (name: PersonaAct | Move, cue?: PersonaCue) => {
       const t = live.time;
+      lastActAt = t;
       // Fez algo (pedido ou sozinha): espera antes de inventar outro ato.
       actAt = Math.max(actAt, t + random(...behavior.actEvery) * 0.6);
       // No canto, as brincadeiras só se forem dos atos dela (não as reações à pessoa).
@@ -450,7 +458,20 @@ export default function Persona({
       activeAt = live.time;
       queue = [...cues];
     };
-    fire.current = (id, detail) => play(cuesFor(id, detail));
+    fire.current = (id, detail) => {
+      // Desfazer: só se ela fez algo nos últimos 10 s.
+      if (id === 'desfazer' && live.time - lastActAt > 10) return;
+      // O Tab: a direção do que recebeu o foco, a partir dela.
+      if (detail.target) {
+        const from = element.getBoundingClientRect();
+        const to = detail.target.getBoundingClientRect();
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        const distance = Math.hypot(dx, dy) || 1;
+        detail = { ...detail, x: dx / distance, y: dy / distance };
+      }
+      play(cuesFor(id, detail));
+    };
     // Rascunho: um segredo dos gestos sobre ela: só nela, não nas outras da página.
     const place = secrets;
     const here = (id: SecretId) => !!place && secretHere(id, place);
@@ -697,8 +718,12 @@ export default function Persona({
       pointerAt = live.time + 1.2;
       activeAt = live.time;
     };
-    // O tema trocou: susto.
-    const theme = new MutationObserver(() => start('startle'));
+    // O tema trocou: susto. Rascunho: às vezes, um segredo no lugar (festa, cochilo).
+    const theme = new MutationObserver(() => {
+      const id = place ? themeSecret() : undefined;
+      if (id && here(id) && claimSecret(id)) play(cuesFor(id));
+      else start('startle');
+    });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('pointermove', onPointer, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -1255,17 +1280,42 @@ export default function Persona({
               face = { face: 'happy', until: t + 1 };
             } else if (p > 1.6) act = undefined;
             break;
-          case 'party':
-            // Festa: três pulinhos felizes, cada um com o eco do anel, piscando entre eles.
+          case 'party': {
+            // Festa: três pulinhos felizes, cada um com o eco do anel, piscando entre eles. A
+            // grande (código Konami) tem cinco, com dois ecos cada: uma chuva de ecos.
+            const big = act.cue?.variant === 'big';
             face = { face: 'happy', until: t + 0.3 };
-            if (jump(act, (act.n ?? 0) * 0.55 + 0.1, 30)) {
+            if (jump(act, (act.n ?? 0) * (big ? 0.45 : 0.55) + 0.1, 30)) {
               act.n = (act.n ?? 0) + 1;
               act.airborne = false;
               live.echoes.push(0);
+              if (big) live.talkWaves.push(0);
               blinkT = 0;
-              if (act.n >= 3) act = undefined;
+              if (act.n >= (big ? 5 : 3)) act = undefined;
             }
             break;
+          }
+          case 'glance':
+            // Olha para um lado (a seta, o foco) por 1 s e pisca ao voltar.
+            [wantX, wantY] = [act.cue?.x ?? 0, act.cue?.y ?? 0];
+            if (p > 1) {
+              blinkT = 0;
+              act = undefined;
+            }
+            break;
+          case 'rewind': {
+            // Desfazer: uma volta para trás, de olhos apertados, com o olhar correndo de volta.
+            const k = Math.min(1, p / 0.7);
+            twirl = -360 * (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+            face = { face: 'squint', until: t + 0.2 };
+            wantX = 0.9 - 1.8 * k;
+            if (p > 0.7) {
+              twirl = 0;
+              jelly += 0.5;
+              act = undefined;
+            }
+            break;
+          }
           case 'squeeze':
             // Espremida: fica fina de olhos apertados e volta com um balanço.
             stretchGoal = p < 0.9 ? 1.38 : 1;

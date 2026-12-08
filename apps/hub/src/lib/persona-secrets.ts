@@ -70,6 +70,16 @@ export const SECRETS = {
   estreita: { where: ['corner'], cues: [cue('squeeze')] },
   'duas-janelas': { where: ['corner'], cues: [cue('cheer')] },
   recarregar: { where: ['corner'], cues: [cue('dizzy')] },
+  // Teclado, com o foco fora dos campos de texto.
+  konami: { where: ['corner'], cues: [cue('twirl'), cue('party', { variant: 'big' })] },
+  capslock: { where: ['corner'], cues: [cue('startle')] },
+  desfazer: { where: ['corner'], cues: [cue('rewind')] },
+  setas: { where: ['corner'], cues: [cue('glance')] },
+  tab: { where: ['corner'], cues: [cue('glance')] },
+  // Tela e tema.
+  escuro: { where: ['corner'], cues: [cue('doze')] },
+  'tela-cheia': { where: ['corner'], cues: [cue('stretch')] },
+  festa: { where: ['corner'], cues: [cue('party')] },
 } satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
@@ -123,6 +133,8 @@ export function cuesFor(id: SecretId, detail: SecretDetail = {}): PersonaCue[] {
   if (id === 'estreita' && detail.after) return [cue('stretch')];
   // A outra janela do Hub: olha para o lado dela.
   if (id === 'duas-janelas' && detail.side) return [cue('cheer', { side: detail.side })];
+  // Setas e Tab: ela olha para onde a seta aponta ou para o que recebeu o foco.
+  if ((id === 'setas' || id === 'tab') && (detail.x || detail.y)) return [cue('glance', { x: detail.x, y: detail.y })];
   if (id === 'saudacao') return !detail.fits ? [cue('look')] : detail.night ? [cue('doze')] : SECRETS.saudacao.cues;
   const secret: Secret = SECRETS[id];
   return secret.cues;
@@ -164,6 +176,31 @@ export function secretWord(before: string, after: string, hour = new Date().getH
   return found && { id: found[0] };
 }
 
+/** Um campo de texto: as teclas dentro dele são da pessoa, não dela. */
+const editable = (target: EventTarget | null) =>
+  target instanceof Element && target.matches('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+const ARROWS: Record<string, [number, number]> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+
+/**
+ * O tema trocou: qual segredo, se algum. Quatro trocas em 5 s viram festa; uma troca para o
+ * escuro, em 1 de cada 3 vezes, a faz cochilar em vez de levar o susto. Todas as
+ * personalidades da página recebem a mesma troca: a resposta vale para a troca inteira.
+ */
+const themeSwitches: number[] = [];
+let themeAnswer: { at: number; id?: SecretId } = { at: 0 };
+export function themeSecret(): SecretId | undefined {
+  const now = Date.now();
+  if (now - themeAnswer.at < 50) return themeAnswer.id;
+  themeSwitches.push(now);
+  while (themeSwitches.length && now - themeSwitches[0] > 5000) themeSwitches.shift();
+  const party = themeSwitches.length >= 4;
+  if (party) themeSwitches.length = 0;
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeAnswer = { at: now, id: party ? 'festa' : dark && Math.random() < 1 / 3 ? 'escuro' : undefined };
+  return themeAnswer.id;
+}
+
 /** As recargas recentes desta aba. */
 const RELOADS_KEY = 'giro-persona-reloads';
 let reloadsCounted = false;
@@ -175,9 +212,11 @@ let reloadsCounted = false;
 const DETECTORS: (() => () => void)[] = [
   // A janela ficou bem estreita (passou de mais de 360 px para menos): ela se espreme. Abrir já
   // estreita não conta. Quando a janela volta a ter mais de 480 px, ela respira aliviada.
+  // Tela cheia (pelo navegador ou do tamanho da tela): ela se espreguiça, feliz com o espaço.
   () => {
     let last = window.innerWidth;
     let squeezed = false;
+    let full = false;
     const onResize = () => {
       const width = window.innerWidth;
       if (last >= 360 && width < 360) {
@@ -188,9 +227,54 @@ const DETECTORS: (() => () => void)[] = [
         emitSecret('estreita', { after: true }, true);
       }
       last = width;
+      const fills = !!document.fullscreenElement || (width >= screen.width && window.innerHeight >= screen.height - 1);
+      if (fills && !full) emitSecret('tela-cheia');
+      full = fills;
     };
     window.addEventListener('resize', onResize, { passive: true });
-    return () => window.removeEventListener('resize', onResize);
+    document.addEventListener('fullscreenchange', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('fullscreenchange', onResize);
+    };
+  },
+  // O teclado, só com o foco fora dos campos de texto: o código Konami, o Caps Lock, desfazer,
+  // as setas e o Tab. Nada é impedido: a página rola e o atalho continua valendo.
+  () => {
+    let typed: string[] = [];
+    let caps = false;
+    let tabAt = 0;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat || editable(event.target) || editable(document.activeElement)) return;
+      const capsNow = event.getModifierState?.('CapsLock') ?? false;
+      if (capsNow && !caps) emitSecret('capslock');
+      caps = capsNow;
+      if (event.key === 'Tab') {
+        tabAt = Date.now();
+        return;
+      }
+      typed = [...typed, event.key.length === 1 ? event.key.toLowerCase() : event.key].slice(-KONAMI.length);
+      if (typed.join() === KONAMI.join()) {
+        typed = [];
+        emitSecret('konami');
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+        emitSecret('desfazer');
+        return;
+      }
+      const arrow = ARROWS[event.key];
+      if (arrow && !event.ctrlKey && !event.metaKey && !event.altKey) emitSecret('setas', { x: arrow[0], y: arrow[1] });
+    };
+    const onFocus = (event: FocusEvent) => {
+      if (Date.now() - tabAt < 400 && event.target instanceof Element) emitSecret('tab', { target: event.target });
+    };
+    window.addEventListener('keydown', onKey, { passive: true });
+    document.addEventListener('focusin', onFocus);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocus);
+    };
   },
   // Duas janelas do Hub visíveis ao mesmo tempo: as duas se olham e se cumprimentam.
   () => {
