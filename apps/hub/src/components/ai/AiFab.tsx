@@ -165,8 +165,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // Rascunho: ela fala sozinha. Na primeira vez da sessão, cumprimenta; depois, parada há
   // um tempo, até três frases por página, e cochila depois de avisar. Mexeu de novo: "Voltei."
   useEffect(() => {
-    // ?falar-rapido encurta as esperas (5 vezes), para testar.
-    const fast = new URLSearchParams(window.location.search).has('falar-rapido') ? 0.2 : 1;
+    // ?falar-rapido encurta as esperas (5 vezes), para testar. Só no servidor de desenvolvimento.
+    const fast = import.meta.env.DEV && new URLSearchParams(window.location.search).has('falar-rapido') ? 0.2 : 1;
     const plan = IDLE_PLAN.map((seconds) => seconds * 1000 * fast);
     const quiet = { at: Date.now(), said: 0, dozing: false };
     const shown = JSON.parse(sessionStorage.getItem(TIPS_KEY) ?? '[]') as number[];

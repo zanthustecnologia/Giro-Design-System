@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 import aiContext from './integrations/ai-context.mjs';
 import docsSites from './integrations/docs-sites.mjs';
+import personaStudio from './integrations/persona-studio.mjs';
 
 export default defineConfig({
   output: 'static',
@@ -18,6 +19,8 @@ export default defineConfig({
     docsSites(),
     // Giro para IA: markdown das páginas, giro-completo.md e a conferência de links (ver integrations/ai-context.mjs).
     aiContext(),
+    // O estúdio da Chu: só no servidor de desenvolvimento (ver integrations/persona-studio.mjs).
+    personaStudio(),
   ],
   markdown: {
     // Código nos dois temas: o CSS do post escolhe a paleta pelo data-theme.

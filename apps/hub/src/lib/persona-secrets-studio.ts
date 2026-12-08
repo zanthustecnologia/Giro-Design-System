@@ -1,7 +1,7 @@
 /**
  * Os segredos da personalidade, escritos: o grupo, o nome e o gatilho de cada um. Só o estúdio
- * (/rascunho/personalidade) lê este arquivo. Quando o estúdio sair do build publicado (item 5
- * de "Antes do MR", em docs/persona-viva.md), isto nunca chega ao navegador de quem usa o Hub.
+ * (/rascunho/personalidade) lê este arquivo, e o estúdio só existe no servidor de
+ * desenvolvimento (integrations/persona-studio.mjs): isto nunca chega ao Hub publicado.
  * O que roda está em persona-secrets.ts; um id que falte aqui quebra a verificação de tipos.
  */
 import type { PersonaCue, SecretId } from './persona-secrets';
