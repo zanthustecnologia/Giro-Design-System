@@ -46,6 +46,15 @@ svg.persona[data-state='ready'] {
   color: var(--color-icon-success);
 }
 
+/*
+ * Rascunho: um segredo. Copiou um token de cor quase igual ao fundo: enquanto ela está dessa
+ * cor, ganha um contorno fino na cor do texto, para não sumir.
+ */
+svg.persona[data-outline] {
+  filter: drop-shadow(0.6px 0 0 var(--color-text-primary)) drop-shadow(-0.6px 0 0 var(--color-text-primary))
+    drop-shadow(0 0.6px 0 var(--color-text-primary)) drop-shadow(0 -0.6px 0 var(--color-text-primary));
+}
+
 /* ---------- O botão ---------- */
 
 /*

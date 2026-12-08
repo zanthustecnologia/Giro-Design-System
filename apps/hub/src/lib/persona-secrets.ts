@@ -64,6 +64,12 @@ export const SECRETS = {
   costas: { where: ['corner', 'reception'], cues: [cue('turn')] },
   rodinha: { where: ['corner', 'reception'], cues: [cue('spinring')], cooldown: 0 },
   vesga: { where: ['corner', 'reception'], cues: [cue('cross')] },
+  // No Hub. A cor do token copiado pinta ela inteira (Persona.tsx).
+  cor: { where: ['corner'], cues: [cue('copied')] },
+  componentes: { where: ['corner'], cues: [cue('party')] },
+  estreita: { where: ['corner'], cues: [cue('squeeze')] },
+  'duas-janelas': { where: ['corner'], cues: [cue('cheer')] },
+  recarregar: { where: ['corner'], cues: [cue('dizzy')] },
 } satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
@@ -113,6 +119,10 @@ export function cuesFor(id: SecretId, detail: SecretDetail = {}): PersonaCue[] {
   // Bom dia de manhã: feliz. Boa noite à noite: boceja e cochila. Fora da hora: confusa.
   // O carinho: ela inclina para o lado do ponteiro.
   if (id === 'carinho' && detail.side) return [cue('pet', { side: detail.side })];
+  // A janela voltou a ter espaço: ela respira aliviada.
+  if (id === 'estreita' && detail.after) return [cue('stretch')];
+  // A outra janela do Hub: olha para o lado dela.
+  if (id === 'duas-janelas' && detail.side) return [cue('cheer', { side: detail.side })];
   if (id === 'saudacao') return !detail.fits ? [cue('look')] : detail.night ? [cue('doze')] : SECRETS.saudacao.cues;
   const secret: Secret = SECRETS[id];
   return secret.cues;
@@ -154,11 +164,77 @@ export function secretWord(before: string, after: string, hour = new Date().getH
   return found && { id: found[0] };
 }
 
+/** As recargas recentes desta aba. */
+const RELOADS_KEY = 'giro-persona-reloads';
+let reloadsCounted = false;
+
 /**
  * Os detectores da página (teclado, janela, tema, tempo): um ouvinte de cada tipo, ligado
  * quando a primeira personalidade com segredos aparece e desligado quando a última sai.
  */
-const DETECTORS: (() => () => void)[] = [];
+const DETECTORS: (() => () => void)[] = [
+  // A janela ficou bem estreita (passou de mais de 360 px para menos): ela se espreme. Abrir já
+  // estreita não conta. Quando a janela volta a ter mais de 480 px, ela respira aliviada.
+  () => {
+    let last = window.innerWidth;
+    let squeezed = false;
+    const onResize = () => {
+      const width = window.innerWidth;
+      if (last >= 360 && width < 360) {
+        squeezed = true;
+        emitSecret('estreita');
+      } else if (squeezed && width > 480) {
+        squeezed = false;
+        emitSecret('estreita', { after: true }, true);
+      }
+      last = width;
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  },
+  // Duas janelas do Hub visíveis ao mesmo tempo: as duas se olham e se cumprimentam.
+  () => {
+    if (typeof BroadcastChannel === 'undefined') return () => {};
+    let channel: BroadcastChannel;
+    try {
+      channel = new BroadcastChannel('giro-persona');
+    } catch {
+      return () => {};
+    }
+    const middle = () => window.screenX + window.outerWidth / 2;
+    const greet = (x: number) => emitSecret('duas-janelas', { side: Math.sign(x - middle()) || 1 });
+    channel.onmessage = ({ data }: MessageEvent<{ type: 'here' | 'also'; x: number }>) => {
+      if (document.hidden) return;
+      if (data.type === 'here') channel.postMessage({ type: 'also', x: middle() });
+      greet(data.x);
+    };
+    const announce = () => !document.hidden && channel.postMessage({ type: 'here', x: middle() });
+    announce();
+    document.addEventListener('visibilitychange', announce);
+    return () => {
+      document.removeEventListener('visibilitychange', announce);
+      channel.close();
+    };
+  },
+  // Recarregou três vezes em 20 s: ela chega tonta. Conta uma vez por carregamento.
+  () => {
+    if (reloadsCounted) return () => {};
+    reloadsCounted = true;
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (navigation?.type !== 'reload') return () => {};
+    let timer = 0;
+    try {
+      const now = Date.now();
+      const reloads = (JSON.parse(sessionStorage.getItem(RELOADS_KEY) ?? '[]') as number[]).filter((at) => now - at < 20_000);
+      reloads.push(now);
+      sessionStorage.setItem(RELOADS_KEY, JSON.stringify(reloads.length >= 3 ? [] : reloads));
+      if (reloads.length >= 3) timer = window.setTimeout(() => emitSecret('recarregar'), 900);
+    } catch {
+      // Sem armazenamento: sem contagem.
+    }
+    return () => window.clearTimeout(timer);
+  },
+];
 let cleanups: (() => void)[] = [];
 
 const subscribe = (listener: Listener) => {

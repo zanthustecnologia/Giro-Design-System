@@ -20,6 +20,7 @@ import HeaderNav from '../components/HeaderNav';
 import HeaderTools from '../components/HeaderTools';
 import { FEEDBACK_URL } from '../components/nav';
 import { AI_PAGES, VERSIONS, pageMarkdown } from '../lib/ai';
+import { components as componentPages } from '../lib/componentTokens';
 import { personaArrival } from '../lib/persona-arrival';
 
 interface Props {
@@ -173,7 +174,7 @@ const logo = logoSvg
     -->
     <div class="hubdock">
       {!isPlayground && <BrandFab client:only="react" />}
-      <AiFab client:only="react" versions={VERSIONS} page={aiPage} arrival={arrival} />
+      <AiFab client:only="react" versions={VERSIONS} page={aiPage} arrival={arrival} componentPages={componentPages.length} />
     </div>
 
     <script>

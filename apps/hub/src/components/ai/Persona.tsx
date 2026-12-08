@@ -64,7 +64,9 @@ export type PersonaAct =
   | 'pet'
   | 'turn'
   | 'cross'
-  | 'sling';
+  | 'sling'
+  | 'party'
+  | 'squeeze';
 
 /** Os atos com linha do tempo (os outros são instantâneos). Bocejo e volta inteira são internos. */
 type Move =
@@ -94,7 +96,9 @@ type Move =
   | 'pet'
   | 'turn'
   | 'cross'
-  | 'sling';
+  | 'sling'
+  | 'party'
+  | 'squeeze';
 
 /** No canto, ela não faz os atos de brincadeira: só os discretos e os que respondem à pessoa. */
 const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinring', 'peek'];
@@ -106,6 +110,8 @@ export interface PersonaSignal {
   act?: PersonaAct;
   /** Rascunho: uma sequência pedida de fora (um segredo). Ela faz um passo depois do outro e limpa. */
   cues?: PersonaCue[];
+  /** Rascunho: uma cor para ela vestir por uns segundos (o segredo da cor, no estúdio). */
+  paint?: string;
 }
 
 /** As medidas do movimento estão em lib/persona.ts (PERSONA_MOTION), com a geometria. */
@@ -208,6 +214,35 @@ const TALK = {
  * e volta pela mola; solta rápido (fling, px/ms), vira estilingue.
  */
 const GESTURE = { hold: 350, drag: 8, reach: 7, fling: 0.6, clicks: 20, clicksMs: 10000, near: 12, nearMs: 400 };
+
+/** Rascunho: quanto tempo ela fica com a cor do token copiado (ms). */
+const PAINT_MS = 3000;
+
+/** Rascunho: a cor de verdade (rgb) de qualquer cor CSS, desenhando um ponto. */
+const rgbOf = (() => {
+  let context: CanvasRenderingContext2D | null | undefined;
+  return (color: string) => {
+    context ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!context) return undefined;
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+    return a ? [r, g, b] : undefined;
+  };
+})();
+const luminance = ([r, g, b]: number[]) => {
+  const linear = (value: number) => ((value /= 255) <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+};
+/** O fundo atrás dela: o primeiro ancestral com fundo de cor. */
+const backdropOf = (element: Element) => {
+  for (let node: Element | null = element; node; node = node.parentElement) {
+    const rgb = rgbOf(getComputedStyle(node).backgroundColor);
+    if (rgb) return rgb;
+  }
+  return document.documentElement.dataset.theme === 'dark' ? [0, 0, 0] : [255, 255, 255];
+};
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 /** O ato passou deste instante (s) neste quadro. */
@@ -490,6 +525,7 @@ export default function Persona({
         if (!hold.drag && Math.hypot(px, py) > GESTURE.drag && here('puxar') && claimSecret('puxar')) {
           hold.drag = true;
           window.clearTimeout(hold.timer);
+      window.clearTimeout(paintTimer);
           wake();
         }
         if (hold.drag) {
@@ -615,7 +651,32 @@ export default function Persona({
       ringOpenUntil = live.time + 1.2;
     };
     // Copiou algo na página: aceno feliz.
-    const onCopy = () => start('copied');
+    // Rascunho: copiou um token de cor (o botão de copiar diz qual): ela fica dessa cor por uns segundos.
+    const onCopy = (event: Event) => {
+      start('copied');
+      const value = (event as CustomEvent<{ token?: string; value?: string }>).detail?.value;
+      const token = (event as CustomEvent<{ token?: string }>).detail?.token;
+      if (!value || !token || !here('cor')) return;
+      const resolved = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+      if (resolved && CSS.supports('color', resolved) && claimSecret('cor')) paint(value);
+    };
+    let paintTimer = 0;
+    const paint = (color: string) => {
+      const svgElement = element as unknown as SVGSVGElement;
+      svgElement.style.color = color;
+      // Quase da cor do fundo (contraste abaixo de 1,5:1): ganha um contorno enquanto durar.
+      // A cor vem do token (a do elemento ainda está na transição).
+      const name = color.match(/^var((--[^)]+))$/)?.[1];
+      const own = rgbOf(name ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() : color);
+      const back = backdropOf(element.parentElement ?? element);
+      const [light, dark] = own ? [luminance(own), luminance(back)].sort((a, b) => b - a) : [1, 0];
+      if ((light + 0.05) / (dark + 0.05) < 1.5) svgElement.dataset.outline = '';
+      window.clearTimeout(paintTimer);
+      paintTimer = window.setTimeout(() => {
+        svgElement.style.color = '';
+        delete svgElement.dataset.outline;
+      }, PAINT_MS);
+    };
     // Voltou à aba depois de um tempo: boas-vindas.
     const onVisible = () => {
       if (document.hidden) hiddenAt = performance.now();
@@ -1194,6 +1255,24 @@ export default function Persona({
               face = { face: 'happy', until: t + 1 };
             } else if (p > 1.6) act = undefined;
             break;
+          case 'party':
+            // Festa: três pulinhos felizes, cada um com o eco do anel, piscando entre eles.
+            face = { face: 'happy', until: t + 0.3 };
+            if (jump(act, (act.n ?? 0) * 0.55 + 0.1, 30)) {
+              act.n = (act.n ?? 0) + 1;
+              act.airborne = false;
+              live.echoes.push(0);
+              blinkT = 0;
+              if (act.n >= 3) act = undefined;
+            }
+            break;
+          case 'squeeze':
+            // Espremida: fica fina de olhos apertados e volta com um balanço.
+            stretchGoal = p < 0.9 ? 1.38 : 1;
+            if (p < 0.9) face = { face: 'squint', until: t + 0.1 };
+            if (crossed(p, dt, 0.9)) jelly += 0.6;
+            if (p > 1.3) act = undefined;
+            break;
           default:
             act = undefined;
         }
@@ -1354,6 +1433,11 @@ export default function Persona({
         if (signal.current.cues) {
           play(signal.current.cues);
           signal.current.cues = undefined;
+        }
+        if (signal.current.paint) {
+          start('copied');
+          paint(signal.current.paint);
+          signal.current.paint = undefined;
         }
       } else live.impulse = 0;
       shake = Math.max(0, shake - dt * SHAKE.decay);

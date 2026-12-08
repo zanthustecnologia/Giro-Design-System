@@ -17,7 +17,7 @@ import {
 import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '../../lib/ai-pin';
 import { AI_FILES, SITE, aiPrompt, reviewTask, type AiFocus, type AiMode } from '../../lib/ai-prompt';
 import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
-import { claimSecret, cuesFor, secretWord, type SecretId, type SecretDetail } from '../../lib/persona-secrets';
+import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from '../../lib/persona-secrets';
 import { typedAct } from '../../lib/persona-sketch';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
@@ -54,6 +54,8 @@ const ARRIVE_WAIT_MS = 30000;
 /** Rascunho: quantos segundos parada até cada fala sozinha; a última é o aviso de que vai cochilar. */
 // Rascunho: ela fala sozinha aos 25 e aos 75 s; só depois de 3 min parada é que vai descansar.
 const IDLE_PLAN = [25, 75, 180];
+/** Rascunho: as páginas de componentes visitadas na sessão e se ela já comemorou. */
+const COMPONENTS_KEY = 'giro-persona-components';
 /** O aviso de Giro fixado desatualizado: uma vez por sessão. */
 const STALE_KEY = 'giro-ai-stale';
 
@@ -63,6 +65,8 @@ export interface AiFabProps {
   page?: { title: string; markdown: string };
   /** Rascunho: o que ela comenta ao chegar nesta página (lib/persona-arrival.ts). */
   arrival?: string;
+  /** Rascunho: quantas páginas de componentes o Hub tem (um segredo: visitar todas). */
+  componentPages?: number;
 }
 
 const MODES: { value: AiMode; label: string; hint: string }[] = [
@@ -120,7 +124,7 @@ const load = (path: string) => {
  * aplicam, e leva esse foco no texto copiado (no modo Texto, com as páginas inteiras).
  * O botão do canto se expande no console; não é modal: Esc ou um clique fora fecham.
  */
-export default function AiFab({ versions, page, arrival }: AiFabProps) {
+export default function AiFab({ versions, page, arrival, componentPages }: AiFabProps) {
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
   const [hover, setHover] = useState(false);
   /*
@@ -327,6 +331,23 @@ export default function AiFab({ versions, page, arrival }: AiFabProps) {
   };
 
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
+  // Rascunho: um segredo. Na última página de componentes que faltava na sessão, ela comemora.
+  useEffect(() => {
+    const slug = window.location.pathname.match(/^\/fundamentos\/componentes\/([^/]+)/)?.[1];
+    if (!slug || !componentPages) return;
+    try {
+      const seen = JSON.parse(sessionStorage.getItem(COMPONENTS_KEY) ?? '{"pages":[]}') as { pages: string[]; party?: boolean };
+      if (!seen.pages.includes(slug)) seen.pages.push(slug);
+      const party = !seen.party && seen.pages.length >= componentPages;
+      if (party) seen.party = true;
+      sessionStorage.setItem(COMPONENTS_KEY, JSON.stringify(seen));
+      if (!party) return;
+      const id = window.setTimeout(() => emitSecret('componentes'), 2500);
+      return () => window.clearTimeout(id);
+    } catch {
+      // Sem armazenamento: sem contagem.
+    }
+  }, [componentPages]);
   // Qualquer botão com data-ai-open abre o console; com data-ai-task, já com a tarefa escrita
   // (os exemplos das páginas de Giro e IA).
   useEffect(() => {
