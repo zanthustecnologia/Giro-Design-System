@@ -38,8 +38,8 @@ export const SECRET_COOLDOWN = 30_000;
 
 const cue = (act: PersonaAct, extra: Omit<PersonaCue, 'act'> = {}): PersonaCue => ({ act, ...extra });
 
-/** O nome dela. Vazio enquanto não for decidido: o segredo do nome fica desligado. */
-export const PERSONA_NAME = '';
+/** O nome dela (decidido em 08/12/2026). Escrito no console, ela fica tímida. */
+export const PERSONA_NAME = 'Chu';
 
 /** A lista. A ordem é a do estúdio. */
 export const SECRETS = {

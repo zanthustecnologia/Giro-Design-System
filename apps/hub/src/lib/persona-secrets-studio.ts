@@ -23,7 +23,7 @@ export interface SecretNote {
 
 export const SECRET_NOTES: Record<SecretId, SecretNote> = {
   alo: { group: 'Console', name: 'Alô', trigger: '"alô" ou "alo" no campo da tarefa' },
-  nome: { group: 'Console', name: 'O nome dela', trigger: 'O nome dela no campo (desligado até o nome ser decidido)' },
+  nome: { group: 'Console', name: 'O nome dela', trigger: 'Chu, o nome dela, no campo' },
   obrigado: { group: 'Console', name: 'Obrigado', trigger: '"obrigado" ou "obrigada"' },
   tchau: { group: 'Console', name: 'Tchau', trigger: '"tchau": acena e cochila' },
   giro: { group: 'Console', name: 'Giro', trigger: '"giro" sozinho no campo' },
