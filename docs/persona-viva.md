@@ -230,7 +230,7 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
    - as molas do corpo (`BODY`).
    - As medidas devem ir para `PERSONA_MOTION`, em `persona.ts`, que é a fonte única que a página de documentação lê.
 4. Tirar as chaves do rascunho (`persona-sketch.ts`): olhos ligados, estilo `big` e corpo macio ficam fixos no código. Mas duas coisas desse arquivo **não são chave e precisam mudar de lugar**: `typedAct` (o que ela nota no texto digitado) e `PERSONA_COPIED_EVENT` (`giro:copied`).
-5. **Guardar o estúdio** (`/rascunho/personalidade`, com `PersonaStudio.tsx` e `persona-studio.css`): ele fica, para a evolução da personalidade depois, mas **só o Felipe acessa**. O Hub é estático: uma página publicada, mesmo sem link e fora do sitemap, fica aberta para quem souber o endereço. Por isso, a recomendação é o estúdio existir **só no servidor de desenvolvimento** (fora do build publicado). A alternativa é colocá-lo atrás de login, como o `/admin`. As chaves de comparação (olhos, estilo, corpo) podem continuar no estúdio, sem valer para o resto do Hub.
+5. **Guardar o estúdio** (`/rascunho/personalidade`, com `PersonaStudio.tsx` e `persona-studio.css`): ele fica, para a evolução da personalidade depois, mas **só o Felipe acessa**. O Hub é estático: uma página publicada, mesmo sem link e fora do sitemap, fica aberta para quem souber o endereço. Por isso, a recomendação é o estúdio existir **só no servidor de desenvolvimento** (fora do build publicado). A alternativa é colocá-lo atrás de login, como o `/admin`. As chaves de comparação (olhos, estilo, corpo) podem continuar no estúdio, sem valer para o resto do Hub. Fechar o estúdio também esconde a lista dos segredos: os nomes e o que dispara cada um estão em `persona-secrets-studio.ts`, que só o estúdio importa.
 6. Atualizar `/ia/personalidade`:
    - a regra da marca;
    - uma seção "Expressões", com a folha dos olhos;
@@ -265,3 +265,13 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
 - Ela reage em menos de 100 ms ao ponteiro, ao clique e à rolagem.
 - Parada, ela faz algo de vez em quando, sem chamar mais atenção que o conteúdo da página.
 - Num print parado, ela continua sendo a marca do Giro: o anel, a forma e uma cor.
+
+## Os segredos
+
+São 43 reações escondidas: palavras no console, gestos com ela, teclas, tema, hora e calendário, celular e alguns raros. Nada no Hub aponta para eles.
+
+- **O que ela faz** está em `apps/hub/src/lib/persona-secrets.ts`: a lista, os detectores e onde cada segredo vale (no canto, no console ou na recepção). Movimento reduzido desliga todos.
+- **Os nomes e o que dispara cada um** estão em `apps/hub/src/lib/persona-secrets-studio.ts`, que só o estúdio usa. Um segredo sem nota não passa na checagem de tipos.
+- **No estúdio**, o grupo Segredos dispara qualquer um com um botão, e "Segredos ligados" faz a figura grande reagir como no Hub.
+- **O MR**: os segredos ficam fora do MR da personalidade, que sai do commit `5df5423f`. Os commits deles ficam só neste computador, sem push, porque o espelho do GitHub é público. Viram um MR próprio depois que o da personalidade for mergeado.
+- **Falta testar** num celular de verdade (toque, sacudir e virar). No iPhone, sacudir não funciona: o sensor pede permissão, e ela não pede.
