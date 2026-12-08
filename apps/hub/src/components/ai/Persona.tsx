@@ -227,6 +227,8 @@ const GESTURE = { hold: 350, drag: 8, reach: 7, fling: 0.6, clicks: 20, clicksMs
 
 /** Quanto tempo ela fica com a cor do token copiado (ms). */
 const PAINT_MS = 3000;
+/** Pequena (abaixo de 80 px), um quadro a cada 1/30 s (com folga para a tela de 60 Hz). */
+const SMALL_FRAME_MS = 1000 / 30 - 4;
 
 /** A cor de verdade (rgb) de qualquer cor CSS, desenhando um ponto. */
 const rgbOf = (() => {
@@ -803,8 +805,23 @@ export default function Persona({
     let blinkT = -1;
     let last = performance.now();
     let frame = 0;
+    // Só desenha na tela; o desenho só é trocado quando muda.
+    let onScreen = true;
+    const seen = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    seen.observe(element);
+    let markup = '';
 
     const tick = (now: number) => {
+      // Fora da tela, não desenha (a recepção e o estúdio, depois de rolar a página).
+      // Pequena (o canto e o console), 30 quadros por segundo bastam: o SVG é refeito a cada
+      // quadro, e isso pesa em todas as páginas.
+      if (!onScreen || (size < 80 && now - last < SMALL_FRAME_MS)) {
+        if (!onScreen) last = now;
+        frame = requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const current = target.current;
@@ -820,6 +837,7 @@ export default function Persona({
           g.removeAttribute('transform');
           g.innerHTML = personaMarkup(goal, { ...personaStill(current), eyes: PERSONA_LOOK.eyes, eyeStyle: PERSONA_LOOK.eyeStyle, soft: PERSONA_LOOK.soft }, uid, current);
           drawn = key;
+          markup = '';
         }
         previous = current;
         frame = requestAnimationFrame(tick);
@@ -1643,7 +1661,11 @@ export default function Persona({
         'transform',
         `translate(${(shift + pull.x).toFixed(2)} ${((live.soft ? lift.y : 0) + pull.y).toFixed(2)}) rotate(${twirl.toFixed(1)}) scale(${scale.value.toFixed(3)})`,
       );
-      g.innerHTML = personaMarkup(pose, live, uid, current);
+      const next = personaMarkup(pose, live, uid, current);
+      if (next !== markup) {
+        g.innerHTML = next;
+        markup = next;
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -1651,6 +1673,7 @@ export default function Persona({
     return () => {
       cancelAnimationFrame(frame);
       theme.disconnect();
+      seen.disconnect();
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('scroll', onScroll);
       element.removeEventListener('pointerdown', onPress);
