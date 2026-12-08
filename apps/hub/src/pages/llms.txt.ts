@@ -1,7 +1,8 @@
 import { DOCS, GITHUB, HUB } from '../components/links';
 import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
 import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
-import { AI_FILES, CODE_RULES } from '../lib/ai';
+import { AI_COMPONENTS, AI_FILES, CODE_RULES, componentMarkdown } from '../lib/ai';
+import { AI_FLUTTER, flutterMarkdown } from '../lib/ai-docs';
 import { components } from '../lib/componentTokens';
 
 import type { APIContext } from 'astro';
@@ -49,6 +50,17 @@ ${foundations.join('\n')}
 ${link('Catálogo de componentes', HUB.components, 'nome oficial e situação de cada componente no React e no Flutter')}
 ${link('Componentes React (Storybook)', DOCS.components, 'props, estados e exemplos de cada componente')}
 ${link('Componentes Flutter (Widgetbook)', '/widgetbook/')}
+
+### React, em markdown
+
+${AI_COMPONENTS.map((component) => link(component.name, componentMarkdown(component), component.summary)).join('\n')}
+
+### Flutter, em markdown
+
+${AI_FLUTTER.map((component) => link(component.widget, flutterMarkdown(component), component.flutterOnly ? 'só no Flutter' : undefined)).join('\n')}
+
+### Tokens de componente
+
 ${components.map((component) => link(`Tokens de ${component.label}`, component.href)).join('\n')}
 
 ## Versões

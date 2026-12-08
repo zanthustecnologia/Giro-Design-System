@@ -2,6 +2,7 @@
 import SectionLayout from '../../layouts/SectionLayout.astro';
 import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
 import { AI_COMPONENTS, AI_FILES, AI_PAGES, componentMarkdown, pageMarkdown, VERSIONS } from '../../lib/ai';
+import { AI_FLUTTER, flutterMarkdown } from '../../lib/ai-docs';
 import '../../styles/start.css';
 import '../../styles/contribute.css';
 import '../../styles/ai.css';
@@ -12,13 +13,15 @@ import '../../styles/ai-hub.css';
  * integrations/ai-context.mjs). Os exemplos vêm das mesmas listas, então os links existem.
  */
 const component = AI_COMPONENTS.find((item) => item.name === 'Button') ?? AI_COMPONENTS[0];
+const flutter = AI_FLUTTER.find((item) => item.name === 'Button') ?? AI_FLUTTER[0];
 const page = AI_PAGES.find((item) => item.path === '/fundamentos/cores') ?? AI_PAGES[0];
 
 const FILES = [
   { href: AI_FILES.instructions, text: 'As regras de código, todos os componentes com um resumo, os tokens por categoria e o mapa das páginas. Curto: o ponto de partida.' },
   { href: '/llms.txt', text: 'O mapa da documentação no formato llms.txt, com as regras no topo.' },
   { href: AI_FILES.tokens, text: 'Todos os tokens semânticos, com o valor no tema claro e no escuro e onde usar cada um.' },
-  { href: componentMarkdown(component), text: `Um arquivo por componente (${AI_COMPONENTS.length}): as props lidas do código, os tipos e os atributos nativos aceitos.` },
+  { href: componentMarkdown(component), text: `Um arquivo por componente React (${AI_COMPONENTS.length}): as props lidas do código, os tipos, os atributos nativos aceitos, os exemplos e o uso que está no Storybook.` },
+  { href: flutterMarkdown(flutter), text: `Um arquivo por componente Flutter (${AI_FLUTTER.length}): o README do componente no flutter_giro, com as props e o uso.` },
   { href: pageMarkdown(page.path), text: `Cada página do Hub (${AI_PAGES.length}) em markdown: o mesmo endereço, com .md no fim.` },
   { href: AI_FILES.everything, text: 'Tudo isso num arquivo só, para anexar numa IA que não abre links.' },
   { href: '/ai/fixar.md', text: 'O texto fixo, para as instruções da IA ou para salvar no projeto.' },

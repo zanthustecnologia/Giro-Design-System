@@ -11,8 +11,9 @@ import { htmlToMarkdown } from './lib/html-to-md.mjs';
  *      mapa de relações que o painel Giro para IA usa para completar o foco da tarefa); anota
  *      também tudo o que o @giro-ds/react exporta, para o painel conferir o código colado;
  *   2. junta tudo em /ai/giro-completo.md, para anexar numa IA que não abre links;
- *   3. confere que nada falta: todo componente exportado pelo @giro-ds/react tem página, e
- *      nenhuma página documenta um componente que não existe;
+ *   3. confere que nada falta: toda página publicada tem markdown (menos as de WITHOUT_AI),
+ *      todo componente exportado pelo @giro-ds/react tem página, e nenhuma página documenta
+ *      um componente que não existe;
  *   4. confere que nenhum link leva a um arquivo ou a uma âncora que não existe.
  * Se a conferência falhar, o build falha: a IA não pode ir buscar algo e não encontrar.
  */
@@ -44,6 +45,13 @@ function reactExports() {
   }
   return { all, components };
 }
+
+/**
+ * Páginas publicadas que ficam de fora do conteúdo para IA, de propósito: a inicial, o admin,
+ * o blog e o que só existe no navegador, sem texto no HTML (o playground de /temas, o
+ * Storybook e o Widgetbook). Qualquer outra página sem versão para IA faz o build falhar.
+ */
+const WITHOUT_AI = /^\/($|admin$|temas$|blog(\/|$)|storybook(\/|$)|widgetbook(\/|$))/;
 
 /** Grupos de página que ganham o mapa de relações. */
 const RELATED_GROUPS = ['Diretrizes', 'Padrões'];
@@ -108,6 +116,12 @@ export default function aiContext() {
         writeFileSync(indexFile, JSON.stringify(index));
 
         // 2. Nada falta, nada é inventado.
+        const listed = new Set(index.pages.map((page) => page.path));
+        for (const file of readdirSync(out, { recursive: true }).map(String)) {
+          if (path.basename(file) !== 'index.html') continue;
+          const page = `/${path.dirname(file).split(path.sep).join('/')}`.replace(/\/\.?$/, '') || '/';
+          if (!listed.has(page) && !WITHOUT_AI.test(page)) errors.push(`página sem versão para IA: ${page} (liste em lib/ai.ts ou em WITHOUT_AI)`);
+        }
         const documented = new Set(index.components.flatMap((component) => component.exports));
         for (const name of exported.components) if (!documented.has(name)) errors.push(`componente exportado sem página para IA: ${name}`);
         for (const name of documented) if (!exported.all.has(name)) errors.push(`página para IA de algo que o @giro-ds/react não exporta: ${name}`);
@@ -118,6 +132,7 @@ export default function aiContext() {
           read(index.files.instructions),
           read(index.files.tokens),
           ...index.components.map((component) => read(component.markdown)),
+          ...index.flutter.map((component) => read(component.markdown)),
           ...index.pages.filter((page) => existsSync(path.join(out, page.markdown))).map((page) => read(page.markdown)),
         ];
         writeFileSync(path.join(out, index.files.everything), `${parts.join('\n\n---\n\n')}\n`);
@@ -161,7 +176,7 @@ export default function aiContext() {
         }
         const size = (file) => Math.round(statSync(path.join(out, file)).size / 1024);
         logger.info(
-          `${pageFiles.length} páginas e ${index.components.length} componentes em markdown; ${checked.size} links conferidos. ` +
+          `${pageFiles.length} páginas, ${index.components.length} componentes React e ${index.flutter.length} Flutter em markdown; ${checked.size} links conferidos. ` +
             `instrucoes.md ${size(index.files.instructions)} KB, giro-completo.md ${size(index.files.everything)} KB.`,
         );
       },

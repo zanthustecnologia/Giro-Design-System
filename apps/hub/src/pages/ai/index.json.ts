@@ -1,4 +1,5 @@
 import { AI_COMPONENTS, AI_FILES, AI_PAGES, AI_TOKENS, SITE, VERSIONS, componentMarkdown, pageMarkdown } from '../../lib/ai';
+import { AI_FLUTTER, flutterMarkdown } from '../../lib/ai-docs';
 
 /** A primeira linha da descrição de uma prop: o console mostra só ela. */
 const firstLine = (text = '') => text.split(/\r?\n/)[0].trim();
@@ -27,6 +28,11 @@ export function GET() {
         .filter((prop) => !('deprecated' in prop && prop.deprecated) && !deprecated(prop.description))
         .map((prop) => ({ name: prop.name, description: firstLine(prop.description) })),
       flutter: component.flutter && { status: component.flutter.status, widget: component.flutter.widget },
+    })),
+    flutter: AI_FLUTTER.map((component) => ({
+      name: component.name,
+      widget: component.widget,
+      markdown: flutterMarkdown(component),
     })),
     tokens: AI_TOKENS.map((token) => ({ name: token.name, description: token.description })),
   };

@@ -8,6 +8,7 @@
  * falta e se nenhum link leva a um arquivo que não existe.
  */
 import { AI_FILES, SITE } from './ai-prompt';
+import { storybookDocs } from './ai-docs';
 import { components as tokenContracts } from './componentTokens';
 import { cssVar, describe, resolvedValue, tokens } from './tokens';
 import { COMPONENTS as GENERATED } from '../../../../packages/mcp/src/data/components.generated';
@@ -63,6 +64,8 @@ export const AI_PAGES: AiPage[] = [
     group: 'Tokens de componente',
   })),
   { path: HUB.components, title: 'Catálogo de componentes', description: 'Nome oficial e situação de cada componente no React e no Flutter.', group: 'Componentes' },
+  { path: HUB.changelog, title: 'Changelog', description: 'O que mudou em cada versão dos pacotes do Giro.', group: 'Versões' },
+  { path: HUB.generations, title: 'Gerações', description: 'Os grandes ciclos de evolução do Giro.', group: 'Versões' },
   ...AI_HUB_PAGES.filter((page) => page.ready).map((page) => ({
     path: aiHubHref(page.slug),
     title: page.slug ? page.label : AI_HUB_TITLE,
@@ -85,6 +88,10 @@ export interface AiComponent {
   extends: string[];
   /** Tipos citados pelas props (itens, props aninhadas), com os campos. */
   types: NonNullable<(typeof GENERATED)[number]['types']>;
+  /** Exemplos de uso, do `@example` no código (gerados pelo Giro MCP). */
+  examples: string[];
+  /** Uso, variações e o que fazer e não fazer, do MDX do Storybook, em markdown. */
+  docs?: string;
   /** Página do contrato de tokens no Hub, quando o componente tem um. */
   tokensPath?: string;
   storybook?: string;
@@ -114,6 +121,8 @@ export const AI_COMPONENTS: AiComponent[] = GENERATED.map((component) => {
     props: component.props,
     extends: component.extends ?? [],
     types: component.types ?? [],
+    examples: component.examples ?? [],
+    docs: storybookDocs(component.name),
     tokensPath: contract?.href,
     storybook: storybookId ? `/storybook/?path=/docs/components-${storybookId}--docs` : undefined,
     flutter: catalog?.flutter,
