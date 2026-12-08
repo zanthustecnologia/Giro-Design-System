@@ -104,6 +104,9 @@ export interface PersonaLive {
   face?: PersonaFace;
   /** Rascunho: vesga (um segredo): 0 = normal, 1 = os olhos juntos no meio. */
   cross?: number;
+  /** Rascunho: bolhas de sabão (um segredo): o progresso de cada uma, de 0 a 1, e até onde sobem. */
+  bubbles?: number[];
+  bubbleRise?: number;
   /** Rascunho: as chaves do laboratório. */
   eyes: boolean;
   /** Rascunho: pontos (pequenos e afastados) ou grandes (quadrados de cantos redondos, juntos, quase o rosto todo). */
@@ -382,6 +385,21 @@ const talkEcho = (waves: number[]) =>
     })
     .join('');
 
+/**
+ * Rascunho: a bolha de sabão (um segredo): um círculo vazado, na cor dela e fora da forma, como
+ * o eco. Sobe balançando e, no fim, estoura num eco pequeno.
+ */
+const bubbleMarkup = (bubbles: number[], rise: number) =>
+  bubbles
+    .map((progress) => {
+      const up = 1 - (1 - Math.min(1, progress / 0.85)) ** 2;
+      const pop = clamp((progress - 0.85) / 0.15);
+      const x = Math.sin(progress * 7) * 2.5;
+      const y = -(RING + 3) - rise * up;
+      return `<circle cx="${round(x)}" cy="${round(y)}" r="${round(2.4 + pop * 2.6)}" fill="none" stroke="currentColor" stroke-width="${round(0.7 * (1 - pop) + 0.2)}" opacity="${round(0.8 * (1 - pop))}"/>`;
+    })
+    .join('');
+
 const inwardEcho = (waves: number[]) =>
   waves
     .map((progress) => {
@@ -431,7 +449,7 @@ export function personaMarkup(pose: PersonaPose, live: PersonaLive, uid: string,
   const faceSize = Math.min(w * sx, h * sy);
   const eyes = eyesVisible > 0.01 ? eyesMarkup(face, faceSize, eyesVisible, live) : '';
   const head = `translate(${round(gx + ox)} ${round(gy + oy)}) rotate(${round(live.headTilt)})`;
-  const waves = inwardEcho(live.waves) + talkEcho(live.talkWaves);
+  const waves = inwardEcho(live.waves) + talkEcho(live.talkWaves) + bubbleMarkup(live.bubbles ?? [], live.bubbleRise ?? 20);
   let glowMask = '';
   if (eyes) {
     const mask = `${uid}m`;

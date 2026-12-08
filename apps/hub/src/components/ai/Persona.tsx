@@ -15,7 +15,7 @@ import {
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
-import { claimSecret, cuesFor, moodOf, secretHere, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
+import { claimSecret, cuesFor, moodOf, rareLeft, secretHere, spendRare, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
 import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
@@ -69,7 +69,9 @@ export type PersonaAct =
   | 'squeeze'
   | 'twirl'
   | 'glance'
-  | 'rewind';
+  | 'rewind'
+  | 'hiccup'
+  | 'bubble';
 
 /** Os atos com linha do tempo (os outros são instantâneos). Bocejo e volta inteira são internos. */
 type Move =
@@ -103,7 +105,9 @@ type Move =
   | 'party'
   | 'squeeze'
   | 'glance'
-  | 'rewind';
+  | 'rewind'
+  | 'hiccup'
+  | 'bubble';
 
 /** No canto, ela não faz os atos de brincadeira: só os discretos e os que respondem à pessoa. */
 const PLAYFUL: PersonaAct[] = ['hop', 'stretch', 'wiggle', 'poke', 'shy', 'spinring', 'peek'];
@@ -249,6 +253,13 @@ const backdropOf = (element: Element) => {
   return document.documentElement.dataset.theme === 'dark' ? [0, 0, 0] : [255, 255, 255];
 };
 
+/** Rascunho: os raros que ela escolhe sozinha (segredos) e o peso de cada um no sorteio. */
+const RARE_ACTS: [PersonaAct, SecretId][] = [
+  ['hiccup', 'soluco'],
+  ['bubble', 'bolha'],
+];
+const RARE_WEIGHT = 0.015;
+
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 /** O ato passou deste instante (s) neste quadro. */
 const crossed = (p: number, dt: number, mark: number) => p >= mark && p - dt < mark;
@@ -312,7 +323,7 @@ export default function Persona({
     let saccadeAt = 0;
     let curious = { y: 0, until: 0 };
     let face: { face: PersonaFace; until: number } | undefined;
-    let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean; cue?: PersonaCue; n?: number } | undefined;
+    let act: { name: Move; t: number; airborne?: boolean; side?: number; pushed?: boolean; cue?: PersonaCue; n?: number; next?: number } | undefined;
     // Rascunho: os passos de um segredo, um depois do outro.
     let queue: PersonaCue[] = [];
     // Rascunho: quando ela fez algo pela última vez (desfazer só vale logo depois).
@@ -321,6 +332,13 @@ export default function Persona({
     let hourMood = secrets ? moodOf() : undefined;
     let moodAt = 0;
     const FIREWORKS_KEY = 'giro-persona-fireworks';
+    // Rascunho: os raros. Roncando (um segredo), um eco lento a cada respiração; o anel que saiu
+    // rolando no espirro forte; as bolhas de sabão.
+    let snoring = false;
+    let dozeSince = 0;
+    const roll = { goal: 0, last: 0 };
+    live.bubbles = [];
+    live.bubbleRise = (60 * 48) / size;
     // O último ato que ela escolheu sozinha: o próximo é outro.
     let lastIdle: PersonaAct | undefined;
     // Humor, reações e brincadeiras.
@@ -355,6 +373,7 @@ export default function Persona({
     };
     const fallAsleep = () => {
       dozing = true;
+      dozeSince = live.time;
       dozeLock = live.time + 3;
       act = undefined;
     };
@@ -369,6 +388,7 @@ export default function Persona({
       switch (name) {
         case 'doze':
           // Em destaque, boceja antes; no canto, só fecha os olhos.
+          if (cue?.variant === 'snore') snoring = true;
           if (behavior.playful || cue) act = { name: 'yawn', t: 0, cue };
           else fallAsleep();
           return;
@@ -878,10 +898,22 @@ export default function Persona({
           const own = glad && behavior.playful ? GLAD_ACTS : behavior.acts;
           // Rascunho: o humor da hora muda o peso de cada ato.
           const pool = own.map(([name, weight]): [PersonaAct, number] => [name, weight * (hourMood?.weights[name] ?? 1)]);
-          let next = pick(pool);
+          // Rascunho: os raros (segredos) entram com peso baixo, no máximo um por sessão.
+          const rares = secrets && rareLeft() ? RARE_ACTS.filter(([, id]) => here(id)) : [];
+          let next = pick([...pool, ...rares.map(([name]): [PersonaAct, number] => [name, RARE_WEIGHT])]);
           for (let tries = 0; next === lastIdle && tries < 6; tries++) next = pick(pool);
           lastIdle = next;
-          start(next);
+          const rare = rares.find(([name]) => name === next)?.[1];
+          // Às vezes, o ato comum vira raro: pegar a mosca (1 em 5), o espirro forte (1 em 8).
+          const variant =
+            secrets && rareLeft() && next === 'fly' && here('mosca') && Math.random() < 1 / 5
+              ? 'mosca'
+              : secrets && rareLeft() && next === 'sneeze' && here('espirro-forte') && Math.random() < 1 / 8
+                ? 'espirro-forte'
+                : undefined;
+          if (rare || variant) spendRare(rare ?? (variant as SecretId));
+          if (variant) play(cuesFor(variant as SecretId));
+          else start(next);
         }
         actAt = t + random(...behavior.actEvery) * (glad ? 0.4 : 1);
       }
@@ -1120,8 +1152,19 @@ export default function Persona({
               lift.v = 0;
               jelly += 0.4;
               face = { face: 'happy', until: t + 0.9 };
+              // Rascunho: pegou a mosca (um raro): fica orgulhosa.
+              if (act.cue?.variant === 'catch') mood = { kind: 'glad', until: t + REACT.glad };
               act = undefined;
-            } else [wantX, wantY] = [0, -0.8];
+            } else {
+              [wantX, wantY] = [0, -0.8];
+              // Rascunho: no alto do pulo, "nhac": fecha os olhos e achata.
+              if (act.cue?.variant === 'catch' && !act.pushed && lift.v > -4) {
+                act.pushed = true;
+                face = { face: 'closed', until: t + 0.3 };
+                stretch.speed -= 6;
+                jelly += 0.4;
+              }
+            }
             break;
           case 'hum': {
             // Cantarola: olhos felizes, a cabeça balança no ritmo, acena a cada batida e solta
@@ -1154,6 +1197,20 @@ export default function Persona({
               lift.v = -18;
               face = { face: 'squint', until: t + 0.35 };
               if (live.talkWaves.length < TALK.waveMax) live.talkWaves.push(0);
+            } else if (act.cue?.variant === 'big') {
+              // Rascunho: o espirro forte (um raro): o anel sai rolando para a esquerda; ela olha,
+              // vai buscar com pulinhos e ele volta ao lugar.
+              if (crossed(p, dt, 1.2)) roll.goal = -(place === 'corner' ? 6 : Math.min(24, (40 * 48) / size));
+              if (p > 1.2 && p < 2.4) [wantX, wantY] = [-1, 0.2];
+              if (p < 2.4 && crossed(p, dt, 1.6)) face = { face: 'surprised', until: t + 0.6 };
+              if (crossed(p, dt, 2.4) || crossed(p, dt, 2.9)) {
+                lift.v = -20;
+                stretch.speed += 4;
+                push = -2;
+              }
+              if (crossed(p, dt, 3.1)) roll.goal = 0;
+              if (p > 3.1) face = { face: 'happy', until: t + 0.2 };
+              if (p > 4) act = undefined;
             } else if (crossed(p, dt, 1.6)) face = { face: 'surprised', until: t + 0.6 };
             else if (p > 2.4) act = undefined;
             break;
@@ -1325,6 +1382,34 @@ export default function Persona({
             }
             break;
           }
+          case 'hiccup':
+            // Soluço: por uns 4 s, pulinhos curtos em ritmo irregular, surpresa a cada um.
+            if (p >= (act.next ?? 0.2)) {
+              lift.v = -15;
+              stretch.speed += 4;
+              jelly += 0.25;
+              face = { face: 'surprised', until: t + 0.18 };
+              act.next = p + random(0.45, 1);
+            }
+            if (p > 4) act = undefined;
+            break;
+          case 'bubble':
+            // Bolha de sabão: enche (estica), sopra uma bolha e a acompanha com os olhos até estourar.
+            if (p < 0.4) stretchGoal = 1 + p * 0.3;
+            else if (!act.pushed) {
+              act.pushed = true;
+              live.bubbles?.push(0);
+              stretch.speed -= 4;
+              jelly += 0.3;
+            } else {
+              const bubble = live.bubbles?.[0];
+              [wantX, wantY] = [bubble === undefined ? 0 : Math.sin(bubble * 7) * 0.3, -1];
+              if (bubble === undefined) {
+                face = { face: 'happy', until: t + 0.8 };
+                act = undefined;
+              }
+            }
+            break;
           case 'glance':
             // Olha para um lado (a seta, o foco) por 1 s e pisca ao voltar.
             [wantX, wantY] = [act.cue?.x ?? 0, act.cue?.y ?? 0];
@@ -1358,6 +1443,14 @@ export default function Persona({
         }
       }
       if (dozing) stretchGoal = 0.94 + 0.05 * Math.sin(t * 1.3);
+      // Rascunho: cochilando há mais de 20 s, às vezes ronca (um raro): um eco lento a cada respiração.
+      if (dozing && !snoring && secrets && t - dozeSince > 20 && here('ronco') && rareLeft()) {
+        snoring = true;
+        spendRare('ronco');
+      }
+      if (!dozing) snoring = false;
+      else if (snoring && Math.floor((t * 1.3) / (2 * Math.PI)) !== Math.floor(((t - dt) * 1.3) / (2 * Math.PI)) && live.talkWaves.length < TALK.waveMax)
+        live.talkWaves.push(0);
       if (ringOpen && act?.name !== 'spinring' && t > ringOpenUntil) ringOpen = false;
       // Rascunho: segurada, vira massinha e achata enquanto o botão estiver pressionado.
       if (hold.held && !hold.drag) {
@@ -1423,11 +1516,17 @@ export default function Persona({
         if (lift.y >= 0 && lift.v > 0 && act?.name !== 'hop') lift.v = 0;
       }
       jelly = Math.min(1.2, jelly) * Math.exp(-dt * 2.4);
-      const ringGoal = { x: live.gazeX * pose.gaze * 0.35, y: live.gazeY * pose.gaze * 0.35, stretch: 1 + (stretch.value - 1) * 0.25 };
+      // O anel rolando (espirro forte): vai para o lado e gira na proporção do caminho.
+      live.bubbles = (live.bubbles ?? []).map((progress) => progress + dt / 2).filter((progress) => progress < 1);
+      const ringGoal = { x: roll.goal + live.gazeX * pose.gaze * 0.35, y: live.gazeY * pose.gaze * 0.35, stretch: 1 + (stretch.value - 1) * 0.25 };
       ring.vx += (BODY.ring.stiffness * (ringGoal.x - ring.x) - BODY.ring.damping * ring.vx) * dt;
       ring.vy += (BODY.ring.stiffness * (ringGoal.y - ring.y) - BODY.ring.damping * ring.vy) * dt;
       ring.vs += (BODY.ring.stiffness * (ringGoal.stretch - ring.stretch) - BODY.ring.damping * ring.vs) * dt;
       ring.x += ring.vx * dt;
+      if (roll.goal || roll.last) {
+        live.ringTurn = (live.ringTurn + ((ring.x - roll.last) / 16) * (180 / Math.PI) + 360) % 360;
+        roll.last = Math.abs(ring.x) < 0.05 && !roll.goal ? 0 : ring.x;
+      }
       ring.y += ring.vy * dt;
       ring.stretch += ring.vs * dt;
       const bobGoal = current === 'speaking' ? -talk.level * TALK.bob : 0;
@@ -1551,7 +1650,7 @@ export default function Persona({
       document.removeEventListener('selectionchange', onSelect);
       fire.current = undefined;
     };
-  }, [signal, uid, behavior, secrets]);
+  }, [signal, uid, behavior, secrets, size]);
 
   return (
     <svg

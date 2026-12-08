@@ -86,6 +86,12 @@ export const SECRETS = {
   sexta: { where: ['corner', 'reception'], cues: [cue('hum')] },
   calendario: { where: ['corner', 'reception'], cues: [cue('party', { variant: 'big' })] },
   esconde: { where: ['corner', 'reception'], cues: [cue('look')] },
+  // Raros: entram no sorteio dos atos dela (Persona.tsx), no máximo um por sessão.
+  soluco: { where: ['corner', 'reception'], cues: [cue('hiccup')], rare: true },
+  bolha: { where: ['corner', 'reception'], cues: [cue('bubble')], rare: true },
+  mosca: { where: ['corner', 'reception'], cues: [cue('fly', { variant: 'catch' })], rare: true },
+  'espirro-forte': { where: ['corner', 'reception'], cues: [cue('sneeze', { variant: 'big' })], rare: true },
+  ronco: { where: ['corner', 'reception'], cues: [cue('doze', { variant: 'snore' })], rare: true },
 } satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
@@ -286,6 +292,23 @@ export function moodOf(now = new Date()): PersonaMood {
   }
   return mood;
 }
+
+/** Os raros: no máximo um por sessão (aba). */
+const RARE_KEY = 'giro-persona-rare';
+export const rareLeft = () => {
+  try {
+    return !sessionStorage.getItem(RARE_KEY);
+  } catch {
+    return false;
+  }
+};
+export const spendRare = (id: SecretId) => {
+  try {
+    sessionStorage.setItem(RARE_KEY, id);
+  } catch {
+    // Sem armazenamento: sem raros.
+  }
+};
 
 /** As recargas recentes desta aba. */
 const RELOADS_KEY = 'giro-persona-reloads';
