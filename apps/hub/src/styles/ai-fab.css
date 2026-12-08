@@ -115,6 +115,8 @@ svg.persona[data-outline] {
   max-width: 260px;
   text-align: left;
   text-wrap: pretty;
+  /* Uma quebra de linha no texto vale (o cumprimento com o nome dela). */
+  white-space: pre-line;
   opacity: 0;
   transform: translateY(8px) scale(0.5);
   /* Nasce da ponta, que fica sobre o centro dela (28 px da direita do círculo de 56). */

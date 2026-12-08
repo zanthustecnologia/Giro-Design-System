@@ -211,7 +211,7 @@ Se os olhos forem aprovados, a regra vira: **"Dentro da forma, só os olhos, rec
 3. **Quanto ela age no canto.** No rascunho, ela faz todos os atos no canto, a cada 8 a 18 s. Falta ver, com uso de verdade, se isso e as falas sozinha distraem quem trabalha.
 4. **Cochilar no canto.** Ela cochila depois de 90 s parada. Pode passar a ideia de "desligada".
 5. **Os nomes e o tom.** Se ela ganhar rosto, a voz em primeira pessoa (`persona-voice.ts`) pode ficar mais calorosa, sem perder as regras: frases curtas, sem exclamação, sem propaganda.
-6. **O nome dela: Chu.** Decidido em 08/12/2026 (Gi, Lume, Pião e ficar sem nome foram descartados). Por enquanto, o nome só existe no segredo do console: escrever "Chu" a deixa tímida. Falta decidir onde mais ele aparece (a apresentação no console, `/ia/personalidade`, o rótulo do botão).
+6. **O nome dela: Chu.** Decidido em 08/12/2026 (Gi, Lume, Pião e ficar sem nome foram descartados). Ela se apresenta pelo nome no cumprimento do canto (com a linha quebrada depois do nome, para caber no balão), na apresentação do console e na recepção de Giro e IA; escrever "Chu" no console a deixa tímida. Falta decidir o rótulo do botão (hoje "Usar com IA") e o texto de `/ia/personalidade`.
 7. **Ela e o design.** Sem componente nem plugin no Figma. Faz sentido ela reagir no Hub ao que o Giro tem (por exemplo, nas páginas de componentes e tokens), mas ainda não foi desenhado.
 8. **Só uma tarefa.** Com uma tarefa, o texto copiado ainda leva as instruções gerais do Giro; a tarefa só destaca as páginas que servem. Decidir se "Só uma tarefa" deve levar apenas o que ela encontrou.
 

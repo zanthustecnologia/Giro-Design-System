@@ -24,7 +24,7 @@ const sentence = (text: string) => (text.charAt(0).toLowerCase() + text.slice(1)
 
 export const VOICE = {
   /** A apresentação, na primeira vez da sessão. A última frase fica. */
-  intro: ['Olá!', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Escolha o que levar e como. Depois é só copiar.'],
+  intro: ['Olá! Eu sou a Chu.', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Escolha o que levar e como. Depois é só copiar.'],
   found: (names: string[]) => `Vou destacar ${listNames(names)}. Copie e cole na sua IA.`,
   whole: 'Não achei nada específico, então levo o Giro inteiro. Copie e cole na sua IA.',
   /** Numa diretriz, num padrão ou num estilo, o pedido final da apresentação vira este. */
@@ -101,7 +101,7 @@ export const VOICE = {
     `O Giro mudou desde que você o fixou ${where} (${from} → ${to}). Troque o arquivo no projeto da IA.`,
   /** Na visão geral de Giro e IA: ela recebe a pessoa e apresenta os caminhos. A última frase fica. */
   hub: [
-    'Olá! Eu sou a personalidade do Giro para IA.',
+    'Olá! Eu sou a Chu, a personalidade do Giro para IA.',
     'Eu levo o Giro para a sua IA, e ela cria só com o que existe nele.',
     'Escolha um caminho e eu conto como ele funciona.',
   ],
@@ -124,7 +124,8 @@ export const VOICE = {
   /** Rascunho: o balão do botão do canto. Passando o mouse, e na primeira vez da sessão. */
   fab: {
     hover: 'Te ajudo com o Giro.',
-    hello: 'Olá! Te ajudo com o Giro.',
+    /** A quebra de linha depois do nome é de propósito: inteira, a frase não cabe no balão. */
+    hello: 'Olá! Eu sou a Chu.\nTe ajudo com o Giro.',
   },
   /**
    * Rascunho: o comentário ao chegar numa página (lib/persona-arrival.ts escolhe). Sai do que o
