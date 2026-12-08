@@ -265,41 +265,12 @@
   pointer-events: none;
 }
 
-.button.button-lg.buttonLoading {
-  @include buttonSize(var(--button-lg-height), var(--button-lg-padding-inline), var(--button-lg-min-width));
-  
-  &.buttonWithIcon {
-    &.buttonIconPosition-left,
-    &.buttonIconPosition-right,
-    &.buttonIconPosition-both,
-    &.buttonNoContent {
-      padding: 0 scale(var(--button-lg-padding-inline));
-    }
-  }
-}
-
-.button.button-sm.buttonLoading {
-  @include buttonSize(var(--button-sm-height), var(--button-sm-padding-inline), var(--button-sm-min-width));
-  
-  &.buttonWithIcon {
-    &.buttonIconPosition-left,
-    &.buttonIconPosition-right,
-    &.buttonIconPosition-both,
-    &.buttonNoContent {
-      padding: 0 scale(var(--button-sm-padding-inline));
-    }
-  }
-}
-
 .buttonContentHidden {
   display: flex;
   align-items: center;
   gap: scale(var(--button-gap));
   opacity: 0;
   pointer-events: none;
-  font-size: scale(var(--font-size-16));
-
-  @include iconSize(var(--font-size-16));
 }
 
 .buttonLoadingSpinner {
