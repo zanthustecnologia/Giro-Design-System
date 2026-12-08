@@ -205,32 +205,6 @@ const PAINT_MS = 3000;
 /** Pequena (abaixo de 80 px), um quadro a cada 1/30 s (com folga para a tela de 60 Hz). */
 const SMALL_FRAME_MS = 1000 / 30 - 4;
 
-/** A cor de verdade (rgb) de qualquer cor CSS, desenhando um ponto. */
-const rgbOf = (() => {
-  let context: CanvasRenderingContext2D | null | undefined;
-  return (color: string) => {
-    context ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    if (!context) return undefined;
-    context.clearRect(0, 0, 1, 1);
-    context.fillStyle = color;
-    context.fillRect(0, 0, 1, 1);
-    const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
-    return a ? [r, g, b] : undefined;
-  };
-})();
-const luminance = ([r, g, b]: number[]) => {
-  const linear = (value: number) => ((value /= 255) <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
-};
-/** O fundo atrás dela: o primeiro ancestral com fundo de cor. */
-const backdropOf = (element: Element) => {
-  for (let node: Element | null = element; node; node = node.parentElement) {
-    const rgb = rgbOf(getComputedStyle(node).backgroundColor);
-    if (rgb) return rgb;
-  }
-  return document.documentElement.dataset.theme === 'dark' ? [0, 0, 0] : [255, 255, 255];
-};
-
 /** Os raros que ela escolhe sozinha (segredos) e o peso de cada um no sorteio. */
 const RARE_ACTS: [PersonaAct, SecretId][] = [
   ['hiccup', 'soluco'],
@@ -699,17 +673,9 @@ export default function Persona({
     const paint = (color: string) => {
       const svgElement = element as unknown as SVGSVGElement;
       svgElement.style.color = color;
-      // Quase da cor do fundo (contraste abaixo de 1,5:1): ganha um contorno enquanto durar.
-      // A cor vem do token (a do elemento ainda está na transição).
-      const name = color.match(/^var\((--[^)]+)\)$/)?.[1];
-      const own = rgbOf(name ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() : color);
-      const back = backdropOf(element.parentElement ?? element);
-      const [light, dark] = own ? [luminance(own), luminance(back)].sort((a, b) => b - a) : [1, 0];
-      if ((light + 0.05) / (dark + 0.05) < 1.5) svgElement.dataset.outline = '';
       window.clearTimeout(paintTimer);
       paintTimer = window.setTimeout(() => {
         svgElement.style.color = '';
-        delete svgElement.dataset.outline;
       }, PAINT_MS);
     };
     // Voltou à aba depois de um tempo: boas-vindas.
@@ -1662,7 +1628,6 @@ export default function Persona({
       // A cor do token não fica presa se o efeito recomeçar no meio dela.
       window.clearTimeout(paintTimer);
       (element as unknown as SVGSVGElement).style.color = '';
-      delete (element as unknown as SVGSVGElement).dataset.outline;
       window.clearTimeout(fireworks);
       document.removeEventListener('copy', onCopy);
       window.removeEventListener(PERSONA_COPIED_EVENT, onCopy);

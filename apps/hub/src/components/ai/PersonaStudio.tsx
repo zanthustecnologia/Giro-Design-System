@@ -80,7 +80,7 @@ const ACT_GROUPS: { label: string; acts: { act: PersonaAct; label: string; state
 
 /** Os segredos, na ordem do registro: o número é a posição. */
 const SECRET_LIST = (Object.keys(SECRETS) as SecretId[]).map((id, index) => ({ id, n: index + 1, ...SECRET_NOTES[id] }));
-/** As cores de exemplo para o segredo da cor (a última é quase o fundo: ganha o contorno). */
+/** As cores de exemplo para o segredo da cor. */
 const PAINT_TOKENS = [
   { value: '--color-text-alert', label: 'Alerta' },
   { value: '--color-text-success', label: 'Sucesso' },
