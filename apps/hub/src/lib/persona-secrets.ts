@@ -56,8 +56,8 @@ export const SECRETS = {
   enter3: { where: ['console'], cues: [cue('stomp')] },
   // Gestos com ela. Segurar, puxar e a rodinha são manipulação direta: sem intervalo.
   cliques: { where: ['reception'], cues: [cue('faint'), cue('sneeze')] },
-  segurar: { where: ['corner', 'reception'], cues: [cue('squish')], cooldown: 0 },
-  puxar: { where: ['corner', 'reception'], cues: [cue('sling')], cooldown: 0 },
+  segurar: { where: ['reception'], cues: [cue('squish')], cooldown: 0 },
+  puxar: { where: ['reception'], cues: [cue('sling')], cooldown: 0 },
   carinho: { where: ['corner', 'reception'], cues: [cue('pet')] },
   cocegas: { where: ['corner', 'reception'], cues: [cue('laugh')] },
   volta: { where: ['reception'], cues: [cue('dizzy')] },
@@ -259,6 +259,8 @@ let moodOverride: { id: SecretId; until: number } | undefined;
 export const forceMood = (id: SecretId, ms = 30_000) => {
   moodOverride = { id, until: Date.now() + ms };
 };
+/** Se há um humor forçado agora (a Persona o aplica na hora, mesmo com os segredos desligados). */
+export const moodForced = () => !!moodOverride && Date.now() < moodOverride.until;
 
 export function moodOf(now = new Date()): PersonaMood {
   const mood: PersonaMood = { ids: [], dozeFactor: 1, weights: {}, newYear: false };
@@ -331,9 +333,16 @@ const DETECTORS: (() => () => void)[] = [
     let last = window.innerWidth;
     let squeezed = false;
     let full = false;
+    let ratio = window.devicePixelRatio;
     const onResize = () => {
       const width = window.innerWidth;
-      if (last >= 360 && width < 360) {
+      // O zoom do navegador também muda o tamanho da janela em px: não é a pessoa mexendo nela.
+      const zoomed = window.devicePixelRatio !== ratio;
+      ratio = window.devicePixelRatio;
+      if (zoomed) {
+        last = width;
+        squeezed = false;
+      } else if (last >= 360 && width < 360) {
         squeezed = true;
         emitSecret('estreita');
       } else if (squeezed && width > 480) {
@@ -344,7 +353,7 @@ const DETECTORS: (() => () => void)[] = [
       // No toque (celular, tablet), a janela já ocupa a tela: só vale a tela cheia de verdade.
       const coarse = window.matchMedia('(pointer: coarse)').matches;
       const fills = !!document.fullscreenElement || (!coarse && width >= screen.width && window.innerHeight >= screen.height - 1);
-      if (fills && !full) emitSecret('tela-cheia');
+      if (fills && !full && !zoomed) emitSecret('tela-cheia');
       full = fills;
     };
     window.addEventListener('resize', onResize, { passive: true });
@@ -375,8 +384,9 @@ const DETECTORS: (() => () => void)[] = [
         emitSecret('konami');
         return;
       }
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
-        emitSecret('desfazer');
+      // Desfazer (não refazer). Vai sem reserva: a Persona só reserva se fez algo há pouco.
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z') {
+        emitSecret('desfazer', {}, true);
         return;
       }
       const arrow = ARROWS[event.key];
@@ -466,7 +476,8 @@ const DETECTORS: (() => () => void)[] = [
     }
     const orientation = typeof screen !== 'undefined' ? screen.orientation : undefined;
     if (orientation) {
-      const onTurn = () => emitSecret('virar', { side: orientation.angle === 90 ? -1 : 1 });
+      // Só ao deitar o celular; voltar para retrato não conta.
+      const onTurn = () => orientation.type.startsWith('landscape') && emitSecret('virar', { side: orientation.angle === 90 ? -1 : 1 });
       orientation.addEventListener('change', onTurn);
       offs.push(() => orientation.removeEventListener('change', onTurn));
     }

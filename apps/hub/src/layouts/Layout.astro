@@ -174,7 +174,7 @@ const logo = logoSvg
     -->
     <div class="hubdock">
       {!isPlayground && <BrandFab client:only="react" />}
-      <AiFab client:only="react" versions={VERSIONS} page={aiPage} arrival={arrival} componentPages={componentPages.length} />
+      <AiFab client:only="react" versions={VERSIONS} page={aiPage} arrival={arrival} componentPages={componentPages.map((component) => component.slug)} />
     </div>
 
     <script>

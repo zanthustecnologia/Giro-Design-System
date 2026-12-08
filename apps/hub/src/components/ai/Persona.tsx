@@ -15,7 +15,7 @@ import {
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
-import { claimSecret, cuesFor, moodOf, rareLeft, secretHere, spendRare, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
+import { claimSecret, cuesFor, moodForced, moodOf, rareLeft, secretHere, spendRare, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
 import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
@@ -335,6 +335,8 @@ export default function Persona({
     // Rascunho: os raros. Roncando (um segredo), um eco lento a cada respiração; o anel que saiu
     // rolando no espirro forte; as bolhas de sabão.
     let snoring = false;
+    // Ronco pedido (o estúdio): espera o bocejo acabar e ela dormir.
+    let snoreNext = false;
     let dozeSince = 0;
     const roll = { goal: 0, last: 0 };
     live.bubbles = [];
@@ -369,10 +371,13 @@ export default function Persona({
     const wake = () => {
       if (!dozing) return;
       dozing = false;
+      snoreNext = false;
       start('startle');
     };
     const fallAsleep = () => {
       dozing = true;
+      snoring = snoreNext;
+      snoreNext = false;
       dozeSince = live.time;
       dozeLock = live.time + 3;
       act = undefined;
@@ -388,7 +393,7 @@ export default function Persona({
       switch (name) {
         case 'doze':
           // Em destaque, boceja antes; no canto, só fecha os olhos.
-          if (cue?.variant === 'snore') snoring = true;
+          snoreNext = cue?.variant === 'snore';
           if (behavior.playful || cue) act = { name: 'yawn', t: 0, cue };
           else fallAsleep();
           return;
@@ -480,13 +485,14 @@ export default function Persona({
       twirl = 0;
       // A expressão do ato anterior não fica por cima (os olhos felizes do fim de um giro).
       face = undefined;
+      snoreNext = false;
       if (dozing && cues[0].act !== 'doze') dozing = false;
       activeAt = live.time;
       queue = [...cues];
     };
     fire.current = (id, detail) => {
-      // Desfazer: só se ela fez algo nos últimos 10 s.
-      if (id === 'desfazer' && live.time - lastActAt > 10) return;
+      // Desfazer: só se ela fez algo nos últimos 10 s. Chega sem reserva: só reserva se for valer.
+      if (id === 'desfazer' && (live.time - lastActAt > 10 || !claimSecret('desfazer'))) return;
       // O ponteiro voltou: o lado dele, a partir dela.
       if (detail.pointerX !== undefined) {
         const from = element.getBoundingClientRect();
@@ -577,8 +583,6 @@ export default function Persona({
         if (!hold.drag && Math.hypot(px, py) > GESTURE.drag && here('puxar') && claimSecret('puxar')) {
           hold.drag = true;
           window.clearTimeout(hold.timer);
-      window.clearTimeout(paintTimer);
-      window.clearTimeout(fireworks);
           wake();
         }
         if (hold.drag) {
@@ -643,7 +647,7 @@ export default function Persona({
     let lastScroll = window.scrollY;
     // Um clique nela: as cutucadas.
     const onPress = () => start('poke');
-    // Rascunho: depois de segurar ou puxar, o clique de soltar não abre o console.
+    // Rascunho: depois de segurar ou puxar, o clique de soltar não conta como clique (só na recepção: no botão do canto, o clique sempre abre o console).
     const swallow = (event: Event) => event.stopPropagation();
     const onDown = (event: Event) => {
       const down = event as PointerEvent;
@@ -719,7 +723,7 @@ export default function Persona({
       svgElement.style.color = color;
       // Quase da cor do fundo (contraste abaixo de 1,5:1): ganha um contorno enquanto durar.
       // A cor vem do token (a do elemento ainda está na transição).
-      const name = color.match(/^var((--[^)]+))$/)?.[1];
+      const name = color.match(/^var\((--[^)]+)\)$/)?.[1];
       const own = rgbOf(name ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() : color);
       const back = backdropOf(element.parentElement ?? element);
       const [light, dark] = own ? [luminance(own), luminance(back)].sort((a, b) => b - a) : [1, 0];
@@ -775,10 +779,13 @@ export default function Persona({
     if (hourMood?.newYear) {
       try {
         const today = new Date().toDateString();
-        if (localStorage.getItem(FIREWORKS_KEY) !== today) {
-          localStorage.setItem(FIREWORKS_KEY, today);
-          fireworks = window.setTimeout(() => claimSecret('calendario') && play(cuesFor('calendario')), 1500);
-        }
+        // O dia só fica marcado quando os fogos saem (o efeito pode recomeçar antes).
+        if (localStorage.getItem(FIREWORKS_KEY) !== today)
+          fireworks = window.setTimeout(() => {
+            if (localStorage.getItem(FIREWORKS_KEY) === today || !claimSecret('calendario')) return;
+            localStorage.setItem(FIREWORKS_KEY, today);
+            play(cuesFor('calendario'));
+          }, 1500);
       } catch {
         // Sem armazenamento: sem fogos.
       }
@@ -889,8 +896,10 @@ export default function Persona({
       const wary = mood?.kind === 'wary';
       const glad = mood?.kind === 'glad';
 
-      if (secrets && t - moodAt > 60) {
-        hourMood = moodOf();
+      // O humor forçado (estúdio) entra e sai na hora: revisto a cada segundo enquanto houver.
+      const forced = moodForced();
+      if ((secrets || forced || hourMood) && t - moodAt > (forced || (!secrets && hourMood) ? 1 : 60)) {
+        hourMood = secrets || forced ? moodOf() : undefined;
         moodAt = t;
       }
       // Vontade própria: em estado calmo, de vez em quando faz algo; parada por muito tempo, cochila.
@@ -1649,6 +1658,11 @@ export default function Persona({
       hitArea.removeEventListener('wheel', onWheel);
       hitArea.removeEventListener('click', swallow, { capture: true });
       window.clearTimeout(hold.timer);
+      // A cor do token não fica presa se o efeito recomeçar no meio dela.
+      window.clearTimeout(paintTimer);
+      (element as unknown as SVGSVGElement).style.color = '';
+      delete (element as unknown as SVGSVGElement).dataset.outline;
+      window.clearTimeout(fireworks);
       document.removeEventListener('copy', onCopy);
       window.removeEventListener(PERSONA_COPIED_EVENT, onCopy);
       document.removeEventListener('visibilitychange', onVisible);

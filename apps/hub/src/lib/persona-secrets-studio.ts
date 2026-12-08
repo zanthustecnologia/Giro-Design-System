@@ -38,8 +38,8 @@ export const SECRET_NOTES: Record<SecretId, SecretNote> = {
   atchim: { group: 'Console', name: 'Atchim', trigger: '"atchim"' },
   enter3: { group: 'Console', name: 'Impaciente', trigger: 'Enter 3 vezes seguidas com o campo vazio' },
   cliques: { group: 'Com ela', name: 'Desmaio', trigger: '20 cliques em até 10 s (recepção e estúdio)' },
-  segurar: { group: 'Com ela', name: 'Segurar', trigger: 'Segurar o clique: vira massinha; soltar não abre o console' },
-  puxar: { group: 'Com ela', name: 'Puxar', trigger: 'Segurar e arrastar: estica e volta; soltar rápido é estilingue' },
+  segurar: { group: 'Com ela', name: 'Segurar', trigger: 'Segurar o clique: vira massinha (recepção e estúdio; no botão do canto, o clique sempre abre o console)' },
+  puxar: { group: 'Com ela', name: 'Puxar', trigger: 'Segurar e arrastar: estica e volta; soltar rápido é estilingue (recepção e estúdio)' },
   carinho: {
     group: 'Com ela',
     name: 'Carinho',

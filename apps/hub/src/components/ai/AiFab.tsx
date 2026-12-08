@@ -65,8 +65,8 @@ export interface AiFabProps {
   page?: { title: string; markdown: string };
   /** Rascunho: o que ela comenta ao chegar nesta página (lib/persona-arrival.ts). */
   arrival?: string;
-  /** Rascunho: quantas páginas de componentes o Hub tem (um segredo: visitar todas). */
-  componentPages?: number;
+  /** Rascunho: os endereços (slugs) das páginas de componentes (um segredo: visitar todas). */
+  componentPages?: string[];
 }
 
 const MODES: { value: AiMode; label: string; hint: string }[] = [
@@ -334,15 +334,21 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // Rascunho: um segredo. Na última página de componentes que faltava na sessão, ela comemora.
   useEffect(() => {
     const slug = window.location.pathname.match(/^\/fundamentos\/componentes\/([^/]+)/)?.[1];
-    if (!slug || !componentPages) return;
+    // Só contam as páginas que existem (um endereço errado não conta).
+    if (!slug || !componentPages?.includes(slug)) return;
     try {
-      const seen = JSON.parse(sessionStorage.getItem(COMPONENTS_KEY) ?? '{"pages":[]}') as { pages: string[]; party?: boolean };
+      const read = () => JSON.parse(sessionStorage.getItem(COMPONENTS_KEY) ?? '{"pages":[]}') as { pages: string[]; party?: boolean };
+      const seen = read();
       if (!seen.pages.includes(slug)) seen.pages.push(slug);
-      const party = !seen.party && seen.pages.length >= componentPages;
-      if (party) seen.party = true;
       sessionStorage.setItem(COMPONENTS_KEY, JSON.stringify(seen));
-      if (!party) return;
-      const id = window.setTimeout(() => emitSecret('componentes'), 2500);
+      if (seen.party || !componentPages.every((page) => seen.pages.includes(page))) return;
+      // A festa só fica marcada quando acontece: saiu da página antes, ela comemora na próxima.
+      const id = window.setTimeout(() => {
+        const now = read();
+        if (now.party || !claimSecret('componentes')) return;
+        sessionStorage.setItem(COMPONENTS_KEY, JSON.stringify({ ...now, party: true }));
+        emitSecret('componentes', {}, true);
+      }, 2500);
       return () => window.clearTimeout(id);
     } catch {
       // Sem armazenamento: sem contagem.
@@ -896,8 +902,9 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                         // Parou de digitar: pensa um instante; depois encontra (se achou algo
                         // novo) e responde.
                         typingTimer.current = window.setTimeout(() => {
-                          // A última palavra também conta quando a pessoa para de digitar.
-                          const last = secretWord(value, `${value} `);
+                          // A última palavra também conta quando a pessoa para de digitar
+                          // (se escreveu por último; apagar até sobrar uma palavra não conta).
+                          const last = value.length > task.length && secretWord(value, `${value} `);
                           if (last) secret(last.id, last.detail);
                           setTyping(false);
                           setPondering(true);
