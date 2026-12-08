@@ -167,7 +167,10 @@ export function auditDart(code: string): DartFinding[] {
   return [...new Map(issues.map((issue) => [issue.text, issue])).values()];
 }
 
-/** Whether a snippet is Dart (Flutter) code rather than JSX or CSS. */
+/**
+ * Whether a snippet is Dart (Flutter) code rather than JSX or CSS. A Giro widget call counts,
+ * with type arguments too (`GiroAutocomplete<String>(`).
+ */
 export function looksLikeDart(code: string): boolean {
-  return /import\s+'package:|\bWidget\s+build\s*\(|\b(?:StatelessWidget|StatefulWidget|MaterialApp|Scaffold|EdgeInsets|BuildContext|GiroTokens|GiroColorScheme)\b|\bconst\s+[A-Z]\w*\(|(?<![<\w])Giro[A-Z]\w*(?:\.\w+)?\(|\b(?:Fluent)?Icons\.\w+/.test(code);
+  return /import\s+'package:|\bWidget\s+build\s*\(|\b(?:StatelessWidget|StatefulWidget|MaterialApp|Scaffold|EdgeInsets|BuildContext|GiroTokens|GiroColorScheme)\b|\bconst\s+[A-Z]\w*\(|(?<![<\w])Giro[A-Z]\w*(?:<[\w\s,<>?]*>)?(?:\.\w+)?\(|\b(?:Fluent)?Icons\.\w+/.test(code);
 }
