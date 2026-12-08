@@ -112,6 +112,42 @@
   color: var(--color-text-secondary);
 }
 
+/* Os segredos: por grupo, cada um com o botão e o gatilho embaixo, em texto pequeno. */
+.pstudio__secrets {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.pstudio__group {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pstudio__group > .pstudio__label {
+  padding-top: var(--space-inset-2xs);
+}
+
+.pstudio__secret-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-stack-2xs) var(--space-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pstudio__secret-list li {
+  display: grid;
+  justify-items: start;
+}
+
+.pstudio__secret-list small {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
 .pstudio__try {
   display: grid;
   gap: var(--space-stack-xs);
@@ -143,5 +179,9 @@
   .pstudio__sizes {
     grid-auto-flow: column;
     border-left: 0;
+  }
+
+  .pstudio__group {
+    flex-direction: column;
   }
 }

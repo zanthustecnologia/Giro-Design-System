@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import Persona, { type PersonaAct, type PersonaSignal } from './Persona';
 import Typed from './Typed';
 import { PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, type PersonaState } from '../../lib/persona';
+import { cuesFor, forceMood, secretsStill, SECRETS, type SecretId } from '../../lib/persona-secrets';
+import { SECRET_GROUPS, SECRET_NOTES } from '../../lib/persona-secrets-studio';
 import { setSketch, sketch, typedAct } from '../../lib/persona-sketch';
 import { readMs, VOICE } from '../../lib/persona-voice';
 
@@ -77,6 +79,16 @@ const ACT_GROUPS: { label: string; acts: { act: PersonaAct; label: string; state
   },
 ];
 
+/** Os segredos, na ordem do registro: o número é a posição. */
+const SECRET_LIST = (Object.keys(SECRETS) as SecretId[]).map((id, index) => ({ id, n: index + 1, ...SECRET_NOTES[id] }));
+/** As cores de exemplo para o segredo da cor (a última é quase o fundo: ganha o contorno). */
+const PAINT_TOKENS = [
+  { value: '--color-text-alert', label: 'Alerta' },
+  { value: '--color-text-success', label: 'Sucesso' },
+  { value: '--color-text-primary', label: 'Texto' },
+  { value: '--color-background-default', label: 'Fundo' },
+];
+
 /** Os tamanhos em que ela aparece no Hub. */
 const SIZES = [
   { size: 28, where: 'Canto' },
@@ -91,6 +103,10 @@ export default function PersonaStudio() {
   const [big, setBig] = useState(true);
   const [soft, setSoft] = useState(true);
   const [dark, setDark] = useState(false);
+  // Os segredos: os gatilhos de verdade na grande, a cor de exemplo e o aviso de movimento reduzido.
+  const [secretsOn, setSecretsOn] = useState(false);
+  const [paintToken, setPaintToken] = useState(PAINT_TOKENS[0].value);
+  const [still, setStill] = useState(false);
   // O campo de conversa: digitando nele, ela ouve de verdade (sem a digitação simulada).
   const [text, setText] = useState('');
   const [typing, setTyping] = useState(false);
@@ -111,6 +127,7 @@ export default function PersonaStudio() {
     setBig(sketch.eyeStyle === 'big');
     setSoft(sketch.soft);
     setDark(document.documentElement.dataset.theme === 'dark');
+    setStill(secretsStill());
   }, []);
 
   const stop = () => {
@@ -206,6 +223,20 @@ export default function PersonaStudio() {
     setPlaying(false);
   };
 
+  // Um segredo, sem o gesto nem o contexto: a sequência dele, a cor escolhida ou o humor por 30 s.
+  const secret = (id: SecretId) => {
+    stop();
+    setState('rest');
+    const { demo } = SECRET_NOTES[id];
+    if (demo === 'paint') {
+      signals.current.forEach(({ current: signal }) => (signal.paint = `var(${paintToken})`));
+      return;
+    }
+    if (demo === 'mood') forceMood(id);
+    const cues = Array.isArray(demo) ? demo : cuesFor(id);
+    signals.current.forEach(({ current: signal }) => (signal.cues = cues));
+  };
+
   const send = (name: PersonaAct) => signals.current.forEach(({ current: signal }) => (signal.act = name));
   const act = (name: PersonaAct, next: PersonaState = 'rest') => {
     stop();
@@ -234,7 +265,7 @@ export default function PersonaStudio() {
   return (
     <div className="pstudio">
       <div className="pstudio__stage">
-        <Persona state={state} size={320} signal={signals.current[0]} />
+        <Persona state={state} size={320} signal={signals.current[0]} secrets={secretsOn ? 'studio' : undefined} />
         {/* A caixa de voz, como no console: o tom muda no Pronto e no erro. */}
         <p
           className="pstudio__voice"
@@ -295,6 +326,41 @@ export default function PersonaStudio() {
             ))}
           </div>
         ))}
+        <section className="pstudio__secrets" aria-label="Segredos">
+          <div className="pstudio__row">
+            <span className="pstudio__label">Segredos</span>
+            <ToggleButton mode="simple" size="sm" label="Segredos ligados" pressed={secretsOn} onPressedChange={setSecretsOn} />
+            <ToggleButton
+              mode="combined"
+              selectionType="single"
+              requireSelection
+              size="sm"
+              value={paintToken}
+              onValueChange={(value: string) => setPaintToken(value)}
+              items={PAINT_TOKENS}
+            />
+          </div>
+          <p className="pstudio__hint">
+            Cada botão mostra o segredo na hora. Com a chave Segredos ligados, os gatilhos de verdade valem na grande, como na
+            recepção: segurar, puxar, cliques, teclado, tema e janela. A cor é a escolhida ao lado.
+            {still && ' O movimento reduzido está ligado: nada dispara sozinho e ela fica parada.'}
+          </p>
+          {SECRET_GROUPS.map((group) => (
+            <div key={group} className="pstudio__group" role="group" aria-label={`Segredos: ${group}`}>
+              <span className="pstudio__label">{group}</span>
+              <ul className="pstudio__secret-list">
+                {SECRET_LIST.filter((item) => item.group === group).map((item) => (
+                  <li key={item.id}>
+                    <Button size="sm" variant="text" onClick={() => secret(item.id)}>
+                      {`${item.n} · ${item.name}`}
+                    </Button>
+                    <small>{item.trigger}</small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
         <div className="pstudio__try">
           <label className="pstudio__label" htmlFor="pstudio-talk">
             Converse com ela

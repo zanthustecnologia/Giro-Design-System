@@ -478,6 +478,8 @@ export default function Persona({
       if (!cues.length) return;
       act = undefined;
       twirl = 0;
+      // A expressão do ato anterior não fica por cima (os olhos felizes do fim de um giro).
+      face = undefined;
       if (dozing && cues[0].act !== 'doze') dozing = false;
       activeAt = live.time;
       queue = [...cues];
