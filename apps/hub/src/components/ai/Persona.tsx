@@ -15,7 +15,7 @@ import {
   type PersonaPose,
   type PersonaState,
 } from '../../lib/persona';
-import { claimSecret, cuesFor, secretHere, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
+import { claimSecret, cuesFor, moodOf, secretHere, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
 import { PERSONA_COPIED_EVENT, sketch } from '../../lib/persona-sketch';
 
 /**
@@ -317,6 +317,10 @@ export default function Persona({
     let queue: PersonaCue[] = [];
     // Rascunho: quando ela fez algo pela última vez (desfazer só vale logo depois).
     let lastActAt = -Infinity;
+    // Rascunho: o humor da hora (segredos): pesa nos atos e no cochilo. Revisto a cada minuto.
+    let hourMood = secrets ? moodOf() : undefined;
+    let moodAt = 0;
+    const FIREWORKS_KEY = 'giro-persona-fireworks';
     // O último ato que ela escolheu sozinha: o próximo é outro.
     let lastIdle: PersonaAct | undefined;
     // Humor, reações e brincadeiras.
@@ -461,6 +465,11 @@ export default function Persona({
     fire.current = (id, detail) => {
       // Desfazer: só se ela fez algo nos últimos 10 s.
       if (id === 'desfazer' && live.time - lastActAt > 10) return;
+      // O ponteiro voltou: o lado dele, a partir dela.
+      if (detail.pointerX !== undefined) {
+        const from = element.getBoundingClientRect();
+        detail = { ...detail, side: Math.sign(detail.pointerX - (from.left + from.width / 2)) || 1 };
+      }
       // O Tab: a direção do que recebeu o foco, a partir dela.
       if (detail.target) {
         const from = element.getBoundingClientRect();
@@ -547,6 +556,7 @@ export default function Persona({
           hold.drag = true;
           window.clearTimeout(hold.timer);
       window.clearTimeout(paintTimer);
+      window.clearTimeout(fireworks);
           wake();
         }
         if (hold.drag) {
@@ -738,6 +748,20 @@ export default function Persona({
     document.addEventListener('visibilitychange', onVisible);
     document.addEventListener('selectionchange', onSelect);
 
+    // Rascunho: no primeiro dia útil do ano, fogos na primeira aparição do dia.
+    let fireworks = 0;
+    if (hourMood?.newYear) {
+      try {
+        const today = new Date().toDateString();
+        if (localStorage.getItem(FIREWORKS_KEY) !== today) {
+          localStorage.setItem(FIREWORKS_KEY, today);
+          fireworks = window.setTimeout(() => claimSecret('calendario') && play(cuesFor('calendario')), 1500);
+        }
+      } catch {
+        // Sem armazenamento: sem fogos.
+      }
+    }
+
     const pose: PersonaPose = { ...PERSONA_POSES[target.current] };
     const keys = Object.keys(pose) as (keyof PersonaPose)[];
     const speed = Object.fromEntries(keys.map((key) => [key, 0])) as Record<keyof PersonaPose, number>;
@@ -843,11 +867,17 @@ export default function Persona({
       const wary = mood?.kind === 'wary';
       const glad = mood?.kind === 'glad';
 
+      if (secrets && t - moodAt > 60) {
+        hourMood = moodOf();
+        moodAt = t;
+      }
       // Vontade própria: em estado calmo, de vez em quando faz algo; parada por muito tempo, cochila.
       // Cautelosa, não brinca; animada, brinca mais e pula mais.
       if (calm && !dozing && !act && t > actAt) {
         if (!wary) {
-          const pool = glad && behavior.playful ? GLAD_ACTS : behavior.acts;
+          const own = glad && behavior.playful ? GLAD_ACTS : behavior.acts;
+          // Rascunho: o humor da hora muda o peso de cada ato.
+          const pool = own.map(([name, weight]): [PersonaAct, number] => [name, weight * (hourMood?.weights[name] ?? 1)]);
           let next = pick(pool);
           for (let tries = 0; next === lastIdle && tries < 6; tries++) next = pick(pool);
           lastIdle = next;
@@ -855,7 +885,7 @@ export default function Persona({
         }
         actAt = t + random(...behavior.actEvery) * (glad ? 0.4 : 1);
       }
-      if (calm && !dozing && act?.name !== 'yawn' && t - activeAt > behavior.dozeAfter) start('doze');
+      if (calm && !dozing && act?.name !== 'yawn' && t - activeAt > behavior.dozeAfter * (hourMood?.dozeFactor ?? 1)) start('doze');
       // Rascunho: o próximo passo de um segredo, quando o anterior termina.
       if (queue.length && !act) {
         const next = queue.shift() as PersonaCue;

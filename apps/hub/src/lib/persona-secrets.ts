@@ -80,6 +80,12 @@ export const SECRETS = {
   escuro: { where: ['corner'], cues: [cue('doze')] },
   'tela-cheia': { where: ['corner'], cues: [cue('stretch')] },
   festa: { where: ['corner'], cues: [cue('party')] },
+  // Tempo e humor: pela hora local, mudam os pesos dos atos dela (moodOf). Os passos aqui são
+  // o que o estúdio mostra. O calendário solta fogos uma vez, na primeira aparição do Ano Novo.
+  madrugada: { where: ['corner', 'reception'], cues: [cue('nodoff')] },
+  sexta: { where: ['corner', 'reception'], cues: [cue('hum')] },
+  calendario: { where: ['corner', 'reception'], cues: [cue('party', { variant: 'big' })] },
+  esconde: { where: ['corner', 'reception'], cues: [cue('look')] },
 } satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
@@ -95,6 +101,8 @@ export interface SecretDetail {
   night?: boolean;
   /** A segunda parte de um segredo (o ponteiro voltou, a janela alargou). */
   after?: boolean;
+  /** Onde o ponteiro voltou (px, na janela). */
+  pointerX?: number;
 }
 
 type Listener = (id: SecretId, detail: SecretDetail) => void;
@@ -135,6 +143,8 @@ export function cuesFor(id: SecretId, detail: SecretDetail = {}): PersonaCue[] {
   if (id === 'duas-janelas' && detail.side) return [cue('cheer', { side: detail.side })];
   // Setas e Tab: ela olha para onde a seta aponta ou para o que recebeu o foco.
   if ((id === 'setas' || id === 'tab') && (detail.x || detail.y)) return [cue('glance', { x: detail.x, y: detail.y })];
+  // Esconde-esconde: o ponteiro voltou; ela olha para ele e dá um pulinho.
+  if (id === 'esconde' && detail.after) return [cue('cheer', { side: detail.side ?? 1 })];
   if (id === 'saudacao') return !detail.fits ? [cue('look')] : detail.night ? [cue('doze')] : SECRETS.saudacao.cues;
   const secret: Secret = SECRETS[id];
   return secret.cues;
@@ -199,6 +209,82 @@ export function themeSecret(): SecretId | undefined {
   const dark = document.documentElement.dataset.theme === 'dark';
   themeAnswer = { at: now, id: party ? 'festa' : dark && Math.random() < 1 / 3 ? 'escuro' : undefined };
   return themeAnswer.id;
+}
+
+/** O aniversário do Giro (mês de 1 a 12, dia). TODO: confirmar a data. Sem data, não há festa. */
+export const GIRO_BIRTHDAY: { month: number; day: number } | null = null;
+
+/** O domingo de Páscoa de um ano (algoritmo de Meeus). */
+const easter = (year: number) => {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  return new Date(year, month - 1, ((h + l - 7 * m + 114) % 31) + 1);
+};
+const sameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const dayOffset = (date: Date, days: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+/** O humor do momento: quanto mais cedo ela cochila e o peso de cada ato. */
+export interface PersonaMood {
+  ids: SecretId[];
+  dozeFactor: number;
+  weights: Partial<Record<PersonaAct, number>>;
+  /** O primeiro dia útil do ano: fogos na primeira aparição do dia. */
+  newYear: boolean;
+}
+
+/** O estúdio liga um humor por um tempo, para ver sem esperar a hora. */
+let moodOverride: { id: SecretId; until: number } | undefined;
+export const forceMood = (id: SecretId, ms = 30_000) => {
+  moodOverride = { id, until: Date.now() + ms };
+};
+
+export function moodOf(now = new Date()): PersonaMood {
+  const mood: PersonaMood = { ids: [], dozeFactor: 1, weights: {}, newYear: false };
+  const forced = moodOverride && Date.now() < moodOverride.until ? moodOverride.id : undefined;
+  const boost = (act: PersonaAct, factor: number) => {
+    mood.weights[act] = (mood.weights[act] ?? 1) * factor;
+  };
+  // Madrugada: boceja mais e cochila na metade do tempo.
+  if ((now.getHours() < 5) || forced === 'madrugada') {
+    mood.ids.push('madrugada');
+    mood.dozeFactor = 0.5;
+    boost('nodoff', 3);
+  }
+  // Sexta depois das 14 h: cantarola e pula o dobro.
+  if ((now.getDay() === 5 && now.getHours() >= 14) || forced === 'sexta') {
+    mood.ids.push('sexta');
+    boost('hum', 2);
+    boost('hop', 2);
+  }
+  // O calendário: Ano Novo (o primeiro dia útil do ano), Carnaval (de sábado à quarta de
+  // cinzas) e o aniversário do Giro.
+  const year = now.getFullYear();
+  let firstWorkday = new Date(year, 0, 2);
+  while (firstWorkday.getDay() === 0 || firstWorkday.getDay() === 6) firstWorkday = dayOffset(firstWorkday, 1);
+  const carnival = dayOffset(easter(year), -50);
+  const inCarnival = now >= carnival && now < dayOffset(carnival, 5);
+  const birthday = GIRO_BIRTHDAY && now.getMonth() + 1 === GIRO_BIRTHDAY.month && now.getDate() === GIRO_BIRTHDAY.day;
+  mood.newYear = sameDay(now, firstWorkday);
+  if (mood.newYear || inCarnival || birthday || forced === 'calendario') {
+    mood.ids.push('calendario');
+    if (inCarnival || forced === 'calendario') boost('wiggle', 4);
+    if (birthday || forced === 'calendario') {
+      boost('hop', 2);
+      boost('idea', 2);
+    }
+  }
+  return mood;
 }
 
 /** As recargas recentes desta aba. */
@@ -298,6 +384,33 @@ const DETECTORS: (() => () => void)[] = [
     return () => {
       document.removeEventListener('visibilitychange', announce);
       channel.close();
+    };
+  },
+  // Esconde-esconde: o ponteiro saiu da janela por mais de 5 s. Ela procura; quando ele volta,
+  // ela o encontra.
+  () => {
+    let timer = 0;
+    let searching = false;
+    const onOut = (event: MouseEvent) => {
+      if (event.relatedTarget) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        searching = true;
+        emitSecret('esconde');
+      }, 5000);
+    };
+    const onBack = (event: MouseEvent) => {
+      window.clearTimeout(timer);
+      if (!searching) return;
+      searching = false;
+      emitSecret('esconde', { after: true, pointerX: event.clientX }, true);
+    };
+    document.addEventListener('mouseout', onOut, { passive: true });
+    document.addEventListener('mouseover', onBack, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('mouseout', onOut);
+      document.removeEventListener('mouseover', onBack);
     };
   },
   // Recarregou três vezes em 20 s: ela chega tonta. Conta uma vez por carregamento.
