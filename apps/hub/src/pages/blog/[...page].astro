@@ -4,17 +4,39 @@ import type { GetStaticPaths } from 'astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import PostList from '../../components/blog/PostList.astro';
 import Layout from '../../layouts/Layout.astro';
-import { getPosts, getUsedCategories, PAGE_SIZE } from '../../lib/blog';
+import { FIRST_PAGE_SIZE, getPosts, getUsedCategories, PAGE_SIZE } from '../../lib/blog';
 import '../../styles/blog.css';
 
-// /blog, /blog/2, /blog/3… O mais recente vira o destaque da primeira página.
-export const getStaticPaths = (async ({ paginate }) => {
+// /blog, /blog/2, /blog/3… O mais recente vira o destaque da primeira página, que leva
+// FIRST_PAGE_SIZE posts além dele; as outras levam PAGE_SIZE. Por isso a paginação é feita aqui,
+// e não com o paginate do Astro, que só conhece um tamanho de página.
+export const getStaticPaths = (async () => {
   const posts = await getPosts();
   const [featured, ...rest] = posts;
-  return paginate(rest, { pageSize: PAGE_SIZE, props: { featured, categories: getUsedCategories(posts) } });
+  const chunks = [rest.slice(0, FIRST_PAGE_SIZE)];
+  for (let start = FIRST_PAGE_SIZE; start < rest.length; start += PAGE_SIZE) {
+    chunks.push(rest.slice(start, start + PAGE_SIZE));
+  }
+  const url = (n: number) => (n === 1 ? '/blog' : `/blog/${n}`);
+  return chunks.map((data, index) => {
+    const currentPage = index + 1;
+    return {
+      params: { page: currentPage === 1 ? undefined : String(currentPage) },
+      props: {
+        data,
+        currentPage,
+        lastPage: chunks.length,
+        prevUrl: currentPage > 1 ? url(currentPage - 1) : undefined,
+        nextUrl: currentPage < chunks.length ? url(currentPage + 1) : undefined,
+        featured,
+        categories: getUsedCategories(posts),
+      },
+    };
+  });
 }) satisfies GetStaticPaths;
 
-const { page, featured, categories } = Astro.props;
+const page = Astro.props;
+const { featured, categories } = page;
 const title = page.currentPage > 1 ? `Blog, página ${page.currentPage}` : 'Blog';
 ---
 
@@ -32,8 +54,8 @@ const title = page.currentPage > 1 ? `Blog, página ${page.currentPage}` : 'Blog
         categories={categories}
         currentPage={page.currentPage}
         lastPage={page.lastPage}
-        prevUrl={page.url.prev}
-        nextUrl={page.url.next}
+        prevUrl={page.prevUrl}
+        nextUrl={page.nextUrl}
       />
     </div>
   </main>

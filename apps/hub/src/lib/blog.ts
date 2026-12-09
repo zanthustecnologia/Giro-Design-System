@@ -17,6 +17,12 @@ export const CATEGORY_LABELS: Record<Category, { one: string; many: string }> = 
 export const PAGE_SIZE = 12;
 
 /**
+ * Posts na primeira página do blog, além do destaque. O destaque ocupa duas vagas da grade,
+ * então a página fica com as mesmas 12 vagas das outras, que fecham as linhas em 3 e em 2 colunas.
+ */
+export const FIRST_PAGE_SIZE = PAGE_SIZE - 2;
+
+/**
  * Posts do mais recente para o mais antigo. Rascunhos entram só no ambiente local
  * (pnpm hub), para quem escreve ver o post pronto; o build de produção nunca os inclui.
  */
