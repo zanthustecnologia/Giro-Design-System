@@ -1,62 +1,72 @@
 ---
-title: "Versão é técnica, geração é cultura"
-description: "Um número de versão diz se uma atualização é segura. Ele não diz o que o sistema está tentando ser. Por que o Giro dá nome aos seus ciclos, e por que esses nomes são de designers."
+title: "Versões e gerações: por que o Giro dá nome aos seus ciclos"
+description: "Um número de versão diz se uma atualização é segura, e nada além disso. Por que um design system precisa de uma segunda medida de tempo, e por que, no Giro, ela leva o nome de designers."
 pubDate: 2026-12-08
 author: src/content/authors/felipe-joaquim.json
 category: bastidores
 tags: ["Gerações", "Visão", "História do design"]
 draft: true
 cover: /images/blog/geracoes-com-nome.svg
-coverAlt: "Uma linha do tempo com dois marcos: Moholy-Nagy, experimentação e Bauhaus, e Aicher, em azul, método e Ulm."
+coverAlt: "Ilustração em duas metades: à esquerda, círculos e barras sobrepostos em vermelho, amarelo e preto, à maneira construtivista; à direita, uma grade de módulos preenchidos por regra em azul-claro, verde e laranja."
 ---
 
-O versionamento semântico é uma das melhores convenções que a engenharia de software já produziu. Três números, uma regra para cada um, e quem atualiza sabe o que esperar: correção, novidade compatível ou mudança que quebra [1]. O Giro segue essa convenção em todos os pacotes.
+Em software, costuma-se aceitar que o número de versão conta a história de um sistema. Quem vê a versão 12 de uma biblioteca supõe que ela é mais madura que a 3, e que entre uma e outra houve uma evolução contínua, mensurável pela distância entre os números. Proponho examinar esse pressuposto, porque a resposta tem consequências práticas para um design system: o que, exatamente, um número de versão mede?
 
-Mas um número de versão responde a uma pergunta só: esta atualização é segura? Ele não diz o que o sistema está tentando ser. A versão 12 do pacote de componentes não conta a ninguém que, naquele período, o time estava construindo as fundações, e não refinando um sistema pronto.
+## O que um número de versão mede
 
-Foi para essa segunda pergunta que criamos as gerações.
+O versionamento semântico é uma das convenções mais bem-sucedidas da engenharia de software [1]. Três números, uma regra para cada um: correção, novidade compatível, mudança que quebra. Quem atualiza sabe o que esperar. O Giro segue essa convenção em todos os pacotes, e não pretendo questioná-la.
 
-## Duas medidas para duas coisas
+O que me interessa é o seu alcance. O versionamento semântico é um contrato sobre compatibilidade, e é bem-sucedido justamente porque não pretende dizer mais do que isso. Uma versão maior pode corresponder à remoção de uma única prop. Uma mudança profunda na concepção do sistema pode chegar numa versão menor, desde que não quebre nada. O número mede o risco de atualizar. Ele não mede a direção.
 
-Um design system muda em dois ritmos. Os pacotes mudam toda semana: um componente novo, uma correção, um token renomeado. O sistema muda raramente: a forma como os tokens se organizam, o que significa ser consistente, para quem ele existe.
+Confundir as duas coisas produz erros simétricos. Há quem infle versões maiores para sinalizar ambição, e há quem esconda mudanças de concepção atrás de números compatíveis. Nos dois casos, o número passa a carregar um significado que a convenção nunca prometeu.
 
-Misturar os dois ritmos num número só causa confusão nos dois sentidos. Uma versão maior pode ser só uma prop removida, e uma mudança de visão pode chegar numa versão menor. Por isso, no Giro, versão e geração são medidas independentes. Os pacotes seguem a sua numeração. A geração muda quando muda o que o sistema pretende ser.
+## Duas temporalidades
 
-A regra que eu repito para o time é curta: **versão de pacote não é geração.** Pacotes de uma mesma geração podem ter números muito diferentes, e isso está certo.
+Um design system vive em dois tempos. No tempo dos pacotes, as mudanças são semanais: um componente novo, uma correção, um token renomeado. No tempo da concepção, as mudanças são raras: a forma como os tokens se organizam, o que significa ser consistente, a quem o sistema serve.
+
+Thomas Kuhn descreveu algo parecido na história da ciência [2]. Durante longos períodos, a ciência avança por acumulação, resolvendo problemas dentro de um conjunto de pressupostos compartilhados, que ele chamou de paradigma. De tempos em tempos, o próprio paradigma muda, e com ele o que conta como problema e o que conta como solução. A analogia tem limites evidentes, porque um design system não é uma ciência. Mas ela ajuda a nomear a diferença: as versões registram o progresso dentro de uma concepção; as gerações registram a troca de concepção.
+
+Por isso, no Giro, versão e geração são medidas independentes. Os pacotes seguem a sua numeração, e a geração muda quando muda o que o sistema pretende ser. Pacotes de uma mesma geração podem ter números muito diferentes, e isso não indica desordem. Indica que cada medida responde à sua própria pergunta.
+
+![Diagrama: duas medidas de tempo. Cada pacote segue a sua numeração: @giro-ds/react na versão 12.8.1, @giro-ds/tokens na 2.0.2, @giro-ds/mcp na 1.2.6 e flutter_giro na 0.5.0. Todos pertencem à mesma geração, Moholy-Nagy, a vigente. A próxima geração, Aicher, ainda não começou.](/images/blog/duas-medidas.webp)
 
 ## Por que nomes, e por que designers
 
-Poderíamos ter chamado as gerações de 1, 2 e 3. Seria mais simples. Mas um número só diz "depois", e eu queria que cada ciclo dissesse "para quê".
+Poderíamos ter numerado as gerações. Um número, porém, só diz "depois". Um nome pode dizer "em direção a quê".
 
-Um nome carrega uma ideia. Quando uma geração recebe o nome de um designer, ela herda uma postura que qualquer pessoa pode estudar. Isso é útil numa decisão difícil: em vez de perguntar "o que a gente acha?", o time pode perguntar "o que esta geração se propôs a fazer?".
+Quando uma geração recebe o nome de um designer, ela importa uma postura que pode ser estudada, discutida e, sobretudo, usada como critério. Diante de uma decisão difícil, a pergunta deixa de ser "o que preferimos?" e passa a ser "o que esta geração se comprometeu a fazer?". O nome funciona como uma restrição deliberada.
 
-Os nomes também são uma forma de reconhecer de onde vem o que fazemos. Design systems não começaram com a web. São herdeiros de um século de gente que tentou transformar decisões visuais em regras que outras pessoas pudessem seguir.
+O risco oposto também existe, e convém reconhecê-lo. Um nome que não restringe decisão alguma é apenas ornamento. A escolha só se justifica se, ao fim de cada geração, for possível dizer em que medida o sistema honrou, ou contrariou, a postura que tomou emprestada.
 
-## Moholy-Nagy: experimentar
+## Moholy-Nagy: a técnica como matéria
 
-A primeira geração homenageia László Moholy-Nagy, professor da Bauhaus. Para ele, a técnica não era um obstáculo ao design, mas a sua matéria-prima. Luz, fotografia, materiais industriais: tudo era território a explorar, e o designer era alguém que investigava antes de concluir [2].
+A primeira geração homenageia László Moholy-Nagy, professor da Bauhaus entre 1923 e 1928. Para ele, a técnica não era obstáculo nem mero meio de execução. A fotografia, a luz e os materiais industriais eram matéria-prima de investigação, e o designer era alguém que experimentava antes de concluir [3].
 
-Essa postura descreve bem o começo do Giro. Construímos a linguagem visual, a primeira arquitetura de tokens, as bibliotecas de componentes e a documentação viva, e boa parte disso foi descoberta no caminho. Os princípios da geração dizem isso: investigar, descobrir, construir.
+Essa postura descreve com honestidade o começo do Giro. Construímos a linguagem visual, a primeira arquitetura de tokens, as bibliotecas de componentes, a documentação viva e o servidor que leva o sistema aos assistentes de código. Boa parte disso foi descoberta no caminho, e os princípios da geração dizem isso: investigar, descobrir, construir.
 
-Experimentar tem um custo, e eu prefiro dizê-lo: deixa marcas. Há decisões dessa fase que hoje faríamos de outro jeito. Não acho isso um defeito. É o preço de construir fundações sem um mapa.
+Experimentar deixa marcas. Há decisões dessa fase que hoje tomaríamos de outro modo. Não vejo nisso um defeito a esconder, mas o registro de um período em que o sistema ainda aprendia o que era.
 
-## Aicher: organizar
+## Aicher: o método como forma
 
-A próxima geração homenageia Otl Aicher, um dos fundadores da Escola de Ulm. Se Moholy-Nagy é o designer que experimenta, Aicher é o que organiza. A identidade dos Jogos Olímpicos de Munique, em 1972, e a da Lufthansa são exemplos de algo raro: um sistema de regras tão claro que muitas pessoas podiam produzir peças diferentes, e todas pareciam vir da mesma mão [3, 4].
+A próxima geração homenageia Otl Aicher, um dos fundadores da Escola Superior da Forma de Ulm. Se Moholy-Nagy é o designer que experimenta, Aicher é o que organiza. A identidade dos Jogos Olímpicos de Munique, em 1972, e a da Lufthansa demonstram algo raro: sistemas de regras tão explícitos que muitas pessoas podiam produzir peças diferentes, e todas pareciam vir da mesma mão [4, 5].
 
-É exatamente o que o Giro precisa agora. A primeira geração nos deu as peças. A próxima precisa organizá-las num método: reestruturar os tokens, dar independência aos pacotes e garantir que produtos e plataformas diferentes falem a mesma língua. Os princípios são organizar, integrar e expandir.
+É disso que o Giro precisa agora. A primeira geração produziu as peças; a próxima precisa organizá-las num método. Isso significa reestruturar os tokens, dar independência aos pacotes e garantir que produtos e plataformas diferentes falem a mesma língua. Os princípios são organizar, integrar e expandir.
 
-## Uma linha que já existe na história
+## Continuidade e ruptura
 
-A sequência não é por acaso. Max Bill, aluno da Bauhaus, foi o primeiro reitor da Escola de Ulm. A passagem da Bauhaus para Ulm foi, em boa medida, a passagem da experimentação para o método: o que uma geração descobriu, a seguinte transformou em sistema.
+A sequência admite uma leitura harmoniosa. Max Bill, aluno da Bauhaus, foi o primeiro reitor de Ulm, e a passagem de uma escola à outra pode ser contada como a passagem natural da experimentação ao método.
 
-Eu gosto dessa coincidência porque ela é também uma promessa. Ela diz que o Giro não vai experimentar para sempre, e que a organização que vem agora só é possível porque houve a fase anterior.
+A história, no entanto, é menos linear. Ulm nasceu em parte como crítica à herança artística da Bauhaus, e o próprio Bill deixou a escola em 1957, depois de um conflito com os professores que, como Aicher, queriam fundar o design no método e na ciência, e não na arte [6]. Prefiro essa versão, menos confortável, à da herança tranquila.
 
-Nenhum nome garante nada sozinho. Mas um nome bem escolhido torna a intenção visível, e uma intenção visível é mais fácil de cobrar.
+Ela tem uma implicação para o Giro. A passagem da experimentação ao método não é um amadurecimento automático. Ela exige renunciar a coisas que a primeira fase valorizava: a liberdade de tentar, a tolerância à exceção, a decisão tomada caso a caso. Dar nome às gerações torna essa renúncia visível e, portanto, discutível.
+
+Nenhum nome garante coisa alguma. Mas uma intenção nomeada pode ser cobrada, e uma intenção implícita pode apenas ser presumida. Se, ao fim da geração Aicher, o sistema estiver mais organizado e menos capaz de aprender, o nome terá servido ao menos para tornar visível essa perda.
 
 ## Referências
 
 1. Preston-Werner, T. *Semantic Versioning 2.0.0*. [semver.org](https://semver.org)
-2. Moholy-Nagy, L. *Vision in Motion*. Chicago: Paul Theobald, 1947.
-3. Aicher, O. *the world as design*. Berlim: Ernst & Sohn, 1994.
-4. Rathgeb, M. *Otl Aicher*. Londres: Phaidon, 2006.
+2. Kuhn, T. S. *The Structure of Scientific Revolutions*. Chicago: University of Chicago Press, 1962.
+3. Moholy-Nagy, L. *Vision in Motion*. Chicago: Paul Theobald, 1947.
+4. Aicher, O. *the world as design*. Berlim: Ernst & Sohn, 1994.
+5. Rathgeb, M. *Otl Aicher*. Londres: Phaidon, 2006.
+6. Spitz, R. *hfg ulm: the view behind the foreground. The political history of the Ulm School of Design, 1953–1968*. Stuttgart: Edition Axel Menges, 2002.
