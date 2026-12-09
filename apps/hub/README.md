@@ -71,7 +71,7 @@ O blog é feito de arquivos Markdown no repositório. Não existe editor no site
 
 1. Crie uma branch a partir da `developer`.
 2. Rode `pnpm hub` e abra <http://localhost:4321/admin>.
-3. Em **Blog**, crie o post. Ele nasce como **rascunho**: aparece no ambiente local com o selo "Rascunho" e fica fora do site publicado.
+3. Em **Blog**, crie o post. Ele nasce como **rascunho**: aparece no ambiente local com o selo "Rascunho" e fica fora do site publicado. No ambiente local, cada post tem um link **Editar no Tina**, que abre o post direto no editor.
 4. Quando o texto estiver pronto, desmarque **Rascunho** e salve. O Tina grava o arquivo em `src/content/blog`.
 5. Faça o commit (inclua as imagens novas de `public/images`) e abra o merge request para a `developer`.
 6. Depois do merge, o pipeline gera o site. O RSS (`/rss.xml`), o sitemap e as prévias de link se atualizam sozinhos.

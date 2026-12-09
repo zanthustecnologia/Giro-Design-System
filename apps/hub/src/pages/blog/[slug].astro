@@ -55,9 +55,15 @@ const SB = '/storybook/?path=/docs/';
       <article class="post">
         <Breadcrumb parents={[{ label: 'Blog', href: '/blog' }]} current={post.data.title} />
 
-        {post.data.draft && (
+        {/* Só no ambiente local: o editor existe com pnpm hub, nunca no site publicado. */}
+        {import.meta.env.DEV && (
           <p class="post-draft" role="note">
-            <strong>Rascunho.</strong> Este post aparece só no ambiente local e fica fora do site publicado.
+            {post.data.draft && (
+              <>
+                <strong>Rascunho.</strong> Este post aparece só no ambiente local e fica fora do site publicado.{' '}
+              </>
+            )}
+            <a href={`/admin/index.html#/collections/edit/blog/${post.id}`}>Editar no Tina</a>
           </p>
         )}
 
