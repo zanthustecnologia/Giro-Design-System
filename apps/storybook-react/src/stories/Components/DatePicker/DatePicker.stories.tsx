@@ -194,17 +194,6 @@ export const ComRestricaoDeDatas: Story = {
   },
 };
 
-export const AlinhamentoDireita: Story = {
-  render: Template,
-  args: {
-    locale: 'pt-br',
-    calendarSide: 'bottom',
-    calendarAlign: 'end',
-    label: 'Data de nascimento',
-    helperText: 'Calendário ancorado à direita',
-  },
-};
-
 export const Escalas: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '96px', alignItems: 'flex-start' }}>

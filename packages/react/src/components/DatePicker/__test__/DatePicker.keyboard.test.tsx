@@ -174,4 +174,86 @@ describe('DatePicker — navegação por teclado no calendário', () => {
     expect(document.activeElement).toBe(input);
     expect(screen.queryByRole('grid')).not.toBeInTheDocument();
   });
+
+  it('com calendarSide="top", ↑ abre o calendário e foca o dia selecionado', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" calendarSide="top" defaultValue={new Date(2024, 0, 15)} />);
+    const input = screen.getByRole('textbox');
+
+    input.focus();
+    await user.keyboard('{ArrowUp}');
+
+    await waitFor(() => expect(focusedDay()).toBe('2024-01-15'));
+    expect(input).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('com o calendário aberto em cima, ↑ leva o foco para ele', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" calendarSide="top" defaultValue={new Date(2024, 0, 15)} />);
+    const input = screen.getByRole('textbox');
+
+    input.focus();
+    await waitFor(() => expect(screen.getByRole('grid')).toBeInTheDocument());
+    await user.keyboard('{ArrowUp}');
+
+    await waitFor(() => expect(focusedDay()).toBe('2024-01-15'));
+  });
+
+  it('com o calendário embaixo, ↑ não faz nada e ↓ continua funcionando', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} />);
+    const input = screen.getByRole('textbox');
+
+    input.focus();
+    await waitFor(() => expect(screen.getByRole('grid')).toBeInTheDocument());
+    await user.keyboard('{ArrowUp}');
+    // Espera alguns frames: o foco no dia é aplicado via requestAnimationFrame
+    await new Promise((r) => setTimeout(r, 100));
+    expect(document.activeElement).toBe(input);
+
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() => expect(focusedDay()).toBe('2024-01-15'));
+  });
+
+  it('com o calendário fechado e calendarSide="bottom", ↑ não abre', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" />);
+    const input = screen.getByRole('textbox');
+
+    input.focus();
+    await user.keyboard('{Escape}');
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+
+    await user.keyboard('{ArrowUp}');
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+    expect(document.activeElement).toBe(input);
+  });
+});
+
+describe('DatePicker — clique no campo', () => {
+  it('depois de escolher um dia com o mouse, clicar no campo reabre o calendário', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} />);
+    const input = screen.getByRole('textbox');
+
+    await user.click(input);
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'true'));
+    await user.click(screen.getByRole('button', { name: /20 de janeiro de 2024/i }));
+
+    await waitFor(() => expect(input).toHaveValue('20/01/2024'));
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+    expect(document.activeElement).toBe(input);
+
+    await user.click(input);
+    expect(input).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('clicar no campo desabilitado não abre o calendário', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" disabled />);
+    const input = screen.getByRole('textbox');
+
+    await user.click(input);
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+  });
 });

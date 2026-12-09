@@ -112,16 +112,28 @@ const DatePicker: React.FC<DatePickerProps> = ({
 
   // O calendário é renderizado num Portal e pode ainda não existir no DOM quando acabou de abrir;
   // tenta por alguns frames até encontrar o dia que deve receber o foco.
-  const focusCalendarDay = (attempt = 0) => {
+  // Com `onlyIfSide`, só foca se o calendário tiver sido desenhado daquele lado do campo.
+  const focusCalendarDay = (attempt = 0, onlyIfSide?: string) => {
     const day = getCalendarDayFocusTarget(calendarContainerRef.current);
-    if (day) {
-      day.focus();
+    const side = onlyIfSide ? getRenderedCalendarSide() : undefined;
+    if (day && side !== null) {
+      if (!onlyIfSide || side === onlyIfSide) day.focus();
       focusDayFrameRef.current = null;
       return;
     }
     if (attempt < 10) {
-      focusDayFrameRef.current = requestAnimationFrame(() => focusCalendarDay(attempt + 1));
+      focusDayFrameRef.current = requestAnimationFrame(() => focusCalendarDay(attempt + 1, onlyIfSide));
     }
+  };
+
+  // Lado em que o Popover realmente desenhou o calendário: ele vira sozinho quando falta espaço,
+  // então pode diferir do calendarSide. Retorna null enquanto o Radix ainda não posicionou o
+  // conteúdo (até lá o wrapper fica fora da tela em translate(0, -200%) e o data-side é o pedido).
+  const getRenderedCalendarSide = () => {
+    const content = calendarContainerRef.current?.closest<HTMLElement>('[data-side]');
+    const wrapper = content?.closest<HTMLElement>('[data-radix-popper-content-wrapper]');
+    if (!content || wrapper?.style.transform.includes('-200%')) return null;
+    return content.getAttribute('data-side');
   };
 
   const handleDateChange = useCallback((newDate: Date | null) => {
@@ -151,6 +163,19 @@ const DatePicker: React.FC<DatePickerProps> = ({
       if (!showCalendar) return;
       if (!isCalendarOpen) setIsCalendarOpen(true);
       focusCalendarDay();
+      return;
+    }
+
+    // ↑: entra no calendário só quando ele está desenhado acima do campo. Fechado, só abre se
+    // calendarSide="top"; mesmo assim, se o Popover o virar para baixo, abre sem mover o foco.
+    if (key === 'ArrowUp') {
+      event.preventDefault();
+      if (!showCalendar) return;
+      if (!isCalendarOpen) {
+        if (calendarSide !== 'top') return;
+        setIsCalendarOpen(true);
+      }
+      focusCalendarDay(0, 'top');
       return;
     }
 
@@ -228,6 +253,14 @@ const DatePicker: React.FC<DatePickerProps> = ({
       return;
     }
     if (!disabled && showCalendar) {
+      setIsCalendarOpen(true);
+    }
+  };
+
+  // Clicar no campo já focado (ex.: depois de escolher um dia, quando o foco volta ao input)
+  // não dispara onFocus, então o clique também abre o calendário
+  const handleInputClick = () => {
+    if (!disabled && showCalendar && !isCalendarOpen) {
       setIsCalendarOpen(true);
     }
   };
@@ -333,6 +366,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
               }}
               onKeyDown={handleKeyDown}
               onFocus={handleFocus}
+              onClick={handleInputClick}
               autoComplete="off"
               value={displayValue}
               helperText={helperText || undefined}

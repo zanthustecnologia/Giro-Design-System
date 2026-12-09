@@ -1504,6 +1504,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Callback chamado quando o foco automático é ativado ao fechar o popover"
       },
       {
+        "name": "onEscapeKeyDown",
+        "type": "(event: KeyboardEvent) => void",
+        "required": false,
+        "description": "Callback chamado quando Escape é pressionado com o popover aberto.\r\nChame `event.preventDefault()` para impedir que o popover feche."
+      },
+      {
         "name": "showArrow",
         "type": "boolean",
         "required": false,
