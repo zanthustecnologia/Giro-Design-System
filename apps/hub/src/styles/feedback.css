@@ -94,9 +94,11 @@
   color: var(--color-text-primary);
 }
 
-.fback__label span {
-  font-weight: var(--font-weight-label);
-  color: var(--color-text-secondary);
+/* O tipo é um grupo de botões, sem mensagem de erro própria: esta segue a do TextArea. */
+.fback__error {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-alert);
 }
 
 .fback__context {

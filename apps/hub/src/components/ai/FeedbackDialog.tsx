@@ -79,7 +79,7 @@ export default function FeedbackDialog() {
   const [type, setType] = useState<FeedbackType | ''>('');
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
-  const [errors, setErrors] = useState<{ message?: string; email?: string }>({});
+  const [errors, setErrors] = useState<{ type?: string; message?: string; email?: string }>({});
   const [context, setContext] = useState({ summary: '', text: '' });
 
   const root = useRef<HTMLDivElement>(null);
@@ -99,6 +99,7 @@ export default function FeedbackDialog() {
   const titleId = useId();
   const voiceId = useId();
   const typeId = useId();
+  const typeErrorId = useId();
 
   const say = (text: string) => {
     setVoice(text);
@@ -272,14 +273,23 @@ export default function FeedbackDialog() {
     const text = message.trim();
     const address = email.trim();
     const problems = {
+      type: type ? undefined : 'Escolha o tipo.',
       message: text ? undefined : 'Escreva a mensagem.',
       email: address && !looksLikeEmail(address) ? 'Confira o e-mail.' : undefined,
     };
     setErrors(problems);
-    if (problems.message || problems.email) {
-      say(problems.message ? VOICE.feedback.empty : VOICE.feedback.email);
+    // O primeiro problema, de cima para baixo: ela diz o que falta e o foco vai até lá.
+    const first = problems.type
+      ? { line: VOICE.feedback.type, at: '.fback__type button' }
+      : problems.message
+        ? { line: VOICE.feedback.empty, at: 'textarea' }
+        : problems.email
+          ? { line: VOICE.feedback.email, at: 'input[type="email"]' }
+          : undefined;
+    if (first) {
+      say(first.line);
       stir(0.5);
-      root.current?.querySelector<HTMLElement>(problems.message ? 'textarea' : 'input[type="email"]')?.focus();
+      root.current?.querySelector<HTMLElement>(first.at)?.focus();
       return;
     }
     setStatus('sending');
@@ -290,7 +300,8 @@ export default function FeedbackDialog() {
         new Promise((resolve) => window.setTimeout(resolve, SENDING_MS)),
       ]);
       setStatus('sent');
-      say(VOICE.feedback.sent);
+      // O que acontece depois: com e-mail o time pode responder; sem, não tem como.
+      say(address ? VOICE.feedback.sent : VOICE.feedback.sentAnonymous);
       window.requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.fback__done button')?.focus());
     } catch {
       setStatus('failed');
@@ -303,7 +314,7 @@ export default function FeedbackDialog() {
       ? 'working'
       : status === 'sent'
         ? 'ready'
-        : status === 'failed' || errors.message || errors.email
+        : status === 'failed' || errors.type || errors.message || errors.email
           ? 'error'
           : listening
             ? 'listening'
@@ -360,9 +371,14 @@ export default function FeedbackDialog() {
               </div>
             ) : (
               <form className="fback__form" noValidate onSubmit={submit}>
-                <div className="fback__type" role="group" aria-labelledby={typeId}>
+                <div
+                  className="fback__type"
+                  role="group"
+                  aria-labelledby={typeId}
+                  aria-describedby={errors.type ? typeErrorId : undefined}
+                >
                   <p className="fback__label" id={typeId}>
-                    Sobre o quê <span>(opcional)</span>
+                    Sobre o quê
                   </p>
                   <ToggleButton
                     mode="combined"
@@ -371,10 +387,16 @@ export default function FeedbackDialog() {
                     value={type}
                     onValueChange={(value: string) => {
                       setType(value as FeedbackType | '');
+                      if (value && errors.type) setErrors((current) => ({ ...current, type: undefined }));
                       stir(0.3);
                     }}
                     items={FEEDBACK_TYPES.map((option) => ({ value: option, label: option }))}
                   />
+                  {errors.type && (
+                    <p className="fback__error" id={typeErrorId}>
+                      {errors.type}
+                    </p>
+                  )}
                 </div>
                 <TextArea
                   label="Mensagem"

@@ -216,10 +216,13 @@ export const VOICE = {
     hello: 'Me conte o que achou do Giro. Eu levo para o time.',
     /** Aberto pelo Bug da página Contribua, com Problema já marcado. */
     problem: 'Me conte o que deu errado. Eu levo para o time.',
+    type: 'Me diga se é um problema, uma sugestão ou uma dúvida.',
     empty: 'Escreva a mensagem antes de enviar.',
     email: 'Esse e-mail não parece certo. Confira, ou deixe em branco.',
     sending: 'Enviando para o time…',
-    sent: 'Enviei para o time do Giro. Obrigada.',
+    /** Depois do envio, ela diz o que acontece: com e-mail, o time pode responder; sem, não tem como. */
+    sent: 'Enviei para o time do Giro. Se precisar, ele responde no seu e-mail. Obrigada.',
+    sentAnonymous: 'Enviei para o time do Giro. Sem e-mail, ele não tem como responder. Obrigada.',
     failed: 'Não consegui enviar. Confira a conexão e tente de novo, ou abra o formulário.',
   },
   /** O botão que abre o console com uma tarefa de exemplo. */
