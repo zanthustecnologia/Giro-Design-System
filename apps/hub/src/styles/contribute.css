@@ -113,19 +113,35 @@
 }
 
 /* ===== REVISÃO ===== */
-/* Os mesmos bullets das regras dos fundamentos (foundations.css, .rules). */
 .creview {
   display: grid;
-  gap: var(--space-stack-xs);
   max-width: 760px;
-  padding-left: var(--space-inset-lg);
-  font-size: var(--font-size-body-sm);
-  line-height: 1.6;
-  color: var(--color-text-secondary);
+  list-style: none;
 }
 
-.creview li::marker {
-  color: var(--color-border-strong);
+.creview li {
+  position: relative;
+  padding: var(--space-stack-sm) 0 var(--space-stack-sm) var(--space-inset-lg);
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+.creview li + li {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* O bullet das regras dos fundamentos (foundations.css, .rules), no meio da primeira linha. */
+.creview li::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-stack-sm) + 0.8em);
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  transform: translateY(-50%);
 }
 
 /* ===== CAMINHO ATÉ A VERSÃO ===== */
