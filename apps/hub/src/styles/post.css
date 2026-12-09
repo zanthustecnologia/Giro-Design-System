@@ -97,6 +97,17 @@ a.post-header__author:hover {
   color: var(--color-text-primary);
 }
 
+/* O quadro não encosta na categoria logo abaixo. */
+.post-draft + .post-header {
+  margin-top: var(--space-stack-md);
+}
+
+.post-draft a {
+  color: var(--color-text-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Quadro de release: versões congeladas na data do post. */
 .release {
   margin-top: var(--space-container-md);

@@ -72,7 +72,8 @@ const SB = '/storybook/?path=/docs/';
           <h1 class="post-header__title">{post.data.title}</h1>
           <p class="post-header__desc">{post.data.description}</p>
           <div class="post-header__byline">
-            <Avatar size="sm" text={author.initials} src={author.image} aria-hidden="true" />
+            {/* client:load: o Avatar só troca as iniciais pela foto no navegador, depois que ela carrega. */}
+            <Avatar client:load size="sm" text={author.initials} src={author.image} aria-hidden="true" />
             <p class="post-header__meta">
               <span>
                 {author.url ? (
