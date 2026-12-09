@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="plat.css">
+<style>
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .side { display: grid; gap: 14px; }
+  .side .head { display: flex; align-items: center; justify-content: space-between; }
+  .side .src { font-size: 17px; color: var(--muted); }
+  .scrim { height: 150px; border-radius: 16px; position: relative; overflow: hidden; background: repeating-linear-gradient(45deg, #fff 0 14px, #EFEAE0 14px 28px); border: 1px solid var(--line); }
+  .scrim .veil { position: absolute; inset: 0; background: #111119; }
+  .scrim .dlg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56%; height: 62%; background: #fff; border-radius: 14px; }
+  .scrim b { position: absolute; right: 14px; bottom: 12px; font-family: var(--mono); font-size: 22px; color: #fff; }
+  .code { font-family: var(--mono); font-size: 15px; background: #F7F4EE; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .rule { margin: 22px 0; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--text); color: #F3EFE6; border-radius: 18px; padding: 18px 24px; }
+  .rule .label { color: var(--both); }
+  .rule p { font-size: 19px; } .rule p b { font-weight: 700; }
+  .after { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; }
+  .chain { font-family: var(--mono); font-size: 17px; background: #fff; border: 2px solid var(--both); border-radius: 14px; padding: 16px 18px; text-align: center; }
+  .chain small { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .reads { display: grid; gap: 10px; font-size: 17px; }
+  .reads div { display: flex; align-items: center; gap: 10px; }
+  .arrow { font-size: 26px; color: var(--muted); }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Uma referência explícita</p>
+  <h1>Quando as plataformas discordam, a regra decide. Não há negociação.</h1>
+  <div class="row">
+    <div class="card side">
+      <div class="head"><span class="chip-fl">Flutter</span><span class="src">lido do token</span></div>
+      <div class="scrim"><div class="veil" style="opacity:.48"></div><div class="dlg"></div><b>0,48</b></div>
+      <div class="code">--opacity-scrim → --opacity-48</div>
+    </div>
+    <div class="card side">
+      <div class="head"><span class="chip-web">React</span><span class="src">fixo no código</span></div>
+      <div class="scrim"><div class="veil" style="opacity:.3"></div><div class="dlg"></div><b>0,3</b></div>
+      <div class="code">opacity: 0.3; <span style="color:var(--muted)">/* no SCSS */</span></div>
+    </div>
+  </div>
+  <div class="rule"><span class="label">Regra</span><p><b>O React é a referência.</b> O token vai ao valor do React, e o React passa a ler o token, sem mudar o que já mostrava.</p></div>
+  <div class="after">
+    <div class="chain">--opacity-scrim → --opacity-30<small>um só valor, uma só origem</small></div>
+    <span class="arrow">→</span>
+    <div class="reads"><div><span class="chip-web">React</span> lê o token</div><div><span class="chip-fl">Flutter</span> lê o token</div></div>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>Uma regra arbitrária, mas conhecida,</b> custa menos que uma discussão justa repetida a cada caso.</span></p>
+</div>
+</body></html>

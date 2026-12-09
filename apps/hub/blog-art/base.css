@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+* { box-sizing: border-box; margin: 0; }
+body { background: transparent; }
+:root {
+  --ink: #111119; --card: #1B1B25; --card2: #232330; --line: #2E2E3B; --text: #F4F4F8; --muted: #9C9CAB;
+  --pink: #FF48B0; --teal: #00A3A3; --blue: #3E8EDE; --yellow: #FFD23F;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+.art { width: 1200px; padding: 56px 56px 44px; background: var(--ink); color: var(--text); font-family: Figtree, sans-serif; }
+.eyebrow { font-family: var(--mono); font-size: 17px; letter-spacing: .06em; color: var(--pink); text-transform: uppercase; }
+h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 36px; line-height: 1.15; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+.label { font-family: var(--mono); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.foot { margin-top: 32px; display: flex; align-items: center; gap: 12px; font-size: 21px; color: var(--muted); }
+.foot b { color: var(--text); font-weight: 600; }
+.pulse { width: 12px; height: 12px; border-radius: 50%; background: var(--pink); flex: none; }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root {
+    --ink: #111119; --card: #1B1B25; --line: #2E2E3B; --text: #F4F4F8; --muted: #9C9CAB;
+    --red: #E2412E; --yellow: #F2C230; --sky: #3E9BDB; --green: #5CB36B; --orange: #F28C28;
+    --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  .art { width: 1200px; padding: 56px 56px 44px; background: var(--ink); color: var(--text); font-family: Figtree, sans-serif; }
+  .eyebrow { font-family: var(--mono); font-size: 17px; letter-spacing: .06em; color: var(--yellow); text-transform: uppercase; }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 60px; }
+  .chart { position: relative; display: grid; grid-template-columns: 220px 1fr; row-gap: 18px; }
+  .pkg { font-family: var(--mono); font-size: 18px; color: var(--muted); align-self: center; }
+  .track { position: relative; height: 44px; }
+  .track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--line); }
+  .ticks { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; }
+  .tick { width: 3px; height: 18px; border-radius: 2px; background: #5A5A6C; }
+  .ver { position: absolute; top: 50%; transform: translate(14px, -50%); font-family: var(--mono); font-size: 18px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #3A2620; color: #FFB79F; white-space: nowrap; }
+  .band { grid-column: 2; display: flex; height: 64px; margin-top: 10px; gap: 8px; }
+  .gen { border-radius: 14px; display: flex; align-items: center; gap: 12px; padding: 0 20px; font-size: 21px; font-weight: 700; }
+  .gen small { font-family: var(--mono); font-size: 15px; font-weight: 500; opacity: .8; }
+  .gen.now { width: var(--now); background: var(--red); color: #fff; }
+  .gen.next { flex: 1; border: 2px dashed var(--sky); color: var(--sky); }
+  .bandlabel { font-family: var(--mono); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: center; margin-top: 10px; }
+  .today { position: absolute; top: -14px; bottom: 0; width: 2px; background: var(--yellow); }
+  .today span { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 14px; color: var(--yellow); text-transform: uppercase; letter-spacing: .06em; }
+  .foot { margin-top: 36px; display: flex; align-items: center; gap: 12px; font-size: 21px; color: var(--muted); }
+  .foot b { color: var(--text); font-weight: 600; }
+  .pulse { width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); }
+</style>
+</head>
+<body>
+  <div class="art">
+    <p class="eyebrow">Duas medidas de tempo</p>
+    <h1>Cada pacote tem a sua versão. O sistema, uma geração.</h1>
+    <div class="chart" id="chart" style="--now: 70%">
+      <p class="bandlabel" style="grid-row: 6; grid-column: 1">Geração</p>
+      <div class="band" style="grid-row: 6">
+        <div class="gen now">Moholy-Nagy <small>vigente</small></div>
+        <div class="gen next">Aicher <small>próxima</small></div>
+      </div>
+    </div>
+    <p class="foot"><span class="pulse"></span><span><b>Pacotes da mesma geração</b> podem ter números muito diferentes.</span></p>
+  </div>
+<script>
+  // Marcas ilustrativas: só a densidade varia; a versão no fim de cada trilha é a real.
+  const rows = [['@giro-ds/react', '12.8.1', 30], ['@giro-ds/tokens', '2.0.2', 12], ['@giro-ds/mcp', '1.2.6', 16], ['flutter_giro', '0.5.0', 6]];
+  const chart = document.getElementById('chart');
+  const NOW = 0.7;
+  rows.forEach(([name, version, count], i) => {
+    const pkg = document.createElement('p'); pkg.className = 'pkg'; pkg.textContent = name; pkg.style.gridRow = i + 1;
+    const track = document.createElement('div'); track.className = 'track'; track.style.gridRow = i + 1;
+    const start = [0, 0.18, 0.3, 0.5][i];
+    const ticks = document.createElement('div'); ticks.className = 'ticks';
+    ticks.style.left = `${start * 100}%`; ticks.style.width = `${(NOW - start) * 100}%`;
+    for (let t = 0; t < count; t++) { const s = document.createElement('span'); s.className = 'tick'; ticks.append(s); }
+    ticks.lastChild.style.background = 'var(--red)';
+    const ver = document.createElement('span'); ver.className = 'ver'; ver.textContent = version; ver.style.left = `${NOW * 100}%`;
+    track.append(ticks, ver);
+    chart.append(pkg, track);
+  });
+  // A linha de hoje, sobre as trilhas e a faixa da geração.
+  const today = document.createElement('div'); today.className = 'today';
+  today.style.left = `calc(220px + (100% - 220px) * ${NOW})`; today.innerHTML = '<span>hoje</span>';
+  chart.append(today);
+</script>
+</body>
+</html>

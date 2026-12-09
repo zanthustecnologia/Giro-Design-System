@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  .art { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #F1E9DC; }
+  svg { position: absolute; inset: 0; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style></head><body>
+<div class="art"><svg id="s" width="1600" height="900" viewBox="0 0 1600 900"></svg></div>
+<script>
+  const s = document.getElementById('s');
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; s.append(e); return e; };
+  // Uma linha ondulada suave, a mesma para todas as camadas, deslocada na vertical.
+  const yAt = (y, x) => (y + 14 * Math.sin(x / 210) + 8 * Math.sin(x / 97 + 1.3)).toFixed(1);
+  const xs = Array.from({ length: 81 }, (_, k) => k * 20);
+  const pt = (y, x) => x + ' ' + yAt(y, x);
+  const wave = (y) => 'M' + xs.map((x) => pt(y, x)).join(' L');
+  const band = (top, bottom, fill) => add('path', { d: 'M' + xs.map((x) => pt(top, x)).join(' L') + ' L' + [...xs].reverse().map((x) => pt(bottom, x)).join(' L') + ' Z', fill });
+
+  // Céu e a camada que ainda vai se depositar: a próxima geração.
+  add('rect', { x: 0, y: 0, width: 1600, height: 900, fill: '#F1E9DC' });
+  const futureTop = 150, surface = 250;
+  band(futureTop, surface, '#BFE0F4');
+  add('path', { d: wave(futureTop), fill: 'none', stroke: '#2F86C6', 'stroke-width': 3, 'stroke-dasharray': '10 10' });
+
+  // A geração vigente: muitas camadas finas, uma por versão.
+  const warm = ['#E8562F', '#F2A541', '#F6D9A6', '#D8452B', '#F4C430', '#F7E7C8', '#EE7B3A', '#FBEFD9'];
+  let y = surface, i = 0;
+  const bedrock = 720;
+  const heights = [];
+  while (y < bedrock) { const h = 8 + ((i * 37) % 19); heights.push([y, Math.min(y + h, bedrock)]); y += h; i++; }
+  heights.forEach(([a, b], k) => band(a, b, warm[k % warm.length]));
+  // Rocha de base.
+  band(bedrock, 1000, '#2A2A33');
+  for (let k = 0; k < 140; k++) add('circle', { cx: (k * 97) % 1600, cy: 760 + ((k * 53) % 130), r: 1.5 + (k % 3), fill: '#3B3B47' });
+
+  // Testemunho de sondagem: as mesmas camadas, retas, à direita.
+  const cx = 1360, cw = 120;
+  add('rect', { x: cx - 6, y: surface - 10, width: cw + 12, height: bedrock - surface + 20, rx: 16, fill: '#111119' });
+  heights.forEach(([a, b], k) => add('rect', { x: cx, y: a, width: cw, height: b - a, fill: warm[k % warm.length] }));
+  add('text', { x: cx + cw + 22, y: surface + 18, fill: '#111119', 'font-size': 22, class: 'mono' }, '12.8.1');
+  add('text', { x: cx + cw + 22, y: bedrock - 4, fill: '#111119', 'font-size': 22, class: 'mono' }, '0.1.0');
+  add('path', { d: `M${cx + cw + 10} ${surface + 30} V${bedrock - 30}`, stroke: '#111119', 'stroke-width': 2, 'stroke-dasharray': '4 6' });
+
+  // Os nomes das eras.
+  // A geração vigente numa etiqueta escura, como a legenda de um mapa geológico.
+  add('rect', { x: 86, y: 382, width: 640, height: 172, rx: 22, fill: '#111119' });
+  add('text', { x: 124, y: 432, fill: '#F4C430', 'font-size': 22, 'letter-spacing': '1.5', class: 'mono' }, 'GERAÇÃO VIGENTE');
+  add('text', { x: 120, y: 518, fill: '#FBEFD9', 'font-size': 86, 'font-weight': 800, 'font-family': 'Figtree', 'letter-spacing': '-3' }, 'Moholy-Nagy');
+  add('text', { x: 94, y: 214, fill: '#2F86C6', 'font-size': 48, 'font-weight': 800, 'font-family': 'Figtree', 'letter-spacing': '-1' }, 'Aicher');
+  add('text', { x: 260, y: 214, fill: '#2F86C6', 'font-size': 22, class: 'mono' }, 'a próxima camada');
+</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="capa-ui.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  .art { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #111119; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+</style>
+<style>
+  .wall { position: absolute; left: -380px; top: -520px; display: grid; grid-template-columns: repeat(5, 560px); gap: 34px; transform: rotate(-14deg); transform-origin: 0 0; }
+  .wall > div:nth-child(odd) { margin-top: 0; }
+</style></head><body>
+<div class="art"><div class="wall" id="wall"></div></div>
+<script>
+  Object.assign(BRANDS, {
+    d: { b100: '#EDE3F7', b300: '#C39BEA', b500: '#6A1B9A', b700: '#3E0F5C', on: '#ffffff', name: 'Produto D' },
+    e: { b100: '#FDEBD3', b300: '#F5B25B', b500: '#A4520B', b700: '#5E2E05', on: '#ffffff', name: 'Produto E' },
+    f: { b100: '#D6ECFA', b300: '#6FC1F2', b500: '#0369A1', b700: '#06395A', on: '#ffffff', name: 'Produto F' },
+  });
+  const order = 'abcdefcafbdeefabcdbdcfaefacb'.split('');
+  const wall = document.getElementById('wall');
+  order.forEach((k, i) => {
+    const d = document.createElement('div');
+    const col = i % 5;
+    d.style.transform = `translateY(${col % 2 ? 160 : 0}px)`;
+    d.innerHTML = uiCard(k, { dark: (i + Math.floor(i / 5)) % 3 === 1 });
+    wall.append(d);
+  });
+</script>
+</body></html>

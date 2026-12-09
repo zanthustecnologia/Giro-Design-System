@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root {
+    --ink: #111119; --card: #1B1B25; --line: #2E2E3B; --text: #F4F4F8; --muted: #9C9CAB;
+    --blue: #3B45F2; --peri: #AEB3FA; --coral: #EE6A45; --yellow: #F3C13A; --mint: #7CC7A4;
+    --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  .art { width: 1200px; padding: 56px 56px 44px; background: var(--ink); color: var(--text); font-family: Figtree, sans-serif; }
+  .eyebrow { font-family: var(--mono); font-size: 17px; letter-spacing: .06em; color: var(--yellow); text-transform: uppercase; }
+  h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 40px; }
+  .row { display: grid; grid-template-columns: 260px 110px 1fr; align-items: center; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .label { font-family: var(--mono); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .item { display: flex; align-items: center; gap: 16px; font-size: 21px; font-weight: 600; }
+  .item + .item { margin-top: 14px; }
+  .tile { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+  .dest { display: grid; gap: 20px; }
+  .dest .card { display: grid; grid-template-columns: 80px 1fr; gap: 20px; align-items: center; padding: 22px 24px; }
+  .who { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: var(--mono); font-size: 17px; padding: 8px 14px; white-space: nowrap; border-radius: 999px; }
+  .chip.c { background: #3A2620; color: #FFB79F; }
+  .chip.p { background: #262A52; color: var(--peri); }
+  .foot { margin-top: 36px; display: flex; align-items: center; gap: 12px; font-size: 21px; color: var(--muted); }
+  .foot b { color: var(--text); font-weight: 600; }
+  .pulse { width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); }
+</style>
+</head>
+<body>
+  <div class="art">
+    <p class="eyebrow">Uma fonte, nunca duas</p>
+    <h1>O que a IA lê sai do mesmo lugar que as pessoas leem</h1>
+
+    <div class="row">
+      <div class="card">
+        <p class="label">A fonte</p>
+        <div class="item">
+          <span class="tile" style="background: var(--blue)">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8 4 14l6 6M18 8l6 6-6 6"/></svg>
+          </span>
+          Código dos componentes
+        </div>
+        <div class="item">
+          <span class="tile" style="background: var(--coral)">
+            <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="9" cy="10" r="5" fill="#fff"/><circle cx="21" cy="10" r="5" fill="var(--yellow)"/><circle cx="15" cy="21" r="5" fill="var(--ink)"/></svg>
+          </span>
+          Tokens
+        </div>
+        <div class="item">
+          <span class="tile" style="background: var(--mint)">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><rect x="5" y="3" width="18" height="22" rx="3" fill="#fff" stroke="none"/><path d="M9 10h10M9 15h10M9 20h6"/></svg>
+          </span>
+          Páginas do Hub
+        </div>
+      </div>
+
+      <svg width="110" height="300" viewBox="0 0 110 300" fill="none" stroke-linecap="round">
+        <path d="M0 150 H40" stroke="var(--yellow)" stroke-width="8"/>
+        <path d="M64 150 C90 150 80 79 110 79" stroke="var(--coral)" stroke-width="8"/>
+        <path d="M64 150 C90 150 80 221 110 221" stroke="var(--peri)" stroke-width="8"/>
+        <circle cx="52" cy="150" r="22" fill="var(--yellow)"/>
+        <path d="M44 150h16M54 143l7 7-7 7" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="dest">
+        <div class="card">
+          <svg width="80" height="52" viewBox="0 0 92 60">
+            <defs><clipPath id="eye"><path d="M4 30 Q46 -4 88 30 Q46 64 4 30 Z"/></clipPath></defs>
+            <path d="M4 30 Q46 -4 88 30 Q46 64 4 30 Z" fill="#FFFDF8"/>
+            <g clip-path="url(#eye)"><circle cx="52" cy="30" r="17" fill="var(--blue)"/><circle cx="55" cy="30" r="8" fill="var(--ink)"/><circle cx="59" cy="25" r="3.2" fill="#FFFDF8"/></g>
+            <path d="M4 30 Q46 -4 88 30 Q46 64 4 30 Z" fill="none" stroke="var(--coral)" stroke-width="4"/>
+          </svg>
+          <div>
+            <p class="who">Para as pessoas</p>
+            <div class="chips"><span class="chip c">Fundamentos</span><span class="chip c">Componentes</span><span class="chip c">Padrões</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <svg width="80" height="56" viewBox="0 0 92 64">
+            <rect x="14" y="0" width="64" height="64" rx="14" fill="#262A52"/>
+            <g fill="var(--peri)"><rect x="24" y="16" width="10" height="10" rx="2"/><rect x="36" y="16" width="10" height="10" rx="2"/><rect x="24" y="28" width="10" height="10" rx="2"/><rect x="24" y="40" width="10" height="10" rx="2"/><rect x="36" y="40" width="10" height="10" rx="2"/></g>
+            <rect x="36" y="28" width="10" height="10" rx="2" fill="var(--yellow)"/>
+            <g fill="#3A3F6E"><rect x="48" y="16" width="10" height="10" rx="2"/><rect x="48" y="28" width="10" height="10" rx="2"/><rect x="48" y="40" width="10" height="10" rx="2"/><rect x="60" y="16" width="6" height="10" rx="2"/><rect x="60" y="28" width="6" height="10" rx="2"/><rect x="60" y="40" width="6" height="10" rx="2"/></g>
+          </svg>
+          <div>
+            <p class="who">Para a IA</p>
+            <div class="chips"><span class="chip p">MCP</span><span class="chip p">instrucoes.md</span><span class="chip p">llms.txt</span><span class="chip p">Console do Hub</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot"><span class="pulse"></span><span><b>Quando um componente muda,</b> as duas saídas mudam juntas.</span></p>
+  </div>
+</body>
+</html>

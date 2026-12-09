@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="plat.css">
+<style>
+  .flow { display: grid; grid-template-columns: 300px 70px 1fr; align-items: center; }
+  .src { background: var(--both); color: #16161D; border-radius: 20px; padding: 24px; }
+  .src .label { color: #16161D; opacity: .75; }
+  .src pre { font-family: var(--mono); font-size: 14.5px; line-height: 1.6; margin-top: 12px; white-space: pre; }
+  .outs { display: grid; gap: 16px; }
+  .out { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: center; }
+  .out pre { font-family: var(--mono); font-size: 15px; line-height: 1.6; white-space: pre; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .out .file { font-family: var(--mono); font-size: 14px; color: var(--muted); margin-top: 8px; display: block; }
+  svg { width: 70px; height: 300px; }
+  .test { margin-top: 22px; background: #fff; border: 2px solid var(--text); border-radius: 18px; padding: 20px 24px; display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; }
+  .test b { font-size: 20px; } .test .tk { font-size: 14px; color: var(--muted); display: block; margin-top: 4px; }
+  .cond { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: #F7F4EE; }
+  .cond i { width: 18px; height: 18px; border-radius: 50%; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Uma fonte e uma prova</p>
+  <h1>Os tokens não são escritos duas vezes. E um teste confere que não divergiram.</h1>
+  <div class="flow">
+    <div class="src">
+      <span class="label">Definição · JSON</span>
+<pre>"background": {
+  "default": {
+    "value":
+      "{color.neutral.0}",
+    "type": "color"
+  }
+}</pre>
+    </div>
+    <svg viewBox="0 0 70 300"><path d="M0 150 C 35 150, 35 70, 70 70" fill="none" stroke="#5F5B66" stroke-width="2"/><path d="M0 150 C 35 150, 35 230, 70 230" fill="none" stroke="#5F5B66" stroke-width="2"/><circle cx="3" cy="150" r="5" fill="#16161D"/></svg>
+    <div class="outs">
+      <div class="out"><span class="chip-web" style="justify-self:start">Web</span><div><pre>--color-background-default:
+  var(--color-neutral-0);</pre><span class="file">semantic.css</span></div></div>
+      <div class="out"><span class="chip-fl" style="justify-self:start">Flutter</span><div><pre>backgroundDefault: p.neutral0,</pre><span class="file">giro_tokens.dart · GiroColorScheme.light</span></div></div>
+    </div>
+  </div>
+  <div class="test">
+    <div><b>Teste de paridade</b><span class="tk">tokens_css_test.dart · cada token do Dart contra o CSS</span></div>
+    <span class="cond"><i style="background:#fff;border:1.5px solid #16161D"></i>Tema claro</span>
+    <span class="cond"><i style="background:#16161D"></i>Tema escuro</span>
+    <span class="cond"><i style="background:conic-gradient(#E4572E 0 33%, #2B59C3 0 66%, #F2B701 0)"></i>Marca trocada</span>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>A marca trocada é a prova mais exigente:</b> confere a cadeia de referências, não só o valor.</span></p>
+</div>
+</body></html>

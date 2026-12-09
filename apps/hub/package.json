@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "lint": "eslint .",
     "eval:ai": "tsx scripts/ai-eval.ts",
-    "new-post": "node scripts/new-post.mjs"
+    "new-post": "node scripts/new-post.mjs",
+    "blog-art": "node scripts/blog-art.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.3",

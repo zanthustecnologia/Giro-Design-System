@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  .art { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #111119; color: #F4F4F8; font-family: Figtree, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+</style>
+<style>
+  .stage { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: translate(-50%, -50%) scale(.82) rotateX(58deg) rotateZ(-40deg); }
+  .plane { position: absolute; left: -330px; top: -230px; width: 660px; height: 460px; border-radius: 36px; transform-style: preserve-3d; }
+  .core { background: #1B1B25; border: 2px solid #3A3A48; display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; padding: 34px; }
+  .core i { border-radius: 10px; }
+  .sem { background: rgba(167,139,250,.10); border: 2px solid #A78BFA; padding: 40px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 14px; }
+  .sem span { font-size: 22px; color: #D9CFFF; border: 1.5px solid #A78BFA; border-radius: 999px; padding: 8px 16px; }
+  .comp { border: 2px dashed #C6F24E; display: grid; place-items: center; }
+  .btn { background: #3b45f2; color: #fff; font-size: 44px; font-weight: 700; padding: 26px 70px; border-radius: 999px; box-shadow: 0 0 0 3px #C6F24E; }
+  .lab { position: absolute; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: #9C9CAB; }
+</style></head><body>
+<div class="art">
+  <div class="stage">
+    <div class="plane core mono" style="transform: translateZ(-300px)" id="core"></div>
+    <div class="plane sem mono" style="transform: translateZ(0px)">
+      <span>text-primary</span><span>surface-default</span><span>interactive-primary</span><span>border-default</span><span>space-inset-md</span><span>radius-lg</span><span>text-on-brand</span><span>focus-ring</span><span>background-default</span><span>space-gap-sm</span>
+    </div>
+    <div class="plane comp" style="transform: translateZ(300px)"><span class="btn">Salvar</span></div>
+  </div>
+  <p class="lab mono" style="left:80px;bottom:70px">core · semântico · componente</p>
+</div>
+<script>
+  const pal = ['#cadaff','#4f83fb','#3b45f2','#3032d6','#0d1874','#eeffd8','#8cd92a','#549500','#c1fae6','#0aed9b','#0c784b','#0a4d33','#ffc7d8','#ff7495','#e81e42','#b4052f','#ffffff','#f5f5fa','#e4e4ea','#c9c9d3','#9c9cab','#6e6e80','#505255','#111119'];
+  document.getElementById('core').innerHTML = pal.concat(pal).slice(0, 40).map((c) => '<i style="background:' + c + '"></i>').join('');
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="tokens.css">
+<style>
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .layer { display: flex; flex-direction: column; gap: 14px; position: relative; }
+  .layer.used { border: 2px solid var(--lime); }
+  .badge { position: absolute; top: -14px; left: 22px; background: var(--lime); color: #111119; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; text-transform: uppercase; }
+  .n { font-size: 54px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .n small { font-size: 17px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .name { font-size: 26px; font-weight: 800; }
+  .row { border-top: 1px solid var(--line); padding-top: 12px; }
+  .row .label { font-size: 12.5px; margin-bottom: 6px; display: block; }
+  .row p { font-size: 17px; line-height: 1.35; }
+  .chain { margin-top: 26px; display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .pill { font-family: var(--mono); font-size: 14.5px; padding: 10px 12px; border-radius: 12px; background: #111119; border: 1px solid #3A3A48; display: flex; align-items: center; gap: 10px; }
+  .pill i { width: 18px; height: 18px; border-radius: 5px; background: #3b45f2; flex: none; }
+  .arrow { text-align: center; color: var(--muted); font-size: 22px; }
+  .chain-cap { grid-column: 1 / -1; font-size: 15.5px; color: var(--muted); margin-top: 12px; }
+  .chain-cap b { color: var(--text); font-weight: 600; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Camadas que mudam em ritmos diferentes</p>
+  <h1>Cada camada guarda um tipo de decisão, e cada uma aponta só para a anterior.</h1>
+  <div class="cols">
+    <div class="card layer">
+      <div class="name">Core</div>
+      <div class="n">140<small>tokens</small></div>
+      <div class="row"><span class="label">Guarda</span><p>A paleta: cinzas, azuis, passos de espaço e de raio. Sem opinião sobre uso.</p></div>
+      <div class="row"><span class="label">Muda quando</span><p>A marca do produto troca a sua escala.</p></div>
+    </div>
+    <div class="card layer used">
+      <span class="badge">o produto usa esta</span>
+      <div class="name">Semântica</div>
+      <div class="n">171<small>tokens</small></div>
+      <div class="row"><span class="label">Guarda</span><p>Os papéis: texto principal, superfície, espaço entre grupos.</p></div>
+      <div class="row"><span class="label">Muda quando</span><p>O tema escuro redefine 49 papéis. Ninguém mais precisa saber.</p></div>
+    </div>
+    <div class="card layer">
+      <div class="name">Componente</div>
+      <div class="n">789<small>tokens</small></div>
+      <div class="row"><span class="label">Guarda</span><p>As peças: fundo do botão, raio do campo, título da barra.</p></div>
+      <div class="row"><span class="label">Muda quando</span><p>Uma peça evolui, sem mexer nas outras.</p></div>
+    </div>
+  </div>
+  <div class="chain">
+    <span class="pill"><i></i>--color-brand-primary-500</span><span class="arrow">←</span>
+    <span class="pill">--color-interactive-primary-default</span><span class="arrow">←</span>
+    <span class="pill">--button-filled-background-default</span>
+    <p class="chain-cap"><b>Uma cadeia real:</b> o fundo do botão aponta para o papel da ação, que aponta para o tom da marca. Troque a marca, e o botão acompanha sem ser tocado.</p>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>O build recusa atalhos:</b> um componente que aponte direto para uma cor core interrompe a geração.</span></p>
+</div>
+</body></html>

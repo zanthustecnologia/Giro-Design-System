@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .head h2 { font-size: 26px; font-weight: 700; }
+  .row { display: grid; grid-template-columns: 170px 1fr; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .row p { font-size: 19px; font-weight: 600; }
+  .row small { display: block; font-family: var(--mono); font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .sw { display: flex; gap: 6px; }
+  .sw i { width: 42px; height: 42px; border-radius: 10px; }
+  .type { display: flex; align-items: baseline; gap: 14px; }
+  .type b { font-size: 44px; font-weight: 800; line-height: 1; }
+  .type span { font-family: var(--mono); font-size: 15px; color: var(--muted); }
+  .keep li { list-style: none; display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 19px; font-weight: 600; }
+  .keep ul { padding: 0; }
+  .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--card2); display: grid; place-items: center; flex: none; }
+  .tagpill { font-family: var(--mono); font-size: 13px; padding: 5px 10px; border-radius: 999px; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Contrato de marca · versão 3</p>
+  <h1>A marca troca valores. O Giro mantém as decisões.</h1>
+  <div class="cols">
+    <div class="card">
+      <div class="head"><h2>A marca do produto troca</h2><span class="tagpill" style="background:#3A1630;color:#FF8FCB">só tokens core</span></div>
+      <div class="row"><p>Primária<small>100 · 300 · 500 · 600 · 700 · on</small></p>
+        <div class="sw"><i style="background:#FCE4EC"></i><i style="background:#F48FB1"></i><i style="background:#C2185B"></i><i style="background:#AD1457"></i><i style="background:#880E4F"></i><i style="background:#fff"></i></div></div>
+      <div class="row"><p>Secundária<small>100 · 300 · 500 · 600 · 700 · on</small></p>
+        <div class="sw"><i style="background:#CDEFEA"></i><i style="background:#4FD1C0"></i><i style="background:#00796B"></i><i style="background:#00695D"></i><i style="background:#004D44"></i><i style="background:#fff"></i></div></div>
+      <div class="row"><p>Sucesso e alerta<small>opcional</small></p>
+        <div class="sw"><i style="background:#c1fae6"></i><i style="background:#6cf4c3"></i><i style="background:#0aed9b"></i><i style="width:18px;background:none"></i><i style="background:#ffc7d8"></i><i style="background:#ff7495"></i><i style="background:#e81e42"></i></div></div>
+      <div class="row"><p>Tipografia<small>pesos 400 · 500 · 700</small></p>
+        <div class="type"><b>Aa</b><b style="font-weight:500">Aa</b><b style="font-weight:400">Aa</b><span>família do produto</span></div></div>
+    </div>
+    <div class="card keep">
+      <div class="head"><h2>O Giro mantém</h2><span class="tagpill" style="background:#262634;color:var(--muted)">igual em todo produto</span></div>
+      <ul>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4F4F8" stroke-width="2"><path d="M2 10h16M2 6v8M18 6v8"/></svg></span>Espaçamento</li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4F4F8" stroke-width="2"><path d="M3 17V9a6 6 0 0 1 6-6h8"/></svg></span>Raios e bordas</li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4F4F8" stroke-width="2"><rect x="2" y="6" width="16" height="8" rx="4"/></svg></span>Estados: hover, pressionado, desabilitado</li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4F4F8" stroke-width="2"><rect x="4" y="4" width="12" height="12" rx="3"/><rect x="1" y="1" width="18" height="18" rx="5" stroke-dasharray="3 3"/></svg></span>Foco</li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F4F4F8" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg></span>Comportamento dos componentes</li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#F4F4F8" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="#F4F4F8"/></svg></span>Pares de contraste mínimos</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>Semânticos e de componente ficam de fora:</b> são eles que fazem tudo seguir a marca.</span></p>
+</div>
+</body></html>

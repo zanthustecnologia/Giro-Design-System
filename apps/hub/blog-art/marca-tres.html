@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .grid { display: grid; grid-template-columns: 110px repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .colhead { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; padding: 0 4px 4px; }
+  .colhead i { width: 18px; height: 18px; border-radius: 50%; }
+  .rowhead { align-self: center; }
+  .tile { border-radius: 18px; padding: 20px; display: grid; gap: 12px; font-size: 14px; }
+  .tile.l { background: #FFFFFF; color: #111119; }
+  .tile.d { background: #111119; color: #F4F4F8; border: 1px solid #3A3A48; }
+  .t-title { font-size: 18px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .t-link { font-weight: 700; font-size: 14px; }
+  .t-row { display: flex; align-items: center; justify-content: space-between; }
+  .t-muted { opacity: .7; }
+  .tog { width: 40px; height: 22px; border-radius: 11px; position: relative; }
+  .tog::after { content: ''; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .chips { display: flex; gap: 6px; }
+  .chip { padding: 5px 11px; border-radius: 999px; font-weight: 600; font-size: 13px; border: 1px solid transparent; }
+  .call { border-radius: 10px; padding: 9px 12px; font-weight: 600; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .call i { width: 10px; height: 10px; border-radius: 50%; }
+  .btn { border-radius: 999px; padding: 10px; text-align: center; font-weight: 700; font-size: 14px; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Uma troca, o produto inteiro</p>
+  <h1>Três marcas, a mesma tela, os dois temas</h1>
+  <div class="grid" id="g"></div>
+  <p class="foot"><span class="pulse"></span><span><b>Cada produto só informou a sua escala.</b> Os papéis, o tema escuro e o comportamento vieram do Giro.</span></p>
+</div>
+<script>
+  const brands = [
+    { name: 'Produto A', s: { 100: '#cadaff', 300: '#4f83fb', 500: '#3b45f2', 700: '#0d1874', on: '#ffffff' } },
+    { name: 'Produto B', s: { 100: '#CDEFEA', 300: '#4FD1C0', 500: '#00796B', 700: '#004D44', on: '#ffffff' } },
+    { name: 'Produto C', s: { 100: '#FCE4EC', 300: '#F48FB1', 500: '#C2185B', 700: '#880E4F', on: '#ffffff' } },
+  ];
+  const g = document.getElementById('g');
+  g.insertAdjacentHTML('beforeend', '<span></span>' + brands.map((b) => `<p class="colhead"><i style="background:${b.s[500]}"></i>${b.name}</p>`).join(''));
+  for (const theme of ['l', 'd']) {
+    g.insertAdjacentHTML('beforeend', `<p class="label rowhead">${theme === 'l' ? 'Tema claro' : 'Tema escuro'}</p>`);
+    for (const b of brands) {
+      const s = b.s, dark = theme === 'd';
+      const text = dark ? s[300] : s[500];
+      const subtle = dark ? s[700] : s[100];
+      const line = dark ? '#3A3A48' : '#E4E4EA';
+      g.insertAdjacentHTML('beforeend', `
+      <div class="tile ${theme}">
+        <p class="t-title">Notificações <span class="t-link" style="color:${text}">Editar</span></p>
+        <div class="t-row"><span>Avisos por e-mail</span><span class="tog" style="background:${s[500]}"></span></div>
+        <div class="chips"><span class="chip" style="background:${subtle}">Todos</span><span class="chip" style="border-color:${line}">Só os meus</span></div>
+        <div class="call" style="background:${dark ? '#0a4d33' : '#c1fae6'}"><i style="background:${dark ? '#6cf4c3' : '#0c784b'}"></i>Preferências salvas</div>
+        <div class="btn" style="background:${s[500]};color:${s.on}">Salvar</div>
+      </div>`);
+    }
+  }
+</script>
+</body></html>

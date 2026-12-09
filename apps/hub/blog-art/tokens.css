@@ -1,0 +1,6 @@
+/* Paleta do post de tokens: lima e violeta sobre a tinta. */
+:root { --lime: #C6F24E; --violet: #A78BFA; }
+.eyebrow { color: var(--lime); }
+.pulse { background: var(--lime); }
+.mono { font-family: var(--mono); }
+.tk { font-family: var(--mono); font-size: 15px; color: #C9C9D6; }

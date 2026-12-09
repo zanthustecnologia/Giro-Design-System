@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .tone { border-radius: 16px; height: 128px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tone b { font-family: var(--mono); font-size: 20px; font-weight: 600; }
+  .tone span { font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+  .panel { border-radius: 20px; padding: 26px; border: 1px solid var(--line); }
+  .panel .label { margin-bottom: 18px; }
+  .ui { display: grid; gap: 16px; }
+  .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brandtext { font-size: 21px; font-weight: 700; }
+  .chip { font-size: 16px; font-weight: 600; padding: 8px 14px; border-radius: 999px; }
+  .btn { font-size: 17px; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+  .tag { font-family: var(--mono); font-size: 13px; padding: 4px 9px; border-radius: 6px; background: #262634; color: var(--text); white-space: nowrap; }
+  .light { background: #FFFFFF; color: #111119; }
+  .light .label { color: #6B6A73; }
+  .light .tag { background: #EEEEF3; color: #111119; }
+  .dark { background: #111119; color: #F4F4F8; border-color: #3A3A48; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Uma escala, não uma cor</p>
+  <h1>Cada tom tem um papel. O tema escolhe o tom.</h1>
+  <div class="scale">
+    <div class="tone" style="background:#cadaff;color:#111119"><b>100</b><span>Fundo suave</span></div>
+    <div class="tone" style="background:#4f83fb;color:#111119"><b>300</b><span>Texto e ícone no escuro</span></div>
+    <div class="tone" style="background:#3b45f2;color:#fff"><b>500</b><span>Cor principal e ação</span></div>
+    <div class="tone" style="background:#3032d6;color:#fff"><b>600</b><span>Hover</span></div>
+    <div class="tone" style="background:#0d1874;color:#fff"><b>700</b><span>Pressionado; fundo suave no escuro</span></div>
+    <div class="tone" style="background:#ffffff;color:#3b45f2;border:3px solid #3b45f2"><b>on</b><span>Texto sobre a cor</span></div>
+  </div>
+  <div class="themes">
+    <div class="panel light">
+      <p class="label">Tema claro</p>
+      <div class="ui">
+        <div class="line"><span class="brandtext" style="color:#3b45f2">Texto de marca</span><span class="tag">500</span></div>
+        <div class="line"><span class="chip" style="background:#cadaff;color:#111119">Chip selecionado</span><span class="tag">fundo 100</span></div>
+        <div class="line"><span class="btn" style="background:#3b45f2;color:#fff">Ação principal</span><span class="tag">500 · on</span></div>
+      </div>
+    </div>
+    <div class="panel dark">
+      <p class="label">Tema escuro</p>
+      <div class="ui">
+        <div class="line"><span class="brandtext" style="color:#4f83fb">Texto de marca</span><span class="tag">300</span></div>
+        <div class="line"><span class="chip" style="background:#0d1874;color:#F4F4F8">Chip selecionado</span><span class="tag">fundo 700</span></div>
+        <div class="line"><span class="btn" style="background:#3b45f2;color:#fff">Ação principal</span><span class="tag">500 · on</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>O tema não recolore nada:</b> troca o tom que cada papel usa. Por isso o escuro vem junto.</span></p>
+</div>
+</body></html>

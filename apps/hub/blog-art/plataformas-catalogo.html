@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="plat.css">
+<style>
+  .groups { display: grid; grid-template-columns: 19fr 19fr 6fr; gap: 16px; }
+  .g { display: grid; gap: 12px; align-content: start; }
+  .g .top { display: flex; align-items: baseline; gap: 10px; }
+  .g .n { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .g .t { font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .g .d { font-size: 15px; color: var(--muted); min-height: 38px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .g.missing .tiles { grid-template-columns: 1fr; }
+  .tile { font-size: 13.5px; font-weight: 600; padding: 9px 10px; border-radius: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  .giro .tile { background: var(--fl); color: #fff; }
+  .theme .tile { background: #fff; color: var(--fl); border: 2px solid var(--fl); padding: 7px 8px; }
+  .missing .tile { background: transparent; color: var(--muted); border: 2px dashed #B9B1A2; padding: 7px 8px; }
+  .tile.only::after { content: ''; position: absolute; right: 6px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--both); box-shadow: 0 0 0 2px #fff; }
+  .legend { margin-top: 22px; display: flex; align-items: center; gap: 12px; font-size: 16.5px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; background: var(--both); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
+  .legend b { color: var(--text); }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Um catálogo, uma situação por componente</p>
+  <h1>Paridade declarada sem inventário não se verifica. O Giro mantém o inventário.</h1>
+  <div class="groups">
+    <div class="g giro"><div class="top"><span class="n">19</span><span class="t">componentes<br>próprios</span></div><p class="d">GiroButton, GiroSelect… desenhados pelo Giro.</p><div class="tiles" id="giro"></div></div>
+    <div class="g theme"><div class="top"><span class="n">19</span><span class="t">Material com<br>o tema do Giro</span></div><p class="d">O widget do Flutter, vestido pelo applyGiroTheme.</p><div class="tiles" id="theme"></div></div>
+    <div class="g missing"><div class="top"><span class="n">4</span><span class="t">ainda<br>não</span></div><p class="d">Só no React, por ora.</p><div class="tiles" id="missing"></div></div>
+  </div>
+  <p class="legend"><i></i><span><b>11 dos 42 existem só no Flutter</b>, como AppBar e TabBar: respondem ao celular e não voltam à web. Fonte: <span class="tk" style="color:var(--text)">packages/flutter/components.json</span>, conferido por um teste.</span></p>
+  <p class="foot"><span class="pulse"></span><span><b>O catálogo do Hub lê o mesmo arquivo.</b> Ninguém atualiza a situação à mão em dois lugares.</span></p>
+</div>
+<script>
+  const only = new Set('AppBar Autocomplete BottomSheet Divider NavigationBar NavigationDrawer NavigationRail ProgressIndicator Slider TabBar TimePicker'.split(' '));
+  const put = (id, names) => document.getElementById(id).innerHTML = names.split(' ').map((n) => `<span class="tile${only.has(n) ? ' only' : ''}">${n}</span>`).join('');
+  put('giro', 'Autocomplete Avatar BottomSheet Button Callout Card Dialog Drawer FileUpload Filter Menu Popover Quantity Search Select TextArea TextField Toast VerificationCode');
+  put('theme', 'AppBar Badge Checkbox Chips DatePicker Divider ListItem NavigationBar NavigationDrawer NavigationRail ProgressIndicator Radio Slider Switch TabBar Table TimePicker ToggleButton Tooltip');
+  put('missing', 'Calendar Container Modal VirtualKeyboard');
+</script>
+</body></html>
