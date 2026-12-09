@@ -22,7 +22,7 @@ export const AI_ADDRESS_FILES = [
 ];
 
 /**
- * A linha do início de cada página (menos a raiz, que tem o bloco inteiro). Vem antes do
+ * A linha do início de cada página, a raiz inclusive (lá o bloco inteiro fica no fim). Vem antes do
  * conteúdo porque as IAs cortam páginas longas, e a do rodapé pode ficar de fora. Os
  * endereços vão completos e em texto, sem link: os extratores de página descartam
  * parágrafos cheios de links, e a IA só precisa do endereço.

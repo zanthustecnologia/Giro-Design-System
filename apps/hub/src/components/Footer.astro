@@ -49,7 +49,7 @@ const currentGeneration = generations.find((g) => g.status === 'current');
       <a href="/blog">Blog</a>
     </nav>
   </div>
-  <!-- Em todas as páginas: quem cola o endereço numa IA leva junto onde está a versão em texto. -->
+  <!-- Em todas as páginas, oculta (footer.css): quem cola o endereço numa IA leva junto onde está a versão em texto. -->
   <p class="footer__inner footer__ai">
     <strong>{AI_ADDRESS_TITLE}:</strong> regras, componentes e tokens do Giro em
     <a href={AI_FILES.instructions}>{AI_FILES.instructions}</a>; mapa da documentação em <a href="/llms.txt">/llms.txt</a>{

@@ -58,8 +58,6 @@ const title = name ? `${name} · ${site}` : 'Giro Design System';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // No playground de temas, o painel da marca já faz o papel do aviso.
 const isPlayground = Astro.url.pathname.replace(/\/$/, '') === '/temas';
-// A raiz já tem o bloco inteiro para a IA (pages/index.astro).
-const isHome = Astro.url.pathname.replace(/\/$/, '') === '';
 const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 
 // Giro para IA: as versões que a IA recebe e a página aberta, se tiver markdown.
@@ -175,7 +173,7 @@ const logo = logoSvg
       </header>
 
       <!-- Para a IA que recebe só o endereço: onde está o Giro em texto (lib/ai-address.ts). -->
-      {!isHome && <Fragment set:html={aiLeadHtml(Astro.site, aiPage?.markdown)} />}
+      <Fragment set:html={aiLeadHtml(Astro.site, aiPage?.markdown)} />
 
       <slot />
 
