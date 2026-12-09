@@ -33,7 +33,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: max(var(--space-container-lg), 12vh) var(--space-container-md) var(--space-container-lg);
-  /* Só o painel e o fechar recebem o clique; o resto passa para o vidro, que fecha. */
+  /* Só o painel e o fechar recebem o clique; o resto passa para o vidro, que não faz nada. */
   pointer-events: none;
 }
 
@@ -89,6 +89,7 @@
 .fback__type {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-stack-xs);
 }
 

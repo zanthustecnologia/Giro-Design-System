@@ -23,6 +23,10 @@ const SIZE = 88;
 const CORNER = 48;
 /** Ao digitar, ela escuta por um instante. */
 const LISTEN_MS = 1200;
+/** A mensagem é o campo que importa: começa com espaço para um parágrafo. */
+const MESSAGE_HEIGHT = 160;
+/** O contador aparece só perto do limite (a partir de 90%). */
+const COUNT_FROM = 0.9;
 /** O envio leva pelo menos isto, para ela mostrar que trabalhou. */
 const SENDING_MS = 700;
 
@@ -64,7 +68,7 @@ const CloseIcon = () => (
  * plataforma. Ao fechar, o círculo encolhe e ela volta para o canto.
  *
  * É um diálogo modal: o resto da página fica inerte, o foco fica dentro e volta para quem
- * abriu, e Esc fecha. Com movimento reduzido, o vidro só aparece, sem crescer.
+ * abriu. Fecha no Cancelar, no X e no Esc; um clique fora não fecha, para não perder o que foi escrito. Com movimento reduzido, o vidro só aparece, sem crescer.
  */
 export default function FeedbackDialog() {
   const [phase, setPhase] = useState<Phase>('closed');
@@ -313,15 +317,8 @@ export default function FeedbackDialog() {
       aria-labelledby={titleId}
       aria-describedby={voiceId}
     >
-      {/* O vidro: o mesmo do círculo do botão do canto, crescido. Um clique nele fecha, se não há nada escrito. */}
-      <div
-        ref={glass}
-        className="fback__glass"
-        aria-hidden="true"
-        onPointerDown={() => {
-          if (!message.trim() || status === 'sent') close();
-        }}
-      />
+      {/* O vidro: o mesmo do círculo do botão do canto, crescido. Clicar nele não fecha: só o Cancelar, o X e o Esc. */}
+      <div ref={glass} className="fback__glass" aria-hidden="true" />
       <div className="fback__stage">
         <div className="fback__panel" ref={panel}>
           <div className="fback__core" ref={core}>
@@ -377,7 +374,8 @@ export default function FeedbackDialog() {
                   placeholder="O que funcionou, o que faltou, o que não ficou claro…"
                   value={message}
                   maxLength={FEEDBACK_MESSAGE_MAX}
-                  charCount
+                  height={MESSAGE_HEIGHT}
+                  charCount={message.length >= FEEDBACK_MESSAGE_MAX * COUNT_FROM}
                   error={Boolean(errors.message)}
                   errorMessage={errors.message}
                   onChange={(value: string) => {
@@ -390,10 +388,9 @@ export default function FeedbackDialog() {
                   }}
                 />
                 <TextField
-                  label="E-mail (opcional)"
+                  label="E-mail, se quiser resposta (opcional)"
                   type="email"
                   value={email}
-                  helperText="Para o time responder você."
                   error={Boolean(errors.email)}
                   errorMessage={errors.email}
                   onChange={(value: string) => {
