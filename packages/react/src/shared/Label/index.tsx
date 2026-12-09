@@ -67,7 +67,9 @@ const LabelComponent = ({
     </div>
   );
 
-  if (tooltip) {
+  // Com o campo desativado o tooltip não é montado: o trigger é uma <div> sem estado
+  // de desabilitado, então nada impediria o Radix de abrir o tooltip no hover.
+  if (tooltip && !disabled) {
     return (
       <Tooltip side={side} align={align} text={tooltipText || ''}>
         {container}
