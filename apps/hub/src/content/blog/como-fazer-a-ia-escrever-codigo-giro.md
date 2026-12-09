@@ -1,5 +1,5 @@
 ---
-title: "A IA também lê o seu design system"
+title: "Design system para pessoas e para IA: como preparar um design para ambos"
 description: "Assistentes de IA já escrevem boa parte do código de interface. Eles leem a documentação inteira em segundos e inventam com confiança quando falta algo. O que isso muda num design system, e as três convicções que guiam o Giro."
 pubDate: 2026-12-09
 author: src/content/authors/felipe-joaquim.json
