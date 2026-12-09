@@ -207,7 +207,7 @@ Com os olhos aprovados, a regra virou: **"Dentro da forma, só os olhos, recorta
 
 ## Decisões
 
-Fechadas em 08/12/2026: a Chu está fechada, sem coisas novas. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/lib/persona.ts`).
+Decididas em 08/12/2026. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/lib/persona.ts`).
 
 1. **Olhos: sim.** Olhos grandes, recortados na forma. A regra da marca mudou em `/ia/personalidade`, como em "As regras da marca que mudam".
 2. **Corpo macio: sim.** Volta à forma geométrica em repouso; o tremor mínimo de 1% fica sempre.
