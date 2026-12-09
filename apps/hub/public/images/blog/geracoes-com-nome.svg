@@ -1,53 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
   <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4D35E" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#F4D35E" stop-opacity="0.7"/>
+    </linearGradient>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 0.09  0 0 0 0 0.09  0 0 0 0 0.12  0 0 0 0.55 0"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.6 0"/>
     </filter>
-    <clipPath id="red"><circle cx="330" cy="460" r="205"/></clipPath>
-    <clipPath id="quarter-a"><rect x="1432" y="296" width="92" height="92" rx="6"/></clipPath>
-    <clipPath id="quarter-b"><rect x="884" y="620" width="92" height="92" rx="6"/></clipPath>
+    <clipPath id="left"><rect width="880" height="900"/></clipPath>
   </defs>
 
-  <!-- Moholy-Nagy: experimentação -->
-  <rect width="800" height="900" fill="#EFE7D8"/>
-  <circle cx="330" cy="460" r="205" fill="#E2412E"/>
-  <circle cx="490" cy="350" r="125" fill="#F2C230"/>
-  <circle cx="490" cy="350" r="125" fill="#EC7A2C" clip-path="url(#red)"/>
-  <polygon points="150,250 430,196 540,590 260,646" fill="#FFFFFF" opacity="0.3"/>
-  <rect x="90" y="450" width="620" height="36" fill="#17171F" transform="rotate(-24 400 468)"/>
-  <rect x="190" y="630" width="430" height="12" fill="#2F4BD8" transform="rotate(-24 405 636)"/>
-  <circle cx="640" cy="236" r="15" fill="#17171F"/>
-  <circle cx="160" cy="716" r="24" fill="none" stroke="#17171F" stroke-width="7"/>
-
-  <!-- Aicher: método -->
-  <rect x="800" width="800" height="900" fill="#DCEAF3"/>
-  <g fill="#FFFFFF" opacity="0.8">
-    <rect x="992" y="188" width="92" height="92" rx="6"/><rect x="1100" y="188" width="92" height="92" rx="6"/><rect x="1208" y="188" width="92" height="92" rx="6"/><rect x="1316" y="188" width="92" height="92" rx="6"/><rect x="1424" y="188" width="92" height="92" rx="6"/>
-    <rect x="884" y="296" width="92" height="92" rx="6"/><rect x="1100" y="296" width="92" height="92" rx="6"/><rect x="1208" y="296" width="92" height="92" rx="6"/><rect x="1316" y="296" width="92" height="92" rx="6"/>
-    <rect x="884" y="404" width="92" height="92" rx="6"/><rect x="992" y="404" width="92" height="92" rx="6"/><rect x="1316" y="404" width="92" height="92" rx="6"/><rect x="1424" y="404" width="92" height="92" rx="6"/>
-    <rect x="992" y="620" width="92" height="92" rx="6"/><rect x="1100" y="620" width="92" height="92" rx="6"/><rect x="1208" y="620" width="92" height="92" rx="6"/><rect x="1424" y="620" width="92" height="92" rx="6"/>
+  <!-- Moholy-Nagy: luz sobre o escuro, planos que se somam como num fotograma -->
+  <rect width="880" height="900" fill="#0D0D11"/>
+  <g clip-path="url(#left)" style="mix-blend-mode: screen">
+    <circle cx="350" cy="430" r="260" fill="url(#glow)"/>
+    <polygon points="40,640 720,250 790,340 110,730" fill="url(#beam)"/>
+    <rect x="540" y="90" width="96" height="560" fill="#FFFFFF" opacity="0.16" transform="rotate(-14 588 370)"/>
+    <rect x="150" y="190" width="300" height="190" fill="#9FB4FF" opacity="0.22" transform="rotate(9 300 285)"/>
+    <circle cx="350" cy="430" r="150" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M40 210 L840 590" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="3"/>
+    <path d="M180 800 L760 130" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
+    <path d="M90 470 H820" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
   </g>
-  <!-- A regra: a diagonal em azul -->
-  <g fill="#3E9BDB">
-    <rect x="884" y="188" width="92" height="92" rx="6"/><rect x="992" y="296" width="92" height="92" rx="6"/><rect x="1100" y="404" width="92" height="92" rx="6"/><rect x="1316" y="620" width="92" height="92" rx="6"/>
-  </g>
-  <!-- A faixa em verde, que a diagonal atravessa -->
-  <g fill="#5CB36B">
-    <rect x="884" y="512" width="92" height="92" rx="6"/><rect x="992" y="512" width="92" height="92" rx="6"/><rect x="1100" y="512" width="92" height="92" rx="6"/><rect x="1316" y="512" width="92" height="92" rx="6"/><rect x="1424" y="512" width="92" height="92" rx="6"/>
-  </g>
-  <rect x="1208" y="512" width="92" height="92" rx="6" fill="#2D6FA8"/>
-  <rect x="1208" y="404" width="92" height="92" rx="6" fill="#FFFFFF" opacity="0.8"/>
-  <!-- Quartos de círculo em laranja -->
-  <rect x="1424" y="296" width="92" height="92" rx="6" fill="#FFFFFF" opacity="0.8"/>
-  <circle cx="1424" cy="388" r="92" fill="#F28C28" clip-path="url(#quarter-a)"/>
-  <rect x="884" y="620" width="92" height="92" rx="6" fill="#FFFFFF" opacity="0.8"/>
-  <circle cx="976" cy="620" r="92" fill="#F28C28" clip-path="url(#quarter-b)"/>
+  <rect x="470" y="440" width="118" height="118" fill="#E63B2E" transform="rotate(16 529 499)"/>
+  <circle cx="690" cy="190" r="11" fill="#FFFFFF"/>
+  <circle cx="160" cy="250" r="42" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2"/>
+  <rect width="880" height="900" filter="url(#grain)" opacity="0.18" style="mix-blend-mode: screen"/>
 
-  <!-- A passagem entre as duas -->
-  <path d="M120 800 H1480" stroke="#17171F" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="400" cy="800" r="13" fill="#17171F"/>
-  <circle cx="1200" cy="800" r="13" fill="#DCEAF3" stroke="#17171F" stroke-width="4"/>
+  <!-- Aicher: faixas chapadas de Munique, um pictograma em 0°, 45° e 90° -->
+  <rect x="880" y="0" width="720" height="170" fill="#DCEEF9"/>
+  <rect x="880" y="170" width="720" height="140" fill="#B2DAF3"/>
+  <rect x="880" y="310" width="720" height="130" fill="#82C2EC"/>
+  <rect x="880" y="440" width="720" height="120" fill="#4FA6E0"/>
+  <rect x="880" y="560" width="720" height="110" fill="#2F86C6"/>
+  <rect x="880" y="670" width="720" height="110" fill="#5DB46E"/>
+  <rect x="880" y="780" width="720" height="120" fill="#3E9655"/>
 
-  <rect width="1600" height="900" filter="url(#grain)" opacity="0.14"/>
+  <!-- A grade que a figura completa: falta um módulo -->
+  <g fill="#FFFFFF">
+    <rect x="1444" y="150" width="84" height="84"/>
+    <rect x="1360" y="234" width="84" height="84"/>
+    <rect x="1444" y="234" width="84" height="84"/>
+  </g>
+  <rect x="1362.5" y="152.5" width="79" height="79" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- O pictograma: peças sólidas, cortes a 45°, vãos nas articulações -->
+  <g fill="#FFFFFF">
+    <circle cx="1150" cy="274" r="40"/>
+    <rect x="1120" y="334" width="60" height="172"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M1192 370 L1266 296" stroke-width="32"/>
+    <path d="M1108 378 L1052 434" stroke-width="32"/>
+    <path d="M1130 524 L1102 552 V708" stroke-width="36"/>
+    <path d="M1170 524 L1198 552 V708" stroke-width="36"/>
+  </g>
+
+  <!-- O módulo que falta, em laranja, a caminho da grade -->
+  <rect x="1258" y="196" width="84" height="84" fill="#F28C28"/>
 </svg>
