@@ -1,0 +1,222 @@
+---
+import { Code } from 'astro:components';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { foundationHref } from '../../data/foundations';
+import {
+  GLASS,
+  GLASS_BORDER,
+  GLASS_CSS,
+  GLASS_DART,
+  GLASS_DEFAULT,
+  GLASS_SHADOW,
+  glassSampleStyle,
+  type Glass,
+} from '../../data/glass';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/glass.css';
+
+const LEITURA = GLASS.find((glass) => glass.id === 'leitura')!;
+
+// As quatro propriedades do padrão, na ordem em que se leem no CSS.
+const PROPERTIES = [
+  {
+    name: 'Desfoque',
+    value: `${GLASS_DEFAULT.blur}px`,
+    text: 'Separa o vidro do que passa por trás, sem esconder. É o que faz o vidro.',
+  },
+  {
+    name: 'Véu',
+    value: 'Nenhum',
+    text: 'O fundo é transparente. Com texto curto sobre a página, o desfoque basta.',
+  },
+  {
+    name: 'Borda',
+    value: `${GLASS_BORDER.token} a ${GLASS_BORDER.amount}%`,
+    text: 'Uma linha fina que marca a beira. Escura no tema claro, clara no escuro.',
+  },
+  {
+    name: 'Sombra',
+    value: GLASS_SHADOW,
+    text: 'Levanta o vidro um nível acima da página. O raio segue o elemento.',
+  },
+];
+
+const veil = (glass: Glass) => {
+  if (!glass.veil) return 'Nenhum';
+  const amount = glass.veil.light === glass.veil.dark ? `${glass.veil.light}%` : `${glass.veil.light}% no claro, ${glass.veil.dark}% no escuro`;
+  return `${glass.veil.token} a ${amount}`;
+};
+---
+
+<FoundationLayout
+  slug="vidro"
+  intro="O vidro é a superfície do que flutua sobre o conteúdo: desfoca o que está atrás e deixa o contexto à vista. O padrão é o vidro do header; cada variação muda só o que a situação pede."
+>
+  <section class="fsection" aria-labelledby="padrao">
+    <h2 class="fsection__title" id="padrao">O padrão</h2>
+    <p class="fsection__text">
+      O vidro do header. Quatro propriedades formam o material; comece sempre por ele e mude só a que precisar.
+    </p>
+
+    <div class="glass-stage glass-stage--wide" inert aria-hidden="true">
+      <span class="glass-stage__shape glass-stage__shape--brand"></span>
+      <span class="glass-stage__shape glass-stage__shape--success"></span>
+      <span class="glass-stage__shape glass-stage__shape--alert"></span>
+      <span class="glass-stage__lines"><span></span><span></span><span></span></span>
+      <span class="glass-sample glass-sample--bar" style={glassSampleStyle(GLASS_DEFAULT)}>
+        <strong>Produto</strong>
+        <span class="glass-sample__links"><span>Início</span><span>Vendas</span><span>Relatórios</span></span>
+      </span>
+    </div>
+
+    <dl class="glass-props">
+      {PROPERTIES.map((property) => (
+        <div class="glass-prop">
+          <dt class="glass-prop__name">{property.name}</dt>
+          <dd class="glass-prop__value"><code>{property.value}</code></dd>
+          <dd class="glass-prop__text">{property.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="fsection" aria-labelledby="variacoes">
+    <h2 class="fsection__title" id="variacoes">Variações</h2>
+    <p class="fsection__text">
+      Cada variação parte do padrão e muda o mínimo: um véu para ler, mais desfoque sobre foto, ou o vidro inteiro
+      cobrindo a tela.
+    </p>
+
+    <ul class="glass-variants">
+      {GLASS.map((glass) => (
+        <li class="glass-variant">
+          <span
+            class:list={['glass-stage', glass.id === 'imagem' && 'glass-stage--photo']}
+            inert
+            aria-hidden="true"
+          >
+            <span class="glass-stage__shape glass-stage__shape--brand"></span>
+            <span class="glass-stage__shape glass-stage__shape--success"></span>
+            <span class="glass-stage__shape glass-stage__shape--alert"></span>
+            <span class="glass-stage__lines"><span></span><span></span><span></span></span>
+            <span class:list={['glass-sample', `glass-sample--${glass.id}`]} style={glassSampleStyle(glass)}>
+              {glass.id === 'padrao' && <span class="glass-sample__links"><span>Início</span><span>Vendas</span></span>}
+              {glass.id === 'leitura' && (
+                <>
+                  <strong>Resumo do dia</strong>
+                  <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
+                </>
+              )}
+              {glass.id === 'imagem' && (
+                <>
+                  <strong>Novidades da semana</strong>
+                  <span>O que mudou e o que vem por aí.</span>
+                </>
+              )}
+              {glass.id === 'tela' && <strong>Conte o que achou</strong>}
+            </span>
+          </span>
+          <h3 class="glass-variant__name">{glass.name}</h3>
+          <p class="glass-variant__text">{glass.change}</p>
+        </li>
+      ))}
+    </ul>
+
+    <table class="gtable glass-table">
+      <thead>
+        <tr>
+          <th scope="col">Variação</th>
+          <th scope="col">Desfoque</th>
+          <th scope="col">Véu</th>
+          <th scope="col">Borda e sombra</th>
+          <th scope="col">Onde usar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {GLASS.map((glass) => (
+          <tr>
+            <th scope="row">{glass.name}</th>
+            <td data-label="Desfoque"><code>{glass.blur}px</code></td>
+            <td data-label="Véu">{glass.veil ? <code>{veil(glass)}</code> : 'Nenhum'}</td>
+            <td data-label="Borda e sombra">{glass.edge ? 'Sim' : 'Não'}</td>
+            <td data-label="Onde usar">{glass.use}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <ul class="rules">
+      <li>A sombra segue a elevação do elemento, como em <a class="flink" href={`${foundationHref('forma')}#sombra`}>Forma e elevação</a>: um painel que se abre sobre a página usa <code>shadow.overlay</code>.</li>
+      <li>O véu sobre imagem muda com o tema: no escuro, uma foto clara clareia o vidro, e o véu precisa ser mais denso para o texto claro.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="leitura">
+    <h2 class="fsection__title" id="leitura">Texto sobre o vidro</h2>
+    <p class="fsection__text">
+      O que passa por trás do vidro muda com a rolagem. O texto precisa ser legível sobre o pior fundo possível, não só
+      sobre o de agora.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Um parágrafo no vidro padrão. Sobre uma área colorida, as letras se misturam com o que está atrás.">
+        <span class="glass-stage glass-stage--busy">
+          <span class="glass-stage__shape glass-stage__shape--brand"></span>
+          <span class="glass-stage__shape glass-stage__shape--success"></span>
+          <span class="glass-stage__shape glass-stage__shape--alert"></span>
+          <span class="glass-stage__lines"><span></span><span></span><span></span></span>
+          <span class="glass-sample glass-sample--card" style={glassSampleStyle(GLASS_DEFAULT)}>
+            <strong>Resumo do dia</strong>
+            <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
+          </span>
+        </span>
+      </DoDont>
+      <DoDont good text="O mesmo parágrafo no vidro de leitura. O véu da superfície garante o contraste e o desfoque ainda mostra o contexto.">
+        <span class="glass-stage glass-stage--busy">
+          <span class="glass-stage__shape glass-stage__shape--brand"></span>
+          <span class="glass-stage__shape glass-stage__shape--success"></span>
+          <span class="glass-stage__shape glass-stage__shape--alert"></span>
+          <span class="glass-stage__lines"><span></span><span></span><span></span></span>
+          <span class="glass-sample glass-sample--card" style={glassSampleStyle(LEITURA)}>
+            <strong>Resumo do dia</strong>
+            <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
+          </span>
+        </span>
+      </DoDont>
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="uso">
+    <h2 class="fsection__title" id="uso">Quando usar</h2>
+    <p class="fsection__text">
+      O vidro diz “isto está por cima”. Fora disso, ele só tira a atenção do conteúdo.
+    </p>
+    <ul class="rules">
+      <li>Use vidro só no que flutua sobre o conteúdo: barras fixas, botões flutuantes, painéis e camadas que cobrem a tela.</li>
+      <li>Cards, seções e campos ficam na superfície, sem vidro: eles são o conteúdo, não estão sobre ele.</li>
+      <li>Texto curto pode ir no padrão. Frases e listas pedem o vidro de leitura.</li>
+      <li>Não empilhe vidro sobre vidro: o de cima desfoca o de baixo e os dois perdem leitura.</li>
+      <li>Não anime o desfoque. Para entrar e sair, anime a opacidade, a posição ou o recorte.</li>
+      <li>Confira nos temas claro e escuro, com a marca do produto e rolando a página: o fundo atrás do vidro muda.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="plataformas">
+    <h2 class="fsection__title" id="plataformas">Nas plataformas</h2>
+    <p class="fsection__text">
+      O vidro ainda não tem tokens próprios: o desfoque e o véu vão direto no código, com os valores da tabela, e o
+      resto usa os tokens de cor, borda, raio e sombra. Este é o padrão; nas variações, mude só o que a tabela muda.
+    </p>
+    <div class="platforms">
+      <div class="platform">
+        <p class="platform__name">React <code>CSS</code></p>
+        <Code code={GLASS_CSS} lang="css" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+      </div>
+      <div class="platform">
+        <p class="platform__name">Flutter <code>BackdropFilter</code></p>
+        <Code code={GLASS_DART} lang="dart" themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+      </div>
+    </div>
+  </section>
+</FoundationLayout>

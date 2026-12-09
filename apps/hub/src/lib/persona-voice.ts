@@ -153,6 +153,7 @@ export const VOICE = {
       '/fundamentos/tipografia': 'Cinco papéis de texto, três tamanhos cada. É o que dá ritmo à leitura.',
       '/fundamentos/espacamento': 'Todo espaço do Giro cabe numa escala de 4 px. É o respiro entre as coisas.',
       '/fundamentos/forma': 'Raio, borda e sombra contam o que está em cima do quê.',
+      '/fundamentos/vidro': 'Meu círculo é deste vidro. Dá para ver o que passa por trás, sem atrapalhar a frente.',
       '/fundamentos/movimento': 'Movimento bom quase não se nota. Aqui estão as durações e as curvas.',
       '/fundamentos/icones': 'Um clique num ícone copia o nome dele.',
       // Temas e tokens

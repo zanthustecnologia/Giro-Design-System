@@ -1,0 +1,299 @@
+/*
+ * Página Vidro (Fundamentos). As amostras são vidro de verdade, sobre um fundo com formas e
+ * linhas para o desfoque ter o que mostrar. Os valores de cada vidro chegam em variáveis
+ * (data/glass.ts → glassSampleStyle); aqui fica só o desenho.
+ */
+
+.fsection > :is(.glass-stage, .glass-props, .glass-variants) {
+  margin-top: var(--space-stack-lg);
+}
+
+.fsection > .glass-variants + .gtable {
+  margin-top: var(--space-stack-xl);
+}
+
+/* ===== O FUNDO DAS AMOSTRAS ===== */
+/* Formas nas cores de ícone e linhas de texto: o que costuma passar por trás de um vidro. */
+.glass-stage {
+  position: relative;
+  display: block;
+  height: 180px;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  isolation: isolate;
+}
+
+.glass-stage--wide {
+  height: 200px;
+}
+
+.glass-stage__shape {
+  position: absolute;
+  border-radius: var(--radius-round);
+}
+
+.glass-stage__shape--brand {
+  top: 18%;
+  left: 8%;
+  width: 34%;
+  aspect-ratio: 1;
+  background: var(--color-icon-brand);
+}
+
+.glass-stage__shape--success {
+  top: 46%;
+  left: 46%;
+  width: 22%;
+  aspect-ratio: 1;
+  background: var(--color-icon-success);
+}
+
+.glass-stage__shape--alert {
+  top: -10%;
+  right: 6%;
+  width: 26%;
+  aspect-ratio: 1;
+  background: var(--color-icon-alert);
+}
+
+.glass-stage__lines {
+  position: absolute;
+  right: 8%;
+  bottom: 14%;
+  left: 8%;
+  display: grid;
+  gap: 10px;
+}
+
+.glass-stage__lines span {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-primary);
+}
+
+.glass-stage__lines span:nth-child(2) {
+  width: 80%;
+}
+
+.glass-stage__lines span:nth-child(3) {
+  width: 55%;
+}
+
+/* "Foto": as mesmas cores, em manchas suaves e mais fortes, como uma imagem de verdade. */
+.glass-stage--photo {
+  background:
+    radial-gradient(circle at 20% 30%, var(--color-icon-alert), transparent 45%),
+    radial-gradient(circle at 75% 70%, var(--color-icon-brand), transparent 50%),
+    radial-gradient(circle at 60% 15%, var(--color-icon-success), transparent 40%),
+    var(--color-surface-default);
+}
+
+.glass-stage--photo .glass-stage__shape--success {
+  background: var(--color-background-default);
+  opacity: 0.8;
+}
+
+/* Na amostra do "Evite / Prefira", a área colorida fica atrás do texto. */
+.glass-stage--busy {
+  width: 100%;
+}
+
+/* ===== O VIDRO ===== */
+.glass-sample {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: var(--glass-border);
+  background: var(--glass-veil);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+[data-theme='dark'] .glass-sample {
+  background: var(--glass-veil-dark);
+}
+
+.glass-sample strong {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+}
+
+.glass-sample__links {
+  display: flex;
+  gap: var(--space-gap-md);
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+}
+
+/* Como o header: uma barra no alto, com o nome e os links. */
+.glass-sample--bar,
+.glass-sample--padrao {
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 var(--space-inset-lg);
+  border-radius: var(--radius-sm);
+}
+
+.glass-sample--padrao {
+  justify-content: center;
+  min-height: 40px;
+}
+
+/*
+ * No padrão, o desfoque aparece na parte vazia da barra: uma forma passa por trás dela, e o
+ * nome e os links ficam sobre o fundo liso, como no header sobre a página.
+ */
+.glass-stage--wide .glass-stage__shape--brand {
+  top: -30%;
+  left: 36%;
+  width: 24%;
+}
+
+.glass-stage--wide .glass-stage__shape--alert {
+  top: 40%;
+  right: 4%;
+  width: 18%;
+}
+
+.glass-sample--leitura,
+.glass-sample--card {
+  right: 16px;
+  bottom: 16px;
+  width: min(240px, calc(100% - 32px));
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border-radius: var(--radius-lg);
+}
+
+.glass-sample--card {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.glass-sample--imagem {
+  bottom: 16px;
+  left: 16px;
+  width: min(220px, calc(100% - 32px));
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border-radius: var(--radius-sm);
+}
+
+/* Tela inteira: cobre a amostra toda, sem contorno, com o conteúdo no centro. */
+.glass-sample--tela {
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-title-sm);
+}
+
+/* ===== AS PROPRIEDADES DO PADRÃO ===== */
+.glass-props {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.glass-prop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+  padding: var(--space-container-sm);
+}
+
+.glass-prop + .glass-prop {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.glass-prop__name {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.glass-prop__value code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.glass-prop__text {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ===== AS VARIAÇÕES ===== */
+.glass-variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-stack-lg) var(--space-gap-sm);
+  list-style: none;
+}
+
+.glass-variant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+}
+
+.glass-variant__name {
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.glass-variant__text {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Cinco colunas: os valores curtos estreitos, o véu e o uso com espaço para quebrar. */
+.glass-table thead th:first-child {
+  width: 16%;
+}
+
+.glass-table thead th:nth-child(2) {
+  width: 11%;
+}
+
+.glass-table thead th:nth-child(3) {
+  width: 27%;
+}
+
+.glass-table thead th:nth-child(4) {
+  width: 13%;
+}
+
+.glass-table thead th:last-child {
+  width: auto;
+}
+
+@media (max-width: 760px) {
+  .glass-props,
+  .glass-variants {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glass-prop + .glass-prop {
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
+    border-left: none;
+  }
+}
