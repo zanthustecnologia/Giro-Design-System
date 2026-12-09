@@ -129,7 +129,7 @@ export const PIN_GUIDES: PinGuide[] = [
       'Converse pelo agente: toda conversa nele já segue o Giro.',
     ],
     fallback:
-      'Criar agentes e anexar arquivos depende da licença. Sem isso, anexe o giro-completo.md em cada conversa, ou use o Usar com IA no modo Texto: ele leva as páginas inteiras no texto copiado.',
+      'Criar agentes e anexar arquivos depende da licença. Sem isso, anexe o giro-completo.md em cada conversa, ou use o botão Leve o Giro para a sua IA no modo Texto: ele leva as páginas inteiras no texto copiado.',
   },
   {
     id: 'editor',
@@ -150,7 +150,7 @@ export const PIN_GUIDES: PinGuide[] = [
     steps: [
       'Se a sua IA tem projetos, assistentes ou instruções fixas, cole o texto fixo lá.',
       `Se ela aceita arquivos nesse lugar, adicione o ${FILE}.`,
-      'Se não tem nada disso, use o Usar com IA a cada tarefa. Para IAs que não abrem links, escolha o modo Texto.',
+      'Se não tem nada disso, use o botão Leve o Giro para a sua IA a cada tarefa. Para IAs que não abrem links, escolha o modo Texto.',
     ],
   },
 ];

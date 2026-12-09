@@ -24,8 +24,8 @@ const TRIES = [
 
 const STEPS = [
   'Clique em **Leve o Giro para a sua IA**, no canto de qualquer página.',
-  'Escreva o que você vai criar. Ela destaca os componentes e as diretrizes que se aplicam e avisa o que o Giro não tem. Numa página de diretriz, a página vai junto.',
-  'Escolha **Link** ou **Texto**, pela IA que você usa. Se você citar a IA na tarefa, ela escolhe sozinha.',
+  'Em **O que levar**, fique com **O Giro inteiro**, para a IA conhecer o sistema antes de você pedir, ou escolha **Só uma tarefa** e escreva o que vai criar. Na tarefa, ela destaca os componentes e as diretrizes que se aplicam e avisa o que o Giro não tem. Numa página de diretriz, a página vai junto.',
+  'Em **Como levar**, escolha **Link** ou **Texto**, pela IA que você usa. Se você citar a IA na tarefa, ela escolhe sozinha.',
   'Copie e cole na conversa da IA. O texto pede que ela siga o Giro e diga o que faltar.',
 ];
 
@@ -53,7 +53,7 @@ const EXTRAS = [
 
   <section class="csection" aria-labelledby="experimente">
     <h2 class="start-heading" id="experimente">Experimente</h2>
-    <p class="aitext">Cada exemplo abre o console com a tarefa escrita. O último pede algo que o Giro não tem.</p>
+    <p class="aitext">Cada exemplo abre o console com a tarefa escrita. O último pede algo que o Giro ainda não tem no React.</p>
     <div class="aihub__tries">
       {TRIES.map((task) => (
         <Button size="sm" variant="outlined" data-ai-open data-ai-task={task} data-persona-say={VOICE.tryTask(task)}>
@@ -80,7 +80,7 @@ const EXTRAS = [
   <section class="csection" aria-labelledby="codigo">
     <h2 class="start-heading" id="codigo">Cole o código da IA</h2>
     <p class="aitext">
-      Cole no campo o código que a IA gerou: ela confere imports, props e tokens com as regras do Giro MCP e monta o pedido de
+      Em <strong>Só uma tarefa</strong>, cole no campo o código que a IA gerou: ela confere imports, props e tokens com as regras do Giro MCP e monta o pedido de
       correção. O que ela confere está em <a class="start-link" href={aiHubHref('revisar')}>Revise o que a IA gera</a>.
     </p>
   </section>

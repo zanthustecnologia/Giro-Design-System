@@ -10,7 +10,7 @@ import '../../styles/ai-hub.css';
 
 /*
  * Peça à IA: como descrever a tarefa e exemplos por objetivo. Os pedidos de criar abrem no
- * Usar com IA (data-ai-open), que junta o que se aplica do Giro.
+ * console (data-ai-open), que junta o que se aplica do Giro.
  */
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
 
@@ -29,7 +29,7 @@ const CLEAR =
 const EXAMPLES: { title: string; text: string; prompt: string; open?: boolean }[] = [
   {
     title: 'Criar',
-    text: 'Descreva a tarefa. No Usar com IA, ela junta os componentes e as diretrizes que se aplicam.',
+    text: 'Descreva a tarefa. No console, ela junta os componentes e as diretrizes que se aplicam.',
     prompt: CLEAR,
     open: true,
   },
@@ -40,7 +40,7 @@ const EXAMPLES: { title: string; text: string; prompt: string; open?: boolean }[
   },
   {
     title: 'Revisar',
-    text: 'Peça a lista antes da mudança: fica mais fácil conferir. Ou cole o código no Usar com IA, que confere sozinho.',
+    text: 'Peça a lista antes da mudança: fica mais fácil conferir. Ou cole o código no console, que confere sozinho.',
     prompt: `Revise este código com o Giro: confira se cada componente e cada prop existem e se o CSS usa só tokens semânticos. Liste o que mudar antes de mudar.
 
 [cole o código]`,
@@ -77,7 +77,7 @@ node_modules/@giro-ds/tokens/MIGRATION.md.`,
       <Code code={CLEAR} lang="text" themes={CODE_THEMES} defaultColor={false} />
     </div>
     <p class="aitext">
-      Não precisa dizer quais componentes usar: com o Giro fixado ou pelo Usar com IA, a IA sabe o que existe. Se o Giro
+      Não precisa dizer quais componentes usar: com o Giro fixado ou levado pelo console, a IA sabe o que existe. Se o Giro
       não tiver o que a tarefa pede, ela diz e propõe uma saída.
     </p>
   </section>
@@ -94,7 +94,7 @@ node_modules/@giro-ds/tokens/MIGRATION.md.`,
         {example.open && (
           <div class="aihub__tries">
             <Button size="sm" variant="outlined" data-ai-open data-ai-task={example.prompt}>
-              Abrir no Usar com IA
+              Abrir no console
             </Button>
           </div>
         )}
