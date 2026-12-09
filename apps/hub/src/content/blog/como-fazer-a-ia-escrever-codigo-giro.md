@@ -1,13 +1,13 @@
 ---
-title: "O design system ganhou um segundo leitor"
-description: "Assistentes de código leem a documentação inteira em segundos e inventam com confiança quando falta algo. Por que isso muda o que um design system precisa ser, e as três convicções que guiam o Giro."
+title: "A IA também lê o seu design system"
+description: "Assistentes de IA já escrevem boa parte do código de interface. Eles leem a documentação inteira em segundos e inventam com confiança quando falta algo. O que isso muda num design system, e as três convicções que guiam o Giro."
 pubDate: 2026-12-09
 author: src/content/authors/felipe-joaquim.json
 category: guia
 tags: ["IA", "Visão", "Qualidade"]
 draft: true
 cover: /images/blog/ia-que-segue-o-giro.svg
-coverAlt: "Um círculo azul com o símbolo de código no centro, ligado a quatro pontos: MCP, instrucoes.md, llms.txt e Hub."
+coverAlt: "Ilustração: um olho humano e um olho de pixels olham para a mesma página; a metade de cima mostra a interface, a de baixo mostra o código."
 ---
 
 Durante anos, o leitor de um design system foi uma pessoa. A designer que procurava o espaçamento certo, o desenvolvedor que conferia as props de um componente. Escrevíamos para alguém que lia com atenção, perguntava quando tinha dúvida e aprendia com o tempo.
@@ -15,6 +15,8 @@ Durante anos, o leitor de um design system foi uma pessoa. A designer que procur
 Esse leitor continua aqui. Mas hoje boa parte do código de interface passa antes por outro leitor: um assistente de IA. Ele lê a documentação inteira em segundos, não se cansa e não pergunta. Quando falta alguma coisa, ele não para. Ele inventa, e inventa com confiança.
 
 Acredito que essa mudança altera o que um design system precisa ser. Este texto explica por quê.
+
+![Diagrama: dois leitores, a mesma documentação. A pessoa lê para entender: aos poucos, com atenção; quando falta algo, pergunta; aprende com o tempo; precisa de exemplos e contexto. O assistente de IA lê para gerar código: tudo, em segundos; quando falta algo, inventa, com confiança; aprende só o que está no contexto; precisa de regras que dá para verificar.](/images/blog/dois-leitores.webp)
 
 ## O erro da IA é sistemático, e por isso é perigoso
 

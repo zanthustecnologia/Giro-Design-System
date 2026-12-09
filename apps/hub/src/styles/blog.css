@@ -68,7 +68,15 @@
   background: var(--color-surface-subtle);
 }
 
+/* A imagem preenche a caixa e o cover corta pelo centro. Sem o absolute, a altura
+   em % não resolve na linha automática da grade e a imagem fica presa no topo. */
+.post-cover-art {
+  position: relative;
+}
+
 .post-cover-art img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

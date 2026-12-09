@@ -1,16 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#111119"/><g fill="none" stroke="#cfd0da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-<circle cx="800" cy="450" r="250" stroke="#505255" stroke-dasharray="8 14"/>
-<path stroke="#505255" d="M550 450h500M800 200v500"/>
-<circle cx="800" cy="450" r="64" fill="#3b45f2" stroke="none"/>
-<path stroke="#ffffff" d="M778 430l-22 20 22 20M822 430l22 20-22 20"/>
-<circle cx="550" cy="450" r="18" fill="#111119"/>
-<circle cx="1050" cy="450" r="18" fill="#111119"/>
-<circle cx="800" cy="200" r="18" fill="#111119"/>
-<circle cx="800" cy="700" r="18" fill="#111119"/>
-<g stroke="none" fill="#b8b9be" font-size="28">
-<text x="520" y="460" text-anchor="end">MCP</text>
-<text x="1080" y="460">instrucoes.md</text>
-<text x="830" y="190">llms.txt</text>
-<text x="830" y="735">Hub</text>
-</g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.09  0 0 0 0 0.09  0 0 0 0 0.12  0 0 0 0.55 0"/>
+    </filter>
+    <clipPath id="almond"><path d="M150 450 Q300 318 450 450 Q300 582 150 450 Z"/></clipPath>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="1600" height="900" fill="#F2ECE1"/>
+  <circle cx="800" cy="452" r="318" fill="#F3C13A"/>
+
+  <!-- Olhares: a pessoa (coral) e a máquina (azul) leem a mesma página -->
+  <path d="M440 436 L600 236 L600 664 L440 464 Z" fill="#F5A88C"/>
+  <path d="M1170 436 L1000 236 L1000 664 L1170 464 Z" fill="#AEB3FA"/>
+
+  <!-- A página -->
+  <rect x="616" y="186" width="400" height="540" rx="24" fill="#17171F"/>
+  <rect x="600" y="170" width="400" height="540" rx="24" fill="#FFFDF8" stroke="#17171F" stroke-width="5"/>
+
+  <!-- Metade de cima: o que as pessoas veem -->
+  <circle cx="660" cy="228" r="17" fill="#3B45F2"/>
+  <circle cx="704" cy="228" r="17" fill="#EE6A45"/>
+  <circle cx="748" cy="228" r="17" fill="#7CC7A4"/>
+  <circle cx="792" cy="228" r="17" fill="#F3C13A"/>
+  <rect x="640" y="272" width="230" height="22" rx="11" fill="#17171F"/>
+  <rect x="640" y="310" width="310" height="11" rx="5.5" fill="#DAD2C3"/>
+  <rect x="640" y="331" width="250" height="11" rx="5.5" fill="#DAD2C3"/>
+  <rect x="640" y="368" width="152" height="48" rx="24" fill="#3B45F2"/>
+  <rect x="674" y="388" width="84" height="8" rx="4" fill="#FFFDF8"/>
+  <rect x="808" y="368" width="122" height="48" rx="24" fill="none" stroke="#17171F" stroke-width="3.5"/>
+  <rect x="838" y="388" width="62" height="8" rx="4" fill="#17171F"/>
+
+  <!-- Metade de baixo: o que a IA lê -->
+  <rect x="624" y="452" width="352" height="234" rx="14" fill="#17171F"/>
+  <rect x="652" y="484" width="64" height="12" rx="6" fill="#8C93FF"/>
+  <rect x="726" y="484" width="128" height="12" rx="6" fill="#7CC7A4"/>
+  <rect x="676" y="518" width="84" height="12" rx="6" fill="#EE6A45"/>
+  <rect x="770" y="518" width="150" height="12" rx="6" fill="#F2ECE1" opacity="0.45"/>
+  <rect x="676" y="552" width="110" height="12" rx="6" fill="#F3C13A"/>
+  <rect x="796" y="552" width="72" height="12" rx="6" fill="#7CC7A4"/>
+  <rect x="676" y="586" width="62" height="12" rx="6" fill="#EE6A45"/>
+  <rect x="748" y="586" width="160" height="12" rx="6" fill="#8C93FF"/>
+  <rect x="652" y="620" width="44" height="12" rx="6" fill="#8C93FF"/>
+  <rect x="652" y="650" width="14" height="22" rx="2" fill="#F3C13A"/>
+
+  <!-- A pessoa: um olho -->
+  <path d="M150 450 Q300 318 450 450 Q300 582 150 450 Z" fill="#FFFDF8"/>
+  <g clip-path="url(#almond)">
+    <circle cx="330" cy="450" r="66" fill="#3B45F2"/>
+    <circle cx="340" cy="450" r="30" fill="#17171F"/>
+    <circle cx="356" cy="432" r="11" fill="#FFFDF8"/>
+  </g>
+  <path d="M150 450 Q300 318 450 450 Q300 582 150 450 Z" fill="none" stroke="#17171F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M206 392 l-22 -30 M258 364 l-10 -36 M318 356 l4 -38 M378 370 l18 -32" stroke="#17171F" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- A máquina: um olho de pixels -->
+  <rect x="1180" y="340" width="240" height="220" rx="40" fill="#17171F"/>
+  <g fill="#2C2C39">
+    <rect x="1216" y="368" width="28" height="28" rx="5"/><rect x="1250" y="368" width="28" height="28" rx="5"/><rect x="1284" y="368" width="28" height="28" rx="5"/><rect x="1318" y="368" width="28" height="28" rx="5"/><rect x="1352" y="368" width="28" height="28" rx="5"/>
+    <rect x="1318" y="402" width="28" height="28" rx="5"/><rect x="1352" y="402" width="28" height="28" rx="5"/>
+    <rect x="1318" y="436" width="28" height="28" rx="5"/><rect x="1352" y="436" width="28" height="28" rx="5"/>
+    <rect x="1318" y="470" width="28" height="28" rx="5"/><rect x="1352" y="470" width="28" height="28" rx="5"/>
+    <rect x="1216" y="504" width="28" height="28" rx="5"/><rect x="1250" y="504" width="28" height="28" rx="5"/><rect x="1284" y="504" width="28" height="28" rx="5"/><rect x="1318" y="504" width="28" height="28" rx="5"/><rect x="1352" y="504" width="28" height="28" rx="5"/>
+  </g>
+  <g fill="#7CC7A4">
+    <rect x="1216" y="402" width="28" height="28" rx="5"/><rect x="1250" y="402" width="28" height="28" rx="5"/><rect x="1284" y="402" width="28" height="28" rx="5"/>
+    <rect x="1216" y="436" width="28" height="28" rx="5"/><rect x="1284" y="436" width="28" height="28" rx="5"/>
+    <rect x="1216" y="470" width="28" height="28" rx="5"/><rect x="1250" y="470" width="28" height="28" rx="5"/><rect x="1284" y="470" width="28" height="28" rx="5"/>
+  </g>
+  <rect x="1250" y="436" width="28" height="28" rx="5" fill="#F3C13A"/>
+
+  <!-- Detalhes -->
+  <path d="M500 214 l26 -44 l26 44 Z" fill="#EE6A45"/>
+  <circle cx="1104" cy="226" r="14" fill="#7CC7A4"/>
+  <rect x="1080" y="690" width="30" height="30" rx="4" fill="#3B45F2" transform="rotate(18 1095 705)"/>
+  <circle cx="512" cy="700" r="9" fill="#17171F"/>
+
+  <!-- Textura de impressão -->
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.16"/>
+</svg>
