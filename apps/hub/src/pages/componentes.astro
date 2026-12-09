@@ -27,7 +27,8 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
       <h1 class="doc-title">Componentes</h1>
       <p class="doc-text">
         O Giro tem {catalog.length} componentes: {inReact} no React e {inFlutter} no Flutter com o visual do Giro. As
-        props e os exemplos ficam no Storybook e no Widgetbook.
+        props e os exemplos ficam no Storybook e no Widgetbook: em cada card, o link React leva ao Storybook e o Flutter, ao
+        Widgetbook.
       </p>
     </header>
 
@@ -76,12 +77,12 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
               <p class="ccard__links">
                 {item.storybookHref && (
                   <a class="start-link" href={item.storybookHref}>
-                    Storybook<span class="sr-only">: {item.name}</span>
+                    React<span class="sr-only">: {item.name} no Storybook</span>
                   </a>
                 )}
                 {item.flutterAvailable && item.widgetbookHref && (
                   <a class="start-link" href={item.widgetbookHref}>
-                    Widgetbook<span class="sr-only">: {item.name}</span>
+                    Flutter<span class="sr-only">: {item.name} no Widgetbook</span>
                   </a>
                 )}
                 {item.tokensHref && (
