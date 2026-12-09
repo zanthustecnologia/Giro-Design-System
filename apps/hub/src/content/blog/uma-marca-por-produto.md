@@ -7,7 +7,7 @@ category: guia
 tags: ["Marca", "Visão", "Acessibilidade"]
 draft: true
 cover: /images/blog/uma-marca-por-produto.webp
-coverAlt: "Ilustração: três impressões em risografia da mesma interface sobre uma mesa escura. A estrutura sai na mesma tinta grafite nas três; a cor de destaque muda em cada uma: rosa, verde-azulado e azul."
+coverAlt: "Ilustração: um mosaico inclinado da mesma tela de notificações, repetida em seis marcas, nos temas claro e escuro. O texto, os espaços e o aviso de sucesso são iguais em todas; o link de edição, o interruptor, o chip selecionado e o botão Salvar mudam de cor: azul, verde-azulado, magenta, roxo, âmbar e azul-petróleo."
 ---
 
 Um design system compartilhado por vários produtos chega, cedo ou tarde, a uma conversa difícil. Um produto precisa da própria cor, da própria fonte, do próprio caráter; o sistema precisa continuar sendo um só. A conversa costuma partir de um pressuposto que raramente é examinado: o de que consistência significa uniformidade visual, e de que toda concessão à identidade de um produto é uma perda para o sistema.
