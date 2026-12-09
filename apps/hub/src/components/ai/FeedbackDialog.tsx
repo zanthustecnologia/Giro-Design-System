@@ -389,7 +389,7 @@ export default function FeedbackDialog() {
                   }}
                 />
                 <TextField
-                  label="E-mail, se quiser resposta (opcional)"
+                  label="E-mail, caso queira que entremos em contato com você (opcional)"
                   type="email"
                   value={email}
                   error={Boolean(errors.email)}
