@@ -34,43 +34,9 @@
   color: var(--color-text-secondary);
 }
 
-.catlegend {
-  display: inline-flex;
-  gap: var(--space-gap-md);
-}
-
 .catempty {
   padding: var(--space-inset-lg) 0;
   color: var(--color-text-secondary);
-}
-
-/* ===== DISPONIBILIDADE ===== */
-.cavail {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-gap-xs);
-  font-size: var(--font-size-label-md);
-  color: var(--color-text-primary);
-  white-space: nowrap;
-}
-
-.cavail::before {
-  content: '';
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border: var(--border-width-medium) solid var(--color-icon-primary);
-  border-radius: var(--radius-round);
-  background: var(--color-icon-primary);
-}
-
-.cavail--no {
-  color: var(--color-text-secondary);
-}
-
-.cavail--no::before {
-  border-color: var(--color-icon-secondary);
-  background: transparent;
 }
 
 /* ===== CARDS ===== */
@@ -133,21 +99,26 @@
   color: var(--color-text-secondary);
 }
 
-.ccard__platforms {
-  display: flex;
-  gap: var(--space-gap-lg);
-  margin: 0;
-  padding: var(--space-inset-sm) 0 0;
-  border-top: var(--border-width-default) solid var(--color-border-subtle);
-  list-style: none;
-}
-
+/* Os links dizem onde o componente existe: React (Storybook), Flutter (Widgetbook) e os tokens. */
 .ccard__links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-gap-md);
   margin: 0;
+  padding: var(--space-inset-sm) 0 0;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
   font-size: var(--font-size-label-md);
+}
+
+/* O ícone da plataforma antes do nome; o sublinhado fica só no nome. */
+.ccard__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+}
+
+.ccard__platform .picon {
+  flex-shrink: 0;
 }
 
 /*

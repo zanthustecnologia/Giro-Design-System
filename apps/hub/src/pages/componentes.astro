@@ -2,6 +2,7 @@
 import Breadcrumb from '../components/Breadcrumb.astro';
 import CatalogFilter from '../components/catalog/CatalogFilter';
 import ComponentArt from '../components/catalog/ComponentArt.astro';
+import PlatformIcon from '../components/catalog/PlatformIcon.astro';
 import { FLUTTER_ONLY } from '../data/components';
 import Layout from '../layouts/Layout.astro';
 import { catalog } from '../lib/catalog';
@@ -36,10 +37,6 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
       <CatalogFilter client:load />
       <p class="catbar__meta">
         <span data-catalog-count aria-live="polite">{catalog.length} componentes</span>
-        <span class="catlegend" aria-hidden="true">
-          <span class="cavail cavail--yes">Disponível</span>
-          <span class="cavail cavail--no">Ainda não</span>
-        </span>
       </p>
     </div>
 
@@ -60,28 +57,16 @@ const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
             <div class="ccard__body">
               <h2 class="ccard__title">{item.name}</h2>
               <p class="ccard__text">{item.summary}</p>
-              <ul class="ccard__platforms" aria-label="Disponibilidade">
-                {item.flutterOnly ? (
-                  <li class="cavail cavail--yes">Só no Flutter</li>
-                ) : (
-                  <Fragment>
-                    <li class="cavail cavail--yes">
-                      React<span class="sr-only">: disponível</span>
-                    </li>
-                    <li class={`cavail ${item.flutterAvailable ? 'cavail--yes' : 'cavail--no'}`}>
-                      Flutter<span class="sr-only">: {item.flutterAvailable ? 'disponível' : 'ainda não'}</span>
-                    </li>
-                  </Fragment>
-                )}
-              </ul>
               <p class="ccard__links">
                 {item.storybookHref && (
-                  <a class="start-link" href={item.storybookHref}>
+                  <a class="start-link ccard__platform" href={item.storybookHref}>
+                    <PlatformIcon platform="react" />
                     React<span class="sr-only">: {item.name} no Storybook</span>
                   </a>
                 )}
                 {item.flutterAvailable && item.widgetbookHref && (
-                  <a class="start-link" href={item.widgetbookHref}>
+                  <a class="start-link ccard__platform" href={item.widgetbookHref}>
+                    <PlatformIcon platform="flutter" />
                     Flutter<span class="sr-only">: {item.name} no Widgetbook</span>
                   </a>
                 )}
