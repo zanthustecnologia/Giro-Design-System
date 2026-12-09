@@ -7,6 +7,9 @@ const PLATFORMS = [
   { value: 'flutter', label: 'Flutter' },
 ];
 
+/** A plataforma no endereço (/componentes?plataforma=flutter), para chegar já filtrado. */
+const PARAM = 'plataforma';
+
 /** Normaliza para a busca: minúsculas e sem acento. */
 const normalize = (text: string) =>
   text
@@ -17,11 +20,26 @@ const normalize = (text: string) =>
 /**
  * Busca e filtro por plataforma do catálogo, com o Search e o ToggleButton do Giro. Os
  * componentes já estão na página (`[data-catalog-item]`); aqui só esconde os que não
- * combinam e mostra o aviso quando nenhum sobra.
+ * combinam e mostra o aviso quando nenhum sobra. A plataforma vem do endereço e volta para
+ * ele, então o link filtrado pode ser guardado e compartilhado.
  */
 export default function CatalogFilter() {
   const [query, setQuery] = useState('');
   const [platform, setPlatform] = useState('all');
+
+  // Lê o endereço depois de montar: no servidor não há endereço, e o HTML sai com "Todos".
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get(PARAM);
+    if (PLATFORMS.some((entry) => entry.value === wanted)) setPlatform(wanted as string);
+  }, []);
+
+  const choosePlatform = (value: string) => {
+    setPlatform(value);
+    const url = new URL(window.location.href);
+    if (value === 'all') url.searchParams.delete(PARAM);
+    else url.searchParams.set(PARAM, value);
+    window.history.replaceState(window.history.state, '', url);
+  };
 
   useEffect(() => {
     const term = normalize(query.trim());
@@ -52,7 +70,7 @@ export default function CatalogFilter() {
         requireSelection
         items={PLATFORMS}
         value={platform}
-        onValueChange={(value) => value && setPlatform(value)}
+        onValueChange={(value) => value && choosePlatform(value)}
       />
     </div>
   );

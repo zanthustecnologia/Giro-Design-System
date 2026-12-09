@@ -49,7 +49,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile tile--react">
           <TileArt kind="react" />
           <p class="tile__label">Web</p>
-          <h2 class="tile__title"><a href={HUB.components} class="tile__link">Componentes React</a></h2>
+          <h2 class="tile__title"><a href={`${HUB.components}?plataforma=react`} class="tile__link">Componentes React</a></h2>
           <p class="tile__text">O catálogo com a prévia de cada componente e os links para o Storybook e os tokens.</p>
           <div class="tile__footer">
             <p class="tile__figure">
@@ -64,7 +64,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile">
           <TileArt kind="flutter" />
           <p class="tile__label">Mobile e desktop</p>
-          <h2 class="tile__title"><a href="/widgetbook/" class="tile__link">Componentes Flutter</a></h2>
+          <h2 class="tile__title"><a href={`${HUB.components}?plataforma=flutter`} class="tile__link">Componentes Flutter</a></h2>
           <span class="tile__meta">flutter_giro {v.flutter_giro}</span>
           <span class="tile__arrow" aria-hidden="true"></span>
         </article>
