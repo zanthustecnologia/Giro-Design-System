@@ -7,7 +7,7 @@ category: fundamentos
 tags: ["Tokens", "Visão", "Arquitetura"]
 draft: true
 cover: /images/blog/tokens-em-tres-camadas.webp
-coverAlt: "Ilustração: três planos sobrepostos em perspectiva sobre fundo escuro. Embaixo, a paleta, uma grade de quadrados coloridos; no meio, um plano violeta translúcido com nomes de papéis, como text-primary e surface-default; em cima, num plano tracejado em verde-lima, um botão azul escrito Salvar."
+coverAlt: "Ilustração: três planos sobrepostos em perspectiva, escalonados na diagonal, sobre fundo cinza-claro. Embaixo, a paleta, uma grade de quadrados coloridos; no meio, um plano violeta translúcido com nomes de papéis, como text-primary e surface-default; em cima, num plano tracejado em verde, um botão azul escrito Salvar."
 ---
 
 `#111119` é uma cor. Diz com exatidão o que aparece na tela e nada sobre a razão de estar ali. Pode ser o fundo de um tooltip, o texto de um título ou o véu escuro atrás de um modal. Quem a escreveu sabia; quem a lê, meses depois, precisa deduzir.
