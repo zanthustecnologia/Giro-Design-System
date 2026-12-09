@@ -82,6 +82,9 @@ export default function FeedbackDialog() {
   const glass = useRef<HTMLDivElement>(null);
   const core = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  // Onde o painel estava no último desenho: ao enviar, ele desliza até o centro, sem pular.
+  const panelTop = useRef<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   // Para onde o foco volta ao fechar, depois que a página deixa de ser inerte.
   const returnTo = useRef<HTMLElement | null>(null);
@@ -237,6 +240,21 @@ export default function FeedbackDialog() {
 
   useEffect(() => () => window.clearTimeout(listenTimer.current), []);
 
+  // Enviado, o formulário sai e o painel vai para o centro da tela: ela desliza até lá.
+  useLayoutEffect(() => {
+    const element = panel.current;
+    if (!element) {
+      panelTop.current = null;
+      return;
+    }
+    const top = element.getBoundingClientRect().top;
+    const before = panelTop.current;
+    panelTop.current = top;
+    if (status !== 'sent' || before === null || Math.abs(before - top) < 1 || reduced()) return;
+    const t = timing();
+    element.animate([{ transform: `translateY(${before - top}px)` }, { transform: 'none' }], { duration: t.page, easing: t.enter });
+  }, [status, phase]);
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (status === 'sending') return;
@@ -289,6 +307,7 @@ export default function FeedbackDialog() {
       ref={root}
       className="fback"
       data-phase={phase}
+      data-status={status}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -304,7 +323,7 @@ export default function FeedbackDialog() {
         }}
       />
       <div className="fback__stage">
-        <div className="fback__panel">
+        <div className="fback__panel" ref={panel}>
           <div className="fback__core" ref={core}>
             <Persona state={persona} size={SIZE} signal={signal} />
           </div>

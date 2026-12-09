@@ -37,6 +37,12 @@
   pointer-events: none;
 }
 
+/* Enviado, só ela, a fala e o fechar: no centro da tela. */
+.fback[data-status='sent'] .fback__stage {
+  align-items: center;
+  padding-top: var(--space-container-lg);
+}
+
 .fback__panel {
   display: flex;
   flex-direction: column;
@@ -121,6 +127,9 @@
   top: var(--space-container-md);
   right: var(--space-container-md);
   pointer-events: auto;
+  /* O dobro do tamanho, para o fechar ser achado de longe na tela toda. */
+  transform: scale(2);
+  transform-origin: top right;
   transition: opacity var(--motion-duration-collapse) var(--motion-easing-enter);
 }
 

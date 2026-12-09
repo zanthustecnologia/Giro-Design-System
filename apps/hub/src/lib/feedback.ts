@@ -29,16 +29,18 @@ export const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.te
 
 /** O que vai junto sem a pessoa escrever: a página, o tema, a plataforma e o tamanho da tela. */
 export function feedbackContext() {
-  const page = document.querySelector('h1')?.textContent?.trim() || document.title;
+  // A home tem o nome do Giro no título; na planilha, ela é o Início.
+  const home = window.location.pathname === '/';
+  const page = home ? 'Início' : document.querySelector('h1')?.textContent?.trim() || document.title;
   const theme = document.documentElement.dataset.theme === 'dark' ? 'escuro' : 'claro';
   const platform = readPlatform();
   const platformName = platform === 'flutter' ? 'Flutter' : platform === 'react' ? 'React' : undefined;
   const address = `${window.location.origin}${window.location.pathname}`;
-  const parts = [`a página ${page}`, `o tema ${theme}`, ...(platformName ? [`a plataforma ${platformName}`] : [])];
-  const listed = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} e ${parts[parts.length - 1]}` : parts[0];
   return {
-    /** Para a pessoa ler, embaixo do formulário. */
-    summary: `Vai junto: ${listed}.`,
+    /** Para a pessoa ler, embaixo do formulário: o que a Chu envia além do que ela escreveu, e por quê. */
+    summary: `Junto com a mensagem, envio ${
+      platformName ? 'o endereço desta página, o tema e a plataforma' : 'o endereço desta página e o tema'
+    }, para o time entender o contexto.`,
     /** Para a coluna "Página de contexto" da planilha. */
     text: [
       address,
