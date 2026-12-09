@@ -7,7 +7,7 @@
   margin-top: var(--space-container-xl);
 }
 
-/* A nota embaixo dos canais: o texto do start-note, sem a linha, alinhado aos cartões. */
+/* As notas da página: o texto do start-note, sem a linha, alinhado ao conteúdo. */
 .cnote {
   max-width: none;
   padding: 0;
