@@ -12,8 +12,9 @@ vi.mock('@fluentui/react-icons', () => ({
 
 // Mock do componente Search
 vi.mock('../../Search', () => ({
-  default: ({ placeholder, onChange, value, onKeyDown, autoFocus }: any) => (
+  default: ({ placeholder, onChange, value, onKeyDown, autoFocus, ref }: any) => (
     <input
+      ref={ref}
       data-testid="search-input"
       placeholder={placeholder}
       value={value}
@@ -480,6 +481,77 @@ describe('Menu', () => {
 
       const item1 = screen.getByText('Item 1').closest('div[role="menuitem"]');
       expect(item1).toHaveFocus();
+    });
+
+    it('devolve o foco à busca com ArrowUp no primeiro item habilitado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems} search>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      screen.getByText('Abrir Menu').focus();
+      await user.keyboard('{Enter}');
+      const searchInput = await screen.findByTestId('search-input');
+      await waitFor(() => expect(searchInput).toHaveFocus());
+
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+      expect(screen.getByText('Item 2').closest('div[role="menuitem"]')).toHaveFocus();
+
+      await user.keyboard('{ArrowUp}');
+      expect(screen.getByText('Item 1').closest('div[role="menuitem"]')).toHaveFocus();
+
+      await user.keyboard('{ArrowUp}');
+      expect(searchInput).toHaveFocus();
+    });
+
+    it('não move o foco com ArrowUp no primeiro item quando search está desligado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      screen.getByText('Abrir Menu').focus();
+      await user.keyboard('{Enter}');
+      const item1 = (await screen.findByText('Item 1')).closest('div[role="menuitem"]');
+      await waitFor(() => expect(item1).toHaveFocus());
+
+      await user.keyboard('{ArrowUp}');
+      expect(item1).toHaveFocus();
+    });
+
+    it('não abre o tooltip do trigger ao fechar o menu clicando fora', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <div>
+          <p data-testid="fora">Fora</p>
+          <Menu items={mockItems}>
+            <Button tooltipText="Mais ações">Abrir Menu</Button>
+          </Menu>
+        </div>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      await user.click(trigger);
+      await screen.findByText('Item 1');
+      await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
+
+      // O Radix aplica pointer-events: none no body com o menu aberto; dispara o pointerdown direto.
+      const fora = screen.getByTestId('fora');
+      fireEvent.pointerDown(fora, { button: 0, pointerType: 'mouse' });
+      fireEvent.pointerUp(fora);
+      fireEvent.click(fora);
+
+      await waitFor(() => expect(screen.queryByText('Item 1')).not.toBeInTheDocument());
+      await waitFor(() => expect(trigger).toHaveFocus());
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });
   });
 

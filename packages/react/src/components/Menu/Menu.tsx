@@ -25,6 +25,7 @@ const Menu: React.FC<MenuProps> = ({
   ...rest
 }) => {
   const itemsWrapperRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const closedByPointerRef = useRef(false);
 
   const [openedByKeyboard, setOpenedByKeyboard] = useState(false);
@@ -159,11 +160,21 @@ const Menu: React.FC<MenuProps> = ({
           sideOffset={8}
           align={align}
           onPointerDown={() => { closedByPointerRef.current = true; }}
+          onPointerDownOutside={() => { closedByPointerRef.current = true; }}
           onKeyDownCapture={() => { closedByPointerRef.current = false; }}
           onCloseAutoFocus={handleCloseAutoFocus}
           onKeyDown={(e) => {
-            if (search) {
-              e.stopPropagation();
+            if (!search) return;
+            e.stopPropagation();
+
+            if (e.key === 'ArrowUp') {
+              const firstItem = itemsWrapperRef.current?.querySelector<HTMLElement>(
+                '[role="menuitem"]:not([data-disabled])'
+              );
+              if (firstItem && e.target === firstItem) {
+                e.preventDefault();
+                searchInputRef.current?.focus();
+              }
             }
           }}
           {...rest}
@@ -171,6 +182,7 @@ const Menu: React.FC<MenuProps> = ({
           {search && (
             <div className={styles.searchWrapper}>
               <Search
+                ref={searchInputRef}
                 // Foco só na abertura por teclado; o FocusScope do Radix não move o foco se já estiver dentro do conteúdo.
                 // eslint-disable-next-line jsx-a11y/no-autofocus
                 autoFocus={openedByKeyboard}
