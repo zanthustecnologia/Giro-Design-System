@@ -3,21 +3,11 @@ title: "React e Flutter num só design system: como o Giro evita que as platafor
 description: "Duas bibliotecas de componentes tendem a se afastar, mesmo quando nascem do mesmo desenho. Por que o Giro trata a paridade como algo a provar, e não a prometer, e onde ela deliberadamente termina."
 pubDate: 2026-12-03
 author: src/content/authors/felipe-joaquim.json
-category: release
+category: fundamentos
 tags: ["Visão", "React", "Flutter", "Consistência"]
 draft: true
 cover: /images/blog/giro-um-design-system-duas-plataformas.webp
 coverAlt: "Ilustração em cores chapadas sobre fundo lilás: à esquerda, uma janela de navegador vermelha com um campo e uma lista presa a ele; à direita, um celular azul com o mesmo campo e uma folha que sobe da base. Nos dois, a opção escolhida é amarela, e um círculo amarelo fica entre eles."
-generation: Moholy-Nagy
-versions:
-  - package: "@giro-ds/react"
-    version: "12.8.1"
-  - package: "flutter_giro"
-    version: "0.5.0"
-  - package: "@giro-ds/tokens"
-    version: "2.0.2"
-  - package: "@giro-ds/mcp"
-    version: "1.2.6"
 ---
 
 Todo design system que atende a mais de uma plataforma começa com uma promessa: a mesma linguagem na web e no celular. E muitos descobrem, alguns anos depois, que mantêm duas linguagens parecidas.

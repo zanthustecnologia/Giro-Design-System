@@ -37,11 +37,11 @@
   for (let k = 0; k < 140; k++) add('circle', { cx: (k * 97) % 1600, cy: 760 + ((k * 53) % 130), r: 1.5 + (k % 3), fill: '#3B3B47' });
 
   // Testemunho de sondagem: as mesmas camadas, retas, à direita.
-  const cx = 1360, cw = 120;
+  const cx = 1270, cw = 160;
   add('rect', { x: cx - 6, y: surface - 10, width: cw + 12, height: bedrock - surface + 20, rx: 16, fill: '#111119' });
   heights.forEach(([a, b], k) => add('rect', { x: cx, y: a, width: cw, height: b - a, fill: warm[k % warm.length] }));
-  add('text', { x: cx + cw + 22, y: surface + 18, fill: '#111119', 'font-size': 22, class: 'mono' }, '12.8.1');
-  add('text', { x: cx + cw + 22, y: bedrock - 4, fill: '#111119', 'font-size': 22, class: 'mono' }, '0.1.0');
+  add('text', { x: cx + cw + 22, y: surface + 28, fill: '#111119', 'font-size': 34, 'font-weight': 700, class: 'mono' }, '12.8.1');
+  add('text', { x: cx + cw + 22, y: bedrock - 4, fill: '#111119', 'font-size': 34, 'font-weight': 700, class: 'mono' }, '0.1.0');
   add('path', { d: `M${cx + cw + 10} ${surface + 30} V${bedrock - 30}`, stroke: '#111119', 'stroke-width': 2, 'stroke-dasharray': '4 6' });
 
   // Os nomes das eras.
@@ -49,7 +49,7 @@
   add('rect', { x: 86, y: 382, width: 640, height: 172, rx: 22, fill: '#111119' });
   add('text', { x: 124, y: 432, fill: '#F4C430', 'font-size': 22, 'letter-spacing': '1.5', class: 'mono' }, 'GERAÇÃO VIGENTE');
   add('text', { x: 120, y: 518, fill: '#FBEFD9', 'font-size': 86, 'font-weight': 800, 'font-family': 'Figtree', 'letter-spacing': '-3' }, 'Moholy-Nagy');
-  add('text', { x: 94, y: 214, fill: '#2F86C6', 'font-size': 48, 'font-weight': 800, 'font-family': 'Figtree', 'letter-spacing': '-1' }, 'Aicher');
-  add('text', { x: 260, y: 214, fill: '#2F86C6', 'font-size': 22, class: 'mono' }, 'a próxima camada');
+  add('text', { x: 90, y: 236, fill: '#2F86C6', 'font-size': 76, 'font-weight': 800, 'font-family': 'Figtree', 'letter-spacing': '-2' }, 'Aicher');
+  add('text', { x: 360, y: 228, fill: '#2F86C6', 'font-size': 30, class: 'mono' }, 'a próxima camada');
 </script>
 </body></html>

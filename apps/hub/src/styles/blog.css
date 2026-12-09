@@ -160,7 +160,13 @@
   text-wrap: pretty;
 }
 
+/* No card, duas linhas: a descrição inteira fica no post e na descrição para buscadores. */
 .post-card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   margin-top: var(--space-stack-xs);
   font-size: var(--font-size-body-sm);
   line-height: 1.6;
