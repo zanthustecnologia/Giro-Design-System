@@ -27,6 +27,8 @@ export const VOICE = {
   intro: ['Olá! Eu sou a Chu.', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Escolha o que levar e como. Depois é só copiar.'],
   found: (names: string[]) => `Vou destacar ${listNames(names)}. Copie e cole na sua IA.`,
   whole: 'Não achei nada específico, então levo o Giro inteiro. Copie e cole na sua IA.',
+  /** O índice do Giro não veio: ela não sabe o que destacar, e não finge que não achou nada. */
+  noIndex: 'Não consegui ler o índice do Giro agora, então levo o Giro inteiro. Copie e cole na sua IA.',
   /** Numa diretriz, num padrão ou num estilo, o pedido final da apresentação vira este. */
   here: (title: string) => `Você está em ${title}. Se levar uma tarefa, levo esta página junto.`,
   /** A tarefa pede algo que o Giro não tem: ela avisa antes de destacar o resto. */
@@ -38,6 +40,8 @@ export const VOICE = {
       : `${name} lê páginas na web: mudei para Link.`,
   /** A pessoa colou código: ela confere com o Giro. */
   reviewing: 'Isso é código. Estou conferindo com o Giro…',
+  /** A conferência não carregou: o texto copiado pede à IA que confira. */
+  reviewFailed: 'Isso é código, mas não consegui conferir agora. Copie e a sua IA confere com o Giro.',
   reviewed: (counts: ReviewCounts) =>
     Object.values(counts).some(Boolean)
       ? `${reviewed(counts)} Copie para a IA corrigir.`

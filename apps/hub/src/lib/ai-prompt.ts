@@ -135,11 +135,16 @@ export function aiPrompt({
 
 /**
  * A tarefa de corrigir o código colado: o que a conferência achou e o código. Vai como
- * `task` no `aiPrompt`, com os componentes usados no foco.
+ * `task` no `aiPrompt`, com os componentes usados no foco. Sem `findings`, a conferência não
+ * rodou (ainda conferindo, ou falhou): o texto não diz que estava tudo certo.
  */
-export function reviewTask(code: string, findings: string[]) {
-  const found = findings.length
-    ? ['Corrija o código abaixo para seguir o Giro. Conferi e achei:', ...findings.map((finding) => `- ${finding}`)]
-    : ['Revise o código abaixo para seguir o Giro. A conferência automática não achou problemas; confira o que ela não vê (diretrizes, textos, estados).'];
-  return [...found, '', '```tsx', code.trim(), '```'].join('\n');
+export function reviewTask(code: string, findings?: string[], platform?: 'react' | 'flutter') {
+  const found = !findings
+    ? ['Revise o código abaixo para seguir o Giro. A conferência automática não rodou; confira os componentes, as props, os tokens e as diretrizes.']
+    : findings.length
+      ? ['Corrija o código abaixo para seguir o Giro. Conferi e achei:', ...findings.map((finding) => `- ${finding}`)]
+      : ['Revise o código abaixo para seguir o Giro. A conferência automática não achou problemas; confira o que ela não vê (diretrizes, textos, estados).'];
+  // A linguagem do bloco: Dart no Flutter, TSX no React; sem a conferência, nenhuma.
+  const fence = platform === 'flutter' ? 'dart' : platform === 'react' ? 'tsx' : '';
+  return [...found, '', `\`\`\`${fence}`, code.trim(), '```'].join('\n');
 }

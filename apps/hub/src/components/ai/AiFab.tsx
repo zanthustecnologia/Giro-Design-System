@@ -19,6 +19,7 @@ import { AI_FILES, SITE, aiPrompt, reviewTask, textPages, type AiFocus, type AiM
 import { PERSONA_MOTION, typedAct, type PersonaState } from '../../lib/persona';
 import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from '../../lib/persona-secrets';
 import { readMs, VOICE } from '../../lib/persona-voice';
+import { isNumber, isString, storedList, storedText, storeText } from '../../lib/storage';
 
 
 import type { CodeReview } from '../../lib/ai-review';
@@ -168,7 +169,9 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     const fast = import.meta.env.DEV && new URLSearchParams(window.location.search).has('falar-rapido') ? 0.2 : 1;
     const plan = IDLE_PLAN.map((seconds) => seconds * 1000 * fast);
     const quiet = { at: Date.now(), said: 0, dozing: false };
-    const shown = JSON.parse(sessionStorage.getItem(TIPS_KEY) ?? '[]') as number[];
+    // Sem armazenamento, o que é uma vez por sessão (o cumprimento, a chegada, as dicas) não acontece:
+    // sem ele, se repetiria a cada página.
+    const shown = storedList('session', TIPS_KEY, isNumber);
     const say = (text: string, then?: () => void) => {
       window.clearTimeout(lineTimer.current);
       afterLine.current = then;
@@ -179,21 +182,17 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       if (!left.length) return undefined;
       const index = left[Math.floor(Math.random() * left.length)];
       shown.push(index);
-      sessionStorage.setItem(TIPS_KEY, JSON.stringify(shown));
-      return VOICE.idle.tips[index];
+      return storeText('session', TIPS_KEY, JSON.stringify(shown)) ? VOICE.idle.tips[index] : undefined;
     };
     let greet = 0;
-    const greeting = !sessionStorage.getItem(GREET_KEY);
-    if (greeting) {
-      sessionStorage.setItem(GREET_KEY, '1');
-      greet = window.setTimeout(() => say(VOICE.fab.hello), 1200);
-    }
+    const greeting = !storedText('session', GREET_KEY) && storeText('session', GREET_KEY, '1');
+    if (greeting) greet = window.setTimeout(() => say(VOICE.fab.hello), 1200);
     // Ao chegar: um comentário sobre a página, uma vez por página na sessão, depois de uns
     // segundos (e depois do cumprimento). Se a pessoa estiver rolando ou digitando, espera a
     // primeira pausa, por até 30 s (numa página longa, ela entra rolando). Conta como a primeira
     // das falas da página.
     const path = window.location.pathname.replace(/\/$/, '') || '/';
-    const visited = JSON.parse(sessionStorage.getItem(ARRIVED_KEY) ?? '[]') as string[];
+    const visited = storedList('session', ARRIVED_KEY, isString);
     const arrive = arrival && !visited.includes(path) ? { at: Date.now() + (greeting ? 5500 : 2500) * fast, text: arrival } : undefined;
     let busyAt = 0;
     let typedAt = 0;
@@ -224,8 +223,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
         else if (Date.now() - busyAt > 1200) {
           quiet.said = 1;
           visited.push(path);
-          sessionStorage.setItem(ARRIVED_KEY, JSON.stringify(visited));
-          say(arrive.text);
+          if (storeText('session', ARRIVED_KEY, JSON.stringify(visited))) say(arrive.text);
         }
         return;
       }
@@ -281,6 +279,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const [instructions, setInstructions] = useState('');
   const [appendix, setAppendix] = useState<string[]>([]);
   const [entries, setEntries] = useState<AiIndexEntry[]>([]);
+  // O índice não veio: "não consegui ler" não é "não achei".
+  const [noIndex, setNoIndex] = useState(false);
   const [mac, setMac] = useState(false);
   // A IA da pessoa: a última citada numa tarefa ou escolhida em /ia/fixar (lib/ai-pin.ts).
   const [remembered, setRemembered] = useState<string | null>(null);
@@ -457,17 +457,19 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     const selected = window.getSelection()?.toString().trim() || kept;
     setExcerpt(selected.length >= 3 ? selected.slice(0, EXCERPT_MAX) : '');
     (field.current ?? panel.current)?.focus();
-    // A apresentação completa só na primeira vez da sessão.
-    if (!sessionStorage.getItem(INTRO_KEY)) {
-      sessionStorage.setItem(INTRO_KEY, '1');
-      setIntro(0);
-    } else setIntro(INTRO.length - 1);
+    // A apresentação completa só na primeira vez da sessão (sem armazenamento, a curta).
+    setIntro(!storedText('session', INTRO_KEY) && storeText('session', INTRO_KEY, '1') ? 0 : INTRO.length - 1);
     setThinking(true);
     load(AI_FILES.index)
       .then((text) => {
         setEntries(intentEntries(JSON.parse(text)));
+        setNoIndex(false);
       })
-      .catch(() => setEntries([]))
+      .catch(() => {
+        // Sem o índice, ela não sabe o que destacar: diz isso, em vez de "não achei nada".
+        setEntries([]);
+        setNoIndex(true);
+      })
       .finally(() => setThinking(false));
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && close();
     const onPointer = (event: PointerEvent) => {
@@ -497,7 +499,9 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     [isCode, task, entries, context, platform],
   );
   const gaps = reading.gaps;
-  const [review, setReview] = useState<CodeReview | null>(null);
+  // `null`: ainda conferindo; `failed`: a conferência não carregou (e não fica "conferindo" para sempre).
+  const [review, setReview] = useState<CodeReview | 'failed' | null>(null);
+  const checked = review === 'failed' ? undefined : (review ?? undefined);
   useEffect(() => {
     if (!isCode) {
       setReview(null);
@@ -508,7 +512,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     setThinking(true);
     import('../../lib/ai-review')
       .then(({ reviewCode }) => alive && setReview(reviewCode(task)))
-      .catch(() => alive && setReview(null))
+      .catch(() => alive && setReview('failed'))
       .finally(() => alive && setThinking(false));
     return () => {
       alive = false;
@@ -519,7 +523,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     if (isCode) {
       // No React, a conferência dá o nome do componente; no Dart, o widget (`GiroButton`), e
       // a página vai ser a do Flutter.
-      const used = new Set(review?.components ?? []);
+      const used = new Set(checked?.components ?? []);
       return entries.flatMap((entry) => {
         if (entry.kind !== 'component') return [];
         if (used.has(entry.title)) return [{ title: entry.title, markdown: entry.markdown }];
@@ -528,7 +532,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       });
     }
     return reading.focus;
-  }, [isCode, review, entries, reading]);
+  }, [isCode, checked, entries, reading]);
   const missing = gaps.map((gap) => gap.label);
   // As respostas diretas (o token, a prop, a situação no Flutter, o que mudou): ela responde
   // na hora e as leva no texto copiado. No código colado, nenhuma.
@@ -577,8 +581,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   useEffect(() => {
     if (!open) return;
     const pinned = readPinned();
-    if (!pinned || pinned.react === versions.react || sessionStorage.getItem(STALE_KEY)) return;
-    sessionStorage.setItem(STALE_KEY, '1');
+    if (!pinned || pinned.react === versions.react || storedText('session', STALE_KEY)) return;
+    if (!storeText('session', STALE_KEY, '1')) return;
     const line = VOICE.stale(pinGuide(pinned.guide)?.where ?? 'na sua IA', pinned.react, versions.react);
     setNotice(line);
     window.clearTimeout(noticeTimer.current);
@@ -661,11 +665,11 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     }
   };
   // No código colado, a tarefa é corrigir o que a conferência achou.
-  const promptTask = isCode ? reviewTask(task, review?.lines ?? []) : task;
+  const promptTask = isCode ? reviewTask(task, checked?.lines, checked?.platform) : task;
   // O que vai em todo texto copiado, além da tarefa: a plataforma e o trecho selecionado.
   const extra = {
     // No código colado, a plataforma é a do código (Dart é Flutter), não a lembrada.
-    platform: isCode ? (review?.platform ?? platform) : platform,
+    platform: isCode ? (checked?.platform ?? platform) : platform,
     excerpt: excerpt ? { text: excerpt, page: page?.title } : undefined,
   };
   const buildPrompt = async () => {
@@ -724,6 +728,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const ask = last && excerpt ? VOICE.excerpt : last && context ? VOICE.here(context.title) : INTRO[intro];
   // O que ela encontrou; antes, o que o Giro não tem.
   const reviewed = () => {
+    if (review === 'failed') return VOICE.reviewFailed;
     if (!review) return VOICE.reviewing;
     const total = Object.values(review.counts).reduce((sum, count) => sum + count, 0);
     return review.components.length || total ? VOICE.reviewed(review.counts) : VOICE.noGiro;
@@ -746,7 +751,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     : [
         missing.length ? VOICE.missing(missing) : '',
         replied,
-        focus.length && !replied ? VOICE.found(focus.map((item) => item.title)) : missing.length || replied ? '' : VOICE.whole,
+        focus.length && !replied ? VOICE.found(focus.map((item) => item.title)) : missing.length || replied ? '' : noIndex ? VOICE.noIndex : VOICE.whole,
       ]
         .filter(Boolean)
         .join(' ');
