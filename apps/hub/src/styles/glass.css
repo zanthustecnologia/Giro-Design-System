@@ -1,118 +1,182 @@
 /*
- * Página Vidro (Fundamentos). As amostras são vidro de verdade, sobre um fundo com formas e
- * linhas para o desfoque ter o que mostrar. Os valores de cada vidro chegam em variáveis
- * (data/glass.ts → glassSampleStyle); aqui fica só o desenho.
+ * Página Vidro (Fundamentos). As amostras são vidro de verdade (GlassScene): letra grande e
+ * um disco da marca atrás, e o vidro cobrindo uma parte, para o mesmo fundo aparecer nítido e
+ * desfocado lado a lado. Os valores de cada vidro chegam em variáveis (data/glass.ts →
+ * glassSampleStyle); aqui fica só o desenho, com tokens semânticos.
  */
 
-.fsection > :is(.glass-stage, .glass-props, .glass-variants) {
+.fsection > :is(.gscene, .glass-props, .glass-variants) {
   margin-top: var(--space-stack-lg);
+}
+
+.fsection > .gscene + .glass-props {
+  margin-top: var(--space-stack-md);
 }
 
 .fsection > .glass-variants + .gtable {
   margin-top: var(--space-stack-xl);
 }
 
-/* ===== O FUNDO DAS AMOSTRAS ===== */
-/* Formas nas cores de ícone e linhas de texto: o que costuma passar por trás de um vidro. */
-.glass-stage {
+/* ===== A CENA ===== */
+.gscene {
   position: relative;
   display: block;
-  height: 180px;
+  height: 200px;
   overflow: hidden;
   border: var(--border-width-default) solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   background: var(--color-surface-default);
   isolation: isolate;
+  color: var(--color-text-primary);
+  text-align: left;
 }
 
-.glass-stage--wide {
-  height: 200px;
+/* No "Evite / Prefira", a cena é a própria amostra: sem caixa dentro de caixa. */
+.gsample:has(> .gscene) {
+  padding: 0;
+  overflow: hidden;
 }
 
-.glass-stage__shape {
+.gsample > .gscene {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+/* Amostra de material: a letra grande e o disco, no centro. */
+.gscene__type {
   position: absolute;
-  border-radius: var(--radius-round);
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
 
-.glass-stage__shape--brand {
-  top: 18%;
-  left: 8%;
-  width: 34%;
+/* Um pouco acima do centro: o pé da amostra fica livre para o texto sobre o vidro. */
+.gscene__glyph {
+  position: relative;
+  translate: 0 -22px;
+  font-size: 112px;
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.gscene__disc {
+  position: absolute;
+  top: calc(50% - 86px);
+  left: calc(50% + 6px);
+  width: 88px;
   aspect-ratio: 1;
+  border-radius: var(--radius-round);
   background: var(--color-icon-brand);
 }
 
-.glass-stage__shape--success {
-  top: 46%;
-  left: 46%;
-  width: 22%;
-  aspect-ratio: 1;
+/* Como uma foto: a superfície da marca, com uma luz suave. */
+.gscene--brand {
+  background:
+    radial-gradient(circle at 25% 15%, color-mix(in srgb, var(--color-text-on-brand) 30%, transparent), transparent 55%),
+    var(--color-surface-brand-default);
+  color: var(--color-text-on-brand);
+}
+
+.gscene--brand .gscene__disc {
   background: var(--color-icon-success);
 }
 
-.glass-stage__shape--alert {
-  top: -10%;
-  right: 6%;
-  width: 26%;
-  aspect-ratio: 1;
-  background: var(--color-icon-alert);
+/* A página: título grande e texto, rolando por baixo da barra. */
+.gscene--page {
+  height: 280px;
 }
 
-.glass-stage__lines {
+.gscene__page {
   position: absolute;
-  right: 8%;
-  bottom: 14%;
-  left: 8%;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: var(--space-stack-sm);
+  padding: 88px var(--space-container-lg) var(--space-container-lg);
+  animation: gscene-scroll 10s var(--motion-easing-enter) infinite alternate;
+}
+
+@keyframes gscene-scroll {
+  0%,
+  15% {
+    translate: 0 0;
+  }
+
+  85%,
+  100% {
+    translate: 0 -190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gscene__page {
+    animation: none;
+  }
+}
+
+.gscene__heading {
+  font-size: 44px;
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.gscene__subheading {
+  margin-top: var(--space-stack-sm);
+  font-size: 22px;
+  font-weight: var(--font-weight-title);
+  line-height: 1.2;
+}
+
+.gscene__lines {
   display: grid;
   gap: 10px;
 }
 
-.glass-stage__lines span {
+.gscene__lines span {
   height: 8px;
   border-radius: var(--radius-full);
-  background: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
 }
 
-.glass-stage__lines span:nth-child(2) {
-  width: 80%;
+.gscene__lines span:nth-child(2) {
+  width: 92%;
 }
 
-.glass-stage__lines span:nth-child(3) {
-  width: 55%;
+.gscene__lines span:nth-child(3) {
+  width: 64%;
 }
 
-/* "Foto": as mesmas cores, em manchas suaves e mais fortes, como uma imagem de verdade. */
-.glass-stage--photo {
-  background:
-    radial-gradient(circle at 20% 30%, var(--color-icon-alert), transparent 45%),
-    radial-gradient(circle at 75% 70%, var(--color-icon-brand), transparent 50%),
-    radial-gradient(circle at 60% 15%, var(--color-icon-success), transparent 40%),
-    var(--color-surface-default);
+.gscene__blocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+  margin-top: var(--space-stack-xs);
 }
 
-.glass-stage--photo .glass-stage__shape--success {
-  background: var(--color-background-default);
-  opacity: 0.8;
+.gscene__blocks span {
+  height: 72px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
 }
 
-/* Na amostra do "Evite / Prefira", a área colorida fica atrás do texto. */
-.glass-stage--busy {
-  width: 100%;
+.gscene__blocks .is-brand {
+  background: var(--color-icon-brand);
 }
 
 /* ===== O VIDRO ===== */
 .glass-sample {
   position: absolute;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
   border: var(--glass-border);
   background: var(--glass-veil);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow: var(--glass-shadow);
-  font-size: var(--font-size-body-sm);
-  line-height: 1.4;
   color: var(--color-text-primary);
 }
 
@@ -120,84 +184,103 @@
   background: var(--glass-veil-dark);
 }
 
-.glass-sample strong {
-  font-size: var(--font-size-label-md);
-  font-weight: var(--font-weight-label-strong);
-}
-
-.glass-sample__links {
-  display: flex;
-  gap: var(--space-gap-md);
-  font-size: var(--font-size-label-md);
-  color: var(--color-text-secondary);
-}
-
-/* Como o header: uma barra no alto, com o nome e os links. */
-.glass-sample--bar,
-.glass-sample--padrao {
-  top: 16px;
-  right: 16px;
-  left: 16px;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 0 var(--space-inset-lg);
-  border-radius: var(--radius-sm);
-}
-
-.glass-sample--padrao {
-  justify-content: center;
-  min-height: 40px;
-}
-
-/*
- * No padrão, o desfoque aparece na parte vazia da barra: uma forma passa por trás dela, e o
- * nome e os links ficam sobre o fundo liso, como no header sobre a página.
- */
-.glass-stage--wide .glass-stage__shape--brand {
-  top: -30%;
-  left: 36%;
-  width: 24%;
-}
-
-.glass-stage--wide .glass-stage__shape--alert {
-  top: 40%;
-  right: 4%;
-  width: 18%;
-}
-
-.glass-sample--leitura,
-.glass-sample--card {
-  right: 16px;
-  bottom: 16px;
-  width: min(240px, calc(100% - 32px));
+/* Amostra: o vidro cobre a metade direita; à esquerda, o mesmo fundo sem vidro. */
+.glass-sample--swatch {
+  top: var(--space-inset-lg);
+  right: var(--space-inset-lg);
+  bottom: var(--space-inset-lg);
+  left: 50%;
+  flex-direction: column;
+  justify-content: flex-end;
   padding: var(--space-inset-md) var(--space-inset-lg);
   border-radius: var(--radius-lg);
 }
 
+/* O padrão é o header: o raio dele. */
+.glass-sample--padrao {
+  border-radius: var(--radius-sm);
+}
+
+/* Tela inteira: cobre tudo, sem contorno, com o conteúdo no centro. */
+.glass-sample--tela {
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+}
+
+.glass-sample__text {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  line-height: 1.3;
+}
+
+/* No "Evite / Prefira": um cartão com parágrafo, sobre a letra e o disco. */
 .glass-sample--card {
   top: 50%;
   right: auto;
   bottom: auto;
   left: 50%;
+  gap: 2px;
+  width: min(240px, calc(100% - 32px));
   translate: -50% -50%;
+  justify-content: flex-start;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.4;
 }
 
-.glass-sample--imagem {
-  bottom: 16px;
-  left: 16px;
-  width: min(220px, calc(100% - 32px));
-  padding: var(--space-inset-md) var(--space-inset-lg);
+.glass-sample--card strong {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+}
+
+/* A barra, como o header: marca, links e uma ação. */
+.glass-sample--bar {
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  align-items: center;
+  gap: var(--space-gap-md);
+  height: 52px;
+  padding: 0 var(--space-inset-md) 0 var(--space-inset-lg);
   border-radius: var(--radius-sm);
 }
 
-/* Tela inteira: cobre a amostra toda, sem contorno, com o conteúdo no centro. */
-.glass-sample--tela {
-  inset: 0;
+.glass-sample__brand {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: var(--font-size-title-sm);
+  gap: var(--space-gap-xs);
+  margin-right: auto;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-title);
+}
+
+.glass-sample__mark {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-round);
+  background: var(--color-icon-brand);
+}
+
+.glass-sample__links {
+  display: flex;
+  gap: var(--space-gap-md);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.glass-sample__links .is-current {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.glass-sample__button {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-interactive-primary-default);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-on-brand);
 }
 
 /* ===== AS PROPRIEDADES DO PADRÃO ===== */
@@ -295,5 +378,14 @@
   .glass-prop + .glass-prop {
     border-top: var(--border-width-default) solid var(--color-border-subtle);
     border-left: none;
+  }
+
+  .gscene__heading {
+    font-size: 32px;
+  }
+
+  /* No celular, a barra mostra só o primeiro link. */
+  .glass-sample--bar .glass-sample__links span:nth-child(n + 2) {
+    display: none;
   }
 }

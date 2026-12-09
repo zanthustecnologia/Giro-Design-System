@@ -91,14 +91,17 @@ export const glassVeilCss = (glass: Glass, theme: 'light' | 'dark') =>
 export const glassBorderCss = () =>
   `var(${cssVar(GLASS_BORDER.width)}) solid ${mix(GLASS_BORDER.token, GLASS_BORDER.amount)}`;
 
-/** Variáveis da amostra viva: o CSS da página (glass.css) lê estas. */
-export const glassSampleStyle = (glass: Glass) =>
+/**
+ * Variáveis da amostra viva: o CSS da página (glass.css) lê estas. `shadow` troca a sombra
+ * pela da elevação do elemento (um painel que se abre usa `shadow.overlay`).
+ */
+export const glassSampleStyle = (glass: Glass, shadow = GLASS_SHADOW) =>
   [
     `--glass-blur: ${glass.blur}px`,
     `--glass-veil: ${glassVeilCss(glass, 'light')}`,
     `--glass-veil-dark: ${glassVeilCss(glass, 'dark')}`,
     `--glass-border: ${glass.edge ? glassBorderCss() : 'none'}`,
-    `--glass-shadow: ${glass.edge ? `var(${cssVar(GLASS_SHADOW)})` : 'none'}`,
+    `--glass-shadow: ${glass.edge ? `var(${cssVar(shadow)})` : 'none'}`,
   ].join('; ');
 
 /** O padrão em CSS, para copiar. */

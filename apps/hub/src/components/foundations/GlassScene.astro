@@ -1,0 +1,37 @@
+---
+/**
+ * O fundo das amostras de vidro (Fundamentos › Vidro). O vidro entra pelo slot, por cima.
+ * É ilustração: fica inerte e escondida do leitor de tela; o texto da página explica.
+ * - kind="type" (padrão): uma amostra de material, como os tiles de Cores e Forma. Letra
+ *   grande e um disco da marca atrás; o vidro cobre parte, e o mesmo fundo aparece nítido e
+ *   desfocado lado a lado. tone="brand" troca o fundo pela superfície da marca, como uma foto.
+ * - kind="page": uma página simples (título grande e texto) rolando por baixo de uma barra,
+ *   como abaixo do header. Parada com prefers-reduced-motion.
+ */
+interface Props {
+  kind?: 'type' | 'page';
+  tone?: 'surface' | 'brand';
+}
+
+const { kind = 'type', tone = 'surface' } = Astro.props;
+---
+
+<div class:list={['gscene', `gscene--${kind}`, `gscene--${tone}`]} inert aria-hidden="true">
+  {kind === 'type' ? (
+    <span class="gscene__type">
+      <span class="gscene__disc" />
+      <span class="gscene__glyph">Aa</span>
+    </span>
+  ) : (
+    <span class="gscene__page">
+      <span class="gscene__heading">Relatório da semana</span>
+      <span class="gscene__lines"><span /><span /><span /></span>
+      <span class="gscene__blocks"><span class="is-brand" /><span /><span /></span>
+      <span class="gscene__subheading">Por loja</span>
+      <span class="gscene__lines"><span /><span /><span /></span>
+      <span class="gscene__subheading">Por produto</span>
+      <span class="gscene__lines"><span /><span /></span>
+    </span>
+  )}
+  <slot />
+</div>

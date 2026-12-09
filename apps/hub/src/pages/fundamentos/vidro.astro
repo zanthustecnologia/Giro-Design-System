@@ -1,6 +1,7 @@
 ---
 import { Code } from 'astro:components';
 import DoDont from '../../components/foundations/DoDont.astro';
+import GlassScene from '../../components/foundations/GlassScene.astro';
 import FoundationLayout from '../../layouts/FoundationLayout.astro';
 import { foundationHref } from '../../data/foundations';
 import {
@@ -43,6 +44,14 @@ const PROPERTIES = [
   },
 ];
 
+// O texto dentro de cada amostra: mostra o que cada vidro aguenta ler.
+const SAMPLE: Record<string, string> = {
+  padrao: 'Rótulo curto',
+  leitura: 'Uma frase inteira fica legível aqui.',
+  imagem: 'Título sobre a foto',
+  tela: 'Conteúdo sobre a tela',
+};
+
 const veil = (glass: Glass) => {
   if (!glass.veil) return 'Nenhum';
   const amount = glass.veil.light === glass.veil.dark ? `${glass.veil.light}%` : `${glass.veil.light}% no claro, ${glass.veil.dark}% no escuro`;
@@ -60,16 +69,13 @@ const veil = (glass: Glass) => {
       O vidro do header. Quatro propriedades formam o material; comece sempre por ele e mude só a que precisar.
     </p>
 
-    <div class="glass-stage glass-stage--wide" inert aria-hidden="true">
-      <span class="glass-stage__shape glass-stage__shape--brand"></span>
-      <span class="glass-stage__shape glass-stage__shape--success"></span>
-      <span class="glass-stage__shape glass-stage__shape--alert"></span>
-      <span class="glass-stage__lines"><span></span><span></span><span></span></span>
-      <span class="glass-sample glass-sample--bar" style={glassSampleStyle(GLASS_DEFAULT)}>
-        <strong>Produto</strong>
-        <span class="glass-sample__links"><span>Início</span><span>Vendas</span><span>Relatórios</span></span>
-      </span>
-    </div>
+    <GlassScene kind="page">
+      <div class="glass-sample glass-sample--bar" style={glassSampleStyle(GLASS_DEFAULT)}>
+        <span class="glass-sample__brand"><span class="glass-sample__mark" />Produto</span>
+        <span class="glass-sample__links"><span class="is-current">Início</span><span>Vendas</span><span>Relatórios</span></span>
+        <span class="glass-sample__button">Entrar</span>
+      </div>
+    </GlassScene>
 
     <dl class="glass-props">
       {PROPERTIES.map((property) => (
@@ -92,32 +98,11 @@ const veil = (glass: Glass) => {
     <ul class="glass-variants">
       {GLASS.map((glass) => (
         <li class="glass-variant">
-          <span
-            class:list={['glass-stage', glass.id === 'imagem' && 'glass-stage--photo']}
-            inert
-            aria-hidden="true"
-          >
-            <span class="glass-stage__shape glass-stage__shape--brand"></span>
-            <span class="glass-stage__shape glass-stage__shape--success"></span>
-            <span class="glass-stage__shape glass-stage__shape--alert"></span>
-            <span class="glass-stage__lines"><span></span><span></span><span></span></span>
-            <span class:list={['glass-sample', `glass-sample--${glass.id}`]} style={glassSampleStyle(glass)}>
-              {glass.id === 'padrao' && <span class="glass-sample__links"><span>Início</span><span>Vendas</span></span>}
-              {glass.id === 'leitura' && (
-                <>
-                  <strong>Resumo do dia</strong>
-                  <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
-                </>
-              )}
-              {glass.id === 'imagem' && (
-                <>
-                  <strong>Novidades da semana</strong>
-                  <span>O que mudou e o que vem por aí.</span>
-                </>
-              )}
-              {glass.id === 'tela' && <strong>Conte o que achou</strong>}
-            </span>
-          </span>
+          <GlassScene tone={glass.id === 'imagem' ? 'brand' : 'surface'}>
+            <div class:list={['glass-sample', 'glass-sample--swatch', `glass-sample--${glass.id}`]} style={glassSampleStyle(glass)}>
+              <span class="glass-sample__text">{SAMPLE[glass.id]}</span>
+            </div>
+          </GlassScene>
           <h3 class="glass-variant__name">{glass.name}</h3>
           <p class="glass-variant__text">{glass.change}</p>
         </li>
@@ -160,29 +145,21 @@ const veil = (glass: Glass) => {
       sobre o de agora.
     </p>
     <div class="dodont">
-      <DoDont good={false} text="Um parágrafo no vidro padrão. Sobre uma área colorida, as letras se misturam com o que está atrás.">
-        <span class="glass-stage glass-stage--busy">
-          <span class="glass-stage__shape glass-stage__shape--brand"></span>
-          <span class="glass-stage__shape glass-stage__shape--success"></span>
-          <span class="glass-stage__shape glass-stage__shape--alert"></span>
-          <span class="glass-stage__lines"><span></span><span></span><span></span></span>
-          <span class="glass-sample glass-sample--card" style={glassSampleStyle(GLASS_DEFAULT)}>
+      <DoDont good={false} text="Um parágrafo no vidro padrão. Sobre letras grandes e cor, o texto se mistura com o que está atrás.">
+        <GlassScene>
+          <div class="glass-sample glass-sample--swatch glass-sample--card" style={glassSampleStyle(GLASS_DEFAULT)}>
             <strong>Resumo do dia</strong>
             <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
-          </span>
-        </span>
+          </div>
+        </GlassScene>
       </DoDont>
       <DoDont good text="O mesmo parágrafo no vidro de leitura. O véu da superfície garante o contraste e o desfoque ainda mostra o contexto.">
-        <span class="glass-stage glass-stage--busy">
-          <span class="glass-stage__shape glass-stage__shape--brand"></span>
-          <span class="glass-stage__shape glass-stage__shape--success"></span>
-          <span class="glass-stage__shape glass-stage__shape--alert"></span>
-          <span class="glass-stage__lines"><span></span><span></span><span></span></span>
-          <span class="glass-sample glass-sample--card" style={glassSampleStyle(LEITURA)}>
+        <GlassScene>
+          <div class="glass-sample glass-sample--swatch glass-sample--card" style={glassSampleStyle(LEITURA, 'shadow.overlay')}>
             <strong>Resumo do dia</strong>
             <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
-          </span>
-        </span>
+          </div>
+        </GlassScene>
       </DoDont>
     </div>
   </section>
