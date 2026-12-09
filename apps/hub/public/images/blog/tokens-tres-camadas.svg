@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#111119"/><g fill="none" stroke="#cfd0da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<g transform="translate(0 50)"><circle cx="360" cy="400" r="44" fill="#cfd0da" stroke="none"/>
+<circle cx="800" cy="400" r="46"/>
+<circle cx="800" cy="400" r="72" stroke="#505255"/>
+<rect x="1140" y="356" width="200" height="88" rx="44" stroke="#4f83fb"/>
+<path d="M430 400h270M686 386l14 14-14 14M898 400h210M1094 386l14 14-14 14"/>
+<g stroke="none" text-anchor="middle">
+<text x="360" y="560" fill="#e8e8ee" font-size="34">core</text>
+<text x="800" y="560" fill="#e8e8ee" font-size="34">semântico</text>
+<text x="1240" y="560" fill="#e8e8ee" font-size="34">componente</text>
+<text x="360" y="612" fill="#88898c" font-size="24">--radius-8</text>
+<text x="800" y="612" fill="#88898c" font-size="24">--radius-sm</text>
+<text x="1240" y="612" fill="#88898c" font-size="24">--button-radius</text>
+</g>
+</g></g></svg>

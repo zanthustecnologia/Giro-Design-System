@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#111119"/><g fill="none" stroke="#cfd0da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<path d="M260 420h560"/>
+<path stroke="#505255" stroke-dasharray="6 12" d="M860 420h480"/>
+<circle cx="240" cy="420" r="22" fill="#cfd0da" stroke="none"/>
+<circle cx="840" cy="420" r="22" stroke="#4f83fb"/>
+<g stroke="none">
+<text x="220" y="530" fill="#e8e8ee" font-size="44" font-family="Helvetica, Arial, sans-serif" font-weight="700">Moholy-Nagy</text>
+<text x="220" y="584" fill="#88898c" font-size="26">Experimentação · Bauhaus</text>
+<text x="820" y="530" fill="#4f83fb" font-size="44" font-family="Helvetica, Arial, sans-serif" font-weight="700">Aicher</text>
+<text x="820" y="584" fill="#88898c" font-size="26">Método · Ulm</text>
+</g>
+</g></svg>

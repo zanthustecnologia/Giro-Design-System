@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#111119"/><g fill="none" stroke="#cfd0da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<circle cx="800" cy="450" r="250" stroke="#505255" stroke-dasharray="8 14"/>
+<path stroke="#505255" d="M550 450h500M800 200v500"/>
+<circle cx="800" cy="450" r="64" fill="#3b45f2" stroke="none"/>
+<path stroke="#ffffff" d="M778 430l-22 20 22 20M822 430l22 20-22 20"/>
+<circle cx="550" cy="450" r="18" fill="#111119"/>
+<circle cx="1050" cy="450" r="18" fill="#111119"/>
+<circle cx="800" cy="200" r="18" fill="#111119"/>
+<circle cx="800" cy="700" r="18" fill="#111119"/>
+<g stroke="none" fill="#b8b9be" font-size="28">
+<text x="520" y="460" text-anchor="end">MCP</text>
+<text x="1080" y="460">instrucoes.md</text>
+<text x="830" y="190">llms.txt</text>
+<text x="830" y="735">Hub</text>
+</g>
+</g></svg>

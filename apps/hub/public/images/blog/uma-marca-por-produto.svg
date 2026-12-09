@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#111119"/><g fill="none" stroke="#cfd0da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<circle cx="330" cy="450" r="70" fill="#3b45f2" stroke="none"/>
+<text x="330" y="580" fill="#b8b9be" stroke="none" font-size="28" text-anchor="middle">marca do produto</text>
+<path d="M410 450h220c40 0 60-20 60-60v-40c0-40 20-60 60-60h200"/>
+<path d="M630 450c40 0 60 20 60 60v40c0 40 20 60 60 60h200"/>
+<path d="M934 276l16 14-16 14M934 596l16 14-16 14"/>
+<rect x="980" y="230" width="380" height="120" rx="24" fill="#f5f5fa" stroke="none"/>
+<rect x="1016" y="270" width="150" height="40" rx="20" fill="#3b45f2" stroke="none"/>
+<path stroke="#88898c" d="M1196 290h120"/>
+<text x="1170" y="400" fill="#b8b9be" stroke="none" font-size="28" text-anchor="middle">Claro</text>
+<rect x="980" y="550" width="380" height="120" rx="24" fill="#24242e" stroke="#505255"/>
+<rect x="1016" y="590" width="150" height="40" rx="20" fill="#4f83fb" stroke="none"/>
+<path stroke="#88898c" d="M1196 610h120"/>
+<text x="1170" y="720" fill="#b8b9be" stroke="none" font-size="28" text-anchor="middle">Escuro</text>
+</g></svg>
