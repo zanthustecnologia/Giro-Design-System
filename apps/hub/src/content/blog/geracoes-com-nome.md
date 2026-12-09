@@ -10,13 +10,13 @@ cover: /images/blog/geracoes-com-nome.svg
 coverAlt: "Ilustração em duas metades: à esquerda, círculos e barras sobrepostos em vermelho, amarelo e preto, à maneira construtivista; à direita, uma grade de módulos preenchidos por regra em azul-claro, verde e laranja."
 ---
 
-Em software, costuma-se aceitar que o número de versão conta a história de um sistema. Quem vê a versão 12 de uma biblioteca supõe que ela é mais madura que a 3, e que entre uma e outra houve uma evolução contínua, mensurável pela distância entre os números. Proponho examinar esse pressuposto, porque a resposta tem consequências práticas para um design system: o que, exatamente, um número de versão mede?
+Em software, costuma-se aceitar que o número de versão conta a história de um sistema. Quem vê a versão 12 de uma biblioteca supõe que ela é mais madura que a 3, e que entre uma e outra houve uma evolução contínua, mensurável pela distância entre os números. O pressuposto merece exame, porque a resposta tem consequências práticas para um design system: o que, exatamente, um número de versão mede?
 
 ## O que um número de versão mede
 
-O versionamento semântico é uma das convenções mais bem-sucedidas da engenharia de software [1]. Três números, uma regra para cada um: correção, novidade compatível, mudança que quebra. Quem atualiza sabe o que esperar. O Giro segue essa convenção em todos os pacotes, e não pretendo questioná-la.
+O versionamento semântico é uma das convenções mais bem-sucedidas da engenharia de software [1]. Três números, uma regra para cada um: correção, novidade compatível, mudança que quebra. Quem atualiza sabe o que esperar. O Giro segue essa convenção em todos os pacotes, e não há razão para questioná-la.
 
-O que me interessa é o seu alcance. O versionamento semântico é um contrato sobre compatibilidade, e é bem-sucedido justamente porque não pretende dizer mais do que isso. Uma versão maior pode corresponder à remoção de uma única prop. Uma mudança profunda na concepção do sistema pode chegar numa versão menor, desde que não quebre nada. O número mede o risco de atualizar. Ele não mede a direção.
+A questão está no seu alcance. O versionamento semântico é um contrato sobre compatibilidade, e é bem-sucedido justamente porque não pretende dizer mais do que isso. Uma versão maior pode corresponder à remoção de uma única prop. Uma mudança profunda na concepção do sistema pode chegar numa versão menor, desde que não quebre nada. O número mede o risco de atualizar. Ele não mede a direção.
 
 Confundir as duas coisas produz erros simétricos. Há quem infle versões maiores para sinalizar ambição, e há quem esconda mudanças de concepção atrás de números compatíveis. Nos dois casos, o número passa a carregar um significado que a convenção nunca prometeu.
 
@@ -32,9 +32,9 @@ Por isso, no Giro, versão e geração são medidas independentes. Os pacotes se
 
 ## Por que nomes, e por que designers
 
-Poderíamos ter numerado as gerações. Um número, porém, só diz "depois". Um nome pode dizer "em direção a quê".
+As gerações poderiam ter sido numeradas. Um número, porém, só diz "depois". Um nome pode dizer "em direção a quê".
 
-Quando uma geração recebe o nome de um designer, ela importa uma postura que pode ser estudada, discutida e, sobretudo, usada como critério. Diante de uma decisão difícil, a pergunta deixa de ser "o que preferimos?" e passa a ser "o que esta geração se comprometeu a fazer?". O nome funciona como uma restrição deliberada.
+Quando uma geração recebe o nome de um designer, ela importa uma postura que pode ser estudada, discutida e, sobretudo, usada como critério. Diante de uma decisão difícil, a pergunta deixa de ser "o que parece melhor agora?" e passa a ser "o que esta geração se comprometeu a fazer?". O nome funciona como uma restrição deliberada.
 
 O risco oposto também existe, e convém reconhecê-lo. Um nome que não restringe decisão alguma é apenas ornamento. A escolha só se justifica se, ao fim de cada geração, for possível dizer em que medida o sistema honrou, ou contrariou, a postura que tomou emprestada.
 
@@ -42,9 +42,9 @@ O risco oposto também existe, e convém reconhecê-lo. Um nome que não restrin
 
 A primeira geração homenageia László Moholy-Nagy, professor da Bauhaus entre 1923 e 1928. Para ele, a técnica não era obstáculo nem mero meio de execução. A fotografia, a luz e os materiais industriais eram matéria-prima de investigação, e o designer era alguém que experimentava antes de concluir [3].
 
-Essa postura descreve com honestidade o começo do Giro. Construímos a linguagem visual, a primeira arquitetura de tokens, as bibliotecas de componentes, a documentação viva e o servidor que leva o sistema aos assistentes de código. Boa parte disso foi descoberta no caminho, e os princípios da geração dizem isso: investigar, descobrir, construir.
+Essa postura descreve com fidelidade o começo do Giro. Nesse período surgiram a linguagem visual, a primeira arquitetura de tokens, as bibliotecas de componentes, a documentação viva e o servidor que leva o sistema aos assistentes de código. Boa parte disso foi descoberta no percurso, como indicam os princípios da geração: investigar, descobrir, construir.
 
-Experimentar deixa marcas. Há decisões dessa fase que hoje tomaríamos de outro modo. Não vejo nisso um defeito a esconder, mas o registro de um período em que o sistema ainda aprendia o que era.
+Experimentar deixa marcas. Algumas decisões dessa fase seriam hoje tomadas de outro modo. Isso não constitui um defeito a esconder, mas o registro de um período em que o sistema ainda aprendia o que era.
 
 ## Aicher: o método como forma
 
@@ -56,7 +56,7 @@ A próxima geração homenageia Otl Aicher, um dos fundadores da Escola Superior
 
 A sequência admite uma leitura harmoniosa. Max Bill, aluno da Bauhaus, foi o primeiro reitor de Ulm, e a passagem de uma escola à outra pode ser contada como a passagem natural da experimentação ao método.
 
-A história, no entanto, é menos linear. Ulm nasceu em parte como crítica à herança artística da Bauhaus, e o próprio Bill deixou a escola em 1957, depois de um conflito com os professores que, como Aicher, queriam fundar o design no método e na ciência, e não na arte [6]. Prefiro essa versão, menos confortável, à da herança tranquila.
+A história, no entanto, é menos linear. Ulm nasceu em parte como crítica à herança artística da Bauhaus, e o próprio Bill deixou a escola em 1957, depois de um conflito com os professores que, como Aicher, queriam fundar o design no método e na ciência, e não na arte [6]. Essa versão é menos confortável que a da herança tranquila, e também mais instrutiva.
 
 Ela tem uma implicação para o Giro. A passagem da experimentação ao método não é um amadurecimento automático. Ela exige renunciar a coisas que a primeira fase valorizava: a liberdade de tentar, a tolerância à exceção, a decisão tomada caso a caso. Dar nome às gerações torna essa renúncia visível e, portanto, discutível.
 
