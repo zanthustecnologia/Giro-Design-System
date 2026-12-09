@@ -301,8 +301,8 @@ export default function FeedbackDialog() {
         new Promise((resolve) => window.setTimeout(resolve, SENDING_MS)),
       ]);
       setStatus('sent');
-      // O que acontece depois: com e-mail o time pode responder; sem, não tem como.
-      say(address ? VOICE.feedback.sent : VOICE.feedback.sentAnonymous);
+      // Com e-mail, ela lembra que o time pode responder por lá.
+      say(address ? VOICE.feedback.sentWithEmail : VOICE.feedback.sent);
       window.requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.fback__done button')?.focus());
     } catch {
       setStatus('failed');
