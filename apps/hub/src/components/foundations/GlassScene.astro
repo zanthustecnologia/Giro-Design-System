@@ -1,37 +1,69 @@
 ---
 /**
- * O fundo das amostras de vidro (Fundamentos › Vidro). O vidro entra pelo slot, por cima.
- * É ilustração: fica inerte e escondida do leitor de tela; o texto da página explica.
- * - kind="type" (padrão): uma amostra de material, como os tiles de Cores e Forma. Letra
- *   grande e um disco da marca atrás; o vidro cobre parte, e o mesmo fundo aparece nítido e
- *   desfocado lado a lado. tone="brand" troca o fundo pela superfície da marca, como uma foto.
- * - kind="page": uma página simples (título grande e texto) rolando por baixo de uma barra,
+ * O fundo das amostras de vidro (Fundamentos › Vidro), na linguagem dos grafismos do Hub:
+ * linha de 1px que não escala, com formas sólidas em cores derivadas da marca (glass.css).
+ * O vidro entra pelo slot, por cima. É ilustração: inerte e escondida do leitor de tela.
+ * - kind="art" (padrão): grade, anéis, uma curva e formas sólidas. Atrás do vidro, as linhas
+ *   somem e as cores viram luz: o mesmo fundo aparece nítido e desfocado lado a lado.
+ *   tone="brand" põe o desenho sobre a superfície da marca, como uma foto.
+ * - kind="page": uma página com título, texto e um gráfico, rolando por baixo de uma barra,
  *   como abaixo do header. Parada com prefers-reduced-motion.
  */
 interface Props {
-  kind?: 'type' | 'page';
+  kind?: 'art' | 'page';
   tone?: 'surface' | 'brand';
 }
 
-const { kind = 'type', tone = 'surface' } = Astro.props;
+const { kind = 'art', tone = 'surface' } = Astro.props;
+
+// Grade de 20 em 20 na arte de 400 × 200.
+const GRID_X = Array.from({ length: 19 }, (_, index) => (index + 1) * 20);
+const GRID_Y = Array.from({ length: 9 }, (_, index) => (index + 1) * 20);
+
+// O gráfico da página: uma semana, de 0 a 100.
+const WEEK = [34, 52, 44, 68, 58, 82, 74];
+const point = (value: number, index: number) => `${20 + index * 60} ${100 - value}`;
+const CHART = WEEK.map(point).join(' L');
 ---
 
 <div class:list={['gscene', `gscene--${kind}`, `gscene--${tone}`]} inert aria-hidden="true">
-  {kind === 'type' ? (
-    <span class="gscene__type">
-      <span class="gscene__disc" />
-      <span class="gscene__glyph">Aa</span>
-    </span>
+  {kind === 'art' ? (
+    <svg class="gart" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+      <g class="gart__grid">
+        {GRID_X.map((x) => <path d={`M${x} 0V200`} />)}
+        {GRID_Y.map((y) => <path d={`M0 ${y}H400`} />)}
+      </g>
+      <circle class="gart__ring" cx="200" cy="100" r="92" />
+      <circle class="gart__ring" cx="200" cy="100" r="66" />
+      <circle class="gart__ring gart__ring--soft" cx="200" cy="100" r="40" />
+      <path class="gart__curve" d="M0 150C70 120 120 176 190 146S310 86 400 112" />
+      <circle class="gart__fill gart__fill--2" cx="238" cy="70" r="36" />
+      <rect class="gart__fill gart__fill--3" x="132" y="118" width="136" height="30" rx="15" />
+      <circle class="gart__fill gart__fill--4" cx="160" cy="60" r="13" />
+      <circle class="gart__fill gart__fill--1" cx="296" cy="140" r="9" />
+      <circle class="gart__dot" cx="200" cy="100" r="3" />
+    </svg>
   ) : (
-    <span class="gscene__page">
+    <div class="gscene__page">
       <span class="gscene__heading">Relatório da semana</span>
-      <span class="gscene__lines"><span /><span /><span /></span>
-      <span class="gscene__blocks"><span class="is-brand" /><span /><span /></span>
+      <span class="gscene__lines"><span /><span /></span>
+      <span class="gscene__card">
+        <svg class="gart gart--chart" viewBox="0 0 400 110" preserveAspectRatio="none">
+          <g class="gart__grid">
+            {[25, 50, 75, 100].map((y) => <path d={`M0 ${y}H400`} />)}
+          </g>
+          <path class="gart__area" d={`M${CHART} L380 110 L20 110Z`} />
+          <path class="gart__line" d={`M${CHART}`} />
+        </svg>
+        <span class="gscene__tags">
+          <span class="gscene__tag gscene__tag--1">Vendas</span>
+          <span class="gscene__tag gscene__tag--2">Pedidos</span>
+          <span class="gscene__tag gscene__tag--3">Devoluções</span>
+        </span>
+      </span>
       <span class="gscene__subheading">Por loja</span>
       <span class="gscene__lines"><span /><span /><span /></span>
-      <span class="gscene__subheading">Por produto</span>
-      <span class="gscene__lines"><span /><span /></span>
-    </span>
+    </div>
   )}
   <slot />
 </div>

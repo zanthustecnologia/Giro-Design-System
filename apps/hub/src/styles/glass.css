@@ -1,8 +1,8 @@
 /*
- * Página Vidro (Fundamentos). As amostras são vidro de verdade (GlassScene): letra grande e
- * um disco da marca atrás, e o vidro cobrindo uma parte, para o mesmo fundo aparecer nítido e
- * desfocado lado a lado. Os valores de cada vidro chegam em variáveis (data/glass.ts →
- * glassSampleStyle); aqui fica só o desenho, com tokens semânticos.
+ * Página Vidro (Fundamentos). As amostras são vidro de verdade sobre um grafismo na linguagem
+ * do Hub (GlassScene): linha de 1px e formas sólidas. Atrás do vidro, as linhas somem e as
+ * cores viram luz, e o mesmo desenho aparece nítido e desfocado lado a lado. Os valores de
+ * cada vidro chegam em variáveis (data/glass.ts → glassSampleStyle).
  */
 
 .fsection > :is(.gscene, .glass-props, .glass-variants) {
@@ -18,7 +18,18 @@
 }
 
 /* ===== A CENA ===== */
+/*
+ * As cores do grafismo saem da marca: a própria cor de ícone e três vizinhas no círculo de
+ * cores (OKLCH), duas análogas e uma quente. Harmônicas com qualquer marca de produto. Sem
+ * suporte a cor relativa, ficam a marca e as cores de sucesso e alerta.
+ */
 .gscene {
+  --art-1: var(--color-icon-brand);
+  --art-2: var(--color-icon-brand);
+  --art-3: var(--color-icon-success);
+  --art-4: var(--color-icon-alert);
+  --art-line: var(--color-border-default);
+
   position: relative;
   display: block;
   height: 200px;
@@ -29,6 +40,14 @@
   isolation: isolate;
   color: var(--color-text-primary);
   text-align: left;
+}
+
+@supports (color: oklch(from red l c h)) {
+  .gscene {
+    --art-2: oklch(from var(--color-icon-brand) calc(l + 0.08) calc(c * 0.6) calc(h + 44));
+    --art-3: oklch(from var(--color-icon-brand) calc(l + 0.12) calc(c * 0.8) calc(h - 78));
+    --art-4: oklch(from var(--color-icon-brand) calc(l + 0.2) calc(c * 0.75) calc(h + 150));
+  }
 }
 
 /* No "Evite / Prefira", a cena é a própria amostra: sem caixa dentro de caixa. */
@@ -43,47 +62,88 @@
   border-radius: 0;
 }
 
-/* Amostra de material: a letra grande e o disco, no centro. */
-.gscene__type {
+/* O grafismo: linha de 1px que não escala, como os da home e de Acessibilidade. */
+.gart {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--art-line);
+  stroke-width: 1;
+  stroke-linecap: round;
 }
 
-/* Um pouco acima do centro: o pé da amostra fica livre para o texto sobre o vidro. */
-.gscene__glyph {
-  position: relative;
-  translate: 0 -22px;
-  font-size: 112px;
-  font-weight: var(--font-weight-title-strong);
-  line-height: 1;
-  letter-spacing: -0.04em;
+.gart * {
+  vector-effect: non-scaling-stroke;
 }
 
-.gscene__disc {
-  position: absolute;
-  top: calc(50% - 86px);
-  left: calc(50% + 6px);
-  width: 88px;
-  aspect-ratio: 1;
-  border-radius: var(--radius-round);
-  background: var(--color-icon-brand);
+.gart__grid {
+  stroke: var(--color-border-subtle);
 }
 
-/* Como uma foto: a superfície da marca, com uma luz suave. */
+.gart__ring {
+  stroke: var(--art-1);
+}
+
+.gart__ring--soft {
+  stroke: var(--art-2);
+  stroke-dasharray: 3 4;
+}
+
+.gart__curve {
+  stroke: var(--art-3);
+  stroke-width: 1.5;
+}
+
+.gart__fill {
+  stroke: none;
+}
+
+.gart__fill--1 {
+  fill: var(--art-1);
+}
+
+.gart__fill--2 {
+  fill: var(--art-2);
+}
+
+.gart__fill--3 {
+  fill: var(--art-3);
+}
+
+.gart__fill--4 {
+  fill: var(--art-4);
+}
+
+.gart__dot {
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+
+/* Como uma foto: o desenho sobre a superfície da marca, com uma luz suave. */
 .gscene--brand {
+  --art-line: color-mix(in srgb, var(--color-text-on-brand) 45%, transparent);
+
   background:
-    radial-gradient(circle at 25% 15%, color-mix(in srgb, var(--color-text-on-brand) 30%, transparent), transparent 55%),
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--color-text-on-brand) 28%, transparent), transparent 55%),
     var(--color-surface-brand-default);
-  color: var(--color-text-on-brand);
 }
 
-.gscene--brand .gscene__disc {
-  background: var(--color-icon-success);
+.gscene--brand .gart__grid {
+  stroke: color-mix(in srgb, var(--color-text-on-brand) 18%, transparent);
 }
 
-/* A página: título grande e texto, rolando por baixo da barra. */
+.gscene--brand .gart__ring {
+  stroke: var(--art-line);
+}
+
+.gscene--brand .gart__fill--1,
+.gscene--brand .gart__dot {
+  fill: var(--color-text-on-brand);
+}
+
+/* A página: título, texto e um gráfico, rolando por baixo da barra. */
 .gscene--page {
   height: 280px;
 }
@@ -107,7 +167,7 @@
 
   85%,
   100% {
-    translate: 0 -190px;
+    translate: 0 -170px;
   }
 }
 
@@ -150,21 +210,55 @@
   width: 64%;
 }
 
-.gscene__blocks {
+/* O cartão do gráfico: linha da marca, área suave e marcadores nas cores do grafismo. */
+.gscene__card {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-gap-sm);
+  gap: var(--space-stack-sm);
   margin-top: var(--space-stack-xs);
-}
-
-.gscene__blocks span {
-  height: 72px;
+  padding: var(--space-inset-lg);
+  border: var(--border-width-default) solid var(--color-border-subtle);
   border-radius: var(--radius-md);
-  background: var(--color-surface-sunken);
 }
 
-.gscene__blocks .is-brand {
-  background: var(--color-icon-brand);
+.gart--chart {
+  position: static;
+  height: 110px;
+}
+
+.gart__area {
+  fill: color-mix(in srgb, var(--art-2) 22%, transparent);
+  stroke: none;
+}
+
+.gart__line {
+  stroke: var(--art-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.gscene__tags {
+  display: flex;
+  gap: var(--space-gap-xs);
+}
+
+.gscene__tag {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-on-brand);
+}
+
+.gscene__tag--1 {
+  background: var(--art-1);
+}
+
+.gscene__tag--2 {
+  background: var(--art-2);
+}
+
+.gscene__tag--3 {
+  background: var(--art-3);
 }
 
 /* ===== O VIDRO ===== */
