@@ -257,6 +257,15 @@ const DatePicker: React.FC<DatePickerProps> = ({
     }
   };
 
+  const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
+    event.preventDefault();
+    const input = event.currentTarget;
+    const pasted = event.clipboardData.getData('text');
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    handleTextFieldChange(input.value.slice(0, start) + pasted + input.value.slice(end));
+  };
+
   // Clicar no campo já focado (ex.: depois de escolher um dia, quando o foco volta ao input)
   // não dispara onFocus, então o clique também abre o calendário
   const handleInputClick = () => {
@@ -367,6 +376,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
               onKeyDown={handleKeyDown}
               onFocus={handleFocus}
               onClick={handleInputClick}
+              onPaste={handlePaste}
               autoComplete="off"
               value={displayValue}
               helperText={helperText || undefined}

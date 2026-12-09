@@ -1,7 +1,7 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 
 import DatePicker from '../DatePicker';
 
@@ -255,5 +255,61 @@ describe('DatePicker — clique no campo', () => {
 
     await user.click(input);
     expect(input).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+describe('DatePicker — colar', () => {
+  // No navegador, a colagem padrão insere o texto cru no input e o TextField só sincroniza com o
+  // `value` quando ele muda: colar a mesma data de novo deixava o campo sem máscara. O jsdom não
+  // reproduz essa inserção padrão, então os testes verificam o contrato: o DatePicker cancela a
+  // colagem padrão e aplica a máscara ele mesmo, na posição da seleção.
+  const paste = (input: HTMLInputElement, text: string, selection: [number, number] = [0, input.value.length]) => {
+    input.setSelectionRange(...selection);
+    return fireEvent.paste(input, { clipboardData: { getData: () => text } });
+  };
+
+  it('cancela a colagem padrão e aplica a máscara ao colar só dígitos', () => {
+    const onChange = vi.fn();
+    render(<DatePicker label="Data" showCalendar={false} onChange={onChange} />);
+    const input = screen.getByRole<HTMLInputElement>('textbox');
+
+    const notPrevented = paste(input, '25122025');
+
+    expect(notPrevented).toBe(false);
+    expect(input).toHaveValue('25/12/2025');
+    expect(onChange).toHaveBeenLastCalledWith(new Date(2025, 11, 25));
+  });
+
+  it('colar a mesma data de novo sobre o valor selecionado também é tratado pelo DatePicker', () => {
+    render(<DatePicker label="Data" showCalendar={false} />);
+    const input = screen.getByRole<HTMLInputElement>('textbox');
+
+    paste(input, '25122025');
+    const notPrevented = paste(input, '25122025');
+
+    expect(notPrevented).toBe(false);
+    expect(input).toHaveValue('25/12/2025');
+  });
+
+  it('descarta letras e o excesso de dígitos do texto colado', () => {
+    render(<DatePicker label="Data" showCalendar={false} />);
+    const input = screen.getByRole<HTMLInputElement>('textbox');
+
+    paste(input, 'data: 01/02/2024 99');
+
+    expect(input).toHaveValue('01/02/2024');
+  });
+
+  it('cola na posição do cursor, completando o que já foi digitado', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" showCalendar={false} />);
+    const input = screen.getByRole<HTMLInputElement>('textbox');
+
+    input.focus();
+    await user.keyboard('2512');
+    expect(input).toHaveValue('25/12');
+    paste(input, '2025', [5, 5]);
+
+    expect(input).toHaveValue('25/12/2025');
   });
 });
