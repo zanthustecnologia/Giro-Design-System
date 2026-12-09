@@ -1,13 +1,16 @@
 ---
-title: "Design system para pessoas e para IA: como preparar um design para ambos"
-description: "A chegada dos assistentes de IA expõe um pressuposto raramente examinado: o de que o leitor de um design system é uma pessoa. O que essa mudança revela sobre os fundamentos do sistema, e as três convicções que orientaram o Giro."
-pubDate: 2026-12-09
+title: 'Design system para pessoas e para IA: como preparar um design para ambos'
+description: 'A chegada dos assistentes de IA expõe um pressuposto raramente examinado: o de que o leitor de um design system é uma pessoa. O que essa mudança revela sobre os fundamentos do sistema, e as três convicções que orientaram o Giro.'
+pubDate: 2026-12-09T00:00:00.000Z
 author: src/content/authors/felipe-joaquim.json
 category: guia
-tags: ["IA", "Visão", "Qualidade"]
-draft: true
+tags:
+  - IA
+  - Visão
+  - Qualidade
 cover: /images/blog/ia-que-segue-o-giro.svg
-coverAlt: "Ilustração: um olho humano e um olho de pixels olham para a mesma página; a metade de cima mostra a interface, a de baixo mostra o código."
+coverAlt: 'Ilustração: um olho humano e um olho de pixels olham para a mesma página; a metade de cima mostra a interface, a de baixo mostra o código.'
+draft: true
 ---
 
 Todo design system repousa sobre um pressuposto raramente examinado: o de que o seu leitor é uma pessoa. A documentação, os exemplos e até as lacunas foram pensados para alguém capaz de ler com atenção, de perguntar quando algo não está claro e de completar, pelo convívio com o time, aquilo que nunca chegou a ser escrito. Esse pressuposto sustentou bem os design systems por uma década. Ele deixou de ser suficiente.
@@ -18,15 +21,15 @@ Uma parte crescente do código de interface é hoje escrita, ou ao menos esboça
 
 Peça a um assistente "uma tela de login com o Giro" sem oferecer o Giro a ele. O resultado será convincente: um botão com uma variante verossímil, uma cor com um nome verossímil. Nada disso existe. O modelo não erra por desatenção; erra por construção. Um modelo de linguagem produz a continuação mais provável a partir do que viu, e o mais provável, na ausência do nosso sistema, é a média dos sistemas públicos que compuseram o seu treino. O resultado é coerente com o mundo e incoerente com o Giro.
 
-O fenômeno está documentado. Uma análise de centenas de milhares de trechos de código gerados por 16 modelos encontrou recomendações de pacotes inexistentes numa proporção que foi de cerca de 5% nos modelos comerciais a mais de 20% nos modelos abertos [1]. Componentes e tokens de um sistema interno são um caso mais severo do mesmo problema: o modelo não apenas pode errar o nome, ele nunca teve acesso ao nome certo.
+O fenômeno está documentado. Uma análise de centenas de milhares de trechos de código gerados por 16 modelos encontrou recomendações de pacotes inexistentes numa proporção que foi de cerca de 5% nos modelos comerciais a mais de 20% nos modelos abertos \[1]. Componentes e tokens de um sistema interno são um caso mais severo do mesmo problema: o modelo não apenas pode errar o nome, ele nunca teve acesso ao nome certo.
 
 O que torna esse erro perigoso não é a frequência, mas a forma. Um erro grosseiro é apanhado na primeira revisão. Um erro plausível atravessa a revisão justamente porque se parece com o acerto.
 
-A pesquisa também indica a direção. Oferecer ao modelo, no momento da geração, os documentos relevantes reduz os erros em tarefas que dependem de conhecimento específico [2]. Para um design system, a consequência é uma mudança de critério. Durante anos, perguntamos se a documentação estava boa: completa, clara, atualizada. A pergunta agora é se ela é recuperável e inequívoca para quem escreve o código, no momento em que o escreve.
+A pesquisa também indica a direção. Oferecer ao modelo, no momento da geração, os documentos relevantes reduz os erros em tarefas que dependem de conhecimento específico \[2]. Para um design system, a consequência é uma mudança de critério. Durante anos, perguntamos se a documentação estava boa: completa, clara, atualizada. A pergunta agora é se ela é recuperável e inequívoca para quem escreve o código, no momento em que o escreve.
 
 ## O que se sabia e nunca foi escrito
 
-Michael Polanyi resumiu numa frase um problema que a epistemologia ainda não resolveu: sabemos mais do que conseguimos dizer [3]. Grande parte do que faz um design system funcionar é desse tipo. Que determinado token não se usa fora de um contexto específico. Que certa variante sobrevive por razões históricas e não deveria ser escolhida. Que um padrão foi abandonado depois de um teste com usuários. Esse conhecimento circula em conversas, revisões e no convívio do time. Uma pessoa recém-chegada o absorve aos poucos. A IA não tem acesso a nenhuma dessas vias.
+Michael Polanyi resumiu numa frase um problema que a epistemologia ainda não resolveu: sabemos mais do que conseguimos dizer \[3]. Grande parte do que faz um design system funcionar é desse tipo. Que determinado token não se usa fora de um contexto específico. Que certa variante sobrevive por razões históricas e não deveria ser escolhida. Que um padrão foi abandonado depois de um teste com usuários. Esse conhecimento circula em conversas, revisões e no convívio do time. Uma pessoa recém-chegada o absorve aos poucos. A IA não tem acesso a nenhuma dessas vias.
 
 Daí uma implicação que considero central: preparar um design system para a IA é, antes de tudo, explicitar o que antes podia permanecer implícito. E o esforço não beneficia apenas a máquina. Cada regra que precisou ser escrita para a IA é uma regra que deixa de depender da memória de quem estava presente quando ela foi decidida.
 
