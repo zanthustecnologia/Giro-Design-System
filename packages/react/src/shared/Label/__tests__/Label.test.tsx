@@ -16,16 +16,15 @@ describe('Label', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Dica do campo');
   });
 
-  it('não abre o tooltip quando desativado, mas mantém o ícone de informação', async () => {
+  it('abre o tooltip ao hover mesmo quando desativado (ex.: explicar por que o campo está desabilitado)', async () => {
     const { container } = render(
-      <LabelComponent htmlFor="campo" tooltip tooltipText="Dica do campo" disabled>
+      <LabelComponent htmlFor="campo" tooltip tooltipText="Disponível após selecionar o estado" disabled>
         Nome
       </LabelComponent>
     );
 
-    await userEvent.hover(screen.getByText('Nome'));
-    // Espera além do delay padrão de abertura do Radix (700ms) antes de afirmar que não abriu
-    await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
     expect(container.querySelector('svg')).toBeInTheDocument();
+    await userEvent.hover(screen.getByText('Nome'));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Disponível após selecionar o estado');
   });
 });
