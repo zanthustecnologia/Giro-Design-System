@@ -220,9 +220,7 @@ export const VOICE = {
     empty: 'Escreva a mensagem antes de enviar.',
     email: 'Esse e-mail não parece certo. Confira, ou deixe em branco.',
     sending: 'Enviando para o time…',
-    /** Depois do envio. Com e-mail, ela lembra que o time pode responder por lá. */
     sent: 'Enviei para o time do Giro. Obrigada.',
-    sentWithEmail: 'Enviei para o time do Giro. Se precisar, ele responde no seu e-mail. Obrigada.',
     failed: 'Não consegui enviar. Confira a conexão e tente de novo, ou abra o formulário.',
   },
   /** O botão que abre o console com uma tarefa de exemplo. */

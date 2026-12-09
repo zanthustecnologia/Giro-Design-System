@@ -301,8 +301,7 @@ export default function FeedbackDialog() {
         new Promise((resolve) => window.setTimeout(resolve, SENDING_MS)),
       ]);
       setStatus('sent');
-      // Com e-mail, ela lembra que o time pode responder por lá.
-      say(address ? VOICE.feedback.sentWithEmail : VOICE.feedback.sent);
+      say(VOICE.feedback.sent);
       window.requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.fback__done button')?.focus());
     } catch {
       setStatus('failed');
