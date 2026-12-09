@@ -169,61 +169,29 @@
   color: var(--color-text-secondary);
 }
 
-/* ===== DESTAQUE: a capa ocupa o card e o texto fica numa caixa de vidro ===== */
-.post-card--featured {
-  flex-direction: row;
-  align-items: center;
-  min-height: 440px;
-  margin-bottom: var(--space-gap-sm);
-  padding: var(--space-container-lg);
+/*
+ * ===== DESTAQUE: o card dos outros, em duas colunas da grade =====
+ * A capa larga em cima e o texto embaixo, com o título maior. O post seguinte fica ao lado.
+ */
+.post-list__featured {
+  grid-column: span 2;
 }
 
 .post-card--featured .post-cover-art {
-  position: absolute;
-  inset: 0;
-  aspect-ratio: auto;
-  border-bottom: 0;
-}
-
-/* Sem imagem, o grafismo fica no lado livre, fora da caixa de vidro. */
-.post-card--featured .post-cover-art:has(svg) {
-  justify-items: end;
-  padding-right: 12%;
+  aspect-ratio: 5 / 2;
 }
 
 .post-card--featured .post-cover-art__placeholder {
   width: 28%;
 }
 
-/*
- * Vidro do header com um véu leve: sobre uma foto, o vidro transparente não garante
- * leitura; o véu da superfície e o desfoque mais forte garantem com qualquer capa.
- */
 .post-card--featured .post-card__body {
-  position: relative;
-  z-index: 1;
-  flex: 0 1 520px;
   padding: var(--space-container-lg);
-  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
-  border-radius: var(--radius-sm);
-  background: color-mix(in oklab, var(--color-surface-default) 50%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: var(--shadow-raised);
-}
-
-/* No escuro, capas claras clareiam o vidro: o véu precisa ser mais denso para o texto claro. */
-[data-theme='dark'] .post-card--featured .post-card__body {
-  background: color-mix(in oklab, var(--color-surface-default) 72%, transparent);
-}
-
-.post-card--featured .post-card__eyebrow {
-  font-size: var(--font-size-label-md);
 }
 
 .post-card--featured .post-card__title {
-  margin-top: var(--space-stack-md);
-  font-size: clamp(1.5rem, 2.6vw, var(--font-size-heading-sm));
+  margin-top: var(--space-stack-sm);
+  font-size: clamp(1.375rem, 2vw, var(--font-size-heading-sm));
   letter-spacing: var(--font-letter-spacing-heading);
   line-height: 1.2;
 }
@@ -231,11 +199,6 @@
 .post-card--featured .post-card__desc {
   margin-top: var(--space-stack-sm);
   font-size: var(--font-size-body-md);
-}
-
-.post-card--featured .post-card__foot {
-  margin-top: 0;
-  padding-top: var(--space-container-md);
 }
 
 /* ===== FILTRO POR CATEGORIA ===== */
@@ -317,24 +280,6 @@
 }
 
 @media (max-width: 960px) {
-  .post-card--featured {
-    align-items: flex-end;
-    min-height: 480px;
-    padding: var(--space-container-sm);
-  }
-
-  .post-card--featured .post-cover-art:has(svg) {
-    align-items: start;
-    justify-items: center;
-    padding: var(--space-container-lg) 0 0;
-  }
-
-  .post-card--featured .post-card__body {
-    flex-basis: 100%;
-    padding: var(--space-container-md);
-  }
-
-
   .post-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -352,5 +297,17 @@
 
   .post-list {
     grid-template-columns: 1fr;
+  }
+
+  .post-list__featured {
+    grid-column: auto;
+  }
+
+  .post-card--featured .post-cover-art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .post-card--featured .post-card__body {
+    padding: var(--space-container-md);
   }
 }

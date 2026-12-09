@@ -43,29 +43,31 @@ const featuredAuthor = featured && (await getAuthor(featured));
 
 {isEmpty && <p class="blog-empty">Nenhum artigo publicado ainda.</p>}
 
-{featured && (
-  <article class="post-card post-card--featured">
-    <PostCover post={featured} eager href={`/blog/${featured.id}`} />
-    <div class="post-card__body">
-      <p class="post-card__eyebrow">
-        <span class="post-card__latest">Mais recente</span>
-        <span>{CATEGORY_LABELS[featured.data.category].one}</span>
-        <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate, 'short')}</time>
-        {featured.data.draft && <span class="post-card__draft">Rascunho</span>}
-      </p>
-      <h2 class="post-card__title">
-        <a href={`/blog/${featured.id}`} class="post-card__link">{featured.data.title}</a>
-      </h2>
-      <p class="post-card__desc">{featured.data.description}</p>
-      <p class="post-card__foot">
-        <span>{featuredAuthor?.name} · {getReadingTime(featured)} min de leitura</span>
-      </p>
-    </div>
-  </article>
-)}
-
-{posts.length > 0 && (
+{(featured || posts.length > 0) && (
   <ul class="post-list">
+    {/* O destaque ocupa duas colunas da grade; o próximo post fica ao lado. */}
+    {featured && (
+      <li class="post-list__featured">
+        <article class="post-card post-card--featured">
+          <PostCover post={featured} eager href={`/blog/${featured.id}`} />
+          <div class="post-card__body">
+            <p class="post-card__eyebrow">
+              <span class="post-card__latest">Mais recente</span>
+              <span>{CATEGORY_LABELS[featured.data.category].one}</span>
+              <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate, 'short')}</time>
+              {featured.data.draft && <span class="post-card__draft">Rascunho</span>}
+            </p>
+            <h2 class="post-card__title">
+              <a href={`/blog/${featured.id}`} class="post-card__link">{featured.data.title}</a>
+            </h2>
+            <p class="post-card__desc">{featured.data.description}</p>
+            <p class="post-card__foot">
+              <span>{featuredAuthor?.name} · {getReadingTime(featured)} min de leitura</span>
+            </p>
+          </div>
+        </article>
+      </li>
+    )}
     {posts.map((post) => (
       <li>
         <article class="post-card">
