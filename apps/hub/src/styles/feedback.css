@@ -27,20 +27,14 @@
   position: absolute;
   inset: 0;
   display: grid;
-  /* Ancorado no alto, não no centro: ao enviar, o formulário sai e ela fica onde está. */
+  /* No centro; se não couber na tela, começa no alto e rola. */
   justify-items: center;
-  align-items: start;
+  align-items: safe center;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: max(var(--space-container-lg), 12vh) var(--space-container-md) var(--space-container-lg);
+  padding: var(--space-container-lg) var(--space-container-md);
   /* Só o painel e o fechar recebem o clique; o resto passa para o vidro, que não faz nada. */
   pointer-events: none;
-}
-
-/* Enviado, só ela, a fala e o fechar: no centro da tela. */
-.fback[data-status='sent'] .fback__stage {
-  align-items: center;
-  padding-top: var(--space-container-lg);
 }
 
 .fback__panel {

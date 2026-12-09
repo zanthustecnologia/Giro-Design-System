@@ -87,7 +87,7 @@ export default function FeedbackDialog() {
   const core = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  // Onde o painel estava no último desenho: ao enviar, ele desliza até o centro, sem pular.
+  // Onde o painel estava no último desenho: se a altura muda, ele desliza até o centro novo.
   const panelTop = useRef<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   // Para onde o foco volta ao fechar, depois que a página deixa de ser inerte.
@@ -244,7 +244,8 @@ export default function FeedbackDialog() {
 
   useEffect(() => () => window.clearTimeout(listenTimer.current), []);
 
-  // Enviado, o formulário sai e o painel vai para o centro da tela: ela desliza até lá.
+  // O painel fica no centro da tela. Quando a altura muda (um erro aparece, o formulário sai ao
+  // enviar), o centro muda junto: ele desliza até o lugar novo, sem pular.
   useLayoutEffect(() => {
     const element = panel.current;
     if (!element) {
@@ -254,10 +255,10 @@ export default function FeedbackDialog() {
     const top = element.getBoundingClientRect().top;
     const before = panelTop.current;
     panelTop.current = top;
-    if (status !== 'sent' || before === null || Math.abs(before - top) < 1 || reduced()) return;
+    if (phase !== 'open' || before === null || Math.abs(before - top) < 1 || reduced()) return;
     const t = timing();
     element.animate([{ transform: `translateY(${before - top}px)` }, { transform: 'none' }], { duration: t.page, easing: t.enter });
-  }, [status, phase]);
+  }, [status, phase, errors]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
