@@ -2,21 +2,31 @@
 import { ArrowRight16Regular } from '@fluentui/react-icons';
 import { Code } from 'astro:components';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import { GITHUB, HUB } from '../components/links';
+import { HUB } from '../components/links';
 import { FEEDBACK_URL } from '../components/nav';
+import type { FeedbackType } from '../lib/feedback';
 import Layout from '../layouts/Layout.astro';
 import '../styles/page.css';
 import '../styles/start.css';
 import '../styles/contribute.css';
 
 /*
- * Como contribuir com o Giro. Segue o que o repositório faz hoje: MR no GitLab para a
- * developer, bug como issue no GitHub, sugestão pelo formulário, e o changeset criado
- * pelo revisor depois do merge.
+ * Como contribuir com o Giro. Segue o que o repositório faz hoje: bug, sugestão e dúvida
+ * pelo feedback da Chu (chegam na planilha do formulário e o time abre a issue no GitLab),
+ * MR no GitLab para a developer, e o changeset criado pelo revisor depois do merge.
  */
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
 
-const CHANNELS = [
+interface Channel {
+  title: string;
+  text: string;
+  action: string;
+  href: string;
+  /** Abre o feedback já com este tipo marcado. */
+  feedbackType?: FeedbackType;
+}
+
+const CHANNELS: Channel[] = [
   {
     title: 'Sugestão ou dúvida',
     text: 'Ideias de componente, melhorias e perguntas gerais.',
@@ -25,9 +35,10 @@ const CHANNELS = [
   },
   {
     title: 'Bug',
-    text: 'Abra uma issue com o modelo Bug Report: versão do pacote, componente e como reproduzir.',
-    action: 'Criar issue no GitHub',
-    href: `${GITHUB}/issues/new/choose`,
+    text: 'Algo errado num componente ou nesta documentação. Diga qual componente, a versão do pacote e como reproduzir.',
+    action: 'Reportar um problema',
+    href: FEEDBACK_URL,
+    feedbackType: 'Problema',
   },
   {
     title: 'Código',
@@ -139,7 +150,7 @@ const REVIEW = [
             <a
               class="cchannel__link"
               href={channel.href}
-              data-feedback-open={feedback || undefined}
+              data-feedback-open={feedback ? (channel.feedbackType ?? '') : undefined}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               {channel.action}

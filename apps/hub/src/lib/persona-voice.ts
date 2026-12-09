@@ -214,6 +214,8 @@ export const VOICE = {
   /** O feedback (components/ai/FeedbackDialog.tsx): ela vai ao centro da tela, ouve e envia ao time. */
   feedback: {
     hello: 'Me conte o que achou do Giro. Eu levo para o time.',
+    /** Aberto pelo Bug da página Contribua, com Problema já marcado. */
+    problem: 'Me conte o que deu errado. Eu levo para o time.',
     empty: 'Escreva a mensagem antes de enviar.',
     email: 'Esse e-mail não parece certo. Confira, ou deixe em branco.',
     sending: 'Enviando para o time…',

@@ -94,6 +94,8 @@ export default function FeedbackDialog() {
   const returnTo = useRef<HTMLElement | null>(null);
   const signal = useRef<PersonaSignal>({ impulse: 0 });
   const listenTimer = useRef<number | undefined>(undefined);
+  // A primeira fala: muda quando quem abriu já marcou Problema (o Bug da Contribua).
+  const hello = useRef<string>(VOICE.feedback.hello);
   const titleId = useId();
   const voiceId = useId();
   const typeId = useId();
@@ -107,12 +109,16 @@ export default function FeedbackDialog() {
   };
 
   // Qualquer [data-feedback-open] abre. Com Ctrl, Cmd ou o botão do meio, o link abre o formulário numa aba.
+  // O valor do atributo, se for um dos tipos (data-feedback-open="Problema"), já vem marcado.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = (event.target as Element | null)?.closest?.<HTMLElement>('[data-feedback-open]');
       if (!target || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       opener.current = target;
+      const preset = FEEDBACK_TYPES.find((option) => option === target.dataset.feedbackOpen);
+      setType(preset ?? '');
+      hello.current = preset === 'Problema' ? VOICE.feedback.problem : VOICE.feedback.hello;
       setContext(feedbackContext());
       setStatus('idle');
       setErrors({});
@@ -138,7 +144,7 @@ export default function FeedbackDialog() {
     const finish = () => {
       if (opening) {
         setPhase('open');
-        say(VOICE.feedback.hello);
+        say(hello.current);
         root.current?.querySelector<HTMLTextAreaElement>('textarea')?.focus();
       } else {
         setPhase('closed');
@@ -372,7 +378,11 @@ export default function FeedbackDialog() {
                 </div>
                 <TextArea
                   label="Mensagem"
-                  placeholder="O que funcionou, o que faltou, o que não ficou claro…"
+                  placeholder={
+                    type === 'Problema'
+                      ? 'Qual componente, a versão do pacote, o que você fez e o que aconteceu…'
+                      : 'O que funcionou, o que faltou, o que não ficou claro…'
+                  }
                   value={message}
                   maxLength={FEEDBACK_MESSAGE_MAX}
                   height={MESSAGE_HEIGHT}
