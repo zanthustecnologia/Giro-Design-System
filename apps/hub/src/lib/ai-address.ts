@@ -21,6 +21,18 @@ export const AI_ADDRESS_FILES = [
   { label: 'Tudo num arquivo só', href: AI_FILES.everything },
 ];
 
+/**
+ * A linha do início de cada página (menos a raiz, que tem o bloco inteiro). Vem antes do
+ * conteúdo porque as IAs cortam páginas longas, e a do rodapé pode ficar de fora. Os
+ * endereços vão completos e em texto, sem link: os extratores de página descartam
+ * parágrafos cheios de links, e a IA só precisa do endereço.
+ */
+export function aiLeadHtml(site: URL | undefined, markdown?: string) {
+  const full = (path: string) => escape(new URL(path, site ?? 'https://giro.zanthusonline.com.br').href);
+  const page = markdown ? ` Esta página em markdown: ${full(markdown)}.` : '';
+  return `<p class="ailead"><strong>${AI_ADDRESS_TITLE}:</strong> esta página é do Giro Design System, da Zanthus e da Neos. As regras de código, os componentes e os tokens do Giro inteiro estão em texto em ${full(AI_FILES.instructions)}, e o mapa da documentação em ${full('/llms.txt')}.${page}</p>`;
+}
+
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** O markdown das regras tem só `código`. */

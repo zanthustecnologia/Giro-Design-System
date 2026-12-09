@@ -102,3 +102,13 @@ img, svg {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * A linha do início de cada página para assistentes de IA (lib/ai-address.ts, aiLeadHtml).
+ * Fica no HTML, para a IA, e fora da tela e do leitor de tela, para as pessoas. É display: none
+ * aqui, e não o atributo hidden nem style inline: os leitores de página das IAs descartam o que
+ * o HTML marca como oculto, mas não leem o CSS. O mesmo do bloco da raiz (home.css, .aiaddr).
+ */
+.ailead {
+  display: none;
+}
