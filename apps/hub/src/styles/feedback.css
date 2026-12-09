@@ -90,7 +90,8 @@
 .fback__label {
   margin: 0;
   font-size: var(--font-size-label-md);
-  font-weight: var(--font-weight-label-strong);
+  /* O mesmo peso dos rótulos do TextArea e do TextField logo abaixo. */
+  font-weight: var(--font-weight-body);
   color: var(--color-text-primary);
 }
 
