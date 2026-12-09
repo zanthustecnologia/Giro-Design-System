@@ -7,6 +7,13 @@
   margin-top: var(--space-container-xl);
 }
 
+/* A nota embaixo dos canais: o texto do start-note, sem a linha, alinhado aos cartões. */
+.cnote {
+  max-width: none;
+  padding: 0;
+  border-left: none;
+}
+
 /* ===== CANAIS ===== */
 .cchannels {
   display: grid;

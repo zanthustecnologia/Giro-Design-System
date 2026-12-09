@@ -22,6 +22,13 @@ const FIELDS = {
 export const FEEDBACK_TYPES = ['Problema', 'Sugestão', 'Dúvida'] as const;
 export type FeedbackType = (typeof FEEDBACK_TYPES)[number];
 
+/** Como cada tipo aparece no Hub. O formulário recebe o texto dele (Problema); a tela diz que bug entra aí. */
+export const FEEDBACK_LABELS: Record<FeedbackType, string> = {
+  Problema: 'Problema ou bug',
+  Sugestão: 'Sugestão',
+  Dúvida: 'Dúvida',
+};
+
 export const FEEDBACK_MESSAGE_MAX = 2000;
 
 /** Um e-mail que parece um e-mail. O resto, quem responde confere. */

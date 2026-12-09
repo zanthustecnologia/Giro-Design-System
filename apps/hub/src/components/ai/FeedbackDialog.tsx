@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import Persona, { type PersonaSignal } from './Persona';
 import Typed from './Typed';
 import {
+  FEEDBACK_LABELS,
   FEEDBACK_MESSAGE_MAX,
   FEEDBACK_TYPES,
   feedbackContext,
@@ -94,7 +95,7 @@ export default function FeedbackDialog() {
   const returnTo = useRef<HTMLElement | null>(null);
   const signal = useRef<PersonaSignal>({ impulse: 0 });
   const listenTimer = useRef<number | undefined>(undefined);
-  // A primeira fala: muda quando quem abriu já marcou Problema (o Bug da Contribua).
+  // A primeira fala: muda quando quem abriu já marcou Problema (o cartão Problema ou bug da Contribua).
   const hello = useRef<string>(VOICE.feedback.hello);
   const titleId = useId();
   const voiceId = useId();
@@ -390,7 +391,7 @@ export default function FeedbackDialog() {
                       if (value && errors.type) setErrors((current) => ({ ...current, type: undefined }));
                       stir(0.3);
                     }}
-                    items={FEEDBACK_TYPES.map((option) => ({ value: option, label: option }))}
+                    items={FEEDBACK_TYPES.map((option) => ({ value: option, label: FEEDBACK_LABELS[option] }))}
                   />
                   {errors.type && (
                     <p className="fback__error" id={typeErrorId}>
