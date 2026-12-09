@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PrincipleArt from '../components/PrincipleArt.astro';
 import TileArt from '../components/TileArt.astro';
-import { DOCS as docs, FIGMA, HUB } from '../components/links';
+import { FIGMA, HUB } from '../components/links';
 import { PRINCIPLES, PRINCIPLES_TITLE } from '../data/principles';
 import { aiAddressHtml } from '../lib/ai-address';
 import { formatDate, getPosts } from '../lib/blog';
@@ -125,10 +125,10 @@ const v = PACKAGE_VERSIONS;
         </article>
 
         <article class="tile">
-          <TileArt kind="migration" />
-          <p class="tile__label">Para quem já usa</p>
-          <h2 class="tile__title"><a href={docs.migration} class="tile__link">Guia de migração</a></h2>
-          <span class="tile__meta">Sem breaking changes</span>
+          <TileArt kind="patterns" />
+          <p class="tile__label">Componentes combinados</p>
+          <h2 class="tile__title"><a href="/fundamentos#grupo-padroes" class="tile__link">Padrões</a></h2>
+          <span class="tile__meta">Formulários, mensagens e tabelas</span>
           <span class="tile__arrow" aria-hidden="true"></span>
         </article>
 
