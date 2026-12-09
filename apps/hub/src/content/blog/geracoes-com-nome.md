@@ -6,8 +6,8 @@ author: src/content/authors/felipe-joaquim.json
 category: bastidores
 tags: ["Gerações", "Visão", "História do design"]
 draft: true
-cover: /images/blog/geracoes-com-nome.svg
-coverAlt: "Ilustração em duas metades: à esquerda, círculos e barras sobrepostos em vermelho, amarelo e preto, à maneira construtivista; à direita, uma grade de módulos preenchidos por regra em azul-claro, verde e laranja."
+cover: /images/blog/geracoes-com-nome.webp
+coverAlt: "Ilustração: um corte geológico com muitas camadas finas em tons quentes, a geração Moholy-Nagy, uma por versão; acima, uma camada azul tracejada, Aicher, a próxima; à direita, um testemunho de sondagem que vai da versão 0.1.0 à 12.8.1."
 ---
 
 Em software, costuma-se aceitar que o número de versão conta a história de um sistema. Quem vê a versão 12 de uma biblioteca supõe que ela é mais madura que a 3, e que entre uma e outra houve uma evolução contínua, mensurável pela distância entre os números. O pressuposto merece exame, porque a resposta tem consequências práticas para um design system: o que, exatamente, um número de versão mede?
@@ -51,6 +51,8 @@ Experimentar deixa marcas. Algumas decisões dessa fase seriam hoje tomadas de o
 A próxima geração homenageia Otl Aicher, um dos fundadores da Escola Superior da Forma de Ulm. Se Moholy-Nagy é o designer que experimenta, Aicher é o que organiza. A identidade dos Jogos Olímpicos de Munique, em 1972, e a da Lufthansa demonstram algo raro: sistemas de regras tão explícitos que muitas pessoas podiam produzir peças diferentes, e todas pareciam vir da mesma mão [4, 5].
 
 É disso que o Giro precisa agora. A primeira geração produziu as peças; a próxima precisa organizá-las num método. Isso significa reestruturar os tokens, dar independência aos pacotes e garantir que produtos e plataformas diferentes falem a mesma língua. Os princípios são organizar, integrar e expandir.
+
+![Ilustração: à esquerda, formas soltas, giradas e sobrepostas, à maneira de Moholy-Nagy; no meio, as mesmas formas se aproximam de uma grade; à direita, cada uma ocupa o seu módulo, à maneira de Aicher.](/images/blog/da-forma-a-grade.svg)
 
 ## Continuidade e ruptura
 
