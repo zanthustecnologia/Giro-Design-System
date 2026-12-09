@@ -364,10 +364,16 @@
   gap: var(--space-gap-sm);
 }
 
+/*
+ * Os dois lados dividem as mesmas linhas (subgrid): rótulo, amostra e texto. A amostra fica
+ * da altura da maior das duas e o texto começa na mesma linha, sem esticar uma amostra por
+ * causa de um texto mais longo do outro lado.
+ */
 .dodont__item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-stack-sm);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-stack-sm);
   min-width: 0;
   padding: var(--space-container-md);
   border: var(--border-width-default) solid var(--color-border-subtle);
@@ -391,11 +397,6 @@
   color: var(--color-text-success);
 }
 
-/* A amostra cresce para os dois lados do par terem a mesma altura e o texto ficar na mesma linha. */
-.dodont__item > :is(.gsample, .dodont__code) {
-  flex: 1;
-}
-
 .dodont__code {
   display: flex;
   flex-direction: column;
@@ -406,7 +407,7 @@
 }
 
 .dodont__text {
-  margin-top: auto;
+  margin: 0;
   font-size: var(--font-size-body-sm);
   line-height: 1.5;
   color: var(--color-text-secondary);
