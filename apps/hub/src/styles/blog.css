@@ -16,7 +16,9 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-gap-sm);
+  /* 24px entre colunas (gap) e entre linhas (stack). */
+  column-gap: var(--space-gap-lg);
+  row-gap: var(--space-stack-lg);
 }
 
 .post-list li {
