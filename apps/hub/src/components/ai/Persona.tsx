@@ -282,6 +282,8 @@ export default function Persona({
   // Os segredos que a página detecta chegam aqui; o efeito abaixo decide o que ela faz.
   const fire = useRef<((id: SecretId, detail: SecretDetail) => void) | undefined>(undefined);
   usePersonaSecrets(secrets, fire);
+  // Com movimento reduzido, o laço de quadros para; uma troca de estado o chama de volta.
+  const resumeLoop = useRef<(() => void) | undefined>(undefined);
 
   useEffect(() => {
     const element = svg.current;
@@ -781,10 +783,18 @@ export default function Persona({
     let blinkT = -1;
     let last = performance.now();
     let frame = 0;
+    // Com movimento reduzido, o laço para depois de desenhar o quadro parado: volta quando o
+    // estado muda, quando ela reaparece na tela ou quando o movimento volta.
+    const resume = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    resumeLoop.current = resume;
+    still.addEventListener('change', resume);
     // Só desenha na tela; o desenho só é trocado quando muda.
     let onScreen = true;
     const seen = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
+      if (onScreen) resume();
     });
     seen.observe(element);
     let markup = '';
@@ -795,7 +805,7 @@ export default function Persona({
       // quadro, e isso pesa em todas as páginas.
       if (!onScreen || (size < 80 && now - last < SMALL_FRAME_MS)) {
         if (!onScreen) last = now;
-        frame = requestAnimationFrame(tick);
+        frame = !onScreen && still.matches ? 0 : requestAnimationFrame(tick);
         return;
       }
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -816,7 +826,7 @@ export default function Persona({
           markup = '';
         }
         previous = current;
-        frame = requestAnimationFrame(tick);
+        frame = 0;
         return;
       }
       drawn = '';
@@ -1648,6 +1658,8 @@ export default function Persona({
 
     return () => {
       cancelAnimationFrame(frame);
+      resumeLoop.current = undefined;
+      still.removeEventListener('change', resume);
       theme.disconnect();
       seen.disconnect();
       window.removeEventListener('pointermove', onPointer);
@@ -1672,6 +1684,7 @@ export default function Persona({
       fire.current = undefined;
     };
   }, [signal, uid, behavior, secrets, size]);
+  useEffect(() => resumeLoop.current?.(), [state]);
 
   return (
     <svg
