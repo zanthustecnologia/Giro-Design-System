@@ -41,7 +41,8 @@ export default function MobileMenu() {
         title="Menu"
         customWidth="320px"
         footer={
-          <Button href={FEEDBACK_URL} external fullWidth>
+          // O feedback abre sobre a página (FeedbackDialog): o menu fecha antes.
+          <Button href={FEEDBACK_URL} external fullWidth data-feedback-open onClick={() => setOpen(false)}>
             Enviar feedback
           </Button>
         }

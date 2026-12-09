@@ -1,0 +1,130 @@
+/*
+ * O feedback (components/ai/FeedbackDialog.tsx): o círculo de vidro do botão do canto cresce
+ * até cobrir a tela, e a Chu fica no centro, com o formulário embaixo. O crescimento e o voo
+ * dela são animados no componente, com os tokens de movimento.
+ */
+
+.fback {
+  position: fixed;
+  inset: 0;
+  /* Acima do header (100) e do dock (50); abaixo do cursor próprio do Hub. */
+  z-index: 1000;
+}
+
+/*
+ * O mesmo vidro do botão do canto (ai-fab.css): só desfoque. Cobrindo a tela inteira, leva um
+ * véu da cor do fundo, para o texto do formulário ficar legível sobre qualquer página.
+ */
+.fback__glass {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-background-default) 72%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.fback__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* Ancorado no alto, não no centro: ao enviar, o formulário sai e ela fica onde está. */
+  justify-items: center;
+  align-items: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(var(--space-container-lg), 12vh) var(--space-container-md) var(--space-container-lg);
+  /* Só o painel e o fechar recebem o clique; o resto passa para o vidro, que fecha. */
+  pointer-events: none;
+}
+
+.fback__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-stack-md);
+  width: min(100%, 520px);
+  pointer-events: auto;
+}
+
+.fback__core {
+  display: grid;
+  place-items: center;
+}
+
+.fback__say {
+  min-height: 2lh;
+  margin: 0;
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title);
+  line-height: var(--font-line-height-title-md);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-text-primary);
+}
+
+.fback__say[data-tone='success'] {
+  color: var(--color-text-success);
+}
+
+.fback__say[data-tone='error'] {
+  color: var(--color-text-alert);
+}
+
+.fback__content {
+  width: 100%;
+}
+
+.fback__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+}
+
+.fback__type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+}
+
+.fback__label {
+  margin: 0;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.fback__label span {
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+}
+
+.fback__context {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.fback__actions,
+.fback__done {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-gap-sm);
+}
+
+.fback__done {
+  justify-content: center;
+}
+
+.fback__close {
+  position: absolute;
+  top: var(--space-container-md);
+  right: var(--space-container-md);
+  pointer-events: auto;
+  transition: opacity var(--motion-duration-collapse) var(--motion-easing-enter);
+}
+
+/* O fechar aparece com o conteúdo, não com o vidro ainda crescendo. */
+.fback:is([data-phase='opening'], [data-phase='closing']) .fback__close {
+  opacity: 0;
+}

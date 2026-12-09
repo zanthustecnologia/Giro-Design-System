@@ -206,6 +206,15 @@ export const VOICE = {
     rest: 'Vou descansar um pouco. É só chegar perto.',
     back: 'Voltei.',
   },
+  /** O feedback (components/ai/FeedbackDialog.tsx): ela vai ao centro da tela, ouve e envia ao time. */
+  feedback: {
+    hello: 'Me conte o que achou do Giro. Eu levo para o time.',
+    empty: 'Escreva a mensagem antes de enviar.',
+    email: 'Esse e-mail não parece certo. Confira, ou deixe em branco.',
+    sending: 'Enviando para o time…',
+    sent: 'Enviei para o time do Giro. Obrigada.',
+    failed: 'Não consegui enviar. Confira a conexão e tente de novo, ou abra o formulário.',
+  },
   /** O botão que abre o console com uma tarefa de exemplo. */
   tryTask: (task: string) => `Abro o console com "${task}" para você ver o que eu encontro.`,
 };

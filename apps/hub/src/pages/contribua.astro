@@ -20,7 +20,7 @@ const CHANNELS = [
   {
     title: 'Sugestão ou dúvida',
     text: 'Ideias de componente, melhorias e perguntas gerais.',
-    action: 'Abrir o formulário',
+    action: 'Enviar feedback',
     href: FEEDBACK_URL,
   },
   {
@@ -129,7 +129,9 @@ const REVIEW = [
 
     <ul class="cchannels" aria-label="Canais">
       {CHANNELS.map((channel) => {
-        const external = channel.href.startsWith('http');
+        // O feedback abre sobre a página (FeedbackDialog); sem JavaScript, o link leva ao formulário.
+        const feedback = channel.href === FEEDBACK_URL;
+        const external = channel.href.startsWith('http') && !feedback;
         return (
           <li class="cchannel">
             <h2 class="cchannel__title">{channel.title}</h2>
@@ -137,6 +139,7 @@ const REVIEW = [
             <a
               class="cchannel__link"
               href={channel.href}
+              data-feedback-open={feedback || undefined}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               {channel.action}

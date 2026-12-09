@@ -6,10 +6,12 @@ import '../styles/header.css';
 import '../styles/text-size.css';
 import '../styles/brand-fab.css';
 import '../styles/ai-fab.css';
+import '../styles/feedback.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
 import AiFab from '../components/ai/AiFab';
+import FeedbackDialog from '../components/ai/FeedbackDialog';
 import BrandFab from '../components/BrandFab';
 import Cursor from '../components/Cursor.astro';
 import Footer from '../components/Footer.astro';
@@ -149,7 +151,7 @@ const logo = logoSvg
           <div class="header__actions">
             <div class="header__tools">
               <HeaderTools />
-              <Button href={FEEDBACK_URL} external variant="filled" size="sm">Feedback</Button>
+              <Button href={FEEDBACK_URL} external variant="filled" size="sm" data-feedback-open>Feedback</Button>
             </div>
             <TextSizeToggle client:only="react" />
             <ThemeToggle client:only="react" />
@@ -176,6 +178,9 @@ const logo = logoSvg
       {!isPlayground && <BrandFab client:only="react" />}
       <AiFab client:only="react" versions={VERSIONS} page={aiPage} arrival={arrival} componentPages={componentPages.map((component) => component.slug)} />
     </div>
+
+    <!-- O feedback: a Chu sai do botão do canto e o vidro dele cobre a tela ([data-feedback-open]). -->
+    <FeedbackDialog client:only="react" />
 
     <script>
       const header = document.querySelector('.header');

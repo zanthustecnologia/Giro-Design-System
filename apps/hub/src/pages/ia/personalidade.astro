@@ -224,6 +224,9 @@ const SAYS: { moment: string; lines: string[] }[] = [
   { moment: 'Copiando', lines: [VOICE.working] },
   { moment: 'Copiado', lines: [VOICE.ready] },
   { moment: 'Não copiou', lines: [VOICE.blocked] },
+  { moment: 'Abriu o feedback', lines: [VOICE.feedback.hello] },
+  { moment: 'Enviou o feedback', lines: [VOICE.feedback.sent] },
+  { moment: 'O feedback não foi', lines: [VOICE.feedback.failed] },
 ];
 
 /* ---------- Inteligência ---------- */
@@ -286,6 +289,7 @@ const KNOWS = [
 const PLACES = [
   { where: 'Em todas as páginas do Hub', what: 'O botão do canto (Leve o Giro para a sua IA) abre o console: a tarefa, as respostas e o texto para a IA.' },
   { where: 'Em Giro e IA', what: 'Ela recebe a pessoa, apresenta os caminhos e conta como cada um funciona.', href: aiHubHref('') },
+  { where: 'No Feedback', what: 'O vidro do botão do canto cresce até cobrir a tela e ela vai para o centro: ouve a mensagem e envia ao time do Giro, com a página, o tema e a plataforma.' },
   {
     where: 'Nas diretrizes',
     what: 'As regras de “Conferido no código” são as que ela confere no código que a IA gera.',
@@ -311,7 +315,7 @@ const LIMITS = [
 const SIZES = [
   { size: 48, where: 'O botão do canto, em todas as páginas.' },
   { size: 56, where: 'O console aberto, ao lado da fala.' },
-  { size: 88, where: 'A recepção de Giro e IA e a grade de estados desta página.' },
+  { size: 88, where: 'A recepção de Giro e IA, o feedback e a grade de estados desta página.' },
   { size: 168, where: 'Destaque, como o laboratório desta página.' },
 ];
 
