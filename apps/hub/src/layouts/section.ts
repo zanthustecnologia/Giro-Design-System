@@ -22,6 +22,8 @@ export interface SectionPage<Id extends string = string> {
 export interface Section {
   /** Nome da seção: título do menu, da trilha e da visão geral. */
   title: string;
+  /** Nome da visão geral na aba, quando o título já tem o Giro ("Giro e IA" vira "IA · Giro"). */
+  tab?: string;
   pages: SectionPage[];
   groups: SectionGroup[];
   /** Endereço de uma página pelo slug. */

@@ -100,6 +100,7 @@ export const aiHubHref = (slug: string) => (slug ? `/ia/${slug}` : '/ia');
 
 export const AI_HUB_SECTION = {
   title: AI_HUB_TITLE,
+  tab: 'IA',
   pages: AI_HUB_PAGES,
   groups: AI_HUB_GROUPS,
   href: aiHubHref,

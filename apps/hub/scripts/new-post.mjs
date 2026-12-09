@@ -25,7 +25,7 @@ function today() {
   return new Date().toISOString().split('T')[0];
 }
 
-console.log('\n📝  Novo artigo — Giro DS Blog\n');
+console.log('\n📝  Novo artigo · Blog do Giro\n');
 
 const title       = await ask('Título: ');
 const description = await ask('Descrição curta: ');

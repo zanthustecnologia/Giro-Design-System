@@ -12,6 +12,19 @@ pnpm hub:build        # build do Hub em apps/hub/dist (com o Storybook e o Widge
 pnpm hub:build:site   # gera o Storybook e o Widgetbook e depois o Hub: o site completo
 ```
 
+## Nome da página na aba
+
+A aba do navegador mostra `Página · Giro`: o nome da página primeiro, porque a aba corta o fim, e o ponto médio no lugar de traço. A página nova passa ao `Layout` só o nome, igual ao do `h1`; o layout acrescenta o resto.
+
+| Página | `Layout` recebe | A aba mostra |
+| --- | --- | --- |
+| Início | nada | Giro Design System |
+| Qualquer página | `title="Contribua"` | Contribua · Giro |
+| Página de seção (Fundamentos, IA) | o `SectionLayout` passa o nome da página | Cores · Giro |
+| Blog | `title={post.data.title} site="Blog do Giro"` | Título do post · Blog do Giro |
+
+Não escreva "Giro", "Giro Design System" nem traço no `title`.
+
 ## Storybook e Widgetbook (`/storybook` e `/widgetbook`)
 
 O Hub publica os dois catálogos no mesmo endereço. A integração `integrations/docs-sites.mjs` copia, no build, as pastas abaixo para o `dist`, e as serve no `pnpm hub` para os links funcionarem igual no ambiente local:

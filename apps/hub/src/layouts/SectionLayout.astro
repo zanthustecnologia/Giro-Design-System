@@ -60,7 +60,7 @@ const navBlocks = [
 ---
 
 <Layout
-  title={isOverview ? `${SECTION_TITLE} — Giro Design System` : `${subpage ? `${subpage} — ` : ''}${page.label} — ${SECTION_TITLE} — Giro Design System`}
+  title={isOverview ? (section.tab ?? SECTION_TITLE) : (subpage ?? page.label)}
   description={intro}
 >
   <div class="doc fdoc">

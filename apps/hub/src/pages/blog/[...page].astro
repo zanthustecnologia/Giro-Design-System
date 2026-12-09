@@ -15,7 +15,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page, featured, categories } = Astro.props;
-const title = page.currentPage > 1 ? `Blog, página ${page.currentPage} — Giro Design System` : 'Blog — Giro Design System';
+const title = page.currentPage > 1 ? `Blog, página ${page.currentPage}` : 'Blog';
 ---
 
 <Layout title={title} description="Novidades, releases e artigos do Giro Design System">

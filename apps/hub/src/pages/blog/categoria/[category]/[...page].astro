@@ -23,7 +23,7 @@ const { page, category, categories } = Astro.props;
 const label = CATEGORY_LABELS[category].many;
 ---
 
-<Layout title={`${label} — Blog do Giro Design System`} description={`${label} do blog do Giro Design System`}>
+<Layout title={label} site="Blog do Giro" description={`${label} do blog do Giro Design System`}>
   <main class="section">
     <div class="container">
       <Breadcrumb

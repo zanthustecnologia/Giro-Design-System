@@ -26,7 +26,14 @@ import { components as componentPages } from '../lib/componentTokens';
 import { personaArrival } from '../lib/persona-arrival';
 
 interface Props {
+  /**
+   * Só o nome da página, como no h1 ("Contribua", "Cores"). A aba mostra "Contribua · Giro":
+   * o nome primeiro, porque a aba corta o fim, e o ponto médio no lugar de traço. Sem título,
+   * é o Início: "Giro Design System".
+   */
   title?: string;
+  /** O que vem depois do ponto. "Giro" em todo o Hub; "Blog do Giro" no blog. */
+  site?: 'Giro' | 'Blog do Giro';
   description?: string;
   /** Imagem da prévia ao compartilhar o link (caminho público ou URL). */
   image?: string;
@@ -37,7 +44,8 @@ interface Props {
 }
 
 const {
-  title = 'Giro Design System',
+  title: name,
+  site = 'Giro',
   description = 'O design system AI-Driven da Zanthus e da Neos',
   image,
   imageAlt,
@@ -45,6 +53,7 @@ const {
   publishedTime,
 } = Astro.props;
 
+const title = name ? `${name} · ${site}` : 'Giro Design System';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // No playground de temas, o painel da marca já faz o papel do aviso.
 const isPlayground = Astro.url.pathname.replace(/\/$/, '') === '/temas';
