@@ -16,8 +16,6 @@ Esse leitor continua aqui. Mas hoje boa parte do código de interface passa ante
 
 Acredito que essa mudança altera o que um design system precisa ser. Este texto explica por quê.
 
-![Diagrama: dois leitores, a mesma documentação. A pessoa lê para entender: aos poucos, com atenção; quando falta algo, pergunta; aprende com o tempo; precisa de exemplos e contexto. O assistente de IA lê para gerar código: tudo, em segundos; quando falta algo, inventa, com confiança; aprende só o que está no contexto; precisa de regras que dá para verificar.](/images/blog/dois-leitores.webp)
-
 ## O erro da IA é sistemático, e por isso é perigoso
 
 Peça a um assistente "uma tela de login com o Giro" sem dar o Giro a ele. O resultado vai parecer certo: um botão com uma variante plausível, uma cor com um nome plausível. Nada disso existe. O modelo produz o provável, e o provável é a média dos design systems públicos que ele viu no treino, não o nosso.
@@ -37,6 +35,8 @@ Quando começamos a preparar o Giro para esse segundo leitor, três convicções
 A solução óbvia seria escrever um documento "para IA". Eu rejeito essa solução. Um texto escrito à mão ao lado da documentação envelhece em silêncio. Ninguém percebe que ele ficou para trás até que o código errado chegue a um produto.
 
 No Giro, tudo o que a IA lê é gerado das mesmas fontes que as pessoas leem: o código dos componentes, os tokens e as páginas do Hub. Quando um componente muda, o servidor MCP, os arquivos em texto e o console do Hub mudam junto. Não existe uma versão da verdade para máquinas e outra para pessoas.
+
+![Diagrama: uma fonte, nunca duas. O código dos componentes, os tokens e as páginas do Hub geram as duas saídas: para as pessoas, as páginas de fundamentos, componentes e padrões; para a IA, o MCP, o instrucoes.md, o llms.txt e o console do Hub. Quando um componente muda, as duas saídas mudam juntas.](/images/blog/uma-fonte.webp)
 
 ### 2. As pessoas não pagam pela máquina
 
