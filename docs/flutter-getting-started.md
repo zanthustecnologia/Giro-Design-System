@@ -99,7 +99,7 @@ flutter test
 
 ## Versão
 
-O `flutter_giro` segue o fluxo de versão dos outros pacotes: o revisor cria o changeset (`pnpm changeset`, pacote `flutter_giro`), e o `pnpm changeset:version` muda a versão no `package.json` do pacote, escreve o `CHANGELOG.md` e roda o `scripts/sync-flutter-version.mjs`, que copia a versão para o `pubspec.yaml` e põe a data no título. Não mude a versão do `pubspec.yaml` à mão: o `version_test.dart` barra versões diferentes.
+O `flutter_giro` segue o fluxo de versão dos outros pacotes: o revisor cria o changeset (`pnpm changeset`, pacote `flutter_giro`), e o `pnpm changeset:version` muda a versão no `package.json` do pacote, escreve o `CHANGELOG.md` e roda o `scripts/sync-flutter-version.mjs`, que copia a versão para o `pubspec.yaml` e põe a data no título. O texto segue [Como escrever o changelog](./changelog.md). Não mude a versão do `pubspec.yaml` à mão: o `version_test.dart` barra versões diferentes.
 
 Uma versão do `flutter_giro` leva junto um patch do `@giro-ds/mcp`, que traz a situação e os exemplos do Flutter (`scripts/ensure-mcp-release.mjs`).
 

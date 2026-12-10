@@ -2,12 +2,14 @@
 
 Guias para quem trabalha no monorepo do Giro. A documentação para quem usa o Giro está no Hub: [giro.zanthusonline.com.br](https://giro.zanthusonline.com.br).
 
-## Flutter
+O processo de contribuição (branch, merge request, revisão, versão) está no [CONTRIBUTING](../CONTRIBUTING.md).
 
-- [Flutter no repositório](./flutter-getting-started.md): regras, estrutura, tokens, Widgetbook, testes e como entrar com um componente novo.
-- [README do `flutter_giro`](../packages/flutter/README.md): como usar o pacote num app (é a página do pub.dev).
-- [ROADMAP do `flutter_giro`](../packages/flutter/ROADMAP.md): o que falta e em que ordem.
+- [React no repositório](./react.md): regras, estrutura, comandos, testes num produto, componente novo e como descontinuar.
+- [Flutter no repositório](./flutter-getting-started.md): regras, estrutura, tokens, Widgetbook, testes e componente novo.
+- [Como escrever o changelog](./changelog.md): o padrão de escrita do `CHANGELOG.md` de todos os pacotes.
 
-## React
+Dos pacotes:
 
-Os guias do React (regras, testes, versão e publicação, migração) estão em [`react/`](./react).
+- [README do `flutter_giro`](../packages/flutter/README.md) e o [ROADMAP](../packages/flutter/ROADMAP.md).
+- [Release e gerações](../packages/version/README.md): o fluxo de versão e publicação.
+- [Migração dos tokens legados](../packages/tokens/MIGRATION.md).

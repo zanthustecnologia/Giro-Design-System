@@ -38,6 +38,8 @@ git checkout -b fix/react-textfield-mensagem-erro
 
 Uma mudança visual vem com a documentação atualizada: Storybook, Widgetbook ou Hub.
 
+Os guias de cada plataforma explicam as regras e a estrutura do código: [React no repositório](docs/react.md) e [Flutter no repositório](docs/flutter-getting-started.md).
+
 | Pasta | O que tem |
 | --- | --- |
 | `packages/tokens/src/` | Tokens: core, semantic e de componente |
@@ -72,11 +74,13 @@ docs(tokens): explica o tom 600 da marca
 
 Para a `developer`, com o modelo de MR preenchido (`.gitlab/merge_request_templates/default-template.md`). Marque o tipo da mudança: ele define a próxima versão do pacote.
 
-| Tipo | Quando |
-| --- | --- |
-| PATCH | Correção, documentação ou refatoração interna |
-| MINOR | Novidade que não quebra nada |
-| MAJOR | Mudança incompatível: remove ou altera uma API |
+| Tipo | Quando | Exemplos |
+| --- | --- | --- |
+| PATCH | Correção, documentação ou refatoração interna | O foco de um campo que não aparecia; um contraste abaixo do mínimo |
+| MINOR | Novidade que não quebra nada | Componente novo; prop nova opcional; valor novo aceito; ajuste visual que segue o design; prop descontinuada |
+| MAJOR | Mudança incompatível | Prop removida ou renomeada; valor que deixou de ser aceito; tipo mais restrito (`string \| number` para `string`); valor padrão de uma prop que muda; versão mínima do React ou do Flutter que sobe |
+
+Na dúvida, pergunte: quem já usa o pacote vai precisar mudar o código para continuar funcionando como antes? Se sim, é MAJOR.
 
 ## O que a revisão confere
 
@@ -89,7 +93,7 @@ Para a `developer`, com o modelo de MR preenchido (`.gitlab/merge_request_templa
 ## Versão e changelog
 
 1. **Merge:** o MR entra na `developer`.
-2. **Changeset:** o revisor roda `pnpm changeset` com o tipo marcado no MR e o texto da mudança. Quem envia o MR não cria changeset.
+2. **Changeset:** o revisor roda `pnpm changeset` com o tipo marcado no MR e o texto da mudança, escrito como manda [Como escrever o changelog](docs/changelog.md). Quem envia o MR não cria changeset.
 3. **Publicação:** a versão sai no npm ou no pub.dev, e o texto entra no [changelog](https://giro.zanthusonline.com.br/changelog).
 
 Versão de pacote não é geração. Os pacotes seguem o SemVer a cada mudança; a [geração](https://giro.zanthusonline.com.br/geracoes) só muda num lançamento oficial.
