@@ -10,9 +10,17 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const COMPONENTS_DIR = path.resolve(__dirname, '../../react/src/components');
+// GIRO_REACT_DIR lê outra cópia do pacote React (a de uma versão publicada, extraída da tag), e
+// GIRO_API_JSON grava só a API pública em JSON, sem mexer nos metadados. É o que o
+// scripts/check-breaking.mjs da raiz usa para comparar a versão publicada com a atual.
+const REACT_DIR = process.env.GIRO_REACT_DIR
+  ? path.resolve(process.env.GIRO_REACT_DIR)
+  : path.resolve(__dirname, '../../react');
+const API_JSON = process.env.GIRO_API_JSON;
+
+const COMPONENTS_DIR = path.join(REACT_DIR, 'src/components');
 const OUTPUT_FILE = path.resolve(__dirname, '../src/data/components.generated.ts');
-const PACKAGE_INDEX = path.resolve(__dirname, '../../react/src/index.ts');
+const PACKAGE_INDEX = path.join(REACT_DIR, 'src/index.ts');
 
 const SKIP_DIRS = ['.deprecated'];
 
@@ -47,7 +55,7 @@ interface ComponentEntry {
 
 /** One project for every component, so imports (BaseProps, ScalableProps…) resolve. */
 const project = new Project({
-  tsConfigFilePath: path.resolve(__dirname, '../../react/tsconfig.json'),
+  tsConfigFilePath: path.join(REACT_DIR, 'tsconfig.json'),
   skipAddingFilesFromTsConfig: true,
 });
 
@@ -222,6 +230,10 @@ function main() {
     }
   }
 
+  // Na comparação de API, uma versão antiga pode ter um componente fora da convenção de hoje:
+  // ele fica de fora da comparação (o check avisa) em vez de derrubar tudo.
+  if (failed && API_JSON && entries.length > 0) failed = false;
+
   if (failed || entries.length === 0) {
     throw new Error('Component generation failed; refusing to replace metadata with a partial catalogue.');
   }
@@ -232,8 +244,18 @@ function main() {
   project.resolveSourceFileDependencies();
   const exported = [...index.getExportedDeclarations().keys()].sort();
   const missing = entries.filter((entry) => !exported.includes(entry.name));
-  if (missing.length) {
+  if (missing.length && !API_JSON) {
     throw new Error(`Components not exported by @giro-ds/react: ${missing.map((entry) => entry.name).join(', ')}`);
+  }
+
+  if (API_JSON) {
+    const api = entries.map(({ name, props }) => ({
+      name,
+      props: props.map(({ name, type, required, defaultValue }) => ({ name, type, required, defaultValue })),
+    }));
+    fs.writeFileSync(API_JSON, JSON.stringify({ components: api, exports: exported }), 'utf-8');
+    console.log(`\n✨ API pública: ${entries.length} componentes, ${exported.length} exports → ${API_JSON}`);
+    return;
   }
 
   const output = `// AUTO-GENERATED — do not edit manually

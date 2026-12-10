@@ -83,6 +83,8 @@ Para a `developer`, com o modelo de MR preenchido (`.gitlab/merge_request_templa
 
 Na dúvida, pergunte: quem já usa o pacote vai precisar mudar o código para continuar funcionando como antes? Se sim, é MAJOR.
 
+No React e nos tokens, essa pergunta tem uma resposta automática: `pnpm check:breaking` compara a última versão publicada com o código atual e lista o que quebra. Ele também roda sozinho no início do `pnpm changeset:version` e para o release se uma mudança incompatível não estiver numa major. Os detalhes estão em [Como escrever o changelog](docs/changelog.md#a-checagem-de-mudança-incompatível).
+
 ## O que a revisão confere
 
 - Tokens semânticos no lugar de valores fixos de cor, espaço, fonte e borda.
@@ -94,7 +96,7 @@ Na dúvida, pergunte: quem já usa o pacote vai precisar mudar o código para co
 ## Versão e changelog
 
 1. **Merge:** o MR entra na `developer`.
-2. **Changeset:** o revisor roda `pnpm changeset` com o tipo marcado no MR e o texto da mudança, escrito como manda [Como escrever o changelog](docs/changelog.md). Quem envia o MR não cria changeset.
+2. **Changeset:** o revisor roda `pnpm check:breaking` e depois `pnpm changeset`, com o tipo que a checagem confirmar e o texto da mudança escrito como manda [Como escrever o changelog](docs/changelog.md). Quem envia o MR não cria changeset. Se a IA escrever o changeset, ela segue a mesma ordem.
 3. **Publicação:** a versão sai no npm ou no pub.dev, e o texto entra no [changelog](https://giro.zanthusonline.com.br/changelog).
 
 Versão de pacote não é geração. Os pacotes seguem o SemVer a cada mudança; a [geração](https://giro.zanthusonline.com.br/geracoes) só muda num lançamento oficial.

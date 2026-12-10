@@ -133,9 +133,28 @@ O MCP ganha uma versão a cada versão do React ou dos tokens (veja o [README do
 ## Do changeset ao changelog
 
 1. Depois do merge, o revisor roda `pnpm changeset` (veja o [CONTRIBUTING](../CONTRIBUTING.md)). O texto do changeset já é escrito como os itens acima: um item por mudança, com o componente em negrito.
-2. No release, o `pnpm changeset:version` junta os changesets no `CHANGELOG.md` de cada pacote.
+2. No release, o `pnpm changeset:version` começa pelo `pnpm check:breaking` (abaixo) e, se ele passar, junta os changesets no `CHANGELOG.md` de cada pacote.
 3. O revisor organiza a entrada da versão no formato deste guia: título com data, as quatro seções e o "Como migrar". No `flutter_giro`, a data do título é posta pelo `scripts/sync-flutter-version.mjs`.
 4. Antes de publicar, confira a entrada com a lista abaixo.
+
+## A checagem de mudança incompatível
+
+O tipo da versão não depende de quem escreve o changeset lembrar da regra. O `pnpm check:breaking` compara a última versão publicada (a tag do Git) com o código atual e falha quando acha uma mudança incompatível num pacote que não vai sair como major.
+
+| Pacote | O que conta como incompatível |
+|---|---|
+| `@giro-ds/react` | Export removido; prop removida; prop que passou a ser obrigatória; prop nova obrigatória; valor que saiu de uma união (`'sm' \| 'md' \| 'lg'` → `'sm' \| 'md'`); valor padrão literal que mudou |
+| `@giro-ds/tokens` | Arquivo CSS removido; variável que um arquivo deixou de entregar, mesmo que tenha ido para outro arquivo |
+
+Os itens marcados com `?` não bloqueiam, mas pedem conferência: um tipo que mudou de outro jeito, um valor padrão que não é literal, um tema que deixou de sobrescrever uma variável. Se quem usa precisar mudar o código, é major.
+
+Quando a checagem falha, mude o changeset para `major` e escreva o "Como migrar". Se tiver certeza de que a mudança não quebra ninguém (uma prop que nunca funcionou, por exemplo), rode com `GIRO_BREAKING_OK=1` e escreva o motivo no MR.
+
+Ela não enxerga tudo: mudança de comportamento com a mesma API, de estilo ou de acessibilidade continua sendo decisão de quem revisa. Também não cobre o `flutter_giro`, o `@giro-ds/utilities` nem o MCP. Para comparar duas versões quaisquer:
+
+```sh
+node scripts/check-breaking.mjs --base @giro-ds/react@12.2.0 --head @giro-ds/react@12.3.0
+```
 
 ## Lista de conferência
 
@@ -145,7 +164,10 @@ O MCP ganha uma versão a cada versão do React ou dos tokens (veja o [README do
 - [ ] Nenhum item fala de refatoração, CSS interno, hook interno ou "sem impacto".
 - [ ] Toda mudança incompatível tem o passo no "Como migrar", conferido no código.
 - [ ] O tipo da versão (MAJOR, MINOR, PATCH) bate com as seções.
+- [ ] O `pnpm check:breaking` passou, e cada item com `?` foi conferido.
 
 ## Para a IA
 
 Ao escrever ou revisar uma entrada de changelog do Giro, siga este guia à risca. Use só o que está nos commits, nos changesets e no diff: não invente componentes, props ou efeitos. Na dúvida se algo é perceptível para quem usa o pacote, pergunte em vez de incluir.
+
+Antes de propor o tipo de um changeset, rode `pnpm check:breaking` e use o resultado. Se ele listar uma mudança incompatível (`✗`), o changeset é `major` e leva o "Como migrar", mesmo que a mudança pareça pequena ou o pedido diga minor. Nunca use `GIRO_BREAKING_OK=1` por conta própria: só a pessoa que revisa decide isso. Mudança que não aparece nos tipos (comportamento, estilo) não passa pela checagem: pergunte se quem usa vai precisar mudar o código.
