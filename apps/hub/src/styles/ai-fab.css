@@ -80,6 +80,11 @@ svg.persona[data-state='ready'] {
   background-color: var(--color-background-inverse);
 }
 
+/* A borda do círculo é mais forte que a do vidro padrão: 12% nos dois temas, como o header. */
+.aifab.hub-glass {
+  border-color: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
 /* O foco do teclado: um anel em volta do círculo. */
 .aifab:focus-visible {
   outline: var(--border-width-focus) solid var(--color-focus-ring-default);
