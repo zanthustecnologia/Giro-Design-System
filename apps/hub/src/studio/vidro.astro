@@ -1,0 +1,347 @@
+---
+/*
+ * O laboratório do vidro: o material nos temas claro e escuro, lado a lado, sobre fundos de
+ * teste, com controles ao vivo. Serve para estudar e decidir o vidro do Giro antes dos tokens.
+ * Só existe no servidor de desenvolvimento (integrations/glass-lab.mjs).
+ */
+import '@giro-ds/tokens/build/css/giro-tokens.css';
+import '../styles/global.css';
+import '../styles/glass-lab.css';
+
+const THEMES = [
+  { id: 'light', label: 'Claro' },
+  { id: 'dark', label: 'Escuro' },
+];
+
+// O gráfico do fundo "Conteúdo": uma semana, de 0 a 100.
+const WEEK = [34, 52, 44, 68, 58, 82, 74];
+const CHART = WEEK.map((value, index) => `${index * 66.6} ${100 - value}`).join(' L');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Laboratório do vidro · Giro</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="glab-body">
+    <header class="glab-head">
+      <div>
+        <p class="glab-eyebrow">Rascunho · só no ambiente local</p>
+        <h1 class="glab-title">Laboratório do vidro</h1>
+        <p class="glab-lead">
+          O mesmo material nos dois temas, sobre fundos difíceis. Mude os controles, compare as
+          predefinições e anote o que decidir. Nada aqui vai para o site publicado.
+        </p>
+      </div>
+    </header>
+
+    <div class="glab">
+      <!-- ===== CONTROLES ===== -->
+      <form class="glab-panel" id="controls" autocomplete="off">
+        <fieldset class="glab-group">
+          <legend>Predefinição</legend>
+          <select name="preset" id="preset">
+            <optgroup label="O Giro hoje">
+              <option value="padrao">Padrão</option>
+              <option value="leitura">Leitura</option>
+              <option value="imagem">Sobre imagem</option>
+              <option value="tela">Tela inteira</option>
+            </optgroup>
+            <optgroup label="Explorações">
+              <option value="fosco">Fosco vivo</option>
+              <option value="brilho">Brilho de borda</option>
+              <option value="tingido">Tingido da marca</option>
+              <option value="denso">Leitura densa</option>
+            </optgroup>
+          </select>
+        </fieldset>
+
+        <fieldset class="glab-group">
+          <legend>Desfoque</legend>
+          <label class="glab-range">Raio <output data-for="blur"></output><input type="range" name="blur" min="0" max="40" step="1" /></label>
+          <label class="glab-range">Saturação <output data-for="sat"></output><input type="range" name="sat" min="100" max="220" step="10" /></label>
+        </fieldset>
+
+        <fieldset class="glab-group">
+          <legend>Véu</legend>
+          <label class="glab-field">Cor
+            <select name="veilToken">
+              <option value="surface">surface.default</option>
+              <option value="background">background.default</option>
+              <option value="brand">marca (icon.brand)</option>
+            </select>
+          </label>
+          <label class="glab-range">No claro <output data-for="veilLight"></output><input type="range" name="veilLight" min="0" max="100" step="2" /></label>
+          <label class="glab-range">No escuro <output data-for="veilDark"></output><input type="range" name="veilDark" min="0" max="100" step="2" /></label>
+        </fieldset>
+
+        <fieldset class="glab-group">
+          <legend>Beira</legend>
+          <label class="glab-range">Borda no claro <output data-for="borderLight"></output><input type="range" name="borderLight" min="0" max="40" step="1" /></label>
+          <label class="glab-range">Borda no escuro <output data-for="borderDark"></output><input type="range" name="borderDark" min="0" max="40" step="1" /></label>
+          <label class="glab-range">Brilho interno <output data-for="highlight"></output><input type="range" name="highlight" min="0" max="100" step="5" /></label>
+        </fieldset>
+
+        <fieldset class="glab-group">
+          <legend>Superfície</legend>
+          <label class="glab-range">Grão <output data-for="grain"></output><input type="range" name="grain" min="0" max="12" step="1" /></label>
+          <label class="glab-field">Sombra
+            <select name="shadow">
+              <option value="none">Nenhuma</option>
+              <option value="raised">shadow.raised</option>
+              <option value="overlay">shadow.overlay</option>
+              <option value="dialog">shadow.dialog</option>
+            </select>
+          </label>
+          <label class="glab-field">Raio do canto
+            <select name="radius">
+              <option value="sm">radius.sm</option>
+              <option value="md">radius.md</option>
+              <option value="lg">radius.lg</option>
+              <option value="xl">radius.xl</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset class="glab-group">
+          <legend>Fundo</legend>
+          <label class="glab-field">Atrás do vidro
+            <select name="ground">
+              <option value="conteudo">Conteúdo (página com gráfico)</option>
+              <option value="foto">Foto (cor da marca)</option>
+              <option value="colorido">Colorido (pior caso)</option>
+              <option value="texto">Texto corrido</option>
+              <option value="liso">Liso</option>
+            </select>
+          </label>
+          <label class="glab-check"><input type="checkbox" name="scroll" /> Rolar o fundo</label>
+        </fieldset>
+
+        <fieldset class="glab-group">
+          <legend>CSS deste vidro</legend>
+          <pre class="glab-code" id="css"></pre>
+        </fieldset>
+      </form>
+
+      <!-- ===== PALCO: OS DOIS TEMAS ===== -->
+      <div class="glab-stage">
+        {THEMES.map((theme) => (
+          <section class="glab-theme" data-theme={theme.id === 'dark' ? 'dark' : undefined} aria-label={`Tema ${theme.label.toLowerCase()}`}>
+            <p class="glab-theme__label">{theme.label}</p>
+            <div class="glab-scene" data-ground="conteudo">
+              <div class="glab-ground">
+                <div class="glab-ground__content">
+                  <p class="gg-kicker">Relatório</p>
+                  <p class="gg-heading">Vendas da semana</p>
+                  <p class="gg-text">
+                    O total subiu 12% em relação à semana anterior. A maior alta veio no sábado,
+                    puxada pelas lojas da região norte.
+                  </p>
+                  <div class="gg-card">
+                    <p class="gg-figure">48.210 <span>+12%</span></p>
+                    <svg class="gg-chart" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="gg-chart__area" d={`M${CHART} L400 100 L0 100Z`} />
+                      <path class="gg-chart__line" d={`M${CHART}`} />
+                    </svg>
+                  </div>
+                  <div class="gg-media" />
+                  <ul class="gg-rows">
+                    <li><span>Centro</span><span>18.420</span></li>
+                    <li><span>Norte</span><span>12.930</span></li>
+                    <li><span>Sul</span><span>7.640</span></li>
+                    <li><span>Oeste</span><span>9.220</span></li>
+                  </ul>
+                </div>
+                <div class="glab-ground__foto" />
+                <div class="glab-ground__colorido">
+                  <span /><span /><span /><span /><span /><span />
+                </div>
+                <div class="glab-ground__texto">
+                  <p>
+                    Todo design system repousa sobre um pressuposto: o de que o leitor é uma pessoa.
+                    A documentação, os exemplos e até as lacunas foram pensados para alguém capaz de
+                    ler com atenção, de perguntar quando algo não está claro e de completar, pelo
+                    convívio com o time, aquilo que nunca chegou a ser escrito. Esse pressuposto
+                    sustentou bem os sistemas por uma década. Uma parte crescente do código de
+                    interface é hoje escrita, ou ao menos esboçada, por assistentes. Peça uma tela
+                    de login sem oferecer o sistema e o resultado será convincente, e falso.
+                  </p>
+                </div>
+              </div>
+
+              <!-- O vidro, em quatro peças: barra, painel de leitura, botão flutuante e menu. -->
+              <div class="glass glass--bar">
+                <span class="gl-brand"><span class="gl-mark" />Produto</span>
+                <span class="gl-links"><b>Início</b><span>Vendas</span><span>Relatórios</span></span>
+                <span class="gl-button">Entrar</span>
+              </div>
+
+              <div class="glass glass--panel">
+                <p class="gl-title">Resumo do dia</p>
+                <p class="gl-text">Três pedidos esperam aprovação e um pagamento falhou. Revise antes das 18h.</p>
+                <p class="gl-meta">Atualizado há 2 min</p>
+              </div>
+
+              <div class="glass glass--menu">
+                <span class="gl-item is-current">Hoje</span>
+                <span class="gl-item">Semana</span>
+                <span class="gl-item">Mês</span>
+              </div>
+
+              <div class="glass glass--fab"><span class="gl-dot" /></div>
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <!-- ===== DECISÕES ===== -->
+    <section class="glab-decisions">
+      <h2>O que decidir</h2>
+      <ol>
+        <li><b>Saturação no desfoque.</b> O Giro hoje só desfoca. Saturar de 140 a 180% deixa as cores atrás vivas, como vidro de verdade. Compare Padrão e Fosco vivo sobre Foto e Colorido.</li>
+        <li><b>Brilho interno na beira.</b> Uma linha clara de 1px no topo, por dentro, dá espessura ao vidro. Funciona no escuro; no claro, quase some. Compare Padrão e Brilho de borda.</li>
+        <li><b>Grão.</b> Um ruído leve tira o aspecto de plástico e esconde faixas no degradê do desfoque. Vale o custo? Compare com Grão em 0 e em 4.</li>
+        <li><b>Borda por tema.</b> Hoje é 12% nos dois. No escuro, uma borda um pouco mais forte separa melhor o vidro do fundo.</li>
+        <li><b>Véu do padrão.</b> Hoje é transparente. Um véu de 20 a 40% protege o texto curto sobre fundos coloridos sem perder o contexto. Teste a barra sobre Colorido.</li>
+        <li><b>Véu de leitura.</b> 92% é quase sólido. Com saturação e grão, 80% talvez leia igual e pareça mais vidro. Teste o painel sobre Texto corrido.</li>
+        <li><b>Tingido da marca.</b> Um véu com a cor da marca personaliza o produto. Risco: contraste do texto e briga com a cor dos botões.</li>
+        <li><b>Sobre imagem.</b> Nenhuma tela do Hub usa hoje. Manter como variação, juntar com outra ou tirar.</li>
+        <li><b>Quantos vidros.</b> Quatro variações (padrão, leitura, imagem, tela) ou menos. Cada uma vira um conjunto de tokens.</li>
+      </ol>
+    </section>
+
+    <script>
+      type Material = {
+        blur: number;
+        sat: number;
+        veilToken: 'surface' | 'background' | 'brand';
+        veilLight: number;
+        veilDark: number;
+        borderLight: number;
+        borderDark: number;
+        highlight: number;
+        grain: number;
+        shadow: 'none' | 'raised' | 'overlay' | 'dialog';
+        radius: 'sm' | 'md' | 'lg' | 'xl';
+      };
+
+      // O Giro hoje (data/glass.ts) e as explorações.
+      const PRESETS: Record<string, Material> = {
+        padrao: { blur: 10, sat: 100, veilToken: 'surface', veilLight: 0, veilDark: 0, borderLight: 12, borderDark: 12, highlight: 0, grain: 0, shadow: 'raised', radius: 'sm' },
+        leitura: { blur: 10, sat: 100, veilToken: 'surface', veilLight: 92, veilDark: 92, borderLight: 12, borderDark: 12, highlight: 0, grain: 0, shadow: 'overlay', radius: 'lg' },
+        imagem: { blur: 20, sat: 100, veilToken: 'surface', veilLight: 50, veilDark: 72, borderLight: 12, borderDark: 12, highlight: 0, grain: 0, shadow: 'raised', radius: 'lg' },
+        tela: { blur: 16, sat: 100, veilToken: 'background', veilLight: 72, veilDark: 72, borderLight: 0, borderDark: 0, highlight: 0, grain: 0, shadow: 'none', radius: 'lg' },
+        fosco: { blur: 24, sat: 180, veilToken: 'surface', veilLight: 40, veilDark: 48, borderLight: 14, borderDark: 18, highlight: 50, grain: 4, shadow: 'raised', radius: 'lg' },
+        brilho: { blur: 16, sat: 150, veilToken: 'surface', veilLight: 24, veilDark: 36, borderLight: 8, borderDark: 14, highlight: 80, grain: 0, shadow: 'raised', radius: 'lg' },
+        tingido: { blur: 20, sat: 140, veilToken: 'brand', veilLight: 10, veilDark: 16, borderLight: 16, borderDark: 20, highlight: 40, grain: 2, shadow: 'raised', radius: 'lg' },
+        denso: { blur: 28, sat: 160, veilToken: 'surface', veilLight: 80, veilDark: 84, borderLight: 12, borderDark: 16, highlight: 30, grain: 3, shadow: 'overlay', radius: 'lg' },
+      };
+
+      const TOKEN: Record<Material['veilToken'], string> = {
+        surface: '--color-surface-default',
+        background: '--color-background-default',
+        brand: '--color-icon-brand',
+      };
+
+      const form = document.getElementById('controls') as HTMLFormElement;
+      const css = document.getElementById('css') as HTMLPreElement;
+      const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+      const NUMERIC = ['blur', 'sat', 'veilLight', 'veilDark', 'borderLight', 'borderDark', 'highlight', 'grain'];
+      const UNIT: Record<string, string> = { blur: 'px', sat: '%', veilLight: '%', veilDark: '%', borderLight: '%', borderDark: '%', highlight: '%', grain: '%' };
+
+      const read = (): Material => {
+        const value = (name: string) => field(name).value;
+        return {
+          blur: Number(value('blur')),
+          sat: Number(value('sat')),
+          veilToken: value('veilToken') as Material['veilToken'],
+          veilLight: Number(value('veilLight')),
+          veilDark: Number(value('veilDark')),
+          borderLight: Number(value('borderLight')),
+          borderDark: Number(value('borderDark')),
+          highlight: Number(value('highlight')),
+          grain: Number(value('grain')),
+          shadow: value('shadow') as Material['shadow'],
+          radius: value('radius') as Material['radius'],
+        };
+      };
+
+      const write = (material: Material) => {
+        for (const [name, value] of Object.entries(material)) field(name).value = String(value);
+      };
+
+      /*
+       * As variáveis vão em cada peça de vidro: assim var(--color-…) resolve no tema da coluna
+       * (o escuro herda [data-theme="dark"] da seção dele).
+       */
+      const apply = () => {
+        const m = read();
+        const veilToken = TOKEN[m.veilToken];
+        const vars = {
+          '--g-blur': `${m.blur}px`,
+          '--g-sat': `${m.sat}%`,
+          '--g-veil-light': `color-mix(in srgb, var(${veilToken}) ${m.veilLight}%, transparent)`,
+          '--g-veil-dark': `color-mix(in srgb, var(${veilToken}) ${m.veilDark}%, transparent)`,
+          '--g-border-light': `color-mix(in srgb, var(--color-text-primary) ${m.borderLight}%, transparent)`,
+          '--g-border-dark': `color-mix(in srgb, var(--color-text-primary) ${m.borderDark}%, transparent)`,
+          '--g-highlight': `${m.highlight / 100}`,
+          '--g-grain': `${m.grain / 100}`,
+          '--g-shadow': m.shadow === 'none' ? 'none' : `var(--shadow-${m.shadow})`,
+          '--g-radius': `var(--radius-${m.radius})`,
+        };
+        document.querySelectorAll<HTMLElement>('.glass').forEach((glass) => {
+          for (const [name, value] of Object.entries(vars)) glass.style.setProperty(name, value);
+        });
+        for (const name of NUMERIC) {
+          const out = form.querySelector(`output[data-for="${name}"]`);
+          if (out) out.textContent = `${field(name).value}${UNIT[name]}`;
+        }
+        const ground = field('ground').value;
+        const scroll = (field('scroll') as HTMLInputElement).checked;
+        document.querySelectorAll<HTMLElement>('.glab-scene').forEach((scene) => {
+          scene.dataset.ground = ground;
+          scene.classList.toggle('is-scrolling', scroll);
+        });
+
+        const filter = m.sat === 100 ? `blur(${m.blur}px)` : `blur(${m.blur}px) saturate(${m.sat}%)`;
+        const lines = [
+          `.vidro {`,
+          `  background: color-mix(in srgb, var(${veilToken}) ${m.veilLight}%, transparent);`,
+          `  backdrop-filter: ${filter};`,
+          `  -webkit-backdrop-filter: ${filter};`,
+          m.borderLight ? `  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) ${m.borderLight}%, transparent);` : `  border: none;`,
+          `  border-radius: var(--radius-${m.radius});`,
+          `  box-shadow: ${m.shadow === 'none' ? '' : `var(--shadow-${m.shadow})`}${m.highlight ? `${m.shadow === 'none' ? '' : ', '}inset 0 1px 0 color-mix(in srgb, white ${m.highlight}%, transparent)` : ''}${m.shadow === 'none' && !m.highlight ? 'none' : ''};`,
+          `}`,
+        ];
+        if (m.veilDark !== m.veilLight || m.borderDark !== m.borderLight) {
+          lines.push('', `[data-theme='dark'] .vidro {`);
+          if (m.veilDark !== m.veilLight) lines.push(`  background: color-mix(in srgb, var(${veilToken}) ${m.veilDark}%, transparent);`);
+          if (m.borderDark !== m.borderLight) lines.push(`  border-color: color-mix(in srgb, var(--color-text-primary) ${m.borderDark}%, transparent);`);
+          lines.push(`}`);
+        }
+        if (m.grain) lines.push('', `/* Grão: ruído SVG num ::after, opacidade ${m.grain}%. */`);
+        css.textContent = lines.join('\n');
+      };
+
+      field('preset').addEventListener('change', () => {
+        write(PRESETS[field('preset').value]);
+        apply();
+      });
+      form.addEventListener('input', (event) => {
+        if ((event.target as HTMLElement).getAttribute('name') !== 'preset') apply();
+      });
+
+      write(PRESETS.padrao);
+      apply();
+    </script>
+  </body>
+</html>

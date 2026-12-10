@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 import aiContext from './integrations/ai-context.mjs';
 import docsSites from './integrations/docs-sites.mjs';
+import glassLab from './integrations/glass-lab.mjs';
 import personaStudio from './integrations/persona-studio.mjs';
 
 export default defineConfig({
@@ -21,6 +22,8 @@ export default defineConfig({
     aiContext(),
     // O estúdio da Chu: só no servidor de desenvolvimento (ver integrations/persona-studio.mjs).
     personaStudio(),
+    // O laboratório do vidro: só no servidor de desenvolvimento (ver integrations/glass-lab.mjs).
+    glassLab(),
   ],
   markdown: {
     // Código nos dois temas: o CSS do post escolhe a paleta pelo data-theme.
