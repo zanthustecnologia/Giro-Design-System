@@ -10,6 +10,10 @@ import '../styles/feedback.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
+import semanticCss from '@giro-ds/tokens/build/css/semantic.css?raw';
+import darkCss from '@giro-ds/tokens/build/css/themes/dark.css?raw';
+import componentsCss from '@giro-ds/tokens/build/css/components.css?raw';
+import { headerGroundCss } from '../lib/header-ground';
 import AiFab from '../components/ai/AiFab';
 import FeedbackDialog from '../components/ai/FeedbackDialog';
 import BrandFab from '../components/BrandFab';
@@ -66,6 +70,9 @@ const aiPage = aiCurrent && { title: aiCurrent.title, markdown: pageMarkdown(aiC
 // O que a personalidade comenta ao chegar nesta página.
 const arrival = personaArrival(Astro.url.pathname);
 
+// O header troca de tema sobre um fundo do tema oposto (lib/header-ground.ts).
+const groundCss = headerGroundCss(semanticCss, darkCss, componentsCss);
+
 // Logo no HTML: o texto usa currentColor para acompanhar o tema.
 const logo = logoSvg
   .replace(/\swidth="\d+"\s+height="\d+"/, '')
@@ -102,6 +109,7 @@ const logo = logoSvg
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+    <style is:inline set:html={groundCss}></style>
     <!-- Aplica o tema e o tamanho do texto antes da primeira pintura. -->
     <script is:inline>
       (function () {
@@ -196,7 +204,10 @@ const logo = logoSvg
     <FeedbackDialog client:only="react" />
 
     <script>
-      const header = document.querySelector('.header');
+      import { watchHeaderGround } from '../lib/header-ground-watch';
+
+      const header = document.querySelector<HTMLElement>('.header');
+      if (header) watchHeaderGround(header);
       window.addEventListener(
         'scroll',
         () => header?.classList.toggle('header--scrolled', window.scrollY > 0),

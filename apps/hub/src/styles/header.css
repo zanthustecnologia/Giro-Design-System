@@ -9,7 +9,17 @@
   z-index: 100;
   /* O material é o vidro padrão (.hub-glass, em global.css). */
   border-radius: var(--radius-sm);
-  transition: width 0.3s ease, max-width 0.3s ease;
+  color: var(--color-text-primary);
+  transition: width 0.3s ease, max-width 0.3s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+/*
+ * O fundo sob o header (lib/header-ground-watch.ts). Sobre imagem, o véu fica denso para o texto
+ * ler sobre qualquer cor; sobre um fundo do tema oposto, o header troca de tema
+ * (data-ground, CSS gerado em lib/header-ground.ts).
+ */
+.header.hub-glass[data-busy] {
+  background: color-mix(in srgb, var(--color-surface-default) 64%, transparent);
 }
 
 .header--scrolled {
