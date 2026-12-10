@@ -1,0 +1,75 @@
+---
+/*
+ * Métricas do Giro: página interna. Só existe no servidor de desenvolvimento, com GIRO_METRICS=1
+ * (integrations/metrics.mjs). A adoção vem dos retratos semanais do repositório privado; a saúde
+ * do design system vem do próprio monorepo (catálogo, tokens de componente e changelog).
+ *
+ * É um painel, não uma página de documentação: o título e os controles ficam na ilha React
+ * (MetricsDashboard), que ocupa a largura toda.
+ */
+import Breadcrumb from '../components/Breadcrumb.astro';
+import MetricsDashboard from '../components/metrics/MetricsDashboard';
+import Layout from '../layouts/Layout.astro';
+import { catalog } from '../lib/catalog';
+import { latest } from '../lib/changelog';
+import { readSnapshots } from './metrics-data';
+import '../styles/page.css';
+import '../styles/metrics.css';
+
+const read = readSnapshots();
+const hasData = read.snapshots.length > 0;
+
+const react = catalog.filter((item) => item.storybook);
+const health = {
+  reactComponents: react.map((item) => item.name),
+  reactCount: react.length,
+  flutterCount: catalog.filter((item) => item.flutterAvailable).length,
+  bothCount: react.filter((item) => item.flutterAvailable).length,
+  withTokens: react.filter((item) => item.tokensHref).length,
+  releases: latest.map(({ pkg, version, date, count }) => ({ pkg, version, date: date ?? null, count })),
+};
+
+---
+
+<Layout title="Métricas" description="Adoção do Giro nos projetos: uso, versões, componentes e fugas. Página interna.">
+  <main class="doc mpage">
+    <Breadcrumb current="Métricas" />
+
+    {
+      !hasData && (
+        <section class="mcard mcard--notice" aria-labelledby="sem-retratos">
+          <h2 class="mcard__title" id="sem-retratos">Ainda não há retratos</h2>
+          {read.exists ? (
+            <p class="mcard__caption">
+              A pasta <code>{read.dir}</code> existe, mas não tem nenhum retrato (<code>AAAA-Www.json</code>). Rode{' '}
+              <code>pnpm reports generate</code> na raiz do monorepo.
+            </p>
+          ) : (
+            <p class="mcard__caption">
+              A página lê os retratos de <code>{read.dir}</code>, e essa pasta não existe. Clone ali o repositório privado
+              das métricas, ou aponte outra pasta com <code>GIRO_METRICS_DIR</code> no <code>apps/hub/.env.local</code>.
+              Depois, rode <code>pnpm reports generate</code> na raiz do monorepo.
+            </p>
+          )}
+        </section>
+      )
+    }
+
+    {
+      read.problems.length > 0 && (
+        <section class="mcard mcard--notice" aria-labelledby="retratos-com-problema">
+          <h2 class="mcard__title" id="retratos-com-problema">Retratos que não abriram</h2>
+          <ul class="mcard__caption">
+            {read.problems.map((problem) => (
+              <li>
+                <code>{problem}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <MetricsDashboard client:only="react" snapshots={read.snapshots} health={health} />
+  </main>
+</Layout>

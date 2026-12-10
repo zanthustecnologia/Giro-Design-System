@@ -1,0 +1,969 @@
+/*
+ * Painel de métricas (página interna /metricas). Mesma linguagem do Hub: superfícies planas,
+ * cards com linha de 1px e canto xl, só tokens semânticos. Gráficos pelas regras de
+ * Fundamentos › Visualização de dados: barras finas com canto só na ponta, a marca no que
+ * importa e o cinza no contexto, alerta só no que é ruim, com ícone e texto.
+ */
+
+.mdash {
+  display: grid;
+  gap: var(--space-container-md);
+  margin-top: var(--space-stack-md);
+}
+
+.mdash code,
+.mpage code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* ===== CABEÇALHO E CONTROLES ===== */
+/*
+ * Os controles ficam sempre na linha de baixo, alinhados à esquerda. Lado a lado com o título,
+ * eles pulavam de lugar quando o texto do período mudava de tamanho ("Semana 50 · …" → "dez 2026").
+ */
+.mhead {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-stack-lg);
+}
+
+.mhead__lead {
+  max-width: 560px;
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.mbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-sm);
+}
+
+.mpanel {
+  display: grid;
+  gap: var(--space-stack-lg);
+}
+
+.mpanel__checks {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+/* A linha do retrato: o período em destaque, o resto em texto secundário, separados por ponto. */
+.msource {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-xs) var(--space-gap-md);
+  padding-bottom: var(--space-stack-sm);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.msource > * + *::before {
+  content: '·';
+  margin-right: var(--space-gap-md);
+  color: var(--color-border-strong);
+}
+
+.msource__period {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.msource__clear {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.msource__clear:hover {
+  color: var(--color-text-brand);
+}
+
+/* ===== NÚMEROS EM DESTAQUE ===== */
+.mstats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.mstat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+  padding: var(--space-container-md);
+}
+
+.mstat + .mstat {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.mstat__label {
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+}
+
+.mstat__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-gap-xs);
+  font-size: var(--font-size-heading-md);
+  font-weight: var(--font-weight-heading);
+  letter-spacing: var(--font-letter-spacing-heading);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+.mstat__of {
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-body);
+  letter-spacing: normal;
+  color: var(--color-text-secondary);
+}
+
+/* A variação tem seta e texto, sem cor de status: subir nem sempre é bom. */
+.mstat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-2xs);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.mnote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  margin-top: calc(-1 * var(--space-stack-sm));
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.mnote svg,
+.mstat__delta svg {
+  flex-shrink: 0;
+}
+
+/* ===== GRADE DE CARDS ===== */
+.mgrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-container-md);
+  align-items: start;
+}
+
+.mgrid__wide {
+  grid-column: span 7;
+}
+
+.mgrid__narrow {
+  grid-column: span 5;
+}
+
+.mgrid__full {
+  grid-column: 1 / -1;
+}
+
+.mstack {
+  display: grid;
+  gap: var(--space-container-md);
+}
+
+.mcard {
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-lg);
+  min-width: 0;
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+  scroll-margin-top: calc(88px + var(--space-container-md));
+}
+
+.mcard--notice {
+  margin-top: var(--space-stack-md);
+  gap: var(--space-stack-xs);
+}
+
+.mcard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+}
+
+.mcard__title,
+.msection__title {
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.mcard__caption {
+  margin-top: var(--space-stack-2xs);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.mcard__action {
+  flex-shrink: 0;
+}
+
+.mempty {
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.mok {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-gap-xs);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.mok svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-text-success);
+}
+
+/* ===== PEDE ATENÇÃO ===== */
+/* Uma lista de linhas clicáveis: cada uma abre o projeto no painel lateral. */
+.mattention {
+  display: grid;
+  list-style: none;
+  margin: calc(-1 * var(--space-stack-xs)) calc(-1 * var(--space-inset-sm)) 0;
+}
+
+.mattention li + li {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.mattention__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-gap-sm);
+  width: 100%;
+  padding: var(--space-inset-sm);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mattention__item:hover {
+  background: var(--color-surface-subtle);
+}
+
+.mattention__item:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: -2px;
+}
+
+.mattention__icon {
+  display: inline-flex;
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+}
+
+.mattention__icon--alert {
+  color: var(--color-text-alert);
+}
+
+.mattention__body {
+  display: grid;
+  gap: 2px;
+}
+
+.mattention__title {
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.mattention__text {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.mattention__chevron {
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+}
+
+/* ===== VERSÕES: uma barra de proporção por pacote ===== */
+.mmeters {
+  display: grid;
+  gap: var(--space-stack-lg);
+  list-style: none;
+}
+
+.mmeter {
+  display: grid;
+  gap: var(--space-stack-xs);
+}
+
+.mmeter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-gap-sm);
+}
+
+.mmeter__pkg {
+  font-size: var(--font-size-label-sm) !important;
+  color: var(--color-text-primary);
+}
+
+.mmeter__latest {
+  font-size: var(--font-size-label-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+/* O trilho é o total; a barra, a parte na última versão. */
+.mmeter__track {
+  display: block;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  overflow: hidden;
+}
+
+.mmeter__bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-icon-brand);
+}
+
+.mmeter__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-xs) var(--space-gap-md);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.mmeter__text strong {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.mmeter__alert {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-2xs);
+  color: var(--color-text-alert);
+}
+
+/* ===== BARRAS ===== */
+.mbars {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+
+.mbars__row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) 24px 76px;
+  align-items: center;
+  gap: var(--space-gap-sm);
+  min-height: 28px;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.mbars__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+.mbars__bar {
+  display: block;
+  min-width: 4px;
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-icon-brand);
+}
+
+.mbars__bar--muted {
+  background: var(--color-border-strong);
+}
+
+.mbars__value {
+  text-align: right;
+  font-weight: var(--font-weight-label-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.mbars__files {
+  font-variant-numeric: tabular-nums;
+}
+
+.mbars--compact .mbars__row {
+  grid-template-columns: 112px minmax(0, 1fr) 24px 56px;
+}
+
+/* ===== ETIQUETAS ===== */
+.mtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xs);
+  list-style: none;
+}
+
+.mtag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-2xs);
+  padding: 2px var(--space-inset-sm);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-sm);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.mtag--alert {
+  color: var(--color-text-alert);
+}
+
+/* ===== DOWNLOADS: um gráfico pequeno de barras por pacote ===== */
+.mdownloads {
+  display: grid;
+  gap: var(--space-stack-sm);
+  list-style: none;
+}
+
+.mdownload {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 56px;
+  align-items: end;
+  gap: var(--space-gap-sm);
+  font-size: var(--font-size-label-sm);
+}
+
+.mdownload__name {
+  align-self: center;
+  color: var(--color-text-primary);
+}
+
+.mdownload__spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 28px;
+}
+
+.mdownload__spark > span {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-icon-brand);
+}
+
+.mdownload__value {
+  align-self: center;
+  text-align: right;
+  font-weight: var(--font-weight-label-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+/* ===== TABELA ===== */
+.mscroll {
+  margin: 0 calc(-1 * var(--space-container-md));
+  padding: 0 var(--space-container-md);
+  overflow-x: auto;
+}
+
+.mtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+}
+
+.mtable th,
+.mtable td {
+  padding: var(--space-inset-md) var(--space-inset-sm);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+  color: var(--color-text-secondary);
+}
+
+.mtable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.mtable th:first-child,
+.mtable td:first-child {
+  padding-left: 0;
+}
+
+.mtable th:last-child,
+.mtable td:last-child {
+  padding-right: 0;
+}
+
+.mtable thead th {
+  padding-top: 0;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.mtable tbody th {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.mtable__num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mtable__num .msort {
+  margin-left: auto;
+}
+
+.mtable__strong {
+  color: var(--color-text-primary) !important;
+}
+
+.mtable__sub {
+  display: block;
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
+.mtable__dash {
+  color: var(--color-text-disabled);
+}
+
+/* A linha inteira abre o detalhe; o nome é o botão para teclado e leitor de tela. */
+.mtable__row {
+  cursor: pointer;
+}
+
+.mtable__row:hover > * {
+  background: var(--color-surface-subtle);
+}
+
+.mtable__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--font-weight-label-strong);
+  text-align: left;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.mtable__open:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.mtable__action {
+  width: 24px;
+  vertical-align: middle !important;
+  color: var(--color-text-secondary) !important;
+}
+
+.mtable tr[aria-current='true'] > * {
+  background: var(--color-surface-subtle);
+}
+
+/* Cabeçalho que ordena: o título é o botão; a seta mostra o sentido. */
+.msort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-2xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.msort:hover,
+.msort--active {
+  color: var(--color-text-primary);
+}
+
+.msort:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.mversions {
+  display: grid;
+  gap: var(--space-stack-2xs);
+  list-style: none;
+}
+
+.mversions li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  white-space: nowrap;
+}
+
+.mversions__pkg {
+  min-width: 56px;
+  color: var(--color-text-secondary);
+}
+
+.mversions__version {
+  min-width: 48px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.mversions__ok {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ===== EVOLUÇÃO ===== */
+.mtrends {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+}
+
+.mtrend {
+  display: grid;
+  gap: var(--space-stack-xs);
+  padding: var(--space-inset-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.mtrend__head {
+  display: grid;
+  gap: 2px;
+}
+
+.mtrend__label {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.mtrend__value {
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.mtrend__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-2xs);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.mtrend svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mtrend__grid {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+}
+
+.mtrend__line {
+  fill: none;
+  stroke: var(--color-icon-brand);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mtrend__dot {
+  fill: var(--color-icon-brand);
+  stroke: var(--color-surface-sunken);
+  stroke-width: 2;
+}
+
+.mtrend__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Antes do segundo retrato: um aviso no lugar do gráfico, na superfície dos exemplos. */
+.mwaiting {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-stack-xs);
+  padding: var(--space-container-lg) var(--space-container-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+  text-align: center;
+}
+
+.mwaiting__title {
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.mwaiting__text {
+  max-width: 520px;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ===== DETALHE DO PROJETO (Drawer) ===== */
+.mdetail {
+  display: grid;
+  gap: var(--space-stack-md);
+  font-size: var(--font-size-body-sm);
+}
+
+.mdetail code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.mdetail__path {
+  color: var(--color-text-secondary);
+}
+
+.mdetail__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.mdetail__facts > div {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-inset-md);
+}
+
+.mdetail__facts > div + div {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.mdetail__facts dt {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.mdetail__facts dd {
+  color: var(--color-text-primary);
+}
+
+.mdetail__title {
+  margin-top: var(--space-stack-sm);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.mdetail__count {
+  margin-left: var(--space-gap-2xs);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
+.mdetail__alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  color: var(--color-text-alert);
+}
+
+.mdetail__files {
+  display: grid;
+  gap: var(--space-stack-2xs);
+  list-style: none;
+  color: var(--color-text-secondary);
+}
+
+/* ===== SAÚDE DO GIRO ===== */
+.mhealth {
+  display: grid;
+  gap: var(--space-stack-lg);
+  margin-top: var(--space-container-lg);
+  scroll-margin-top: calc(88px + var(--space-container-md));
+}
+
+/* Os dois cartões da saúde com a mesma altura. */
+.mhealth .mgrid {
+  align-items: stretch;
+}
+
+.mmeter__label {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.mmeter__extra {
+  color: var(--color-text-secondary);
+}
+
+.mtable__code {
+  font-size: var(--font-size-label-sm) !important;
+  font-weight: var(--font-weight-body);
+}
+
+/* ===== COMO MEDIMOS (cartão recolhido) ===== */
+.mhow {
+  margin-top: var(--space-container-md);
+}
+
+.mhow__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  cursor: pointer;
+  list-style: none;
+}
+
+.mhow__summary > span {
+  display: grid;
+}
+
+.mhow__summary::-webkit-details-marker {
+  display: none;
+}
+
+.mhow__chevron {
+  flex-shrink: 0;
+  color: var(--color-icon-secondary);
+  transition: transform var(--motion-duration-fast, 150ms) ease;
+}
+
+.mhow[open] .mhow__chevron {
+  transform: rotate(180deg);
+}
+
+.mhow__summary:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+
+.mhow__list {
+  margin-top: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+}
+
+.mhow__row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-gap-md);
+  padding: var(--space-inset-sm) 0;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.mhow dt {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.mhow dd {
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.mhow code {
+  color: var(--color-text-primary);
+}
+
+/* ===== TELAS MENORES ===== */
+@media (max-width: 1080px) {
+  .mgrid__wide,
+  .mgrid__narrow {
+    grid-column: 1 / -1;
+  }
+
+  .mtrends {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .mstats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mstat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .mstat:nth-child(n + 3) {
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
+  }
+
+  .mbars__row {
+    grid-template-columns: 96px minmax(0, 1fr) 24px;
+  }
+
+  .mbars__files {
+    display: none;
+  }
+
+  .mhow__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* Os dias fora do período, no gráfico de downloads: contexto, em cinza. */
+.mdownload__spark > .mdownload__context {
+  background: var(--color-border-strong);
+}

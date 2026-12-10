@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 import aiContext from './integrations/ai-context.mjs';
 import docsSites from './integrations/docs-sites.mjs';
+import metrics from './integrations/metrics.mjs';
 import personaStudio from './integrations/persona-studio.mjs';
 
 export default defineConfig({
@@ -21,6 +22,8 @@ export default defineConfig({
     aiContext(),
     // O estúdio da Chu: só no servidor de desenvolvimento, com GIRO_STUDIO=1 (ver integrations/persona-studio.mjs).
     personaStudio(),
+    // As métricas de adoção: página interna, só no servidor de desenvolvimento, com GIRO_METRICS=1 (ver integrations/metrics.mjs).
+    metrics(),
   ],
   markdown: {
     // Código nos dois temas: o CSS do post escolhe a paleta pelo data-theme.
