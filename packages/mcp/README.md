@@ -1,37 +1,35 @@
 # @giro-ds/mcp
 
-Model Context Protocol (MCP) server for Giro Design System — enables AI tools (GitHub Copilot, Cursor, Claude Desktop) to access component metadata, design tokens and migration guides directly.
+Servidor MCP (Model Context Protocol) do Giro, o design system da Zanthus. Dá aos assistentes de IA (GitHub Copilot, Cursor, Claude e outros) as props dos componentes, os tokens, exemplos e a revisão do código, para que escrevam código Giro em React e em Flutter.
 
-## Tools
+Guia de uso com IA: [giro.zanthusonline.com.br/ia](https://giro.zanthusonline.com.br/ia)
 
-| Tool | Description |
-| ------ | ------------- |
-| `list-giro-components` | Lists all public `@giro-ds/react` component names |
-| `get-giro-component-metadata` | Returns props, types, defaults and descriptions for a component |
-| `get-giro-component-examples` | Returns React usage examples for components |
-| `list-giro-tokens` | Lists the semantic design tokens from `@giro-ds/tokens` with filtering support |
-| `giro-migration-guide` | Returns the breaking changes and migration guide between major versions |
-| `find-giro-component` | Semantic search for components by description in PT-BR or EN |
-| `review-giro-usage` | Analyzes a JSX/TSX snippet for imports that `@giro-ds/react` does not export, invalid props, missing required props, outdated patterns and the guidelines checked in code (button text, field labels, icon-only button names) |
-| `review-giro-css` | Audits CSS/SCSS or inline `style={{}}` for hardcoded values, legacy tokens and core tokens, suggesting the semantic token for the role |
-| `review-giro-dart` | Audits a Dart (Flutter) snippet: hardcoded colors and lengths (with the Dart token name to use), Material icons, Material widgets where Giro has its own, and a `MaterialApp` without `applyGiroTheme` |
-| `review-giro-file` | Reviews a whole file (props, deprecated APIs and CSS; for `.dart`, the Dart rules) and returns a corrected version for React |
-| `resolve-giro-token` | Returns the most suitable tokens for a design intent (e.g. `"error color"`, `"large spacing"`) |
-| `generate-giro-component` | Generates a ready-to-use JSX/TSX snippet from a description in PT-BR or EN |
-| `get-giro-system-prompt` | Returns a system prompt that makes any AI aware of Giro DS |
-| `get-giro-changelog` | Lists deprecated APIs with version, affected prop and suggested replacement |
+## Ferramentas
 
-The three review tools open with a one-line summary in Portuguese (`Conferi: 1 import inexistente e 2 props obsoletas.`). It is the same sentence the "Usar com IA" console on the Hub says for the same code: both come from `src/data/voice.ts`.
+| Ferramenta | O que faz |
+| --- | --- |
+| `list-giro-components` | Lista os componentes públicos do `@giro-ds/react`. |
+| `get-giro-component-metadata` | Devolve as props de um componente, com tipo, valor padrão e descrição. |
+| `get-giro-component-examples` | Devolve exemplos de uso em React. |
+| `find-giro-component` | Acha o componente por uma descrição, em português ou inglês. |
+| `generate-giro-component` | Gera um trecho JSX/TSX pronto a partir de uma descrição. |
+| `list-giro-tokens` | Lista os tokens semânticos do `@giro-ds/tokens`, com filtro por categoria. |
+| `resolve-giro-token` | Sugere o token para uma intenção (`"cor de erro"`, `"espaço grande"`). |
+| `review-giro-usage` | Revisa um trecho JSX/TSX: imports que não existem, props inválidas ou faltando, padrões antigos e as diretrizes conferidas no código (texto do botão, rótulo do campo, nome do botão só com ícone). |
+| `review-giro-css` | Revisa CSS, SCSS ou `style={{}}`: valores fixos, tokens legados e core, com o token semântico do papel. |
+| `review-giro-dart` | Revisa um trecho Dart (Flutter): cores e medidas fixas (com o token do Dart), ícones do Material, widgets do Material onde o Giro tem o seu e `MaterialApp` sem `applyGiroTheme`. |
+| `review-giro-file` | Revisa um arquivo inteiro (props, APIs obsoletas e CSS; em `.dart`, as regras do Dart) e devolve a versão corrigida, no React. |
+| `get-giro-system-prompt` | Devolve um prompt de sistema que apresenta o Giro a qualquer IA. |
+| `get-giro-changelog` | Lista as APIs obsoletas, com a versão, a prop e a substituta. |
+| `giro-migration-guide` | Devolve o guia de migração entre versões major. |
 
-## Usage
+As três ferramentas de revisão começam com um resumo de uma linha (`Conferi: 1 import inexistente e 2 props obsoletas.`), a mesma frase que o console "Usar com IA" do Hub diz para o mesmo código. As duas saem de `src/data/voice.ts`.
+
+## Configuração
 
 ### VS Code (GitHub Copilot)
 
-When you install `@giro-ds/mcp` as a dependency, a `.vscode/mcp.json` is created automatically in your project root — no manual setup needed.
-
-If you prefer to configure it manually, or if you're using `npx` (without installing).
-
-**Manual configuration** — add to your `.vscode/mcp.json`:
+Ao instalar o `@giro-ds/mcp` como dependência, o pacote cria o `.vscode/mcp.json` na raiz do projeto, se ele ainda não existir. Para configurar à mão, ou usar com `npx` sem instalar:
 
 ```json
 {
@@ -47,7 +45,7 @@ If you prefer to configure it manually, or if you're using `npx` (without instal
 
 ### Cursor
 
-Add to `~/.cursor/mcp.json`:
+Em `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -62,7 +60,7 @@ Add to `~/.cursor/mcp.json`:
 
 ### Claude Desktop
 
-Add to `claude_desktop_config.json`:
+Em `claude_desktop_config.json`:
 
 ```json
 {
@@ -75,7 +73,7 @@ Add to `claude_desktop_config.json`:
 }
 ```
 
-### Local development (monorepo)
+### No monorepo
 
 ```json
 {
@@ -89,132 +87,49 @@ Add to `claude_desktop_config.json`:
 }
 ```
 
-## Tool Examples
-
-### List all components
+## Exemplos
 
 ```text
 list-giro-components
-```
-
-### Get Button metadata
-
-```text
 get-giro-component-metadata name="Button"
-```
-
-### Get Drawer examples
-
-```text
 get-giro-component-examples name="Drawer"
-```
-
-### Find a component by description
-
-```text
 find-giro-component query="modal de confirmação"
-```
-
-### List color tokens
-
-```text
-list-giro-tokens category="color-brand"
-```
-
-### List spacing tokens
-
-```text
 list-giro-tokens category="spacing"
-```
-
-### Resolve a token by design intent
-
-```text
 resolve-giro-token intent="cor de erro"
-```
-
-### Review a code snippet
-
-```text
-review-giro-usage code="<Button variant='ghost' size='xl'>Save</Button>"
-```
-
-### Audit CSS for hardcoded values
-
-```text
+review-giro-usage code="<Button variant='ghost' size='xl'>Salvar</Button>"
 review-giro-css code="color: #3b45f2; padding: 16px;"
-```
-
-### Generate a component from a description
-
-```text
-generate-giro-component description="formulário de login com email, senha e botão de entrar"
-```
-
-### Get a system prompt for ChatGPT / Claude
-
-```text
-get-giro-system-prompt
-```
-
-### Get migration guide
-
-```text
-giro-migration-guide
-```
-
-### List deprecated APIs for a component
-
-```text
+generate-giro-component description="formulário de login com e-mail, senha e botão de entrar"
 get-giro-changelog component="Dialog"
 ```
 
-## Development
+## Desenvolvimento
 
-### Generate component metadata
+### Dados dos componentes
 
-Component metadata is auto-generated from `*.types.ts` files in `@giro-ds/react` using `ts-morph`:
+As props saem dos arquivos `*.types.ts` do `@giro-ds/react`, lidos com `ts-morph`.
 
-```bash
-pnpm --filter @giro-ds/mcp generate
-pnpm --filter @giro-ds/mcp build
-```
+### Dados dos tokens
 
-### Generate token data
+Os tokens saem do build do `@giro-ds/tokens`: os semânticos (`semantic.css`), com as referências aos core resolvidas para o valor final do tema claro. Cada token leva também o nome no Flutter, lido de `build/dart/names.json`. Os nomes core e legados ficam só para a revisão de CSS apontá-los.
 
-Token data is auto-generated from the `@giro-ds/tokens` CSS build output: the semantic tokens (`semantic.css`), with their references to the core tokens resolved to the final light theme value. Each token also carries its Flutter (Dart) name, read from `build/dart/names.json`, which the Dart generator writes. Core and legacy token names are kept only so the CSS review can flag them.
-
-```bash
-pnpm --filter @giro-ds/tokens build
-pnpm --filter @giro-ds/mcp generate:tokens
-pnpm --filter @giro-ds/mcp build
-```
-
-### Automatic build and release
-
-The MCP build now rebuilds tokens, regenerates component and token metadata,
-runs the generator regression tests and compiles the server. For local changes,
-run just:
+### Build
 
 ```bash
 pnpm --filter @giro-ds/mcp build
 ```
 
-Restart your MCP client after building to load the new data.
+O build refaz os tokens, gera de novo os dados dos componentes e dos tokens, roda os testes dos geradores e compila o servidor. Um erro na geração para o build antes da publicação. Depois do build, reinicie o cliente MCP para carregar os dados novos.
 
-For releases, keep creating changesets for React and tokens as usual. Use
-`pnpm changeset:version` (or `pnpm release`): it automatically adds an MCP patch
-when the release plan includes React or tokens and does not already include MCP.
-An existing MCP minor or major release is preserved. `pnpm release` then builds,
-validates and publishes through the existing Changesets publishing command.
+### Release
 
-Use the repository scripts: calling `pnpm exec changeset version` directly bypasses
-the MCP synchronization step. A changeset is still required for the source package;
-the automation does not infer releases from unversioned source edits.
+Continue criando os changesets do React e dos tokens normalmente. O `pnpm changeset:version` (ou `pnpm release`) acrescenta um patch do MCP quando o release inclui React ou tokens e ainda não inclui o MCP. Um minor ou major do MCP já previsto é mantido.
 
-Turbo tracks React sources and the tokens build so cached MCP data is invalidated
-when either changes. The MCP does not depend on the React build, avoiding the
-React → MCP → React cycle. Generation errors stop the build before publication.
-Manually maintained migration guides and examples still require review.
+Use os scripts do repositório: chamar `pnpm exec changeset version` direto pula essa sincronização. O changeset do pacote de origem continua obrigatório.
 
-Release regression tests: `pnpm test:release` (uses temporary Git repositories).
+O Turbo acompanha o código do React e o build dos tokens, então o cache do MCP é invalidado quando um deles muda. O MCP não depende do build do React, para evitar o ciclo React → MCP → React. Os guias de migração e os exemplos mantidos à mão ainda precisam de revisão.
+
+Testes do release: `pnpm test:release` (usa repositórios Git temporários).
+
+## Versões
+
+As mudanças de cada versão estão no [changelog](https://giro.zanthusonline.com.br/changelog).

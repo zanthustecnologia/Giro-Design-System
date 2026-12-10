@@ -1,98 +1,66 @@
 # @giro-ds/tokens
 
-Design tokens do Zanthus Design System. Valores de design fundamentais (cores, espaçamentos, tipografia, bordas, etc.) disponíveis em múltiplos formatos.
+Os tokens do Giro, o design system da Zanthus: cor, tipografia, espaço, forma, sombra e movimento. Saem dos mesmos arquivos JSON para CSS, SCSS, JavaScript e Dart, e trazem o tema escuro e o contrato de marca.
 
-## 📦 Instalação
+Documentação de cada token, com o valor e o nome no Flutter: [Fundamentos](https://giro.zanthusonline.com.br/fundamentos) do Giro Hub.
+
+## Instalação
 
 ```bash
-npm install @giro-ds/tokens
-# ou
-yarn add @giro-ds/tokens
-# ou
 pnpm add @giro-ds/tokens
+# ou npm install / yarn add
 ```
 
-## 🎨 O que são Design Tokens?
+## Uso
 
-Design tokens são valores de design reutilizáveis que garantem consistência visual em todo o sistema. Incluem cores, espaçamentos, tipografia, bordas e outros elementos fundamentais.
-
-## 📚 Tokens Disponíveis
-
-### Cores
-
-#### Brand (Marca)
-- **Primary:** `default`, `dark`, `medium`, `light`
-- **Secondary:** `default`, `dark`, `medium`, `light`
-
-#### Feedback
-- **Alert:** `default`, `dark`, `medium`, `light`
-- **Success:** `default`, `dark`, `medium`, `light`
-
-#### Neutral
-- **Low:** `default`, `dark`, `medium`, `light`
-- **High:** `default`, `dark`, `medium`, `light`
-
-### Espaçamento
-`0`, `4`, `8`, `12`, `16`, `24`, `32`, `40`, `48`, `56`, `64`, `80`, `120`, `160`, `200` (em pixels)
-
-### Tipografia
-- **Font Family:** `primary` (Figtree)
-- **Font Size:** `12`, `14`, `16`, `18`, `20`, `24`, `28`, `32`, `40`, `48`, `64`, `96`, `inherit`
-- **Font Weight:** `regular` (400), `medium` (500), `bold` (700)
-
-### Bordas
-- **Border Radius:** `4`, `8`, `12`, `16`, `24`, `none`, `pill`, `circular`
-- **Border Width:** `1`, `2`, `4`, `6`, `8`, `12`, `none`
-
-## 🚀 Uso
-
-Os tokens estão disponíveis em três formatos diferentes. Escolha o que melhor se adequa ao seu projeto:
-
-### 1. JavaScript/TypeScript
-
-```javascript
-import {
-  ColorBrandPrimaryDefault,
-  Spacing16,
-  FontSize14,
-  BorderRadius8
-} from '@giro-ds/tokens/build/js/tokens.js';
-
-const styles = {
-  backgroundColor: ColorBrandPrimaryDefault,
-  padding: Spacing16,
-  fontSize: FontSize14,
-  borderRadius: BorderRadius8
-};
-```
-
-### 2. SCSS
-
-```scss
-@use '@giro-ds/tokens/build/scss/tokens.scss' as tokens;
-
-.my-component {
-  background-color: tokens.$color-brand-primary-default;
-  padding: tokens.$spacing-16;
-  font-size: tokens.$font-size-14;
-  border-radius: tokens.$border-radius-8;
-}
-```
-
-### 3. CSS (Custom Properties)
+Importe um arquivo só, no início do CSS global ou no arquivo de entrada da aplicação. Ele traz as três camadas, o tema escuro e a fonte Figtree.
 
 ```css
-@import '@giro-ds/tokens/build/css/tokens.css';
+@import '@giro-ds/tokens/build/css/giro-tokens.css';
+```
 
-.my-component {
-  background-color: var(--color-brand-primary-default);
-  padding: var(--spacing-16);
-  font-size: var(--font-size-14);
-  border-radius: var(--border-radius-8);
+No CSS do produto, use os tokens **semânticos**, pelo papel, e não pela cor:
+
+```css
+.cartao {
+  padding: var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
 }
 ```
 
-### 4. Flutter (Dart)
+O tema escuro liga com `data-theme="dark"` no elemento `<html>`. Os tokens semânticos trocam de valor sozinhos.
+
+## As três camadas
+
+| Camada | Exemplo | Para quê |
+| --- | --- | --- |
+| Core | `--color-brand-primary-500`, `--radius-8` | A paleta e as escalas. A marca do produto troca só esta camada. Não use direto no produto. |
+| Semântico | `--color-text-primary`, `--space-gap-md`, `--radius-md` | O papel de cada valor. É o que o produto usa. |
+| Componente | `--button-filled-background-default` | As decisões de cada componente, usadas pelo `@giro-ds/react` e pelo `flutter_giro`. |
+
+Os semânticos cobrem cor (fundo, superfície, texto, ícone, borda, interação), tipografia, espaço (inset, gap, stack, container), tamanho, raio, borda, sombra, opacidade e movimento.
+
+## Formatos
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `build/css/giro-tokens.css` | Entrada única: as três camadas, o tema escuro e a fonte. |
+| `build/css/core.css`, `semantic.css`, `components.css` | Cada camada separada. |
+| `build/css/themes/dark.css` | O tema escuro, em `[data-theme="dark"]`. |
+| `build/scss/core.scss`, `semantic.scss`, `components.scss` | As mesmas camadas como variáveis SCSS. |
+| `build/dart/` | Os tokens do Flutter, copiados para o `flutter_giro`. |
+| `build/brand/contract.json` | O contrato de marca. |
+
+As variáveis SCSS têm o valor fixo do tema claro e não acompanham o tema escuro nem a marca. Prefira as variáveis CSS.
+
+### Tokens legados
+
+Os nomes antigos (`--color-neutral-low-default`, `--spacing-16`…), em `build/css/tokens.css`, `build/scss/tokens.scss` e `build/js/tokens.js`, continuam publicados, mas não seguem o tema escuro nem a marca e vão sair numa versão major. O [guia de migração](MIGRATION.md) mostra o token semântico que substitui cada um.
+
+## Flutter (Dart)
 
 O build gera os tokens do Flutter dos mesmos JSON e copia para o `flutter_giro` (`packages/flutter/lib/src/tokens/`). O nome é o do CSS em camelCase, sem o `--`:
 
@@ -110,7 +78,7 @@ O gerador é `scripts/build-dart.mjs`. Ele recusa o que o Dart não representari
 
 A marca do produto no Flutter é um `GiroBrand` (gerado do contrato de marca, abaixo), passado para o tema: `applyGiroTheme(ThemeData.light(), brand: appBrand)`.
 
-## 🏷️ Marca do produto (whitelabel)
+## Marca do produto (whitelabel)
 
 O design system entrega a marca Giro como padrão. Cada produto aplica a sua marca sobrescrevendo **somente tokens core**: a escala da marca, a família tipográfica e, se precisar, as escalas de feedback. Tokens semânticos, de componente e o tema escuro acompanham sozinhos.
 
@@ -221,112 +189,30 @@ Use o painel **Marca do produto** na página **Playground de temas** do Hub (`/t
 @import './brand.css';
 ```
 
-## 📂 Estrutura de Arquivos
+## Desenvolvimento
 
-```
-build/
-├── css/
-│   └── tokens.css          # CSS Custom Properties
-├── js/
-│   └── tokens.js           # JavaScript/TypeScript exports
-└── scss/
-    └── tokens.scss         # SCSS variables
-```
+Os tokens são gerados com [Style Dictionary](https://styledictionary.com) a partir dos JSON em `src/`:
 
-## 🛠️ Desenvolvimento
-
-Este pacote utiliza [Style Dictionary](https://amzn.github.io/style-dictionary/) para gerar os tokens a partir dos arquivos fonte em JSON.
-
-### Arquivos Fonte
-
-```
+```text
 src/
-├── border/
-│   ├── border-radius.json
-│   └── border-width.json
-├── colors/
-│   ├── brand-colors.json
-│   ├── feedback-colors.json
-│   └── neutral-colors.json
-├── spacing/
-│   └── spacing.json
-├── typography/
-│   ├── font-family.json
-│   ├── font-size.json
-│   └── font-weight.json
-└── z-index/
+  core/        paleta e escalas
+  semantic/    papéis
+  components/  um diretório por componente
+  themes/dark/ o que muda no tema escuro
+  brand/       contrato de marca
+  border/, colors/, spacing/, typography/  tokens legados
 ```
-
-### Build
-
-Para regenerar os tokens:
 
 ```bash
-pnpm build
+pnpm --filter @giro-ds/tokens build
 ```
 
-## 💡 Convenção de Nomenclatura
+O build gera o CSS, o SCSS, o JavaScript e o Dart (`scripts/build-dart.mjs`) de uma vez. Para mudar um valor, edite o JSON; os arquivos em `build/` não são editados à mão.
 
-Os tokens seguem a convenção kebab-case (no CSS/SCSS) e PascalCase (no JavaScript):
+## Versões
 
-- **CSS/SCSS:** `$color-brand-primary-default` ou `--color-brand-primary-default`
-- **JavaScript:** `ColorBrandPrimaryDefault`
+As mudanças de cada versão estão no [changelog](https://giro.zanthusonline.com.br/changelog).
 
-## 🎯 Exemplos de Uso Comum
+## Licença
 
-### Exemplo 1: React Component com CSS Modules
-
-```tsx
-// Button.module.scss
-@use '@giro-ds/tokens/build/scss/tokens.scss' as tokens;
-
-.button {
-  background: tokens.$color-brand-primary-default;
-  color: tokens.$color-neutral-high-default;
-  padding: tokens.$spacing-12 tokens.$spacing-24;
-  border-radius: tokens.$border-radius-8;
-  font-size: tokens.$font-size-16;
-  font-weight: tokens.$font-weight-medium;
-}
-```
-
-### Exemplo 2: Styled Components
-
-```tsx
-import styled from 'styled-components';
-import {
-  ColorBrandPrimaryDefault,
-  Spacing12,
-  BorderRadius8
-} from '@giro-ds/tokens/build/js/tokens.js';
-
-const Button = styled.button`
-  background: ${ColorBrandPrimaryDefault};
-  padding: ${Spacing12};
-  border-radius: ${BorderRadius8};
-`;
-```
-
-### Exemplo 3: CSS Global
-
-```css
-@import '@giro-ds/tokens/build/css/tokens.css';
-
-:root {
-  /* Os tokens já estão disponíveis como custom properties */
-}
-
-body {
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-16);
-  color: var(--color-neutral-low-default);
-}
-```
-
-## 📄 Licença
-
-Consulte o arquivo LICENSE na raiz do projeto.
-
-## 🤝 Contribuindo
-
-Para adicionar ou modificar tokens, edite os arquivos JSON em `src/` e execute `pnpm build` para regenerar os arquivos de saída.
+© Zanthus. Todos os direitos reservados.

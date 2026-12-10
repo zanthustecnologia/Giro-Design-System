@@ -1,6 +1,7 @@
 {
   "name": "@giro-ds/tokens",
   "version": "2.0.2",
+  "license": "UNLICENSED",
   "type": "module",
   "publishConfig": {
     "access": "public",
