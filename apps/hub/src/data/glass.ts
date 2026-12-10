@@ -10,8 +10,8 @@
  * lá também, até os tokens chegarem. Sobre imagem não tem uso no Hub desde que o destaque do blog
  * perdeu o vidro.
  *
- * O padrão foi redesenhado em 09/12/2026 (laboratório /rascunho/vidro). As variações ainda têm
- * os valores de antes (desfoque próprio, sem véu no padrão, sem brilho nem grão), até serem decididas.
+ * O padrão foi redesenhado em 09/12/2026. As variações ainda têm
+ * os valores de antes (desfoque próprio, sem brilho nem grão), até serem decididas.
  */
 import { cssVar } from '../lib/tokens';
 
