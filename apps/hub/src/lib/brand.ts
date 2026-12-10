@@ -25,7 +25,7 @@ export const BRAND_EVENT = 'giro-brand-change';
 export const BRAND_CONTRACT_VERSION = contract.version;
 
 export type ScaleId = 'primary' | 'secondary' | 'success' | 'alert';
-export type StepId = '100' | '300' | '500' | '600' | '700' | '800' | '900' | 'on';
+export type StepId = '100' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | 'on';
 export type Scale = Record<string, string>;
 export type Palette = Record<ScaleId, Scale>;
 export type Theme = 'light' | 'dark';
@@ -94,6 +94,47 @@ export const MIN_CONTRAST = contract.minContrast;
 
 export const HEX = /^#[0-9a-f]{6}$/i;
 
+/* ---------- Passos calculados ---------- */
+
+type Mix = [string, string, number];
+/** Passos com cálculo próprio no contrato (o 400 da primária: 60% do 500 com 40% do 300). */
+const MIXES = Object.fromEntries(
+  contract.scales.map((scale) => [
+    scale.id,
+    scale.steps.flatMap((step) => ('mix' in step && step.mix ? [[step.step, step.mix as Mix] as const] : [])),
+  ]),
+) as Record<ScaleId, (readonly [string, Mix])[]>;
+
+/** Mistura em sRGB com 8 bits por canal: a mesma do @giro-ds/tokens (mixHex) e do GiroBrand. */
+export function mixHex(a: string, b: string, t: number) {
+  const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const [x, y] = [channels(a), channels(b)];
+  return `#${x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
+}
+
+const mixOf = (colors: Scale, [a, b, t]: Mix) =>
+  HEX.test(colors[a] ?? '') && HEX.test(colors[b] ?? '') ? mixHex(colors[a], colors[b], t) : undefined;
+
+/** Completa os passos calculados que faltam na escala (marca salva antes do contrato 4). */
+export function withDerived(scale: ScaleId, colors: Scale): Scale {
+  const next = { ...colors };
+  for (const [step, mix] of MIXES[scale]) if (!HEX.test(next[step] ?? '')) next[step] = mixOf(next, mix) ?? next[step];
+  return next;
+}
+
+/**
+ * Troca um tom à mão. Um passo calculado que ainda segue a regra acompanha as cores de onde
+ * ele sai; se a pessoa já o ajustou, fica como está.
+ */
+export function editStep(scale: ScaleId, colors: Scale, step: string, value: string): Scale {
+  const next = { ...colors, [step]: value };
+  for (const [derived, mix] of MIXES[scale]) {
+    if (derived === step || !mix.slice(0, 2).includes(step)) continue;
+    if ((colors[derived] ?? '').toUpperCase() === mixOf(colors, mix)) next[derived] = mixOf(next, mix) ?? next[derived];
+  }
+  return next;
+}
+
 const CSS_VARS = Object.fromEntries(
   contract.scales.map((scale) => [scale.id, Object.fromEntries(scale.steps.map(({ step, cssVar }) => [step, cssVar]))]),
 ) as Record<ScaleId, Record<string, string>>;
@@ -144,10 +185,24 @@ const samePalette = (a: Palette, b: Palette) => SCALES.every(({ id }) => sameSca
 export const isDefaultBrand = (brand: Brand) =>
   samePalette(brand, GIRO_PALETTE) && !brand.dark && isDefaultFont(brand.font);
 
-/** Marca salva (contrato 1, 2 ou 3) completada com o que faltar: 600, feedback e escuro. */
+/**
+ * Marca salva (contrato 1 a 4) completada com o que faltar: 600, 400, feedback e escuro.
+ * Um passo calculado que a marca não trouxe sai das cores dela, não do Giro; no escuro, vale
+ * o do claro, a não ser que o escuro tenha mudado as cores de onde ele sai.
+ */
 export function normalizeBrand(raw: Partial<Brand> & Record<string, unknown>): Brand {
   const fill = (source: Partial<Palette> | undefined | null, base: Palette): Palette =>
-    Object.fromEntries(SCALES.map(({ id }) => [id, { ...base[id], ...(source?.[id] ?? {}) }])) as Palette;
+    Object.fromEntries(
+      SCALES.map(({ id }) => {
+        const own = (source?.[id] ?? {}) as Scale;
+        const merged = { ...base[id], ...own };
+        for (const [step, mix] of MIXES[id]) {
+          const changed = mix.slice(0, 2).some((from) => HEX.test(own[from] ?? ''));
+          if (!HEX.test(own[step] ?? '') && changed) merged[step] = mixOf(merged, mix) ?? merged[step];
+        }
+        return [id, merged];
+      }),
+    ) as Palette;
   const light = fill(raw, GIRO_PALETTE);
   return upgradeBrand({
     ...light,
@@ -472,18 +527,22 @@ function generateFeedbackScale(scale: ScaleId, base: string): Scale {
   );
 }
 
-/** Gera a escala inteira a partir do 500. */
+/** Gera a escala inteira a partir do 500 (com os passos calculados, como o 400). */
 export const generateScale = (scale: ScaleId, base: string): Scale =>
-  scaleDef(scale).kind === 'brand' ? generateBrandScale(base) : generateFeedbackScale(scale, base);
+  withDerived(scale, scaleDef(scale).kind === 'brand' ? generateBrandScale(base) : generateFeedbackScale(scale, base));
 
-/** Marca do contrato 1 (sem o 600): gera o hover a partir do 500 da própria marca. */
+/**
+ * Marca de um contrato antigo: gera o hover (600, contrato 2) a partir do 500 e os passos
+ * calculados (400, contrato 4) a partir das cores da própria marca.
+ */
 export function upgradeBrand(brand: Brand): Brand {
   const next = cloneBrand(brand);
   [next, next.dark].forEach((palette) =>
     palette &&
-    BRAND_SCALES.forEach(({ id }) => {
-      if (!HEX.test(palette[id][600] ?? '') && HEX.test(palette[id][500] ?? ''))
+    SCALES.forEach(({ id, kind }) => {
+      if (kind === 'brand' && !HEX.test(palette[id][600] ?? '') && HEX.test(palette[id][500] ?? ''))
         palette[id][600] = hoverTone(palette[id][500]);
+      palette[id] = withDerived(id, palette[id]);
     }),
   );
   return next;
@@ -517,7 +576,7 @@ export function presetsFor(scale: ScaleId): [string, Scale][] {
   if (scale === 'primary' || scale === 'secondary')
     return Object.entries(BRAND_PRESETS).map(([name, colors]) => [
       name,
-      scale === 'secondary' && name === 'Giro' ? GIRO_PALETTE.secondary : colors,
+      scale === 'secondary' && name === 'Giro' ? GIRO_PALETTE.secondary : withDerived(scale, colors),
     ]);
   return [
     ['Giro', GIRO_PALETTE[scale]],

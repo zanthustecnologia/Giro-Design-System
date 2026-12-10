@@ -2,6 +2,9 @@
   "color": {
     "interactive": {
       "primary": {
+        "default":  { "value": "{color.brand.primary.400}",  "type": "color", "comment": "O 500 fica com 2,97:1 sobre o fundo escuro; o 400 passa de 3:1 e mantém o texto on acima de 4,5:1." },
+        "hover":    { "value": "{color.brand.primary.500}",  "type": "color" },
+        "pressed":  { "value": "{color.brand.primary.600}",  "type": "color" },
         "disabled": { "value": "{color.neutral.700}",        "type": "color" }
       },
       "secondary": {

@@ -25,6 +25,7 @@ import {
   contrastChecks,
   cssVar,
   darkNeedsOwnValues,
+  editStep,
   failedChecks,
   feedbackClashes,
   formatRatio,
@@ -242,7 +243,7 @@ function ScaleField({ def, colors, onChange }) {
               step={step}
               role={role}
               value={colors[step]}
-              onChange={(value) => onChange({ ...colors, [step]: value })}
+              onChange={(value) => onChange(editStep(def.id, colors, step, value))}
             />
           ))}
         </div>

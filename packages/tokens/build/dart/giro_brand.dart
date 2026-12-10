@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'giro_tokens.dart';
 
-/// Marca do produto, pelo contrato de marca do Giro (versão 3): os tokens core que o
+/// Marca do produto, pelo contrato de marca do Giro (versão 4): os tokens core que o
 /// produto pode trocar e a família tipográfica. `GiroBrand()` é a marca Giro.
 ///
 /// O Playground de temas do Hub exporta um `giro_brand.dart` pronto, com o contraste conferido.
@@ -15,6 +15,7 @@ class GiroBrand {
   const GiroBrand({
     this.brandPrimary100 = const Color(0xFFCADAFF),
     this.brandPrimary300 = const Color(0xFF4F83FB),
+    this.brandPrimary400,
     this.brandPrimary500 = const Color(0xFF3B45F2),
     this.brandPrimary600 = const Color(0xFF3032D6),
     this.brandPrimary700 = const Color(0xFF0D1874),
@@ -43,7 +44,7 @@ class GiroBrand {
   static const giro = GiroBrand();
 
   /// Versão do contrato de marca que esta classe segue.
-  static const contractVersion = 3;
+  static const contractVersion = 4;
 
   /// `--color-brand-primary-100`: Primária, fundo suave.
   final Color brandPrimary100;
@@ -51,10 +52,14 @@ class GiroBrand {
   /// `--color-brand-primary-300`: Primária, texto, ícone e borda no escuro.
   final Color brandPrimary300;
 
-  /// `--color-brand-primary-500`: Primária, principal.
+  /// `--color-brand-primary-400`: Primária, ação no escuro.
+  /// Se ficar de fora, é calculado: 60% do 500 com 40% do 300 da própria marca.
+  final Color? brandPrimary400;
+
+  /// `--color-brand-primary-500`: Primária, principal; hover no escuro.
   final Color brandPrimary500;
 
-  /// `--color-brand-primary-600`: Primária, hover.
+  /// `--color-brand-primary-600`: Primária, hover; pressionado no escuro.
   final Color brandPrimary600;
 
   /// `--color-brand-primary-700`: Primária, pressionado; fundo suave no escuro.
@@ -120,31 +125,61 @@ class GiroBrand {
   /// A paleta do tema: a do Giro com os tokens da marca (no escuro, com os valores próprios dele).
   GiroPalette palette(Brightness brightness) {
     final d = brightness == Brightness.dark ? dark : null;
+    final brandPrimary100 = d?.brandPrimary100 ?? this.brandPrimary100;
+    final brandPrimary300 = d?.brandPrimary300 ?? this.brandPrimary300;
+    final brandPrimary500 = d?.brandPrimary500 ?? this.brandPrimary500;
+    final brandPrimary600 = d?.brandPrimary600 ?? this.brandPrimary600;
+    final brandPrimary700 = d?.brandPrimary700 ?? this.brandPrimary700;
+    final brandPrimaryOn = d?.brandPrimaryOn ?? this.brandPrimaryOn;
+    final brandSecondary100 = d?.brandSecondary100 ?? this.brandSecondary100;
+    final brandSecondary300 = d?.brandSecondary300 ?? this.brandSecondary300;
+    final brandSecondary500 = d?.brandSecondary500 ?? this.brandSecondary500;
+    final brandSecondary600 = d?.brandSecondary600 ?? this.brandSecondary600;
+    final brandSecondary700 = d?.brandSecondary700 ?? this.brandSecondary700;
+    final brandSecondaryOn = d?.brandSecondaryOn ?? this.brandSecondaryOn;
+    final feedbackSuccess100 = d?.feedbackSuccess100 ?? this.feedbackSuccess100;
+    final feedbackSuccess300 = d?.feedbackSuccess300 ?? this.feedbackSuccess300;
+    final feedbackSuccess500 = d?.feedbackSuccess500 ?? this.feedbackSuccess500;
+    final feedbackSuccess700 = d?.feedbackSuccess700 ?? this.feedbackSuccess700;
+    final feedbackSuccess800 = d?.feedbackSuccess800 ?? this.feedbackSuccess800;
+    final feedbackSuccess900 = d?.feedbackSuccess900 ?? this.feedbackSuccess900;
+    final feedbackAlert100 = d?.feedbackAlert100 ?? this.feedbackAlert100;
+    final feedbackAlert300 = d?.feedbackAlert300 ?? this.feedbackAlert300;
+    final feedbackAlert500 = d?.feedbackAlert500 ?? this.feedbackAlert500;
+    final feedbackAlert700 = d?.feedbackAlert700 ?? this.feedbackAlert700;
     return GiroPalette(
-      brandPrimary100: d?.brandPrimary100 ?? brandPrimary100,
-      brandPrimary300: d?.brandPrimary300 ?? brandPrimary300,
-      brandPrimary500: d?.brandPrimary500 ?? brandPrimary500,
-      brandPrimary600: d?.brandPrimary600 ?? brandPrimary600,
-      brandPrimary700: d?.brandPrimary700 ?? brandPrimary700,
-      brandPrimaryOn: d?.brandPrimaryOn ?? brandPrimaryOn,
-      brandSecondary100: d?.brandSecondary100 ?? brandSecondary100,
-      brandSecondary300: d?.brandSecondary300 ?? brandSecondary300,
-      brandSecondary500: d?.brandSecondary500 ?? brandSecondary500,
-      brandSecondary600: d?.brandSecondary600 ?? brandSecondary600,
-      brandSecondary700: d?.brandSecondary700 ?? brandSecondary700,
-      brandSecondaryOn: d?.brandSecondaryOn ?? brandSecondaryOn,
-      feedbackSuccess100: d?.feedbackSuccess100 ?? feedbackSuccess100,
-      feedbackSuccess300: d?.feedbackSuccess300 ?? feedbackSuccess300,
-      feedbackSuccess500: d?.feedbackSuccess500 ?? feedbackSuccess500,
-      feedbackSuccess700: d?.feedbackSuccess700 ?? feedbackSuccess700,
-      feedbackSuccess800: d?.feedbackSuccess800 ?? feedbackSuccess800,
-      feedbackSuccess900: d?.feedbackSuccess900 ?? feedbackSuccess900,
-      feedbackAlert100: d?.feedbackAlert100 ?? feedbackAlert100,
-      feedbackAlert300: d?.feedbackAlert300 ?? feedbackAlert300,
-      feedbackAlert500: d?.feedbackAlert500 ?? feedbackAlert500,
-      feedbackAlert700: d?.feedbackAlert700 ?? feedbackAlert700,
+      brandPrimary100: brandPrimary100,
+      brandPrimary300: brandPrimary300,
+      brandPrimary400: d?.brandPrimary400 ?? (d?.brandPrimary500 == null && d?.brandPrimary300 == null ? brandPrimary400 : null) ?? _mix(brandPrimary500, brandPrimary300, 0.4),
+      brandPrimary500: brandPrimary500,
+      brandPrimary600: brandPrimary600,
+      brandPrimary700: brandPrimary700,
+      brandPrimaryOn: brandPrimaryOn,
+      brandSecondary100: brandSecondary100,
+      brandSecondary300: brandSecondary300,
+      brandSecondary500: brandSecondary500,
+      brandSecondary600: brandSecondary600,
+      brandSecondary700: brandSecondary700,
+      brandSecondaryOn: brandSecondaryOn,
+      feedbackSuccess100: feedbackSuccess100,
+      feedbackSuccess300: feedbackSuccess300,
+      feedbackSuccess500: feedbackSuccess500,
+      feedbackSuccess700: feedbackSuccess700,
+      feedbackSuccess800: feedbackSuccess800,
+      feedbackSuccess900: feedbackSuccess900,
+      feedbackAlert100: feedbackAlert100,
+      feedbackAlert300: feedbackAlert300,
+      feedbackAlert500: feedbackAlert500,
+      feedbackAlert700: feedbackAlert700,
     );
   }
+}
+
+/// Mistura em sRGB com 8 bits por canal, igual à do contrato (`mixHex`) e à do Hub:
+/// o resultado é o mesmo hex nas três plataformas.
+Color _mix(Color a, Color b, double t) {
+  int channel(double x, double y) => ((x + (y - x) * t) * 255).round();
+  return Color.fromARGB(255, channel(a.r, b.r), channel(a.g, b.g), channel(a.b, b.b));
 }
 
 /// Valores da marca só para o tema escuro (bloco `[data-theme="dark"]` do contrato).
@@ -154,6 +189,7 @@ class GiroBrandDark {
   const GiroBrandDark({
     this.brandPrimary100,
     this.brandPrimary300,
+    this.brandPrimary400,
     this.brandPrimary500,
     this.brandPrimary600,
     this.brandPrimary700,
@@ -181,6 +217,9 @@ class GiroBrandDark {
 
   /// `--color-brand-primary-300` no escuro.
   final Color? brandPrimary300;
+
+  /// `--color-brand-primary-400` no escuro.
+  final Color? brandPrimary400;
 
   /// `--color-brand-primary-500` no escuro.
   final Color? brandPrimary500;
@@ -260,6 +299,7 @@ typedef GiroBrandCheck = ({
 /// Os pares do contrato de marca.
 final List<GiroBrandCheck> giroBrandChecks = [
   (scale: 'Primária', label: 'Botão (on sobre 500)', theme: 'both', foreground: (p, c) => p.brandPrimaryOn, background: (p, c) => p.brandPrimary500),
+  (scale: 'Primária', label: 'Botão no escuro (on sobre 400)', theme: 'dark', foreground: (p, c) => p.brandPrimaryOn, background: (p, c) => p.brandPrimary400),
   (scale: 'Primária', label: 'Hover (on sobre 600)', theme: 'both', foreground: (p, c) => p.brandPrimaryOn, background: (p, c) => p.brandPrimary600),
   (scale: 'Primária', label: 'Pressionado (on sobre 700)', theme: 'both', foreground: (p, c) => p.brandPrimaryOn, background: (p, c) => p.brandPrimary700),
   (scale: 'Primária', label: 'Texto de marca (500 sobre o fundo)', theme: 'light', foreground: (p, c) => p.brandPrimary500, background: (p, c) => c.backgroundDefault),

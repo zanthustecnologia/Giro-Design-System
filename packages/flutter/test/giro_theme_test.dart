@@ -39,13 +39,29 @@ void main() {
     test('a marca troca a paleta, e o escuro só o que ela define para ele', () {
       const brand = GiroBrand(
         brandPrimary500: Color(0xFFF25C05),
-        dark: GiroBrandDark(brandPrimary500: Color(0xFFFF8A3D)),
+        dark: GiroBrandDark(brandPrimary400: Color(0xFFFF8A3D)),
       );
 
       expect(applyGiroTheme(ThemeData.light(), brand: brand).colorScheme.primary, const Color(0xFFF25C05));
       final dark = applyGiroTheme(ThemeData.dark(), brand: brand);
       expect(dark.colorScheme.primary, const Color(0xFFFF8A3D));
       expect(dark.extension<GiroColorScheme>()!.textOnBrand, brand.brandPrimaryOn);
+    });
+
+    test('no escuro, a ação primária é o 400: o do Giro é #435EF6', () {
+      final giro = applyGiroTheme(ThemeData.dark()).extension<GiroColorScheme>()!;
+
+      expect(giro.interactivePrimaryDefault, const Color(0xFF435EF6));
+      expect(giro.interactivePrimaryHover, const GiroPalette().brandPrimary500);
+      expect(giro.interactivePrimaryPressed, const GiroPalette().brandPrimary600);
+    });
+
+    test('marca sem o 400: ele sai das cores da própria marca, não do azul do Giro', () {
+      final dark = applyGiroTheme(ThemeData.dark(), brand: _orange).extension<GiroColorScheme>()!;
+
+      // 60% do F25C05 com 40% do FF8A3D, como o mixHex dos tokens e o Hub calculam.
+      expect(dark.interactivePrimaryDefault, const Color(0xFFF76E1B));
+      expect(_orange.palette(Brightness.dark).brandPrimary400, isNot(const Color(0xFF435EF6)));
     });
 
     test('keepColorScheme mantém o esquema e o fundo do app', () {
@@ -140,9 +156,10 @@ void main() {
       const brand = GiroBrand(brandPrimary500: Color(0xFFF2C200)); // amarelo com "on" branco
       final issues = giroBrandContrastIssues(brand);
 
-      expect(issues.map((i) => i.label), contains('Botão (on sobre 500)'));
       expect(issues.every((i) => i.ratio < 4.5), isTrue);
-      expect(issues.every((i) => i.brightness == Brightness.light), isTrue);
+      // O 500 reprova no claro; o 400, que sai do 500, reprova no escuro.
+      expect(issues.singleWhere((i) => i.label == 'Botão (on sobre 500)').brightness, Brightness.light);
+      expect(issues.singleWhere((i) => i.label == 'Botão no escuro (on sobre 400)').brightness, Brightness.dark);
     });
 
     test('o par "both" confere o escuro quando a marca tem valores próprios para ele', () {

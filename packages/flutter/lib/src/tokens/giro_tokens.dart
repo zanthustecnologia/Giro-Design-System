@@ -330,6 +330,7 @@ class GiroPalette {
   const GiroPalette({
     this.brandPrimary100 = const Color(0xFFCADAFF),
     this.brandPrimary300 = const Color(0xFF4F83FB),
+    this.brandPrimary400 = const Color(0xFF435EF6),
     this.brandPrimary500 = const Color(0xFF3B45F2),
     this.brandPrimary600 = const Color(0xFF3032D6),
     this.brandPrimary700 = const Color(0xFF0D1874),
@@ -368,6 +369,11 @@ class GiroPalette {
 
   /// `--color-brand-primary-300`
   final Color brandPrimary300;
+
+  /// `--color-brand-primary-400`
+  ///
+  /// Ação primária no escuro: 60% do 500 com 40% do 300. Texto on a 5,04:1 e 3,73:1 sobre o fundo escuro, onde o 500 fica abaixo de 3:1.
+  final Color brandPrimary400;
 
   /// `--color-brand-primary-500`
   final Color brandPrimary500;
@@ -649,9 +655,9 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         iconOnInverseBrand: p.brandPrimary500,
         iconOnInverseSuccess: p.feedbackSuccess800,
         iconOnInverseAlert: p.feedbackAlert700,
-        interactivePrimaryDefault: p.brandPrimary500,
-        interactivePrimaryHover: p.brandPrimary600,
-        interactivePrimaryPressed: p.brandPrimary700,
+        interactivePrimaryDefault: p.brandPrimary400,
+        interactivePrimaryHover: p.brandPrimary500,
+        interactivePrimaryPressed: p.brandPrimary600,
         interactivePrimaryDisabled: p.neutral700,
         interactiveSecondaryDefault: p.brandSecondary500,
         interactiveSecondaryHover: p.brandSecondary600,

@@ -84,7 +84,7 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
 
 O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contraste e a versão) fica em `src/brand/contract.json`. Dele saem o `build/brand/contract.json`, lido pelo Playground de temas do Hub, e o `GiroBrand` do Flutter.
 
-**Versão do contrato: 3.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. Os arquivos das versões 1 e 2 continuam valendo. Quando a lista de tokens abaixo mudar, a versão sobe.
+**Versão do contrato: 4.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. A versão 4 incluiu o tom `400` da primária, a ação no tema escuro. Os arquivos das versões anteriores continuam valendo, mas um arquivo sem o `400` deixa o botão do tema escuro no azul do Giro: exporte a marca de novo no Playground de temas, ou acrescente o `400` (60% do `500` com 40% do `300`). Quando a lista de tokens abaixo mudar, a versão sobe.
 
 ```css
 @import '@giro-ds/tokens/build/css/giro-tokens.css';
@@ -93,6 +93,7 @@ O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contra
 :root {
   --color-brand-primary-100: #FFE3CC;
   --color-brand-primary-300: #FF8A3D;
+  --color-brand-primary-400: #F76E1B;
   --color-brand-primary-500: #F25C05;
   --color-brand-primary-600: #D94C00;
   --color-brand-primary-700: #A63B00;
@@ -113,9 +114,10 @@ O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contra
 | --- | --- |
 | `100` | Fundo suave de marca (callout, chip e fundos "brand") |
 | `300` | Tom claro: texto, ícone e borda de marca no tema escuro |
-| `500` | Cor principal: ação primária; texto, ícone e borda de marca no tema claro |
-| `600` | Hover da ação (um pouco mais escuro que o `500`) |
-| `700` | Tom escuro: pressionado; fundo suave de marca no tema escuro |
+| `400` | Só na primária: ação no tema escuro (60% do `500` com 40% do `300`). No escuro, o `500` fica abaixo de 3:1 sobre o fundo |
+| `500` | Cor principal: ação primária no tema claro e hover no escuro; texto, ícone e borda de marca no tema claro |
+| `600` | Hover da ação no claro e pressionado no escuro (um pouco mais escuro que o `500`) |
+| `700` | Tom escuro: pressionado no claro; fundo suave de marca no tema escuro |
 | `on` | Texto e ícone sobre a cor (botão, chip, switch) |
 | `--font-family-primary` | Família tipográfica de todos os componentes (opcional; padrão Figtree) |
 
@@ -150,6 +152,7 @@ Por padrão, os mesmos valores valem nos dois temas: o tema escuro só troca qua
 
 [data-theme="dark"] {
   --color-brand-primary-300: #E4E4EA;
+  --color-brand-primary-400: #E6E6EC;
   --color-brand-primary-500: #E8E8EE;
   --color-brand-primary-600: #D4D4DA;
   --color-brand-primary-700: #A2A2A6;

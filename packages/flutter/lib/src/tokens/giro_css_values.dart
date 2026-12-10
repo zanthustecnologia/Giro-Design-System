@@ -11,6 +11,7 @@ import 'giro_tokens.dart';
 Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
       '--color-brand-primary-100': p.brandPrimary100,
       '--color-brand-primary-300': p.brandPrimary300,
+      '--color-brand-primary-400': p.brandPrimary400,
       '--color-brand-primary-500': p.brandPrimary500,
       '--color-brand-primary-600': p.brandPrimary600,
       '--color-brand-primary-700': p.brandPrimary700,
@@ -971,6 +972,7 @@ Map<String, Object> giroCssValues(GiroPalette p, GiroColorScheme colors) => {
 GiroPalette giroPaletteFromCss(Color Function(String cssName) color) => GiroPalette(
       brandPrimary100: color('--color-brand-primary-100'),
       brandPrimary300: color('--color-brand-primary-300'),
+      brandPrimary400: color('--color-brand-primary-400'),
       brandPrimary500: color('--color-brand-primary-500'),
       brandPrimary600: color('--color-brand-primary-600'),
       brandPrimary700: color('--color-brand-primary-700'),

@@ -1,6 +1,6 @@
 {
   "$description": "Gerado por packages/tokens/scripts/build-brand.mjs a partir de src/brand/contract.json. Não edite.",
-  "version": 3,
+  "version": 4,
   "minContrast": 4.5,
   "font": {
     "cssVar": "--font-family-primary",
@@ -36,15 +36,27 @@
           "giro": "#4F83FB"
         },
         {
+          "step": "400",
+          "role": "Ação no escuro",
+          "cssVar": "--color-brand-primary-400",
+          "dart": "brandPrimary400",
+          "giro": "#435EF6",
+          "mix": [
+            "500",
+            "300",
+            0.4
+          ]
+        },
+        {
           "step": "500",
-          "role": "Principal",
+          "role": "Principal; hover no escuro",
           "cssVar": "--color-brand-primary-500",
           "dart": "brandPrimary500",
           "giro": "#3B45F2"
         },
         {
           "step": "600",
-          "role": "Hover",
+          "role": "Hover; pressionado no escuro",
           "cssVar": "--color-brand-primary-600",
           "dart": "brandPrimary600",
           "giro": "#3032D6"
@@ -70,6 +82,12 @@
           "theme": "both",
           "fg": "on",
           "bg": "500"
+        },
+        {
+          "label": "Botão no escuro (on sobre 400)",
+          "theme": "dark",
+          "fg": "on",
+          "bg": "400"
         },
         {
           "label": "Hover (on sobre 600)",

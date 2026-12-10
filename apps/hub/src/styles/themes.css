@@ -382,7 +382,7 @@
 
 .bscale__steps {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--bscale-steps, 6), minmax(0, 1fr));
   gap: var(--space-gap-sm);
   list-style: none;
 }

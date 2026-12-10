@@ -33,6 +33,7 @@ const BRAND_CSS = `@import '@giro-ds/tokens/build/css/giro-tokens.css';
 :root {
   --color-brand-primary-100: #FFE3CC;
   --color-brand-primary-300: #FF8A3D;
+  --color-brand-primary-400: #F76E1B;
   --color-brand-primary-500: #F25C05;
   --color-brand-primary-600: #D94C00;
   --color-brand-primary-700: #A63B00;
@@ -161,9 +162,10 @@ const STEPS = [
       <Code code={BRAND_CSS} lang="css" themes={CODE_THEMES} defaultColor={false} />
     </div>
     <p class="a11y-note">
-      <strong>Contrato versão 3.</strong> A versão 2 incluiu o tom <code>600</code>, do hover. A versão 3 incluiu as cores de
-      feedback e o bloco opcional do tema escuro; arquivos das versões anteriores continuam valendo. O cabeçalho do brand.css
-      indica a versão.
+      <strong>Contrato versão 4.</strong> A versão 2 incluiu o tom <code>600</code>, do hover. A versão 3 incluiu as cores de
+      feedback e o bloco opcional do tema escuro. A versão 4 incluiu o <code>400</code> da primária, a ação no tema escuro.
+      Arquivos das versões anteriores continuam valendo, mas sem o <code>400</code> o botão do escuro fica no azul do Giro:
+      exporte a marca de novo. O cabeçalho do brand.css indica a versão.
     </p>
 
     <h3 class="fsection__subtitle">Cores de feedback</h3>

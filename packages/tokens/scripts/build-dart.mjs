@@ -299,7 +299,12 @@ const giroCssValues = [
 // ─── Marca (contrato) ────────────────────────────────────────────────────────
 
 const fontToken = core.get(contract.font.token) ?? fail(`o contrato da marca cita ${contract.font.token}, que não existe no core`);
-const brandFields = contractTokens.map(({ scale, role, token }) => ({ name: colorName(token), token, scale, role }));
+const brandFields = contractTokens.map(({ scale, role, token, mix }) => ({ name: colorName(token), token, scale, role, mix }));
+const fieldOf = (scale, step) => brandFields.find((f) => f.scale === scale && f.token.path.at(-1) === step);
+/** Passo com cálculo próprio: `_mix(a, b, t)` sobre os valores já resolvidos do tema. */
+const mixExpr = ({ scale, mix: [a, b, t] }) => `_mix(${fieldOf(scale, a).name}, ${fieldOf(scale, b).name}, ${num(t)})`;
+const mixNote = ({ scale, mix: [a, b, t] }) =>
+  `Se ficar de fora, é calculado: ${Math.round((1 - t) * 100)}% do ${a} com ${Math.round(t * 100)}% do ${b} da própria marca.`;
 
 /** Lado de um par de contraste: passo da escala (`500`) ou papel semântico (`{color.text.primary}`). */
 function checkSide(scale, side) {
@@ -327,7 +332,7 @@ const giroBrand = [
   '@immutable',
   'class GiroBrand {',
   '  const GiroBrand({',
-  brandFields.map(({ name, token }) => `    this.${name} = const ${literal(token, resolve(token, core).value)},`).join('\n'),
+  brandFields.map(({ name, token, mix }) => (mix ? `    this.${name},` : `    this.${name} = const ${literal(token, resolve(token, core).value)},`)).join('\n'),
   `    this.fontFamily = ${literal(fontToken, resolve(fontToken, core).value)},`,
   '    this.dark,',
   '  });',
@@ -338,7 +343,11 @@ const giroBrand = [
   '  /// Versão do contrato de marca que esta classe segue.',
   `  static const contractVersion = ${contract.version};`,
   '',
-  brandFields.map(({ name, token, scale, role }) => `  /// \`${cssName(token)}\`: ${scale.title}, ${role.toLowerCase()}.\n  final Color ${name};`).join('\n\n'),
+  brandFields.map((field) => {
+    const { name, token, scale, role, mix } = field;
+    const doc = `  /// \`${cssName(token)}\`: ${scale.title}, ${role.toLowerCase()}.`;
+    return mix ? `${doc}\n  /// ${mixNote(field)}\n  final Color? ${name};` : `${doc}\n  final Color ${name};`;
+  }).join('\n\n'),
   '',
   `  /// Família tipográfica (\`${cssName(fontToken)}\`). Precisa dos pesos ${contract.font.weights.join(', ')} e de estar no app.`,
   '  final String fontFamily;',
@@ -349,10 +358,24 @@ const giroBrand = [
   '  /// A paleta do tema: a do Giro com os tokens da marca (no escuro, com os valores próprios dele).',
   '  GiroPalette palette(Brightness brightness) {',
   '    final d = brightness == Brightness.dark ? dark : null;',
+  brandFields.filter((f) => !f.mix).map(({ name }) => `    final ${name} = d?.${name} ?? this.${name};`).join('\n'),
   '    return GiroPalette(',
-  brandFields.map(({ name }) => `      ${name}: d?.${name} ?? ${name},`).join('\n'),
+  brandFields.map((field) => {
+    if (!field.mix) return `      ${field.name}: ${field.name},`;
+    // O valor próprio do escuro vale primeiro; depois, o do claro, se o escuro não mudou as
+    // cores de onde ele sai; senão, o cálculo do contrato sobre as cores do tema.
+    const sources = field.mix.slice(0, 2).map((step) => `d?.${fieldOf(field.scale, step).name} == null`).join(' && ');
+    return `      ${field.name}: d?.${field.name} ?? (${sources} ? ${field.name} : null) ?? ${mixExpr(field)},`;
+  }).join('\n'),
   '    );',
   '  }',
+  '}',
+  '',
+  '/// Mistura em sRGB com 8 bits por canal, igual à do contrato (`mixHex`) e à do Hub:',
+  '/// o resultado é o mesmo hex nas três plataformas.',
+  'Color _mix(Color a, Color b, double t) {',
+  '  int channel(double x, double y) => ((x + (y - x) * t) * 255).round();',
+  '  return Color.fromARGB(255, channel(a.r, b.r), channel(a.g, b.g), channel(a.b, b.b));',
   '}',
   '',
   '/// Valores da marca só para o tema escuro (bloco `[data-theme="dark"]` do contrato).',

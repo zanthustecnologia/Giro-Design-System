@@ -12,9 +12,10 @@ const SCALES = [
     roles: {
       '100': 'Fundo suave de marca no claro',
       '300': 'Texto, ícone e borda de marca no escuro',
-      '500': 'Ação principal. No claro: texto, ícone e borda de marca',
-      '600': 'Hover da ação',
-      '700': 'Pressionado. No escuro: fundo suave de marca',
+      '400': 'Ação no escuro: 60% do 500 com 40% do 300',
+      '500': 'Ação no claro e hover no escuro. No claro: texto, ícone e borda de marca',
+      '600': 'Hover no claro e pressionado no escuro',
+      '700': 'Pressionado no claro. No escuro: fundo suave de marca',
       on: 'Texto e ícone sobre a cor',
     },
   },
@@ -31,12 +32,11 @@ const SCALES = [
     },
   },
 ] as const;
-const STEPS = ['100', '300', '500', '600', '700', 'on'] as const;
-
 const scales = SCALES.map((scale) => ({
   ...scale,
   base: resolvedValue(`color.brand.${scale.id}.500`),
-  steps: STEPS.map((step) => ({
+  // A ordem dos tons é a das chaves: números em ordem crescente, depois o "on".
+  steps: (Object.keys(scale.roles) as (keyof typeof scale.roles)[]).map((step) => ({
     step,
     value: resolvedValue(`color.brand.${scale.id}.${step}`),
     role: scale.roles[step],
@@ -50,7 +50,7 @@ const scales = SCALES.map((scale) => ({
       <p class="bscale__name">
         {scale.label} <code>color.brand.{scale.id}</code>
       </p>
-      <ol class="bscale__steps">
+      <ol class="bscale__steps" style={`--bscale-steps: ${scale.steps.length}`}>
         {scale.steps.map((step) => (
           <li class="bscale__step">
             {step.step === 'on' ? (

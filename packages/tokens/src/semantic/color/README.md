@@ -120,6 +120,8 @@ Cor de ação e estados interativos.
 | `interactive.alert.pressed` | `color.feedback.alert.700` | Ação destrutiva — pressed |
 | `interactive.alert.disabled` | `color.neutral.300` | Ação destrutiva — desativada |
 
+No tema escuro, a ação primária sobe um tom: `default` usa o `color.brand.primary.400`, `hover` o `500` e `pressed` o `600`. O `500` fica com 2,97:1 sobre o fundo escuro, abaixo dos 3:1 que um controle precisa; o `400` fica com 3,73:1 e mantém o texto `on` a 5,04:1.
+
 ---
 
 ## Focus

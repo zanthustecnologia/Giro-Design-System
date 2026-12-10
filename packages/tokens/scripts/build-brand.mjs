@@ -34,12 +34,13 @@ const resolved = {
     kind: scale.kind,
     steps: contractTokens
       .filter((t) => t.scale === scale)
-      .map(({ step, role: description, token }) => ({
+      .map(({ step, role: description, token, mix }) => ({
         step,
         role: description,
         cssVar: cssName(token),
         dart: colorName(token),
         giro: hex(token, core),
+        ...(mix ? { mix } : {}),
       })),
     checks: scale.checks.map((check) => ({ ...check, fg: side(check.fg), bg: side(check.bg) })),
   })),

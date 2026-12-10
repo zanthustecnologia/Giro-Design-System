@@ -1,6 +1,6 @@
 {
-  "$description": "Contrato de marca do Giro: os tokens core que o produto pode trocar e os pares de cor que a marca precisa sustentar. Fonte única para o README, o Playground de temas do Hub e o GiroBrand do Flutter. Mudou a lista de tokens → nova versão.",
-  "version": 3,
+  "$description": "Contrato de marca do Giro: os tokens core que o produto pode trocar e os pares de cor que a marca precisa sustentar. Fonte única para o README, o Playground de temas do Hub e o GiroBrand do Flutter. Mudou a lista de tokens → nova versão. Um passo com { \"mix\": [a, b, t] } tem cálculo próprio: se a marca não o informar, ele é a mistura do passo a com t do passo b, em sRGB.",
+  "version": 4,
   "minContrast": 4.5,
   "font": {
     "token": "font.family.primary",
@@ -15,13 +15,15 @@
       "steps": [
         ["100", "Fundo suave"],
         ["300", "Texto, ícone e borda no escuro"],
-        ["500", "Principal"],
-        ["600", "Hover"],
+        ["400", "Ação no escuro", { "mix": ["500", "300", 0.4] }],
+        ["500", "Principal; hover no escuro"],
+        ["600", "Hover; pressionado no escuro"],
         ["700", "Pressionado; fundo suave no escuro"],
         ["on", "Texto e ícone sobre a cor"]
       ],
       "checks": [
         { "label": "Botão (on sobre 500)", "theme": "both", "fg": "on", "bg": "500" },
+        { "label": "Botão no escuro (on sobre 400)", "theme": "dark", "fg": "on", "bg": "400" },
         { "label": "Hover (on sobre 600)", "theme": "both", "fg": "on", "bg": "600" },
         { "label": "Pressionado (on sobre 700)", "theme": "both", "fg": "on", "bg": "700" },
         { "label": "Texto de marca (500 sobre o fundo)", "theme": "light", "fg": "500", "bg": "{color.background.default}" },

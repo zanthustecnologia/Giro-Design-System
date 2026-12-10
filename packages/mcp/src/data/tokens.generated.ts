@@ -190,6 +190,7 @@ export const GENERATED_CORE_TOKEN_NAMES: string[] = [
   '--border-width-none',
   '--color-brand-primary-100',
   '--color-brand-primary-300',
+  '--color-brand-primary-400',
   '--color-brand-primary-500',
   '--color-brand-primary-600',
   '--color-brand-primary-700',

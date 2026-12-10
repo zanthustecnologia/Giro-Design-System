@@ -1,6 +1,7 @@
 {
   "color.brand.primary.100": "GiroPalette().brandPrimary100",
   "color.brand.primary.300": "GiroPalette().brandPrimary300",
+  "color.brand.primary.400": "GiroPalette().brandPrimary400",
   "color.brand.primary.500": "GiroPalette().brandPrimary500",
   "color.brand.primary.600": "GiroPalette().brandPrimary600",
   "color.brand.primary.700": "GiroPalette().brandPrimary700",
