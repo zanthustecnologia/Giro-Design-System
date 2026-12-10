@@ -7,8 +7,9 @@
  * - a data de cada versão vem da tag do Git (`@giro-ds/react@12.8.1`) ou, sem tag, da
  *   data escrita no título (`## [0.5.0] - 2026-11-10`).
  *
- * Aceita os dois formatos que existem nos arquivos: o do Changesets (`### Major
- * Changes`, `- abc1234: texto`) e o escrito à mão (`## [x.y.z]`, `### Features`).
+ * Aceita os formatos que existem nos arquivos: o padrão atual, com as seções em
+ * português (docs/changelog.md), o do Changesets (`### Major Changes`,
+ * `- abc1234: texto`) e o antigo escrito à mão (`## [x.y.z]`, `### Features`).
  */
 import { execSync } from 'node:child_process';
 
@@ -212,6 +213,12 @@ export function renderMarkdown(markdown: string) {
 /* ------------------------------------------------------------------ */
 
 const SECTIONS: Record<string, { kind: ChangeKind; label: string }> = {
+  // Padrão atual (docs/changelog.md), em português.
+  'Mudanças incompatíveis': { kind: 'breaking', label: 'Mudanças incompatíveis' },
+  Novidades: { kind: 'feature', label: 'Novidades' },
+  Correções: { kind: 'fix', label: 'Correções' },
+  Descontinuados: { kind: 'deprecated', label: 'Descontinuados' },
+  // Formatos antigos e o do Changesets, em inglês.
   'Major Changes': { kind: 'breaking', label: 'Mudanças incompatíveis' },
   'Breaking Changes': { kind: 'breaking', label: 'Mudanças incompatíveis' },
   Removed: { kind: 'breaking', label: 'Removido' },
@@ -222,7 +229,7 @@ const SECTIONS: Record<string, { kind: ChangeKind; label: string }> = {
   'Bug Fixes': { kind: 'fix', label: 'Correções' },
   Fixed: { kind: 'fix', label: 'Correções' },
   Changed: { kind: 'change', label: 'Alterações' },
-  Deprecated: { kind: 'deprecated', label: 'Descontinuado' },
+  Deprecated: { kind: 'deprecated', label: 'Descontinuados' },
 };
 
 const VERSION = /^## \[?(\d+\.\d+\.\d+)\]?(?:\s+-\s+(\d{4}-\d{2}-\d{2}))?/;
