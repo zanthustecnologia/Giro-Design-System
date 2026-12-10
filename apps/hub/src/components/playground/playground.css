@@ -542,15 +542,18 @@ legend.pg-fieldTitle {
   gap: 16px;
 }
 
-/* Lista Flutter: o Widgetbook num quadro do tamanho da tela, que rola por dentro. */
+/* Lista Flutter: a caixa tem a altura da lista inteira; o quadro, a da janela, preso no topo
+ * (por baixo do header de vidro) enquanto a página rola. Ver FlutterList.jsx. */
 .pg-flutter {
-  padding-top: var(--space-stack-md);
+  min-height: 100vh;
 }
 
 .pg-flutterFrame {
+  position: sticky;
+  top: 0;
   display: block;
   width: 100%;
-  height: max(480px, calc(100vh - 160px));
+  height: 100vh;
   border: 0;
   background: var(--color-background-default);
 }

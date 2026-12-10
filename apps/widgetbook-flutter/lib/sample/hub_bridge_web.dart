@@ -23,17 +23,24 @@ bool hubIsDark() {
   }
 }
 
-/// O salto do Playground chega como mensagem `giro-jump:<componente>`, só da mesma origem.
-void listenHubJump(void Function(String name) onJump) {
-  const prefix = 'giro-jump:';
-  final origin = ((globalContext['location'] as JSObject)['origin'] as JSString).toDart;
+String get _origin => ((globalContext['location'] as JSObject)['origin'] as JSString).toDart;
+
+/// Mensagens de texto da página em volta, só da mesma origem.
+void listenHub(void Function(String message) onMessage) {
+  final origin = _origin;
   void handle(JSObject event) {
     if ((event['origin'] as JSString?)?.toDart != origin) return;
     final data = event['data'];
     if (data == null || !data.typeofEquals('string')) return;
-    final text = (data as JSString).toDart;
-    if (text.startsWith(prefix)) onJump(text.substring(prefix.length));
+    onMessage((data as JSString).toDart);
   }
 
   globalContext.callMethod('addEventListener'.toJS, 'message'.toJS, handle.toJS);
+}
+
+/// Mensagem de texto para a página em volta (a mesma origem).
+void postToHub(String message) {
+  try {
+    (globalContext['parent'] as JSObject).callMethod('postMessage'.toJS, message.toJS, _origin.toJS);
+  } catch (_) {}
 }
