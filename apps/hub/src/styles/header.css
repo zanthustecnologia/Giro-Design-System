@@ -12,6 +12,11 @@
   transition: width 0.3s ease, max-width 0.3s ease;
 }
 
+/* A borda do header é mais forte que a do vidro padrão: 12% nos dois temas. */
+.header.hub-glass {
+  border-color: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
 .header--scrolled {
   width: calc(100% - 48px);
   max-width: 1152px;
