@@ -528,5 +528,26 @@ describe('Button', () => {
       const tooltipTrigger = container.querySelector('[data-state]');
       expect(tooltipTrigger).not.toBeInTheDocument();
     });
+
+    it('não deve envolver com Tooltip quando está desabilitado', () => {
+      const { container } = render(
+        <Button disabled tooltipText="Ajuda">Salvar</Button>
+      );
+      const tooltipTrigger = container.querySelector('[data-state]');
+      expect(tooltipTrigger).not.toBeInTheDocument();
+    });
+
+    it('não abre o tooltip ao hover quando está desabilitado', async () => {
+      render(<Button disabled tooltipText="Ajuda">Salvar</Button>);
+
+      await userEvent.hover(screen.getByRole('button', { name: 'Salvar' }));
+      // Espera além do delay padrão de abertura do Radix (700ms) antes de afirmar que não abriu
+      await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
+    });
+
+    it('mantém tooltipText como nome acessível do botão icon-only desabilitado', () => {
+      render(<Button iconOnly disabled icon={<TestIcon />} tooltipText="Adicionar item" />);
+      expect(screen.getByRole('button', { name: 'Adicionar item' })).toBeInTheDocument();
+    });
   });
 });

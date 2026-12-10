@@ -209,7 +209,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
     return {};
   };
 
-  if (tooltipText && !loading) {
+  if (tooltipText && !loading && !disabled) {
     return (
       <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign}>
         <Component

@@ -360,6 +360,12 @@ describe('ToggleButton', () => {
       const wrapper = screen.getByTestId('tooltip-wrapper');
       expect(wrapper.querySelector('button')).toBeInTheDocument();
     });
+
+    it('não deve renderizar Tooltip quando está desabilitado', () => {
+      render(<ToggleButton tooltipText="Dica" label="Toggle" disabled />);
+      expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Toggle' })).toBeDisabled();
+    });
   });
 
   // -------------------------------------------------------------------------
@@ -735,6 +741,24 @@ describe('ToggleButton', () => {
     it('não deve renderizar Tooltip quando tooltipText não é fornecido no modo combined', () => {
       render(<ToggleButton mode="combined" items={items} />);
       expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
+    });
+
+    it('não deve renderizar Tooltip quando o grupo está desabilitado', () => {
+      render(
+        <ToggleButton mode="combined" items={items} tooltipText="Dica do grupo" disabled />,
+      );
+      expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
+    });
+
+    it('mantém o Tooltip do grupo quando só um item está desabilitado', () => {
+      render(
+        <ToggleButton
+          mode="combined"
+          items={items.map((item, i) => (i === 0 ? { ...item, disabled: true } : item))}
+          tooltipText="Dica do grupo"
+        />,
+      );
+      expect(screen.getByTestId('tooltip-wrapper')).toBeInTheDocument();
     });
   });
 });
