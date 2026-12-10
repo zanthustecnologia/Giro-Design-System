@@ -110,14 +110,12 @@
   text-underline-offset: 6px;
 }
 
-/* Conteúdo do Popover: a lista de páginas do grupo. */
+/* Conteúdo do Popover: a lista de páginas do grupo, no vidro de leitura (.hub-glass-leitura). */
 .navmenu {
-  --popover-background: var(--color-surface-default);
   /* Acima do dock do canto (Usar com IA), como o header. O Radix leva o valor ao invólucro. */
   z-index: 100;
   min-width: 280px;
   padding: var(--space-inset-xs);
-  border: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 /*

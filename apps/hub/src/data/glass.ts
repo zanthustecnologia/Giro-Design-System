@@ -6,7 +6,8 @@
  * Ainda não há tokens de vidro: o desfoque está em px, o véu e a borda são tokens de cor
  * misturados com transparente, e o brilho e o grão são valores soltos. Padrão, leitura e tela
  * inteira são os que o Hub usa hoje, escritos à mão no CSS dele (o padrão em .hub-glass, no
- * global.css; leitura em ai-fab.css; tela inteira em feedback.css): ao mudar um valor aqui, mude
+ * global.css; leitura em .hub-glass-leitura, no global.css, usada pelo menu do header e pelo balão e o
+ * console da Chu; tela inteira em feedback.css): ao mudar um valor aqui, mude
  * lá também, até os tokens chegarem. Sobre imagem não tem uso no Hub desde que o destaque do blog
  * perdeu o vidro.
  *

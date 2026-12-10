@@ -78,7 +78,7 @@ const Group = ({ group, pathname, hover }: { group: NavGroup; pathname: string; 
       // O menu em colunas (Fundamentos) abre centralizado no item, para caber no header.
       align={group.sections ? 'center' : 'start'}
       sideOffset={10}
-      className="navmenu"
+      className="navmenu hub-glass-leitura"
       open={isOpen}
       onOpenChange={(next) => (next ? hover.open(group.label, false) : hover.close())}
       // Aberto pelo mouse, o foco fica onde está; pelo clique ou teclado, entra no menu.

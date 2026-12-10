@@ -800,7 +800,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
         {/* Ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
         <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} secrets="corner" />
         <span className="aifab__label">Leve o Giro para a sua IA</span>
-        <span className="aifab__bubble" aria-hidden="true" data-show={bubble || undefined}>
+        <span className="aifab__bubble hub-glass-leitura" aria-hidden="true" data-show={bubble || undefined}>
           {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
           {bubbleLine.turn > 0 && (
             <Typed key={bubbleLine.turn} text={bubbleLine.text} onDone={bubbleSaid} onSyllable={() => pulse(PERSONA_MOTION.impulse.syllable)} />
@@ -811,7 +811,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       {phase !== 'closed' && (
         <div
           ref={panel}
-          className="aiconsole"
+          className="aiconsole hub-glass-leitura"
           data-phase={phase}
           data-state={state}
           role="dialog"

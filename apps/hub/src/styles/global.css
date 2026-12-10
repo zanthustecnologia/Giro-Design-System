@@ -132,6 +132,18 @@ img, svg {
   box-shadow: var(--shadow-raised), inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
 }
 
+/*
+ * O vidro de leitura (data/glass.ts): o véu da superfície, quase opaco, para frases e listas
+ * sobre a página. O menu do header, o balão e o console da Chu. A sombra fica com cada um:
+ * o balão usa raised; o que se sobrepõe à página (menu e console), overlay.
+ */
+.hub-glass-leitura {
+  background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
 /* O grão: ruído fractal em SVG a 4%, por cima do véu e por baixo do conteúdo. */
 .hub-glass::after {
   content: '';
