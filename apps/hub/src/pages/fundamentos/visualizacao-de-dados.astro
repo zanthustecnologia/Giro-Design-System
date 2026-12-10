@@ -16,21 +16,21 @@ const FORMS = [
   { job: 'Ler muitos valores exatos', form: 'Tabela', not: 'Gráfico com um número em cada ponto' },
 ];
 
-// Vendas por loja (R$ mil), já em ordem. O exemplo destaca a loja Centro.
-const STORES = [
-  { name: 'Centro', value: 48 },
-  { name: 'Norte', value: 41 },
-  { name: 'Sul', value: 33 },
-  { name: 'Leste', value: 27 },
-  { name: 'Oeste', value: 19 },
+// Componentes do Giro em uso por projeto, já em ordem. O exemplo destaca o Aurora.
+const PROJECTS = [
+  { name: 'Aurora', value: 48 },
+  { name: 'Brisa', value: 41 },
+  { name: 'Cais', value: 33 },
+  { name: 'Duna', value: 27 },
+  { name: 'Eco', value: 19 },
 ];
-const STORE_MAX = 50;
+const PROJECT_MAX = 50;
 const RAINBOW = ['brand', 'success', 'alert', 'secondary', 'strong'];
 
-// Sete dias: vendas (R$ mil) e pedidos. Escalas diferentes: o exemplo ruim usa dois eixos.
+// Sete dias: visitas à documentação (mil) e comentários de revisão. Escalas diferentes: o exemplo ruim usa dois eixos.
 const DAYS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
-const SALES = [32, 35, 31, 40, 44, 52, 48];
-const RECEIPTS = [410, 470, 380, 450, 520, 580, 530];
+const VISITS = [32, 35, 31, 40, 44, 52, 48];
+const COMMENTS = [410, 470, 380, 450, 520, 580, 530];
 const line = (values: number[], max: number, width: number, height: number) =>
   values
     .map((value, index) => {
@@ -75,7 +75,7 @@ const CHECKLIST: [string, string[]][] = [
 
 <FoundationLayout
   slug="visualizacao-de-dados"
-  intro="Painéis respondem a perguntas: quanto vendeu, qual loja foi melhor, o que mudou. Um bom gráfico responde em um segundo. Esta página mostra como escolher a forma, usar a cor e rotular, com os tokens do Giro."
+  intro="Painéis respondem a perguntas: quanto o design system é usado, qual projeto avançou mais, o que mudou. Um bom gráfico responde em um segundo. Esta página mostra como escolher a forma, usar a cor e rotular, com os tokens do Giro."
 >
   <section class="fsection" aria-labelledby="forma">
     <h2 class="fsection__title" id="forma">Escolha a forma</h2>
@@ -114,17 +114,17 @@ const CHECKLIST: [string, string[]][] = [
     </p>
     <div class="pstats" inert aria-hidden="true">
       <div class="pstat">
-        <span class="pstat__label">Vendas hoje</span>
-        <span class="pstat__value">R$ 48.230</span>
+        <span class="pstat__label">Telas revisadas hoje</span>
+        <span class="pstat__value">1.248</span>
         <span class="pstat__delta"><ArrowUp16Regular /> 12% em relação a ontem</span>
       </div>
       <div class="pstat">
-        <span class="pstat__label">Ticket médio</span>
-        <span class="pstat__value">R$ 86,40</span>
+        <span class="pstat__label">Tempo médio de revisão</span>
+        <span class="pstat__value">2h 40min</span>
         <span class="pstat__delta pstat__delta--flat">Igual a ontem</span>
       </div>
       <div class="pstat">
-        <span class="pstat__label">Pedidos</span>
+        <span class="pstat__label">Comentários</span>
         <span class="pstat__value">558</span>
         <span class="pstat__delta"><ArrowUp16Regular /> 31 a mais que ontem</span>
       </div>
@@ -132,7 +132,7 @@ const CHECKLIST: [string, string[]][] = [
     <ul class="rules">
       <li>A variação tem seta e texto. A cor de sucesso ou alerta só entra se subir for bom ou ruim de verdade.</li>
       <li>Sempre diga a base da comparação: “em relação a ontem”, “à mesma semana do ano passado”.</li>
-      <li>Números com algarismos de mesma largura e no padrão brasileiro: “R$ 48.230”.</li>
+      <li>Números com algarismos de mesma largura e no padrão brasileiro: “1.248”, “R$ 86,40”.</li>
     </ul>
   </section>
 
@@ -142,28 +142,28 @@ const CHECKLIST: [string, string[]][] = [
       Cor chama o olho. Se tudo tem cor, nada se destaca. Na maior parte dos gráficos, uma cor basta: a do que importa.
     </p>
     <div class="dodont">
-      <DoDont good={false} text="Uma cor por loja, inclusive as de sucesso e alerta. Parece que a Sul tem um problema, e o olho não sabe para onde ir.">
+      <DoDont good={false} text="Uma cor por projeto, inclusive as de sucesso e alerta. Parece que o Cais tem um problema, e o olho não sabe para onde ir.">
         <span class="pbars">
-          {STORES.map((store, index) => (
+          {PROJECTS.map((project, index) => (
             <span class="pbars__row">
-              <span class="pbars__name">{store.name}</span>
+              <span class="pbars__name">{project.name}</span>
               <span class="pbars__track">
-                <span class:list={['pbars__bar', `pbars__bar--${RAINBOW[index]}`]} style={`width: ${(store.value / STORE_MAX) * 100}%`} />
+                <span class:list={['pbars__bar', `pbars__bar--${RAINBOW[index]}`]} style={`width: ${(project.value / PROJECT_MAX) * 100}%`} />
               </span>
-              <span class="pbars__value">{store.value}</span>
+              <span class="pbars__value">{project.value}</span>
             </span>
           ))}
         </span>
       </DoDont>
-      <DoDont good text="A loja Centro na cor da marca; as outras em cinza, como contexto. O valor aparece só onde importa.">
+      <DoDont good text="O projeto Aurora na cor da marca; as outras em cinza, como contexto. O valor aparece só onde importa.">
         <span class="pbars">
-          {STORES.map((store, index) => (
+          {PROJECTS.map((project, index) => (
             <span class="pbars__row">
-              <span class="pbars__name">{store.name}</span>
+              <span class="pbars__name">{project.name}</span>
               <span class="pbars__track">
-                <span class:list={['pbars__bar', index === 0 ? 'pbars__bar--brand' : 'pbars__bar--strong']} style={`width: ${(store.value / STORE_MAX) * 100}%`} />
+                <span class:list={['pbars__bar', index === 0 ? 'pbars__bar--brand' : 'pbars__bar--strong']} style={`width: ${(project.value / PROJECT_MAX) * 100}%`} />
               </span>
-              <span class="pbars__value">{index === 0 ? `R$ ${store.value} mil` : ''}</span>
+              <span class="pbars__value">{index === 0 ? project.value : ''}</span>
             </span>
           ))}
         </span>
@@ -185,21 +185,21 @@ const CHECKLIST: [string, string[]][] = [
       Medidas diferentes ficam em gráficos diferentes.
     </p>
     <div class="dodont">
-      <DoDont good={false} text="Vendas em reais à esquerda e pedidos à direita. As linhas se cruzam no meio da semana, mas isso não quer dizer nada.">
+      <DoDont good={false} text="Visitas em milhares à esquerda e comentários à direita. As linhas se cruzam no meio da semana, mas isso não quer dizer nada.">
         <span class="pchart">
           <svg viewBox="0 0 320 160" role="presentation">
             {GRID.map((step) => <line class="pchart__grid" x1="8" x2="312" y1={152 - step * 144} y2={152 - step * 144} />)}
-            <polyline class="pchart__line pchart__line--brand" points={line(SALES, 60, 320, 160)} />
-            <polyline class="pchart__line pchart__line--strong" points={line(RECEIPTS, 700, 320, 160)} />
+            <polyline class="pchart__line pchart__line--brand" points={line(VISITS, 60, 320, 160)} />
+            <polyline class="pchart__line pchart__line--strong" points={line(COMMENTS, 700, 320, 160)} />
           </svg>
-          <span class="pchart__axes"><span>R$ 60 mil</span><span>700 pedidos</span></span>
+          <span class="pchart__axes"><span>60 mil</span><span>700 comentários</span></span>
         </span>
       </DoDont>
       <DoDont good text="Dois gráficos pequenos, cada um com a sua escala e o seu título. A semana se lê do mesmo jeito nos dois.">
         <span class="pmultiples">
           {[
-            { title: 'Vendas (R$ mil)', values: SALES, max: 60, label: 'R$ 48 mil' },
-            { title: 'Pedidos', values: RECEIPTS, max: 600, label: '530' },
+            { title: 'Visitas (mil)', values: VISITS, max: 60, label: '48 mil' },
+            { title: 'Comentários', values: COMMENTS, max: 600, label: '530' },
           ].map((chart) => (
             <span class="pchart pchart--small">
               <span class="pchart__title">{chart.title}</span>
@@ -243,9 +243,9 @@ const CHECKLIST: [string, string[]][] = [
     <ul class="rules">
       <li>Os dados também estão numa tabela, ao lado ou num botão “Ver como tabela”.</li>
       <li>Gráfico interativo mostra o valor exato no tooltip, com o mouse e com o foco do teclado.</li>
-      <li>O gráfico tem um texto alternativo que diz a conclusão: “Vendas subiram 12% na semana, com pico no sábado.”</li>
-      <li>Filtros de período e de loja ficam numa linha, acima de todos os gráficos que eles afetam.</li>
-      <li>Ao filtrar, cada série mantém a cor. A loja que era azul continua azul.</li>
+      <li>O gráfico tem um texto alternativo que diz a conclusão: “As visitas subiram 12% na semana, com pico no sábado.”</li>
+      <li>Filtros de período e de projeto ficam numa linha, acima de todos os gráficos que eles afetam.</li>
+      <li>Ao filtrar, cada série mantém a cor. O projeto que era azul continua azul.</li>
     </ul>
   </section>
 

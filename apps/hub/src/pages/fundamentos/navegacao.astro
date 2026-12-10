@@ -13,16 +13,16 @@ const QUESTIONS = [
 ];
 
 const LEVELS = [
-  { level: 'Seção', example: 'Vendas, Produtos, Clientes', arrive: 'Pelo menu lateral.', back: 'É o topo: não há para onde voltar.' },
-  { level: 'Lista', example: 'Pedidos de venda', arrive: 'Pelo item do menu ou pela visão geral da seção.', back: 'Pelo menu.' },
-  { level: 'Detalhe', example: 'Pedido 10482', arrive: 'Pela linha da lista.', back: 'Pelo caminho ou pelo voltar, com os filtros da lista no lugar.' },
-  { level: 'Edição', example: 'Editar o endereço de entrega', arrive: 'Pela ação no detalhe.', back: 'Salvar ou cancelar devolve ao detalhe.' },
+  { level: 'Seção', example: 'Projetos, Biblioteca, Equipe', arrive: 'Pelo menu lateral.', back: 'É o topo: não há para onde voltar.' },
+  { level: 'Lista', example: 'Artefatos do projeto', arrive: 'Pelo item do menu ou pela visão geral da seção.', back: 'Pelo menu.' },
+  { level: 'Detalhe', example: 'Tela de cadastro', arrive: 'Pela linha da lista.', back: 'Pelo caminho ou pelo voltar, com os filtros da lista no lugar.' },
+  { level: 'Edição', example: 'Editar a descrição da tela', arrive: 'Pela ação no detalhe.', back: 'Salvar ou cancelar devolve ao detalhe.' },
 ];
 
 const CONTAINERS = [
-  { name: 'Drawer', when: 'Detalhe ou edição rápida, mantendo a lista à vista.', example: 'Ver um pedido sem perder a posição na lista.' },
+  { name: 'Drawer', when: 'Detalhe ou edição rápida, mantendo a lista à vista.', example: 'Ver um artefato sem perder a posição na lista.' },
   { name: 'Modal', when: 'Tarefa curta e focada, que precisa terminar antes de seguir.', example: 'Informar o motivo de um cancelamento.' },
-  { name: 'Página', when: 'Tarefa longa, com endereço próprio, que pode ser compartilhada ou retomada.', example: 'Cadastrar um produto com fotos, preços e impostos.' },
+  { name: 'Página', when: 'Tarefa longa, com endereço próprio, que pode ser compartilhada ou retomada.', example: 'Criar um projeto com equipe, prazos e arquivos.' },
 ];
 
 const CHECKLIST: [string, string[]][] = [
@@ -99,7 +99,7 @@ const CHECKLIST: [string, string[]][] = [
     </table>
     <ul class="rules">
       <li>Quatro níveis bastam. Se precisar de um quinto, a tarefa provavelmente cabe num Drawer ou numa aba.</li>
-      <li>Do terceiro nível em diante, mostre o caminho acima do título: “Vendas / Pedidos / Pedido 10482”.</li>
+      <li>Do terceiro nível em diante, mostre o caminho acima do título: “Projetos / Aurora / Tela de cadastro”.</li>
     </ul>
   </section>
 
@@ -111,24 +111,24 @@ const CHECKLIST: [string, string[]][] = [
     <div class="dodont">
       <DoDont good={false} text="Oito itens soltos, com nomes de sistema. A pessoa lê a lista toda a cada vez, e “Cadastros” não diz o que tem dentro.">
         <span class="pnav">
-          {['Cadastros', 'Movimentos', 'Consultas', 'Rotinas', 'Parâmetros', 'Utilitários', 'Integrações', 'Relatórios'].map((name) => (
+          {['Cadastros', 'Processos', 'Consultas', 'Rotinas', 'Parâmetros', 'Utilitários', 'Integrações', 'Relatórios'].map((name) => (
             <span class="pnav__item">{name}</span>
           ))}
         </span>
       </DoDont>
       <DoDont good text="Poucos grupos, com o nome do que a pessoa gerencia. O item atual fica marcado, com o mesmo nome do título da página.">
         <span class="pnav">
-          <span class="pnav__item">Vendas</span>
-          <span class="pnav__item pnav__item--current">Pedidos</span>
-          <span class="pnav__item">Produtos</span>
-          <span class="pnav__item">Clientes</span>
-          <span class="pnav__item">Financeiro</span>
+          <span class="pnav__item">Projetos</span>
+          <span class="pnav__item pnav__item--current">Artefatos</span>
+          <span class="pnav__item">Biblioteca</span>
+          <span class="pnav__item">Equipe</span>
+          <span class="pnav__item">Configurações</span>
         </span>
       </DoDont>
     </div>
     <ul class="rules">
       <li>Até sete itens no primeiro nível. Mais do que isso, agrupe.</li>
-      <li>Nomes pelo que a pessoa gerencia (“Pedidos”, “Clientes”), não pelo tipo de tela do sistema (“Cadastros”, “Movimentos”).</li>
+      <li>Nomes pelo que a pessoa gerencia (“Artefatos”, “Projetos”), não pelo tipo de tela do sistema (“Cadastros”, “Rotinas”).</li>
       <li>O item atual fica marcado com <code>aria-current="page"</code>, não só com cor.</li>
       <li>Nas larguras menores, o menu vai para um <code>Drawer</code>. Veja <a href="/fundamentos/layout#adaptar">Layout</a>.</li>
     </ul>
@@ -169,7 +169,7 @@ const CHECKLIST: [string, string[]][] = [
       Abas mostram partes do mesmo assunto; etapas dividem uma tarefa longa. As duas reduzem o que aparece de uma vez.
     </p>
     <ul class="rules">
-      <li>Abas para vistas do mesmo registro, em qualquer ordem: “Dados”, “Pedidos”, “Histórico”. Trocar de aba não perde o que foi digitado.</li>
+      <li>Abas para vistas do mesmo registro, em qualquer ordem: “Dados”, “Comentários”, “Histórico”. Trocar de aba não perde o que foi digitado.</li>
       <li>Etapas só quando cada uma depende da anterior. Mostre a posição (“Etapa 2 de 4”) e deixe voltar sem perder dados.</li>
       <li>Para duas ou três vistas do mesmo conteúdo, como lista e grade, use <code>ToggleButton</code>. Na <code>TableV2</code>, a prop <code>viewToggle</code>.</li>
       <li>O Giro ainda não tem <code>Tabs</code>, <code>Breadcrumb</code> nem <code>Stepper</code>. Se o seu produto precisa, peça pelo <a href="/contribua">Contribua</a>.</li>
