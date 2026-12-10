@@ -11,7 +11,7 @@ export default function FocusDemo() {
         <kbd className="key">Tab</kbd>. O foco aparece em cada elemento.
       </p>
       <div className="focus-demo__stage">
-        <TextField label="Nome da loja" placeholder="Ex.: Loja Centro" value={name} onChange={setName} />
+        <TextField label="Nome do projeto" placeholder="Ex.: Projeto Aurora" value={name} onChange={setName} />
         <Checkbox label="Enviar para revisão" />
         <div className="focus-demo__actions">
           <Button variant="outlined">Cancelar</Button>

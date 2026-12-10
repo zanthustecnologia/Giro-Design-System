@@ -107,9 +107,9 @@ function Variant({ name, children, column = false }) {
 /* ------------------------------------------------------------------ */
 
 const selectItems = [
-  { text: 'Loja Centro', value: 'centro' },
-  { text: 'Loja Norte', value: 'norte' },
-  { text: 'Loja Sul', value: 'sul' },
+  { text: 'Projeto Aurora', value: 'aurora' },
+  { text: 'Projeto Brisa', value: 'brisa' },
+  { text: 'Projeto Cais', value: 'cais' },
 ];
 
 const selectIconItems = [
@@ -119,10 +119,10 @@ const selectIconItems = [
 ];
 
 const filterItems = [
-  { id: 'ativo', text: 'Ativo' },
-  { id: 'pendente', text: 'Pendente', subText: 'Aguardando retorno' },
-  { id: 'cancelado', text: 'Cancelado' },
-  { id: 'bloqueado', text: 'Bloqueado', disabled: true },
+  { id: 'rascunho', text: 'Rascunho' },
+  { id: 'revisao', text: 'Em revisão', subText: 'Aguardando comentários' },
+  { id: 'aprovado', text: 'Aprovado' },
+  { id: 'arquivado', text: 'Arquivado', disabled: true },
 ];
 
 const menuItems = [
@@ -144,40 +144,40 @@ const radioItems = [
 ];
 
 const statusVariant = {
-  'Sem retorno': 'neutral',
-  Processado: 'success',
-  Cancelado: 'alert',
-  'Em andamento': 'brand',
+  Rascunho: 'neutral',
+  Aprovado: 'success',
+  Descartado: 'alert',
+  'Em revisão': 'brand',
 };
 
 const tableData = [
   {
     id: 1,
     criacao: '18/11/2026 12:59',
-    loja: 'Loja Centro',
-    tipo: 'Movimento',
-    situacao: 'Sem retorno',
+    projeto: 'Projeto Aurora',
+    etapa: 'Wireframe',
+    situacao: 'Rascunho',
   },
   {
     id: 2,
     criacao: '18/11/2026 12:55',
-    loja: 'Loja Norte',
-    tipo: 'Vendas',
-    situacao: 'Processado',
+    projeto: 'Projeto Brisa',
+    etapa: 'Protótipo',
+    situacao: 'Aprovado',
   },
   {
     id: 3,
     criacao: '17/11/2026 15:06',
-    loja: 'Loja Sul',
-    tipo: 'Movimento',
-    situacao: 'Cancelado',
+    projeto: 'Projeto Cais',
+    etapa: 'Wireframe',
+    situacao: 'Descartado',
   },
   {
     id: 4,
     criacao: '16/11/2026 12:09',
-    loja: 'Loja Centro',
-    tipo: 'Estoque',
-    situacao: 'Em andamento',
+    projeto: 'Projeto Aurora',
+    etapa: 'Interface',
+    situacao: 'Em revisão',
   },
 ];
 
@@ -187,9 +187,9 @@ const tableColumns = [
     header: 'Criação',
     cell: (info) => info.getValue(),
   }),
-  col.accessor('loja', { header: 'Loja', cell: (info) => info.getValue() }),
-  col.accessor('tipo', {
-    header: 'Tipo de movimento',
+  col.accessor('projeto', { header: 'Projeto', cell: (info) => info.getValue() }),
+  col.accessor('etapa', {
+    header: 'Etapa',
     cell: (info) => info.getValue(),
   }),
   col.accessor('situacao', {
@@ -260,9 +260,9 @@ function Overlays() {
           <Button onClick={() => setDialog(true)}>Abrir dialog</Button>
           <Dialog
             show={dialog}
-            title="Cancelar reprocessamento?"
+            title="Descartar artefato?"
             bodyContent="Essa ação não pode ser desfeita."
-            textPrimaryAction="Cancelar reprocessamento"
+            textPrimaryAction="Descartar artefato"
             textSecondaryAction="Voltar"
             onPrimaryAction={() => setDialog(false)}
             onSecondaryAction={() => setDialog(false)}
@@ -276,7 +276,7 @@ function Overlays() {
           <Modal
             isOpen={modal}
             onClose={() => setModal(false)}
-            title="Importar CSV"
+            title="Importar ícones"
             footer={
               <>
                 <Button variant="outlined" onClick={() => setModal(false)}>
@@ -287,10 +287,10 @@ function Overlays() {
             }
           >
             <div className="pg-stack">
-              <TextField label="Nome do arquivo" placeholder="movimentos.csv" />
+              <TextField label="Nome do conjunto" placeholder="Ícones de navegação" />
               <FileUpload
                 description="Arraste o arquivo ou clique para selecionar"
-                accept=".csv"
+                accept=".svg"
               />
             </div>
           </Modal>
@@ -303,11 +303,11 @@ function Overlays() {
           <Drawer
             isOpen={drawer}
             onClose={() => setDrawer(false)}
-            title="Detalhes do reprocessamento"
+            title="Detalhes do artefato"
             footer={<Button onClick={() => setDrawer(false)}>Fechar</Button>}
           >
             <div className="pg-stack">
-              <TextField label="Loja" value="Loja Centro" readOnly />
+              <TextField label="Projeto" value="Projeto Aurora" readOnly />
               <Select
                 variant="text"
                 label="Situação"
@@ -316,7 +316,7 @@ function Overlays() {
               />
               <Callout
                 variant="brand"
-                text="Os documentos serão reprocessados em segundo plano."
+                text="As telas serão exportadas em segundo plano."
               />
             </div>
           </Drawer>
@@ -331,7 +331,7 @@ function Table() {
   const data = useMemo(
     () =>
       tableData.filter((row) =>
-        row.loja.toLowerCase().includes(search.toLowerCase())
+        row.projeto.toLowerCase().includes(search.toLowerCase())
       ),
     [search]
   );
@@ -345,7 +345,7 @@ function Table() {
           enableSorting
           rowSelection={{}}
           header={{
-            searchPlaceholder: 'Buscar reprocessamentos',
+            searchPlaceholder: 'Buscar artefatos',
             onSearchChange: setSearch,
             filterItems: [
               {
@@ -376,8 +376,8 @@ function Table() {
         <TableV2
           columns={tableColumns}
           data={[]}
-          emptyTitle="Nenhum reprocessamento"
-          emptyText="Crie um novo reprocessamento para começar."
+          emptyTitle="Nenhum artefato"
+          emptyText="Crie um artefato para começar."
         />
       </Variant>
     </Section>
@@ -569,10 +569,10 @@ export default function Playground({ children }) {
                 ))}
                 <Variant name="Com tooltip">
                   <Button
-                    tooltipText="Cria um novo reprocessamento"
+                    tooltipText="Cria um artefato"
                     icon={<Add16Regular />}
                   >
-                    Novo reprocessamento
+                    Novo artefato
                   </Button>
                 </Variant>
               </Section>
@@ -654,7 +654,7 @@ export default function Playground({ children }) {
               <Section name="Chips">
                 {['neutral', 'brand', 'success', 'alert'].map((variant) => (
                   <Variant key={variant} name={variant}>
-                    <Chips variant={variant}>Sem retorno</Chips>
+                    <Chips variant={variant}>Rascunho</Chips>
                     <Chips variant={variant} leftIcon={<Star16Regular />}>
                       Com ícone
                     </Chips>
@@ -698,8 +698,8 @@ export default function Playground({ children }) {
                 <Variant name="Padrão" column>
                   <FileUpload
                     description="Arraste o arquivo ou clique para selecionar"
-                    helperText="CSV até 5 MB"
-                    accept=".csv"
+                    helperText="SVG até 5 MB"
+                    accept=".svg"
                   />
                 </Variant>
                 <Variant name="Erro" column>
@@ -768,10 +768,10 @@ export default function Playground({ children }) {
                     appliedFilterCount={2}
                   >
                     <div className="pg-stack">
-                      <Checkbox label="Somente ativos" defaultChecked />
+                      <Checkbox label="Somente abertos" defaultChecked />
                       <Select
                         variant="text"
-                        label="Loja"
+                        label="Projeto"
                         items={selectItems}
                         placeholder="Selecione"
                       />
@@ -885,7 +885,7 @@ export default function Playground({ children }) {
 
               <Section name="Search">
                 <Variant name="Estados">
-                  <Search placeholder="Buscar reprocessamentos" />
+                  <Search placeholder="Buscar artefatos" />
                   <Search placeholder="Desabilitado" disabled />
                 </Variant>
               </Section>
@@ -894,9 +894,9 @@ export default function Playground({ children }) {
                 <Variant name="text / icon / checkbox">
                   <Select
                     variant="text"
-                    label="Loja"
+                    label="Projeto"
                     items={selectItems}
-                    placeholder="Selecionar loja"
+                    placeholder="Selecionar projeto"
                     required
                   />
                   <Select
@@ -909,9 +909,9 @@ export default function Playground({ children }) {
                     variant="checkbox"
                     multiple
                     search
-                    label="Lojas"
+                    label="Projetos"
                     items={selectItems}
-                    placeholder="Selecionar lojas"
+                    placeholder="Selecionar projetos"
                   />
                 </Variant>
                 <Variant name="Ajuda / Erro / Desabilitado">
@@ -975,7 +975,7 @@ export default function Playground({ children }) {
 
               <Section name="TextField">
                 <Variant name="Estados">
-                  <TextField label="PDV" placeholder="Ex.: 1" required />
+                  <TextField label="Nome da tela" placeholder="Ex.: Cadastro" required />
                   <TextField
                     label="Com ajuda"
                     placeholder="Documentos"

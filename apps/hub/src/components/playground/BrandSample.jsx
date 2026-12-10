@@ -30,23 +30,23 @@ function Sample({ scheme, label }) {
       <figcaption className="pg-schemeLabel">{label}</figcaption>
       <div className="pg-schemeBody">
         <div>
-          <p className="pg-schemeTitle">Reprocessar movimentos</p>
+          <p className="pg-schemeTitle">Revisar artefatos</p>
           <p className="pg-schemeText">
-            Loja Centro · 18/11/2026 · <span className="pg-schemeBrand">4 pendentes</span>
+            Projeto Aurora · 18/11/2026 · <span className="pg-schemeBrand">4 comentários</span>
           </p>
         </div>
-        <TextField label="Loja" value="Loja Centro" readOnly />
+        <TextField label="Projeto" value="Projeto Aurora" readOnly />
         <div className="pg-schemeRow">
-          <Checkbox label="Somente ativos" defaultChecked />
+          <Checkbox label="Somente abertos" defaultChecked />
           <Switch defaultChecked aria-label="Notificar" />
         </div>
         <div className="pg-schemeRow">
-          <Chips variant="brand">Em andamento</Chips>
-          <Chips variant="success">Processado</Chips>
-          <Chips variant="alert">Cancelado</Chips>
+          <Chips variant="brand">Em revisão</Chips>
+          <Chips variant="success">Aprovado</Chips>
+          <Chips variant="alert">Descartado</Chips>
         </div>
         <div className="pg-schemeRow">
-          <Button size="sm">Reprocessar</Button>
+          <Button size="sm">Aprovar</Button>
           <Button size="sm" variant="outlined">
             Cancelar
           </Button>
