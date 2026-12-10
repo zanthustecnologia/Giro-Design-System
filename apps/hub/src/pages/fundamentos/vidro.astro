@@ -13,17 +13,19 @@ import {
   glassSampleStyle,
   type Glass,
 } from '../../data/glass';
-import { dartName } from '../../lib/tokens';
+import { cssVar, dartName } from '../../lib/tokens';
 import '../../styles/token-table.css';
 import '../../styles/guidance.css';
 import '../../styles/glass.css';
 
-// As quatro propriedades do padrão, no formato dos cards de token (Forma e elevação).
+// As quatro propriedades do padrão, no formato dos cards de token (Forma e elevação): o valor,
+// e o mesmo valor em React e em Flutter. Os cards somam uma propriedade por vez; o último é o padrão.
 const PROPERTIES = [
   {
     id: 'blur',
     name: 'Desfoque',
     value: `${GLASS_DEFAULT.blur}px`,
+    react: `backdrop-filter: blur(${GLASS_DEFAULT.blur}px)`,
     dart: `ImageFilter.blur(sigmaX: ${GLASS_DEFAULT.blur}, sigmaY: ${GLASS_DEFAULT.blur})`,
     text: 'Separa o vidro do que passa por trás, sem esconder.',
   },
@@ -31,19 +33,23 @@ const PROPERTIES = [
     id: 'veil',
     name: 'Véu',
     value: 'Nenhum',
-    text: 'Fundo transparente: com texto curto, o desfoque basta.',
+    react: 'background: transparent',
+    dart: 'Colors.transparent',
+    text: 'Com texto curto, o desfoque basta: o fundo fica transparente.',
   },
   {
     id: 'border',
     name: 'Borda',
     value: `${GLASS_BORDER.token} a ${GLASS_BORDER.amount}%`,
-    dart: `textPrimary.withValues(alpha: ${GLASS_BORDER.amount / 100})`,
-    text: 'Marca a beira. Escura no tema claro, clara no escuro.',
+    react: `border-color: color-mix(in srgb, var(${cssVar(GLASS_BORDER.token)}) ${GLASS_BORDER.amount}%, transparent)`,
+    dart: `colors.textPrimary.withValues(alpha: ${GLASS_BORDER.amount / 100})`,
+    text: 'Uma linha fina (border.width.default) marca a beira. Escura no tema claro, clara no escuro.',
   },
   {
     id: 'shadow',
     name: 'Sombra',
     value: GLASS_SHADOW,
+    react: `box-shadow: var(${cssVar(GLASS_SHADOW)})`,
     dart: dartName(GLASS_SHADOW),
     text: 'Levanta o vidro um nível acima da página.',
   },
@@ -87,7 +93,7 @@ const veil = (glass: Glass) => {
   <section class="fsection" aria-labelledby="padrao">
     <h2 class="fsection__title" id="padrao">O padrão</h2>
     <p class="fsection__text">
-      O vidro de uma barra fixa no topo, como o header. Comece sempre por ele e mude só a propriedade que precisar.
+      O vidro de uma barra fixa no topo, como o header. Comece sempre por ele e mude só a propriedade que precisar. Os cards montam o material em quatro etapas, uma propriedade por vez: a borda só aparece na terceira, e a quarta é o padrão completo.
     </p>
 
     <GlassScene kind="page">
@@ -99,18 +105,25 @@ const veil = (glass: Glass) => {
     </GlassScene>
 
     <ul class="ttiles glass-props">
-      {PROPERTIES.map((property) => (
+      {PROPERTIES.map((property, index) => (
         <li class="ttile">
-          <div class="ttile__stage" aria-hidden="true">
+          <div class="ttile__stage gprop-stage" aria-hidden="true">
+            <span class="gprop__step">{index === PROPERTIES.length - 1 ? `${index + 1} · padrão completo` : `${index + 1} · ${index === 0 ? '' : '+ '}${property.name.toLowerCase()}`}</span>
             <span class="gprop">
               <span class="gprop__dot" />
-              <span class:list={['gprop__glass', `gprop__glass--${property.id}`]} />
+              <span
+                class:list={[
+                  'gprop__glass',
+                  PROPERTIES.slice(0, index + 1).map((step) => `gprop__glass--${step.id}`),
+                ]}
+              />
             </span>
           </div>
           <div class="ttile__body">
             <span class="glass-prop__name">{property.name}</span>
             <code class="tname__path">{property.value}</code>
-            {property.dart && <span class="tname__dart">Flutter <code>{property.dart}</code></span>}
+            <span class="tname__dart">React <code>{property.react}</code></span>
+            <span class="tname__dart">Flutter <code>{property.dart}</code></span>
             <p class="ttile__text">{property.text}</p>
           </div>
         </li>
@@ -121,7 +134,7 @@ const veil = (glass: Glass) => {
   <section class="fsection" aria-labelledby="variacoes">
     <h2 class="fsection__title" id="variacoes">Variações</h2>
     <p class="fsection__text">
-      Cada variação parte do padrão e muda o mínimo. Nas amostras, a metade direita está sob o vidro.
+      O padrão e as três variações, lado a lado. Cada variação parte do padrão e muda o mínimo. Nas amostras, a metade direita está sob o vidro; na tela inteira, a amostra toda.
     </p>
 
     <ul class="glass-variants">
@@ -170,8 +183,8 @@ const veil = (glass: Glass) => {
   <section class="fsection" aria-labelledby="plataformas">
     <h2 class="fsection__title" id="plataformas">Nas plataformas</h2>
     <p class="fsection__text">
-      O desfoque e o véu ainda não têm tokens: vão no código com os valores da tabela. Borda, raio e sombra usam os
-      tokens. No Flutter, a sombra (<code>{dartName(GLASS_SHADOW)}</code>) fica fora do recorte, com
+      O desfoque, o véu e a transparência da borda ainda não têm tokens: vão no código com os valores desta
+      página. A cor e a espessura da borda, o raio e a sombra usam tokens. No Flutter, a sombra (<code>{dartName(GLASS_SHADOW)}</code>) fica fora do recorte, com
       <code>BlurStyle.outer</code>, para não aparecer através do vidro.
     </p>
     <div class="platforms">

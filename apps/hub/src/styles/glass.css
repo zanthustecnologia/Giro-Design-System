@@ -415,25 +415,47 @@
 
 /* ===== AS PROPRIEDADES DO PADRÃO ===== */
 /*
- * Cards de token (token-table.css). A prévia: um ponto da marca, metade atrás de um quadrado
- * que mostra só aquela propriedade. O contorno tracejado só marca onde o quadrado está; a linha
- * contínua aparece apenas no card da borda, que é a propriedade dele.
+ * Cards de token (token-table.css). A prévia monta o vidro uma propriedade por vez, sobre uma
+ * grade de 1px e um ponto da marca: atrás do vidro, a grade some e o ponto desfoca. O último
+ * card é o padrão completo.
  */
-.glass-props .ttile__stage {
+.gprop-stage {
+  background-color: var(--color-background-default);
+  background-image:
+    linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+/* A etapa, no canto: deixa claro que cada card soma uma propriedade. */
+.gprop-stage {
   position: relative;
+}
+
+.gprop__step {
+  position: absolute;
+  top: var(--space-inset-sm);
+  left: var(--space-inset-sm);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-default);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--color-text-secondary);
 }
 
 .gprop {
   position: relative;
   display: block;
-  width: 104px;
+  width: 112px;
   height: 84px;
 }
 
 .gprop__dot {
   position: absolute;
-  top: 12px;
-  left: 6px;
+  top: 8px;
+  left: 4px;
   width: 44px;
   height: 44px;
   border-radius: var(--radius-round);
@@ -444,27 +466,20 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 76px;
-  height: 60px;
+  width: 84px;
+  height: 64px;
   border-radius: var(--radius-sm);
 }
 
-.gprop__glass--blur,
-.gprop__glass--veil,
-.gprop__glass--shadow {
-  outline: var(--border-width-default) dashed var(--color-border-default);
-}
-
 .gprop__glass--blur {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .gprop__glass--border {
   border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
-/* Só a sombra. No escuro ela quase some (sombra escura sobre fundo escuro), como em Forma e elevação. */
 .gprop__glass--shadow {
   box-shadow: var(--shadow-raised);
 }
