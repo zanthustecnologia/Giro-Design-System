@@ -114,41 +114,28 @@ export const GLASS_CSS = `.header {
   box-shadow: var(${cssVar(GLASS_SHADOW)});
 }`;
 
-/** O padrão no Flutter: a sombra fica fora do recorte, como no CSS. */
+/**
+ * O padrão no Flutter, no essencial: recorte, desfoque e borda. A sombra vai num DecoratedBox
+ * por fora do recorte, com BlurStyle.outer; a página explica em texto.
+ */
 export const GLASS_DART = `import 'dart:ui' show ImageFilter;
-
-import 'package:flutter_giro/flutter_giro.dart';
 
 final colors = GiroColorScheme.of(context);
 final radius = BorderRadius.circular(GiroTokens.radiusSm);
 
-DecoratedBox(
-  decoration: BoxDecoration(
-    borderRadius: radius,
-    boxShadow: [
-      for (final shadow in GiroTokens.shadowRaised)
-        BoxShadow(
-          color: shadow.color,
-          offset: shadow.offset,
-          blurRadius: shadow.blurRadius,
-          blurStyle: BlurStyle.outer,
+ClipRRect(
+  borderRadius: radius,
+  child: BackdropFilter(
+    filter: ImageFilter.blur(sigmaX: ${GLASS_DEFAULT.blur}, sigmaY: ${GLASS_DEFAULT.blur}),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        border: Border.all(
+          color: colors.textPrimary.withValues(alpha: ${GLASS_BORDER.amount / 100}),
+          width: GiroTokens.borderWidthDefault,
         ),
-    ],
-  ),
-  child: ClipRRect(
-    borderRadius: radius,
-    child: BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: ${GLASS_DEFAULT.blur}, sigmaY: ${GLASS_DEFAULT.blur}),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: colors.textPrimary.withValues(alpha: ${GLASS_BORDER.amount / 100}),
-            width: GiroTokens.borderWidthDefault,
-          ),
-          borderRadius: radius,
-        ),
-        child: child,
       ),
+      child: child,
     ),
   ),
 )`;

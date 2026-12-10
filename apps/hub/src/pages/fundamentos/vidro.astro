@@ -1,6 +1,5 @@
 ---
 import { Code } from 'astro:components';
-import DoDont from '../../components/foundations/DoDont.astro';
 import GlassScene from '../../components/foundations/GlassScene.astro';
 import FoundationLayout from '../../layouts/FoundationLayout.astro';
 import { foundationHref } from '../../data/foundations';
@@ -14,59 +13,73 @@ import {
   glassSampleStyle,
   type Glass,
 } from '../../data/glass';
-import '../../styles/a11y.css';
+import { dartName } from '../../lib/tokens';
+import '../../styles/token-table.css';
 import '../../styles/guidance.css';
 import '../../styles/glass.css';
 
-const LEITURA = GLASS.find((glass) => glass.id === 'leitura')!;
-
-// As quatro propriedades do padrão, na ordem em que se leem no CSS.
+// As quatro propriedades do padrão, no formato dos cards de token (Forma e elevação).
 const PROPERTIES = [
   {
+    id: 'blur',
     name: 'Desfoque',
     value: `${GLASS_DEFAULT.blur}px`,
-    text: 'Separa o vidro do que passa por trás, sem esconder. É o que faz o vidro.',
+    dart: `ImageFilter.blur(sigmaX: ${GLASS_DEFAULT.blur}, sigmaY: ${GLASS_DEFAULT.blur})`,
+    text: 'Separa o vidro do que passa por trás, sem esconder.',
   },
   {
+    id: 'veil',
     name: 'Véu',
     value: 'Nenhum',
-    text: 'O fundo é transparente. Com texto curto sobre a página, o desfoque basta.',
+    text: 'Fundo transparente: com texto curto, o desfoque basta.',
   },
   {
+    id: 'border',
     name: 'Borda',
     value: `${GLASS_BORDER.token} a ${GLASS_BORDER.amount}%`,
-    text: 'Uma linha fina que marca a beira. Escura no tema claro, clara no escuro.',
+    dart: `textPrimary.withValues(alpha: ${GLASS_BORDER.amount / 100})`,
+    text: 'Marca a beira. Escura no tema claro, clara no escuro.',
   },
   {
+    id: 'shadow',
     name: 'Sombra',
     value: GLASS_SHADOW,
-    text: 'Levanta o vidro um nível acima da página. O raio segue o elemento.',
+    dart: dartName(GLASS_SHADOW),
+    text: 'Levanta o vidro um nível acima da página.',
   },
 ];
 
-// O texto dentro de cada amostra: mostra o que cada vidro aguenta ler.
-const SAMPLE: Record<string, string> = {
-  padrao: 'Rótulo curto',
-  leitura: 'Uma frase inteira fica legível aqui.',
-  imagem: 'Título sobre a foto',
-  tela: 'Conteúdo sobre a tela',
-};
-
 const veil = (glass: Glass) => {
   if (!glass.veil) return 'Nenhum';
-  const amount = glass.veil.light === glass.veil.dark ? `${glass.veil.light}%` : `${glass.veil.light}% no claro, ${glass.veil.dark}% no escuro`;
+  const amount =
+    glass.veil.light === glass.veil.dark
+      ? `${glass.veil.light}%`
+      : `${glass.veil.light}% no claro, ${glass.veil.dark}% no escuro`;
   return `${glass.veil.token} a ${amount}`;
 };
 ---
 
 <FoundationLayout
   slug="vidro"
-  intro="O vidro é a superfície do que flutua sobre o conteúdo: desfoca o que está atrás e deixa o contexto à vista. O padrão é o vidro do header; cada variação muda só o que a situação pede."
+  intro="O vidro é a superfície do que flutua sobre o conteúdo: desfoca o que está atrás e deixa o contexto à vista. Há um padrão e três variações, cada uma mudando só o que a situação pede."
 >
+  <section class="fsection" aria-labelledby="uso">
+    <h2 class="fsection__title" id="uso">Quando usar</h2>
+    <p class="fsection__text">O vidro diz “isto está por cima”. Fora disso, ele só tira a atenção do conteúdo.</p>
+    <ul class="rules">
+      <li>Use vidro só no que flutua sobre o conteúdo: barras fixas, botões flutuantes, painéis e camadas que cobrem a tela.</li>
+      <li>Cards, seções e campos ficam na superfície, sem vidro: eles são o conteúdo, não estão sobre ele.</li>
+      <li>O fundo muda com a rolagem: o texto precisa ser legível sobre o pior fundo, não só sobre o de agora. Texto curto vai no padrão; frases e listas pedem o vidro de leitura.</li>
+      <li>Não empilhe vidro sobre vidro: o de cima desfoca o de baixo e os dois perdem leitura.</li>
+      <li>Não anime o desfoque. Para entrar e sair, anime a opacidade, a posição ou o recorte.</li>
+      <li>Confira nos temas claro e escuro, com a marca do produto e rolando a página.</li>
+    </ul>
+  </section>
+
   <section class="fsection" aria-labelledby="padrao">
     <h2 class="fsection__title" id="padrao">O padrão</h2>
     <p class="fsection__text">
-      O vidro do header. Quatro propriedades formam o material; comece sempre por ele e mude só a que precisar.
+      O vidro de uma barra fixa no topo, como o header. Comece sempre por ele e mude só a propriedade que precisar.
     </p>
 
     <GlassScene kind="page">
@@ -77,31 +90,37 @@ const veil = (glass: Glass) => {
       </div>
     </GlassScene>
 
-    <dl class="glass-props">
+    <ul class="ttiles glass-props">
       {PROPERTIES.map((property) => (
-        <div class="glass-prop">
-          <dt class="glass-prop__name">{property.name}</dt>
-          <dd class="glass-prop__value"><code>{property.value}</code></dd>
-          <dd class="glass-prop__text">{property.text}</dd>
-        </div>
+        <li class="ttile">
+          <div class="ttile__stage" aria-hidden="true">
+            <span class="gprop">
+              <span class="gprop__dot" />
+              <span class:list={['gprop__glass', `gprop__glass--${property.id}`]} />
+            </span>
+          </div>
+          <div class="ttile__body">
+            <span class="glass-prop__name">{property.name}</span>
+            <code class="tname__path">{property.value}</code>
+            {property.dart && <span class="tname__dart">Flutter <code>{property.dart}</code></span>}
+            <p class="ttile__text">{property.text}</p>
+          </div>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 
   <section class="fsection" aria-labelledby="variacoes">
     <h2 class="fsection__title" id="variacoes">Variações</h2>
     <p class="fsection__text">
-      Cada variação parte do padrão e muda o mínimo: um véu para ler, mais desfoque sobre foto, ou o vidro inteiro
-      cobrindo a tela.
+      Cada variação parte do padrão e muda o mínimo. Nas amostras, a metade direita está sob o vidro.
     </p>
 
     <ul class="glass-variants">
       {GLASS.map((glass) => (
         <li class="glass-variant">
-          <GlassScene tone={glass.id === 'imagem' ? 'brand' : 'surface'}>
-            <div class:list={['glass-sample', 'glass-sample--swatch', `glass-sample--${glass.id}`]} style={glassSampleStyle(glass)}>
-              <span class="glass-sample__text">{SAMPLE[glass.id]}</span>
-            </div>
+          <GlassScene kind="content" tone={glass.id === 'imagem' ? 'brand' : 'surface'}>
+            <div class:list={['glass-sample', 'glass-sample--swatch', `glass-sample--${glass.id}`]} style={glassSampleStyle(glass)} />
           </GlassScene>
           <h3 class="glass-variant__name">{glass.name}</h3>
           <p class="glass-variant__text">{glass.change}</p>
@@ -138,52 +157,12 @@ const veil = (glass: Glass) => {
     </ul>
   </section>
 
-  <section class="fsection" aria-labelledby="leitura">
-    <h2 class="fsection__title" id="leitura">Texto sobre o vidro</h2>
-    <p class="fsection__text">
-      O que passa por trás do vidro muda com a rolagem. O texto precisa ser legível sobre o pior fundo possível, não só
-      sobre o de agora.
-    </p>
-    <div class="dodont">
-      <DoDont good={false} text="Um parágrafo no vidro padrão. Sobre formas e cores, o texto se mistura com o que está atrás.">
-        <GlassScene>
-          <div class="glass-sample glass-sample--swatch glass-sample--card" style={glassSampleStyle(GLASS_DEFAULT)}>
-            <strong>Resumo do dia</strong>
-            <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
-          </div>
-        </GlassScene>
-      </DoDont>
-      <DoDont good text="O mesmo parágrafo no vidro de leitura. O véu da superfície garante o contraste e o desfoque ainda mostra o contexto.">
-        <GlassScene>
-          <div class="glass-sample glass-sample--swatch glass-sample--card" style={glassSampleStyle(LEITURA, 'shadow.overlay')}>
-            <strong>Resumo do dia</strong>
-            <span>Três pedidos esperam aprovação e um pagamento falhou.</span>
-          </div>
-        </GlassScene>
-      </DoDont>
-    </div>
-  </section>
-
-  <section class="fsection" aria-labelledby="uso">
-    <h2 class="fsection__title" id="uso">Quando usar</h2>
-    <p class="fsection__text">
-      O vidro diz “isto está por cima”. Fora disso, ele só tira a atenção do conteúdo.
-    </p>
-    <ul class="rules">
-      <li>Use vidro só no que flutua sobre o conteúdo: barras fixas, botões flutuantes, painéis e camadas que cobrem a tela.</li>
-      <li>Cards, seções e campos ficam na superfície, sem vidro: eles são o conteúdo, não estão sobre ele.</li>
-      <li>Texto curto pode ir no padrão. Frases e listas pedem o vidro de leitura.</li>
-      <li>Não empilhe vidro sobre vidro: o de cima desfoca o de baixo e os dois perdem leitura.</li>
-      <li>Não anime o desfoque. Para entrar e sair, anime a opacidade, a posição ou o recorte.</li>
-      <li>Confira nos temas claro e escuro, com a marca do produto e rolando a página: o fundo atrás do vidro muda.</li>
-    </ul>
-  </section>
-
   <section class="fsection" aria-labelledby="plataformas">
     <h2 class="fsection__title" id="plataformas">Nas plataformas</h2>
     <p class="fsection__text">
-      O vidro ainda não tem tokens próprios: o desfoque e o véu vão direto no código, com os valores da tabela, e o
-      resto usa os tokens de cor, borda, raio e sombra. Este é o padrão; nas variações, mude só o que a tabela muda.
+      O desfoque e o véu ainda não têm tokens: vão no código com os valores da tabela. Borda, raio e sombra usam os
+      tokens. No Flutter, a sombra (<code>{dartName(GLASS_SHADOW)}</code>) fica fora do recorte, com
+      <code>BlurStyle.outer</code>, para não aparecer através do vidro.
     </p>
     <div class="platforms">
       <div class="platform">
