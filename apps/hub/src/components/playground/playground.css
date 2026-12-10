@@ -535,6 +535,26 @@ legend.pg-fieldTitle {
   border-bottom: var(--border-width-default) solid var(--color-border-subtle);
 }
 
+.pg-jumpHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Lista Flutter: o Widgetbook num quadro do tamanho da tela, que rola por dentro. */
+.pg-flutter {
+  padding-top: var(--space-stack-md);
+}
+
+.pg-flutterFrame {
+  display: block;
+  width: 100%;
+  height: max(480px, calc(100vh - 160px));
+  border: 0;
+  background: var(--color-background-default);
+}
+
 .pg-jumpTitle {
   margin: 0;
   font-size: var(--font-size-title-lg);

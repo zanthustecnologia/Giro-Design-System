@@ -49,11 +49,12 @@ import {
   createTableColumnHelper,
   useToast,
 } from '@giro-ds/react';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { applyBrand, isValidBrand, readBrand } from '../../lib/brand';
 import BrandPanel from './BrandPanel';
 import BrandSample from './BrandSample';
+import FlutterList, { FLUTTER_SECTIONS } from './FlutterList';
 
 /* ------------------------------------------------------------------ */
 /* Estrutura da página                                                 */
@@ -446,7 +447,15 @@ export default function Playground({ children }) {
   });
   const [single, setSingle] = useState(new Date(2026, 10, 18));
 
+  // A lista mostra os componentes React (o padrão) ou os do Flutter, num quadro do Widgetbook.
+  const [platform, setPlatform] = useState('react');
+  const flutterRef = useRef(null);
+
   const goTo = (name) => {
+    if (platform === 'flutter') {
+      flutterRef.current?.jump(name);
+      return;
+    }
     document.getElementById(name)?.scrollIntoView({ behavior: 'smooth' });
     history.replaceState(null, '', `#${name}`);
   };
@@ -475,19 +484,39 @@ export default function Playground({ children }) {
             <BrandSample brand={brand} />
 
             <div className="pg-jump">
-              <h2 className="pg-jumpTitle">Componentes</h2>
+              <div className="pg-jumpHead">
+                <h2 className="pg-jumpTitle">Componentes</h2>
+                <ToggleButton
+                  mode="combined"
+                  selectionType="single"
+                  requireSelection
+                  size="sm"
+                  aria-label="Plataforma"
+                  value={platform}
+                  onValueChange={setPlatform}
+                  items={[
+                    { value: 'react', label: 'React' },
+                    { value: 'flutter', label: 'Flutter' },
+                  ]}
+                />
+              </div>
               <div className="pg-jumpField">
                 <Select
+                  key={platform}
                   variant="text"
                   search
                   aria-label="Ir para o componente"
                   placeholder="Ir para o componente"
-                  items={SECTIONS.map((name) => ({ text: name, value: name }))}
+                  items={(platform === 'flutter' ? FLUTTER_SECTIONS : SECTIONS).map((name) => ({ text: name, value: name }))}
                   onValueChange={goTo}
                 />
               </div>
             </div>
 
+              {platform === 'flutter' ? (
+                <FlutterList ref={flutterRef} />
+              ) : (
+                <>
               <Section name="Avatar">
                 <Variant name="Ícone">
                   <Avatar size="sm" icon={<Person20Regular />} />
@@ -1091,6 +1120,8 @@ export default function Playground({ children }) {
                   />
                 </Variant>
               </Section>
+                </>
+              )}
             </div>
         </div>
       </main>
