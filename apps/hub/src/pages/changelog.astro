@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight12Regular } from '@fluentui/react-icons';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import ChangelogFilter from '../components/ChangelogFilter';
 import Layout from '../layouts/Layout.astro';
@@ -53,7 +54,9 @@ const COLLAPSED = new Set(['antes']);
             <span class="clog-current__meta">{item.date ? formatDay(item.date) : 'Sem data'}</span>
             {item.registry && (
               <a class="clog-current__registry clog-link" href={item.registry.href} target="_blank" rel="noopener noreferrer">
-                {item.registry.name}<span class="sr-only"> (abre em nova aba)</span>
+                {item.registry.name}
+                <ArrowUpRight12Regular className="clog-current__arrow" aria-hidden="true" />
+                <span class="sr-only"> (abre em nova aba)</span>
               </a>
             )}
           </li>
