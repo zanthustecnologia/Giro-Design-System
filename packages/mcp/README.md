@@ -133,3 +133,7 @@ Testes do release: `pnpm test:release` (usa repositórios Git temporários).
 ## Versões
 
 As mudanças de cada versão estão no [changelog](https://giro.zanthusonline.com.br/changelog).
+
+## Licença
+
+© Zanthus. Todos os direitos reservados. As versões publicadas até a 1.2.6 continuam sob a licença MIT com que foram distribuídas.
