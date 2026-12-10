@@ -450,9 +450,9 @@ legend.pg-fieldTitle {
   margin-top: 12px;
 }
 
-.pg-feedbackBody > .pg-field + .pg-field {
+/* Sucesso e alerta ficam no mesmo grupo: só o espaço os separa, sem fio. */
+.pg-feedbackScale + .pg-feedbackScale {
   padding-top: var(--space-stack-lg);
-  border-top: var(--border-width-default) dashed var(--color-border-subtle);
 }
 
 /* ===== AMOSTRA: a marca nos dois temas, lado a lado ===== */

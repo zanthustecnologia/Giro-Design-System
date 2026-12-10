@@ -550,12 +550,9 @@ export default function BrandPanel({ brand, fontError, onChange }) {
               />
             ))}
             {FEEDBACK_SCALES.map((def) => (
-              <ScaleField
-                key={`${editing}-${def.id}`}
-                def={def}
-                colors={palette[def.id]}
-                onChange={(colors) => setScale(def.id, colors)}
-              />
+              <div key={`${editing}-${def.id}`} className="pg-feedbackScale">
+                <ScaleField def={def} colors={palette[def.id]} onChange={(colors) => setScale(def.id, colors)} />
+              </div>
             ))}
           </div>
         </details>
