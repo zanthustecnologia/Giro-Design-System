@@ -526,11 +526,13 @@ export default function BrandPanel({ brand, fontError, onChange }) {
           )}
         </section>
 
-        {BRAND_SCALES.map((def) => (
-          <section key={`${editing}-${def.id}`} className="pg-group">
-            <ScaleField def={def} colors={palette[def.id]} onChange={(colors) => setScale(def.id, colors)} />
-          </section>
-        ))}
+        <section className="pg-group" aria-label="Cores da marca">
+          {BRAND_SCALES.map((def) => (
+            <div key={`${editing}-${def.id}`} className="pg-scaleItem">
+              <ScaleField def={def} colors={palette[def.id]} onChange={(colors) => setScale(def.id, colors)} />
+            </div>
+          ))}
+        </section>
 
         <section className="pg-group">
         <details key={`feedback-${editing}`} className="pg-disclosure pg-feedback" open={feedbackOpen || undefined}>
@@ -550,7 +552,7 @@ export default function BrandPanel({ brand, fontError, onChange }) {
               />
             ))}
             {FEEDBACK_SCALES.map((def) => (
-              <div key={`${editing}-${def.id}`} className="pg-feedbackScale">
+              <div key={`${editing}-${def.id}`} className="pg-scaleItem">
                 <ScaleField def={def} colors={palette[def.id]} onChange={(colors) => setScale(def.id, colors)} />
               </div>
             ))}
