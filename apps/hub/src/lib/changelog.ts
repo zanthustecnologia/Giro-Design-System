@@ -23,7 +23,7 @@ const changelogFiles = import.meta.glob('../../../../packages/*/CHANGELOG.md', {
 const packageJsons = import.meta.glob('../../../../packages/*/package.json', {
   eager: true,
   import: 'default',
-}) as Record<string, { name?: string }>;
+}) as Record<string, { name?: string; private?: boolean }>;
 
 const pubspecs = import.meta.glob('../../../../packages/*/pubspec.yaml', {
   eager: true,
@@ -67,6 +67,17 @@ function packageName(folder: string) {
   if (json?.name) return json.name;
   const pubspec = Object.entries(pubspecs).find(([path]) => folderOf(path) === folder)?.[1];
   return pubspec?.match(/^name:\s*(.+)$/m)?.[1].trim() ?? folder;
+}
+
+/**
+ * Onde o pacote é publicado, lido dos arquivos dele: com pubspec.yaml, o pub.dev (a não ser que
+ * tenha `publish_to: none`); senão, o npm, se o package.json não for privado.
+ */
+function registryOf(pkg: string): { name: string; href: string } | undefined {
+  const pubspec = Object.values(pubspecs).find((raw) => raw.match(/^name:\s*(.+)$/m)?.[1].trim() === pkg);
+  if (pubspec) return /^publish_to:\s*['"]?none/m.test(pubspec) ? undefined : { name: 'pub.dev', href: `https://pub.dev/packages/${pkg}` };
+  const json = Object.values(packageJsons).find((item) => item.name === pkg);
+  return json && !json.private ? { name: 'npm', href: `https://www.npmjs.com/package/${pkg}` } : undefined;
 }
 
 /** Ordem de exibição; pacotes novos entram no fim, em ordem alfabética. */
@@ -274,11 +285,11 @@ export const packages = [...new Set(releases.map((release) => release.pkg))].sor
   (a, b) => packageRank(a) - packageRank(b) || a.localeCompare(b),
 );
 
-/** Versão mais recente de cada pacote. */
+/** Versão mais recente de cada pacote, com o link do registro onde ele é publicado. */
 export const latest = packages.map((pkg) => {
   const own = releases.filter((release) => release.pkg === pkg);
   const newest = [...own].sort((a, b) => compareVersions(b.version, a.version))[0];
-  return { pkg, version: newest.version, date: newest.date, count: own.length };
+  return { pkg, version: newest.version, date: newest.date, count: own.length, registry: registryOf(pkg) };
 });
 
 /* ------------------------------------------------------------------ */

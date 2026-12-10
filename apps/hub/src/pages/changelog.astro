@@ -51,6 +51,11 @@ const COLLAPSED = new Set(['antes']);
             <code class="clog-current__pkg">{item.pkg}</code>
             <span class="clog-current__version">{item.version}</span>
             <span class="clog-current__meta">{item.date ? formatDay(item.date) : 'Sem data'}</span>
+            {item.registry && (
+              <a class="clog-current__registry clog-link" href={item.registry.href} target="_blank" rel="noopener noreferrer">
+                {item.registry.name}<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            )}
           </li>
         ))}
       </ul>

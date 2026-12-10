@@ -74,6 +74,13 @@
   color: var(--color-text-secondary);
 }
 
+/* O registro (npm ou pub.dev), no pé do cartão. */
+.clog-current__registry {
+  justify-self: start;
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-label-sm);
+}
+
 /* ===== FILTRO ===== */
 .clog-toolbar {
   display: flex;
