@@ -8,13 +8,9 @@
   align-items: center;
   gap: 4px;
   padding: 6px 6px 6px 8px;
+  position: relative;
+  /* O material é o vidro padrão, como o header (.hub-glass, em global.css). */
   border-radius: var(--radius-full);
-  /* Vidro, como o header: sem cor de fundo, só desfoque, borda e sombra leve. */
-  background: transparent;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
-  box-shadow: var(--shadow-raised);
   color: var(--color-text-primary);
   animation: brandfab-in 0.2s ease-out;
 }

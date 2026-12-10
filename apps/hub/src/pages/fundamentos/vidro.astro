@@ -18,32 +18,50 @@ import '../../styles/token-table.css';
 import '../../styles/guidance.css';
 import '../../styles/glass.css';
 
-// As quatro propriedades do padrão, no formato dos cards de token (Forma e elevação): o valor,
+// As seis propriedades do padrão, no formato dos cards de token (Forma e elevação): o valor,
 // e o mesmo valor em React e em Flutter. Os cards somam uma propriedade por vez; o último é o padrão.
+const D = GLASS_DEFAULT;
+const pct = (n: number) => n / 100;
 const PROPERTIES = [
   {
     id: 'blur',
     name: 'Desfoque',
-    value: `${GLASS_DEFAULT.blur}px`,
-    react: `backdrop-filter: blur(${GLASS_DEFAULT.blur}px)`,
-    dart: `ImageFilter.blur(sigmaX: ${GLASS_DEFAULT.blur}, sigmaY: ${GLASS_DEFAULT.blur})`,
+    value: `${D.blur}px`,
+    react: `backdrop-filter: blur(${D.blur}px)`,
+    dart: `ImageFilter.blur(sigmaX: ${D.blur}, sigmaY: ${D.blur})`,
     text: 'Separa o vidro do que passa por trás, sem esconder.',
   },
   {
     id: 'veil',
     name: 'Véu',
-    value: 'Nenhum',
-    react: 'background: transparent',
-    dart: 'Colors.transparent',
-    text: 'Com texto curto, o desfoque basta: o fundo fica transparente.',
+    value: `${D.veil!.token} a ${D.veil!.light}%`,
+    react: `background: color-mix(in srgb, var(${cssVar(D.veil!.token)}) ${D.veil!.light}%, transparent)`,
+    dart: `colors.surfaceDefault.withValues(alpha: ${pct(D.veil!.light)})`,
+    text: 'Um toque da superfície: assenta o vidro no tema sem esconder a página.',
   },
   {
     id: 'border',
     name: 'Borda',
-    value: `${GLASS_BORDER.token} a ${GLASS_BORDER.amount}%`,
-    react: `border-color: color-mix(in srgb, var(${cssVar(GLASS_BORDER.token)}) ${GLASS_BORDER.amount}%, transparent)`,
-    dart: `colors.textPrimary.withValues(alpha: ${GLASS_BORDER.amount / 100})`,
-    text: 'Uma linha fina (border.width.default) marca a beira. Escura no tema claro, clara no escuro.',
+    value: `${GLASS_BORDER.token} a ${D.border!.light}% no claro, ${D.border!.dark}% no escuro`,
+    react: `border-color: color-mix(in srgb, var(${cssVar(GLASS_BORDER.token)}) ${D.border!.light}%, transparent)`,
+    dart: `colors.textPrimary.withValues(alpha: dark ? ${pct(D.border!.dark)} : ${pct(D.border!.light)})`,
+    text: `Uma linha fina (${GLASS_BORDER.width}) marca a beira. Escura no claro; no escuro, mais fraca, porque o claro sobre escuro aparece mais.`,
+  },
+  {
+    id: 'highlight',
+    name: 'Brilho',
+    value: `branco a ${D.highlight}%, 1px no topo`,
+    react: `box-shadow: inset 0 1px 0 color-mix(in srgb, white ${D.highlight}%, transparent)`,
+    dart: `ColoredBox(color: Colors.white.withValues(alpha: ${pct(D.highlight!)})), 1px no topo`,
+    text: 'A luz batendo na beira de cima: dá espessura ao vidro. Sutil; aparece mais no tema escuro.',
+  },
+  {
+    id: 'grain',
+    name: 'Grão',
+    value: `ruído a ${D.grain}%`,
+    react: `::after com ruído SVG (feTurbulence), opacity: ${pct(D.grain!)}`,
+    dart: `Image.asset(ruído, repeat: ImageRepeat.repeat, opacity: ${pct(D.grain!)})`,
+    text: 'Um ruído quase invisível tira o aspecto de plástico e esconde faixas no desfoque.',
   },
   {
     id: 'shadow',
@@ -63,6 +81,12 @@ const SAMPLE: Record<string, string> = {
   tela: 'Conteúdo sobre a tela',
 };
 
+const border = (glass: Glass) => {
+  if (!glass.border) return 'Não';
+  const { light, dark } = glass.border;
+  return light === dark ? `${light}%` : `${light}% no claro, ${dark}% no escuro`;
+};
+
 const veil = (glass: Glass) => {
   if (!glass.veil) return 'Nenhum';
   const amount =
@@ -75,7 +99,7 @@ const veil = (glass: Glass) => {
 
 <FoundationLayout
   slug="vidro"
-  intro="O vidro é a superfície do que flutua sobre o conteúdo: desfoca o que está atrás e deixa o contexto à vista. Há um padrão e três variações, cada uma mudando só o que a situação pede."
+  intro="O vidro é a superfície do que flutua sobre o conteúdo: desfoca o que está atrás e deixa o contexto à vista. Há um padrão e três variações, cada uma mudando o que a situação pede."
 >
   <section class="fsection" aria-labelledby="uso">
     <h2 class="fsection__title" id="uso">Quando usar</h2>
@@ -93,7 +117,7 @@ const veil = (glass: Glass) => {
   <section class="fsection" aria-labelledby="padrao">
     <h2 class="fsection__title" id="padrao">O padrão</h2>
     <p class="fsection__text">
-      O vidro de uma barra fixa no topo, como o header. Comece sempre por ele e mude só a propriedade que precisar. Os cards montam o material em quatro etapas, uma propriedade por vez: a borda só aparece na terceira, e a quarta é o padrão completo.
+      O vidro de uma barra fixa no topo, como o header. Comece sempre por ele. Os cards montam o material em seis etapas, uma propriedade por vez: a borda só aparece na terceira, e a sexta é o padrão completo.
     </p>
 
     <GlassScene kind="page">
@@ -134,7 +158,7 @@ const veil = (glass: Glass) => {
   <section class="fsection" aria-labelledby="variacoes">
     <h2 class="fsection__title" id="variacoes">Variações</h2>
     <p class="fsection__text">
-      O padrão e as três variações, lado a lado. Cada variação parte do padrão e muda o mínimo. Nas amostras, a metade direita está sob o vidro; na tela inteira, a amostra toda.
+      O padrão e as três variações, lado a lado. Por enquanto, o brilho e o grão são só do padrão: as variações ainda não foram revistas. Nas amostras, a metade direita está sob o vidro; na tela inteira, a amostra toda.
     </p>
 
     <ul class="glass-variants">
@@ -167,7 +191,7 @@ const veil = (glass: Glass) => {
             <th scope="row">{glass.name}</th>
             <td data-label="Desfoque"><code>{glass.blur}px</code></td>
             <td data-label="Véu">{glass.veil ? <code>{veil(glass)}</code> : 'Nenhum'}</td>
-            <td data-label="Borda e sombra">{glass.edge ? 'Sim' : 'Não'}</td>
+            <td data-label="Borda e sombra">{border(glass)}</td>
             <td data-label="Onde usar">{glass.use}</td>
           </tr>
         ))}
@@ -183,9 +207,9 @@ const veil = (glass: Glass) => {
   <section class="fsection" aria-labelledby="plataformas">
     <h2 class="fsection__title" id="plataformas">Nas plataformas</h2>
     <p class="fsection__text">
-      O desfoque, o véu e a transparência da borda ainda não têm tokens: vão no código com os valores desta
-      página. A cor e a espessura da borda, o raio e a sombra usam tokens. No Flutter, a sombra (<code>{dartName(GLASS_SHADOW)}</code>) fica fora do recorte, com
-      <code>BlurStyle.outer</code>, para não aparecer através do vidro.
+      O desfoque, a transparência do véu e da borda, o brilho e o grão ainda não têm tokens: vão no código com os valores desta
+      página. As cores do véu e da borda, a espessura da borda, o raio e a sombra usam tokens. No Flutter, a sombra (<code>{dartName(GLASS_SHADOW)}</code>) fica fora do recorte, com
+      <code>BlurStyle.outer</code>, para não aparecer através do vidro. O grão não tem equivalente pronto: é uma imagem de ruído pequena, repetida por cima do véu a {D.grain}%.
     </p>
     <div class="platforms">
       <div class="platform">

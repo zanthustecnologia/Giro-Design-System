@@ -49,10 +49,13 @@ const CHART = WEEK.map((value, index) => `${index * 66.6} ${100 - value}`).join(
           <legend>Predefinição</legend>
           <select name="preset" id="preset">
             <optgroup label="O Giro hoje">
-              <option value="padrao">Padrão</option>
+              <option value="padrao">Padrão (até 09/12)</option>
               <option value="leitura">Leitura</option>
               <option value="imagem">Sobre imagem</option>
               <option value="tela">Tela inteira</option>
+            </optgroup>
+            <optgroup label="Decididos">
+              <option value="padrao-novo">Padrão (09/12)</option>
             </optgroup>
             <optgroup label="Explorações">
               <option value="fosco">Fosco vivo</option>
@@ -204,14 +207,12 @@ const CHART = WEEK.map((value, index) => `${index * 66.6} ${100 - value}`).join(
 
     <!-- ===== DECISÕES ===== -->
     <section class="glab-decisions">
+      <h2>Decidido em 09/12</h2>
+      <p>O padrão novo, já no Hub (header e botões flutuantes) e na página Vidro: desfoque de 8px sem saturação, véu da superfície a 8%, borda a 8% no claro e 4% no escuro, brilho interno a 5%, grão a 4% e <code>shadow.raised</code>.</p>
       <h2>O que decidir</h2>
       <ol>
-        <li><b>Saturação no desfoque.</b> O Giro hoje só desfoca. Saturar de 140 a 180% deixa as cores atrás vivas, como vidro de verdade. Compare Padrão e Fosco vivo sobre Foto e Colorido.</li>
-        <li><b>Brilho interno na beira.</b> Uma linha clara de 1px no topo, por dentro, dá espessura ao vidro. Funciona no escuro; no claro, quase some. Compare Padrão e Brilho de borda.</li>
-        <li><b>Grão.</b> Um ruído leve tira o aspecto de plástico e esconde faixas no degradê do desfoque. Vale o custo? Compare com Grão em 0 e em 4.</li>
-        <li><b>Borda por tema.</b> Hoje é 12% nos dois. No escuro, uma borda um pouco mais forte separa melhor o vidro do fundo.</li>
-        <li><b>Véu do padrão.</b> Hoje é transparente. Um véu de 20 a 40% protege o texto curto sobre fundos coloridos sem perder o contexto. Teste a barra sobre Colorido.</li>
-        <li><b>Véu de leitura.</b> 92% é quase sólido. Com saturação e grão, 80% talvez leia igual e pareça mais vidro. Teste o painel sobre Texto corrido.</li>
+        <li><b>As variações herdam o padrão?</b> Leitura, sobre imagem e tela inteira ainda têm os valores de antes: desfoque de 10 a 20px, borda a 12%, sem brilho nem grão.</li>
+        <li><b>Véu de leitura.</b> 92% é quase sólido. Com o grão, 80% talvez leia igual e pareça mais vidro. Teste o painel sobre Texto corrido.</li>
         <li><b>Tingido da marca.</b> Um véu com a cor da marca personaliza o produto. Risco: contraste do texto e briga com a cor dos botões.</li>
         <li><b>Sobre imagem.</b> Nenhuma tela do Hub usa hoje. Manter como variação, juntar com outra ou tirar.</li>
         <li><b>Quantos vidros.</b> Quatro variações (padrão, leitura, imagem, tela) ou menos. Cada uma vira um conjunto de tokens.</li>
@@ -239,6 +240,8 @@ const CHART = WEEK.map((value, index) => `${index * 66.6} ${100 - value}`).join(
         leitura: { blur: 10, sat: 100, veilToken: 'surface', veilLight: 92, veilDark: 92, borderLight: 12, borderDark: 12, highlight: 0, grain: 0, shadow: 'overlay', radius: 'lg' },
         imagem: { blur: 20, sat: 100, veilToken: 'surface', veilLight: 50, veilDark: 72, borderLight: 12, borderDark: 12, highlight: 0, grain: 0, shadow: 'raised', radius: 'lg' },
         tela: { blur: 16, sat: 100, veilToken: 'background', veilLight: 72, veilDark: 72, borderLight: 0, borderDark: 0, highlight: 0, grain: 0, shadow: 'none', radius: 'lg' },
+        // Decidido em 09/12: mais leve que o de hoje, sem sombra, com brilho na beira.
+        'padrao-novo': { blur: 8, sat: 100, veilToken: 'surface', veilLight: 8, veilDark: 8, borderLight: 8, borderDark: 4, highlight: 5, grain: 4, shadow: 'raised', radius: 'sm' },
         fosco: { blur: 24, sat: 180, veilToken: 'surface', veilLight: 40, veilDark: 48, borderLight: 14, borderDark: 18, highlight: 50, grain: 4, shadow: 'raised', radius: 'lg' },
         brilho: { blur: 16, sat: 150, veilToken: 'surface', veilLight: 24, veilDark: 36, borderLight: 8, borderDark: 14, highlight: 80, grain: 0, shadow: 'raised', radius: 'lg' },
         tingido: { blur: 20, sat: 140, veilToken: 'brand', veilLight: 10, veilDark: 16, borderLight: 16, borderDark: 20, highlight: 40, grain: 2, shadow: 'raised', radius: 'lg' },

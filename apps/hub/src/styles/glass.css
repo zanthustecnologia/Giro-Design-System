@@ -330,7 +330,21 @@
 }
 
 [data-theme='dark'] .glass-sample {
+  border: var(--glass-border-dark);
   background: var(--glass-veil-dark);
+}
+
+/* O grão (só o padrão tem): o mesmo ruído do Hub, por cima do véu e por baixo do texto. */
+.glass-sample::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--hub-glass-noise);
+  opacity: var(--glass-grain, 0);
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 /* Amostra: o vidro cobre a metade direita; à esquerda, o mesmo conteúdo sem vidro. */
@@ -414,6 +428,13 @@
 }
 
 /* ===== AS PROPRIEDADES DO PADRÃO ===== */
+/* Seis cards: três por linha, para não sobrar card sozinho. No celular, a grade dos cards decide. */
+@media (min-width: 761px) {
+  .glass-props {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /*
  * Cards de token (token-table.css). A prévia monta o vidro uma propriedade por vez, sobre uma
  * grade de 1px e um ponto da marca: atrás do vidro, a grade some e o ponto desfoca. O último
@@ -471,17 +492,40 @@
   border-radius: var(--radius-sm);
 }
 
+/* Os valores do padrão (data/glass.ts e .hub-glass, em global.css). */
 .gprop__glass--blur {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.gprop__glass--veil {
+  background: color-mix(in srgb, var(--color-surface-default) 8%, transparent);
 }
 
 .gprop__glass--border {
-  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+}
+
+[data-theme='dark'] .gprop__glass--border {
+  border-color: color-mix(in srgb, var(--color-text-primary) 4%, transparent);
+}
+
+.gprop__glass--highlight {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
+}
+
+.gprop__glass--grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--hub-glass-noise);
+  opacity: 0.04;
+  mix-blend-mode: overlay;
 }
 
 .gprop__glass--shadow {
-  box-shadow: var(--shadow-raised);
+  box-shadow: var(--shadow-raised), inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
 }
 
 .glass-prop__name {

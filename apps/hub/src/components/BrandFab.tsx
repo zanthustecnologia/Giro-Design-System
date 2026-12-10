@@ -35,7 +35,7 @@ export default function BrandFab() {
   if (!brand) return null;
 
   return (
-    <aside className="brandfab" aria-label="Tema customizado">
+    <aside className="brandfab hub-glass" aria-label="Tema customizado">
       <a className="brandfab__link" href="/temas">
         <span className="brandfab__dots" aria-hidden="true">
           <i style={{ background: brand.primary[500] }} />

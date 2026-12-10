@@ -49,8 +49,8 @@ svg.persona[data-state='ready'] {
 /* ---------- O botão ---------- */
 
 /*
- * Ela é o botão, num círculo do mesmo vidro do aviso de tema ao lado (sem cor de
- * fundo, só desfoque, borda fina e sombra leve). O nome do botão vira a fala dela, num balão.
+ * Ela é o botão, num círculo do vidro padrão, o mesmo do aviso de tema ao lado (.hub-glass,
+ * em global.css). O nome do botão vira a fala dela, num balão.
  */
 .aifab {
   position: relative;
@@ -60,11 +60,6 @@ svg.persona[data-state='ready'] {
   height: 56px;
   padding: 0;
   border-radius: var(--radius-full);
-  background: transparent;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
-  box-shadow: var(--shadow-raised);
   color: var(--color-text-primary);
   font: inherit;
   cursor: pointer;

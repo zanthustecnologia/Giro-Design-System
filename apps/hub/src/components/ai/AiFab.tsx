@@ -786,7 +786,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       <button
         ref={fab}
         type="button"
-        className="aifab"
+        className="aifab hub-glass"
         aria-haspopup="dialog"
         aria-expanded={open}
         // Com o console aberto, ela está lá em cima; o botão some sem animar.
