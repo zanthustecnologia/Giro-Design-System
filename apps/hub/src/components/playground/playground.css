@@ -450,7 +450,14 @@ legend.pg-fieldTitle {
 }
 
 /* Escalas do mesmo grupo (primária e secundária; sucesso e alerta):
- * só o espaço as separa. O fio fica para a divisa entre grupos. */
+ * só o espaço as separa, o mesmo nos dois grupos (o intervalo da coluna
+ * mais este). O fio fica para a divisa entre grupos. */
+.pg-scales {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-lg);
+}
+
 .pg-scaleItem + .pg-scaleItem {
   padding-top: var(--space-stack-lg);
 }

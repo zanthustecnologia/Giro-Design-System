@@ -526,7 +526,7 @@ export default function BrandPanel({ brand, fontError, onChange }) {
           )}
         </section>
 
-        <section className="pg-group" aria-label="Cores da marca">
+        <section className="pg-group pg-scales" aria-label="Cores da marca">
           {BRAND_SCALES.map((def) => (
             <div key={`${editing}-${def.id}`} className="pg-scaleItem">
               <ScaleField def={def} colors={palette[def.id]} onChange={(colors) => setScale(def.id, colors)} />
