@@ -93,4 +93,4 @@ Como sugerir, relatar um problema ou propor uma mudança: [`CONTRIBUTING.md`](CO
 
 ## Licença
 
-© Zanthus. Todos os direitos reservados.
+© Zanthus. Todos os direitos reservados. Veja o [LICENSE](LICENSE) e, para as dependências de terceiros, o [NOTICE](NOTICE.md).
