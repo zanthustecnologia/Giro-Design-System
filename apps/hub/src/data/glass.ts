@@ -11,7 +11,7 @@
  * perdeu o vidro.
  *
  * O padrão foi redesenhado em 09/12/2026 (laboratório /rascunho/vidro). As variações ainda têm
- * os valores de antes (desfoque, borda a 12%, sem brilho nem grão), até serem decididas também.
+ * os valores de antes (desfoque próprio, sem véu no padrão, sem brilho nem grão), até serem decididas.
  */
 import { cssVar } from '../lib/tokens';
 
@@ -61,7 +61,7 @@ export const GLASS: Glass[] = [
     use: 'Barras e botões fixos sobre a página, com texto curto: o header, o botão flutuante, um aviso fixo no canto.',
     blur: 8,
     veil: { token: 'color.surface.default', light: 8, dark: 8, space: 'srgb' },
-    border: { light: 8, dark: 4 },
+    border: { light: 12, dark: 12 },
     highlight: 5,
     grain: 4,
   },
@@ -140,11 +140,11 @@ export const GLASS_CSS = `.vidro {
   border-radius: var(--radius-sm);
   box-shadow: var(${cssVar(GLASS_SHADOW)}), ${glassHighlightCss(D)};
 }
-
+${D.border!.dark !== D.border!.light ? `
 [data-theme='dark'] .vidro {
   border-color: ${mix(GLASS_BORDER.token, D.border!.dark)};
 }
-
+` : ''}
 /* O grão, por cima do véu e por baixo do conteúdo. */
 .vidro::after {
   content: '';
@@ -166,7 +166,6 @@ export const GLASS_CSS = `.vidro {
 export const GLASS_DART = `import 'dart:ui' show ImageFilter;
 
 final colors = GiroColorScheme.of(context);
-final dark = Theme.of(context).brightness == Brightness.dark;
 final radius = BorderRadius.circular(GiroTokens.radiusSm);
 
 ClipRRect(
@@ -178,7 +177,7 @@ ClipRRect(
         color: colors.surfaceDefault.withValues(alpha: ${D.veil!.light / 100}),
         borderRadius: radius,
         border: Border.all(
-          color: colors.textPrimary.withValues(alpha: dark ? ${D.border!.dark / 100} : ${D.border!.light / 100}),
+          color: colors.textPrimary.withValues(alpha: ${D.border!.light / 100}),
           width: GiroTokens.borderWidthDefault,
         ),
       ),

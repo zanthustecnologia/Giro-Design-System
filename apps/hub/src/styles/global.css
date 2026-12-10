@@ -115,7 +115,7 @@ img, svg {
 
 /*
  * O vidro padrão (Fundamentos › Vidro): o material do header e dos botões flutuantes da
- * marca e da Chu. Desfoque, um véu leve da superfície, borda fina (mais fraca no escuro),
+ * marca e da Chu. Desfoque, um véu leve da superfície, borda fina,
  * um brilho de 1px na beira de cima, sombra leve e grão. O raio fica com cada peça.
  * Ainda sem tokens de desfoque, véu, brilho e grão; os valores repetem data/glass.ts.
  */
@@ -128,12 +128,8 @@ img, svg {
   background: color-mix(in srgb, var(--color-surface-default) 8%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
   box-shadow: var(--shadow-raised), inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
-}
-
-[data-theme='dark'] .hub-glass {
-  border-color: color-mix(in srgb, var(--color-text-primary) 4%, transparent);
 }
 
 /* O grão: ruído fractal em SVG a 4%, por cima do véu e por baixo do conteúdo. */

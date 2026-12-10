@@ -208,10 +208,10 @@ const CHART = WEEK.map((value, index) => `${index * 66.6} ${100 - value}`).join(
     <!-- ===== DECISÕES ===== -->
     <section class="glab-decisions">
       <h2>Decidido em 09/12</h2>
-      <p>O padrão novo, já no Hub (header e botões flutuantes) e na página Vidro: desfoque de 8px sem saturação, véu da superfície a 8%, borda a 8% no claro e 4% no escuro, brilho interno a 5%, grão a 4% e <code>shadow.raised</code>.</p>
+      <p>O padrão novo, já no Hub (header e botões flutuantes) e na página Vidro: desfoque de 8px sem saturação, véu da superfície a 8%, borda a 12% nos dois temas, brilho interno a 5%, grão a 4% e <code>shadow.raised</code>.</p>
       <h2>O que decidir</h2>
       <ol>
-        <li><b>As variações herdam o padrão?</b> Leitura, sobre imagem e tela inteira ainda têm os valores de antes: desfoque de 10 a 20px, borda a 12%, sem brilho nem grão.</li>
+        <li><b>As variações herdam o padrão?</b> Leitura, sobre imagem e tela inteira ainda têm os valores de antes: desfoque de 10 a 20px, sem brilho nem grão.</li>
         <li><b>Véu de leitura.</b> 92% é quase sólido. Com o grão, 80% talvez leia igual e pareça mais vidro. Teste o painel sobre Texto corrido.</li>
         <li><b>Tingido da marca.</b> Um véu com a cor da marca personaliza o produto. Risco: contraste do texto e briga com a cor dos botões.</li>
         <li><b>Sobre imagem.</b> Nenhuma tela do Hub usa hoje. Manter como variação, juntar com outra ou tirar.</li>
@@ -241,7 +241,7 @@ const CHART = WEEK.map((value, index) => `${index * 66.6} ${100 - value}`).join(
         imagem: { blur: 20, sat: 100, veilToken: 'surface', veilLight: 50, veilDark: 72, borderLight: 12, borderDark: 12, highlight: 0, grain: 0, shadow: 'raised', radius: 'lg' },
         tela: { blur: 16, sat: 100, veilToken: 'background', veilLight: 72, veilDark: 72, borderLight: 0, borderDark: 0, highlight: 0, grain: 0, shadow: 'none', radius: 'lg' },
         // Decidido em 09/12: mais leve que o de hoje, sem sombra, com brilho na beira.
-        'padrao-novo': { blur: 8, sat: 100, veilToken: 'surface', veilLight: 8, veilDark: 8, borderLight: 8, borderDark: 4, highlight: 5, grain: 4, shadow: 'raised', radius: 'sm' },
+        'padrao-novo': { blur: 8, sat: 100, veilToken: 'surface', veilLight: 8, veilDark: 8, borderLight: 12, borderDark: 12, highlight: 5, grain: 4, shadow: 'raised', radius: 'sm' },
         fosco: { blur: 24, sat: 180, veilToken: 'surface', veilLight: 40, veilDark: 48, borderLight: 14, borderDark: 18, highlight: 50, grain: 4, shadow: 'raised', radius: 'lg' },
         brilho: { blur: 16, sat: 150, veilToken: 'surface', veilLight: 24, veilDark: 36, borderLight: 8, borderDark: 14, highlight: 80, grain: 0, shadow: 'raised', radius: 'lg' },
         tingido: { blur: 20, sat: 140, veilToken: 'brand', veilLight: 10, veilDark: 16, borderLight: 16, borderDark: 20, highlight: 40, grain: 2, shadow: 'raised', radius: 'lg' },

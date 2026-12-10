@@ -42,10 +42,10 @@ const PROPERTIES = [
   {
     id: 'border',
     name: 'Borda',
-    value: `${GLASS_BORDER.token} a ${D.border!.light}% no claro, ${D.border!.dark}% no escuro`,
+    value: `${GLASS_BORDER.token} a ${D.border!.light}%`,
     react: `border-color: color-mix(in srgb, var(${cssVar(GLASS_BORDER.token)}) ${D.border!.light}%, transparent)`,
-    dart: `colors.textPrimary.withValues(alpha: dark ? ${pct(D.border!.dark)} : ${pct(D.border!.light)})`,
-    text: `Uma linha fina (${GLASS_BORDER.width}) marca a beira. Escura no claro; no escuro, mais fraca, porque o claro sobre escuro aparece mais.`,
+    dart: `colors.textPrimary.withValues(alpha: ${pct(D.border!.light)})`,
+    text: `Uma linha fina (${GLASS_BORDER.width}) marca a beira. Escura no tema claro, clara no escuro.`,
   },
   {
     id: 'highlight',

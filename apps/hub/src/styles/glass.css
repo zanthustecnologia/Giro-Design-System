@@ -503,11 +503,7 @@
 }
 
 .gprop__glass--border {
-  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 8%, transparent);
-}
-
-[data-theme='dark'] .gprop__glass--border {
-  border-color: color-mix(in srgb, var(--color-text-primary) 4%, transparent);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
 .gprop__glass--highlight {
