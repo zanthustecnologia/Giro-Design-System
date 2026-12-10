@@ -19,7 +19,7 @@ export default defineConfig({
     docsSites(),
     // Giro para IA: markdown das páginas, giro-completo.md e a conferência de links (ver integrations/ai-context.mjs).
     aiContext(),
-    // O estúdio da Chu: só no servidor de desenvolvimento (ver integrations/persona-studio.mjs).
+    // O estúdio da Chu: só no servidor de desenvolvimento, com GIRO_STUDIO=1 (ver integrations/persona-studio.mjs).
     personaStudio(),
   ],
   markdown: {

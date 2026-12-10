@@ -65,3 +65,6 @@ gradle-app.setting
 # Exceção: build do pacote de tokens é versionado intencionalmente
 !packages/tokens/build/
 !packages/tokens/build/**
+
+# Variáveis locais de cada pessoa (ex.: GIRO_STUDIO no Hub). Nunca vão para o Git.
+.env.local
