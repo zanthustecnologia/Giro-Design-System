@@ -1,189 +1,251 @@
 ﻿# @giro-ds/react
 
-## [12.8.1]
+## [12.8.1] - 2026-11-10
 
-### Bug Fixes
+### Correções
 
-- **TableV2:** corrige overflow que cortava o anel de foco/estado `data-state="open"` de triggers (`Menu`, `Button` variant="text"/"outlined") dentro de células; remove seletor genérico `div` que quebrava o layout interno de `Checkbox`/`Quantity`, trocando `overflow: hidden` por `overflow: clip` + `overflow-clip-margin: 12px`.
-- **Toast:** ajusta `min-width` (297px → 329px) e `max-width` (500px → 532px); `box-sizing: border-box` e `min-height: var(--spacing-48)` passam a valer em todos os breakpoints.
-- **TextField:** padroniza mensagens de erro de `type="tel"` ("Digite um telefone válido") e `type="email"` ("Digite um e-mail válido").
-- **Modal, Drawer:** corrige `useScrollbarWidth` retornando largura `0` quando o elemento rolável monta em um render posterior a `isOpen`/`children` (ex.: `Dialog.Content` do Radix).
+- **TableV2:** o foco de menus e botões dentro das células não é mais cortado.
+- **TableV2:** `Checkbox` e `Quantity` voltam ao layout certo dentro das células.
+- **Toast:** fica mais largo (de 329 a 532 px) e tem a mesma altura mínima em todas as telas.
+- **TextField:** as mensagens de erro de `type="tel"` e `type="email"` passam a ser "Digite um telefone válido" e "Digite um e-mail válido".
+- **Modal e Drawer:** o conteúdo não desalinha mais quando a barra de rolagem aparece depois de abrir.
 
-## [12.8.0]
+## [12.8.0] - 2026-10-28
 
-### Features
+### Novidades
 
-- **TextField:** adiciona máscara e validação de telefone brasileiro (`type="tel"`, 10 ou 11 dígitos); adiciona validação de formato para `email`, `url` e `number`.
+- **TextField:** `type="tel"` aplica a máscara e valida telefone brasileiro, com 10 ou 11 dígitos.
+- **TextField:** `type="email"`, `"url"` e `"number"` validam o formato do que é digitado.
 
-### Changed
+### Correções
 
-- **Drawer:** refatorado para reutilizar o hook interno compartilhado de medição de scrollbar, removendo lógica duplicada.
-- **Table:** componente depreciado movido para a pasta interna `.deprecated` (sem alteração de conteúdo); já não era exportado publicamente, sem impacto no build ou na API.
+- **TextField:** o texto digitado não some mais ao clicar fora do campo depois de um erro.
+- **TextField:** o `helperText` usa a cor de desabilitado quando o campo está desabilitado.
+- **DatePicker:** a digitação da data não é mais atrapalhada pela máscara de telefone do `TextField`.
+- **Dialog, Drawer e Modal:** com mais de um aberto ao mesmo tempo, o último aberto fica por cima.
+- **Modal:** o conteúdo do corpo rolável não desalinha mais com a barra de rolagem.
 
-### Bug Fixes
+## [12.7.0] - 2026-10-22
 
-- **TextField:** corrige bug em que o conteúdo digitado era apagado ao clicar fora do campo após a exibição de um erro (sincronização com a prop `value` sobrescrevia `inputValue`); corrige a cor do `helperText` no estado `disabled`.
-- **DatePicker:** troca `type="tel"` por `type="text" inputMode="numeric"` no campo interno, evitando que a máscara de telefone do `TextField` quebrasse a digitação de datas.
-- **Dialog, Drawer, Modal:** corrige o empilhamento visual de overlays abertos simultaneamente, reanexando cada overlay ao final do `<body>` ao abrir (sem depender de `z-index`).
-- **Modal:** adiciona compensação visual da largura da scrollbar no padding do corpo rolável, evitando desalinhamento do conteúdo.
+### Novidades
 
-## [12.7.0]
+- **DatePicker:** adiciona a prop `showCalendar`, que controla a abertura do calendário.
+- **DatePicker:** mostra uma mensagem de erro quando a data fica fora de `minDate` e `maxDate`.
+- **Quantity:** adiciona a prop `decimalSeparator` (`','` ou `'.'`).
 
-### Features
+### Correções
 
-- **DatePicker:** adiciona prop `showCalendar` para controlar a abertura do calendário; adiciona validação de intervalo (`minDate`/`maxDate`) com mensagens de erro localizadas e atributos de acessibilidade atualizados.
-- **Quantity:** adiciona prop `decimalSeparator` (`','` | `'.'`, padrão `','`) para configurar o separador decimal.
+- **Quantity:** o separador decimal padrão passa a ser a vírgula; para manter o ponto, use `decimalSeparator="."`.
 
-### Bug Fixes
+## [12.6.2] - 2026-10-13
 
-- **Quantity:** corrige o separador decimal padrão de `.` para `,`, alinhado à localização pt-BR do Design System.
+### Correções
 
-## [12.6.2]
+- **Toast:** o aviso não fica mais preso dentro de modais e gavetas abertos.
+- **Drawer:** o conteúdo não desalinha mais com a barra de rolagem.
+- **Drawer:** o rodapé não é mais espremido.
 
-### Bug Fixes
+## [12.6.1] - 2026-09-29
 
-- **Toast:** Toast.Viewport renderizado via Portal, escapando de overlays pais.
-- **Drawer:** compensa largura da scrollbar no padding e evita compressão do footer.
+### Correções
 
-## [12.6.1]
+- **Modal:** a altura acompanha o conteúdo e não fica mais limitada a 85% da tela.
 
-### Bug Fixes
+## [12.6.0] - 2026-09-28
 
-- **Modal:** remove o limite de altura máxima (`max-height: 85vh`), permitindo que o conteúdo defina a altura do modal sem um teto fixo baseado na viewport.
+### Novidades
 
-## [12.6.0]
+- **Card:** adiciona a prop `borderRadius` (`4`, `8`, `12`, `16`, `24`, `'none'`, `'pill'` ou `'circular'`).
 
-### Features
+### Correções
 
-- **Card:** adiciona prop opcional `borderRadius` (`4 | 8 | 12 | 16 | 24 | 'none' | 'pill' | 'circular'`) para customizar o raio das bordas; quando omitida, mantém o valor padrão do token `--border-radius-8`.
+- **DatePicker:** não mostra mais o rótulo "Data" quando a prop `label` não é informada.
+- **VirtualKeyboard:** volta a aceitar digitação no campo ligado ao teclado.
+- **VirtualKeyboard:** o tamanho do texto das teclas acompanha o tamanho da tela.
+- **Filter:** o espaço entre a lista de opções e o rodapé do painel fica certo.
+- **Dialog, Drawer e Modal:** o conteúdo das áreas roláveis não desalinha mais com a barra de rolagem.
 
-### Bug Fixes
+## [12.5.1] - 2026-09-15
 
-- **DatePicker:** remove o valor padrão `label = 'Data'`; o campo não exibe mais um label fixo quando a prop não é informada pelo consumidor.
-- **VirtualKeyboard:** remove a prop `readOnly` do `TextField` interno, que impedia a digitação de valores quando o teclado virtual estava anexado.
-- **VirtualKeyboard:** substitui font-size fixo por tipografia fluida via `clamp()`, com o novo mixin `fluid-font($min, $vw-ratio, $max)`, eliminando overrides fixos por breakpoint nas teclas, `keyPreview` e `accentOption`.
-- **Filter:** corrige espaçamento entre a lista de opções e o footer do painel de filtro.
-- **Drawer, Modal, Dialog:** corrige desalinhamento de conteúdo causado pela scrollbar nas áreas roláveis, aplicando `scrollbar-gutter: stable` e o mixin compartilhado `scrollable-area`.
+> A versão 12.5.0 foi publicada por engano, sem as mudanças abaixo, e está marcada como obsoleta no npm. Use a 12.5.1 ou mais nova.
 
-## [12.5.1]
+### Novidades
 
-> Nota: a versão `12.5.0` foi publicada por engano com conteúdo desatualizado (sem as mudanças abaixo) e foi descontinuada (`deprecated`) no NPM. Use `12.5.1` ou superior.
+- **ToggleButton:** adiciona a prop `expandOnSelect`, que mostra só o ícone nos itens não selecionados e o ícone com o texto no selecionado.
+- **ToggleButton:** adiciona a prop `requireSelection`, que impede desmarcar o item ativo num grupo de seleção única.
+- **Modal e Dialog:** fecham com uma animação de saída.
+- **Select:** passar `onApiSearch` já liga a busca remota, sem precisar de `enableApiSearch`.
+- **TableV2:** o seletor de visualização (`activeView`) sempre mantém uma visualização selecionada.
 
-### Features
+### Correções
 
-- **ToggleButton:** adiciona prop `expandOnSelect` (item ou grupo) para exibir apenas o ícone nos itens não selecionados e ícone + label no selecionado; adiciona prop `requireSelection` (grupo, `selectionType="single"`) para impedir que o item ativo seja desmarcado.
-- **Modal, Dialog:** adiciona animação de fechamento (fade-out) condicionada a `data-state`, permitindo transição suave antes de desmontar o conteúdo.
+- **Modal e VirtualKeyboard:** usar o teclado virtual dentro de um modal não fecha mais o modal nem trava os cliques no teclado.
+- **Select, Menu e Filter:** a lista vazia mostra o mesmo texto, "Nenhum resultado encontrado", e o mesmo visual nos três.
 
-### Changed
+### Descontinuados
 
-- **Select:** simplifica ativação de busca via API; presença de `onApiSearch` agora ativa a busca remota automaticamente, sem exigir `enableApiSearch`.
-- **TableV2:** aplica `requireSelection` no seletor de visualização (`activeView`) para evitar ficar sem nenhuma view selecionada.
+- **Select:** a prop `enableApiSearch` fica obsoleta; passar `onApiSearch` já liga a busca remota. Sai na próxima major.
+- **Menu:** as props de busca remota e de carregamento incremental ficam obsoletas. Continuam funcionando até existir um caminho de migração documentado.
 
-### Deprecated
+## [12.4.0] - 2026-09-03
 
-- **Select:** a propriedade `enableApiSearch` foi depreciada e será removida na próxima major. A busca remota passará a ser identificada pela presença de `onApiSearch`. Durante a versão atual, a propriedade continua funcionando normalmente. As instruções definitivas serão publicadas antes da major.
-- **Menu:** as propriedades relacionadas à busca remota e ao carregamento incremental foram depreciadas. A equipe está identificando os consumidores e definindo os componentes recomendados para esses casos. As funcionalidades permanecem disponíveis durante o período de transição e não serão removidas até que exista um caminho de migração documentado.
+### Novidades
 
-### Bug Fixes
+- **VirtualKeyboard:** adiciona a prop `nativeHeight`, que define a altura do teclado no modo `native` (`'320px'`, `'50dvh'`, `'40%'`…).
 
-- **Modal, VirtualKeyboard:** corrige conflito em que o overlay nativo do teclado era interpretado como clique fora do Modal (fechando-o indevidamente) e ficava com cliques bloqueados por herdar `pointer-events: none` do body; amplia detecção de interação para evitar fechamento por blur.
-- **Select, Menu, Filter:** padroniza texto ("Nenhum resultado encontrado") e estilo do estado vazio, antes divergentes entre os componentes.
+### Correções
 
-## [12.4.0]
+- **VirtualKeyboard:** no modo `native`, a altura do teclado e das teclas acompanha a tela, com mínimo de 280 px.
 
-### Features
+## [12.3.0] - 2026-09-01
 
-- **VirtualKeyboard:** adiciona prop `nativeHeight` para customizar a altura do teclado no modo `native` (aceita qualquer valor CSS, ex.: `'320px'`, `'50dvh'`, `'40%'`); quando omitida, mantém o comportamento padrão de altura fluida baseada no viewport.
+> Esta versão minor trouxe mudanças incompatíveis, que deveriam ter saído numa major. Elas estão abaixo, com o que fazer.
 
-### Bug Fixes
+### Mudanças incompatíveis
 
-- **VirtualKeyboard:** corrige altura do modo `native` (overlay), antes travada em valores fixos por breakpoint; agora a altura do overlay e das teclas (layouts QWERTY e numérico) escala de forma fluida via flexbox, com piso mínimo de 280px; largura máxima do layout numérico passa a escalar proporcionalmente (razão 360:280) conforme a altura aumenta.
+- **ToggleButton:** no modo `simple`, o texto passa da prop `children` para a prop `label`, que aceita só texto.
+- **ToggleButton:** remove a prop `orientation` do grupo e o tipo `ToggleButtonOrientation`.
+- **TextField:** remove a prop `persistIcon`.
 
-## [12.3.0]
+#### Como migrar
 
-### Features
+**ToggleButton:** passe o texto na prop `label`.
 
-- **Select:** adiciona scroll infinito com carregamento paginado e props para busca via API.
-- **Modal:** adiciona prop `closingButton` (padrão: `true`) para controlar a visibilidade do botão de fechar.
-- **Components:** adiciona aliases com prefixo `G_` para todos os componentes exportados (ex.: `G_Button`, `G_Select`).
-- **VirtualKeyboard:** substitui botão `_` por botão de espaço com ícone `Spacebar20Regular` no layout `numpadWithEnter`.
+```tsx
+// antes
+<ToggleButton mode="simple">Lista</ToggleButton>
+// depois
+<ToggleButton mode="simple" label="Lista" />
+```
 
-### Changed
+**ToggleButton:** remova `orientation` e o import de `ToggleButtonOrientation`. O grupo é sempre horizontal.
 
-- **ToggleButton:** substitui prop `children` por `label: string` no modo `simple`; remove prop `orientation` do `ToggleGroup`; remove tipo exportado `ToggleButtonOrientation`.
-- **Modal:** header renderizado condicionalmente (apenas quando há `title`, `headerContent` ou `closingButton` presente); animação de entrada adicionada para modo fullscreen.
-- **TextField:** remove prop `persistIcon` (workaround não mais necessário após correção do comportamento padrão).
+**TextField:** remova `persistIcon`. O ícone de `icon` passa a aparecer sempre que o campo está vazio ou fora de foco.
 
-### Bug Fixes
+### Novidades
 
-- **Button:** tooltip (`tooltipText`) agora exibido em todos os estados, não apenas quando `iconOnly` está ativo.
-- **Checkbox:** geração de ID único por instância.
-- **Dialog:** `bodyContent` agora envolvido em `<div>` para layout correto.
-- **Toast:** correção de memory leak no timer de dismiss.
-- **TextField:** corrige comportamento do ícone customizado após perda de foco; remove hover indevido no ícone customizado; corrige sobreposição do botão X sobre o ícone customizado.
-- **Modal:** `Dialog.Title` renderizado incondicionalmente, corrigindo aviso de acessibilidade do Radix UI.
-- **VirtualKeyboard:** corrige substituição indevida de `{shift}` por `{bksp}` em layouts com backspace existente; corrige cálculo de comprimento de tecla para suporte a Unicode/emoji.
-- **Button, FileUpload, Search, Select, TextArea, TextField:** adiciona compatibilidade com React 19 via shim `forwardRef`; `peerDependency` `react: >=18.0.0` mantida.
+- **Select:** adiciona rolagem infinita, com carregamento por páginas, e props para buscar na API.
+- **Modal:** adiciona a prop `closingButton` (padrão `true`), que mostra ou esconde o botão de fechar.
+- **Modal:** o cabeçalho só aparece quando há `title`, `headerContent` ou `closingButton`.
+- **Modal:** anima a entrada no modo tela cheia.
+- **Todos os componentes:** também são exportados com o prefixo `G_` (`G_Button`, `G_Select`).
+- **VirtualKeyboard:** no layout `numpadWithEnter`, a tecla `_` dá lugar a uma tecla de espaço.
 
-## [12.2.0]
+### Correções
 
-### Features
+- **Button:** a dica de `tooltipText` aparece em todos os botões, não só nos que têm só ícone.
+- **Checkbox:** cada checkbox gera um `id` único.
+- **Dialog:** o `bodyContent` fica com o layout certo.
+- **Toast:** os avisos fechados não deixam mais temporizadores rodando.
+- **TextField:** o ícone de `icon` volta ao lugar certo depois que o campo perde o foco.
+- **TextField:** o ícone de `icon` não muda mais ao passar o mouse.
+- **TextField:** o botão de limpar não fica mais por cima do ícone de `icon`.
+- **Modal:** não mostra mais o aviso de acessibilidade do Radix no console.
+- **VirtualKeyboard:** a tecla Shift não é mais trocada pela de apagar nos layouts que já têm a tecla de apagar.
+- **VirtualKeyboard:** conta direito o tamanho de teclas com emoji e outros caracteres Unicode.
+- **Button, FileUpload, Search, Select, TextArea e TextField:** aceitam `ref` no React 18 e no 19.
 
-- **VirtualKeyboard:** adiciona prop `onEnterPress`.
+## [12.2.0] - 2026-08-27
 
-### Bug Fixes
+### Novidades
 
-- **VirtualKeyboard:** corrige classe de layout dinâmica, comportamento do `numpadWithEnter`, preservação do `{enter}` no numpad com `showEnterKey=false` e reinjeção de ícones ao trocar `variant`.
+- **VirtualKeyboard:** adiciona a prop `onEnterPress`.
 
-## [12.1.1]
+### Correções
 
-### Bug Fixes
+- **VirtualKeyboard:** o layout e os ícones das teclas acompanham a troca de `variant`.
+- **VirtualKeyboard:** o layout `numpadWithEnter` funciona como esperado.
+- **VirtualKeyboard:** o teclado numérico mantém a tecla Enter com `showEnterKey={false}`.
 
-- **Button, Search, TextField, TextArea, FileUpload, Select, SelectField:** reverte de `ref` como prop (React 19) para `forwardRef` compatível com React 18.
-- **Chips:** adiciona `cursor: pointer` quando `onClick` presente e chip não desabilitado.
-- **TextField:** troca `outline` por `border: var(--border-width-2) solid` no foco; corrige estado de erro para validações internas.
-- **TextArea, Search:** trocam `outline` por `border: var(--border-width-2) solid` no foco.
-- **Select:** troca `outline` por `border: var(--border-width-2) solid` no `:focus-visible`, `.open` e `.error.open`.
+## [12.1.1] - 2026-08-18
+
+### Correções
+
+- **Button, FileUpload, Search, Select, SelectField, TextArea e TextField:** voltam a aceitar `ref` no React 18.
+- **Chips:** mostra o cursor de clique quando tem `onClick` e não está desabilitado.
+- **TextField, TextArea, Search e Select:** o foco aparece como uma borda de 2 px, no lugar do contorno.
+- **TextField:** o estado de erro aparece também nas validações do próprio campo.
 
 ## [12.1.0] - 2026-08-05
 
-### Features
+### Novidades
 
-- **ToggleButton:** novo componente com modos `simple` e `combined`; suporte a `icon`, `iconOnly`, tamanhos `lg` | `sm`, `scale`, tooltip e seleção `single` | `multiple`.
-- **TableV2:** adiciona prop `header.viewToggle` para alternância de vistas via ToggleButton.
-- **ListItem:** adiciona suporte a estrutura em árvore (`children`, `defaultExpanded`, `expanded`, `onExpandedChange`) e props `id`, `width` e `scale`.
+- **ToggleButton:** novo componente, com os modos `simple` e `combined`, ícone, só ícone, tamanhos `lg` e `sm`, dica e seleção única ou múltipla.
+- **TableV2:** adiciona `header.viewToggle`, que troca a visualização da tabela com um `ToggleButton`.
+- **ListItem:** aceita estrutura em árvore, com `children`, `defaultExpanded`, `expanded` e `onExpandedChange`.
+- **ListItem:** adiciona as props `id`, `width` e `scale`.
 
-### Bug Fixes
+### Correções
 
-- **Toast:** corrige seletor `.toastRoot`; define animação `slideIn` ausente; adiciona animação `fadeOut` em `[data-state="closed"]`.
+- **Toast:** volta a animar ao entrar e ao sair.
 
-## [12.0.0]
+## [12.0.0] - 2026-07-22
 
-### Breaking Changes
+### Mudanças incompatíveis
 
-- **Avatar:** renomeia `initialLetters` para `text`
-- **Filter:** renomeia `type` → `filterType`, `activeCount` → `appliedFilterCount` e `FilterType` → `FilterTypes`
-- **Select:** renomeia `onChange` → `onValueChange`; callback agora recebe `string` diretamente; remove prop `tooltip`; renomeia `side` → `tooltipSide` e `align` → `tooltipAlign`
-- **TextArea:** renomeia `showCharCount` → `charCount`; remove prop `tooltip`; renomeia `side` → `tooltipSide` e `align` → `tooltipAlign`
-- **TextField:** remove prop `tooltip`
-- **VirtualKeyboard:** renomeia `textFieldPlaceholder` → `placeholder`
-- **Button:** `tooltipSide` e `tooltipAlign` agora exigem `tooltipText` presente (`ButtonTooltipConfig`)
-- **React 19:** `peerDependencies` relaxadas para `>=18.0.0`; componentes migrados de `forwardRef` para ref como prop nativa
+- **Avatar:** renomeia a prop `initialLetters` para `text`.
+- **Filter:** renomeia a prop `activeCount` para `appliedFilterCount` e o tipo `FilterType` para `FilterTypes`.
+- **Select e TextArea:** removem a prop `tooltip` e renomeiam `side` e `align` para `tooltipSide` e `tooltipAlign`.
+- **TextField:** remove a prop `tooltip`.
+- **TextArea:** renomeia a prop `showCharCount` para `charCount`.
+- **VirtualKeyboard:** renomeia a prop `textFieldPlaceholder` para `placeholder`.
+- **Button:** `tooltipSide` e `tooltipAlign` só são aceitos junto com `tooltipText`.
+- **Requisitos:** os componentes passam a receber `ref` como prop, o que só funciona no React 19. A 12.1.1 voltou a aceitar o React 18.
 
-### Features
+#### Como migrar
 
-- **Calendar:** adiciona suporte a seleção de intervalo (`mode="range"`) com props `selectedRange`, `onRangeSelect` e `numberOfMonths`; exporta tipo `DateRange`
+**Avatar:** troque `initialLetters` por `text`.
 
-### Bug Fixes
+```tsx
+// antes
+<Avatar initialLetters="FJ" />
+// depois
+<Avatar text="FJ" />
+```
 
-- **Button:** reduz padding horizontal na variante `text`; adiciona `min-width: unset`
-- **Calendar:** corrige `onClear` no modo `single`
-- **VirtualKeyboard:** corrige `border-radius` no modo numérico; ajusta margens e tamanhos mobile
-- **TextField:** remove altura fixa `70px` do `.fieldContainer`
-- **Select:** remove `min-height` fixo do `.fieldContainer`
-- **TextArea:** rodapé renderizado condicionalmente; remove fallback NBSP do helper text
-- **Label:** remove `gap` fixo do container
-- **TableV2:** define altura padrão de célula (`maxHeight`) como `64px`
+**Filter:** troque `activeCount` por `appliedFilterCount` e o tipo `FilterType` por `FilterTypes`.
+
+```tsx
+// antes
+import type { FilterType } from '@giro-ds/react';
+<Filter activeCount={2} />
+// depois
+import type { FilterTypes } from '@giro-ds/react';
+<Filter appliedFilterCount={2} />
+```
+
+**Select, TextArea e TextField:** remova `tooltip`. No Select e no TextArea, troque `side` e `align` por `tooltipSide` e `tooltipAlign`, que só valem com `tooltipText`.
+
+```tsx
+// antes
+<Select tooltip tooltipText="Ajuda" side="top" />
+// depois
+<Select tooltipText="Ajuda" tooltipSide="top" />
+```
+
+**TextArea:** troque `showCharCount` por `charCount`.
+
+**VirtualKeyboard:** troque `textFieldPlaceholder` por `placeholder`.
+
+**Button:** se você passava `tooltipSide` ou `tooltipAlign` sem `tooltipText`, remova-os.
+
+**Requisitos:** com React 18, vá direto para a 12.1.1 ou mais nova. Nada muda no seu código.
+
+### Novidades
+
+- **Calendar:** seleciona intervalos com `mode="range"`, usando `selectedRange`, `onRangeSelect` e `numberOfMonths`.
+- **Calendar:** exporta o tipo `DateRange`.
+
+### Correções
+
+- **Button:** a variante `text` tem menos espaço nas laterais e não tem mais largura mínima.
+- **Calendar:** `onClear` funciona no modo `single`.
+- **VirtualKeyboard:** os cantos do modo numérico ficam certos, e as margens e os tamanhos no celular são ajustados.
+- **TextField:** não tem mais altura fixa de 70 px.
+- **Select:** não tem mais altura mínima fixa.
+- **TextArea:** o rodapé, com o texto de ajuda e o contador, só aparece quando tem conteúdo.
+- **Rótulo dos campos:** não tem mais espaço fixo entre os elementos.
+- **TableV2:** as células têm altura padrão de 64 px.
 
 ## [11.2.0]
 
