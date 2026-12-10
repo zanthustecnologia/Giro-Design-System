@@ -74,11 +74,8 @@
   color: var(--color-text-secondary);
 }
 
-/* O registro (npm ou pub.dev), no pé do cartão, com a seta de quem sai do Hub. */
+/* O registro (npm ou pub.dev), no pé do cartão. */
 .clog-current__registry {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
   justify-self: start;
   margin-top: var(--space-stack-xs);
   font-size: var(--font-size-label-sm);
@@ -425,8 +422,4 @@
   .clog-link {
     transition: none;
   }
-}
-
-.clog-current__arrow {
-  flex-shrink: 0;
 }
