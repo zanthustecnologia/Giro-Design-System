@@ -1,33 +1,103 @@
 /*
- * O estúdio da Chu (/rascunho/personalidade, só no servidor de desenvolvimento). Ela grande no centro, os tamanhos reais ao lado e os controles.
+ * O estúdio da Chu (/rascunho/personalidade, só no servidor de desenvolvimento). Uma ferramenta
+ * de duas colunas, na altura da janela: à esquerda o palco (ela grande, a voz e os tamanhos
+ * reais); à direita o painel, em abas, que rola sozinho.
  */
 
 .pstudio-page {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: var(--space-container-md);
-  background:
-    radial-gradient(50% 50% at 50% 40%, color-mix(in srgb, var(--color-icon-brand) 9%, transparent), transparent),
-    var(--color-background-default);
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-background-default);
 }
 
 .pstudio {
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    'stage sizes'
-    'controls controls';
-  gap: var(--space-container-md);
-  width: min(960px, 100%);
+  grid-template-columns: minmax(0, 1fr) 400px;
+  height: 100%;
 }
 
+/* ===== O PALCO ===== */
 .pstudio__stage {
-  grid-area: stage;
   display: grid;
-  place-items: center;
-  gap: var(--space-stack-sm);
-  min-height: 380px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  background:
+    radial-gradient(40% 45% at 50% 45%, color-mix(in srgb, var(--color-icon-brand) 8%, transparent), transparent),
+    radial-gradient(circle, var(--color-border-default) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    var(--color-background-subtle);
+}
+
+.pstudio__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  height: 56px;
+  padding: 0 var(--space-inset-lg);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  background: var(--color-background-default);
+}
+
+.pstudio__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-sm);
+}
+
+.pstudio__name {
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.pstudio__tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+/* O estado atual, com um ponto: marca nos estados, verde no Pronto, vermelho no Erro. */
+.pstudio__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 12px 4px 10px;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.pstudio__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--color-icon-brand);
+}
+
+.pstudio__status[data-state='rest'] .pstudio__dot {
+  background: var(--color-icon-secondary);
+}
+
+.pstudio__status[data-state='ready'] .pstudio__dot {
+  background: var(--color-icon-success);
+}
+
+.pstudio__status[data-state='error'] .pstudio__dot {
+  background: var(--color-icon-alert);
+}
+
+.pstudio__canvas {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-stack-lg);
+  min-height: 0;
+  padding: var(--space-container-sm);
 }
 
 /* A caixa de voz: a mesma tipografia da fala no console, centrada, com altura de três linhas. */
@@ -51,46 +121,57 @@
   color: var(--color-text-alert);
 }
 
-.pstudio__now {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+/* Os tamanhos reais: uma faixa embaixo do palco, cada um num quadro com o fundo da página. */
+.pstudio__sizes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-lg);
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  background: var(--color-background-default);
+}
+
+.pstudio__caption {
   font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
   color: var(--color-text-secondary);
 }
 
-.pstudio__sizes {
-  grid-area: sizes;
-  display: grid;
-  align-content: center;
-  gap: var(--space-stack-lg);
+.pstudio__sizes ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-md);
   margin: 0;
-  padding: 0 var(--space-container-sm);
+  padding: 0;
   list-style: none;
-  border-left: var(--border-width-default) solid var(--color-border-default);
 }
 
 .pstudio__sizes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pstudio__frame {
   display: grid;
-  justify-items: center;
-  gap: 6px;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-background-subtle);
+}
+
+.pstudio__size {
+  display: grid;
+  gap: 2px;
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-primary);
+}
+
+.pstudio__size span {
   font-size: var(--font-size-label-sm);
   color: var(--color-text-secondary);
-}
-
-.pstudio__controls {
-  grid-area: controls;
-  display: grid;
-  gap: var(--space-stack-md);
-  padding: var(--space-container-sm);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-subtle);
-  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default);
-}
-
-.pstudio__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
 }
 
 /* A personalidade grande pode passar do quadro no pulo e no eco. */
@@ -99,88 +180,161 @@
 }
 
 /* No estúdio dá para clicar nela (cutucar); no Hub, ela não pega o clique. */
-.pstudio__stage .persona {
+.pstudio__canvas .persona {
   pointer-events: auto;
   cursor: pointer;
 }
 
-.pstudio__label {
-  min-width: 88px;
+/* ===== O PAINEL ===== */
+.pstudio__panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+  background: var(--color-background-default);
+}
+
+.pstudio__tabs {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--space-inset-md);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* As abas ocupam a largura do painel, em partes iguais. */
+.pstudio__tabs > * {
+  flex: 1;
+}
+
+.pstudio__tabs [role='radio'],
+.pstudio__tabs button {
+  flex: 1;
+}
+
+.pstudio__scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pstudio__section {
+  display: grid;
+  gap: var(--space-stack-sm);
+  padding: var(--space-inset-md);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pstudio__section:last-child {
+  border-bottom: 0;
+}
+
+.pstudio__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-sm);
+  min-height: 32px;
+}
+
+.pstudio__section-title {
+  margin: 0;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.pstudio__count {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estados e atos: botões em duas colunas, da mesma largura. */
+.pstudio__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pstudio__grid > * {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Falas e segredos: itens de lista com o nome e uma linha de explicação. */
+.pstudio__list {
+  display: grid;
+  margin: 0 calc(-1 * var(--space-inset-xs));
+  padding: 0;
+  list-style: none;
+}
+
+/* Uma chave: o nome e a explicação à esquerda, o Switch à direita. */
+.pstudio__setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
+  padding: 4px 0;
+}
+
+.pstudio__setting label {
+  display: grid;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.pstudio__setting-name {
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-primary);
+}
+
+.pstudio__setting-text,
+.pstudio__hint {
+  margin: 0;
+  font-size: var(--font-size-label-sm);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.pstudio__field {
+  display: grid;
+  gap: 6px;
+}
+
+.pstudio__field-label {
   font-size: var(--font-size-label-sm);
   font-weight: var(--font-weight-label-strong);
   color: var(--color-text-secondary);
 }
 
-/* Os segredos: por grupo, cada um com o botão e o gatilho embaixo, em texto pequeno. */
-.pstudio__secrets {
-  display: grid;
-  gap: var(--space-stack-sm);
-}
+/* ===== TELAS MENORES ===== */
+@media (max-width: 960px) {
+  .pstudio-page {
+    height: auto;
+    overflow: visible;
+  }
 
-.pstudio__group {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.pstudio__group > .pstudio__label {
-  padding-top: var(--space-inset-2xs);
-}
-
-.pstudio__secret-list {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--space-stack-2xs) var(--space-gap-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pstudio__secret-list li {
-  display: grid;
-  justify-items: start;
-}
-
-.pstudio__secret-list small {
-  font-size: var(--font-size-label-sm);
-  color: var(--color-text-secondary);
-}
-
-.pstudio__try {
-  display: grid;
-  gap: var(--space-stack-xs);
-}
-
-.pstudio__input {
-  width: 100%;
-  padding: var(--space-inset-sm);
-  font: inherit;
-  color: var(--color-text-primary);
-  background: var(--color-background-default);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-md);
-  resize: vertical;
-}
-
-.pstudio__hint {
-  margin: 0;
-  font-size: var(--font-size-label-sm);
-  color: var(--color-text-secondary);
-}
-
-@media (max-width: 720px) {
   .pstudio {
     grid-template-columns: 1fr;
-    grid-template-areas: 'stage' 'sizes' 'controls';
+    height: auto;
+  }
+
+  .pstudio__stage {
+    min-height: 90vh;
+  }
+
+  .pstudio__panel {
+    border-left: 0;
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
   }
 
   .pstudio__sizes {
-    grid-auto-flow: column;
-    border-left: 0;
-  }
-
-  .pstudio__group {
-    flex-direction: column;
+    flex-wrap: wrap;
   }
 }

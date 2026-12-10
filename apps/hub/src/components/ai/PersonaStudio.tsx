@@ -1,5 +1,5 @@
-import { Button, ToggleButton } from '@giro-ds/react';
-import { useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { Button, ListItem, Switch, TextArea, ToggleButton } from '@giro-ds/react';
+import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 
 import Persona, { type PersonaAct, type PersonaSignal } from './Persona';
 import Typed from './Typed';
@@ -10,8 +10,8 @@ import { readMs, VOICE } from '../../lib/persona-voice';
 
 /**
  * O estúdio da Chu (só no servidor de desenvolvimento): ela sozinha, sem o resto do Hub.
- * Grande no centro e nos tamanhos de verdade ao lado; estados, atos, falas, segredos, as
- * chaves de comparação (olhos e corpo macio) e o tema. As decisões estão em docs/persona-viva.md.
+ * À esquerda, o palco: ela grande, a voz e os tamanhos de verdade. À direita, o painel, em
+ * abas: estados e falas, atos, segredos e aparência (as chaves de comparação e o tema). As decisões estão em docs/persona-viva.md.
  */
 
 /**
@@ -95,7 +95,54 @@ const SIZES = [
   { size: 88, where: 'Recepção' },
 ];
 
+/** As abas do painel. */
+const TABS = [
+  { value: 'states', label: 'Estados' },
+  { value: 'acts', label: 'Atos' },
+  { value: 'secrets', label: 'Segredos' },
+  { value: 'look', label: 'Aparência' },
+];
+
+/** Uma seção do painel: título, um número ou uma ação à direita e o conteúdo. */
+function Section({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="pstudio__section" aria-label={title}>
+      <header className="pstudio__section-head">
+        <h2 className="pstudio__section-title">{title}</h2>
+        {aside}
+      </header>
+      {children}
+    </section>
+  );
+}
+
+/** Uma chave do painel: o nome, a explicação e o Switch. */
+function Setting({
+  id,
+  label,
+  text,
+  checked,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  text?: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <div className="pstudio__setting">
+      <label htmlFor={id}>
+        <span className="pstudio__setting-name">{label}</span>
+        {text && <span className="pstudio__setting-text">{text}</span>}
+      </label>
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+    </div>
+  );
+}
+
 export default function PersonaStudio() {
+  const [tab, setTab] = useState('states');
   const [state, setState] = useState<PersonaState>('rest');
   const [playing, setPlaying] = useState(false);
   const [eyes, setEyes] = useState(true);
@@ -261,171 +308,238 @@ export default function PersonaStudio() {
   };
   useEffect(() => () => window.clearTimeout(typingTimer.current), []);
 
+  const setTheme = (pressed: boolean) => {
+    setDark(pressed);
+    if (pressed) document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem('giro-hub-theme', pressed ? 'dark' : 'light');
+    } catch {
+      // Sem armazenamento: vale só agora.
+    }
+  };
+
   return (
     <div className="pstudio">
-      <div className="pstudio__stage">
-        <Persona state={state} size={320} signal={signals.current[0]} secrets={secretsOn ? 'studio' : undefined} />
-        {/* A caixa de voz, como no console: o tom muda no Pronto e no erro. */}
-        <p
-          className="pstudio__voice"
-          role="status"
-          aria-live="polite"
-          data-tone={state === 'ready' ? 'success' : state === 'error' ? 'error' : undefined}
-        >
-          <Typed key={voice.n} text={voice.text} onDone={spoken} onSyllable={syllable} />
-        </p>
-        <p className="pstudio__now">
-          {PERSONA_STATES[state].label}
-        </p>
-      </div>
-      <ul className="pstudio__sizes">
-        {SIZES.map(({ size, where }, index) => (
-          <li key={size}>
-            <Persona state={state} size={size} signal={signals.current[index + 1]} />
-            <span>
-              {where}, {size} px
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div className="pstudio__controls">
-        <div className="pstudio__row" role="group" aria-label="Estados">
-          {PERSONA_ORDER.map((name) => (
-            <ToggleButton
-              key={name}
-              mode="simple"
-              size="sm"
-              label={PERSONA_STATES[name].label}
-              pressed={state === name}
-              onPressedChange={() => {
-                stop();
-                setState(name);
-              }}
-            />
-          ))}
-          <Button size="sm" variant="outlined" loading={playing} onClick={play}>
-            Ver uma conversa
-          </Button>
+      {/* O palco: ela grande, a voz e os tamanhos de verdade. */}
+      <section className="pstudio__stage" aria-label="Palco">
+        <header className="pstudio__bar">
+          <div className="pstudio__brand">
+            <span className="pstudio__name">Estúdio da Chu</span>
+            <span className="pstudio__tag">Servidor local</span>
+          </div>
+          <p className="pstudio__status" data-state={state}>
+            <span className="pstudio__dot" aria-hidden="true" />
+            {PERSONA_STATES[state].label}
+          </p>
+        </header>
+
+        <div className="pstudio__canvas">
+          <Persona state={state} size={320} signal={signals.current[0]} secrets={secretsOn ? 'studio' : undefined} />
+          {/* A caixa de voz, como no console: o tom muda no Pronto e no erro. */}
+          <p
+            className="pstudio__voice"
+            role="status"
+            aria-live="polite"
+            data-tone={state === 'ready' ? 'success' : state === 'error' ? 'error' : undefined}
+          >
+            <Typed key={voice.n} text={voice.text} onDone={spoken} onSyllable={syllable} />
+          </p>
         </div>
-        <div className="pstudio__row" role="group" aria-label="Voz">
-          <span className="pstudio__label">Voz</span>
-          {LINES.map(({ label, lines, state: next }) => (
-            <Button key={label} size="sm" variant="text" onClick={() => speak(lines, next)}>
-              {label}
-            </Button>
-          ))}
-        </div>
-        {ACT_GROUPS.map((group) => (
-          <div key={group.label} className="pstudio__row" role="group" aria-label={group.label}>
-            <span className="pstudio__label">{group.label}</span>
-            {group.acts.map(({ act: name, label, state: next }) => (
-              <Button key={name} size="sm" variant="text" onClick={() => act(name, next)}>
-                {label}
-              </Button>
+
+        <footer className="pstudio__sizes">
+          <span className="pstudio__caption">Tamanhos reais</span>
+          <ul>
+            {SIZES.map(({ size, where }, index) => (
+              <li key={size}>
+                <span className="pstudio__frame">
+                  <Persona state={state} size={size} signal={signals.current[index + 1]} />
+                </span>
+                <span className="pstudio__size">
+                  {where} <span>{size} px</span>
+                </span>
+              </li>
             ))}
-          </div>
-        ))}
-        <section className="pstudio__secrets" aria-label="Segredos">
-          <div className="pstudio__row">
-            <span className="pstudio__label">Segredos</span>
-            <ToggleButton mode="simple" size="sm" label="Segredos ligados" pressed={secretsOn} onPressedChange={setSecretsOn} />
-            <ToggleButton
-              mode="combined"
-              selectionType="single"
-              requireSelection
-              size="sm"
-              value={paintToken}
-              onValueChange={(value: string) => setPaintToken(value)}
-              items={PAINT_TOKENS}
-            />
-          </div>
-          <p className="pstudio__hint">
-            Cada botão mostra o segredo na hora. Com a chave Segredos ligados, os gatilhos de verdade valem na grande, como na
-            recepção: segurar, puxar, cliques, teclado, tema e janela. A cor é a escolhida ao lado.
-            {still && ' O movimento reduzido está ligado: nada dispara sozinho e ela fica parada.'}
-          </p>
-          {SECRET_GROUPS.map((group) => (
-            <div key={group} className="pstudio__group" role="group" aria-label={`Segredos: ${group}`}>
-              <span className="pstudio__label">{group}</span>
-              <ul className="pstudio__secret-list">
-                {SECRET_LIST.filter((item) => item.group === group).map((item) => (
-                  <li key={item.id}>
-                    <Button size="sm" variant="text" onClick={() => secret(item.id)}>
-                      {`${item.n} · ${item.name}`}
+          </ul>
+        </footer>
+      </section>
+
+      {/* O painel: as abas e, em cada uma, as seções. */}
+      <aside className="pstudio__panel" aria-label="Controles">
+        <div className="pstudio__tabs">
+          <ToggleButton
+            mode="combined"
+            selectionType="single"
+            requireSelection
+            size="sm"
+            value={tab}
+            onValueChange={(value: string) => setTab(value)}
+            items={TABS}
+          />
+        </div>
+
+        <div className="pstudio__scroll">
+          {tab === 'states' && (
+            <>
+              <Section
+                title="Estado"
+                aside={
+                  <Button size="sm" variant="outlined" loading={playing} onClick={play}>
+                    Ver uma conversa
+                  </Button>
+                }
+              >
+                <div className="pstudio__grid" role="group" aria-label="Estados">
+                  {PERSONA_ORDER.map((name) => (
+                    <ToggleButton
+                      key={name}
+                      mode="simple"
+                      size="sm"
+                      label={PERSONA_STATES[name].label}
+                      pressed={state === name}
+                      onPressedChange={() => {
+                        stop();
+                        setState(name);
+                      }}
+                    />
+                  ))}
+                </div>
+              </Section>
+
+              <Section title="Falas" aside={<span className="pstudio__count">{LINES.length}</span>}>
+                <ul className="pstudio__list" role="listbox" aria-label="Falas">
+                  {LINES.map(({ label, lines, state: next }) => (
+                    <ListItem
+                      key={label}
+                      variant="text"
+                      text={label}
+                      subText={lines[lines.length - 1]}
+                      customWidth="100%"
+                      onClick={() => speak(lines, next)}
+                    />
+                  ))}
+                </ul>
+              </Section>
+
+              <Section title="Conversa">
+                <TextArea
+                  label="Converse com ela"
+                  value={text}
+                  placeholder="Digite, termine com ?, apague bastante ou cole um texto grande…"
+                  resize="vertical"
+                  onChange={type}
+                />
+                <p className="pstudio__hint">
+                  Selecione um trecho desta frase e copie com Ctrl+C. Clique nela várias vezes seguidas. Pare o ponteiro em cima
+                  dela grande. Troque de aba e volte depois de 8 segundos. No canto (28 px), as brincadeiras não acontecem.
+                </p>
+              </Section>
+            </>
+          )}
+
+          {tab === 'acts' &&
+            ACT_GROUPS.map((group) => (
+              <Section key={group.label} title={group.label} aside={<span className="pstudio__count">{group.acts.length}</span>}>
+                <div className="pstudio__grid" role="group" aria-label={group.label}>
+                  {group.acts.map(({ act: name, label, state: next }) => (
+                    <Button key={name} size="sm" variant="outlined" onClick={() => act(name, next)}>
+                      {label}
                     </Button>
-                    <small>{item.trigger}</small>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-        <div className="pstudio__try">
-          <label className="pstudio__label" htmlFor="pstudio-talk">
-            Converse com ela
-          </label>
-          <textarea
-            id="pstudio-talk"
-            className="pstudio__input"
-            rows={2}
-            value={text}
-            placeholder="Digite, termine com ?, apague bastante ou cole um texto grande…"
-            onChange={(event) => type(event.target.value)}
-          />
-          <p className="pstudio__hint">
-            Selecione um trecho desta frase e copie com Ctrl+C. Clique nela várias vezes seguidas. Pare o ponteiro em cima dela
-            grande. Troque de aba e volte depois de 8 segundos. No canto (28 px), as brincadeiras não acontecem.
-          </p>
+                  ))}
+                </div>
+              </Section>
+            ))}
+
+          {tab === 'secrets' && (
+            <>
+              <Section title="Como testar">
+                <Setting
+                  id="pstudio-secrets"
+                  label="Gatilhos de verdade"
+                  text="Valem na grande, como na recepção: segurar, puxar, cliques, teclado, tema e janela."
+                  checked={secretsOn}
+                  onChange={setSecretsOn}
+                />
+                <div className="pstudio__field">
+                  <span className="pstudio__field-label">Cor do segredo da cor</span>
+                  <ToggleButton
+                    mode="combined"
+                    selectionType="single"
+                    requireSelection
+                    size="sm"
+                    value={paintToken}
+                    onValueChange={(value: string) => setPaintToken(value)}
+                    items={PAINT_TOKENS}
+                  />
+                </div>
+                <p className="pstudio__hint">
+                  Cada item mostra o segredo na hora, sem o gesto.
+                  {still && ' O movimento reduzido está ligado: nada dispara sozinho e ela fica parada.'}
+                </p>
+              </Section>
+
+              {SECRET_GROUPS.map((group) => {
+                const items = SECRET_LIST.filter((item) => item.group === group);
+                return (
+                  <Section key={group} title={group} aside={<span className="pstudio__count">{items.length}</span>}>
+                    <ul className="pstudio__list" role="listbox" aria-label={`Segredos: ${group}`}>
+                      {items.map((item) => (
+                        <ListItem
+                          key={item.id}
+                          variant="text"
+                          text={`${item.n} · ${item.name}`}
+                          subText={item.trigger}
+                          customWidth="100%"
+                          onClick={() => secret(item.id)}
+                        />
+                      ))}
+                    </ul>
+                  </Section>
+                );
+              })}
+            </>
+          )}
+
+          {tab === 'look' && (
+            <>
+              <Section title="Comparar">
+                <Setting
+                  id="pstudio-eyes"
+                  label="Olhos"
+                  checked={eyes}
+                  onChange={(pressed) => {
+                    setEyes(pressed);
+                    PERSONA_LOOK.eyes = pressed;
+                  }}
+                />
+                <Setting
+                  id="pstudio-big"
+                  label="Olhos grandes"
+                  text="Desligado, os olhos viram pontos."
+                  checked={big}
+                  onChange={(pressed) => {
+                    setBig(pressed);
+                    PERSONA_LOOK.eyeStyle = pressed ? 'big' : 'dots';
+                  }}
+                />
+                <Setting
+                  id="pstudio-soft"
+                  label="Corpo macio"
+                  text="O corpo amassa e estica no movimento."
+                  checked={soft}
+                  onChange={(pressed) => {
+                    setSoft(pressed);
+                    PERSONA_LOOK.soft = pressed;
+                  }}
+                />
+              </Section>
+              <Section title="Tema">
+                <Setting id="pstudio-dark" label="Tema escuro" checked={dark} onChange={setTheme} />
+              </Section>
+            </>
+          )}
         </div>
-        <div className="pstudio__row" role="group" aria-label="Comparar">
-          <ToggleButton
-            mode="simple"
-            size="sm"
-            label="Olhos"
-            pressed={eyes}
-            onPressedChange={(pressed) => {
-              setEyes(pressed);
-              PERSONA_LOOK.eyes = pressed;
-            }}
-          />
-          <ToggleButton
-            mode="simple"
-            size="sm"
-            label="Olhos grandes"
-            pressed={big}
-            onPressedChange={(pressed) => {
-              setBig(pressed);
-              PERSONA_LOOK.eyeStyle = pressed ? 'big' : 'dots';
-            }}
-          />
-          <ToggleButton
-            mode="simple"
-            size="sm"
-            label="Corpo macio"
-            pressed={soft}
-            onPressedChange={(pressed) => {
-              setSoft(pressed);
-              PERSONA_LOOK.soft = pressed;
-            }}
-          />
-          <ToggleButton
-            mode="simple"
-            size="sm"
-            label="Tema escuro"
-            pressed={dark}
-            onPressedChange={(pressed) => {
-              setDark(pressed);
-              if (pressed) document.documentElement.dataset.theme = 'dark';
-              else delete document.documentElement.dataset.theme;
-              try {
-                localStorage.setItem('giro-hub-theme', pressed ? 'dark' : 'light');
-              } catch {
-                // Sem armazenamento: vale só agora.
-              }
-            }}
-          />
-        </div>
-      </div>
+      </aside>
     </div>
   );
 }
