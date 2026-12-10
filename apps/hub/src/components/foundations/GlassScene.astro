@@ -15,34 +15,89 @@ interface Props {
 
 const { kind = 'content', tone = 'surface' } = Astro.props;
 
-// O gráfico da página: uma semana, de 0 a 100.
+// O gráfico: esta semana e a anterior, de 0 a 100, num quadro de 400 × 100.
 const WEEK = [34, 52, 44, 68, 58, 82, 74];
-const point = (value: number, index: number) => `${20 + index * 60} ${100 - value}`;
-const CHART = WEEK.map(point).join(' L');
+const PREVIOUS = [30, 38, 41, 47, 50, 55, 58];
+const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const STORES = [
+  { name: 'Centro', value: '18,4 mil', share: 100 },
+  { name: 'Norte', value: '12,9 mil', share: 70 },
+  { name: 'Sul', value: '7,6 mil', share: 41 },
+];
+
+type Point = [number, number];
+const points = (values: number[]): Point[] =>
+  values.map((value, index) => [(index * 400) / (values.length - 1), 96 - value * 0.9]);
+
+/** Curva suave pelos pontos (Catmull-Rom convertida em Bézier cúbica). */
+const smooth = (pts: Point[]) =>
+  pts.reduce((d, [x, y], i) => {
+    if (i === 0) return `M${x} ${y}`;
+    const [x0, y0] = pts[i - 2] ?? pts[i - 1];
+    const [x1, y1] = pts[i - 1];
+    const [x3, y3] = pts[i + 1] ?? [x, y];
+    const c1 = `${x1 + (x - x0) / 6} ${y1 + (y - y0) / 6}`;
+    const c2 = `${x - (x3 - x1) / 6} ${y - (y3 - y1) / 6}`;
+    return `${d} C${c1} ${c2} ${x} ${y}`;
+  }, '');
+
+const week = points(WEEK);
+const line = smooth(week);
+const area = `${line} L400 100 L0 100Z`;
+const previous = smooth(points(PREVIOUS));
+const [lastX, lastY] = week[week.length - 1];
+
+// O degradê precisa de um id por cena: cada uma pega as cores do próprio tom.
+const gradient = `gfade-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class:list={['gscene', `gscene--${kind}`, `gscene--${tone}`]} inert aria-hidden="true">
   <div class="gscene__page">
     <span class="gscene__heading">Relatório da semana</span>
     <span class="gscene__lines"><span /><span /></span>
-    <span class="gscene__card">
-      <svg class="gart gart--chart" viewBox="0 0 400 110" preserveAspectRatio="none">
-        <g class="gart__grid">
-          {[25, 50, 75, 100].map((y) => <path d={`M0 ${y}H400`} />)}
-        </g>
-        <path class="gart__area" d={`M${CHART} L380 110 L20 110Z`} />
-        <path class="gart__line" d={`M${CHART}`} />
-      </svg>
-      <span class="gscene__tags">
-        <span class="gscene__tag gscene__tag--1">Vendas</span>
-        <span class="gscene__tag gscene__tag--2">Pedidos</span>
-        <span class="gscene__tag gscene__tag--3">Devoluções</span>
+
+    <span class="gchart">
+      <span class="gchart__head">
+        <span class="gchart__label">Vendas</span>
+        <span class="gchart__figure">48.210</span>
+        <span class="gchart__delta">+12%</span>
+      </span>
+      <span class="gchart__plot">
+        <svg class="gchart__svg" viewBox="0 0 400 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="gchart__stop gchart__stop--top" />
+              <stop offset="1" class="gchart__stop" />
+            </linearGradient>
+          </defs>
+          <g class="gchart__grid">
+            {[20, 50, 80].map((y) => <path d={`M0 ${y}H400`} />)}
+          </g>
+          <path class="gchart__area" d={area} fill={`url(#${gradient})`} />
+          <path class="gchart__previous" d={previous} />
+          <path class="gchart__line" d={line} />
+        </svg>
+        <span class="gchart__marker" style={`left: ${(lastX / 400) * 100}%; top: ${lastY}%`} />
+      </span>
+      <span class="gchart__days">{DAYS.map((day) => <span>{day}</span>)}</span>
+      <span class="gchart__legend">
+        <span class="gchart__key">Esta semana</span>
+        <span class="gchart__key gchart__key--previous">Semana anterior</span>
       </span>
     </span>
+
     {kind === 'page' && (
       <>
         <span class="gscene__subheading">Por loja</span>
-        <span class="gscene__lines"><span /><span /><span /></span>
+        <span class="gstores">
+          {STORES.map((store) => (
+            <span class="gstore">
+              <span class="gstore__name">{store.name}</span>
+              <span class="gstore__bar"><span style={`width: ${store.share}%`} /></span>
+              <span class="gstore__value">{store.value}</span>
+            </span>
+          ))}
+        </span>
       </>
     )}
   </div>

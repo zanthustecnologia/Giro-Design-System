@@ -17,13 +17,14 @@
 }
 
 /* ===== A CENA ===== */
-/* As cores do gráfico saem da marca: a cor de ícone e duas vizinhas no círculo de cores. */
+/* Uma página neutra na linguagem do Hub: linhas de 1px, a cor da marca só no dado, rótulos em mono. */
 .gscene {
   --art-1: var(--color-icon-brand);
-  --art-2: var(--color-icon-brand);
-  --art-3: var(--color-icon-success);
   --scene-ink: var(--color-text-primary);
+  --scene-muted: var(--color-text-secondary);
   --scene-line: var(--color-border-subtle);
+  --scene-up: var(--color-text-success);
+  --scene-ground: var(--color-surface-default);
 
   position: relative;
   display: block;
@@ -31,49 +32,24 @@
   overflow: hidden;
   border: var(--border-width-default) solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
-  background: var(--color-surface-default);
+  background: var(--scene-ground);
   isolation: isolate;
   color: var(--scene-ink);
   text-align: left;
 }
 
-@supports (color: oklch(from red l c h)) {
-  .gscene {
-    --art-2: oklch(from var(--color-icon-brand) calc(l + 0.08) calc(c * 0.6) calc(h + 44));
-    --art-3: oklch(from var(--color-icon-brand) calc(l + 0.12) calc(c * 0.8) calc(h - 78));
-  }
-}
-
 /* Como uma foto: o conteúdo sobre a superfície da marca, com uma luz suave. */
 .gscene--brand {
   --art-1: var(--color-text-on-brand);
-  --art-2: var(--color-text-on-brand);
-  --art-3: var(--color-text-on-brand);
   --scene-ink: var(--color-text-on-brand);
-  --scene-line: color-mix(in srgb, var(--color-text-on-brand) 28%, transparent);
+  --scene-muted: color-mix(in srgb, var(--color-text-on-brand) 72%, transparent);
+  --scene-line: color-mix(in srgb, var(--color-text-on-brand) 24%, transparent);
+  --scene-up: var(--color-text-on-brand);
+  --scene-ground: var(--color-surface-brand-default);
 
   background:
     radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--color-text-on-brand) 28%, transparent), transparent 55%),
-    var(--color-surface-brand-default);
-}
-
-.gscene--brand .gscene__tag {
-  color: var(--color-surface-brand-default);
-}
-
-/* O gráfico: linha de 1px que não escala, como os grafismos do Hub. */
-.gart {
-  fill: none;
-  stroke-linecap: round;
-}
-
-.gart * {
-  vector-effect: non-scaling-stroke;
-}
-
-.gart__grid {
-  stroke: var(--scene-line);
-  stroke-width: 1;
+    var(--scene-ground);
 }
 
 /* A página: título, texto e um gráfico. */
@@ -93,7 +69,7 @@
 
 .gscene--page .gscene__page {
   padding: 88px var(--space-container-lg) var(--space-container-lg);
-  animation: gscene-scroll 10s var(--motion-easing-enter) infinite alternate;
+  animation: gscene-scroll 12s var(--motion-easing-enter) infinite alternate;
 }
 
 @keyframes gscene-scroll {
@@ -104,7 +80,7 @@
 
   85%,
   100% {
-    translate: 0 -170px;
+    translate: 0 -250px;
   }
 }
 
@@ -115,111 +91,229 @@
 }
 
 /* Nas variações, a página fica parada e mais compacta. */
+.gscene--content {
+  height: 220px;
+}
+
 .gscene--content .gscene__page {
   gap: var(--space-stack-xs);
   padding: var(--space-inset-lg);
 }
 
 .gscene__heading {
-  font-size: 44px;
+  font-size: 40px;
   font-weight: var(--font-weight-title-strong);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-.gscene--content {
-  height: 220px;
-}
-
 .gscene--content .gscene__heading {
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .gscene__subheading {
-  margin-top: var(--space-stack-sm);
-  font-size: 22px;
-  font-weight: var(--font-weight-title);
-  line-height: 1.2;
+  margin-top: var(--space-stack-md);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-strong);
 }
 
 .gscene__lines {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .gscene__lines span {
-  height: 8px;
+  height: 6px;
   border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--scene-ink) 14%, transparent);
+  background: color-mix(in srgb, var(--scene-ink) 12%, transparent);
 }
 
 .gscene__lines span:nth-child(2) {
-  width: 92%;
+  width: 78%;
 }
 
-.gscene__lines span:nth-child(3) {
-  width: 64%;
-}
-
-/* O cartão do gráfico: linha da marca, área suave e marcadores nas cores do gráfico. */
-.gscene__card {
+/* ----- O gráfico ----- */
+.gchart {
   display: grid;
-  gap: var(--space-stack-sm);
+  gap: var(--space-stack-xs);
   margin-top: var(--space-stack-xs);
   padding: var(--space-inset-lg);
   border: var(--border-width-default) solid var(--scene-line);
   border-radius: var(--radius-md);
 }
 
-.gscene--content .gscene__card {
-  gap: var(--space-stack-xs);
-  padding: var(--space-inset-md);
+.gscene--content .gchart {
+  padding: var(--space-inset-sm) var(--space-inset-md) var(--space-inset-md);
 }
 
-.gart--chart {
+.gchart__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-gap-sm);
+}
+
+.gchart__label,
+.gchart__days,
+.gchart__legend {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--scene-muted);
+}
+
+.gchart__label {
+  text-transform: uppercase;
+}
+
+.gchart__figure {
+  font-size: 28px;
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gscene--content .gchart__figure {
+  font-size: 18px;
+}
+
+.gchart__delta {
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--scene-up);
+}
+
+.gchart__plot {
+  position: relative;
+  display: block;
+  height: 96px;
+  margin-top: var(--space-stack-xs);
+}
+
+.gscene--content .gchart__plot {
+  height: 48px;
+}
+
+.gchart__svg {
   display: block;
   width: 100%;
-  height: 110px;
-}
-
-.gscene--content .gart--chart {
-  height: 40px;
-}
-
-.gart__area {
-  fill: color-mix(in srgb, var(--art-2) 22%, transparent);
-  stroke: none;
-}
-
-.gart__line {
-  stroke: var(--art-1);
-  stroke-width: 2;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.gscene__tags {
+.gchart__svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.gchart__grid {
+  stroke: var(--scene-line);
+  stroke-width: 1;
+}
+
+.gchart__stop {
+  stop-color: var(--art-1);
+  stop-opacity: 0;
+}
+
+.gchart__stop--top {
+  stop-opacity: 0.24;
+}
+
+.gchart__area {
+  stroke: none;
+}
+
+.gchart__previous {
+  stroke: var(--scene-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+
+.gchart__line {
+  stroke: var(--art-1);
+  stroke-width: 1.5;
+}
+
+/* O último ponto: um anel na cor do fundo e um halo suave. */
+.gchart__marker {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--scene-ground);
+  border-radius: var(--radius-round);
+  background: var(--art-1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--art-1) 22%, transparent);
+  translate: -50% -50%;
+}
+
+.gchart__days {
   display: flex;
-  gap: var(--space-gap-xs);
+  justify-content: space-between;
 }
 
-.gscene__tag {
-  padding: 3px 10px;
+.gchart__legend {
+  display: flex;
+  gap: var(--space-gap-md);
+  margin-top: var(--space-stack-xs);
+}
+
+.gchart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gchart__key::before {
+  content: '';
+  width: 14px;
+  border-top: 1.5px solid var(--art-1);
+}
+
+.gchart__key--previous::before {
+  border-top: 1px dashed var(--scene-muted);
+}
+
+.gscene--content :is(.gchart__days, .gchart__legend) {
+  display: none;
+}
+
+/* ----- Por loja: barras finas, valor em mono ----- */
+.gstores {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.gstore {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: var(--space-gap-md);
+  font-size: var(--font-size-label-md);
+}
+
+.gstore__bar {
+  height: 4px;
+  overflow: hidden;
   border-radius: var(--radius-full);
-  font-size: var(--font-size-label-sm);
-  font-weight: var(--font-weight-label-strong);
-  color: var(--color-text-on-brand);
+  background: var(--scene-line);
 }
 
-.gscene__tag--1 {
+.gstore__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
   background: var(--art-1);
 }
 
-.gscene__tag--2 {
-  background: var(--art-2);
-}
-
-.gscene__tag--3 {
-  background: var(--art-3);
+.gstore__value {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  color: var(--scene-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ===== O VIDRO ===== */
@@ -423,8 +517,8 @@ html[data-theme='dark'] .gprop__glass--shadow {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .gscene__heading {
-    font-size: 32px;
+  .gscene--page .gscene__heading {
+    font-size: 30px;
   }
 
   /* No celular, a barra mostra só o primeiro link. */
