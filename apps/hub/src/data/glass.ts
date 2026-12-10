@@ -4,9 +4,10 @@
  * Fundamentos › Vidro (tabela, amostras e código).
  *
  * Ainda não há tokens de vidro: o desfoque está em px e o véu é um token de cor misturado com
- * transparente. Os valores são os que o Hub usa hoje, escritos à mão no CSS dele (header.css,
- * brand-fab.css, ai-fab.css, blog.css e feedback.css). Ao mudar um valor aqui, mude lá também,
- * até os tokens chegarem.
+ * transparente. Padrão, leitura e tela inteira são os que o Hub usa hoje, escritos à mão no CSS
+ * dele (header.css, brand-fab.css, ai-fab.css e feedback.css): ao mudar um valor aqui, mude lá
+ * também, até os tokens chegarem. Sobre imagem não tem uso no Hub desde que o destaque do blog
+ * perdeu o vidro.
  */
 import { cssVar } from '../lib/tokens';
 

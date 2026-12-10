@@ -339,7 +339,16 @@
   right: var(--space-inset-md);
   bottom: var(--space-inset-md);
   left: 50%;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-inset-md) var(--space-inset-lg);
   border-radius: var(--radius-lg);
+}
+
+.glass-sample__text {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  line-height: 1.3;
 }
 
 /* O padrão é o de uma barra: o raio dela. */
@@ -350,6 +359,8 @@
 /* Tela inteira: cobre tudo, sem contorno. */
 .glass-sample--tela {
   inset: 0;
+  align-items: center;
+  justify-content: center;
   border-radius: 0;
 }
 
@@ -403,7 +414,11 @@
 }
 
 /* ===== AS PROPRIEDADES DO PADRÃO ===== */
-/* Cards de token (token-table.css). A prévia: um ponto da marca atrás de um quadrado que mostra só a propriedade. */
+/*
+ * Cards de token (token-table.css). A prévia: um ponto da marca, metade atrás de um quadrado
+ * que mostra só aquela propriedade. O contorno tracejado só marca onde o quadrado está; a linha
+ * contínua aparece apenas no card da borda, que é a propriedade dele.
+ */
 .glass-props .ttile__stage {
   position: relative;
 }
@@ -417,8 +432,8 @@
 
 .gprop__dot {
   position: absolute;
-  top: 4px;
-  left: 0;
+  top: 12px;
+  left: 6px;
   width: 44px;
   height: 44px;
   border-radius: var(--radius-round);
@@ -434,28 +449,24 @@
   border-radius: var(--radius-sm);
 }
 
-.gprop__glass--blur {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+.gprop__glass--blur,
+.gprop__glass--veil,
+.gprop__glass--shadow {
   outline: var(--border-width-default) dashed var(--color-border-default);
 }
 
-.gprop__glass--veil {
-  outline: var(--border-width-default) dashed var(--color-border-default);
+.gprop__glass--blur {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .gprop__glass--border {
   border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
 }
 
+/* Só a sombra. No escuro ela quase some (sombra escura sobre fundo escuro), como em Forma e elevação. */
 .gprop__glass--shadow {
   box-shadow: var(--shadow-raised);
-  background: color-mix(in srgb, var(--color-surface-default) 40%, transparent);
-}
-
-/* No escuro a sombra quase some, como em Forma e elevação: o contorno mostra o elemento. */
-html[data-theme='dark'] .gprop__glass--shadow {
-  border: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 .glass-prop__name {

@@ -49,6 +49,14 @@ const PROPERTIES = [
   },
 ];
 
+// O texto dentro de cada amostra: mostra o que cada vidro aguenta ler.
+const SAMPLE: Record<string, string> = {
+  padrao: 'Rótulo curto',
+  leitura: 'Uma frase inteira fica legível aqui.',
+  imagem: 'Título sobre a foto',
+  tela: 'Conteúdo sobre a tela',
+};
+
 const veil = (glass: Glass) => {
   if (!glass.veil) return 'Nenhum';
   const amount =
@@ -120,7 +128,9 @@ const veil = (glass: Glass) => {
       {GLASS.map((glass) => (
         <li class="glass-variant">
           <GlassScene kind="content" tone={glass.id === 'imagem' ? 'brand' : 'surface'}>
-            <div class:list={['glass-sample', 'glass-sample--swatch', `glass-sample--${glass.id}`]} style={glassSampleStyle(glass)} />
+            <div class:list={['glass-sample', 'glass-sample--swatch', `glass-sample--${glass.id}`]} style={glassSampleStyle(glass)}>
+              <span class="glass-sample__text">{SAMPLE[glass.id]}</span>
+            </div>
           </GlassScene>
           <h3 class="glass-variant__name">{glass.name}</h3>
           <p class="glass-variant__text">{glass.change}</p>
