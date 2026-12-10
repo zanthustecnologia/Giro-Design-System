@@ -145,10 +145,42 @@
 .pg-brandBody {
   display: flex;
   flex-direction: column;
-  gap: var(--space-stack-lg);
   margin-top: var(--space-stack-lg);
   padding-top: var(--space-stack-lg);
   border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* Grupos do painel (tema, cada escala, feedback, fonte, exportar): perto dentro, separados por fio entre eles. */
+.pg-group {
+  padding-block: var(--space-stack-lg);
+}
+
+.pg-group:first-child {
+  padding-top: 0;
+}
+
+.pg-group:last-child {
+  padding-bottom: 0;
+}
+
+.pg-group + .pg-group {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pg-group--foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Gerar a partir do 500, no topo de "Ajustar tons". */
+.pg-regenerate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 .pg-field {
@@ -416,6 +448,11 @@ legend.pg-fieldTitle {
   flex-direction: column;
   gap: var(--space-stack-lg);
   margin-top: 12px;
+}
+
+.pg-feedbackBody > .pg-field + .pg-field {
+  padding-top: var(--space-stack-lg);
+  border-top: var(--border-width-default) dashed var(--color-border-subtle);
 }
 
 /* ===== AMOSTRA: a marca nos dois temas, lado a lado ===== */

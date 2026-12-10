@@ -1,5 +1,6 @@
 import {
   ArrowDownload16Regular,
+  ArrowSync16Regular,
   ArrowUpload16Regular,
   ChevronDown16Regular,
   Copy16Regular,
@@ -185,6 +186,8 @@ function ScaleField({ def, colors, onChange }) {
   const [hex, setHex] = useState(colors[500]);
   const presets = presetsFor(def.id);
   const custom = !presets.some(([, preset]) => sameScale(def.id, preset, colors));
+  // Os tons já são os que o 500 gera: não há o que refazer.
+  const generated = HEX.test(colors[500]) && sameScale(def.id, generateScale(def.id, colors[500]), colors);
 
   // O 500 mudou por fora (cor pronta, ajuste fino, importação): o campo acompanha.
   useEffect(() => {
@@ -236,6 +239,20 @@ function ScaleField({ def, colors, onChange }) {
           <ChevronDown16Regular aria-hidden="true" />
         </summary>
         <div className="pg-steps">
+          <div className="pg-regenerate">
+            <Button
+              variant="outlined"
+              size="sm"
+              icon={<ArrowSync16Regular />}
+              disabled={!HEX.test(colors[500]) || generated}
+              onClick={() => onChange(generateScale(def.id, colors[500]))}
+            >
+              Gerar a partir do 500
+            </Button>
+            <p className="pg-hint">
+              {generated ? 'Os tons já seguem o 500.' : 'Refaz os outros tons a partir do 500 atual e desfaz os ajustes à mão.'}
+            </p>
+          </div>
           {def.steps.map(([step, role]) => (
             <StepField
               key={step}
@@ -480,7 +497,7 @@ export default function BrandPanel({ brand, fontError, onChange }) {
       </div>
 
       <div className="pg-brandBody">
-        <div className="pg-themeMode">
+        <section className="pg-group pg-themeMode" aria-label="Tema escuro">
           <div className="pg-switchRow">
             <div>
               <span className="pg-fieldTitle" id="pg-dark-own">
@@ -507,17 +524,15 @@ export default function BrandPanel({ brand, fontError, onChange }) {
               onValueChange={(value) => value && setTab(value)}
             />
           )}
-        </div>
+        </section>
 
         {BRAND_SCALES.map((def) => (
-          <ScaleField
-            key={`${editing}-${def.id}`}
-            def={def}
-            colors={palette[def.id]}
-            onChange={(colors) => setScale(def.id, colors)}
-          />
+          <section key={`${editing}-${def.id}`} className="pg-group">
+            <ScaleField def={def} colors={palette[def.id]} onChange={(colors) => setScale(def.id, colors)} />
+          </section>
         ))}
 
+        <section className="pg-group">
         <details key={`feedback-${editing}`} className="pg-disclosure pg-feedback" open={feedbackOpen || undefined}>
           <summary>
             Cores de feedback
@@ -544,9 +559,13 @@ export default function BrandPanel({ brand, fontError, onChange }) {
             ))}
           </div>
         </details>
+        </section>
 
-        <FontField font={brand.font} fontError={fontError} onChange={(font) => onChange({ ...brand, font })} />
+        <section className="pg-group">
+          <FontField font={brand.font} fontError={fontError} onChange={(font) => onChange({ ...brand, font })} />
+        </section>
 
+        <section className="pg-group pg-group--foot" aria-label="Conferir e exportar">
         {valid && <ContrastSummary brand={brand} />}
 
         <div className="pg-brandActions">
@@ -572,6 +591,7 @@ export default function BrandPanel({ brand, fontError, onChange }) {
           O produto importa o <code>brand.css</code> depois do Giro; no Flutter, passa o <code>giro_brand.dart</code> para o
           <code>applyGiroTheme</code>. O <code>brand.json</code> guarda a configuração para reabrir aqui.
         </p>
+        </section>
       </div>
     </aside>
   );
