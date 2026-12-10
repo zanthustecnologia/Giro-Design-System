@@ -1,0 +1,10 @@
+Copyright (c) 2025-2026 Zanthus. Todos os direitos reservados.
+
+Este repositório e os pacotes publicados a partir dele são distribuídos para uso
+nos produtos da Zanthus. Nenhuma licença de uso, cópia, modificação ou
+distribuição é concedida sem autorização da Zanthus.
+
+As versões já publicadas sob a licença MIT (@giro-ds/mcp até a 1.2.6 e
+flutter_giro até a 0.5.0) continuam sob essa licença.
+
+As dependências de terceiros seguem as próprias licenças; veja o NOTICE.md.

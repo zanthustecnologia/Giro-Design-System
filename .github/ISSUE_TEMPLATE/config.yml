@@ -1,2 +1,8 @@
 blank_issues_enabled: false
-contact_links: []
+contact_links:
+  - name: Relatar um problema no Giro Hub
+    url: https://giro.zanthusonline.com.br/contribua
+    about: O canal principal para bugs, sugestões e dúvidas. Chega direto ao time do Giro.
+  - name: Falha de segurança
+    url: https://github.com/zanthustecnologia/Giro-Design-System/blob/developer/SECURITY.md
+    about: Não abra issue pública. Veja como relatar.

@@ -7,7 +7,8 @@ O Giro cresce com quem usa. Este arquivo resume o caminho; a versão completa es
 | Para | Use |
 | --- | --- |
 | Sugestão ou dúvida | O formulário de feedback do [Giro Hub](https://giro.zanthusonline.com.br) |
-| Bug | Uma [issue no GitHub](https://github.com/zanthustecnologia/Giro-Design-System/issues/new/choose) com o modelo Bug Report: versão do pacote, componente e como reproduzir |
+| Bug | O mesmo formulário, no tipo "Problema", pela página [Contribua](https://giro.zanthusonline.com.br/contribua) do Hub: versão do pacote, componente e como reproduzir |
+| Falha de segurança | Veja o [SECURITY.md](SECURITY.md) |
 | Código | Merge request no GitLab do time, sempre para a branch `developer` (passos abaixo) |
 
 ## Enviar código
