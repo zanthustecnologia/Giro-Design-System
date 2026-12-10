@@ -1,7 +1,7 @@
 <!--
   O código do Giro entra por merge request no GitLab do time, para a branch developer.
   Aqui no GitHub, abra uma issue para bugs e sugestões: https://github.com/zanthustecnologia/Giro-Design-System/issues/new/choose
-  Os passos estão no CONTRIBUTING.md e em https://giro.design/contribua
+  Os passos estão no CONTRIBUTING.md e em https://giro.zanthusonline.com.br/contribua
 -->
 
 ## O que mudou
@@ -27,7 +27,7 @@
 ## Checklist
 
 - [ ] Tokens semânticos no lugar de valores fixos
-- [ ] [Checklist de acessibilidade](https://giro.design/fundamentos/acessibilidade#checklist) conferido
+- [ ] [Checklist de acessibilidade](https://giro.zanthusonline.com.br/fundamentos/acessibilidade#checklist) conferido
 - [ ] Testes cobrindo a mudança
 - [ ] Documentação e exemplos atualizados (se visual ou de API)
 - [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm build` passando

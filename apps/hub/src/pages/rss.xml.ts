@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Blog do Giro Design System',
     description: 'Novidades, releases e artigos do Giro Design System',
-    site: context.site ?? 'https://giro.design',
+    site: context.site ?? 'https://giro.zanthusonline.com.br',
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

@@ -1,12 +1,12 @@
 # Contribuindo com o Giro
 
-O Giro cresce com quem usa. Este arquivo resume o caminho; a versão completa está na página [Contribua](https://giro.design/contribua) do Giro Hub.
+O Giro cresce com quem usa. Este arquivo resume o caminho; a versão completa está na página [Contribua](https://giro.zanthusonline.com.br/contribua) do Giro Hub.
 
 ## Canais
 
 | Para | Use |
 | --- | --- |
-| Sugestão ou dúvida | O formulário de feedback do [Giro Hub](https://giro.design) |
+| Sugestão ou dúvida | O formulário de feedback do [Giro Hub](https://giro.zanthusonline.com.br) |
 | Bug | Uma [issue no GitHub](https://github.com/zanthustecnologia/Giro-Design-System/issues/new/choose) com o modelo Bug Report: versão do pacote, componente e como reproduzir |
 | Código | Merge request no GitLab do time, sempre para a branch `developer` (passos abaixo) |
 
@@ -81,7 +81,7 @@ Para a `developer`, com o modelo de MR preenchido (`.gitlab/merge_request_templa
 ## O que a revisão confere
 
 - Tokens semânticos no lugar de valores fixos de cor, espaço, fonte e borda.
-- Acessibilidade conferida com o [checklist](https://giro.design/fundamentos/acessibilidade#checklist): teclado, foco visível, contraste, nome acessível e alvo de toque.
+- Acessibilidade conferida com o [checklist](https://giro.zanthusonline.com.br/fundamentos/acessibilidade#checklist): teclado, foco visível, contraste, nome acessível e alvo de toque.
 - Testes cobrindo a mudança, sem diminuir a cobertura.
 - Documentação e exemplos atualizados quando a mudança é visual ou de API.
 - Nada incompatível fora de um MAJOR. Num MAJOR, o MR lista o que mudou e mostra o antes e o depois.
@@ -90,6 +90,6 @@ Para a `developer`, com o modelo de MR preenchido (`.gitlab/merge_request_templa
 
 1. **Merge:** o MR entra na `developer`.
 2. **Changeset:** o revisor roda `pnpm changeset` com o tipo marcado no MR e o texto da mudança. Quem envia o MR não cria changeset.
-3. **Publicação:** a versão sai no npm ou no pub.dev, e o texto entra no [changelog](https://giro.design/changelog).
+3. **Publicação:** a versão sai no npm ou no pub.dev, e o texto entra no [changelog](https://giro.zanthusonline.com.br/changelog).
 
-Versão de pacote não é geração. Os pacotes seguem o SemVer a cada mudança; a [geração](https://giro.design/geracoes) só muda num lançamento oficial.
+Versão de pacote não é geração. Os pacotes seguem o SemVer a cada mudança; a [geração](https://giro.zanthusonline.com.br/geracoes) só muda num lançamento oficial.

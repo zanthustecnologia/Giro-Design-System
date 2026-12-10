@@ -13,7 +13,7 @@ import type { APIContext } from 'astro';
  * são as mesmas do /ai/instrucoes.md e da raiz do Hub (CODE_RULES, em lib/ai.ts).
  */
 export function GET(context: APIContext) {
-  const site = (context.site?.href ?? 'https://giro.design/').replace(/\/$/, '');
+  const site = (context.site?.href ?? 'https://giro.zanthusonline.com.br/').replace(/\/$/, '');
   const link = (label: string, path: string, description?: string) =>
     `- [${label}](${path.startsWith('http') ? path : site + path})${description ? `: ${description}` : ''}`;
 

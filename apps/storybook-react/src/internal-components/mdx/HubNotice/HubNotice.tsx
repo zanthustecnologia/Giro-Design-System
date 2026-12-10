@@ -4,7 +4,7 @@ import React from 'react';
 import styles from './HubNotice.module.scss';
 
 /** Endereço público do Giro Hub (o site em apps/hub). */
-const HUB_SITE = 'https://giro.design';
+const HUB_SITE = 'https://giro.zanthusonline.com.br';
 
 /**
  * Publicado dentro do Hub (`/storybook/`), o link aponta para o próprio site e abre fora
