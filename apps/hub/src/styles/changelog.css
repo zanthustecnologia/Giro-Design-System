@@ -33,8 +33,7 @@
 .clog-entry__pkg,
 .clog-day__date,
 .clog-section__label,
-.clog-gen__label,
-.clog-legend {
+.clog-gen__label {
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 }
 
@@ -75,7 +74,7 @@
   color: var(--color-text-secondary);
 }
 
-/* ===== FILTRO E LEGENDA ===== */
+/* ===== FILTRO ===== */
 .clog-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -89,32 +88,6 @@
 
 .clog-filter {
   width: min(100%, 280px);
-}
-
-.clog-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-gap-md);
-  list-style: none;
-  font-size: var(--font-size-label-sm);
-  color: var(--color-text-secondary);
-}
-
-.clog-legend__item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-gap-xs);
-}
-
-.clog-legend__item::before {
-  content: '';
-  width: 3px;
-  height: 14px;
-  background: var(--color-border-strong);
-}
-
-.clog-legend__item--breaking::before {
-  background: var(--color-border-alert);
 }
 
 /* ===== LINHA DO TEMPO ===== */
@@ -303,12 +276,6 @@
 
 .clog-section {
   margin-top: var(--space-stack-md);
-  padding-left: var(--space-inset-md);
-  border-left: 3px solid var(--color-border-default);
-}
-
-.clog-section--breaking {
-  border-left-color: var(--color-border-alert);
 }
 
 .clog-section__label {
