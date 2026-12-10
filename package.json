@@ -17,7 +17,7 @@
     "hub": "pnpm --filter hub dev",
     "hub:build": "pnpm --filter hub build",
     "hub:build:site": "pnpm --filter hub build:site",
-    "reports": "node scripts/metrics/reports.mjs",
+    "reports": "node apps/hub/src/metrics/scripts/reports.mjs",
     "storybook": "pnpm --filter storybook-react storybook",
     "storybook:react": "pnpm --filter storybook-react storybook",
     "widgetbook": "cd apps/widgetbook-flutter && flutter run -d chrome",

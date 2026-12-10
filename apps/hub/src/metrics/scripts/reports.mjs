@@ -1,13 +1,6 @@
 #!/usr/bin/env node
-/**
- * Relatório de métricas do Giro: `pnpm reports <comando>`, na raiz do monorepo.
- *
- *   pnpm reports generate   coleta o retrato da semana nos projetos do GitLab (collect.mjs)
- *   pnpm reports check      confere o último retrato por outro caminho: cobertura e exatidão (check.mjs)
- *
- * O token do GitLab (read_api) fica no .env.local da raiz, fora do Git: GITLAB_TOKEN=...
- * Para ver o relatório: GIRO_METRICS=1 no apps/hub/.env.local, `pnpm hub` e /metricas.
- */
+/** Métricas do Giro: pnpm reports <comando>, na raiz do monorepo. Ver README.md. */
+import console from 'node:console';
 import process from 'node:process';
 
 import { check } from './check.mjs';

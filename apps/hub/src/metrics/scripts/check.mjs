@@ -1,19 +1,8 @@
 #!/usr/bin/env node
-/**
- * Confere o último retrato das métricas por um caminho diferente da coleta.
- *
- * 1. Cobertura: nos projetos que ficaram fora do retrato, procura o Giro na branch padrão e em
- *    todas as branches com commit no último ano. Um projeto com o Giro no package.json ou em
- *    `import` do `@giro-ds/react` que não está no retrato é um erro; menção só em documentação
- *    aparece como aviso.
- * 2. Exatidão: clona cada projeto do retrato (só o último commit da branch lida, numa pasta
- *    temporária) e recalcula com `git grep`, sem a busca do GitLab: pacotes, faixas, versões
- *    instaladas, outras bibliotecas de UI e quantos arquivos usam cada componente.
- *
- * Uso (na raiz do monorepo): pnpm reports check. Sai com código 1 se achar diferença.
- * Só lê: não muda nada no GitLab nem no retrato. Mesmas variáveis do collect.mjs.
- */
+/** Métricas do Giro: a conferência do último retrato (pnpm reports check). Ver README.md. */
+import { Buffer } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
+import console from 'node:console';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';

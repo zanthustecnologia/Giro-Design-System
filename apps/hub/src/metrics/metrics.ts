@@ -1,7 +1,4 @@
-/**
- * Métricas de adoção do Giro: o formato dos retratos mensais (scripts/metrics/collect.mjs) e as
- * contas que a página /metricas faz sobre eles. Sem acesso a arquivo: roda no navegador.
- */
+/** Métricas do Giro: o formato do retrato e as contas da página. Roda no navegador. Ver README.md. */
 
 export interface PackageUse {
   name: string;

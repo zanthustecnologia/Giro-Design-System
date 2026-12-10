@@ -65,31 +65,6 @@ pnpm --filter @giro-ds/react build
 cd packages/tokens && node ./config/style-dictionary.config.js
 ```
 
-## Métricas (`/metricas`, interna)
-
-Onde o Giro é usado nos projetos do GitLab, em que versão, quais componentes e onde outra biblioteca de UI faz o papel dele. Os filtros agrupam por semana, mês ou ano, escolhem o período e recortam por pacote, projeto e componente; cada número mostra a diferença para o período anterior. Embaixo, a saúde do Giro, tirada do próprio monorepo.
-
-A página é interna: os dados têm nome de projeto. Por isso ela só existe no servidor de desenvolvimento de quem a liga, e nunca no build publicado. Os dados ficam fora do monorepo, na pasta `giro-metricas`, ao lado dele, porque o monorepo tem um espelho público.
-
-**Uma vez só:**
-
-1. No `.env.local` da raiz do monorepo (fora do Git), ponha o endereço do GitLab da empresa e o seu token pessoal com o escopo `read_api`: `GITLAB_URL=<endereço>` e `GITLAB_TOKEN=<token>`. O endereço fica fora do código porque o monorepo tem um espelho público.
-2. No `apps/hub/.env.local` (fora do Git), ponha `GIRO_METRICS=1`. Para guardar os dados em outra pasta, ponha também `GIRO_METRICS_DIR=<pasta>`.
-
-**Para atualizar o relatório**, quando quiser, na raiz do monorepo:
-
-```bash
-pnpm reports generate
-```
-
-O comando (`scripts/metrics/reports.mjs`, que chama o `collect.mjs`) só lê o GitLab. Ele varre o grupo `web` e grava o retrato da semana ISO (`2026-W50.json`) na pasta das métricas; gerar de novo na mesma semana substitui o retrato dela. Se a pasta for o clone de um repositório Git, `GIRO_METRICS_PUSH=1` faz o commit e o push do retrato.
-
-**Para conferir:** `pnpm reports check` confere o último retrato por um caminho diferente da coleta (`check.mjs`). Nos projetos que ficaram de fora, procura o Giro em todas as branches com commit no último ano; nos que usam, clona a branch lida numa pasta temporária e recalcula pacotes, versões e componentes com `git grep`. Sai com código 1 se algum projeto com o Giro faltou ou se algum número não bate com o código. Leva alguns minutos e só lê.
-
-**Para ver:** `pnpm hub` e <http://localhost:4321/metricas>.
-
-O mês e o ano não têm coleta própria: a página usa o último retrato de cada período, porque o retrato é um estado (quem usa, em que versão). Os downloads se somam: cada retrato guarda os downloads diários do último ano no npm. O que a página conta está no fim dela, em "Como medimos".
-
 ## Como publicar um post
 
 O blog é feito de arquivos Markdown no repositório. Não existe editor no site publicado: o post entra no site por merge request, e quem revisa o merge request aprova a publicação.

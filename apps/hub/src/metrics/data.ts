@@ -1,13 +1,9 @@
-/**
- * Lê os retratos semanais das métricas (AAAA-Www.json) da pasta GIRO_METRICS_DIR, no servidor de
- * desenvolvimento. Lido a cada visita: depois de uma coleta nova, basta recarregar a página.
- * Fica em src/internal porque só a página interna /metricas usa (integrations/metrics.mjs).
- */
+/** Métricas do Giro: lê os retratos da pasta dos dados, a cada visita. Ver README.md. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { Snapshot } from '../lib/metrics';
+import type { Snapshot } from './metrics';
 
 /** Padrão: giro-metricas, ao lado do monorepo. */
 const DEFAULT_DIR = fileURLToPath(new URL('../../../../../giro-metricas/', import.meta.url));

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 import aiContext from './integrations/ai-context.mjs';
 import docsSites from './integrations/docs-sites.mjs';
-import metrics from './integrations/metrics.mjs';
+import metrics from './src/metrics/integration.mjs';
 import personaStudio from './integrations/persona-studio.mjs';
 
 export default defineConfig({
@@ -22,7 +22,7 @@ export default defineConfig({
     aiContext(),
     // O estúdio da Chu: só no servidor de desenvolvimento, com GIRO_STUDIO=1 (ver integrations/persona-studio.mjs).
     personaStudio(),
-    // As métricas de adoção: página interna, só no servidor de desenvolvimento, com GIRO_METRICS=1 (ver integrations/metrics.mjs).
+    // As métricas de adoção: página interna, só no servidor de desenvolvimento, com GIRO_METRICS=1 (ver src/metrics/README.md).
     metrics(),
   ],
   markdown: {

@@ -1,37 +1,14 @@
 #!/usr/bin/env node
-/**
- * Coleta semanal das métricas de adoção do Giro nos projetos do GitLab.
- *
- * Varre os projetos de um grupo (padrão: `web`), acha os que usam o `@giro-ds/*` e grava o
- * retrato da semana em `AAAA-Www.json` (semana ISO, ex.: `2026-W50.json`), fora do monorepo: no
- * clone do repositório privado das métricas (padrão: `../giro-metricas`, ao lado do monorepo).
- * O retrato tem nome de projeto, por isso nunca entra no monorepo, que tem um espelho público.
- *
- * O mês e o ano não têm coleta própria: a página usa o último retrato de cada período. Rodar de
- * novo na mesma semana atualiza o retrato dela. Cada retrato guarda também os downloads diários
- * do último ano no npm, para a página somar os de qualquer semana, mês ou ano.
- *
- * Uso (na raiz do monorepo): pnpm reports generate (scripts/metrics/reports.mjs)
- *
- * Variáveis, no ambiente ou no .env.local da raiz (fora do Git):
- *   GITLAB_TOKEN        obrigatória; token pessoal com o escopo read_api
- *   GITLAB_URL          obrigatória; o endereço do GitLab da empresa (fica fora do código,
- *                       porque o monorepo tem um espelho público)
- *   GIRO_METRICS_GROUP  padrão web
- *   GIRO_METRICS_DIR    padrão ../giro-metricas (ao lado do monorepo)
- *   GIRO_METRICS_PUSH   1 = depois de gravar, faz o commit e o push do retrato na pasta das
- *                       métricas (para a coleta agendada, sem ninguém no terminal)
- *   GIRO_METRICS_SKIP   projetos ignorados, separados por vírgula
- *                       (padrão: os repositórios do próprio design system)
- *
- * Só lê: não muda nada no GitLab. Sem dependências: usa o fetch do Node.
- */
+/** Métricas do Giro: a coleta do retrato da semana (pnpm reports generate). Ver README.md. */
 import { execFileSync } from 'node:child_process';
+import console from 'node:console';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
+import process from 'node:process';
+import { clearInterval, setInterval, setTimeout } from 'node:timers';
 import { fileURLToPath } from 'node:url';
 
-export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../..');
 
 /** As variáveis do .env.local da raiz que ainda não estão no ambiente (o ambiente ganha). */
 function loadEnvLocal() {
@@ -192,7 +169,7 @@ export const setProgress = (bar) => {
 /** Chama a API do GitLab. 404 vira null; 429 e 5xx esperam e tentam de novo. */
 export async function api(path, { raw = false } = {}) {
   for (let attempt = 0; ; attempt++) {
-    const response = await fetch(`${GITLAB}/api/v4${path}`, { headers: { 'PRIVATE-TOKEN': TOKEN } });
+    const response = await globalThis.fetch(`${GITLAB}/api/v4${path}`, { headers: { 'PRIVATE-TOKEN': TOKEN } });
     if (response.status === 429 || response.status >= 500) {
       if (attempt >= 6) throw new Error(`GitLab respondeu ${response.status} em ${path}`);
       const wait = Number(response.headers.get('retry-after')) || 5 * 2 ** attempt;
@@ -452,13 +429,13 @@ async function npmInfo(today) {
   start.setDate(start.getDate() - 364);
   for (const pkg of PACKAGES) {
     try {
-      const response = await fetch(`https://registry.npmjs.org/${pkg}/latest`);
+      const response = await globalThis.fetch(`https://registry.npmjs.org/${pkg}/latest`);
       if (response.ok) latest[pkg] = (await response.json()).version;
     } catch {
       /* sem versão */
     }
     try {
-      const response = await fetch(`https://api.npmjs.org/downloads/range/${isoDay(start)}:${isoDay(end)}/${pkg}`);
+      const response = await globalThis.fetch(`https://api.npmjs.org/downloads/range/${isoDay(start)}:${isoDay(end)}/${pkg}`);
       if (response.ok) {
         const data = await response.json();
         downloads[pkg] = Object.fromEntries(data.downloads.map((entry) => [entry.day, entry.downloads]));

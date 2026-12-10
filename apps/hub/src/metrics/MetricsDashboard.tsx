@@ -32,7 +32,7 @@ import {
   type Lag,
   type ProjectUse,
   type Snapshot,
-} from '../../lib/metrics';
+} from './metrics';
 
 /*
  * Painel das métricas do Giro. Responde primeiro, explica depois:

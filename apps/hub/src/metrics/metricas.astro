@@ -1,20 +1,13 @@
 ---
-/*
- * Métricas do Giro: página interna. Só existe no servidor de desenvolvimento, com GIRO_METRICS=1
- * (integrations/metrics.mjs). A adoção vem dos retratos semanais do repositório privado; a saúde
- * do design system vem do próprio monorepo (catálogo, tokens de componente e changelog).
- *
- * É um painel, não uma página de documentação: o título e os controles ficam na ilha React
- * (MetricsDashboard), que ocupa a largura toda.
- */
+/* Métricas do Giro: a página interna /metricas. Ver README.md. */
 import Breadcrumb from '../components/Breadcrumb.astro';
-import MetricsDashboard from '../components/metrics/MetricsDashboard';
+import MetricsDashboard from './MetricsDashboard';
 import Layout from '../layouts/Layout.astro';
 import { catalog } from '../lib/catalog';
 import { latest } from '../lib/changelog';
-import { readSnapshots } from './metrics-data';
+import { readSnapshots } from './data';
 import '../styles/page.css';
-import '../styles/metrics.css';
+import './metrics.css';
 
 const read = readSnapshots();
 const hasData = read.snapshots.length > 0;
