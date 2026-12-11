@@ -48,11 +48,6 @@
   gap: var(--space-stack-lg);
 }
 
-.mpanel__checks {
-  display: grid;
-  gap: var(--space-stack-sm);
-}
-
 /* A linha do retrato: o período em destaque, o resto em texto secundário, separados por ponto. */
 .msource {
   display: flex;
@@ -856,6 +851,14 @@
 .mtable__code {
   font-size: var(--font-size-label-sm) !important;
   font-weight: var(--font-weight-body);
+}
+
+.mtable__note {
+  display: block;
+  margin-top: var(--space-gap-2xs);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
 }
 
 /* ===== COMO MEDIMOS (cartão recolhido) ===== */

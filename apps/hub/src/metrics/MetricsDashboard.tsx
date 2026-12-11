@@ -8,7 +8,7 @@ import {
   Open16Regular,
   Warning16Regular,
 } from '@fluentui/react-icons';
-import { Button, Checkbox, Drawer, Filter, Select, ToggleButton } from '@giro-ds/react';
+import { Button, Drawer, Filter, Select, ToggleButton } from '@giro-ds/react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import {
@@ -65,14 +65,11 @@ interface Filters {
   /** Chave do período: `2026-W50`, `2026-12` ou `2026`. Vazio = o mais recente. */
   period: string;
   pkg: string;
-  project: string;
   component: string;
-  lagging: boolean;
-  otherUi: boolean;
 }
 
 /** Os filtros do painel lateral (o Filter combinado): editados num rascunho e aplicados juntos. */
-type PanelFilters = Pick<Filters, 'pkg' | 'project' | 'component' | 'lagging' | 'otherUi'>;
+type PanelFilters = Pick<Filters, 'pkg' | 'component'>;
 
 type SortKey = 'name' | 'lag' | 'components' | 'activity';
 
@@ -84,30 +81,18 @@ const DEFAULTS: Filters = {
   grain: 'week',
   period: '',
   pkg: ALL,
-  project: ALL,
   component: ALL,
-  lagging: false,
-  otherUi: false,
 };
 const TOP_COMPONENTS = 10;
 
-const panelOf = ({ pkg, project, component, lagging, otherUi }: Filters): PanelFilters => ({
-  pkg,
-  project,
-  component,
-  lagging,
-  otherUi,
-});
+const panelOf = ({ pkg, component }: Filters): PanelFilters => ({ pkg, component });
 
 /** Os filtros vão para a URL (`?agrupar=mes&pacote=@giro-ds/react`): o link filtrado pode ser compartilhado. */
 const PARAMS: Record<keyof Filters, string> = {
   grain: 'agrupar',
   period: 'periodo',
   pkg: 'pacote',
-  project: 'projeto',
   component: 'componente',
-  lagging: 'atrasados',
-  otherUi: 'outra-ui',
 };
 const GRAIN_PARAM: Record<Grain, string> = { week: 'semana', month: 'mes', year: 'ano' };
 const PREVIOUS: Record<Grain, string> = { week: 'a semana anterior', month: 'o mês anterior', year: 'o ano anterior' };
@@ -120,20 +105,20 @@ const number = (value: number) => value.toLocaleString('pt-BR');
 const catalogCount = (project: ProjectUse, catalog: Set<string>) =>
   Object.keys(project.components).filter((name) => catalog.has(name)).length;
 
-/** O projeto passa pelos filtros (todos, menos o período, que escolhe o retrato). */
-function matches(project: ProjectUse, filters: Filters, latest: Record<string, string>) {
+/**
+ * O projeto entra na conta: usa o pacote e o componente escolhidos. Os filtros só recortam a
+ * pergunta "quantos projetos usam o Giro"; quem precisa de ação fica em "Pede atenção".
+ */
+function matches(project: ProjectUse, filters: Filters) {
   const pkg = filters.pkg === ALL ? undefined : filters.pkg;
   if (pkg && !packagesOf(project).includes(pkg)) return false;
-  if (filters.project !== ALL && project.path !== filters.project) return false;
   if (filters.component !== ALL && !project.components[filters.component]) return false;
-  if (filters.lagging && projectLag(project, latest, pkg) === 'current') return false;
-  if (filters.otherUi && otherUiOf(project).length === 0) return false;
   return true;
 }
 
 /** Os números do topo, para um retrato e os filtros. */
 function summarize(snapshot: Snapshot, filters: Filters, catalog: Set<string>) {
-  const projects = snapshot.projects.filter((project) => matches(project, filters, snapshot.latest));
+  const projects = snapshot.projects.filter((project) => matches(project, filters));
   const pkg = filters.pkg === ALL ? undefined : filters.pkg;
   const used = new Set(projects.flatMap((project) => Object.keys(project.components)).filter((name) => catalog.has(name)));
   return {
@@ -231,10 +216,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
       grain: grain ?? DEFAULTS.grain,
       period: params.get(PARAMS.period) ?? '',
       pkg: params.get(PARAMS.pkg) ?? ALL,
-      project: params.get(PARAMS.project) ?? ALL,
       component: params.get(PARAMS.component) ?? ALL,
-      lagging: params.get(PARAMS.lagging) === '1',
-      otherUi: params.get(PARAMS.otherUi) === '1',
     });
   }, []);
 
@@ -263,7 +245,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
 
   const periods = lastPerPeriod(snapshots, filters.grain);
   const index = Math.max(0, periods.findIndex((item) => item.key === filters.period));
-  const { key: periodKey, snapshot } = periods[index];
+  const { key: periodKey, snapshot, carried } = periods[index];
   const previous = periods[index + 1];
   const range = periodRange(periodKey, filters.grain);
 
@@ -287,13 +269,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
   const maxProjects = Math.max(1, ...usage.map((item) => item.projects));
   const shownUsage = allComponents ? usage : usage.slice(0, TOP_COMPONENTS);
 
-  const applied = [
-    filters.pkg !== ALL,
-    filters.project !== ALL,
-    filters.component !== ALL,
-    filters.lagging,
-    filters.otherUi,
-  ].filter(Boolean).length;
+  const applied = [filters.pkg !== ALL, filters.component !== ALL].filter(Boolean).length;
 
   const attention = attentionOf(projects, snapshot.latest, shownPackages);
 
@@ -326,6 +302,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
     const row = summarize(item.snapshot, filters, catalog);
     return {
       key: item.key,
+      carried: item.carried,
       label: formatPeriod(item.key, filters.grain),
       projects: row.projects.length,
       current: row.current,
@@ -379,17 +356,6 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
                 onValueChange={(value) => setDraft((current) => ({ ...current, pkg: first(value) }))}
               />
               <Select
-                label="Projeto"
-                variant="text"
-                search
-                value={draft.project}
-                items={[
-                  { value: ALL, text: 'Todos os projetos' },
-                  ...snapshot.projects.map((project) => ({ value: project.path, text: project.name, subTitle: project.path })),
-                ]}
-                onValueChange={(value) => setDraft((current) => ({ ...current, project: first(value) }))}
-              />
-              <Select
                 label="Componente"
                 variant="text"
                 search
@@ -397,18 +363,6 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
                 items={[{ value: ALL, text: 'Todos os componentes' }, ...componentNames.map((name) => ({ value: name, text: name }))]}
                 onValueChange={(value) => setDraft((current) => ({ ...current, component: first(value) }))}
               />
-              <div className="mpanel__checks">
-                <Checkbox
-                  label="Só os atrasados"
-                  checked={draft.lagging}
-                  onCheckedChange={(checked) => setDraft((current) => ({ ...current, lagging: checked }))}
-                />
-                <Checkbox
-                  label="Só com outra biblioteca de UI"
-                  checked={draft.otherUi}
-                  onCheckedChange={(checked) => setDraft((current) => ({ ...current, otherUi: checked }))}
-                />
-              </div>
             </div>
           </Filter>
         </div>
@@ -417,8 +371,9 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
       <p className="msource">
         <span className="msource__period">{formatPeriod(periodKey, filters.grain)}</span>
         <span>
-          Retrato de {formatDate(snapshot.collectedAt)}
-          {filters.grain !== 'week' && ', o último do período'}
+          {carried
+            ? `Sem retrato neste período: repete o de ${formatDate(snapshot.collectedAt)}`
+            : `Retrato de ${formatDate(snapshot.collectedAt)}${filters.grain !== 'week' ? ', o último do período' : ''}`}
         </span>
         <span>
           {plural(snapshot.projectsScanned, 'projeto varrido', 'projetos varridos')} no grupo <code>{snapshot.source.group}</code>
@@ -463,7 +418,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
       <p className="mnote">
         <Info16Regular aria-hidden="true" />
         {before
-          ? `A variação compara com ${PREVIOUS[filters.grain]} que tem retrato, com os mesmos filtros. Sem cor de sucesso ou alerta: subir nem sempre é bom.`
+          ? `A variação compara com ${PREVIOUS[filters.grain]}, com os mesmos filtros (sem retrato, ela repete o anterior). Sem cor de sucesso ou alerta: subir nem sempre é bom.`
           : `Este é ${FIRST[filters.grain]} com retrato: a variação aparece a partir do próximo.`}
       </p>
 
@@ -701,7 +656,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
           }
         >
           {trendView === 'chart' ? (
-            trendRows.length > 1 ? (
+            trendRows.filter((row) => !row.carried).length > 1 ? (
               <Trends rows={trendRows} />
             ) : (
               <div className="mwaiting">
@@ -728,7 +683,10 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
                 <tbody>
                   {[...trendRows].reverse().map((row) => (
                     <tr key={row.key} aria-current={row.key === periodKey ? 'true' : undefined}>
-                      <th scope="row">{row.label}</th>
+                      <th scope="row">
+                        {row.label}
+                        {row.carried && <span className="mtable__note">sem retrato, repete o anterior</span>}
+                      </th>
                       <td className="mtable__num">{row.projects}</td>
                       <td className="mtable__num">{row.current}</td>
                       <td className="mtable__num">{row.components}</td>
@@ -966,6 +924,8 @@ function ProjectDetail({ project, latest, catalog }: { project: ProjectUse; late
 
 interface TrendRow {
   key: string;
+  /** Período sem retrato: repete o anterior. */
+  carried: boolean;
   label: string;
   projects: number;
   current: number;
@@ -1139,7 +1099,7 @@ const HOW: [string, ReactNode][] = [
   ],
   [
     'Semana, mês e ano',
-    'Cada retrato vale para a semana em que foi gerado; gerar de novo na mesma semana o substitui. O mês e o ano mostram o último retrato do período, porque o retrato é um estado (quem usa, em que versão), não uma soma. Os downloads, sim, se somam dia a dia. Semana sem retrato fica de fora.',
+    'Cada retrato vale para a semana em que foi gerado; gerar de novo na mesma semana o substitui. O mês e o ano mostram o último retrato do período, porque o retrato é um estado (quem usa, em que versão), não uma soma. Os downloads, sim, se somam dia a dia. Período sem retrato repete o último anterior, com aviso, até o próximo generate.',
   ],
   [
     'Usa o Giro',

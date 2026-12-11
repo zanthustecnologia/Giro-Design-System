@@ -118,13 +118,51 @@ export const GRAIN_LABEL: Record<Grain, string> = { week: 'Semana', month: 'Mês
 export const periodOf = (snapshot: Snapshot, grain: Grain) =>
   grain === 'week' ? snapshot.week : grain === 'month' ? snapshot.date.slice(0, 7) : snapshot.date.slice(0, 4);
 
-/** O último retrato de cada período, do mais novo para o mais velho. */
-export function lastPerPeriod(snapshots: Snapshot[], grain: Grain) {
-  const byPeriod = new Map<string, Snapshot>();
-  for (const snapshot of [...snapshots].sort((a, b) => a.collectedAt.localeCompare(b.collectedAt))) {
-    byPeriod.set(periodOf(snapshot, grain), snapshot);
+/** Semana ISO 8601 de um dia `AAAA-MM-DD`: `2026-W50` (a quinta-feira da semana decide o ano). */
+function weekOfDay(day: string) {
+  const date = utc(day);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7) + 3);
+  const year = date.getUTCFullYear();
+  const firstThursday = new Date(Date.UTC(year, 0, 4));
+  firstThursday.setUTCDate(firstThursday.getUTCDate() - ((firstThursday.getUTCDay() + 6) % 7) + 3);
+  const week = 1 + Math.round((date.getTime() - firstThursday.getTime()) / (7 * 86400000));
+  return `${year}-W${String(week).padStart(2, '0')}`;
+}
+
+/** O período seguinte: `2026-W53` → `2027-W01`, `2026-12` → `2027-01`, `2026` → `2027`. */
+function nextPeriod(key: string, grain: Grain) {
+  if (grain === 'week') {
+    const monday = weekMonday(key);
+    monday.setUTCDate(monday.getUTCDate() + 7);
+    return weekOfDay(dayOf(monday));
   }
-  return [...byPeriod.entries()].sort(([a], [b]) => b.localeCompare(a)).map(([key, snapshot]) => ({ key, snapshot }));
+  if (grain === 'month') {
+    const [year, month] = key.split('-').map(Number);
+    return month === 12 ? `${year + 1}-01` : `${year}-${String(month + 1).padStart(2, '0')}`;
+  }
+  return String(Number(key) + 1);
+}
+
+/**
+ * Todos os períodos, do primeiro retrato até hoje, do mais novo para o mais velho, cada um com o
+ * último retrato até o fim dele. Período sem coleta repete o retrato anterior (`carried`): o
+ * gráfico não fica com buraco, e a página avisa de qual período o número veio.
+ */
+export function lastPerPeriod(snapshots: Snapshot[], grain: Grain, today = new Date()) {
+  const sorted = [...snapshots].sort((a, b) => a.collectedAt.localeCompare(b.collectedAt));
+  const todayDay = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const todayKey = grain === 'week' ? weekOfDay(todayDay) : grain === 'month' ? todayDay.slice(0, 7) : todayDay.slice(0, 4);
+  const lastSaved = periodOf(sorted[sorted.length - 1], grain);
+  const until = todayKey > lastSaved ? todayKey : lastSaved;
+
+  const periods: { key: string; snapshot: Snapshot; carried: boolean }[] = [];
+  let next = 0;
+  let current = sorted[0];
+  for (let key = periodOf(sorted[0], grain); key <= until; key = nextPeriod(key, grain)) {
+    while (next < sorted.length && periodOf(sorted[next], grain) <= key) current = sorted[next++];
+    periods.push({ key, snapshot: current, carried: periodOf(current, grain) !== key });
+  }
+  return periods.reverse();
 }
 
 const utc = (day: string) => new Date(`${day}T00:00:00Z`);
