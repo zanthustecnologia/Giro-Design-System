@@ -1,6 +1,6 @@
 # Métricas do Giro
 
-Uma página interna do Hub (`/metricas`) que mostra onde o Giro é usado nos projetos do GitLab: em que versão, quais componentes e onde outra biblioteca de UI faz o papel dele. Os filtros agrupam por semana, mês ou ano, escolhem o período e recortam por pacote e componente (o detalhe de um projeto abre clicando nele, na tabela). Cada número mostra a diferença para o período anterior. Embaixo, a saúde do Giro, tirada do próprio monorepo (catálogo, tokens de componente e changelog).
+Uma página interna do Hub (`/metricas`) que mostra onde o Giro é usado nos projetos do GitLab: em que versão, quais componentes e onde outra biblioteca de UI faz o papel dele. O período é um intervalo de datas (os atalhos "Últimos 30 dias", com que a página sempre abre, "Últimos 3 meses" e "Este ano", ou dois dias no calendário do Giro), e os filtros recortam por pacote e componente (o detalhe de um projeto abre clicando nele, na tabela). Os números do topo mostram o fim do período e a variação desde o começo dele; a evolução mostra um ponto por semana, mês ou ano dentro do período. Embaixo, a saúde do Giro, tirada do próprio monorepo (catálogo, tokens de componente e changelog).
 
 Tudo das métricas está nesta pasta: a página, a coleta, a conferência e esta documentação.
 
@@ -45,7 +45,7 @@ Os dois comandos de relatório só leem: não mudam nada no GitLab.
 5. Pega no npm a última versão de cada pacote e os downloads diários do último ano.
 6. Grava `AAAA-Www.json` (semana ISO, por exemplo `2026-W50.json`) na pasta dos dados. Gerar de novo na mesma semana substitui o retrato dela.
 
-O mês e o ano não têm coleta própria: a página usa o último retrato de cada período, porque o retrato é um estado (quem usa, em que versão), não uma soma. Os downloads, sim, se somam dia a dia.
+O período escolhido não tem coleta própria: os números do topo são o último retrato até o fim dele, comparados com o retrato do começo (ou com o primeiro retrato, se o período começa antes da coleta), porque o retrato é um estado (quem usa, em que versão), não uma soma. Na evolução, cada semana, mês ou ano usa o último retrato dele. Os downloads, sim, se somam dia a dia.
 
 Período sem retrato (uma semana em que ninguém rodou o `generate`) repete o último retrato anterior, para o gráfico não ficar com buraco. A página avisa ("sem retrato, repete o anterior"), e o número se corrige no próximo `generate`. Não há reconstrução pelo histórico: a métrica é quantos projetos usam o Giro em cada semana, contada a cada coleta.
 

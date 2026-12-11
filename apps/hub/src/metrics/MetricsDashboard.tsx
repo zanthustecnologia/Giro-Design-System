@@ -1,6 +1,7 @@
 import {
   ArrowDown16Regular,
   ArrowUp16Regular,
+  Calendar16Regular,
   CheckmarkCircle16Regular,
   ChevronDown16Regular,
   ChevronRight16Regular,
@@ -8,7 +9,7 @@ import {
   Open16Regular,
   Warning16Regular,
 } from '@fluentui/react-icons';
-import { Button, Drawer, Filter, Select, ToggleButton } from '@giro-ds/react';
+import { Button, Calendar, Drawer, Filter, Popover, Select, ToggleButton, type DateRange } from '@giro-ds/react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import {
@@ -16,18 +17,28 @@ import {
   LAG_LABEL,
   PACKAGES,
   changeLabel,
+  dateOfDay,
   downloadsIn,
   formatDate,
   formatPeriod,
+  formatRange,
+  isPreset,
   lagOf,
-  lastPerPeriod,
+  localDay,
   otherUiOf,
   packagesOf,
+  periodOfDay,
   periodRange,
+  periodsIn,
+  PRESET_LABEL,
+  PRESETS,
+  resolvePeriod,
+  snapshotAt,
   projectLag,
   usedVersion,
   sparkOf,
   usesOf,
+  type DayRange,
   type Grain,
   type Lag,
   type ProjectUse,
@@ -36,10 +47,11 @@ import {
 
 /*
  * Painel das métricas do Giro. Responde primeiro, explica depois:
- * 1. os quatro números do período e o que pede ação;
+ * 1. os quatro números no fim do período, com a variação desde o começo dele, e o que pede ação;
  * 2. versões, componentes e downloads, em cards;
  * 3. os projetos numa tabela ordenável, com o detalhe de cada um num painel lateral;
- * 4. a evolução, em gráficos pequenos ou em tabela; a saúde do Giro; e como medimos, recolhido.
+ * 4. a evolução no período, por semana, mês ou ano, em gráficos pequenos ou em tabela; a saúde do
+ *    Giro; e como medimos, recolhido.
  *
  * Regras do próprio Hub: até três filtros à vista e o resto num Filter combinado (Tabelas e filtros);
  * uma cor com sentido, a marca no que importa e o resto em cinza, alerta só no que é ruim, com
@@ -61,8 +73,12 @@ interface Props {
 }
 
 interface Filters {
+  /** Um ponto por semana, mês ou ano na evolução. */
   grain: Grain;
-  /** Chave do período: `2026-W50`, `2026-12` ou `2026`. Vazio = o mais recente. */
+  /**
+   * Um atalho (`30d`, `3m`, `ano`) ou dois dias escolhidos (`2026-11-16_2026-12-11`). Não vai
+   * para a URL: a página abre sempre nos últimos 30 dias, até hoje.
+   */
   period: string;
   pkg: string;
   component: string;
@@ -79,7 +95,7 @@ const LAG_WEIGHT: Record<Lag, number> = { major: 4, minor: 3, patch: 2, unknown:
 const GRAINS: Grain[] = ['week', 'month', 'year'];
 const DEFAULTS: Filters = {
   grain: 'week',
-  period: '',
+  period: '30d',
   pkg: ALL,
   component: ALL,
 };
@@ -87,16 +103,16 @@ const TOP_COMPONENTS = 10;
 
 const panelOf = ({ pkg, component }: Filters): PanelFilters => ({ pkg, component });
 
-/** Os filtros vão para a URL (`?agrupar=mes&pacote=@giro-ds/react`): o link filtrado pode ser compartilhado. */
-const PARAMS: Record<keyof Filters, string> = {
+/**
+ * Os filtros vão para a URL (`?agrupar=mes&pacote=@giro-ds/react`): o link filtrado pode ser
+ * compartilhado. O período não: a página abre sempre nos últimos 30 dias.
+ */
+const PARAMS: Record<Exclude<keyof Filters, 'period'>, string> = {
   grain: 'agrupar',
-  period: 'periodo',
   pkg: 'pacote',
   component: 'componente',
 };
 const GRAIN_PARAM: Record<Grain, string> = { week: 'semana', month: 'mes', year: 'ano' };
-const PREVIOUS: Record<Grain, string> = { week: 'a semana anterior', month: 'o mês anterior', year: 'o ano anterior' };
-const FIRST: Record<Grain, string> = { week: 'a primeira semana', month: 'o primeiro mês', year: 'o primeiro ano' };
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 const shortPkg = (pkg: string) => pkg.replace('@giro-ds/', '');
@@ -134,9 +150,9 @@ interface Change {
   text: string;
 }
 
-/** A variação contra o período anterior; sem período anterior, nada (a nota abaixo dos números explica). */
-const delta = (now: number, before: number | undefined, grain: Grain): Change | undefined =>
-  before === undefined ? undefined : { diff: now - before, text: changeLabel(now - before, grain) };
+/** A variação desde o começo do período; sem retrato para comparar, nada (a nota abaixo dos números explica). */
+const delta = (now: number, before: number | undefined, since: string): Change | undefined =>
+  before === undefined ? undefined : { diff: now - before, text: changeLabel(now - before, since) };
 
 interface Attention {
   key: string;
@@ -214,7 +230,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
     const grain = GRAINS.find((item) => GRAIN_PARAM[item] === params.get(PARAMS.grain));
     setFilters({
       grain: grain ?? DEFAULTS.grain,
-      period: params.get(PARAMS.period) ?? '',
+      period: DEFAULTS.period,
       pkg: params.get(PARAMS.pkg) ?? ALL,
       component: params.get(PARAMS.component) ?? ALL,
     });
@@ -223,7 +239,8 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
   // E de volta para a URL, a cada mudança. O rascunho do painel acompanha o que está aplicado.
   useEffect(() => {
     const url = new URL(window.location.href);
-    (Object.keys(PARAMS) as (keyof Filters)[]).forEach((key) => {
+    url.searchParams.delete('periodo'); // de links antigos
+    (Object.keys(PARAMS) as (keyof typeof PARAMS)[]).forEach((key) => {
       const value = filters[key];
       if (value === DEFAULTS[key]) url.searchParams.delete(PARAMS[key]);
       else if (key === 'grain') url.searchParams.set(PARAMS[key], GRAIN_PARAM[value as Grain]);
@@ -243,14 +260,25 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
     );
   }
 
-  const periods = lastPerPeriod(snapshots, filters.grain);
-  const index = Math.max(0, periods.findIndex((item) => item.key === filters.period));
-  const { key: periodKey, snapshot, carried } = periods[index];
-  const previous = periods[index + 1];
-  const range = periodRange(periodKey, filters.grain);
+  /** O retrato mais velho: a base da variação quando o período começa antes da coleta. */
+  const oldest = [...snapshots].sort((a, b) => a.collectedAt.localeCompare(b.collectedAt))[0];
+  /** O calendário começa no que houver de mais antigo: o primeiro retrato ou o primeiro dia de downloads. */
+  const firstDay = [periodRange(oldest.week, 'week')[0], ...Object.values(newest.downloads).map((series) => Object.keys(series).sort()[0])]
+    .filter(Boolean)
+    .sort()[0];
+  const range = resolvePeriod(filters.period, '30d');
+  const [from, to] = range;
+  /** Os números do topo: o último retrato até o fim do período. */
+  const snapshot = snapshotAt(snapshots, to) ?? oldest;
+  /** A comparação: o retrato do começo do período ou, se o período começa antes da coleta, o primeiro. */
+  const baseline = snapshotAt(snapshots, from) ?? oldest;
+  const since = snapshotAt(snapshots, from) ? from : oldest.date;
+  const compared = baseline.collectedAt !== snapshot.collectedAt;
 
   const summary = summarize(snapshot, filters, catalog);
-  const before = previous ? summarize(previous.snapshot, filters, catalog) : undefined;
+  const before = compared ? summarize(baseline, filters, catalog) : undefined;
+  const periods = periodsIn(snapshots, filters.grain, range);
+  const currentKey = periodOfDay(to, filters.grain);
   const { projects } = summary;
   const pkg = filters.pkg === ALL ? undefined : filters.pkg;
   const shownPackages = PACKAGES.filter((name) => !pkg || name === pkg);
@@ -288,12 +316,14 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
   const toggleSort = (key: SortKey) =>
     setSort((current) => ({ key, descending: current.key === key ? !current.descending : key !== 'name' }));
 
-  /** Downloads dos pacotes mostrados no período, somados. */
-  const periodDownloads = (key: string) => {
-    const results = shownPackages.map((name) => downloadsIn(newest, name, periodRange(key, filters.grain)));
+  /** Downloads dos pacotes mostrados num intervalo, somados; o intervalo fica dentro do período escolhido. */
+  const rangeDownloads = ([first, last]: DayRange) => {
+    const clipped: DayRange = [first < from ? from : first, last > to ? to : last];
+    const cut = clipped[0] !== first || clipped[1] !== last;
+    const results = shownPackages.map((name) => downloadsIn(newest, name, clipped));
     const known = results.filter((item): item is NonNullable<typeof item> => item !== null);
     if (known.length === 0) return null;
-    return { total: known.reduce((sum, item) => sum + item.total, 0), partial: known.some((item) => item.partial) };
+    return { total: known.reduce((sum, item) => sum + item.total, 0), partial: cut || known.some((item) => item.partial) };
   };
   const downloadsText = (downloads: { total: number; partial: boolean } | null) =>
     downloads ? `${number(downloads.total)}${downloads.partial ? '*' : ''}` : '—';
@@ -308,7 +338,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
       current: row.current,
       components: row.components,
       otherUi: row.otherUi,
-      downloads: periodDownloads(item.key),
+      downloads: rangeDownloads(periodRange(item.key, filters.grain)),
     };
   });
 
@@ -318,26 +348,11 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
     <div className="mdash">
       <Header>
         <div className="mbar" role="search" aria-label="Filtros das métricas">
-          {/* O ToggleButton não acompanha um value que muda depois de montado (o da URL): a key o remonta. */}
-          <ToggleButton
-            key={filters.grain}
-            mode="combined"
-            selectionType="single"
-            requireSelection
-            aria-label="Agrupar por"
-            items={GRAINS.map((grain) => ({ value: grain, label: GRAIN_LABEL[grain] }))}
-            value={filters.grain}
-            onValueChange={(value) => value && setFilters((current) => ({ ...current, grain: value as Grain, period: '' }))}
-          />
-          <Filter
-            type="single"
-            buttonText="Período"
-            align="end"
-            items={periods.map((item) => ({ id: item.key, text: formatPeriod(item.key, filters.grain) }))}
-            selectedIds={[periodKey]}
-            onApplyFilter={(ids) =>
-              setFilters((current) => ({ ...current, period: !ids[0] || ids[0] === periods[0].key ? '' : ids[0] }))
-            }
+          <PeriodPicker
+            value={filters.period}
+            range={range}
+            min={firstDay}
+            onChange={(period) => setFilters((current) => ({ ...current, period }))}
           />
           <Filter
             mode="combined"
@@ -369,11 +384,11 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
       </Header>
 
       <p className="msource">
-        <span className="msource__period">{formatPeriod(periodKey, filters.grain)}</span>
+        <span className="msource__period">{formatRange(range)}</span>
         <span>
-          {carried
-            ? `Sem retrato neste período: repete o de ${formatDate(snapshot.collectedAt)}`
-            : `Retrato de ${formatDate(snapshot.collectedAt)}${filters.grain !== 'week' ? ', o último do período' : ''}`}
+          {snapshot.date < from
+            ? `Sem retrato no período: vale o de ${formatDate(snapshot.collectedAt)}`
+            : `Último retrato do período: ${formatDate(snapshot.collectedAt)}`}
         </span>
         <span>
           {plural(snapshot.projectsScanned, 'projeto varrido', 'projetos varridos')} no grupo <code>{snapshot.source.group}</code>
@@ -394,32 +409,32 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
           label="Projetos com o Giro"
           value={projects.length}
           of={applied ? `de ${snapshot.projects.length}` : `de ${snapshot.projectsScanned} varridos`}
-          change={delta(projects.length, before?.projects.length, filters.grain)}
+          change={delta(projects.length, before?.projects.length, since)}
         />
         <Stat
           label={pkg ? `Na última versão do ${shortPkg(pkg)}` : 'Na última versão'}
           value={summary.current}
           of={`de ${projects.length}`}
-          change={delta(summary.current, before?.current, filters.grain)}
+          change={delta(summary.current, before?.current, since)}
         />
         <Stat
           label="Componentes em uso"
           value={summary.components}
           of={`de ${health.reactCount}`}
-          change={delta(summary.components, before?.components, filters.grain)}
+          change={delta(summary.components, before?.components, since)}
         />
         <Stat
           label="Com outra biblioteca de UI"
           value={summary.otherUi}
           of={`de ${projects.length}`}
-          change={delta(summary.otherUi, before?.otherUi, filters.grain)}
+          change={delta(summary.otherUi, before?.otherUi, since)}
         />
       </section>
       <p className="mnote">
         <Info16Regular aria-hidden="true" />
         {before
-          ? `A variação compara com ${PREVIOUS[filters.grain]}, com os mesmos filtros (sem retrato, ela repete o anterior). Sem cor de sucesso ou alerta: subir nem sempre é bom.`
-          : `Este é ${FIRST[filters.grain]} com retrato: a variação aparece a partir do próximo.`}
+          ? `A variação compara o fim do período com ${since === from ? 'o começo dele' : 'o primeiro retrato, já que o período começa antes da coleta'}, com os mesmos filtros. Sem cor de sucesso ou alerta: subir nem sempre é bom.`
+          : 'Um retrato só até o fim do período: a variação aparece quando houver outro.'}
       </p>
 
       <div className="mgrid">
@@ -559,11 +574,11 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
             )}
           </Card>
 
-          <Card id="downloads" title="Downloads no npm" caption={filters.grain === 'week' ? 'Total da semana; o gráfico mostra as quatro semanas até ela, a semana na cor da marca' : 'Total no período, dia a dia. Com CI e npx: vale como tendência'}>
+          <Card id="downloads" title="Downloads no npm" caption="Total do período; o gráfico, dia a dia (semana a semana acima de 3 meses). Com CI e npx: vale como tendência">
             <ul className="mdownloads">
               {shownPackages.map((name) => {
                 const total = downloadsIn(newest, name, range);
-                const days = sparkOf(newest, name, range, filters.grain);
+                const days = sparkOf(newest, name, range);
                 const max = Math.max(1, ...days.map((day) => day.value));
                 return (
                   <li className="mdownload" key={name}>
@@ -572,7 +587,6 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
                       {days.map((day) => (
                         <span
                           key={day.day}
-                          className={day.inPeriod ? undefined : 'mdownload__context'}
                           style={{ height: `${Math.max(6, (day.value / max) * 100)}%` }}
                           title={`${formatDate(day.day)}: ${day.value}`}
                         />
@@ -639,9 +653,21 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
           id="evolucao"
           className="mgrid__full"
           title={`Evolução por ${GRAIN_LABEL[filters.grain].toLowerCase()}`}
-          caption="O último retrato de cada período, com os mesmos filtros"
+          caption={`O último retrato de cada ${GRAIN_LABEL[filters.grain].toLowerCase()} de ${formatRange(range)}, com os mesmos filtros`}
           action={
-            <ToggleButton
+            <div className="mcard__actions">
+              {/* O ToggleButton não acompanha um value que muda depois de montado (o da URL): a key o remonta. */}
+              <ToggleButton
+                key={filters.grain}
+                mode="combined"
+                selectionType="single"
+                requireSelection
+                aria-label="Um ponto por"
+                items={GRAINS.map((grain) => ({ value: grain, label: GRAIN_LABEL[grain] }))}
+                value={filters.grain}
+                onValueChange={(value) => value && setFilters((current) => ({ ...current, grain: value as Grain }))}
+              />
+              <ToggleButton
               mode="combined"
               selectionType="single"
               requireSelection
@@ -653,6 +679,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
               value={trendView}
               onValueChange={(value) => value && setTrendView(value as 'chart' | 'table')}
             />
+            </div>
           }
         >
           {trendView === 'chart' ? (
@@ -662,8 +689,8 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
               <div className="mwaiting">
                 <p className="mwaiting__title">Um ponto só, por enquanto</p>
                 <p className="mwaiting__text">
-                  A evolução aparece a partir {filters.grain === 'week' ? 'da segunda semana' : `do segundo ${GRAIN_LABEL[filters.grain].toLowerCase()}`} com
-                  retrato. Cada <code>pnpm reports generate</code> numa semana nova acrescenta um ponto.
+                  A evolução aparece quando o período tiver {filters.grain === 'week' ? 'duas semanas' : `dois ${filters.grain === 'month' ? 'meses' : 'anos'}`} com
+                  retrato. Cada <code>pnpm reports generate</code> numa semana nova acrescenta um ponto; um período maior também ajuda.
                 </p>
               </div>
             )
@@ -682,7 +709,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
                 </thead>
                 <tbody>
                   {[...trendRows].reverse().map((row) => (
-                    <tr key={row.key} aria-current={row.key === periodKey ? 'true' : undefined}>
+                    <tr key={row.key} aria-current={row.key === currentKey ? 'true' : undefined}>
                       <th scope="row">
                         {row.label}
                         {row.carried && <span className="mtable__note">sem retrato, repete o anterior</span>}
@@ -733,6 +760,89 @@ function Header({ children }: { children?: ReactNode }) {
       </div>
       {children}
     </header>
+  );
+}
+
+/**
+ * O período: um atalho ou dois dias no calendário do Giro em modo intervalo. O Filter de
+ * calendário escolhe um dia só; aqui o Calendar (`mode="range"`, dois meses) vai num Popover,
+ * com o mesmo botão e o mesmo rodapé (Limpar e Aplicar) do Filter. Limpar volta ao padrão.
+ */
+function PeriodPicker({
+  value,
+  range,
+  min,
+  onChange,
+}: {
+  value: string;
+  range: DayRange;
+  min: string;
+  onChange: (period: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState<DateRange | undefined>();
+  const choose = (period: string) => {
+    onChange(period);
+    setOpen(false);
+  };
+  const toggle = (next: boolean) => {
+    if (next) setDraft({ from: dateOfDay(range[0]), to: dateOfDay(range[1]) });
+    setOpen(next);
+  };
+  const chosen: DayRange | null = draft?.from ? [localDay(draft.from), localDay(draft.to ?? draft.from)] : null;
+  const lastMonth = dateOfDay(range[1]);
+  const firstShown = new Date(lastMonth.getFullYear(), lastMonth.getMonth() - 1, 1);
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={toggle}
+      side="bottom"
+      align="start"
+      onOpenAutoFocus={(event) => event.preventDefault()}
+      trigger={
+        <Button variant="outlined" size="lg" icon={<Calendar16Regular />} iconPosition="right" aria-label={`Período: ${formatRange(range)}`}>
+          {isPreset(value) ? PRESET_LABEL[value] : formatRange(range)}
+        </Button>
+      }
+      content={
+        <div className="mrange">
+          <div className="mrange__body">
+            <ul className="mrange__presets" aria-label="Atalhos de período">
+              {PRESETS.map((preset) => (
+                <li key={preset}>
+                  <Button variant={value === preset ? 'outlined' : 'text'} fullWidth aria-pressed={value === preset} onClick={() => choose(preset)}>
+                    {PRESET_LABEL[preset]}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+            <Calendar
+              mode="range"
+              numberOfMonths={2}
+              defaultMonth={firstShown}
+              selectedRange={draft ?? null}
+              onRangeSelect={setDraft}
+              minDate={dateOfDay(min)}
+              maxDate={new Date()}
+              locale="pt-br"
+              aria-label="Escolher o primeiro e o último dia do período"
+            />
+          </div>
+          <div className="mrange__footer">
+            <span className="mrange__chosen" aria-live="polite">
+              {chosen ? formatRange(chosen) : 'Escolha o primeiro e o último dia'}
+            </span>
+            <Button variant="outlined" onClick={() => choose(DEFAULTS.period)}>
+              Limpar
+            </Button>
+            <Button disabled={!chosen} onClick={() => chosen && choose(`${chosen[0]}_${chosen[1]}`)}>
+              Aplicar
+            </Button>
+          </div>
+        </div>
+      }
+    />
   );
 }
 
@@ -1098,8 +1208,8 @@ const HOW: [string, ReactNode][] = [
     </>,
   ],
   [
-    'Semana, mês e ano',
-    'Cada retrato vale para a semana em que foi gerado; gerar de novo na mesma semana o substitui. O mês e o ano mostram o último retrato do período, porque o retrato é um estado (quem usa, em que versão), não uma soma. Os downloads, sim, se somam dia a dia. Período sem retrato repete o último anterior, com aviso, até o próximo generate.',
+    'Período e evolução',
+    'Cada retrato vale para a semana em que foi gerado; gerar de novo na mesma semana o substitui. Os números do topo são o último retrato até o fim do período, com a variação desde o começo dele, porque o retrato é um estado (quem usa, em que versão), não uma soma. Os downloads, sim, se somam dia a dia no período. A evolução mostra o último retrato de cada semana, mês ou ano do período; sem retrato, repete o anterior, com aviso, até o próximo generate.',
   ],
   [
     'Usa o Giro',

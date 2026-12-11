@@ -129,6 +129,63 @@ function weekOfDay(day: string) {
   return `${year}-W${String(week).padStart(2, '0')}`;
 }
 
+/** `Date` local → `AAAA-MM-DD` (o dia que a pessoa vê no calendário). */
+export const localDay = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+/** `AAAA-MM-DD` → `Date` local, à meia-noite, para o calendário. */
+export const dateOfDay = (day: string) => {
+  const [year, month, date] = day.split('-').map(Number);
+  return new Date(year, month - 1, date);
+};
+
+/** O período que contém o dia: a semana ISO, o mês ou o ano. */
+export const periodOfDay = (day: string, grain: Grain) =>
+  grain === 'week' ? weekOfDay(day) : grain === 'month' ? day.slice(0, 7) : day.slice(0, 4);
+
+/** Um intervalo de dias, `AAAA-MM-DD`, com os dois extremos. */
+export type DayRange = [string, string];
+
+/** Os atalhos de período; o valor é o que vai para a URL. */
+export const PRESETS = ['30d', '3m', 'ano'] as const;
+export type Preset = (typeof PRESETS)[number];
+export const PRESET_LABEL: Record<Preset, string> = { '30d': 'Últimos 30 dias', '3m': 'Últimos 3 meses', ano: 'Este ano' };
+export const isPreset = (value: string): value is Preset => (PRESETS as readonly string[]).includes(value);
+
+/**
+ * O intervalo de um período: um atalho (`30d`), que termina hoje, ou dois dias
+ * escolhidos (`2026-11-16_2026-12-11`). Qualquer outra coisa vale como `fallback`.
+ */
+export function resolvePeriod(value: string, fallback: Preset, today = new Date()): DayRange {
+  const last = localDay(today);
+  const preset = isPreset(value) ? value : /^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}$/.test(value) ? null : fallback;
+  if (!preset) {
+    const [start, end] = value.split('_');
+    return start <= end ? [start, end] : [end, start];
+  }
+  if (preset === 'ano') return [`${today.getFullYear()}-01-01`, last];
+  const first = new Date(today);
+  if (preset === '30d') first.setDate(first.getDate() - 29);
+  else {
+    first.setMonth(first.getMonth() - 3);
+    first.setDate(first.getDate() + 1);
+  }
+  return [localDay(first), last];
+}
+
+/** O último retrato até o fim do dia `day`, ou `undefined` se não há nenhum até lá. */
+export function snapshotAt(snapshots: Snapshot[], day: string) {
+  return [...snapshots].filter((snapshot) => snapshot.date <= day).sort((a, b) => b.collectedAt.localeCompare(a.collectedAt))[0];
+}
+
+/** Os períodos (semana, mês ou ano) que tocam o intervalo, do mais novo para o mais velho. */
+export function periodsIn(snapshots: Snapshot[], grain: Grain, [start, end]: DayRange) {
+  return lastPerPeriod(snapshots, grain).filter((period) => {
+    const [first, last] = periodRange(period.key, grain);
+    return last >= start && first <= end;
+  });
+}
+
 /** O período seguinte: `2026-W53` → `2027-W01`, `2026-12` → `2027-01`, `2026` → `2027`. */
 function nextPeriod(key: string, grain: Grain) {
   if (grain === 'week') {
@@ -150,8 +207,7 @@ function nextPeriod(key: string, grain: Grain) {
  */
 export function lastPerPeriod(snapshots: Snapshot[], grain: Grain, today = new Date()) {
   const sorted = [...snapshots].sort((a, b) => a.collectedAt.localeCompare(b.collectedAt));
-  const todayDay = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  const todayKey = grain === 'week' ? weekOfDay(todayDay) : grain === 'month' ? todayDay.slice(0, 7) : todayDay.slice(0, 4);
+  const todayKey = periodOfDay(localDay(today), grain);
   const lastSaved = periodOf(sorted[sorted.length - 1], grain);
   const until = todayKey > lastSaved ? todayKey : lastSaved;
 
@@ -229,41 +285,46 @@ export function formatPeriod(key: string, grain: Grain) {
     const [year, month] = key.split('-');
     return `${MONTHS[Number(month) - 1]} ${year}`;
   }
-  const [start, end] = periodRange(key, grain).map(utc);
+  return formatRange(periodRange(key, grain));
+}
+
+/** `[2026-11-16, 2026-12-11]` → `16 nov a 11 dez 2026`; o mesmo dia → `11 dez 2026`. */
+export function formatRange([first, last]: DayRange) {
+  if (first === last) return formatDate(first);
+  const [start, end] = [utc(first), utc(last)];
+  const sameYear = start.getUTCFullYear() === end.getUTCFullYear();
   const startText =
-    start.getUTCMonth() === end.getUTCMonth()
+    sameYear && start.getUTCMonth() === end.getUTCMonth()
       ? `${start.getUTCDate()}`
-      : `${start.getUTCDate()} ${MONTHS[start.getUTCMonth()]}${start.getUTCFullYear() === end.getUTCFullYear() ? '' : ` ${start.getUTCFullYear()}`}`;
-  return `${startText} a ${formatDate(dayOf(end))}`;
+      : `${start.getUTCDate()} ${MONTHS[start.getUTCMonth()]}${sameYear ? '' : ` ${start.getUTCFullYear()}`}`;
+  return `${startText} a ${formatDate(last)}`;
 }
 
 /**
- * A variação contra o período anterior, como no "Número em destaque" de Visualização de dados:
- * "Igual à semana anterior", "2 a mais que no mês anterior". A seta vem do sinal da diferença.
+ * A variação contra o começo do período, como no "Número em destaque" de Visualização de dados:
+ * "Sem mudança desde 16 nov", "2 a mais desde 16 nov". A seta vem do sinal da diferença.
  */
-export function changeLabel(diff: number, grain: Grain) {
-  const [article, name] = { week: ['a', 'semana anterior'], month: ['o', 'mês anterior'], year: ['o', 'ano anterior'] }[grain];
-  if (diff === 0) return `Igual ${article === 'a' ? 'à' : 'ao'} ${name}`;
-  return `${Math.abs(diff)} a ${diff > 0 ? 'mais' : 'menos'} que n${article} ${name}`;
+export function changeLabel(diff: number, since: string) {
+  const day = formatDate(since).replace(/ \d{4}$/, '');
+  if (diff === 0) return `Sem mudança desde ${day}`;
+  return `${Math.abs(diff)} a ${diff > 0 ? 'mais' : 'menos'} desde ${day}`;
 }
 
 /**
- * A série de downloads de um pacote para o gráfico pequeno: as quatro semanas até o fim do período
- * (na semana) ou o período inteiro (no mês e no ano). O ano vira semanas, para não ter 365 barras.
- * `inPeriod` marca o que é do período: na marca; o resto é contexto, em cinza.
+ * A série de downloads de um pacote no período, para o gráfico pequeno: dia a dia; acima de três
+ * meses, somada semana a semana, para não virar uma faixa de traços.
  */
-export function sparkOf(snapshot: Snapshot, pkg: string, [start, end]: [string, string], grain: Grain) {
+export function sparkOf(snapshot: Snapshot, pkg: string, [start, end]: DayRange) {
   const series = snapshot.downloads[pkg] ?? {};
-  const from = grain === 'week' ? dayOf(new Date(utc(end).getTime() - 27 * 86_400_000)) : start;
   const days = Object.keys(series)
-    .filter((day) => day >= from && day <= end)
+    .filter((day) => day >= start && day <= end)
     .sort()
-    .map((day) => ({ day, value: series[day], inPeriod: day >= start }));
-  if (grain !== 'year') return days;
+    .map((day) => ({ day, value: series[day] }));
+  if (days.length <= 92) return days;
   const weeks: typeof days = [];
   for (let index = 0; index < days.length; index += 7) {
     const slice = days.slice(index, index + 7);
-    weeks.push({ day: slice[0].day, value: slice.reduce((sum, item) => sum + item.value, 0), inPeriod: true });
+    weeks.push({ day: slice[0].day, value: slice.reduce((sum, item) => sum + item.value, 0) });
   }
   return weeks;
 }

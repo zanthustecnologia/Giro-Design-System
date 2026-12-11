@@ -43,6 +43,61 @@
   gap: var(--space-gap-sm);
 }
 
+/* O período: atalhos à esquerda, o calendário de dois meses à direita, o rodapé do Filter embaixo. */
+.mrange__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-gap-md);
+  padding: var(--space-inset-md);
+  padding-bottom: 0;
+}
+
+.mrange__presets {
+  display: grid;
+  gap: var(--space-gap-2xs);
+  min-width: 11rem;
+  margin: 0;
+  padding: 0 var(--space-gap-md) 0 0;
+  list-style: none;
+  border-right: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.mrange__presets button {
+  justify-content: flex-start;
+}
+
+.mrange__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-md);
+  padding: var(--space-inset-md);
+}
+
+.mrange__chosen {
+  flex: 1;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.mcard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-sm);
+}
+
+@media (max-width: 720px) {
+  .mrange__body {
+    flex-direction: column;
+  }
+
+  .mrange__presets {
+    width: 100%;
+    padding: 0 0 var(--space-gap-md);
+    border-right: 0;
+    border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  }
+}
+
 .mpanel {
   display: grid;
   gap: var(--space-stack-lg);
@@ -966,7 +1021,3 @@
   }
 }
 
-/* Os dias fora do período, no gráfico de downloads: contexto, em cinza. */
-.mdownload__spark > .mdownload__context {
-  background: var(--color-border-strong);
-}
