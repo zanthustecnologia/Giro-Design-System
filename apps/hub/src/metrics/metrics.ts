@@ -222,7 +222,7 @@ export const formatDate = (value: string) => {
   return `${day} ${MONTHS[month]} ${year}`;
 };
 
-/** `2026-W50` → `Semana 50 · 7 a 13 dez 2026`; `2026-12` → `dez 2026`; `2026` → `2026`. */
+/** `2026-W50` → `7 a 13 dez 2026`; `2026-12` → `dez 2026`; `2026` → `2026`. */
 export function formatPeriod(key: string, grain: Grain) {
   if (grain === 'year') return key;
   if (grain === 'month') {
@@ -234,7 +234,7 @@ export function formatPeriod(key: string, grain: Grain) {
     start.getUTCMonth() === end.getUTCMonth()
       ? `${start.getUTCDate()}`
       : `${start.getUTCDate()} ${MONTHS[start.getUTCMonth()]}${start.getUTCFullYear() === end.getUTCFullYear() ? '' : ` ${start.getUTCFullYear()}`}`;
-  return `Semana ${Number(key.split('-W')[1])} · ${startText} a ${formatDate(dayOf(end))}`;
+  return `${startText} a ${formatDate(dayOf(end))}`;
 }
 
 /**
