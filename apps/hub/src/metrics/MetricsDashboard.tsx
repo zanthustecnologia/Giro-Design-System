@@ -473,7 +473,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
           )}
         </Card>
 
-        <Card id="versoes" className="mgrid__narrow" title="Versões" caption="Projetos na última versão publicada de cada pacote">
+        <Card id="versoes" className="mgrid__narrow mgrid__stretch" title="Versões" caption="Projetos na última versão publicada de cada pacote">
           <ul className="mmeters">
             {shownPackages.map((name) => {
               const using = projects.filter((project) => usesOf(project, name).length > 0);
@@ -513,7 +513,7 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
 
         <Card
           id="componentes"
-          className="mgrid__wide"
+          className="mgrid__wide mgrid__stretch"
           title="Componentes mais usados"
           caption={
             filters.component !== ALL

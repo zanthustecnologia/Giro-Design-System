@@ -228,6 +228,11 @@
   grid-column: 1 / -1;
 }
 
+/* Acompanha a altura do cartão ou da coluna ao lado, na mesma linha do grid. */
+.mgrid__stretch {
+  align-self: stretch;
+}
+
 .mstack {
   display: grid;
   gap: var(--space-container-md);
