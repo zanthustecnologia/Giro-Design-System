@@ -18,6 +18,7 @@ const Popover: React.FC<PopoverProps> = ({
   onCloseAutoFocus,
   showArrow = false,
   className,
+  ariaLabelledBy,
   ...rest
 }) => {
   return (
@@ -35,6 +36,7 @@ const Popover: React.FC<PopoverProps> = ({
         <PopoverRadix.Content
           className={clsx(styles.Content, className)}
           sideOffset={sideOffset}
+          aria-labelledby={ariaLabelledBy}
           side={side}
           align={align}
           onOpenAutoFocus={asAnchor ? (e) => e.preventDefault() : onOpenAutoFocus}

@@ -44,4 +44,10 @@ export interface PopoverProps {
 
   /** Classe CSS opcional */
   className?: string;
+
+  /**
+   * Id do elemento que dá nome ao conteúdo. O conteúdo já é um `role="dialog"`;
+   * use para o leitor de tela anunciar um título (ex.: "Selecione o horário").
+   */
+  ariaLabelledBy?: string;
 }

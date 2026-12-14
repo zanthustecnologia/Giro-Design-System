@@ -1508,6 +1508,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "string",
         "required": false,
         "description": "Classe CSS opcional"
+      },
+      {
+        "name": "ariaLabelledBy",
+        "type": "string",
+        "required": false,
+        "description": "Id do elemento que dá nome ao conteúdo. O conteúdo já é um `role=\"dialog\"`;\r\nuse para o leitor de tela anunciar um título (ex.: \"Selecione o horário\")."
       }
     ],
     "examples": [],
@@ -2295,6 +2301,146 @@ export const COMPONENTS: ComponentMetadata[] = [
       "disponíveis",
       "para",
       "posicionamento"
+    ]
+  },
+  {
+    "name": "TimePicker",
+    "description": "Props do componente TimePicker\n\nO valor é sempre um texto \"HH:mm\" em 24 h (como o `<input type=\"time\">`), em qualquer `locale`.\nO `locale` muda só o que a pessoa vê: 24 h em `pt-br` e 12 h com AM/PM em `en-us`.",
+    "category": "Components",
+    "props": [
+      {
+        "name": "locale",
+        "type": "Locale",
+        "required": false,
+        "description": "Idioma: 'pt-br' mostra 24 h; 'en-us' mostra 12 h com AM/PM"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Label do campo"
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "required": false,
+        "description": "Texto de ajuda exibido abaixo do campo. Use para dizer a faixa permitida."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "description": "Define se o campo é obrigatório"
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "required": false,
+        "description": "Valor controlado, em \"HH:mm\" (24 h). `null` deixa o campo vazio."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | null",
+        "required": false,
+        "description": "Valor inicial para o modo não controlado, em \"HH:mm\" (24 h)"
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string | null) => void",
+        "required": false,
+        "description": "Chamado quando o horário muda: ao Salvar na caixa ou ao terminar de digitar um horário válido.\nRecebe \"HH:mm\" (24 h), ou `null` quando o campo fica vazio ou o horário digitado é inválido."
+      },
+      {
+        "name": "onBlur",
+        "type": "(event: React.FocusEvent<HTMLInputElement>) => void",
+        "required": false,
+        "description": "Chamado quando o campo perde o foco"
+      },
+      {
+        "name": "error",
+        "type": "boolean",
+        "required": false,
+        "description": "Mostra o campo em estado de erro"
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Mensagem exibida quando `error` é `true`"
+      },
+      {
+        "name": "minTime",
+        "type": "string",
+        "required": false,
+        "description": "Primeiro horário permitido, em \"HH:mm\" (24 h)"
+      },
+      {
+        "name": "maxTime",
+        "type": "string",
+        "required": false,
+        "description": "Último horário permitido, em \"HH:mm\" (24 h)"
+      },
+      {
+        "name": "hourStep",
+        "type": "number",
+        "required": false,
+        "description": "Passo da coluna de horas (1 = todas as horas)"
+      },
+      {
+        "name": "minuteStep",
+        "type": "number",
+        "required": false,
+        "description": "Passo da coluna de minutos (ex.: 15 mostra 00, 15, 30 e 45)"
+      },
+      {
+        "name": "showPicker",
+        "type": "boolean",
+        "required": false,
+        "description": "Define se a caixa de seleção pode ser aberta. Com `false`, o horário só é digitado."
+      },
+      {
+        "name": "pickerSide",
+        "type": "Side",
+        "required": false,
+        "description": "Posição da caixa em relação ao campo"
+      },
+      {
+        "name": "pickerAlign",
+        "type": "Exclude<Align, 'center'>",
+        "required": false,
+        "description": "Alinhamento da caixa em relação ao campo"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Nome do campo em formulários HTML. O valor enviado é \"HH:mm\" (24 h)."
+      },
+      {
+        "name": "'data-testid'",
+        "type": "string",
+        "required": false,
+        "description": "ID para testes automatizados"
+      }
+    ],
+    "examples": [
+      "<TimePicker\n  label=\"Horário de retirada\"\n  helperText=\"Das 08:00 às 18:00\"\n  minTime=\"08:00\"\n  maxTime=\"18:00\"\n  minuteStep={15}\n  value={horario}\n  onChange={setHorario}\n/>"
+    ],
+    "keywords": [
+      "timepicker",
+      "props",
+      "componente",
+      "valor",
+      "sempre",
+      "texto",
+      "como",
+      "input",
+      "type",
+      "time",
+      "qualquer",
+      "locale",
+      "muda",
+      "pessoa"
     ]
   },
   {
