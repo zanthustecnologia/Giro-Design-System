@@ -2,6 +2,7 @@
 import { DOCS, FIGMA, GITHUB, HUB } from './links';
 import { AI_HUB_OVERVIEW, AI_HUB_SECTIONS, aiHubHref } from '../data/ai-hub';
 import { FOUNDATION_OVERVIEW, FOUNDATION_SECTIONS, foundationHref, type FoundationPage } from '../data/foundations';
+import { inMenu } from '../layouts/section';
 
 export interface NavLink {
   label: string;
@@ -42,7 +43,7 @@ const foundationLink = (page: FoundationPage): NavLink => ({
 
 const foundationSections: NavSection[] = FOUNDATION_SECTIONS.map((section) => ({
   label: section.label,
-  items: section.pages.filter((page) => page.ready).map(foundationLink),
+  items: section.pages.filter((page) => page.ready && inMenu(page)).map(foundationLink),
 }));
 
 const aiHubLink = (page: { slug: string; label: string; description: string }): NavLink => ({
@@ -53,7 +54,7 @@ const aiHubLink = (page: { slug: string; label: string; description: string }): 
 
 const aiHubSections: NavSection[] = AI_HUB_SECTIONS.map((section) => ({
   label: section.label,
-  items: section.pages.filter((page) => page.ready).map(aiHubLink),
+  items: section.pages.filter((page) => page.ready && inMenu(page)).map(aiHubLink),
 }));
 
 /**

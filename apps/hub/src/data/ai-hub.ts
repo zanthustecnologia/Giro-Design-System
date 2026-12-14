@@ -26,7 +26,7 @@ export const AI_HUB_GROUPS: SectionGroup<AiHubGroupId>[] = [
   {
     id: 'referencia',
     label: 'Referência',
-    description: 'O que o Giro entrega às IAs e a personalidade que leva o Giro até elas.',
+    description: 'O que o Giro entrega às IAs.',
   },
 ];
 
@@ -93,6 +93,7 @@ export const AI_HUB_PAGES: AiHubPage[] = [
     description: 'A marca, os estados, o movimento, a voz e o que a personalidade do Giro para IA sabe.',
     group: 'referencia',
     ready: true,
+    menu: false,
   },
 ];
 

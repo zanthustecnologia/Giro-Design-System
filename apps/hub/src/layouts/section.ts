@@ -17,7 +17,15 @@ export interface SectionPage<Id extends string = string> {
   group?: Id;
   /** Página já publicada. As outras aparecem no menu como "em breve". */
   ready: boolean;
+  /**
+   * `false`: fora dos menus (o do topo, o lateral e o "anterior / próximo"). A página continua
+   * no ar e no que a IA lê; chega-se a ela pelos links do texto.
+   */
+  menu?: false;
 }
+
+/** As páginas que entram nos menus da seção. */
+export const inMenu = (page: SectionPage) => page.menu !== false;
 
 export interface Section {
   /** Nome da seção: título do menu, da trilha e da visão geral. */

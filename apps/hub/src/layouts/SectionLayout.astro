@@ -6,7 +6,7 @@
  */
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Layout from './Layout.astro';
-import type { Section } from './section';
+import { inMenu, type Section } from './section';
 import '../styles/page.css';
 import '../styles/foundations.css';
 
@@ -39,13 +39,13 @@ const title = Astro.props.title ?? page.label;
 const intro = Astro.props.intro ?? page.description;
 const isOverview = slug === '';
 
-// Anterior e próximo pulam as páginas que ainda não existem.
-const ready = PAGES.filter((item) => item.ready);
+// Anterior e próximo pulam as páginas que ainda não existem e as que ficam fora dos menus.
+const ready = PAGES.filter((item) => item.ready && inMenu(item));
 const position = ready.findIndex((item) => item.slug === slug);
 const toLink = (item?: (typeof ready)[number]) => item && { label: item.label, href: hrefOf(item.slug) };
 const { subpage } = Astro.props;
-const previous = Astro.props.pager ? Astro.props.pager.previous : toLink(ready[position - 1]);
-const next = Astro.props.pager ? Astro.props.pager.next : toLink(ready[position + 1]);
+const previous = Astro.props.pager ? Astro.props.pager.previous : position >= 0 ? toLink(ready[position - 1]) : undefined;
+const next = Astro.props.pager ? Astro.props.pager.next : position >= 0 ? toLink(ready[position + 1]) : undefined;
 
 // Trilha: Início / Seção / Página [/ Subpágina].
 const parents = isOverview ? [] : [{ label: SECTION_TITLE, href: hrefOf('') }];
@@ -54,9 +54,13 @@ const current = subpage ?? (isOverview ? SECTION_TITLE : page.label);
 
 // Menu lateral: a visão geral sozinha e, embaixo, um bloco por grupo com o título.
 const navBlocks = [
-  { id: '', label: '', pages: PAGES.filter((item) => !item.group) },
-  ...section.groups.map((group) => ({ id: group.id, label: group.label, pages: PAGES.filter((item) => item.group === group.id) })),
-];
+  { id: '', label: '', pages: PAGES.filter((item) => !item.group && inMenu(item)) },
+  ...section.groups.map((group) => ({
+    id: group.id,
+    label: group.label,
+    pages: PAGES.filter((item) => item.group === group.id && inMenu(item)),
+  })),
+].filter((block) => block.pages.length > 0);
 ---
 
 <Layout
