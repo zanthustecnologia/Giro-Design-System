@@ -24,7 +24,7 @@ const sentence = (text: string) => (text.charAt(0).toLowerCase() + text.slice(1)
 
 export const VOICE = {
   /** A apresentação, na primeira vez da sessão. A última frase fica. */
-  intro: ['Olá! Eu sou a Chu.', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Escolha o que levar e como. Depois é só copiar.'],
+  intro: ['Olá! Eu sou a Chu.', 'Eu preparo o Giro para a sua IA criar só com o que existe nele.', 'Escolha como levar o Giro para a sua IA, depois é só copiar.'],
   found: (names: string[]) => `Vou destacar ${listNames(names)}. Copie e cole na sua IA.`,
   whole: 'Não achei nada específico, então levo o Giro inteiro. Copie e cole na sua IA.',
   /** O índice do Giro não veio: ela não sabe o que destacar, e não finge que não achou nada. */
