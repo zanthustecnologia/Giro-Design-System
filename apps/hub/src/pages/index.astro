@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PrincipleArt from '../components/PrincipleArt.astro';
 import TileArt from '../components/TileArt.astro';
 import { FIGMA, HUB } from '../components/links';
-import { PRINCIPLES, PRINCIPLES_TITLE } from '../data/principles';
+import { PRINCIPLES, PRINCIPLES_TITLE_LINES } from '../data/principles';
 import { aiAddressHtml } from '../lib/ai-address';
 import { formatDate, getPosts } from '../lib/blog';
 import generations from '../../../../packages/version/src/generations.json';
@@ -95,7 +95,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile tile--full tile--principles">
           <div class="principles-tile__head">
             <p class="tile__label">Princípios</p>
-            <h2 class="tile__title"><a href="/principios" class="tile__link">{PRINCIPLES_TITLE}</a></h2>
+            <h2 class="tile__title"><a href="/principios" class="tile__link">{PRINCIPLES_TITLE_LINES[0]}<br />{PRINCIPLES_TITLE_LINES[1]}</a></h2>
           </div>
           <ul class="principles-tile__list">
             {PRINCIPLES.map((principle) => (

@@ -23,7 +23,9 @@ export interface Principle {
   question: string;
 }
 
-export const PRINCIPLES_TITLE = 'Princípios que mantêm tudo girando';
+/** O título em duas linhas no card da home ("tudo girando" na segunda); junto nas outras páginas. */
+export const PRINCIPLES_TITLE_LINES = ['Princípios que mantêm', 'tudo girando'] as const;
+export const PRINCIPLES_TITLE = PRINCIPLES_TITLE_LINES.join(' ');
 
 export const PRINCIPLES_STATEMENT =
   'Feito para movimentar negócios, cada procura, cada escolha, cada retorno faz parte desse movimento.';
