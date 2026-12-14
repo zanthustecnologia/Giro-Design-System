@@ -5,7 +5,7 @@ import MetricsDashboard from './MetricsDashboard';
 import Layout from '../layouts/Layout.astro';
 import { catalog } from '../lib/catalog';
 import { latest } from '../lib/changelog';
-import { readSnapshots } from './data';
+import { folderNames, readSnapshots, usedInside, withCatalogNames } from './data';
 import '../styles/page.css';
 import './metrics.css';
 
@@ -13,8 +13,11 @@ const read = readSnapshots();
 const hasData = read.snapshots.length > 0;
 
 const react = catalog.filter((item) => item.storybook);
+const names = folderNames(react);
+const snapshots = withCatalogNames(read.snapshots, names);
 const health = {
   reactComponents: react.map((item) => item.name),
+  usedInside: usedInside(names),
   reactCount: react.length,
   flutterCount: catalog.filter((item) => item.flutterAvailable).length,
   bothCount: react.filter((item) => item.flutterAvailable).length,
@@ -63,6 +66,6 @@ const health = {
       )
     }
 
-    <MetricsDashboard client:only="react" snapshots={read.snapshots} health={health} />
+    <MetricsDashboard client:only="react" snapshots={snapshots} health={health} />
   </main>
 </Layout>

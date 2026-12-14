@@ -13,7 +13,7 @@ import {
   createProgress,
   GITLAB,
   IGNORED_PATH,
-  importedNames,
+  usedComponents,
   listProjects,
   OTHER_UI,
   OUT_DIR,
@@ -179,7 +179,7 @@ function localFacts(dir) {
   }
   for (const file of grepFiles(dir, ['-E', `['"]@giro-ds/react(/[^'"]*)?['"]`])) {
     if (!SOURCE_FILE.test(file)) continue;
-    for (const name of importedNames(read(dir, file) ?? '')) {
+    for (const name of usedComponents(read(dir, file) ?? '')) {
       const key = `componente ${name}`;
       facts[key] = (facts[key] ?? 0) + 1;
     }

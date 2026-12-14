@@ -60,6 +60,8 @@ import {
 
 interface Health {
   reactComponents: string[];
+  /** Componentes que o pacote usa por dentro de outro: Calendar → DatePicker. */
+  usedInside: Record<string, string[]>;
   reactCount: number;
   flutterCount: number;
   bothCount: number;
@@ -565,11 +567,15 @@ export default function MetricsDashboard({ snapshots, health }: Props) {
               </p>
             ) : (
               <ul className="mtags">
-                {unused.map((name) => (
-                  <li className="mtag" key={name}>
-                    {name}
-                  </li>
-                ))}
+                {unused.map((name) => {
+                  const inside = (health.usedInside[name] ?? []).filter((parent) => usage.some((item) => item.name === parent));
+                  return (
+                    <li className="mtag" key={name}>
+                      {name}
+                      {inside.length > 0 && <span className="mtag__note">dentro do {inside.join(' e do ')}</span>}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </Card>
@@ -1227,8 +1233,11 @@ const HOW: [string, ReactNode][] = [
   [
     'Componentes',
     <>
-      Contam os <code>import</code> do <code>@giro-ds/react</code>, sem os tipos. Um componente importado e não usado conta
-      igual.
+      Contam os <code>import</code> do <code>@giro-ds/react</code>, sem os tipos, pelo componente de onde cada nome vem no
+      pacote: <code>useToast</code> e <code>ToastProvider</code> contam como Toast, <code>createTableColumnHelper</code> como
+      Table, e um arquivo conta uma vez por componente. Os hooks não são componentes e ficam de fora. Um componente que só
+      outro usa por dentro (o Calendar no DatePicker) aparece em “Sem uso” com essa nota. Um componente importado e não
+      usado conta igual.
     </>,
   ],
   [

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { candidateBranches, importedNames, isoWeek } from './collect.mjs';
+import { candidateBranches, componentIndex, importedNames, isoWeek, usedComponents } from './collect.mjs';
 
 test('semana ISO, inclusive nas viradas de ano', () => {
   assert.equal(isoWeek(new Date(2026, 11, 10)), '2026-W50');
@@ -59,4 +59,29 @@ test('olha a branch de integração só quando ela é mais nova que a padrão', 
   ];
   assert.deepEqual(candidateBranches(branches, 'master'), ['developer', 'staging']);
   assert.deepEqual(candidateBranches(branches, 'developer'), []);
+});
+
+test('liga cada nome exportado ao seu componente, pela pasta do index.ts', () => {
+  const index = componentIndex(`
+export { default as Button, default as G_Button } from './Button';
+export { type ButtonProps } from './Button/Button.types';
+// export { default as Table } from './Table';
+export { TableV2, TableV2 as G_TableV2 } from './TableV2';
+export { createColumnHelper as createTableColumnHelper } from '@tanstack/react-table';
+export type { ColumnDef as TableColumnDefinition } from '@tanstack/react-table';
+export { Toast, Toast as G_Toast, ToastProvider, ToastContainer, useToast } from './Toast';
+export { useInfiniteScroll } from '../hooks/InfiniteScroll';
+`);
+  assert.equal(index.get('G_Button'), 'Button');
+  assert.equal(index.get('useToast'), 'Toast');
+  assert.equal(index.get('ToastContainer'), 'Toast');
+  assert.equal(index.get('createTableColumnHelper'), 'TableV2');
+  assert.equal(index.get('TableColumnDefinition'), 'TableV2');
+  assert.equal(index.get('useInfiniteScroll'), null);
+  assert.equal(index.has('Table'), false);
+
+  const source = `
+    import { TableV2, createTableColumnHelper, useToast, useInfiniteScroll, G_Button, Antigo } from '@giro-ds/react';
+  `;
+  assert.deepEqual(usedComponents(source, index).sort(), ['Antigo', 'Button', 'TableV2', 'Toast']);
 });

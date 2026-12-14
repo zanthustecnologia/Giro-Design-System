@@ -510,6 +510,10 @@
   color: var(--color-text-secondary);
 }
 
+.mtag__note {
+  color: var(--color-text-placeholder);
+}
+
 .mtag--alert {
   color: var(--color-text-alert);
 }

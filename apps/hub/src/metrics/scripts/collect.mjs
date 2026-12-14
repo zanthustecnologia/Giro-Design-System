@@ -314,6 +314,52 @@ export function importedNames(source) {
   return [...names];
 }
 
+/**
+ * De que componente é cada nome exportado pelo `@giro-ds/react`, lido do index.ts do pacote:
+ * a pasta de onde o nome vem (`useToast` e `ToastProvider` → Toast, `G_Button` → Button).
+ * Um reexport de outro pacote (os helpers do tanstack) é do componente exportado logo acima;
+ * um hook (`../hooks`) não é componente e fica de fora (`null`).
+ */
+export function componentIndex(source) {
+  const index = new Map();
+  let last = null;
+  const statement = /^export\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"]([^'"]+)['"]/gm;
+  for (const [, list, from] of source.matchAll(statement)) {
+    let component;
+    if (from.startsWith('./')) component = last = from.split('/')[1];
+    else if (from.startsWith('.')) component = null;
+    else component = last;
+    for (const spec of list.split(',')) {
+      const item = spec.trim().replace(/^type\s+/, '');
+      if (!item) continue;
+      const exported = item.split(/\s+as\s+/).pop().trim();
+      if (exported !== 'default' && !index.has(exported)) index.set(exported, component);
+    }
+  }
+  return index;
+}
+
+let giroIndex;
+/** O índice do pacote React deste monorepo, lido uma vez. */
+function reactIndex() {
+  giroIndex ??= componentIndex(readFileSync(join(ROOT, 'packages/react/src/components/index.ts'), 'utf8'));
+  return giroIndex;
+}
+
+/**
+ * Os componentes que um arquivo usa: cada componente conta uma vez, mesmo com vários nomes
+ * (`TableV2` e `createTableColumnHelper` são a Table uma vez só). Um nome que o índice não
+ * conhece, de uma versão antiga do pacote, fica como está.
+ */
+export function usedComponents(source, index = reactIndex()) {
+  const used = new Set();
+  for (const name of importedNames(source)) {
+    const component = index.has(name) ? index.get(name) : name;
+    if (component) used.add(component);
+  }
+  return [...used];
+}
+
 /* ------------------------------------------------------------------ */
 /* Um projeto                                                          */
 /* ------------------------------------------------------------------ */
@@ -376,7 +422,7 @@ export async function scanProject(project) {
     async (path) => {
       const source = await rawFile(project, path);
       if (!source) return;
-      for (const name of importedNames(source)) components[name] = (components[name] ?? 0) + 1;
+      for (const name of usedComponents(source)) components[name] = (components[name] ?? 0) + 1;
     },
   );
 
