@@ -1,5 +1,5 @@
 /**
- * Marca do produto (whitelabel) no Hub. O produto sobrescreve só tokens core: a escala da
+ * Marca do produto (multimarcas) no Hub. O produto sobrescreve só tokens core: a escala da
  * marca (primária e secundária), as escalas de feedback (sucesso e alerta) e a família
  * tipográfica. Por padrão os mesmos valores valem nos dois temas; opcionalmente, o tema
  * escuro tem valores próprios. Editada no Playground de temas (/temas), salva no navegador
