@@ -23,7 +23,7 @@ export interface Principle {
   question: string;
 }
 
-export const PRINCIPLES_TITLE = 'Princípios que mantêm tudo em movimento';
+export const PRINCIPLES_TITLE = 'Princípios que mantêm tudo girando';
 
 export const PRINCIPLES_STATEMENT =
   'Feito para movimentar negócios, cada procura, cada escolha, cada retorno faz parte desse movimento.';
