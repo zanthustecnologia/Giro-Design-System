@@ -140,6 +140,8 @@
   font-weight: inherit;
   font-family: inherit;
 
+  // A região viva fica sempre montada; vazia, reserva a altura de uma linha
+  // para o layout não pular quando a mensagem aparecer
   &:empty::after {
     content: '\00A0';
     visibility: hidden;
@@ -238,7 +240,7 @@
     box-sizing: border-box;
   }
 
-  &.errorWithMessage {
+  &.error {
     .helperText {
       color: var(--color-feedback-alert-default);
     }

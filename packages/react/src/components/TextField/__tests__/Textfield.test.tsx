@@ -171,10 +171,30 @@ describe('TextField', () => {
     });
 
     it('não define aria-describedby quando error é true sem mensagem nem helperText', () => {
-      const { container } = render(<TextField error />);
+      render(<TextField id="campo" error />);
 
       expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
-      expect(container.querySelector('[class*="helperText"]')).not.toBeInTheDocument();
+      expect(document.getElementById('campo-error')).not.toBeInTheDocument();
+      expect(document.getElementById('campo-helper')).not.toBeInTheDocument();
+    });
+
+    it('mantém a região viva montada e vazia quando não há mensagem', () => {
+      const { container } = render(<TextField />);
+
+      const liveRegion = container.querySelector('[aria-live="polite"]');
+      expect(liveRegion).toBeInTheDocument();
+      expect(liveRegion).toBeEmptyDOMElement();
+    });
+
+    it('mostra o erro na mesma região viva que já existia antes', () => {
+      const { container, rerender } = render(<TextField id="campo" />);
+      const liveRegion = container.querySelector('[aria-live="polite"]');
+
+      rerender(<TextField id="campo" error errorMessage="Erro do formulário" />);
+
+      expect(container.querySelector('[aria-live="polite"]')).toBe(liveRegion);
+      expect(liveRegion).toHaveTextContent('Erro do formulário');
+      expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Erro do formulário');
     });
 
     it('aria-describedby aponta para o helperText renderizado', () => {
@@ -210,20 +230,21 @@ describe('TextField', () => {
       expect(screen.queryByText('Texto de ajuda')).not.toBeInTheDocument();
     });
 
-    it('não aplica errorWithMessage quando há errorMessage sem estado de erro', () => {
+    // Busca por classe aceitável aqui: o efeito (cor do helperText no modo teclado virtual) é só visual
+    it('não aplica a classe de erro quando há errorMessage sem estado de erro', () => {
       const { container } = render(
         <TextField attachedToVirtualKeyboard errorMessage="Mensagem" helperText="Texto de ajuda" />
       );
 
-      expect((container.firstChild as HTMLElement).className).not.toMatch(/errorWithMessage/);
+      expect((container.firstChild as HTMLElement).className).not.toMatch(/error/);
     });
 
-    it('aplica errorWithMessage quando há estado de erro', () => {
+    it('aplica a classe de erro quando há estado de erro', () => {
       const { container } = render(
         <TextField attachedToVirtualKeyboard error errorMessage="Mensagem" />
       );
 
-      expect((container.firstChild as HTMLElement).className).toMatch(/errorWithMessage/);
+      expect((container.firstChild as HTMLElement).className).toMatch(/error/);
     });
 
     it('não exibe estado de erro quando error é undefined', () => {
@@ -270,18 +291,26 @@ describe('TextField', () => {
       expect(onChange).not.toHaveBeenCalled();
     });
 
-    it('não limpa campo quando disabled e botão é clicado', () => {
+    it('não mostra o botão de limpar quando disabled', () => {
       const onChange = vi.fn();
       render(<TextField disabled value="texto" onChange={onChange} />);
       const input = screen.getByRole('textbox');
       
       fireEvent.focus(input);
-      const clearButton = screen.queryByRole('button');
-      
-      if (clearButton) {
-        fireEvent.mouseDown(clearButton);
-        expect(onChange).not.toHaveBeenCalled();
-      }
+
+      expect(screen.queryByRole('button', { name: 'Limpar campo' })).not.toBeInTheDocument();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('esconde o botão de limpar quando o campo é desabilitado enquanto está focado', () => {
+      const { rerender } = render(<TextField value="texto" />);
+      const input = screen.getByRole('textbox');
+
+      fireEvent.focus(input);
+      expect(screen.getByRole('button', { name: 'Limpar campo' })).toBeInTheDocument();
+
+      rerender(<TextField value="texto" disabled />);
+      expect(screen.queryByRole('button', { name: 'Limpar campo' })).not.toBeInTheDocument();
     });
   });
 

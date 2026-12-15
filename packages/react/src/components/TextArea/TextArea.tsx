@@ -137,25 +137,26 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>((
             />
           </div>
 
-          {(helperContent || (charCount && maxLength)) && (
-            <div className={styles.footer}>
-              {helperContent && (
-                <span
-                  id={helperId}
-                  className={styles.helperText}
-                  aria-live={hasError ? 'polite' : undefined}
-                >
-                  {helperContent}
-                </span>
-              )}
+          {/*
+            Região viva sempre montada: o leitor de tela só anuncia mudanças numa região
+            que já existia antes do conteúdo chegar. Vazia, ela reserva a altura de uma linha (:empty no SCSS),
+            e o aria-describedby só aponta para ela quando há texto.
+          */}
+          <div className={clsx(styles.footer, { [styles.footerWithoutHelper]: !helperContent })}>
+            <span
+              id={helperId}
+              className={styles.helperText}
+              aria-live="polite"
+            >
+              {helperContent}
+            </span>
 
-              {charCount && maxLength && (
-                <span className={styles.charCount}>
-                  {textareaValue.length}/{maxLength}
-                </span>
-              )}
-            </div>
-          )}
+            {charCount && maxLength && (
+              <span className={styles.charCount}>
+                {textareaValue.length}/{maxLength}
+              </span>
+            )}
+          </div>
         </div>
 
         {(virtualKeyboard === 'default' || virtualKeyboard === 'numeric') && (

@@ -63,6 +63,14 @@
   width: 100%;
 }
 
+.footerWithoutHelper {
+  justify-content: flex-start;
+
+  .helperText {
+    width: 0;
+  }
+}
+
 .helperText {
   font-size: var(--font-size-12);
   color: var(--color-neutral-low-medium);
@@ -76,6 +84,8 @@
   overflow: hidden;
   display: block;
 
+  // A região viva fica sempre montada; vazia, reserva a altura de uma linha
+  // para o layout não pular quando a mensagem aparecer
   &:empty::after {
     content: '\00A0';
     visibility: hidden;
