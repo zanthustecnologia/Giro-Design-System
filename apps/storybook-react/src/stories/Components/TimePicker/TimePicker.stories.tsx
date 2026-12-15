@@ -39,9 +39,9 @@ const meta = {
     },
     pickerSide: {
       control: { type: 'select' },
-      options: ['bottom', 'top', 'left', 'right'],
+      options: ['bottom', 'top'],
       description: 'Posição da caixa em relação ao campo',
-      table: { defaultValue: { summary: 'bottom' } },
+      table: { type: { summary: "'bottom' | 'top'" }, defaultValue: { summary: 'bottom' } },
     },
     pickerAlign: {
       control: { type: 'select' },
@@ -61,7 +61,6 @@ const ControlledTemplate = (args: TimePickerProps) => {
   return (
     <div style={{ minHeight: 520 }}>
       <TimePicker {...args} value={value} onChange={setValue} />
-      <p style={{ fontFamily: 'monospace', fontSize: 12, marginTop: 16 }}>value: {JSON.stringify(value)}</p>
     </div>
   );
 };

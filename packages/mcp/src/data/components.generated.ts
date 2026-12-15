@@ -2400,9 +2400,9 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "pickerSide",
-        "type": "Side",
+        "type": "Extract<Side, 'top' | 'bottom'>",
         "required": false,
-        "description": "Posição da caixa em relação ao campo"
+        "description": "Posição da caixa em relação ao campo: embaixo ou em cima"
       },
       {
         "name": "pickerAlign",

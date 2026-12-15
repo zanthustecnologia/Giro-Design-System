@@ -68,8 +68,8 @@ export interface TimePickerProps extends ScalableProps {
   /** Define se a caixa de seleção pode ser aberta. Com `false`, o horário só é digitado. */
   showPicker?: boolean;
 
-  /** Posição da caixa em relação ao campo */
-  pickerSide?: Side;
+  /** Posição da caixa em relação ao campo: embaixo ou em cima */
+  pickerSide?: Extract<Side, 'top' | 'bottom'>;
 
   /** Alinhamento da caixa em relação ao campo */
   pickerAlign?: Exclude<Align, 'center'>;
