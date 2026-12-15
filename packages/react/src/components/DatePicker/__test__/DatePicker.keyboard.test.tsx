@@ -109,7 +109,40 @@ describe('DatePicker — navegação por teclado no calendário', () => {
     expect(input).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('Shift+Tab dentro do calendário fecha e volta para o input', async () => {
+  it('Shift+Tab no dia percorre os controles do calendário sem fechá-lo', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} />);
+    const input = screen.getByRole('textbox');
+
+    await openAndEnterCalendar(user, input);
+
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(screen.getByRole('button', { pressed: false }));
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Ir para o próximo mês' }));
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Ir para o mês anterior' }));
+    expect(input).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('Tab nos controles do mês segue para o próximo controle sem fechar o calendário', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} />);
+    const input = screen.getByRole('textbox');
+
+    await openAndEnterCalendar(user, input);
+    screen.getByRole('button', { name: 'Ir para o mês anterior' }).focus();
+
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Ir para o próximo mês' }));
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole('button', { pressed: false }));
+    await user.tab();
+    expect(focusedDay()).toBe('2024-01-15');
+    expect(input).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('Shift+Tab no primeiro controle do calendário fecha e volta para o input', async () => {
     const user = userEvent.setup();
     render(
       <>
@@ -120,10 +153,33 @@ describe('DatePicker — navegação por teclado no calendário', () => {
     const input = screen.getByRole('textbox');
 
     await openAndEnterCalendar(user, input);
+    screen.getByRole('button', { name: 'Ir para o mês anterior' }).focus();
     await user.tab({ shift: true });
 
     expect(document.activeElement).toBe(input);
     expect(input).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('com a grade de anos aberta, o Tab circula dentro dela sem fechar o calendário', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} />);
+    const input = screen.getByRole('textbox');
+
+    await openAndEnterCalendar(user, input);
+    screen.getByRole('button', { pressed: false }).focus();
+    await user.keyboard('{Enter}');
+    const overlay = screen.getByRole('dialog', { name: 'Selecione o ano' });
+
+    // Percorre mais vezes do que há controles na grade: o foco nunca sai dela
+    for (let i = 0; i < 8; i++) {
+      await user.tab();
+      expect(overlay.contains(document.activeElement)).toBe(true);
+    }
+    for (let i = 0; i < 8; i++) {
+      await user.tab({ shift: true });
+      expect(overlay.contains(document.activeElement)).toBe(true);
+    }
+    expect(input).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('com o foco na grade de anos, Escape fecha só a grade, não o calendário', async () => {

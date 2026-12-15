@@ -22,6 +22,14 @@ const TABBABLE_SELECTOR = [
   '[contenteditable="true"]',
 ].join(', ');
 
+const isTabbable = (el: HTMLElement) =>
+  el.tabIndex >= 0 &&
+  !el.hasAttribute('data-radix-focus-guard') &&
+  !el.closest('[inert], [hidden], [aria-hidden="true"]');
+
+export const getTabbablesIn = (root: ParentNode | null | undefined): HTMLElement[] =>
+  Array.from(root?.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR) ?? []).filter(isTabbable);
+
 /**
  * Próximo elemento da ordem de Tab da página depois de `reference`, ignorando o que estiver
  * dentro de `exclude` (ex.: o calendário renderizado no Portal). Usado para sair do calendário
@@ -32,17 +40,7 @@ export const getNextTabbableAfter = (
   exclude?: Element | null
 ): HTMLElement | null => {
   if (!reference) return null;
-  const tabbables = Array.from(
-    reference.ownerDocument.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR)
-  ).filter(
-    (el) =>
-      el.tabIndex >= 0 &&
-      !exclude?.contains(el) &&
-      // Os "focus guards" do Radix são spans invisíveis com tabindex=0 no início/fim do <body>,
-      // removidos quando o popover fecha: focar neles deixaria o foco perdido no <body>
-      !el.hasAttribute('data-radix-focus-guard') &&
-      !el.closest('[inert], [hidden], [aria-hidden="true"]')
-  );
+  const tabbables = getTabbablesIn(reference.ownerDocument).filter((el) => !exclude?.contains(el));
   const index = tabbables.indexOf(reference as HTMLElement);
   return index === -1 ? null : (tabbables[index + 1] ?? null);
 };

@@ -343,14 +343,59 @@ describe('DatePicker', () => {
       expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'false');
     });
 
-    it('erro interno tem prioridade sobre o erro externo', async () => {
+    it('erro externo tem prioridade sobre a validação interna, como no TextField', async () => {
       const user = userEvent.setup();
       render(<DatePicker error errorMessage="Erro do formulário" showCalendar={false} />);
 
       await user.type(screen.getByRole('textbox'), '32');
 
+      expect(screen.getByText('Erro do formulário')).toBeInTheDocument();
+      expect(screen.queryByText('Data inválida')).not.toBeInTheDocument();
+    });
+
+    it('sem erro externo, a validação interna é exibida', async () => {
+      const user = userEvent.setup();
+      render(<DatePicker helperText="Ajuda" showCalendar={false} />);
+
+      await user.type(screen.getByRole('textbox'), '32');
+
       expect(screen.getByText('Data inválida')).toBeInTheDocument();
-      expect(screen.queryByText('Erro do formulário')).not.toBeInTheDocument();
+      expect(screen.queryByText('Ajuda')).not.toBeInTheDocument();
+    });
+
+    it('error sem errorMessage exibe a validação interna', async () => {
+      const user = userEvent.setup();
+      render(<DatePicker error showCalendar={false} />);
+
+      await user.type(screen.getByRole('textbox'), '32');
+
+      expect(screen.getByText('Data inválida')).toBeInTheDocument();
+    });
+
+    it('aplica o id no input, para um label externo apontar para o campo', () => {
+      render(
+        <>
+          <label htmlFor="data-nascimento">Nascimento</label>
+          <DatePicker id="data-nascimento" />
+        </>
+      );
+
+      const input = screen.getByRole('textbox', { name: 'Nascimento' });
+      expect(input).toHaveAttribute('id', 'data-nascimento');
+    });
+
+    it('repassa o ref para o input', () => {
+      const ref = React.createRef<HTMLInputElement>();
+      render(<DatePicker ref={ref} />);
+
+      expect(ref.current).toBe(screen.getByRole('textbox'));
+    });
+
+    it('aceita ref de callback (ex.: register do react-hook-form)', () => {
+      let node: HTMLInputElement | null = null;
+      render(<DatePicker ref={(el) => { node = el; }} />);
+
+      expect(node).toBe(screen.getByRole('textbox'));
     });
 
     it('usa o label visível como nome acessível', () => {
@@ -839,6 +884,11 @@ describe('DatePicker', () => {
     it('campo requerido tem aria-required=true', () => {
       render(<DatePicker required />);
       expect(screen.getByRole('textbox')).toHaveAttribute('aria-required', 'true');
+    });
+
+    it('não define aria-controls com o calendário fechado (o alvo não existe no DOM)', () => {
+      render(<DatePicker />);
+      expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-controls');
     });
 
     it('o campo tem aria-controls apontando para o calendário', async () => {

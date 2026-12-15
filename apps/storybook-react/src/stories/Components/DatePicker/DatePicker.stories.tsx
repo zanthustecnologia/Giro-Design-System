@@ -65,7 +65,7 @@ const meta: Meta<typeof DatePicker> = {
     },
     errorMessage: {
       control: 'text',
-      description: 'Mensagem exibida quando `error` é true. Os erros internos de validação têm prioridade',
+      description: 'Mensagem exibida quando `error` é true. Tem prioridade sobre os erros internos de validação, como no `TextField`',
     },
     scale: {
       control: { type: 'select' },
@@ -191,6 +191,17 @@ export const ComRestricaoDeDatas: Story = {
     label: 'Data do evento',
     helperText: 'Selecione uma data futura',
     minDate: new Date(),
+  },
+};
+
+export const AlinhamentoDireita: Story = {
+  render: Template,
+  args: {
+    locale: 'pt-br',
+    calendarSide: 'bottom',
+    calendarAlign: 'end',
+    label: 'Data de nascimento',
+    helperText: 'Calendário ancorado à direita',
   },
 };
 

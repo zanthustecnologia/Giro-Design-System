@@ -57,7 +57,8 @@ export interface DatePickerProps extends ScalableProps {
 
   /**
    * Mensagem exibida no lugar do `helperText` quando `error` é `true`.
-   * Os erros internos de validação ("Data inválida", "Data fora do intervalo permitido") têm prioridade sobre ela.
+   * Tem prioridade sobre os erros internos de validação ("Data inválida", "Data fora do intervalo
+   * permitido"), como no `TextField`: prioridade erro externo > validação interna > `helperText`.
    */
   errorMessage?: string;
   
@@ -70,6 +71,12 @@ export interface DatePickerProps extends ScalableProps {
   /** Define se o calendário pode ser aberto ao clicar/focar no campo */
   showCalendar?: boolean;
   
+  /**
+   * ID do campo de data (o `<input>`). Use com um `<label htmlFor>` externo ou para focar o campo.
+   * Quando omitido, é gerado automaticamente.
+   */
+  id?: string;
+
   /** ID para testes automatizados */
   'data-testid'?: string;
 }

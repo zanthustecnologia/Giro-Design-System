@@ -2,8 +2,9 @@ import { Calendar16Regular } from '@fluentui/react-icons';
 import clsx from 'clsx';
 import React, { useState, useEffect, useRef, useCallback, useId, KeyboardEvent } from 'react';
 
+import { forwardRef } from '../../utils/forwardRef';
 import Calendar from '../Calendar/Calendar';
-import { getCalendarDayFocusTarget, getNextTabbableAfter } from '../Calendar/calendarFocus';
+import { getCalendarDayFocusTarget, getNextTabbableAfter, getTabbablesIn } from '../Calendar/calendarFocus';
 import Popover from '../Popover';
 import TextField from '../TextField';
 import styles from './DatePicker.module.scss';
@@ -11,7 +12,7 @@ import { formatDate, parseDate, applyDateMask, isValidDateFormat, validatePartia
 
 import type { DatePickerProps } from './DatePicker.types';
 
-const DatePicker: React.FC<DatePickerProps> = ({
+const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
   locale = 'pt-br',
   calendarSide = 'bottom',
   calendarAlign = 'start',
@@ -33,8 +34,9 @@ const DatePicker: React.FC<DatePickerProps> = ({
   className,
   style,
   ...rest
-}) => {
-  const fieldId = useId();
+}, ref) => {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   const calendarId = `${fieldId}-calendar`;
 
   const containerStyle = { '--giro-scale': scale } as React.CSSProperties;
@@ -48,13 +50,19 @@ const DatePicker: React.FC<DatePickerProps> = ({
   // Mês exibido no calendário: abre no mês da data selecionada (ou no mês atual, se não houver)
   const [currentDate, setCurrentDate] = useState<Date>(() => value ?? defaultValue ?? new Date());
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const calendarContainerRef = useRef<HTMLDivElement>(null);
   // Evita que devolver o foco ao input (após fechar o calendário) o reabra pelo onFocus
   const skipOpenOnFocusRef = useRef(false);
   const focusDayFrameRef = useRef<number | null>(null);
 
   const currentSelectedDate = isControlled ? value : internalDate;
+
+  const setInputRefs = useCallback((node: HTMLInputElement | null) => {
+    inputRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  }, [ref]);
 
   // Em modo controlado, acompanha mudanças externas do value (compara por timestamp para não
   // resetar o mês navegado quando o pai recria o mesmo Date a cada render)
@@ -65,8 +73,15 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const hasValidationError = error || !!internalError;
   const displayValue = isEditing ? tempInputValue : (currentSelectedDate ? formatDate(currentSelectedDate, locale) : '');
 
-  // Com label visível, o nome acessível vem do <label htmlFor>; sem label, usa um nome conforme o locale
-  const fallbackAriaLabel = label ? undefined : (locale === 'en-us' ? 'Date' : 'Data');
+  // Um <label htmlFor={id}> externo só é conhecido depois de montar; o aria-label padrão o encobriria
+  const [hasExternalLabel, setHasExternalLabel] = useState(false);
+  // O <label htmlFor> aponta para o id do campo: reavalia quando ele muda
+  useEffect(() => {
+    setHasExternalLabel(!!inputRef.current?.labels?.length);
+  }, [fieldId]);
+
+  // Com label (prop ou <label htmlFor> externo), o nome acessível vem dele; sem label, usa um nome conforme o locale
+  const fallbackAriaLabel = label || hasExternalLabel ? undefined : (locale === 'en-us' ? 'Date' : 'Data');
   const invalidDateMessage = locale === 'en-us' ? 'Invalid date' : 'Data inválida';
   const outOfRangeMessage = locale === 'en-us' ? 'Date out of allowed range' : 'Data fora do intervalo permitido';
   const internalErrorText = internalError === 'invalid'
@@ -74,8 +89,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
     : internalError === 'range'
       ? outOfRangeMessage
       : '';
-  // Prioridade: erro interno (o que está sendo digitado) > erro externo (error + errorMessage) > helperText
-  const displayErrorMessage = internalErrorText || (error ? errorMessage : undefined);
+  // Prioridade, igual ao TextField: erro externo (error + errorMessage) > validação interna > helperText
+  const displayErrorMessage = (error ? errorMessage : undefined) || internalErrorText;
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -274,11 +289,36 @@ const DatePicker: React.FC<DatePickerProps> = ({
     }
   };
 
-  // Dentro do calendário, as setas navegam pelos dias e o Tab sai dele, como no input:
-  // Tab fecha e segue para o próximo componente; Shift+Tab fecha e volta para o input.
-  // O destino é calculado à mão porque o calendário fica num Portal no fim do <body>.
+  // Dentro do calendário o Tab percorre os controles (mês anterior, próximo mês, ano, dia) e só
+  // sai nas bordas: Tab no último fecha e segue para o próximo componente; Shift+Tab no primeiro
+  // fecha e volta para o input. O destino é calculado à mão porque o calendário fica num Portal
+  // no fim do <body>.
   const handleCalendarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Tab') return;
+    const active = document.activeElement as HTMLElement | null;
+
+    // Grade de mês/ano aberta (role="dialog" aria-modal): o Tab circula dentro dela e o Escape a fecha
+    const overlay = active?.closest<HTMLElement>('[data-calendar-overlay]');
+    if (overlay) {
+      const inOverlay = getTabbablesIn(overlay);
+      const first = inOverlay[0];
+      const last = inOverlay[inOverlay.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+
+    const inside = getTabbablesIn(calendarContainerRef.current);
+    const edge = event.shiftKey ? inside[0] : inside[inside.length - 1];
+    // Fora das bordas, o Tab segue a ordem normal entre os controles do calendário
+    if (edge && active !== edge) return;
+
     event.preventDefault();
     setIsCalendarOpen(false);
     const next = event.shiftKey
@@ -340,7 +380,6 @@ const DatePicker: React.FC<DatePickerProps> = ({
   return (
     <div
       ref={wrapperRef}
-      id={id}
       className={clsx(styles.datePicker, className)}
       style={{ ...containerStyle, ...style }}
       {...rest}
@@ -357,7 +396,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           asAnchor={true}
           trigger={
             <TextField
-              ref={inputRef}
+              ref={setInputRefs}
               className={styles.textfieldContainer}
               type="text"
               inputMode="numeric"
@@ -393,7 +432,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
               aria-label={fallbackAriaLabel}
               aria-haspopup="dialog"
               aria-expanded={showCalendar && isCalendarOpen}
-              aria-controls={calendarId}
+              // Só aponta para o calendário quando ele existe no DOM (o Popover desmonta o conteúdo fechado)
+              aria-controls={showCalendar && isCalendarOpen ? calendarId : undefined}
             />       
           }
           content={
@@ -424,6 +464,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
         />         
     </div>
   );
-};
+});
+
+DatePicker.displayName = 'DatePicker';
 
 export default React.memo(DatePicker);
