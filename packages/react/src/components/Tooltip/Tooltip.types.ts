@@ -17,13 +17,27 @@ export interface TooltipProps extends BaseProps {
   /** Deslocamento em pixels no eixo de alinhamento */
   alignOffset?: number;
 
-  /** Largura máxima do tooltip em pixels. Tem precedência sobre `style.maxWidth`. */
+  /**
+   * Quando `true`, o tooltip não é montado e só o `children` é renderizado.
+   * Use para não exibir a dica em componentes desabilitados. @default false
+   */
+  disabled?: boolean;
+
+  /**
+   * Largura máxima do tooltip em pixels. Tem precedência sobre `style.maxWidth`.
+   * Com largura máxima (por esta prop ou por `style.maxWidth`) o texto quebra linha.
+   */
   maxWidth?: number;
 
   /** Estilos inline do conteúdo do tooltip, mesclados com o `maxWidth` calculado */
   style?: React.CSSProperties;
 
-  /** Elemento que dispara o tooltip ao hover */
+  /**
+   * Elemento que dispara o tooltip ao hover e ao foco. Um único elemento que repassa
+   * `ref` e props ao DOM (como `<button>` ou `Button`) vira o próprio trigger e recebe
+   * o `aria-describedby`. Texto, vários elementos ou um elemento `disabled` são
+   * envolvidos num `<span>`.
+   */
   children: React.ReactNode;
 
   /** Classe CSS opcional */

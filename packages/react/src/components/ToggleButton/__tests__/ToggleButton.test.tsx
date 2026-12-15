@@ -148,11 +148,15 @@ vi.mock('radix-ui', () => {
 vi.mock('../../Tooltip', () => {
   const React = require('react');
   return {
-    default: ({ children, text }: { children: React.ReactNode; text: string }) => (
-      <div data-testid="tooltip-wrapper" data-tooltip-text={text}>
-        {children}
-      </div>
-    ),
+    // Segue o contrato do Tooltip real: com `disabled` só o children é renderizado
+    default: ({ children, text, disabled }: { children: React.ReactNode; text: string; disabled?: boolean }) =>
+      disabled ? (
+        <>{children}</>
+      ) : (
+        <div data-testid="tooltip-wrapper" data-tooltip-text={text}>
+          {children}
+        </div>
+      ),
   };
 });
 

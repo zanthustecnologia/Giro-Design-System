@@ -1,10 +1,14 @@
 import { Tooltip as TooltipRadix} from "radix-ui";
 import clsx from 'clsx';
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 import styles from './Tooltip.module.scss';
 import { TooltipProps } from './Tooltip.types';
 
+const canBeDirectTrigger = (children: React.ReactNode): children is React.ReactElement => {
+	if (!React.isValidElement(children) || children.type === React.Fragment) return false;
+	return !(children.props as { disabled?: boolean }).disabled;
+};
 
 const Tooltip: React.FC<TooltipProps> = ({
 	children,
@@ -20,11 +24,22 @@ const Tooltip: React.FC<TooltipProps> = ({
 	onOpenChange,
 	delayDuration,
 	disableHoverableContent,
-	// `disabled` vem de BaseProps mas não tem efeito no Tooltip: é descartado
-	// para não virar um atributo `disabled` inválido no <div> do conteúdo.
-	disabled: _disabled,
+	disabled,
 	...rest
 }) => {
+	const triggerRef = useRef<HTMLButtonElement>(null);
+	const [refNotForwarded, setRefNotForwarded] = useState(false);
+	const useWrapper = refNotForwarded || !canBeDirectTrigger(children);
+
+	useLayoutEffect(() => {
+		if (disabled || useWrapper) return;
+		if (!(triggerRef.current instanceof Element)) setRefNotForwarded(true);
+	});
+
+	if (disabled) return <>{children}</>;
+
+	const hasMaxWidth = maxWidth !== undefined || style?.maxWidth !== undefined;
+
 	return (
 		<TooltipRadix.Provider>
 			<TooltipRadix.Root
@@ -34,11 +49,17 @@ const Tooltip: React.FC<TooltipProps> = ({
 				delayDuration={delayDuration}
 				disableHoverableContent={disableHoverableContent}
 			>
-				<TooltipRadix.Trigger asChild>
-					<span className={styles.triggerWrapper}>
+				{useWrapper ? (
+					<TooltipRadix.Trigger asChild>
+						<span className={styles.triggerWrapper}>
+							{children}
+						</span>
+					</TooltipRadix.Trigger>
+				) : (
+					<TooltipRadix.Trigger asChild ref={triggerRef}>
 						{children}
-					</span>
-				</TooltipRadix.Trigger>
+					</TooltipRadix.Trigger>
+				)}
 				<TooltipRadix.Portal>
 					<TooltipRadix.Content
 						{...rest}
@@ -48,6 +69,7 @@ const Tooltip: React.FC<TooltipProps> = ({
 						sideOffset={sideOffset}
 						style={{
 							...style,
+							...(hasMaxWidth ? { whiteSpace: style?.whiteSpace ?? 'normal' } : {}),
 							maxWidth: maxWidth ? `${maxWidth}px` : (style?.maxWidth ?? 'auto'),
 						}}
 					>

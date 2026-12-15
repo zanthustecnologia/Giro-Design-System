@@ -38,7 +38,7 @@ import { Tooltip } from '@giro-ds/react';
       Mantenha o texto curto e direto. O Tooltip deve complementar o elemento, não substituir um rótulo ou instrução que deveria estar sempre visível.
     </>,
     <>
-      Escolha a posição que não sobreponha outros elementos importantes da interface. Por padrão o Tooltip aparece acima do elemento, mas pode ser ajustado para baixo, esquerda ou direita conforme o contexto.
+      Escolha a posição que não sobreponha outros elementos importantes da interface. Por padrão o Tooltip aparece abaixo do elemento, alinhado ao início, mas pode ser ajustado para cima, esquerda ou direita conforme o contexto.
     </>,
     <>
       Não use Tooltip em elementos que já possuem texto visível suficiente. Repetir a mesma informação no Tooltip não agrega valor e pode confundir.
@@ -76,6 +76,34 @@ Quando o espaço acima for limitado, o Tooltip pode ser posicionado abaixo do el
 Útil quando o elemento está próximo à borda esquerda da tela.
 
 <Canvas of={TooltipStories.PosicaoDireita} />
+
+### Texto longo com largura máxima
+
+Por padrão o texto fica em uma linha só. Com `maxWidth` (ou `style.maxWidth`), o texto quebra linha dentro da largura definida. Prefira textos curtos; use esta opção só quando a dica não couber numa linha.
+
+<Canvas of={TooltipStories.TextoLongo} />
+
+### Controlado
+
+Use `open` e `onOpenChange` quando a abertura depender do estado do componente pai, como abrir a dica por um botão ou num tour guiado. Sem `open`, use `defaultOpen` para definir só o estado inicial.
+
+<Canvas of={TooltipStories.Controlado} />
+
+### Desabilitado
+
+Com `disabled`, o Tooltip não é montado e só o elemento filho é renderizado. Os componentes do Giro com `tooltipText` (`Button`, `ToggleButton` e o label de `TextField`, `TextArea` e `Select`) já fazem isso quando estão desabilitados.
+
+<Canvas of={TooltipStories.Desabilitado} />
+
+<div style={{ marginTop: '48px' }} />
+
+## Acessibilidade
+
+- O Tooltip abre ao passar o mouse e ao focar o elemento pelo teclado (Tab), e fecha com Esc.
+- O texto do Tooltip é ligado ao elemento por `aria-describedby`, e o leitor de tela o anuncia como descrição. Para isso, passe um único elemento que repasse `ref` e props ao DOM, como `<button>` ou o `Button` do Giro. Texto solto, vários elementos ou um componente que não repassa `ref` são envolvidos num `<span>`: a dica continua aparecendo, mas a descrição fica no `<span>` e não no elemento focado.
+- Um elemento `disabled` também é envolvido num `<span>`, porque elementos desabilitados não disparam eventos de mouse.
+- O Tooltip é uma descrição, não um nome. Em botões só com ícone, o botão ainda precisa de um nome acessível (`ariaLabel`, ou `tooltipText` no `Button`).
+- Não coloque conteúdo interativo (links, botões) dentro do Tooltip: ele não recebe foco.
 
 <div style={{ marginTop: '48px' }} />
 

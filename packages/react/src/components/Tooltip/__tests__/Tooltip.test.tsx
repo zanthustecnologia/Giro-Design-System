@@ -117,14 +117,148 @@ describe('Tooltip', () => {
       expect(getContent().className).toContain('minha-classe');
     });
 
-    it('não repassa disabled como atributo DOM do conteúdo', () => {
+    it('mantém o texto em uma linha quando não há largura máxima', () => {
       render(
-        <Tooltip text="Dica" disabled defaultOpen data-testid="tooltip-content">
+        <Tooltip text="Dica" defaultOpen data-testid="tooltip-content">
           <button>Trigger</button>
         </Tooltip>
       );
 
-      expect(getContent()).not.toHaveAttribute('disabled');
+      expect(getContent().style.whiteSpace).toBe('');
+    });
+
+    it('quebra linha quando maxWidth é passado', () => {
+      render(
+        <Tooltip text="Dica" maxWidth={200} defaultOpen data-testid="tooltip-content">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(getContent().style.whiteSpace).toBe('normal');
+    });
+
+    it('quebra linha quando style.maxWidth é passado', () => {
+      render(
+        <Tooltip text="Dica" style={{ maxWidth: '50px' }} defaultOpen data-testid="tooltip-content">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(getContent().style.whiteSpace).toBe('normal');
+    });
+
+    it('respeita style.whiteSpace customizado junto com maxWidth', () => {
+      render(
+        <Tooltip text="Dica" maxWidth={200} style={{ whiteSpace: 'pre-line' }} defaultOpen data-testid="tooltip-content">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(getContent().style.whiteSpace).toBe('pre-line');
+    });
+  });
+
+  describe('disabled', () => {
+    it('não monta o tooltip e renderiza só o children', async () => {
+      const { container } = render(
+        <Tooltip text="Dica" disabled>
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      const button = screen.getByRole('button', { name: 'Trigger' });
+      expect(button.parentElement).toBe(container);
+
+      await userEvent.hover(button);
+      await userEvent.tab();
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('ignora defaultOpen quando desabilitado', () => {
+      render(
+        <Tooltip text="Dica" disabled defaultOpen>
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Acessibilidade e trigger', () => {
+    it('descreve o elemento focado com o texto do tooltip', async () => {
+      const user = userEvent.setup();
+      render(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      await user.tab();
+      const button = screen.getByRole('button', { name: 'Trigger' });
+      expect(button).toHaveFocus();
+      await waitFor(() => expect(button).toHaveAccessibleDescription('Dica'));
+    });
+
+    it('usa o filho como trigger, sem <span> de wrapper', () => {
+      const { container } = render(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(screen.getByRole('button').parentElement).toBe(container);
+    });
+
+    it('usa o filho como trigger quando ele repassa ref e props', async () => {
+      const user = userEvent.setup();
+      const ForwardingButton = React.forwardRef<HTMLButtonElement, React.ComponentProps<'button'>>(
+        (props, ref) => <button ref={ref} {...props} />
+      );
+      render(
+        <Tooltip text="Dica">
+          <ForwardingButton>Trigger</ForwardingButton>
+        </Tooltip>
+      );
+
+      await user.tab();
+      const button = screen.getByRole('button');
+      await waitFor(() => expect(button).toHaveAccessibleDescription('Dica'));
+    });
+
+    it('envolve num <span> o filho que não repassa ref, e o tooltip continua abrindo', async () => {
+      const NoRefButton = ({ children }: { children: React.ReactNode }) => <button>{children}</button>;
+      render(
+        <Tooltip text="Dica">
+          <NoRefButton>Trigger</NoRefButton>
+        </Tooltip>
+      );
+
+      const button = screen.getByRole('button');
+      expect(button.parentElement?.tagName).toBe('SPAN');
+
+      await userEvent.hover(button);
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+    });
+
+    it('envolve texto solto num <span>', async () => {
+      render(<Tooltip text="Dica">Texto</Tooltip>);
+
+      const trigger = screen.getByText('Texto');
+      expect(trigger.tagName).toBe('SPAN');
+
+      await userEvent.hover(trigger);
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+    });
+
+    it('envolve num <span> um filho disabled, para o hover continuar abrindo o tooltip', () => {
+      render(
+        <Tooltip text="Dica">
+          <button disabled>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(screen.getByRole('button').parentElement?.tagName).toBe('SPAN');
     });
   });
 

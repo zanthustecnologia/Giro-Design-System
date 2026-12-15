@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import Button from '../Button';
@@ -543,6 +543,16 @@ describe('Button', () => {
       await userEvent.hover(screen.getByRole('button', { name: 'Salvar' }));
       // Espera além do delay padrão de abertura do Radix (700ms) antes de afirmar que não abriu
       await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
+    });
+
+    it('descreve o próprio botão com o tooltip ao receber foco', async () => {
+      const user = userEvent.setup();
+      render(<Button tooltipText="Salva e envia para aprovação">Salvar</Button>);
+
+      await user.tab();
+      const button = screen.getByRole('button', { name: 'Salvar' });
+      expect(button).toHaveFocus();
+      await waitFor(() => expect(button).toHaveAccessibleDescription('Salva e envia para aprovação'));
     });
 
     it('mantém tooltipText como nome acessível do botão icon-only desabilitado', () => {

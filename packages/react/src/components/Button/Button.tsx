@@ -209,9 +209,9 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
     return {};
   };
 
-  if (tooltipText && !loading && !disabled) {
+  if (tooltipText && !loading) {
     return (
-      <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign}>
+      <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled}>
         <Component
           {...baseProps}
           {...getNavigationProps()}
