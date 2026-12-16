@@ -347,6 +347,16 @@ describe('Button', () => {
       const spinner = loadingSpan?.querySelector('svg');
       expect(spinner).toBeInTheDocument();
     });
+
+    it('não aplica o tamanho fixo dos ícones do iconOnly ao spinner (que ficaria no canto)', () => {
+      const { container } = render(
+        <Button iconOnly loading icon={<svg />} ariaLabel="Salvar" />
+      );
+      const spinner = container.querySelector('[class*="buttonLoadingSpinner"]') as HTMLElement;
+      const spinnerStyle = getComputedStyle(spinner);
+      expect(spinnerStyle.width).not.toBe('1em');
+      expect(spinnerStyle.height).not.toBe('1em');
+    });
   });
 
   describe('Full width', () => {
