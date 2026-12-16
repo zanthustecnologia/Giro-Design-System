@@ -134,7 +134,9 @@
   @include iconOnlySize(var(--button-sm-icon-size));
 }
 
-.buttonIconOnly span {
+// O spinner de loading fica de fora: ele ocupa o botão inteiro (inset: 0) para
+// centralizar o ícone, e um tamanho fixo de 1em o prenderia no canto.
+.buttonIconOnly span:not(.buttonLoadingSpinner) {
   font-size: scale(var(--font-size-16));
   width: 1em;
   height: 1em;
