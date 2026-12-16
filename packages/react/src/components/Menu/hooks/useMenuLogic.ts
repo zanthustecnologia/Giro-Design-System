@@ -15,7 +15,8 @@ export interface UseMenuLogicReturn {
   isItemSelected: (item: MenuItemProps) => boolean;
 }
 
-const getItemKey = (item: MenuItemProps): string => item.value ?? item.id ?? item.text ?? '';
+/** Chave do item: usada na seleção e como `key` do React (com o índice como reserva). */
+export const getItemKey = (item: MenuItemProps): string => item.value ?? item.id ?? item.text ?? '';
 
 export function useMenuLogic({
   selectedItems,

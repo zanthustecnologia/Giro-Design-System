@@ -90,7 +90,6 @@
 .wrapperText {
   display: flex;
   flex-direction: column;
-  gap: scale(var(--spacing-2));
   flex: 1;
   overflow: hidden;
 }
@@ -145,7 +144,6 @@
   flex-shrink: var(--spacing-0);
 }
 
-.loadingState,
 .noResults {
   font-size: scale(var(--font-size-14));
   color: var(--color-neutral-low-medium);

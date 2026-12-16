@@ -5,7 +5,7 @@ import React, { useState, useCallback, useRef } from 'react';
 
 import Search from '../Search';
 import MenuItem from './components/MenuItem';
-import { useMenuLogic } from './hooks/useMenuLogic';
+import { getItemKey, useMenuLogic } from './hooks/useMenuLogic';
 import { useSearchLogic } from './hooks/useSearchLogic';
 import styles from './Menu.module.scss';
 import { MenuItemProps, MenuProps } from './Menu.types';
@@ -22,15 +22,16 @@ const Menu: React.FC<MenuProps> = ({
   className,
   style,
   maxHeight = 400,
+  disabled = false,
   ...rest
 }) => {
   const itemsWrapperRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const closedByPointerRef = useRef(false);
+  const suppressTooltipOnFocusRef = useRef(false);
 
   const [openedByKeyboard, setOpenedByKeyboard] = useState(false);
   const [searchInput, setSearchInput] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
 
   const maxHeightStyle = typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight;
 
@@ -55,24 +56,14 @@ const Menu: React.FC<MenuProps> = ({
   const { filteredItems } = useSearchLogic({
     items,
     searchValue: searchInput,
-    searchTerm: searchTerm,
   });
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setSearchInput(value);
-
-    if (value.trim() === '') {
-      setSearchTerm('');
-    }
+    setSearchInput(e.target.value);
   };
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     e.stopPropagation();
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      setSearchTerm(searchInput);
-    }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       itemsWrapperRef.current
@@ -134,22 +125,32 @@ const Menu: React.FC<MenuProps> = ({
     setOpen(newOpen);
   };
 
+  // Ao fechar por mouse (seleção ou clique fora), o Radix devolve o foco ao trigger logo em
+  // seguida. O Tooltip do trigger abriria nesse foco; marcar o evento com preventDefault faz o
+  // Tooltip ignorá-lo sem impedir que o onFocus de quem usa o Menu (ou de outra lib) dispare.
   const handleCloseAutoFocus = () => {
     if (!closedByPointerRef.current) return;
     closedByPointerRef.current = false;
+    suppressTooltipOnFocusRef.current = true;
+    // Proteção: se o foco não chegar ao trigger (ex.: desmontado ao fechar), a marca não
+    // pode valer para um foco futuro. O foco do Radix vem logo após este handler.
+    setTimeout(() => { suppressTooltipOnFocusRef.current = false; }, 0);
+  };
 
-    // O Tooltip do trigger abre em qualquer focus que não venha de pointerdown nele; engole só este focus.
-    const swallowFocus = (event: FocusEvent) => event.stopPropagation();
-    document.addEventListener('focusin', swallowFocus, { capture: true, once: true });
-    setTimeout(() => document.removeEventListener('focusin', swallowFocus, true), 0);
+  const handleTriggerFocus = (event: React.FocusEvent) => {
+    if (!suppressTooltipOnFocusRef.current) return;
+    suppressTooltipOnFocusRef.current = false;
+    event.preventDefault();
   };
 
   return (
     <DropdownMenu.Root open={open} onOpenChange={handleOpenChange}>
       <DropdownMenu.Trigger
         asChild
+        disabled={disabled}
         onPointerDown={() => setOpenedByKeyboard(false)}
         onKeyDown={() => setOpenedByKeyboard(true)}
+        onFocus={handleTriggerFocus}
       >
         {triggerWithScale}
       </DropdownMenu.Trigger>
@@ -201,7 +202,7 @@ const Menu: React.FC<MenuProps> = ({
           >
             {filteredItems.length > 0 ? (
               filteredItems.map((item, index) =>
-                renderMenuItem(item, item.value || item.text || `item-${index}`)
+                renderMenuItem(item, getItemKey(item) || `item-${index}`)
               )
             ) : (
               <div className={styles.noResults}>Nenhum resultado encontrado</div>

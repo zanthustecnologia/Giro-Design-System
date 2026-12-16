@@ -5,7 +5,6 @@ import { MenuItemProps } from '../Menu.types';
 interface UseSearchLogicProps {
   items: MenuItemProps[];
   searchValue: string;
-  searchTerm: string;
 }
 
 interface UseSearchLogicReturn {

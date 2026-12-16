@@ -207,7 +207,6 @@ describe('Menu', () => {
 
       const searchInput = await screen.findByTestId('search-input');
       await user.type(searchInput, 'Item 1');
-      fireEvent.keyDown(searchInput, { key: 'Enter', code: 'Enter' });
 
       await waitFor(() => {
         expect(screen.queryByText('Item 2')).not.toBeInTheDocument();
@@ -415,6 +414,27 @@ describe('Menu', () => {
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });
 
+    it('mantém o onFocus de quem usa o Menu ao devolver o foco após seleção com o mouse', async () => {
+      const user = userEvent.setup();
+      const onFocus = vi.fn();
+
+      render(
+        <Menu items={mockItems}>
+          <Button tooltipText="Mais ações" onFocus={onFocus}>Abrir Menu</Button>
+        </Menu>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      await user.click(trigger);
+      await screen.findByText('Item 1');
+      onFocus.mockClear();
+      await user.click(screen.getByText('Item 1'));
+
+      await waitFor(() => expect(trigger).toHaveFocus());
+      expect(onFocus).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
     it('abre o tooltip do trigger ao devolver o foco após seleção com o teclado', async () => {
       const user = userEvent.setup();
 
@@ -552,6 +572,30 @@ describe('Menu', () => {
       await waitFor(() => expect(trigger).toHaveFocus());
       await new Promise((resolve) => setTimeout(resolve, 400));
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('disabled', () => {
+    it('não abre o menu e desabilita o trigger', async () => {
+      const user = userEvent.setup();
+      const onOpenChange = vi.fn();
+
+      render(
+        <Menu items={mockItems} disabled onOpenChange={onOpenChange}>
+          <Button>Abrir Menu</Button>
+        </Menu>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      expect(trigger).toBeDisabled();
+      expect(trigger).toHaveAttribute('data-disabled');
+
+      fireEvent.pointerDown(trigger, { button: 0, pointerType: 'mouse' });
+      fireEvent.keyDown(trigger, { key: 'Enter' });
+      await user.keyboard('{ArrowDown}');
+
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+      expect(onOpenChange).not.toHaveBeenCalled();
     });
   });
 
@@ -822,6 +866,24 @@ describe('Menu', () => {
       await waitFor(() => {
         expect(screen.getByText('Item sem ID')).toBeInTheDocument();
       });
+    });
+
+    it('usa chaves únicas para itens com o mesmo texto e ids diferentes', async () => {
+      const user = userEvent.setup();
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        <Menu items={[{ id: 'a', text: 'Repetido' }, { id: 'b', text: 'Repetido' }]}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+      expect(await screen.findAllByText('Repetido')).toHaveLength(2);
+      expect(
+        consoleError.mock.calls.some((args) => String(args[0]).includes('same key'))
+      ).toBe(false);
+      consoleError.mockRestore();
     });
 
     it('lida com múltiplas aberturas e fechamentos', async () => {

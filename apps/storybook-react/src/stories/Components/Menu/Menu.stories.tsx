@@ -27,6 +27,10 @@ const meta: Meta<typeof Menu> = {
   },
   argTypes: {
     search: { control: 'boolean' },
+    disabled: {
+      control: 'boolean',
+      description: 'Desabilita o trigger e impede a abertura do menu.',
+    },
     align: {
       control: { type: 'select' },
       options: ['start', 'end', 'center'],
