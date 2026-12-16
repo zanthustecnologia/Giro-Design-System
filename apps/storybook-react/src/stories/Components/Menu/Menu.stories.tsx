@@ -189,7 +189,7 @@ export const ComBuscaESubmenu: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Experimente buscar "produtos", "estornos" ou "contas": a busca procura também nos subitens, pelo texto e pelo subtexto. O item pai continua visível e o submenu mostra só os subitens encontrados.',
+        story: 'Experimente buscar "inventario", "estornos" ou "contas": a busca procura também nos subitens, pelo texto e pelo subtexto, e ignora acentos. O item pai continua visível e o submenu mostra só os subitens encontrados.',
       },
     },
   },

@@ -259,6 +259,25 @@ describe('Menu', () => {
         expect(screen.getByText('Exportar')).toBeInTheDocument();
       });
 
+      it('ignora acentos no termo e nos itens', async () => {
+        const user = userEvent.setup();
+        render(
+          <Menu items={[{ id: 'inv', text: 'Inventário' }, { id: 'prod', text: 'Produtos' }]} search>
+            <button>Abrir Menu</button>
+          </Menu>
+        );
+        await user.click(screen.getByText('Abrir Menu'));
+        const searchInput = await screen.findByTestId('search-input');
+
+        await user.type(searchInput, 'inventario');
+        expect(screen.getByText('Inventário')).toBeInTheDocument();
+        expect(screen.queryByText('Produtos')).not.toBeInTheDocument();
+
+        await user.clear(searchInput);
+        await user.type(searchInput, 'invENTÁRIO');
+        expect(screen.getByText('Inventário')).toBeInTheDocument();
+      });
+
       it('mostra a mensagem de vazio quando nenhum item nem subitem casa', async () => {
         const user = userEvent.setup();
         await openSearch(user, 'inexistente');
