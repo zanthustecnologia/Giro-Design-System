@@ -106,6 +106,43 @@ const categorias: MenuItemType[] = [
   { id: '4', text: 'Configuracoes', value: '4' },
 ];
 
+const modulosComSubitens: MenuItemType[] = [
+  {
+    id: 'vendas', text: 'Vendas', subText: 'Pedidos e orçamentos', value: 'vendas',
+    children: [
+      { id: 'vendas-pedidos', text: 'Pedidos', value: 'vendas-pedidos' },
+      { id: 'vendas-orcamentos', text: 'Orçamentos', value: 'vendas-orcamentos' },
+      { id: 'vendas-devolucoes', text: 'Devoluções', subText: 'Trocas e estornos', value: 'vendas-devolucoes' },
+    ],
+  },
+  {
+    id: 'estoque', text: 'Estoque', value: 'estoque',
+    children: [
+      { id: 'estoque-produtos', text: 'Produtos', value: 'estoque-produtos' },
+      { id: 'estoque-inventario', text: 'Inventário', subText: 'Contagem e ajustes', value: 'estoque-inventario' },
+      { id: 'estoque-transferencias', text: 'Transferências', value: 'estoque-transferencias' },
+    ],
+  },
+  {
+    id: 'financeiro', text: 'Financeiro', value: 'financeiro',
+    children: [
+      { id: 'financeiro-receber', text: 'Contas a receber', value: 'financeiro-receber' },
+      { id: 'financeiro-pagar', text: 'Contas a pagar', value: 'financeiro-pagar' },
+      { id: 'financeiro-conciliacao', text: 'Conciliação bancária', value: 'financeiro-conciliacao' },
+    ],
+  },
+  {
+    id: 'relatorios', text: 'Relatórios', value: 'relatorios',
+    children: [
+      { id: 'relatorios-vendas', text: 'Vendas por período', value: 'relatorios-vendas' },
+      { id: 'relatorios-estoque', text: 'Giro de estoque', value: 'relatorios-estoque' },
+    ],
+  },
+  { id: 'clientes', text: 'Clientes', value: 'clientes' },
+  { id: 'fornecedores', text: 'Fornecedores', value: 'fornecedores' },
+  { id: 'configuracoes', text: 'Configurações', value: 'configuracoes', disabled: true },
+];
+
 export const Default: Story = {
   render: (args) => (
     <Menu {...args} items={acoesItens}>
@@ -141,6 +178,21 @@ export const ComSubmenu: Story = {
       <Button variant="outlined">Categorias</Button>
     </Menu>
   ),
+};
+
+export const ComBuscaESubmenu: Story = {
+  render: () => (
+    <Menu items={modulosComSubitens} search>
+      <Button variant="outlined">Módulos</Button>
+    </Menu>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Experimente buscar "produtos", "estornos" ou "contas": a busca procura também nos subitens, pelo texto e pelo subtexto. O item pai continua visível e o submenu mostra só os subitens encontrados.',
+      },
+    },
+  },
 };
 
 export const Escalas: Story = {

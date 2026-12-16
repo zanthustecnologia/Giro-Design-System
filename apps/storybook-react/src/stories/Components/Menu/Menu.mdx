@@ -56,7 +56,7 @@ import { Menu } from '@giro-ds/react';
       Desabilite itens que não estão disponíveis no momento em vez de ocultá-los. Itens desabilitados comunicam que a ação existe, mas não pode ser executada naquele contexto.
     </>,
     <>
-      Use <code>search</code> para listas longas onde o usuário precisa localizar um item rapidamente. Para listas curtas (até 7 itens), a busca adiciona complexidade desnecessária.
+      Use <code>search</code> para listas longas onde o usuário precisa localizar um item rapidamente. Para listas curtas (até 7 itens), a busca adiciona complexidade desnecessária. A busca também procura nos submenus: um subitem que casa mantém o item pai visível, e o submenu mostra só os subitens encontrados.
     </>,
     <>
       Submenus são adequados para categorias com agrupamentos claros. Evite mais de dois níveis de aninhamento, pois a navegação se torna difícil em dispositivos com toque.
@@ -85,6 +85,12 @@ Use ícones para tornar a lista mais escaneável visualmente. Quando usar ícone
 Itens com filhos exibem um indicador de seta e expandem um submenu ao passar o cursor. Use para categorias com agrupamentos naturais.
 
 <Canvas of={MenuStories.ComSubmenu} />
+
+### Com busca e submenus
+
+A busca também procura nos submenus, pelo texto e pelo subtexto. Quando um subitem casa com o termo, o item pai continua visível e o submenu mostra só os subitens encontrados. Quando o próprio pai casa, todos os subitens dele continuam disponíveis.
+
+<Canvas of={MenuStories.ComBuscaESubmenu} />
 
 <div style={{ marginTop: '48px' }} />
 

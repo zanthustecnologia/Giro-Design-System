@@ -195,6 +195,78 @@ describe('Menu', () => {
       });
     });
 
+    describe('busca nos subitens', () => {
+      const tree: MenuItemProps[] = [
+        {
+          id: 'arquivo',
+          text: 'Arquivo',
+          children: [
+            { id: 'novo', text: 'Novo documento' },
+            { id: 'exportar', text: 'Exportar', subText: 'PDF ou planilha' },
+          ],
+        },
+        {
+          id: 'editar',
+          text: 'Editar',
+          children: [{ id: 'colar', text: 'Colar' }],
+        },
+        { id: 'ajuda', text: 'Ajuda' },
+      ];
+
+      const openSearch = async (user: ReturnType<typeof userEvent.setup>, term: string) => {
+        render(
+          <Menu items={tree} search>
+            <button>Abrir Menu</button>
+          </Menu>
+        );
+        await user.click(screen.getByText('Abrir Menu'));
+        await user.type(await screen.findByTestId('search-input'), term);
+      };
+
+      const openSubmenu = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+        // O nome do subtrigger inclui o chevron mockado ("→")
+        screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }).focus();
+        await user.keyboard('{ArrowRight}');
+      };
+
+      it('mantém o pai quando só um subitem casa, com apenas os subitens que casam', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'export');
+
+        expect(screen.getByRole('menuitem', { name: /^Arquivo/ })).toBeInTheDocument();
+        expect(screen.queryByText('Editar')).not.toBeInTheDocument();
+        expect(screen.queryByText('Ajuda')).not.toBeInTheDocument();
+
+        await openSubmenu(user, 'Arquivo');
+        expect(await screen.findByText('Exportar')).toBeInTheDocument();
+        expect(screen.queryByText('Novo documento')).not.toBeInTheDocument();
+      });
+
+      it('busca também no subtexto dos subitens', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'planilha');
+
+        await openSubmenu(user, 'Arquivo');
+        expect(await screen.findByText('Exportar')).toBeInTheDocument();
+      });
+
+      it('mantém todos os subitens quando o próprio pai casa', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'arquivo');
+
+        await openSubmenu(user, 'Arquivo');
+        expect(await screen.findByText('Novo documento')).toBeInTheDocument();
+        expect(screen.getByText('Exportar')).toBeInTheDocument();
+      });
+
+      it('mostra a mensagem de vazio quando nenhum item nem subitem casa', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'inexistente');
+
+        expect(screen.getByText('Nenhum resultado encontrado')).toBeInTheDocument();
+      });
+    });
+
     it('limpa o termo de busca quando o input é esvaziado', async () => {
       const user = userEvent.setup();
       render(
