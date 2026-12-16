@@ -91,7 +91,7 @@ Use `open` e `onOpenChange` quando a abertura depender do estado do componente p
 
 ### Desabilitado
 
-Com `disabled`, o Tooltip não é montado e só o elemento filho é renderizado. Os componentes do Giro com `tooltipText` (`Button`, `ToggleButton` e o label de `TextField`, `TextArea` e `Select`) já fazem isso quando estão desabilitados.
+Com `disabled`, a dica não abre (nem por hover, foco ou `open`/`defaultOpen`) e o elemento filho não recebe `aria-describedby`. O filho continua montado no mesmo lugar: ligar e desligar o `disabled` não o remonta nem tira o foco dele. Os componentes do Giro com `tooltipText` (`Button`, `ToggleButton` e o label de `TextField`, `TextArea` e `Select`) já fazem isso quando estão desabilitados, e o `Button` também durante `loading`.
 
 <Canvas of={TooltipStories.Desabilitado} />
 

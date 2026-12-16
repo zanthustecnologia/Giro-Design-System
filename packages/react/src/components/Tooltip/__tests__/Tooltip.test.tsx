@@ -159,7 +159,7 @@ describe('Tooltip', () => {
   });
 
   describe('disabled', () => {
-    it('não monta o tooltip e renderiza só o children', async () => {
+    it('não abre a dica e não envolve o children num <span>', async () => {
       const { container } = render(
         <Tooltip text="Dica" disabled>
           <button>Trigger</button>
@@ -182,6 +182,76 @@ describe('Tooltip', () => {
       );
 
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('ignora open e não chama onOpenChange quando desabilitado', async () => {
+      const onOpenChange = vi.fn();
+      render(
+        <Tooltip text="Dica" disabled open onOpenChange={onOpenChange}>
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+      await userEvent.hover(screen.getByRole('button', { name: 'Trigger' }));
+      expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
+    it('não descreve o children quando desabilitado', async () => {
+      const user = userEvent.setup();
+      render(
+        <Tooltip text="Dica" disabled>
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      await user.tab();
+      expect(screen.getByRole('button', { name: 'Trigger' })).not.toHaveAccessibleDescription();
+    });
+
+    it('não remonta o children nem tira o foco ao ligar e desligar', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      const button = screen.getByRole('button', { name: 'Trigger' });
+      await user.tab();
+      expect(button).toHaveFocus();
+
+      rerender(
+        <Tooltip text="Dica" disabled>
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      expect(screen.getByRole('button', { name: 'Trigger' })).toBe(button);
+      expect(button).toHaveFocus();
+      await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
+
+      rerender(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      expect(screen.getByRole('button', { name: 'Trigger' })).toBe(button);
+      expect(button).toHaveFocus();
+    });
+
+    it('volta a abrir pelo hover depois de reabilitado', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(
+        <Tooltip text="Dica" disabled>
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      rerender(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      await user.hover(screen.getByRole('button', { name: 'Trigger' }));
+      expect(await screen.findByRole('tooltip')).toHaveTextContent('Dica');
     });
   });
 

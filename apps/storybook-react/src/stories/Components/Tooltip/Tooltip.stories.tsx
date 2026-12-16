@@ -49,7 +49,7 @@ const meta: Meta<typeof Tooltip> = {
     },
     disabled: {
       control: 'boolean',
-      description: 'Quando `true`, o tooltip não é montado e só o elemento filho é renderizado',
+      description: 'Quando `true`, a dica não abre e o filho não é descrito; o filho continua montado, sem perder o foco',
       table: { defaultValue: { summary: 'false' } },
     },
     open: {

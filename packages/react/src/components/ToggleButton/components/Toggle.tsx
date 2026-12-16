@@ -65,7 +65,7 @@ const Toggle: React.FC<ToggleButtonProps> = ({
 
   if (tooltipText) {
     return (
-      // Desabilitado o tooltip não é montado, como no Button e no Label dos campos
+      // Desabilitado o tooltip não abre, como no Button e no Label dos campos
       <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled}>
         {toggle}
       </Tooltip>

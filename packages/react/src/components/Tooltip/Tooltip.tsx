@@ -5,10 +5,11 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import styles from './Tooltip.module.scss';
 import { TooltipProps } from './Tooltip.types';
 
-const canBeDirectTrigger = (children: React.ReactNode): children is React.ReactElement => {
-	if (!React.isValidElement(children) || children.type === React.Fragment) return false;
-	return !(children.props as { disabled?: boolean }).disabled;
-};
+const isSingleElement = (children: React.ReactNode): children is React.ReactElement =>
+	React.isValidElement(children) && children.type !== React.Fragment;
+
+const isDisabledElement = (children: React.ReactElement) =>
+	!!(children.props as { disabled?: boolean }).disabled;
 
 const Tooltip: React.FC<TooltipProps> = ({
 	children,
@@ -29,23 +30,35 @@ const Tooltip: React.FC<TooltipProps> = ({
 }) => {
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const [refNotForwarded, setRefNotForwarded] = useState(false);
-	const useWrapper = refNotForwarded || !canBeDirectTrigger(children);
+	const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
+
+	// Texto solto e vários elementos sempre vão num <span>. Um elemento `disabled` também,
+	// para o hover abrir a dica; com o tooltip desligado não há dica, então ele fica direto.
+	const useWrapper = !isSingleElement(children)
+		|| (!disabled && (refNotForwarded || isDisabledElement(children)));
 
 	useLayoutEffect(() => {
 		if (disabled || useWrapper) return;
 		if (!(triggerRef.current instanceof Element)) setRefNotForwarded(true);
 	});
 
-	if (disabled) return <>{children}</>;
+	// `disabled` não desmonta nada: só mantém o tooltip fechado. Assim o children não é
+	// remontado ao ligar/desligar (ex.: Button entrando em `loading`) e não perde o foco.
+	// O Root fica sempre controlado para não alternar entre controlado e não controlado.
+	const isOpen = !disabled && (open ?? internalOpen);
+	const handleOpenChange = (next: boolean) => {
+		if (disabled) return;
+		if (open === undefined) setInternalOpen(next);
+		onOpenChange?.(next);
+	};
 
 	const hasMaxWidth = maxWidth !== undefined || style?.maxWidth !== undefined;
 
 	return (
 		<TooltipRadix.Provider>
 			<TooltipRadix.Root
-				open={open}
-				defaultOpen={defaultOpen}
-				onOpenChange={onOpenChange}
+				open={isOpen}
+				onOpenChange={handleOpenChange}
 				delayDuration={delayDuration}
 				disableHoverableContent={disableHoverableContent}
 			>

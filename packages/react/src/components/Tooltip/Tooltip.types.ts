@@ -18,8 +18,10 @@ export interface TooltipProps extends BaseProps {
   alignOffset?: number;
 
   /**
-   * Quando `true`, o tooltip não é montado e só o `children` é renderizado.
-   * Use para não exibir a dica em componentes desabilitados. @default false
+   * Quando `true`, a dica não abre (nem por hover, foco ou `open`/`defaultOpen`) e o
+   * `children` não recebe `aria-describedby`. O `children` continua montado no mesmo
+   * lugar, então ligar e desligar não o remonta nem tira o foco dele.
+   * Use para não exibir a dica em componentes desabilitados ou ocupados. @default false
    */
   disabled?: boolean;
 
