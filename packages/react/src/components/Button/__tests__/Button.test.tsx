@@ -273,9 +273,15 @@ describe('Button', () => {
       expect(screen.getByRole('button', { name: 'Salvar' })).toBeInTheDocument();
     });
 
-    it('deve aplicar disabled nativo durante loading', () => {
-      render(<Button loading>Salvar</Button>);
-      expect(screen.getByRole('button')).toBeDisabled();
+    it('deve manter o botão focável e com foco ao entrar em loading', () => {
+      const { rerender } = render(<Button>Salvar</Button>);
+      const button = screen.getByRole('button', { name: 'Salvar' });
+      button.focus();
+      rerender(<Button loading>Salvar</Button>);
+      // No navegador, um <button disabled> perde o foco; o jsdom não reproduz
+      // isso, então a garantia real é o botão não ficar disabled.
+      expect(button).not.toBeDisabled();
+      expect(button).toHaveFocus();
     });
 
     it('não deve aplicar a classe visual de disabled durante loading', () => {
@@ -283,7 +289,8 @@ describe('Button', () => {
       expect(screen.getByRole('button').className).not.toContain('disabled');
     });
 
-    it('não deve submeter o formulário quando type="submit" está em loading', () => {
+    it('não deve submeter o formulário com Enter num campo quando type="submit" está em loading', async () => {
+      const user = userEvent.setup();
       const handleSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
       render(
         <form onSubmit={handleSubmit}>
@@ -291,8 +298,35 @@ describe('Button', () => {
           <Button type="submit" loading>Enviar</Button>
         </form>
       );
-      fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+      await user.type(screen.getByLabelText('Nome'), 'Ana{Enter}');
       expect(handleSubmit).not.toHaveBeenCalled();
+    });
+
+    it('não deve submeter o formulário com Enter ou Espaço no botão em loading', async () => {
+      const user = userEvent.setup();
+      const handleSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+      render(
+        <form onSubmit={handleSubmit}>
+          <Button type="submit" loading>Enviar</Button>
+        </form>
+      );
+      screen.getByRole('button', { name: 'Enviar' }).focus();
+      await user.keyboard('{Enter}');
+      await user.keyboard(' ');
+      expect(handleSubmit).not.toHaveBeenCalled();
+    });
+
+    it('deve submeter o formulário com Enter num campo quando não está em loading', async () => {
+      const user = userEvent.setup();
+      const handleSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+      render(
+        <form onSubmit={handleSubmit}>
+          <input aria-label="Nome" />
+          <Button type="submit">Enviar</Button>
+        </form>
+      );
+      await user.type(screen.getByLabelText('Nome'), 'Ana{Enter}');
+      expect(handleSubmit).toHaveBeenCalledTimes(1);
     });
 
     it('deve submeter o formulário quando type="submit" não está em loading', () => {

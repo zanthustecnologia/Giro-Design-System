@@ -200,9 +200,12 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
       };
     }
     if (Component === 'button') {
+      // `loading` não usa `disabled` nativo: um <button disabled> perde o foco
+      // (vai para o <body>) e quem usa teclado se perde a cada envio. O clique,
+      // inclusive o da submissão implícita por Enter, já é cancelado no handleClick.
       return {
         type,
-        disabled: disabled || loading,
+        disabled,
       };
     }
 
