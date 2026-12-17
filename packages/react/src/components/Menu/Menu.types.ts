@@ -92,6 +92,12 @@ export interface MenuProps extends ScalableProps {
   
   /** Habilita campo de busca */
   search?: boolean;
+
+  /** Placeholder do campo de busca. Padrão: `"Buscar"` */
+  searchPlaceholder?: string;
+
+  /** Texto exibido quando a busca não encontra itens. Padrão: `"Nenhum resultado encontrado"` */
+  noResultsText?: string;
   
   /** Alinhamento do menu */
   align?: 'start' | 'end' | 'center';

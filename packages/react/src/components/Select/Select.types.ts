@@ -129,6 +129,15 @@ interface SelectPropsBase extends ScalableProps {
   
   /** Habilita campo de busca */
   search?: boolean;
+
+  /** Placeholder do campo de busca. Padrão: `"Buscar"` */
+  searchPlaceholder?: string;
+
+  /** Texto exibido quando a busca não encontra itens. Padrão: `"Nenhum resultado encontrado"` */
+  noResultsText?: string;
+
+  /** Texto exibido enquanto mais itens são carregados no scroll infinito. Padrão: `"Carregando mais itens..."` */
+  loadingMoreText?: string;
   
   /** Label do campo */
   label?: string;

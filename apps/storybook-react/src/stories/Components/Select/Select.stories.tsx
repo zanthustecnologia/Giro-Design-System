@@ -28,6 +28,18 @@ const meta: Meta<SelectProps> = {
       description: 'Habilita funcionalidade de busca',
       control: { type: 'boolean' },
     },
+    searchPlaceholder: {
+      description: 'Placeholder do campo de busca',
+      control: { type: 'text' },
+    },
+    noResultsText: {
+      description: 'Texto exibido quando a busca não encontra itens',
+      control: { type: 'text' },
+    },
+    loadingMoreText: {
+      description: 'Texto exibido enquanto mais itens são carregados no scroll infinito',
+      control: { type: 'text' },
+    },
     required: {
       description: 'Campo obrigatório',
       control: { type: 'boolean' },

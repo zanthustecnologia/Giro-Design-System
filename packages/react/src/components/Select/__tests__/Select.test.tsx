@@ -1209,6 +1209,37 @@ describe('Select Component', () => {
         expect(screen.getByText('Nenhum resultado encontrado')).toBeInTheDocument();
       });
     });
+
+    it('usa "Buscar" como placeholder padrão do campo de busca', async () => {
+      render(<Select items={mockItems} variant="text" search={true} data-testid="select" />);
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      expect(await screen.findByTestId('select-search')).toHaveAttribute('placeholder', 'Buscar');
+    });
+
+    it('aceita searchPlaceholder e noResultsText customizados', async () => {
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          search={true}
+          searchPlaceholder="Buscar produto"
+          noResultsText="Nenhum produto encontrado"
+          data-testid="select"
+        />
+      );
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      const searchInput = await screen.findByTestId('select-search');
+      expect(searchInput).toHaveAttribute('placeholder', 'Buscar produto');
+
+      fireEvent.change(searchInput, { target: { value: 'xyz123' } });
+
+      expect(await screen.findByText('Nenhum produto encontrado')).toBeInTheDocument();
+      expect(screen.queryByText('Nenhum resultado encontrado')).not.toBeInTheDocument();
+    });
   });
 
   describe('Seleção Múltipla com Checkbox', () => {
@@ -1463,6 +1494,24 @@ describe('Select Component', () => {
       await waitFor(() => {
         expect(screen.getByText('Carregando mais itens...')).toBeInTheDocument();
       });
+    });
+
+    it('aceita loadingMoreText customizado', async () => {
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          enableInfiniteScroll={true}
+          isLoadingMore={true}
+          loadingMoreText="Carregando mais produtos..."
+          data-testid="select"
+        />
+      );
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      expect(await screen.findByText('Carregando mais produtos...')).toBeInTheDocument();
+      expect(screen.queryByText('Carregando mais itens...')).not.toBeInTheDocument();
     });
 
     it('reseta hasReachedEnd ao abrir novamente', async () => {

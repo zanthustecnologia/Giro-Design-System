@@ -25,6 +25,9 @@ const Select: React.FC<SelectProps> = ({
   placeholder = 'Selecione',
   maxWidth,
   search = false,
+  searchPlaceholder = 'Buscar',
+  noResultsText = 'Nenhum resultado encontrado',
+  loadingMoreText = 'Carregando mais itens...',
   error,
   errorMessage,
   disabled = false,
@@ -280,7 +283,7 @@ const Select: React.FC<SelectProps> = ({
                 <Search
                   ref={refs.searchInputRef}
                   className={styles.search}
-                  placeholder="Buscar"
+                  placeholder={searchPlaceholder}
                   value={state.searchInput}
                   onChange={handleSearchChange}
                   onKeyDown={handleSearchKeyDown}
@@ -295,7 +298,7 @@ const Select: React.FC<SelectProps> = ({
               <SelectRadix.Group className={styles.group}>
                 {filteredItems.length === 0 ? (
                   <div className={styles.noResults}>
-                    Nenhum resultado encontrado
+                    {noResultsText}
                   </div>
                 ) : (
                   <>
@@ -341,7 +344,7 @@ const Select: React.FC<SelectProps> = ({
                     })}
                     {enableInfiniteScroll && isLoadingMore && (
                       <div className={styles.loadingMore}>
-                        Carregando mais itens...
+                        {loadingMoreText}
                       </div>
                     )}
                   </>

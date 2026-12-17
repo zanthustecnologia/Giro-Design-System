@@ -192,6 +192,43 @@ describe('Menu', () => {
       });
     });
 
+    it('usa "Buscar" como placeholder padrão do campo de busca', async () => {
+      const user = userEvent.setup();
+      render(
+        <Menu items={mockItems} search>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      expect(await screen.findByTestId('search-input')).toHaveAttribute('placeholder', 'Buscar');
+    });
+
+    it('aceita searchPlaceholder e noResultsText customizados', async () => {
+      const user = userEvent.setup();
+      render(
+        <Menu
+          items={mockItems}
+          search
+          searchPlaceholder="Buscar módulo"
+          noResultsText="Nenhum módulo encontrado"
+        >
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      const searchInput = await screen.findByTestId('search-input');
+      expect(searchInput).toHaveAttribute('placeholder', 'Buscar módulo');
+
+      await user.type(searchInput, 'Item inexistente');
+
+      expect(await screen.findByText('Nenhum módulo encontrado')).toBeInTheDocument();
+      expect(screen.queryByText('Nenhum resultado encontrado')).not.toBeInTheDocument();
+    });
+
     it('limpa o termo de busca quando o input é esvaziado', async () => {
       const user = userEvent.setup();
       render(

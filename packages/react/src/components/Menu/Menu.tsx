@@ -15,6 +15,8 @@ const Menu: React.FC<MenuProps> = ({
   children,
   onItemSelect,
   search,
+  searchPlaceholder = 'Buscar',
+  noResultsText = 'Nenhum resultado encontrado',
   enableInfiniteScroll,
   onScrollEnd,
   isLoadingMore,
@@ -245,7 +247,7 @@ const Menu: React.FC<MenuProps> = ({
           {search && (
             <div className={styles.searchWrapper}>
               <Search
-                placeholder="Buscar"
+                placeholder={searchPlaceholder}
                 onChange={handleSearchChange}
                 value={searchInput}
                 onKeyDown={handleSearchKeyDown}
@@ -263,7 +265,7 @@ const Menu: React.FC<MenuProps> = ({
                 renderMenuItem(item, item.value || item.text || `item-${index}`)
               )
             ) : (
-              <div className={styles.noResults}>Nenhum resultado encontrado</div>
+              <div className={styles.noResults}>{noResultsText}</div>
             )}
             {enableInfiniteScroll && isLoadingMore && (
               <div className={styles.loadingMore}>Carregando mais itens...</div>

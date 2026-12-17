@@ -27,6 +27,8 @@ const meta: Meta<typeof Menu> = {
   },
   argTypes: {
     search: { control: 'boolean' },
+    searchPlaceholder: { control: 'text' },
+    noResultsText: { control: 'text' },
     align: {
       control: { type: 'select' },
       options: ['start', 'end', 'center'],
