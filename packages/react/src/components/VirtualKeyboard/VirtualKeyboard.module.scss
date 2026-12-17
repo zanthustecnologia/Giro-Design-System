@@ -298,7 +298,6 @@
       flex-direction: row;
       justify-content: center;
       align-items: center;
-      gap: var(--spacing-6);
       box-shadow: none;
 
       svg {
@@ -519,7 +518,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-default);
+    outline: var(--border-width-2) solid var(--color-brand-primary-default);
     outline-offset: 1px;
   }
 }
