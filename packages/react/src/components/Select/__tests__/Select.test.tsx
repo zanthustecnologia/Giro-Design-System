@@ -1368,6 +1368,46 @@ describe('Select Component', () => {
         expect(screen.getByText('Selecione ao menos um item')).toBeInTheDocument();
       });
     });
+
+    it('mostra "Campo obrigatório" por padrão no erro de obrigatoriedade', async () => {
+      render(<Select items={mockItems} variant="text" required={true} data-testid="select" />);
+
+      const trigger = screen.getByTestId('select-trigger');
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+
+      await waitFor(() => {
+        expect(screen.getByText('Campo obrigatório')).toBeInTheDocument();
+      });
+    });
+
+    it('não diz "Campo obrigatório" num erro externo sem errorMessage: usa o helperText', () => {
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          value="item1"
+          error={true}
+          helperText="Item indisponível"
+          data-testid="select"
+        />
+      );
+
+      const trigger = screen.getByTestId('select-trigger');
+      expect(screen.queryByText('Campo obrigatório')).not.toBeInTheDocument();
+      expect(trigger).toHaveAttribute('aria-invalid', 'true');
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') as string))
+        .toHaveTextContent('Item indisponível');
+    });
+
+    it('erro externo sem errorMessage nem helperText não mostra mensagem', () => {
+      render(<Select items={mockItems} variant="text" error={true} data-testid="select" />);
+
+      const trigger = screen.getByTestId('select-trigger');
+      expect(screen.queryByText('Campo obrigatório')).not.toBeInTheDocument();
+      expect(trigger).toHaveAttribute('aria-invalid', 'true');
+      expect(trigger).not.toHaveAttribute('aria-describedby');
+    });
   });
 
   describe('Infinite Scroll', () => {

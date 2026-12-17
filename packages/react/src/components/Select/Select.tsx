@@ -184,7 +184,11 @@ const Select: React.FC<SelectProps> = ({
 
   const showError = state.hasError && state.touched;
   const showHelper = Boolean(helperText) && !showError;
-  const describedBy = showError ? errorId : showHelper ? helperId : undefined;
+  // "Campo obrigatório" só descreve o erro de obrigatoriedade. Um `error`
+  // externo sem `errorMessage` mostra o `helperText` como erro (ou nada).
+  const isRequiredError = required && state.selectedValues.length === 0;
+  const errorText = errorMessage || (isRequiredError ? 'Campo obrigatório' : helperText);
+  const describedBy = showError && errorText ? errorId : showHelper ? helperId : undefined;
 
   // Itens fora do Select.Item do Radix não entram na navegação por setas dele.
   const hasCustomRows =
@@ -292,9 +296,9 @@ const Select: React.FC<SelectProps> = ({
               )}>{helperText}</span>
             )}
             
-            {showError && (
+            {showError && errorText && (
               <span id={errorId} className={styles.errorMessage}>
-                {errorMessage || 'Campo obrigatório'}
+                {errorText}
               </span>
             )}
           </div>

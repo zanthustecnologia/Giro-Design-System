@@ -138,7 +138,10 @@ interface SelectPropsBase extends ScalableProps {
   /** Indica estado de erro externo */
   error?: boolean;
 
-  /** Mensagem de erro a ser exibida */
+  /**
+   * Mensagem de erro a ser exibida. Sem ela, o erro de obrigatoriedade mostra
+   * "Campo obrigatório" e um `error` externo mostra o `helperText` (ou nenhuma mensagem).
+   */
   errorMessage?: string;
   
   /** Label acessível para leitores de tela */
