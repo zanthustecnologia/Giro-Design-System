@@ -271,7 +271,7 @@ $select-icon-size: 16px;
   width: scale($select-icon-size);
   height: scale($select-icon-size);
   margin-right: scale(var(--spacing-16));
-  flex-shrink: var(--font-size-0);
+  flex-shrink: 1;
   font-size: scale($select-icon-size);
   svg {
     width: 1em;
@@ -370,7 +370,7 @@ $select-icon-size: 16px;
   align-items: center;
   margin-left: auto;
   padding-left: scale(var(--spacing-8));
-  flex-shrink: var(--spacing-0);
+  flex-shrink: 1;
   color: var(--color-neutral-low-default);
   font-size: scale($select-icon-size);
   svg {
