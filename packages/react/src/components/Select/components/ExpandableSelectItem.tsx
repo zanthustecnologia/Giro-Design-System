@@ -28,7 +28,7 @@ const ExpandableSelectItem: React.FC<ExpandableSelectItemProps> = ({
   const isSelected = selectedValues.includes(item.value);
   const isCheckboxLeaf = variant === 'checkbox' && !hasChildren;
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = (e: React.SyntheticEvent) => {
     if (hasChildren) {
       e.preventDefault();
       e.stopPropagation();
@@ -68,13 +68,16 @@ const ExpandableSelectItem: React.FC<ExpandableSelectItemProps> = ({
             if (e.target !== e.currentTarget) return;
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              handleClick(e as unknown as React.MouseEvent);
+              handleClick(e);
             }
           }}
-          role={isCheckboxLeaf ? 'option' : 'button'}
+          // Folhas são opções do listbox (com estado de seleção); itens com
+          // filhos são só botões de expandir.
+          role={hasChildren ? 'button' : 'option'}
           tabIndex={item.disabled ? -1 : 0}
           aria-expanded={hasChildren ? isExpanded : undefined}
-          aria-selected={isCheckboxLeaf ? isSelected : undefined}
+          aria-selected={hasChildren ? undefined : isSelected}
+          aria-disabled={!hasChildren && item.disabled ? true : undefined}
           data-select-row=""
           data-disabled={item.disabled || undefined}
           data-selected={isSelected && !hasChildren && !isCheckboxLeaf ? 'true' : undefined}

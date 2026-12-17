@@ -1994,6 +1994,30 @@ describe('Select Component', () => {
       expect(screen.getByTestId('select-item-c1')).not.toHaveAttribute('aria-expanded');
     });
 
+    it('expõe as folhas como option com aria-selected e os pais como botão (variante text)', async () => {
+      render(<Select items={twoParents} variant="text" value="c2" data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      const parent = await screen.findByTestId('select-item-p1');
+      expect(parent).toHaveAttribute('role', 'button');
+      expect(parent).not.toHaveAttribute('aria-selected');
+
+      fireEvent.click(parent);
+      expect(screen.getByRole('option', { name: 'Filho 1' })).toHaveAttribute('aria-selected', 'false');
+      expect(screen.getByRole('option', { name: 'Filho 2' })).toHaveAttribute('aria-selected', 'true');
+    });
+
+    it('marca folha desabilitada com aria-disabled', async () => {
+      const items: SelectItemProps[] = [
+        { value: 'p1', text: 'Pai 1', children: [{ value: 'c1', text: 'Filho 1', disabled: true }] },
+      ];
+      render(<Select items={items} variant="icon" data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      fireEvent.click(await screen.findByTestId('select-item-p1'));
+
+      expect(screen.getByRole('option', { name: 'Filho 1' })).toHaveAttribute('aria-disabled', 'true');
+    });
+
     it('alcança os itens-pai por teclado', async () => {
       render(<Select items={twoParents} variant="text" data-testid="select" />);
       fireEvent.click(screen.getByTestId('select-trigger'));
