@@ -206,6 +206,20 @@ export const Obrigatorio: Story = {
 };
 Obrigatorio.storyName = 'Obrigatório';
 
+export const Senha: Story = {
+  args: {
+    label: 'Senha',
+    type: 'password',
+    placeholder: 'Digite sua senha',
+    helperText: 'Use o ícone de olho para mostrar ou ocultar a senha',
+  },
+  render: (args) => (
+    <div className='storybook__container'>
+      <TextField {...args} />
+    </div>
+  ),
+};
+
 export const DiferentesIcones: Story = {
   render: () => (
     <div className='storybook__container' style={{ display: 'flex', gap: '16px', flexDirection: 'column' }}>

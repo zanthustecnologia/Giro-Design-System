@@ -1,4 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
 import TextField from '../TextField';
 
 // Mock parcial do ícone do Fluent UI
@@ -244,6 +246,67 @@ describe('TextField', () => {
       render(<TextField icon={<span data-testid="icon">🔍</span>} value="texto" />);
       fireEvent.focus(screen.getByRole('textbox'));
       expect(screen.queryByTestId('icon')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Campo de Senha', () => {
+    it('mostra o botão "Mostrar senha" no lugar do botão de limpar', async () => {
+      const user = userEvent.setup();
+      render(<TextField label="Senha" type="password" value="segredo" />);
+      await user.click(screen.getByLabelText('Senha'));
+
+      expect(screen.getByRole('button', { name: 'Mostrar senha' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Limpar campo' })).not.toBeInTheDocument();
+    });
+
+    it('alterna entre mostrar e ocultar a senha com o mouse', async () => {
+      const user = userEvent.setup();
+      render(<TextField label="Senha" type="password" value="segredo" />);
+      const input = screen.getByLabelText('Senha');
+      expect(input).toHaveAttribute('type', 'password');
+
+      await user.click(screen.getByRole('button', { name: 'Mostrar senha' }));
+      expect(input).toHaveAttribute('type', 'text');
+
+      await user.click(screen.getByRole('button', { name: 'Ocultar senha' }));
+      expect(input).toHaveAttribute('type', 'password');
+    });
+
+    it('mantém o foco no input ao clicar no botão', async () => {
+      const user = userEvent.setup();
+      render(<TextField label="Senha" type="password" value="segredo" />);
+      const input = screen.getByLabelText('Senha');
+      await user.click(input);
+      await user.click(screen.getByRole('button', { name: 'Mostrar senha' }));
+
+      expect(input).toHaveFocus();
+    });
+
+    it('alterna pelo teclado', async () => {
+      const user = userEvent.setup();
+      render(<TextField label="Senha" type="password" value="segredo" />);
+      await user.click(screen.getByLabelText('Senha'));
+      await user.tab();
+
+      const toggle = screen.getByRole('button', { name: 'Mostrar senha' });
+      expect(toggle).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'text');
+    });
+
+    it('não mostra o ícone customizado em campo de senha', () => {
+      render(<TextField type="password" icon={<span data-testid="icon">🔒</span>} />);
+      expect(screen.queryByTestId('icon')).not.toBeInTheDocument();
+    });
+
+    it('desabilita o botão quando o campo está desabilitado', () => {
+      render(<TextField label="Senha" type="password" value="segredo" disabled />);
+      expect(screen.getByRole('button', { name: 'Mostrar senha' })).toBeDisabled();
+    });
+
+    it('não mostra o botão em campos que não são de senha', () => {
+      render(<TextField type="text" value="abc" />);
+      expect(screen.queryByRole('button', { name: 'Mostrar senha' })).not.toBeInTheDocument();
     });
   });
 });

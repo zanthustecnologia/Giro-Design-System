@@ -115,6 +115,18 @@
   }
 }
 
+.passwordToggle {
+  border-radius: var(--border-radius-circular);
+
+  &:focus-visible {
+    outline: var(--border-width-2) solid var(--color-brand-primary-default);
+  }
+
+  &:disabled:hover {
+    background: none;
+  }
+}
+
 .inputWithIcon {
   width: calc(100% - scale(32px)) !important;
 }

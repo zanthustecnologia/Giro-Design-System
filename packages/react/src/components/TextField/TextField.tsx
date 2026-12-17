@@ -1,4 +1,4 @@
-import { Dismiss16Regular } from '@fluentui/react-icons';
+import { Dismiss16Regular, Eye16Regular, EyeOff16Regular } from '@fluentui/react-icons';
 import clsx from 'clsx';
 import React, { useState, useCallback, useId, useEffect } from 'react';
 
@@ -51,6 +51,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
     const [inputValue, setInputValue] = useState(normalizeValue(value));
     const [inputError, setInputError] = useState('');
     const [isFocused, setIsFocused] = useState(false);
+    const [isPasswordVisible, setIsPasswordVisible] = useState(false);
     const { internalRef: inputRef, setRefs: setInputRefs } = useInputKeyboardValue(ref);
     const generatedId = useId();
     const componentId = id || generatedId;
@@ -116,8 +117,10 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
       [onFocus]
     );
 
-    const showCustomIcon = (inputValue.trim().length === 0 || !isFocused) && icon;
-    const showClearIcon = isFocused && inputValue.trim().length > 0;
+    const isPassword = type === 'password';
+    const showCustomIcon = !isPassword && (inputValue.trim().length === 0 || !isFocused) && icon;
+    const showClearIcon = !isPassword && isFocused && inputValue.trim().length > 0;
+    const inputType = isPassword && isPasswordVisible ? 'text' : type;
     const hasError = Boolean(inputError) || Boolean(error);
     const displayHelperText = (error ? errorMessage : undefined) || inputError || helperText || '\u00A0';
     const helperId = (inputError || error)
@@ -159,7 +162,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
                 ref={setInputRefs}
               id={componentId}
               name={name}
-              type={type}
+              type={inputType}
               value={inputValue}
               placeholder={placeholder}
               onChange={handleChange}
@@ -173,7 +176,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
               inputMode={(virtualKeyboard === 'default' || virtualKeyboard === 'numeric') ? 'none' : rest.inputMode}
               autoComplete={(disableAutoComplete || virtualKeyboard === 'default' || virtualKeyboard === 'numeric') ? 'off' : rest.autoComplete}
               className={clsx({
-                [styles.inputWithIcon]: showCustomIcon || showClearIcon,
+                [styles.inputWithIcon]: showCustomIcon || showClearIcon || isPassword,
               })}
             />
             
@@ -191,6 +194,22 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
                 tabIndex={-1}
               >
                 <span className={styles.clearButtonIcon}><Dismiss16Regular /></span>
+              </button>
+            )}
+
+            {isPassword && (
+              <button
+                type="button"
+                className={clsx(styles.clearButton, styles.passwordToggle)}
+                onMouseDown={(e: React.MouseEvent) => e.preventDefault()}
+                onClick={() => setIsPasswordVisible((visible) => !visible)}
+                aria-label={isPasswordVisible ? 'Ocultar senha' : 'Mostrar senha'}
+                aria-controls={componentId}
+                disabled={disabled}
+              >
+                <span className={styles.clearButtonIcon} aria-hidden="true">
+                  {isPasswordVisible ? <EyeOff16Regular /> : <Eye16Regular />}
+                </span>
               </button>
             )}
           </div>
