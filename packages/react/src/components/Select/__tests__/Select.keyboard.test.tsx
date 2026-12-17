@@ -1,0 +1,127 @@
+/**
+ * Navegação por teclado com o Radix Select real (sem mock), dirigida por
+ * userEvent. O `Select.test.tsx` mocka o `radix-ui` inteiro, então não cobre
+ * o foco, a abertura e a seleção de verdade.
+ */
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import React from 'react';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+import Select from '../Select';
+
+import type { SelectItemProps } from '../Select.types';
+
+// APIs que o Radix Select usa e o jsdom não implementa.
+beforeAll(() => {
+  Element.prototype.scrollIntoView ??= vi.fn();
+  Element.prototype.hasPointerCapture ??= vi.fn(() => false);
+  Element.prototype.releasePointerCapture ??= vi.fn();
+  Element.prototype.setPointerCapture ??= vi.fn();
+});
+
+const items: SelectItemProps[] = [
+  { value: 'a', text: 'Alfa' },
+  { value: 'b', text: 'Bravo' },
+  { value: 'c', text: 'Charlie' },
+];
+
+const nested: SelectItemProps[] = [
+  { value: 'p1', text: 'Pai 1', children: [{ value: 'c1', text: 'Filho 1' }, { value: 'c2', text: 'Filho 2' }] },
+  { value: 'p2', text: 'Pai 2', children: [{ value: 'c3', text: 'Filho 3' }] },
+];
+
+const openWithKeyboard = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.tab();
+  expect(screen.getByRole('combobox')).toHaveFocus();
+  await user.keyboard('{Enter}');
+  await screen.findByRole('listbox');
+};
+
+describe('Select: teclado com Radix real', () => {
+  it('abre com Enter, navega com setas, seleciona com Enter e devolve o foco ao trigger', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Select items={items} variant="text" label="Campo" onValueChange={onValueChange} />);
+
+    await openWithKeyboard(user);
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Alfa' })).toHaveFocus());
+
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'Bravo' })).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+    expect(onValueChange).toHaveBeenCalledWith('b');
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    expect(screen.getByRole('combobox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveTextContent('Bravo');
+  });
+
+  it('fecha com Escape sem selecionar e devolve o foco ao trigger', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Select items={items} variant="text" label="Campo" onValueChange={onValueChange} />);
+
+    await openWithKeyboard(user);
+    await user.keyboard('{Escape}');
+
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    expect(screen.getByRole('combobox')).toHaveFocus();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('com busca: foca o campo ao abrir, desce para as opções e volta à busca com ArrowUp', async () => {
+    const user = userEvent.setup();
+    render(<Select items={items} variant="text" label="Campo" search />);
+
+    await openWithKeyboard(user);
+    const searchInput = await screen.findByPlaceholderText('Buscar');
+    await waitFor(() => expect(searchInput).toHaveFocus());
+
+    await user.keyboard('br');
+    expect(screen.getAllByRole('option')).toHaveLength(1);
+
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Bravo' })).toHaveFocus());
+
+    await user.keyboard('{ArrowUp}');
+    expect(searchInput).toHaveFocus();
+  });
+
+  it('itens com filhos: expande com Enter, navega até a folha e a seleciona com Enter', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Select items={nested} variant="text" label="Campo" onValueChange={onValueChange} />);
+
+    await openWithKeyboard(user);
+    const parent1 = screen.getByTestId('select-item-p1');
+    await waitFor(() => expect(parent1).toHaveFocus());
+
+    await user.keyboard('{Enter}');
+    expect(parent1).toHaveAttribute('aria-expanded', 'true');
+
+    await user.keyboard('{ArrowDown}{ArrowDown}');
+    const leaf = screen.getByRole('option', { name: 'Filho 2' });
+    expect(leaf).toHaveFocus();
+    expect(leaf).toHaveAttribute('aria-selected', 'false');
+
+    await user.keyboard('{Enter}');
+    expect(onValueChange).toHaveBeenCalledWith('c2');
+  });
+
+  it('variante checkbox: Espaço marca a opção focada sem fechar a lista', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Select items={items} variant="checkbox" label="Campo" onValueChange={onValueChange} />);
+
+    await openWithKeyboard(user);
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Alfa' })).toHaveFocus());
+
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'Bravo' })).toHaveFocus();
+
+    await user.keyboard(' ');
+    expect(onValueChange).toHaveBeenLastCalledWith(['b']);
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+  });
+});
