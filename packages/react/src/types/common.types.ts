@@ -15,6 +15,37 @@ export type Side = 'top' | 'right' | 'bottom' | 'left';
 /** Alinhamento do componente: 'start' (início), 'center' (centro) ou 'end' (fim) */
 export type Align = 'start' | 'center' | 'end';
 
+/** Props de posicionamento compartilhadas pelas configurações de tooltip dos componentes */
+interface BaseTooltipConfig {
+  /** Lado em que o tooltip será exibido */
+  tooltipSide?: Side;
+  /** Alinhamento do tooltip */
+  tooltipAlign?: Align;
+}
+
+/**
+ * Configuração de tooltip com texto.
+ * `tooltipSide`/`tooltipAlign` só são aceitos quando há `tooltipText`.
+ */
+export interface WithTooltip extends BaseTooltipConfig {
+  /** Texto do tooltip exibido no hover */
+  tooltipText: string;
+}
+
+/** Configuração sem tooltip. */
+export interface WithoutTooltip {
+  tooltipText?: never;
+  tooltipSide?: never;
+  tooltipAlign?: never;
+}
+
+/**
+ * Configuração de tooltip dos componentes que aceitam `tooltipText`
+ * (`Button`, `Select`, `TextField`, `TextArea`, `ToggleButton`).
+ * Pode ter tooltip com texto (e opcionalmente side/align) ou sem tooltip.
+ */
+export type TooltipConfig = WithTooltip | WithoutTooltip;
+
 /** Posição horizontal de um elemento secundário: 'right' (direita), 'left' (esquerda) ou 'both' (ambos os lados) */
 export type Position = 'right' | 'left' | 'both';
 

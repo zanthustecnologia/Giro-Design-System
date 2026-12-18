@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import Button from '../Button';
@@ -521,12 +521,62 @@ describe('Button', () => {
       expect(screen.getByTestId('tooltip-icon')).toBeInTheDocument();
     });
 
-    it('não deve envolver com Tooltip quando está em loading', () => {
-      const { container } = render(
-        <Button iconOnly loading icon={<TestIcon />} tooltipText="Carregando" ariaLabel="Carregando" />
+    it('não abre o tooltip nem descreve o botão quando está em loading', async () => {
+      // pointerEventsCheck: 0 — o botão em loading tem pointer-events: none; força o hover
+      const user = userEvent.setup({ pointerEventsCheck: 0 });
+      render(<Button loading tooltipText="Ajuda">Salvar</Button>);
+      const button = screen.getByRole('button');
+
+      await user.hover(button);
+      act(() => button.focus());
+      await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
+      expect(button).not.toHaveAccessibleDescription();
+    });
+
+    it('não descreve o botão com o tooltip quando está desabilitado', () => {
+      render(<Button disabled tooltipText="Ajuda">Salvar</Button>);
+      expect(screen.getByRole('button', { name: 'Salvar' })).not.toHaveAccessibleDescription();
+    });
+
+    it('não remonta o botão nem tira o foco ao entrar e sair de loading', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(
+        <Button iconOnly icon={<TestIcon />} tooltipText="Salvar">Salvar</Button>
       );
-      const tooltipTrigger = container.querySelector('[data-state]');
-      expect(tooltipTrigger).not.toBeInTheDocument();
+      await user.tab();
+      const button = screen.getByRole('button', { name: 'Salvar' });
+      expect(button).toHaveFocus();
+
+      rerender(<Button iconOnly loading icon={<TestIcon />} tooltipText="Salvar">Salvar</Button>);
+      expect(screen.getByRole('button', { name: 'Salvar' })).toBe(button);
+      expect(button).toHaveFocus();
+
+      rerender(<Button iconOnly icon={<TestIcon />} tooltipText="Salvar">Salvar</Button>);
+      expect(screen.getByRole('button', { name: 'Salvar' })).toBe(button);
+      expect(button).toHaveFocus();
+    });
+
+    it('não abre o tooltip ao hover quando está desabilitado', async () => {
+      render(<Button disabled tooltipText="Ajuda">Salvar</Button>);
+
+      await userEvent.hover(screen.getByRole('button', { name: 'Salvar' }));
+      // Espera além do delay padrão de abertura do Radix (700ms) antes de afirmar que não abriu
+      await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
+    });
+
+    it('descreve o próprio botão com o tooltip ao receber foco', async () => {
+      const user = userEvent.setup();
+      render(<Button tooltipText="Salva e envia para aprovação">Salvar</Button>);
+
+      await user.tab();
+      const button = screen.getByRole('button', { name: 'Salvar' });
+      expect(button).toHaveFocus();
+      await waitFor(() => expect(button).toHaveAccessibleDescription('Salva e envia para aprovação'));
+    });
+
+    it('mantém tooltipText como nome acessível do botão icon-only desabilitado', () => {
+      render(<Button iconOnly disabled icon={<TestIcon />} tooltipText="Adicionar item" />);
+      expect(screen.getByRole('button', { name: 'Adicionar item' })).toBeInTheDocument();
     });
   });
 });
