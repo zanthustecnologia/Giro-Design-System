@@ -35,6 +35,9 @@ const LabelComponent = ({
   disabled = false,
   scale = 1,
 }: LabelProps) => {
+  // Com texto de desabilitado a dica continua disponível, então o ícone não fica cinza
+  const showDisabledIcon = disabled && !tooltipDisabledText;
+
   const containerStyle = {
     '--giro-scale': scale,
   } as React.CSSProperties;
@@ -59,7 +62,7 @@ const LabelComponent = ({
       {tooltip && (
         <span
           className={
-            disabled ? styles.disabledIcon : error ?
+            showDisabledIcon ? styles.disabledIcon : error && !disabled ?
             styles.errorIcon : styles.infoIcon
           }
         >
