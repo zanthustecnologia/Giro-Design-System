@@ -95,6 +95,14 @@ Com `disabled`, a dica não abre (nem por hover, foco ou `open`/`defaultOpen`) e
 
 <Canvas of={TooltipStories.Desabilitado} />
 
+### Desabilitado com texto
+
+Com `disabledText`, o Tooltip desabilitado mostra esse texto no lugar de `text`, por exemplo para explicar por que a ação não está disponível. Sem `disabledText` (ou com texto vazio), ele continua sem aparecer. Nos componentes do Giro, use `tooltipDisabledText` junto com `tooltipText`. No `Button`, o `tooltipDisabledText` não aparece durante `loading`, porque o botão está ocupado, e não desabilitado.
+
+Um elemento desabilitado não recebe foco pelo teclado, então essa dica só aparece no hover. Se a informação for importante para o usuário seguir, deixe-a também visível na interface.
+
+<Canvas of={TooltipStories.DesabilitadoComTexto} />
+
 <div style={{ marginTop: '48px' }} />
 
 ## Acessibilidade

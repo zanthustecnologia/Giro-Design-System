@@ -33,6 +33,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
     iconOnly = false,
     loading = false,
     tooltipText,
+    tooltipDisabledText,
     tooltipSide = 'top',
     tooltipAlign = 'center',
     ...rest
@@ -220,8 +221,15 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
 
   // O Tooltip fica sempre montado quando há `tooltipText` e só é desligado em
   // `loading`/`disabled`: trocar a árvore remontaria o botão e tiraria o foco.
+  // Em `loading` o `tooltipDisabledText` não aparece: o botão está ocupado, não desabilitado.
   return tooltipText ? (
-    <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled || loading}>
+    <Tooltip
+      text={tooltipText}
+      side={tooltipSide}
+      align={tooltipAlign}
+      disabled={disabled || loading}
+      disabledText={loading ? undefined : tooltipDisabledText}
+    >
       {content}
     </Tooltip>
   ) : content;

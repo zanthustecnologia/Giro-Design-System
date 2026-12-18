@@ -52,6 +52,10 @@ const meta: Meta<typeof Tooltip> = {
       description: 'Quando `true`, a dica não abre e o filho não é descrito; o filho continua montado, sem perder o foco',
       table: { defaultValue: { summary: 'false' } },
     },
+    disabledText: {
+      control: 'text',
+      description: 'Texto exibido no lugar de `text` quando `disabled` é `true`. Sem ele, o tooltip desabilitado não aparece',
+    },
     open: {
       control: 'boolean',
       description: 'Estado de abertura controlado. Use junto com `onOpenChange`.',
@@ -204,3 +208,17 @@ export const Desabilitado: Story = {
     </Tooltip>
   ),
 };
+
+export const DesabilitadoComTexto: Story = {
+  args: {
+    text: 'Salva as alterações',
+    disabled: true,
+    disabledText: 'Você não tem permissão para salvar',
+  },
+  render: (args) => (
+    <Tooltip {...args}>
+      <Button disabled={args.disabled}>Salvar</Button>
+    </Tooltip>
+  ),
+};
+DesabilitadoComTexto.storyName = 'Desabilitado com texto';

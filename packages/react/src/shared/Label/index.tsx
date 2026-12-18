@@ -12,6 +12,7 @@ interface LabelProps {
   required?: boolean;
   className?: string;
   tooltipText?: string;
+  tooltipDisabledText?: string;
   tooltip?: boolean;
   side?: Side;
   align?: Align;
@@ -26,6 +27,7 @@ const LabelComponent = ({
   required = false,
   tooltip = false,
   tooltipText,
+  tooltipDisabledText,
   side = 'bottom',
 	align = 'start',
   className,
@@ -69,7 +71,13 @@ const LabelComponent = ({
 
   if (tooltip) {
     return (
-      <Tooltip side={side} align={align} text={tooltipText || ''} disabled={disabled}>
+      <Tooltip
+        side={side}
+        align={align}
+        text={tooltipText || ''}
+        disabled={disabled}
+        disabledText={tooltipDisabledText}
+      >
         {container}
       </Tooltip>
     );

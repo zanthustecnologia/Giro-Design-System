@@ -635,6 +635,23 @@ describe('Select Component', () => {
 
       expect(screen.getByTestId('select')).toBeInTheDocument();
     });
+
+    it('usa o tooltipDisabledText quando desabilitado', () => {
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          label="Campo com tooltip"
+          tooltipText="Texto do tooltip"
+          tooltipDisabledText="Campo bloqueado"
+          disabled
+          data-testid="select"
+        />
+      );
+
+      // O Tooltip do radix-ui está mockado e sempre renderiza o conteúdo
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Campo bloqueado');
+    });
   });
 
   describe('Interações do Usuário', () => {

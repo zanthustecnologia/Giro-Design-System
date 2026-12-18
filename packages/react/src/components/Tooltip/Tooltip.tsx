@@ -26,28 +26,34 @@ const Tooltip: React.FC<TooltipProps> = ({
 	delayDuration,
 	disableHoverableContent,
 	disabled,
+	disabledText,
 	...rest
 }) => {
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const [refNotForwarded, setRefNotForwarded] = useState(false);
 	const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
 
+	// Desabilitado, o tooltip só aparece se houver `disabledText`, e mostra esse texto no lugar de `text`.
+	const hasDisabledText = disabledText !== undefined && disabledText !== null && disabledText !== '';
+	const isActive = !disabled || hasDisabledText;
+	const content = disabled ? disabledText : text;
+
 	// Texto solto e vários elementos sempre vão num <span>. Um elemento `disabled` também,
 	// para o hover abrir a dica; com o tooltip desligado não há dica, então ele fica direto.
 	const useWrapper = !isSingleElement(children)
-		|| (!disabled && (refNotForwarded || isDisabledElement(children)));
+		|| (isActive && (refNotForwarded || isDisabledElement(children)));
 
 	useLayoutEffect(() => {
-		if (disabled || useWrapper) return;
+		if (!isActive || useWrapper) return;
 		if (!(triggerRef.current instanceof Element)) setRefNotForwarded(true);
 	});
 
 	// `disabled` não desmonta nada: só mantém o tooltip fechado. Assim o children não é
 	// remontado ao ligar/desligar (ex.: Button entrando em `loading`) e não perde o foco.
 	// O Root fica sempre controlado para não alternar entre controlado e não controlado.
-	const isOpen = !disabled && (open ?? internalOpen);
+	const isOpen = isActive && (open ?? internalOpen);
 	const handleOpenChange = (next: boolean) => {
-		if (disabled) return;
+		if (!isActive) return;
 		if (open === undefined) setInternalOpen(next);
 		onOpenChange?.(next);
 	};
@@ -86,7 +92,7 @@ const Tooltip: React.FC<TooltipProps> = ({
 							maxWidth: maxWidth ? `${maxWidth}px` : (style?.maxWidth ?? 'auto'),
 						}}
 					>
-						{text}
+						{content}
 					</TooltipRadix.Content>
 				</TooltipRadix.Portal>
 			</TooltipRadix.Root>

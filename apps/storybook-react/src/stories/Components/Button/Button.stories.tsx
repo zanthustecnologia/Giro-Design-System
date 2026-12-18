@@ -89,6 +89,11 @@ const meta: Meta<typeof Button> = {
       control: { type: 'text' },
       description: 'Texto do tooltip. Quando informado, `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.',
     },
+    tooltipDisabledText: {
+      control: { type: 'text' },
+      description: 'Texto do tooltip exibido quando o botão está desabilitado, no lugar de `tooltipText`. Não aparece durante `loading`. Requer `tooltipText`.',
+      if: { arg: 'tooltipText', truthy: true },
+    },
     tooltipSide: {
       control: { type: 'select' },
       options: ['top', 'bottom', 'left', 'right'],

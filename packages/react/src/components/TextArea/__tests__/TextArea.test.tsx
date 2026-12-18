@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import TextArea from '../TextArea';
 
@@ -166,6 +167,22 @@ describe('TextArea', () => {
     it('textarea fica desabilitado quando disabled', () => {
       render(<TextArea disabled />);
       expect(screen.getByRole('textbox')).toBeDisabled();
+    });
+  });
+
+  describe('Tooltip desabilitado', () => {
+    it('mostra o tooltipDisabledText no label quando desabilitado', async () => {
+      render(
+        <TextArea
+          label="Nome"
+          tooltipText="Dica do campo"
+          tooltipDisabledText="Campo bloqueado"
+          disabled
+        />
+      );
+
+      await userEvent.hover(screen.getByText('Nome'));
+      expect(await screen.findByRole('tooltip')).toHaveTextContent('Campo bloqueado');
     });
   });
 });

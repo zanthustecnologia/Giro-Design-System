@@ -1,4 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
 import TextField from '../TextField';
 
 // Mock parcial do ícone do Fluent UI
@@ -244,6 +246,22 @@ describe('TextField', () => {
       render(<TextField icon={<span data-testid="icon">🔍</span>} value="texto" />);
       fireEvent.focus(screen.getByRole('textbox'));
       expect(screen.queryByTestId('icon')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('Tooltip desabilitado', () => {
+    it('mostra o tooltipDisabledText no label quando desabilitado', async () => {
+      render(
+        <TextField
+          label="Nome"
+          tooltipText="Dica do campo"
+          tooltipDisabledText="Campo bloqueado"
+          disabled
+        />
+      );
+
+      await userEvent.hover(screen.getByText('Nome'));
+      expect(await screen.findByRole('tooltip')).toHaveTextContent('Campo bloqueado');
     });
   });
 });

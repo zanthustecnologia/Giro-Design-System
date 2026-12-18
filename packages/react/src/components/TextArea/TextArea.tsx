@@ -22,6 +22,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>((
     required = false,
     helperText,
     tooltipText,
+    tooltipDisabledText,
     tooltipSide = 'bottom',
     tooltipAlign = 'start',
     errorMessage,
@@ -106,6 +107,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>((
             required={required}
             tooltip={!!tooltipText}
             tooltipText={tooltipText}
+            tooltipDisabledText={tooltipDisabledText}
             side={tooltipSide}
             align={tooltipAlign}
             error={hasError}

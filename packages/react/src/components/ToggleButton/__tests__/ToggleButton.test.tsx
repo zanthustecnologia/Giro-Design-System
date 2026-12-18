@@ -148,12 +148,23 @@ vi.mock('radix-ui', () => {
 vi.mock('../../Tooltip', () => {
   const React = require('react');
   return {
-    // Segue o contrato do Tooltip real: com `disabled` só o children é renderizado
-    default: ({ children, text, disabled }: { children: React.ReactNode; text: string; disabled?: boolean }) =>
-      disabled ? (
+    // Segue o contrato do Tooltip real: com `disabled` e sem `disabledText` só o children é
+    // renderizado; com `disabledText`, ele é o texto exibido
+    default: ({
+      children,
+      text,
+      disabled,
+      disabledText,
+    }: {
+      children: React.ReactNode;
+      text: string;
+      disabled?: boolean;
+      disabledText?: string;
+    }) =>
+      disabled && !disabledText ? (
         <>{children}</>
       ) : (
-        <div data-testid="tooltip-wrapper" data-tooltip-text={text}>
+        <div data-testid="tooltip-wrapper" data-tooltip-text={disabled ? disabledText : text}>
           {children}
         </div>
       ),
@@ -369,6 +380,16 @@ describe('ToggleButton', () => {
       render(<ToggleButton tooltipText="Dica" label="Toggle" disabled />);
       expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Toggle' })).toBeDisabled();
+    });
+
+    it('usa o tooltipDisabledText quando está desabilitado', () => {
+      render(
+        <ToggleButton tooltipText="Dica" tooltipDisabledText="Indisponível" label="Toggle" disabled />,
+      );
+      expect(screen.getByTestId('tooltip-wrapper')).toHaveAttribute(
+        'data-tooltip-text',
+        'Indisponível',
+      );
     });
   });
 
@@ -752,6 +773,22 @@ describe('ToggleButton', () => {
         <ToggleButton mode="combined" items={items} tooltipText="Dica do grupo" disabled />,
       );
       expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
+    });
+
+    it('usa o tooltipDisabledText quando o grupo está desabilitado', () => {
+      render(
+        <ToggleButton
+          mode="combined"
+          items={items}
+          tooltipText="Dica do grupo"
+          tooltipDisabledText="Grupo bloqueado"
+          disabled
+        />,
+      );
+      expect(screen.getByTestId('tooltip-wrapper')).toHaveAttribute(
+        'data-tooltip-text',
+        'Grupo bloqueado',
+      );
     });
 
     it('mantém o Tooltip do grupo quando só um item está desabilitado', () => {

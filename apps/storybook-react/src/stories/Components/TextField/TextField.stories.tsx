@@ -66,6 +66,10 @@ const meta: Meta<typeof TextField> = {
       control: 'text',
       description: 'Texto do tooltip — exibe o tooltip automaticamente quando preenchido'
     },
+    tooltipDisabledText: {
+      control: 'text',
+      description: 'Texto do tooltip exibido quando o componente está desabilitado, no lugar de `tooltipText`. Sem ele, o tooltip não aparece desabilitado. Requer `tooltipText`.'
+    },
     helperText: {
       control: 'text',
       description: 'Texto de ajuda'

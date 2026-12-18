@@ -564,6 +564,33 @@ describe('Button', () => {
       await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
     });
 
+    it('mostra o tooltipDisabledText ao hover quando está desabilitado', async () => {
+      render(
+        <Button disabled tooltipText="Ajuda" tooltipDisabledText="Sem permissão para salvar">
+          Salvar
+        </Button>
+      );
+
+      const button = screen.getByRole('button', { name: 'Salvar' });
+      await userEvent.hover(button.parentElement as HTMLElement);
+      const tooltip = await screen.findByRole('tooltip');
+      expect(tooltip).toHaveTextContent('Sem permissão para salvar');
+      expect(tooltip).not.toHaveTextContent('Ajuda');
+    });
+
+    it('não mostra o tooltipDisabledText em loading', async () => {
+      // pointerEventsCheck: 0 — o botão em loading tem pointer-events: none; força o hover
+      const user = userEvent.setup({ pointerEventsCheck: 0 });
+      render(
+        <Button loading tooltipText="Ajuda" tooltipDisabledText="Sem permissão">
+          Salvar
+        </Button>
+      );
+
+      await user.hover(screen.getByRole('button'));
+      await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
+    });
+
     it('descreve o próprio botão com o tooltip ao receber foco', async () => {
       const user = userEvent.setup();
       render(<Button tooltipText="Salva e envia para aprovação">Salvar</Button>);

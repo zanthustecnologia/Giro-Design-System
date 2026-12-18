@@ -26,6 +26,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
     required = false,
     helperText,
     tooltipText,
+    tooltipDisabledText,
     tooltipSide = 'bottom',
     tooltipAlign = 'start',
     errorMessage,
@@ -143,6 +144,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
             required={required}
             tooltip={!!tooltipText}
             tooltipText={tooltipText}
+            tooltipDisabledText={tooltipDisabledText}
             side={tooltipSide}
             align={tooltipAlign}
             error={hasError}

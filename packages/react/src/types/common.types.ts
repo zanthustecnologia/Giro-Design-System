@@ -30,11 +30,17 @@ interface BaseTooltipConfig {
 export interface WithTooltip extends BaseTooltipConfig {
   /** Texto do tooltip exibido no hover */
   tooltipText: string;
+  /**
+   * Texto do tooltip exibido quando o componente está desabilitado, no lugar de `tooltipText`.
+   * Sem ele, o tooltip não aparece com o componente desabilitado.
+   */
+  tooltipDisabledText?: string;
 }
 
 /** Configuração sem tooltip. */
 export interface WithoutTooltip {
   tooltipText?: never;
+  tooltipDisabledText?: never;
   tooltipSide?: never;
   tooltipAlign?: never;
 }

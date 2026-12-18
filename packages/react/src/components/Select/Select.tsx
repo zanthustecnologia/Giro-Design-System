@@ -33,6 +33,7 @@ const Select: React.FC<SelectProps> = ({
   'aria-label': ariaLabel,
   'data-testid': testId,
   tooltipText,
+  tooltipDisabledText,
   tooltipSide = 'bottom',
   tooltipAlign = 'start',
   enableInfiniteScroll = false,
@@ -217,6 +218,7 @@ const Select: React.FC<SelectProps> = ({
               htmlFor={selectId}
               required={required}
               tooltipText={tooltipText}
+              tooltipDisabledText={tooltipDisabledText}
               tooltip={!!tooltipText}
               side={tooltipSide}
               align={tooltipAlign}

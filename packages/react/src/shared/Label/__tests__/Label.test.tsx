@@ -28,4 +28,21 @@ describe('Label', () => {
     await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
     expect(container.querySelector('svg')).toBeInTheDocument();
   });
+
+  it('mostra o tooltipDisabledText quando desativado', async () => {
+    render(
+      <LabelComponent
+        htmlFor="campo"
+        tooltip
+        tooltipText="Dica do campo"
+        tooltipDisabledText="Campo bloqueado"
+        disabled
+      >
+        Nome
+      </LabelComponent>
+    );
+
+    await userEvent.hover(screen.getByText('Nome'));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Campo bloqueado');
+  });
 });

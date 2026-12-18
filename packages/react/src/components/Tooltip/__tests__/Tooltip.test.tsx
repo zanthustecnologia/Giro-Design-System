@@ -255,6 +255,92 @@ describe('Tooltip', () => {
     });
   });
 
+  describe('disabledText', () => {
+    it('mostra o disabledText no lugar de text quando desabilitado', async () => {
+      render(
+        <Tooltip text="Dica" disabled disabledText="Sem permissão">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      await userEvent.hover(screen.getByRole('button', { name: 'Trigger' }));
+      const tooltip = await screen.findByRole('tooltip');
+      expect(tooltip).toHaveTextContent('Sem permissão');
+      expect(tooltip).not.toHaveTextContent('Dica');
+    });
+
+    it('descreve o elemento focado com o disabledText', async () => {
+      const user = userEvent.setup();
+      render(
+        <Tooltip text="Dica" disabled disabledText="Sem permissão">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      await user.tab();
+      const button = screen.getByRole('button', { name: 'Trigger' });
+      await waitFor(() => expect(button).toHaveAccessibleDescription('Sem permissão'));
+    });
+
+    it('não abre com disabledText vazio, como sem disabledText', async () => {
+      render(
+        <Tooltip text="Dica" disabled disabledText="">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      await userEvent.hover(screen.getByRole('button', { name: 'Trigger' }));
+      // Espera além do delay padrão de abertura do Radix (700ms) antes de afirmar que não abriu
+      await expect(screen.findByRole('tooltip', {}, { timeout: 1000 })).rejects.toThrow();
+    });
+
+    it('ignora disabledText quando habilitado', async () => {
+      render(
+        <Tooltip text="Dica" disabledText="Sem permissão">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      await userEvent.hover(screen.getByRole('button', { name: 'Trigger' }));
+      expect(await screen.findByRole('tooltip')).toHaveTextContent('Dica');
+    });
+
+    it('envolve num <span> um filho disabled, para o hover abrir o disabledText', async () => {
+      render(
+        <Tooltip text="Dica" disabled disabledText="Sem permissão">
+          <button disabled>Trigger</button>
+        </Tooltip>
+      );
+
+      const button = screen.getByRole('button', { name: 'Trigger' });
+      expect(button.parentElement?.tagName).toBe('SPAN');
+
+      await userEvent.hover(button.parentElement as HTMLElement);
+      expect(await screen.findByRole('tooltip')).toHaveTextContent('Sem permissão');
+    });
+
+    it('troca o texto ao desabilitar e reabilitar sem remontar o children', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(
+        <Tooltip text="Dica" disabledText="Sem permissão">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      const button = screen.getByRole('button', { name: 'Trigger' });
+      await user.tab();
+      await waitFor(() => expect(button).toHaveAccessibleDescription('Dica'));
+
+      rerender(
+        <Tooltip text="Dica" disabled disabledText="Sem permissão">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      expect(screen.getByRole('button', { name: 'Trigger' })).toBe(button);
+      expect(button).toHaveFocus();
+      await waitFor(() => expect(button).toHaveAccessibleDescription('Sem permissão'));
+    });
+  });
+
   describe('Acessibilidade e trigger', () => {
     it('descreve o elemento focado com o texto do tooltip', async () => {
       const user = userEvent.setup();

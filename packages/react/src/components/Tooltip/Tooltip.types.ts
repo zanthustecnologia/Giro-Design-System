@@ -19,11 +19,19 @@ export interface TooltipProps extends BaseProps {
 
   /**
    * Quando `true`, a dica não abre (nem por hover, foco ou `open`/`defaultOpen`) e o
-   * `children` não recebe `aria-describedby`. O `children` continua montado no mesmo
+   * `children` não recebe `aria-describedby`, a não ser que `disabledText` seja informado.
+   * O `children` continua montado no mesmo
    * lugar, então ligar e desligar não o remonta nem tira o foco dele.
    * Use para não exibir a dica em componentes desabilitados ou ocupados. @default false
    */
   disabled?: boolean;
+
+  /**
+   * Texto exibido no lugar de `text` quando `disabled` é `true`, por exemplo para explicar
+   * por que o componente está desabilitado. Sem ele (ou com string vazia), o tooltip
+   * desabilitado não aparece.
+   */
+  disabledText?: React.ReactNode;
 
   /**
    * Largura máxima do tooltip em pixels. Tem precedência sobre `style.maxWidth`.

@@ -40,6 +40,10 @@ const meta: Meta<SelectProps> = {
       control: 'text',
       description: 'Texto do tooltip. Quando informado, exibe um tooltip ao redor da label e habilita `tooltipSide` e `tooltipAlign`.'
     },
+    tooltipDisabledText: {
+      control: 'text',
+      description: 'Texto do tooltip exibido quando o componente está desabilitado, no lugar de `tooltipText`. Sem ele, o tooltip não aparece desabilitado. Requer `tooltipText`.'
+    },
     tooltipSide: {
       control: 'select',
       options: ['top', 'bottom', 'left', 'right'],

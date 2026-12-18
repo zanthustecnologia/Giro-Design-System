@@ -148,6 +148,13 @@ const meta: Meta<typeof ToggleButton> = {
         type: { summary: 'string' },
       },
     },
+    tooltipDisabledText: {
+      control: 'text',
+      description: 'Texto do tooltip exibido quando o componente está desabilitado, no lugar de `tooltipText`. Sem ele, o tooltip não aparece desabilitado. Requer `tooltipText`.',
+      table: {
+        type: { summary: 'string' },
+      },
+    },
     tooltipSide: {
       control: 'select',
       options: ['top', 'bottom', 'left', 'right'],
