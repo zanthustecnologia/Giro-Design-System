@@ -301,17 +301,13 @@
 
 /* --- React: o card de destaque, em cor de marca sólida --- */
 .tile--react {
-  /* Superfície da marca (não a cor de ação): azul vivo no claro, azul profundo no escuro. */
+  /* Superfície da marca (não a cor de ação), o mesmo azul nos dois temas. */
   --tile-bg: var(--color-surface-brand-default);
   grid-column: span 2;
   grid-row: span 2;
   border-color: transparent;
   background: var(--tile-bg);
   color: var(--color-text-on-brand);
-}
-
-[data-theme='dark'] .tile--react {
-  --tile-bg: var(--color-surface-brand-subtle);
 }
 
 .tile--react .tile__label,
