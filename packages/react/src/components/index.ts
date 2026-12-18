@@ -26,7 +26,7 @@ export { default as Container, default as G_Container } from './Container/Contai
 export { type ContainerProps } from './Container/Container.types';
 
 export { default as DatePicker, default as G_DatePicker } from './DatePicker';
-export { type DatePickerProps } from './DatePicker/DatePicker.types';
+export { type DatePickerProps, type DatePickerSingleProps, type DatePickerRangeProps } from './DatePicker/DatePicker.types';
 
 export { default as Dialog, default as G_Dialog } from './Dialog';
 export { type DialogProps } from './Dialog/Dialog.types';

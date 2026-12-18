@@ -10,6 +10,9 @@ import {
   applyDateMask,
   isValidDateFormat,
   validatePartialDate,
+  formatDateRange,
+  applyDateRangeMask,
+  splitDateRange,
 } from '../Utils/DateUtils';
 
 // Mock CSS module
@@ -22,29 +25,51 @@ vi.mock('../DatePicker.module.scss', () => ({
   },
 }));
 
+// Props recebidas pelo Calendar mockado, para conferir o que o DatePicker repassa
+const calendarProps = vi.hoisted(() => ({ current: {} as Record<string, unknown> }));
+
+type RangeArg = { from?: Date; to?: Date } | undefined;
+
 // Mock Calendar para isolar os testes do DatePicker
 vi.mock('../../Calendar/Calendar', () => ({
-  default: ({
-    onDaySelect,
-    onClear,
-    id,
-  }: {
-    onDaySelect: (d: Date) => void;
-    onClear: () => void;
+  default: (props: {
+    onDaySelect?: (d: Date) => void;
+    onClear?: () => void;
+    onRangeSelect?: (range: RangeArg) => void;
     id?: string;
-  }) => (
-    <div data-testid="calendar-mock" id={id}>
-      <button
-        data-testid="calendar-select-day"
-        onClick={() => onDaySelect(new Date(2024, 0, 15))}
-      >
-        Selecionar 15/01/2024
-      </button>
-      <button data-testid="calendar-clear" onClick={onClear}>
-        Limpar
-      </button>
-    </div>
-  ),
+  }) => {
+    calendarProps.current = props;
+    const { onDaySelect, onClear, onRangeSelect, id } = props;
+    return (
+      <div data-testid="calendar-mock" id={id}>
+        <button
+          data-testid="calendar-select-day"
+          onClick={() => onDaySelect?.(new Date(2024, 0, 15))}
+        >
+          Selecionar 15/01/2024
+        </button>
+        <button data-testid="calendar-clear" onClick={onClear}>
+          Limpar
+        </button>
+        {/* O react-day-picker marca o primeiro clique como { from: dia, to: dia } */}
+        <button
+          data-testid="calendar-range-start"
+          onClick={() => onRangeSelect?.({ from: new Date(2024, 0, 10), to: new Date(2024, 0, 10) })}
+        >
+          Início 10/01/2024
+        </button>
+        <button
+          data-testid="calendar-range-end"
+          onClick={() => onRangeSelect?.({ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) })}
+        >
+          Fim 20/01/2024
+        </button>
+        <button data-testid="calendar-range-clear" onClick={() => onRangeSelect?.(undefined)}>
+          Desmarcar intervalo
+        </button>
+      </div>
+    );
+  },
 }));
 
 // ---------------------------------------------------------------------------
@@ -251,6 +276,47 @@ describe('DateUtils', () => {
     it('retorna valid para data completa válida en-us', () => {
       expect(validatePartialDate('01/15/2024', 'en-us')).toBe('valid');
     });
+  });
+});
+
+describe('DateUtils de intervalo', () => {
+  it('formatDateRange formata início e fim', () => {
+    expect(formatDateRange({ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) })).toBe(
+      '10/01/2024 - 20/01/2024'
+    );
+  });
+
+  it('formatDateRange mostra só o início e o separador quando falta o fim', () => {
+    expect(formatDateRange({ from: new Date(2024, 0, 10), to: undefined })).toBe('10/01/2024 - ');
+  });
+
+  it('formatDateRange respeita o locale en-us', () => {
+    expect(
+      formatDateRange({ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) }, 'en-us')
+    ).toBe('01/10/2024 - 01/20/2024');
+  });
+
+  it('formatDateRange devolve string vazia sem início', () => {
+    expect(formatDateRange(null)).toBe('');
+    expect(formatDateRange({ from: undefined })).toBe('');
+  });
+
+  it('applyDateRangeMask monta as duas datas com o separador', () => {
+    expect(applyDateRangeMask('1001202420012024')).toBe('10/01/2024 - 20/01/2024');
+  });
+
+  it('applyDateRangeMask só acrescenta o separador a partir do 9º dígito', () => {
+    expect(applyDateRangeMask('10012024')).toBe('10/01/2024');
+    expect(applyDateRangeMask('100120242')).toBe('10/01/2024 - 2');
+  });
+
+  it('applyDateRangeMask limita a 16 dígitos e ignora o que não é dígito', () => {
+    expect(applyDateRangeMask('10/01/2024 - 20/01/20249999')).toBe('10/01/2024 - 20/01/2024');
+  });
+
+  it('splitDateRange separa início e fim', () => {
+    expect(splitDateRange('10/01/2024 - 20/01')).toEqual(['10/01/2024', '20/01']);
+    expect(splitDateRange('10/01')).toEqual(['10/01', '']);
   });
 });
 
@@ -763,6 +829,226 @@ describe('DatePicker', () => {
     it('aria-invalid é false quando não há erro', () => {
       render(<DatePicker />);
       expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'false');
+    });
+  });
+
+  describe('Modo intervalo (range)', () => {
+    const getInput = () => screen.getByRole('textbox', { name: /open calendar/i });
+    const openCalendar = async (user: ReturnType<typeof userEvent.setup>) => {
+      await user.click(getInput());
+      await waitFor(() => expect(screen.getByTestId('calendar-mock')).toBeInTheDocument());
+    };
+    const lastCall = (fn: ReturnType<typeof vi.fn>) => fn.mock.calls[fn.mock.calls.length - 1][0];
+
+    it('repassa mode="range" e o intervalo ao Calendar, sem onDaySelect', async () => {
+      const user = userEvent.setup();
+      const range = { from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) };
+      render(<DatePicker mode="range" value={range} />);
+
+      await openCalendar(user);
+      expect(calendarProps.current.mode).toBe('range');
+      expect(calendarProps.current.selectedRange).toBe(range);
+      expect(calendarProps.current.onDaySelect).toBeUndefined();
+    });
+
+    it('repassa mode="single" ao Calendar por padrão', async () => {
+      const user = userEvent.setup();
+      render(<DatePicker />);
+
+      await openCalendar(user);
+      expect(calendarProps.current.mode).toBe('single');
+      expect(calendarProps.current.onRangeSelect).toBeUndefined();
+    });
+
+    it('usa placeholder e maxLength de intervalo', () => {
+      render(<DatePicker mode="range" />);
+      const input = screen.getByPlaceholderText('DD/MM/YYYY - DD/MM/YYYY');
+      expect(input).toHaveAttribute('maxLength', '23');
+    });
+
+    it('usa placeholder de intervalo no locale en-us', () => {
+      render(<DatePicker mode="range" locale="en-us" />);
+      expect(screen.getByPlaceholderText('MM/DD/YYYY - MM/DD/YYYY')).toBeInTheDocument();
+    });
+
+    it('no primeiro clique chama onChange só com o início e mantém o calendário aberto', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(<DatePicker mode="range" onChange={onChange} />);
+
+      await openCalendar(user);
+      await user.click(screen.getByTestId('calendar-range-start'));
+
+      expect(lastCall(onChange)).toEqual({ from: new Date(2024, 0, 10), to: undefined });
+      expect(getInput()).toHaveValue('10/01/2024 - ');
+      expect(screen.getByTestId('calendar-mock')).toBeInTheDocument();
+    });
+
+    it('no segundo clique chama onChange com o intervalo e fecha o calendário', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(<DatePicker mode="range" onChange={onChange} />);
+
+      await openCalendar(user);
+      await user.click(screen.getByTestId('calendar-range-start'));
+      await user.click(screen.getByTestId('calendar-range-end'));
+
+      expect(lastCall(onChange)).toEqual({ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) });
+      expect(getInput()).toHaveValue('10/01/2024 - 20/01/2024');
+      await waitFor(() => expect(screen.queryByTestId('calendar-mock')).not.toBeInTheDocument());
+    });
+
+    it('chama onChange com null quando o intervalo é desmarcado no calendário', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(
+        <DatePicker
+          mode="range"
+          defaultValue={{ from: new Date(2024, 0, 10), to: undefined }}
+          onChange={onChange}
+        />
+      );
+
+      await openCalendar(user);
+      await user.click(screen.getByTestId('calendar-range-clear'));
+
+      expect(lastCall(onChange)).toBeNull();
+      expect(getInput()).toHaveValue('');
+    });
+
+    it('aplica o intervalo digitado e chama onChange', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(<DatePicker mode="range" onChange={onChange} />);
+
+      await user.click(getInput());
+      await user.type(getInput(), '1001202420012024');
+
+      expect(getInput()).toHaveValue('10/01/2024 - 20/01/2024');
+      expect(lastCall(onChange)).toEqual({ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) });
+    });
+
+    it('aceita início e fim no mesmo dia pela digitação', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(<DatePicker mode="range" onChange={onChange} />);
+
+      await user.click(getInput());
+      await user.type(getInput(), '1001202410012024');
+
+      expect(lastCall(onChange)).toEqual({ from: new Date(2024, 0, 10), to: new Date(2024, 0, 10) });
+    });
+
+    it('exibe erro e chama onChange com null quando o fim é anterior ao início', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(<DatePicker mode="range" onChange={onChange} />);
+
+      await user.click(getInput());
+      await user.type(getInput(), '2001202410012024');
+
+      expect(screen.getByText('A data final não pode ser anterior à inicial')).toBeInTheDocument();
+      expect(getInput()).toHaveAttribute('aria-invalid', 'true');
+      expect(lastCall(onChange)).toBeNull();
+    });
+
+    it('exibe a mensagem de ordem em inglês no locale en-us', async () => {
+      const user = userEvent.setup();
+      render(<DatePicker mode="range" locale="en-us" />);
+
+      await user.click(getInput());
+      await user.type(getInput(), '0120202401102024');
+
+      expect(screen.getByText('End date cannot be before start date')).toBeInTheDocument();
+    });
+
+    it('exibe erro de intervalo permitido quando uma das datas está fora de minDate/maxDate', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(
+        <DatePicker
+          mode="range"
+          minDate={new Date(2024, 0, 5)}
+          maxDate={new Date(2024, 0, 31)}
+          onChange={onChange}
+        />
+      );
+
+      await user.click(getInput());
+      await user.type(getInput(), '1001202410022024');
+
+      expect(screen.getByText('Data fora do intervalo permitido')).toBeInTheDocument();
+      expect(lastCall(onChange)).toBeNull();
+    });
+
+    it('exibe erro de data inválida na data final', async () => {
+      const user = userEvent.setup();
+      render(<DatePicker mode="range" />);
+
+      await user.click(getInput());
+      await user.type(getInput(), '1001202432');
+
+      expect(screen.getByText('Data inválida')).toBeInTheDocument();
+    });
+
+    it('limpa o valor ao apagar todo o texto', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(
+        <DatePicker
+          mode="range"
+          defaultValue={{ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) }}
+          onChange={onChange}
+        />
+      );
+
+      await user.clear(getInput());
+
+      expect(lastCall(onChange)).toBeNull();
+      expect(getInput()).toHaveValue('');
+    });
+
+    it('exibe o defaultValue no modo não controlado', () => {
+      render(
+        <DatePicker
+          mode="range"
+          defaultValue={{ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) }}
+        />
+      );
+      expect(getInput()).toHaveValue('10/01/2024 - 20/01/2024');
+    });
+
+    it('acompanha o value no modo controlado', () => {
+      const { rerender } = render(
+        <DatePicker mode="range" value={{ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) }} />
+      );
+      expect(getInput()).toHaveValue('10/01/2024 - 20/01/2024');
+
+      rerender(<DatePicker mode="range" value={null} />);
+      expect(getInput()).toHaveValue('');
+    });
+
+    it('Enter mantém o calendário aberto enquanto falta a data final', async () => {
+      const user = userEvent.setup();
+      render(<DatePicker mode="range" defaultValue={{ from: new Date(2024, 0, 10), to: undefined }} />);
+
+      await openCalendar(user);
+      await user.keyboard('{Enter}');
+      expect(screen.getByTestId('calendar-mock')).toBeInTheDocument();
+    });
+
+    it('Enter fecha o calendário quando o intervalo está completo', async () => {
+      const user = userEvent.setup();
+      render(
+        <DatePicker
+          mode="range"
+          defaultValue={{ from: new Date(2024, 0, 10), to: new Date(2024, 0, 20) }}
+        />
+      );
+
+      await openCalendar(user);
+      await user.keyboard('{Enter}');
+      await waitFor(() => expect(screen.queryByTestId('calendar-mock')).not.toBeInTheDocument());
     });
   });
 });

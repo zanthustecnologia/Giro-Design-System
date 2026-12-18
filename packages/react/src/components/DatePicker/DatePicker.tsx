@@ -6,11 +6,28 @@ import Calendar from '../Calendar/Calendar';
 import Popover from '../Popover';
 import TextField from '../TextField';
 import styles from './DatePicker.module.scss';
-import { formatDate, parseDate, applyDateMask, isValidDateFormat, validatePartialDate, isDateInRange } from './Utils/DateUtils';
+import {
+  formatDate,
+  parseDate,
+  applyDateMask,
+  isValidDateFormat,
+  validatePartialDate,
+  isDateInRange,
+  formatDateRange,
+  applyDateRangeMask,
+  splitDateRange,
+  DATE_LENGTH,
+  DATE_RANGE_LENGTH,
+} from './Utils/DateUtils';
 
 import type { DatePickerProps } from './DatePicker.types';
+import type { DateRange } from '../Calendar/Calendar.types';
+
+type DatePickerValue = Date | DateRange | null;
+type InternalError = '' | 'invalid' | 'range' | 'order';
 
 const DatePicker: React.FC<DatePickerProps> = ({
+  mode = 'single',
   locale = 'pt-br',
   calendarSide = 'bottom',
   calendarAlign = 'start',
@@ -37,26 +54,43 @@ const DatePicker: React.FC<DatePickerProps> = ({
 
   const containerStyle = { '--giro-scale': scale } as React.CSSProperties;
 
+  const isRange = mode === 'range';
+  const emitChange = onChange as ((next: DatePickerValue) => void) | undefined;
+
   const isControlled = value !== undefined;
-  const [internalDate, setInternalDate] = useState<Date | null>(defaultValue || null);
+  const [internalValue, setInternalValue] = useState<DatePickerValue>(defaultValue || null);
   const [tempInputValue, setTempInputValue] = useState<string>('');
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const [internalError, setInternalError] = useState<string>('');
+  const [internalError, setInternalError] = useState<InternalError>('');
   const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const wrapperRef = useRef<HTMLDivElement>(null);
 
-  const currentSelectedDate = isControlled ? value : internalDate;
+  const currentValue = (isControlled ? value : internalValue) ?? null;
+  const currentSelectedDate = isRange ? null : (currentValue as Date | null);
+  const currentRange = isRange ? (currentValue as DateRange | null) : null;
+  const isRangeComplete = !!(currentRange?.from && currentRange?.to);
   const hasValidationError = !!(externalError || internalError);
-  const displayValue = isEditing ? tempInputValue : (currentSelectedDate ? formatDate(currentSelectedDate, locale) : '');
+  const formattedValue = isRange
+    ? formatDateRange(currentRange, locale)
+    : (currentSelectedDate ? formatDate(currentSelectedDate, locale) : '');
+  const displayValue = isEditing ? tempInputValue : formattedValue;
+
+  const datePlaceholder = locale === 'en-us' ? 'MM/DD/YYYY' : 'DD/MM/YYYY';
+  const placeholder = isRange ? `${datePlaceholder} - ${datePlaceholder}` : datePlaceholder;
 
   const invalidDateMessage = locale === 'en-us' ? 'Invalid date' : 'Data inválida';
   const outOfRangeMessage = locale === 'en-us' ? 'Date out of allowed range' : 'Data fora do intervalo permitido';
+  const invalidOrderMessage = locale === 'en-us'
+    ? 'End date cannot be before start date'
+    : 'A data final não pode ser anterior à inicial';
   const internalErrorText = internalError === 'invalid'
     ? invalidDateMessage
     : internalError === 'range'
       ? outOfRangeMessage
-      : '';
+      : internalError === 'order'
+        ? invalidOrderMessage
+        : '';
   const combinedHelperText = internalErrorText
     ? internalErrorText
     : externalError && helperText
@@ -80,18 +114,28 @@ const DatePicker: React.FC<DatePickerProps> = ({
     };
   }, [isCalendarOpen]);
 
-  const handleDateChange = useCallback((newDate: Date | null) => {
+  const commitValue = useCallback((next: DatePickerValue) => {
     if (!isControlled) {
-      setInternalDate(newDate);
+      setInternalValue(next);
     }
-    onChange?.(newDate);
+    emitChange?.(next);
     setIsEditing(false);
     setTempInputValue('');
     setInternalError('');
-    if (newDate) {
-      setCurrentDate(newDate);
+  }, [isControlled, emitChange]);
+
+  const handleDateChange = useCallback((next: DatePickerValue) => {
+    commitValue(next);
+    const monthDate = next instanceof Date ? next : next?.from;
+    if (monthDate) {
+      setCurrentDate(monthDate);
     }
-  }, [isControlled, onChange]);
+  }, [commitValue]);
+
+  const clearValueKeepingText = () => {
+    if (!isControlled) setInternalValue(null);
+    emitChange?.(null);
+  };
 
   const handleIconClick = () => {
     if (!showCalendar) return;
@@ -101,6 +145,19 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { key } = event;
 
+    if (key === 'Enter' && isRange) {
+      if (isCalendarOpen) {
+        if (isRangeComplete) setIsCalendarOpen(false);
+        event.preventDefault();
+        return;
+      }
+      if (showCalendar) {
+        setIsCalendarOpen(true);
+        event.preventDefault();
+        return;
+      }
+    }
+
     if (key === 'Enter') {
       if (isCalendarOpen) {
         if (currentSelectedDate) {
@@ -108,7 +165,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           event.preventDefault();
           return;
         }
-        if (tempInputValue.length === 10 && isValidDateFormat(tempInputValue, locale)) {
+        if (tempInputValue.length === DATE_LENGTH && isValidDateFormat(tempInputValue, locale)) {
           const parsedDate = parseDate(tempInputValue, locale);
           if (parsedDate && !isNaN(parsedDate.getTime())) {
             if (!isDateInRange(parsedDate, minDate, maxDate)) {
@@ -155,13 +212,72 @@ const DatePicker: React.FC<DatePickerProps> = ({
     handleDateChange(newSelectedDate);
   };
 
+  const handleRangeSelect = (range: DateRange | undefined) => {
+    if (!range?.from) {
+      commitValue(null);
+      return;
+    }
+    const isSameDay = !!range.to && range.to.getTime() === range.from.getTime();
+    const next: DateRange = { from: range.from, to: isSameDay ? undefined : range.to };
+    commitValue(next);
+    if (next.to) setIsCalendarOpen(false);
+  };
+
   const handleFocus = () => {
     if (!disabled && showCalendar) {
       setIsCalendarOpen(true);
     }
   };
 
+  const handleRangeTextChange = (text: string) => {
+    const maskedValue = applyDateRangeMask(text, locale);
+
+    setTempInputValue(maskedValue);
+    setIsEditing(true);
+
+    if (maskedValue === '') {
+      setInternalError('');
+      handleDateChange(null);
+      setCurrentDate(new Date());
+      return;
+    }
+
+    const [startText, endText] = splitDateRange(maskedValue);
+    const startResult = validatePartialDate(startText, locale);
+    const endResult = endText ? validatePartialDate(endText, locale) : 'incomplete';
+
+    if (startResult === 'invalid' || endResult === 'invalid') {
+      setInternalError('invalid');
+      if (maskedValue.length === DATE_RANGE_LENGTH) clearValueKeepingText();
+      return;
+    }
+
+    setInternalError('');
+    if (maskedValue.length !== DATE_RANGE_LENGTH) return;
+
+    const from = parseDate(startText, locale);
+    const to = parseDate(endText, locale);
+    if (!from || !to) return;
+
+    if (!isDateInRange(from, minDate, maxDate) || !isDateInRange(to, minDate, maxDate)) {
+      setInternalError('range');
+      clearValueKeepingText();
+      return;
+    }
+    if (to.getTime() < from.getTime()) {
+      setInternalError('order');
+      clearValueKeepingText();
+      return;
+    }
+    handleDateChange({ from, to });
+  };
+
   const handleTextFieldChange = (value: string) => {
+    if (isRange) {
+      handleRangeTextChange(value);
+      return;
+    }
+
     const maskedValue = applyDateMask(value, locale);
 
     setTempInputValue(maskedValue);
@@ -178,19 +294,15 @@ const DatePicker: React.FC<DatePickerProps> = ({
 
     if (result === 'invalid') {
       setInternalError('invalid');
-      if (maskedValue.length === 10) {
-        if (!isControlled) setInternalDate(null);
-        onChange?.(null);
-      }
+      if (maskedValue.length === DATE_LENGTH) clearValueKeepingText();
     } else if (result === 'valid') {
       setInternalError('');
-      if (maskedValue.length === 10) {
+      if (maskedValue.length === DATE_LENGTH) {
         const parsedDate = parseDate(maskedValue, locale);
         if (parsedDate) {
           if (!isDateInRange(parsedDate, minDate, maxDate)) {
             setInternalError('range');
-            if (!isControlled) setInternalDate(null);
-            onChange?.(null);
+            clearValueKeepingText();
             return;
           }
           handleDateChange(parsedDate);
@@ -238,14 +350,14 @@ const DatePicker: React.FC<DatePickerProps> = ({
               helperText={!hasValidationError ? (helperText || undefined) : undefined}
               errorMessage={hasValidationError ? combinedHelperText : undefined}
               error={hasValidationError ? true : undefined}
-              maxLength={10}
+              maxLength={isRange ? DATE_RANGE_LENGTH : DATE_LENGTH}
               required={required}
               label={label}
               disabled={disabled}
               scale={scale}
               id={fieldId}
               data-testid={testId}
-              placeholder={locale === 'en-us' ? 'MM/DD/YYYY' : 'DD/MM/YYYY'}
+              placeholder={placeholder}
               aria-label="Open calendar"
               aria-expanded={showCalendar && isCalendarOpen}
               aria-controls={calendarId}
@@ -255,20 +367,29 @@ const DatePicker: React.FC<DatePickerProps> = ({
           }
           content={
             <Calendar
-              selected={currentSelectedDate}
+              {...(isRange
+                ? {
+                  mode: 'range' as const,
+                  selectedRange: currentRange,
+                  onRangeSelect: handleRangeSelect,
+                }
+                : {
+                  mode: 'single' as const,
+                  selected: currentSelectedDate,
+                  onDaySelect: handleDaySelect,
+                  onClear: () => {
+                    handleDateChange(null);
+                    setCurrentDate(new Date());
+                  },
+                })}
               currentDate={currentDate}
               onDateChange={setCurrentDate}
-              onDaySelect={handleDaySelect}
               locale={locale}
               format={locale === 'en-us' ? 'mm/dd/yyyy' : 'dd/mm/yyyy'}
               minDate={minDate}
               maxDate={maxDate}
               scale={scale}
               id={calendarId}
-              onClear={() => {
-                handleDateChange(null);
-                setCurrentDate(new Date());
-              }}
             /> 
           }
           side={calendarSide}

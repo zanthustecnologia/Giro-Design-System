@@ -1,7 +1,7 @@
 import { DatePicker } from '@giro-ds/react';
 import React, { useState } from 'react';
 
-import type { DatePickerProps } from '@giro-ds/react';
+import type { DatePickerProps, DatePickerRangeProps, DatePickerSingleProps, DateRange } from '@giro-ds/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta: Meta<typeof DatePicker> = {
@@ -16,6 +16,15 @@ const meta: Meta<typeof DatePicker> = {
     // layout: 'centered',
   },
   argTypes: {
+    mode: {
+      control: { type: 'select' },
+      options: ['single', 'range'],
+      description: 'Modo de seleção: uma data (`single`) ou um intervalo de datas (`range`). No modo `range`, `value`, `defaultValue` e `onChange` usam `DateRange` (`{ from, to }`).',
+      table: {
+        type: { summary: "'single' | 'range'" },
+        defaultValue: { summary: 'single' },
+      },
+    },
     locale: {
       control: { type: 'select' },
       options: ['pt-br', 'en-us'],
@@ -108,7 +117,7 @@ const ControlledTemplate = (args: DatePickerProps) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   return (
     <DatePicker
-      {...args}
+      {...(args as DatePickerSingleProps)}
       minDate={toDate(args.minDate)}
       maxDate={toDate(args.maxDate)}
       value={selectedDate}
@@ -201,3 +210,30 @@ export const Escalas: Story = {
     </div>
   ),
 };
+
+// Template para o modo de intervalo (controlado)
+const RangeTemplate = (args: DatePickerProps) => {
+  const [range, setRange] = useState<DateRange | null>(null);
+  return (
+    <DatePicker
+      {...(args as DatePickerRangeProps)}
+      mode="range"
+      minDate={toDate(args.minDate)}
+      maxDate={toDate(args.maxDate)}
+      value={range}
+      onChange={setRange}
+    />
+  );
+};
+
+export const IntervaloDeDatas: Story = {
+  render: RangeTemplate,
+  args: {
+    mode: 'range',
+    locale: 'pt-br',
+    calendarSide: 'bottom',
+    label: 'Período',
+    helperText: 'Selecione a data inicial e a final',
+  },
+};
+IntervaloDeDatas.storyName = 'Intervalo de datas';

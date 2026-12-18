@@ -1,5 +1,13 @@
 import { Locale } from '../../../types/common.types';
 
+import type { DateRange } from '../../Calendar/Calendar.types';
+
+export const RANGE_SEPARATOR = ' - ';
+
+export const DATE_LENGTH = 10;
+
+export const DATE_RANGE_LENGTH = DATE_LENGTH * 2 + RANGE_SEPARATOR.length;
+
 export function formatDate(date: Date, locale: Locale = 'pt-br'): string {
   if (!date || !(date instanceof Date)) {
     return '';
@@ -124,4 +132,25 @@ export function isDateInRange(date: Date, minDate?: Date, maxDate?: Date): boole
   }
 
   return true;
+}
+
+export function formatDateRange(range: DateRange | null | undefined, locale: Locale = 'pt-br'): string {
+  if (!range?.from) return '';
+  const start = formatDate(range.from, locale) + RANGE_SEPARATOR;
+  return range.to ? start + formatDate(range.to, locale) : start;
+}
+
+export function applyDateRangeMask(value: string, locale: Locale = 'pt-br'): string {
+  const digits = value.replace(/\D/g, '').slice(0, 16);
+  const start = applyDateMask(digits.slice(0, 8), locale);
+  if (digits.length <= 8) return start;
+  return start + RANGE_SEPARATOR + applyDateMask(digits.slice(8), locale);
+}
+
+export function splitDateRange(value: string): [string, string] {
+  const start = value.slice(0, DATE_LENGTH);
+  const end = value.length > DATE_LENGTH + RANGE_SEPARATOR.length
+    ? value.slice(DATE_LENGTH + RANGE_SEPARATOR.length)
+    : '';
+  return [start, end];
 }

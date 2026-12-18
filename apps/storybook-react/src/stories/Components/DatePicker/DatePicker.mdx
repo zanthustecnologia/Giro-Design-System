@@ -83,6 +83,20 @@ Datas anteriores à data mínima ficam desabilitadas no calendário, prevenindo 
 
 <Canvas of={DatePickerStories.ComRestricaoDeDatas} />
 
+### Intervalo de datas
+
+Com `mode="range"`, o DatePicker seleciona um intervalo, como o Calendar no mesmo modo. No calendário, o primeiro clique define a data inicial e o segundo, a final; o calendário fecha quando o intervalo fica completo. No campo, digite as duas datas (`DD/MM/AAAA - DD/MM/AAAA`).
+
+Nesse modo, `value`, `defaultValue` e `onChange` usam `DateRange` (`{ from, to }`). Enquanto só a data inicial foi escolhida no calendário, o `onChange` recebe `{ from, to: undefined }`. Ao limpar o campo, ou se o intervalo digitado for inválido, ele recebe `null`. `minDate` e `maxDate` valem para as duas datas, e a data final não pode ser anterior à inicial.
+
+```tsx
+const [period, setPeriod] = useState<DateRange | null>(null);
+
+<DatePicker mode="range" label="Período" value={period} onChange={setPeriod} />
+```
+
+<Canvas of={DatePickerStories.IntervaloDeDatas} />
+
 <div style={{ marginTop: '48px' }} />
 
 ## O que fazer e não fazer
