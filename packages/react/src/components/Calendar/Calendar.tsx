@@ -5,11 +5,12 @@ import {
   ChevronUp16Regular,
 } from "@fluentui/react-icons";
 import clsx from "clsx";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { DayPicker } from "react-day-picker";
 import { enUS, ptBR } from "react-day-picker/locale";
 
 import styles from "./Calendar.module.scss";
+import { getCalendarDayFocusTarget } from "./calendarFocus";
 
 import type { CalendarProps } from "./Calendar.types";
 import type { DateRange, MonthCaptionProps } from "react-day-picker";
@@ -42,13 +43,25 @@ interface GridPickerContext {
   view: GridView;
   intlLocale: string;
   onYearLabelClick: () => void;
+  yearButtonRef: React.RefObject<HTMLButtonElement | null>;
 }
+
+/** Para onde mover o foco depois que a visão (dias/meses/anos) for renderizada. */
+type PendingFocus = "overlay" | "days" | "caption" | { overlayIndex: number };
+
+/** Procura, a partir de `start`, a próxima célula habilitada andando de `step` em `step`. */
+const findEnabledCell = (cells: HTMLButtonElement[], start: number, step: number) => {
+  for (let i = start; i >= 0 && i < cells.length; i += step) {
+    if (!cells[i].disabled) return cells[i];
+  }
+  return undefined;
+};
 
 const GridCtx = createContext<GridPickerContext | null>(null);
 
-const GridMonthCaption = ({ calendarMonth, displayIndex: _displayIndex, ...divProps }: MonthCaptionProps) => {
+const GridMonthCaption = ({ calendarMonth, displayIndex, ...divProps }: MonthCaptionProps) => {
   const ctx = useContext(GridCtx);
-  const { view, intlLocale, onYearLabelClick } = ctx ?? ({} as GridPickerContext);
+  const { view, intlLocale, onYearLabelClick, yearButtonRef } = ctx ?? ({} as GridPickerContext);
   const date = calendarMonth.date;
   const monthLabel = new Intl.DateTimeFormat(intlLocale, { month: "long" }).format(date);
   const yearLabel = String(date.getFullYear());
@@ -59,6 +72,8 @@ const GridMonthCaption = ({ calendarMonth, displayIndex: _displayIndex, ...divPr
         {monthLabel}
       </span>
       <button
+        // Só o primeiro mês exibido recebe a ref: é para ele que o foco volta ao fechar a grade
+        ref={displayIndex === 0 ? yearButtonRef : undefined}
         type="button"
         className={styles.caption_grid_btn}
         aria-pressed={view === "years"}
@@ -122,6 +137,48 @@ const Calendar = ({
   const [yearPageStart, setYearPageStart] = useState<number>(
     () => (currentDate ?? defaultMonth ?? new Date()).getFullYear() - 9
   );
+
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const dayPickerRef = useRef<HTMLDivElement>(null);
+  const gridCellsRef = useRef<HTMLDivElement>(null);
+  const yearButtonRef = useRef<HTMLButtonElement | null>(null);
+  const pendingFocusRef = useRef<PendingFocus | null>(null);
+
+  // Só move o foco se ele já estiver dentro do calendário, para não roubar o foco de outro lugar
+  const requestFocus = (target: PendingFocus) => {
+    if (wrapperRef.current?.contains(document.activeElement)) {
+      pendingFocusRef.current = target;
+    }
+  };
+
+  // Com a grade de mês/ano aberta (aria-modal), os dias por baixo ficam inertes:
+  // fora da ordem de Tab e da árvore de acessibilidade. Precisa rodar antes do efeito de foco.
+  useEffect(() => {
+    dayPickerRef.current?.toggleAttribute("inert", gridView !== "days");
+  }, [gridView]);
+
+  // Aplica o foco pendente depois que a nova visão foi renderizada
+  useEffect(() => {
+    const target = pendingFocusRef.current;
+    if (!target) return;
+    pendingFocusRef.current = null;
+
+    if (target === "caption") {
+      yearButtonRef.current?.focus();
+      return;
+    }
+    if (target === "days") {
+      getCalendarDayFocusTarget(wrapperRef.current)?.focus();
+      return;
+    }
+    const cells = Array.from(gridCellsRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+    const cell =
+      target === "overlay"
+        ? (cells.find((c) => c.tabIndex === 0) ?? findEnabledCell(cells, 0, 1))
+        : (findEnabledCell(cells, Math.min(target.overlayIndex, cells.length - 1), -1) ??
+          findEnabledCell(cells, 0, 1));
+    cell?.focus();
+  });
 
   const resolvedSelected =
     selected !== undefined
@@ -199,6 +256,7 @@ const Calendar = ({
     const newDate = new Date(displayedYear, monthIndex, 1);
     setInternalDisplayMonth(newDate);
     onDateChange?.(newDate);
+    requestFocus("days");
     setGridView("days");
   };
 
@@ -206,12 +264,20 @@ const Calendar = ({
     const newDate = new Date(year, displayedMonthIndex, 1);
     setInternalDisplayMonth(newDate);
     onDateChange?.(newDate);
+    requestFocus("overlay");
     setGridView("months");
   };
 
   const handleYearLabelClick = () => {
     setYearPageStart(displayedYear - 9);
-    setGridView((v) => (v === "years" ? "days" : "years"));
+    const next: GridView = gridView === "years" ? "days" : "years";
+    requestFocus(next === "years" ? "overlay" : "caption");
+    setGridView(next);
+  };
+
+  const closeGridView = () => {
+    requestFocus("caption");
+    setGridView("days");
   };
 
   const clampedYearPageStart = Math.max(startYear, yearPageStart);
@@ -221,6 +287,60 @@ const Calendar = ({
 
   const canGoPrevYears = clampedYearPageStart - YEARS_PER_PAGE >= startYear;
   const canGoNextYears = clampedYearPageStart + YEARS_PER_PAGE <= endYear;
+
+  // Escape na grade de mês/ano fecha só a grade e devolve o foco ao botão do ano
+  const handleOverlayKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeGridView();
+  };
+
+  // Setas, Home/End e (na grade de anos) PageUp/PageDown, no padrão de grid da WAI-ARIA
+  const handleGridCellsKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const cells = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button"));
+    const current = cells.indexOf(document.activeElement as HTMLButtonElement);
+    if (current === -1) return;
+
+    const columns =
+      getComputedStyle(event.currentTarget).gridTemplateColumns.split(" ").filter(Boolean).length || 4;
+
+    let next: HTMLButtonElement | undefined;
+    switch (event.key) {
+      case "ArrowLeft":
+        next = findEnabledCell(cells, current - 1, -1);
+        break;
+      case "ArrowRight":
+        next = findEnabledCell(cells, current + 1, 1);
+        break;
+      case "ArrowUp":
+        next = findEnabledCell(cells, current - columns, -columns);
+        break;
+      case "ArrowDown":
+        next = findEnabledCell(cells, current + columns, columns);
+        break;
+      case "Home":
+        next = findEnabledCell(cells, 0, 1);
+        break;
+      case "End":
+        next = findEnabledCell(cells, cells.length - 1, -1);
+        break;
+      case "PageUp":
+      case "PageDown": {
+        if (gridView !== "years") return;
+        event.preventDefault();
+        const forward = event.key === "PageDown";
+        if (forward ? !canGoNextYears : !canGoPrevYears) return;
+        pendingFocusRef.current = { overlayIndex: current };
+        setYearPageStart(clampedYearPageStart + (forward ? YEARS_PER_PAGE : -YEARS_PER_PAGE));
+        return;
+      }
+      default:
+        return;
+    }
+    event.preventDefault();
+    next?.focus();
+  };
 
   const monthsGrid = Array.from({ length: 12 }, (_, i) => ({
     index: i,
@@ -232,10 +352,17 @@ const Calendar = ({
         new Date(displayedYear, i, 1) > new Date(endMonth.getFullYear(), endMonth.getMonth(), 1)),
   }));
 
+  // Roving tabindex nas grades: só a célula ativa (ou a primeira habilitada) entra na ordem de Tab
+  const tabbableMonthIndex =
+    monthsGrid.find((m) => m.index === displayedMonthIndex && !m.disabled)?.index ??
+    monthsGrid.find((m) => !m.disabled)?.index;
+  const tabbableYear = yearsInPage.includes(displayedYear) ? displayedYear : yearsInPage[0];
+
   const gridCtxValue: GridPickerContext = {
     view: gridView,
     intlLocale,
     onYearLabelClick: handleYearLabelClick,
+    yearButtonRef,
   };
 
   const sharedDayPickerProps = {
@@ -258,7 +385,9 @@ const Calendar = ({
 
   return (
     <GridCtx.Provider value={gridCtxValue}>
-      <div className={clsx(styles.calendar_grid_wrapper, className)} style={{ ...containerStyle, ...style }}>
+      <div ref={wrapperRef} className={clsx(styles.calendar_grid_wrapper, className)} style={{ ...containerStyle, ...style }}>
+        {/* display: contents mantém o layout; o wrapper existe só para receber `inert` */}
+        <div ref={dayPickerRef} style={{ display: "contents" }}>
         {mode === "range" ? (
           <DayPicker
             id={id}
@@ -278,12 +407,17 @@ const Calendar = ({
             onSelect={handleSelect}
           />
         )}
+        </div>
         {gridView !== "days" && (
+          // Escape é tratado aqui por delegação: o foco está sempre em um dos botões do overlay
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
           <div
             className={`${styles.gridOverlay}${gridView === "years" ? ` ${styles.gridOverlayYears}` : ""}`}
             role="dialog"
             aria-modal="true"
             aria-label={gridView === "months" ? "Selecione o mês" : "Selecione o ano"}
+            data-calendar-overlay=""
+            onKeyDown={handleOverlayKeyDown}
           >
             {gridView === "months" && (
               <>
@@ -294,7 +428,7 @@ const Calendar = ({
                   <button
                     type="button"
                     className={styles.caption_grid_btn}
-                    onClick={() => setGridView("days")}
+                    onClick={closeGridView}
                     aria-label="Fechar seleção de mês"
                   >
                     {displayedYear}
@@ -306,12 +440,15 @@ const Calendar = ({
                     </span>
                   </button>
                 </div>
-                <div className={styles.gridCells}>
+                {/* Delegação das setas para os botões (roving tabindex); o container não recebe foco */}
+                {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+                <div ref={gridCellsRef} className={styles.gridCells} onKeyDown={handleGridCellsKeyDown}>
                   {monthsGrid.map(({ index, label, disabled: monthDisabled }) => (
                     <button
                       key={index}
                       type="button"
                       disabled={monthDisabled}
+                      tabIndex={index === tabbableMonthIndex ? 0 : -1}
                       className={`${styles.gridCell}${displayedMonthIndex === index ? ` ${styles.gridCellActive}` : ""}`}
                       onClick={() => handleGridMonthSelect(index)}
                     >
@@ -330,7 +467,7 @@ const Calendar = ({
                   <button
                     type="button"
                     className={styles.caption_grid_btn}
-                    onClick={() => setGridView("days")}
+                    onClick={closeGridView}
                     aria-label="Fechar seleção de ano"
                   >
                     {displayedYear}
@@ -362,11 +499,17 @@ const Calendar = ({
                     </button>
                   </div>
                 </div>
-                <div className={`${styles.gridCells} ${styles.gridCellsYears}`}>
+                {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+                <div
+                  ref={gridCellsRef}
+                  className={`${styles.gridCells} ${styles.gridCellsYears}`}
+                  onKeyDown={handleGridCellsKeyDown}
+                >
                   {yearsInPage.map((year) => (
                     <button
                       key={year}
                       type="button"
+                      tabIndex={year === tabbableYear ? 0 : -1}
                       className={`${styles.gridCell}${displayedYear === year ? ` ${styles.gridCellActive}` : ""}`}
                       onClick={() => handleGridYearSelect(year)}
                     >

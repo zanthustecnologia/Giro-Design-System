@@ -61,13 +61,19 @@ Ao alterar o idioma para inglês, o formato da data e os textos do calendário s
 
 ### Calendário à direita
 
-O calendário pode ser ancorado à direita do campo quando o layout exige que ele não extrapole a borda esquerda da tela.
+O calendário pode ser ancorado à direita do campo (`calendarAlign="end"`) quando o layout exige que ele não extrapole a borda esquerda da tela.
 
 <Canvas of={DatePickerStories.AlinhamentoDireita} />
 
 ### Com erro
 
-Quando o campo é obrigatório e não preenchido, uma mensagem de erro é exibida abaixo do campo.
+Use `error` para sinalizar o erro vindo do formulário (react-hook-form, formik etc.) e `errorMessage` para o texto exibido no lugar do `helperText`. A prioridade das mensagens é a mesma do `TextField`:
+
+1. erro externo (`error` + `errorMessage`);
+2. validação interna do campo ("Data inválida", "Data fora do intervalo permitido");
+3. `helperText`.
+
+Com `error` sem `errorMessage`, o campo fica em estado de erro e mostra a validação interna, se houver, ou o `helperText`.
 
 <Canvas of={DatePickerStories.ComErro} />
 
@@ -96,6 +102,65 @@ const [period, setPeriod] = useState<DateRange | null>(null);
 ```
 
 <Canvas of={DatePickerStories.IntervaloDeDatas} />
+
+<div style={{ marginTop: '48px' }} />
+
+## Acessibilidade e teclado
+
+- O nome acessível do campo vem do `label`. Sem `label`, use um `<label htmlFor>` externo apontando para o `id` do DatePicker; sem nenhum dos dois, o campo recebe o nome "Data" (ou "Date" em `en-us`).
+- O `id` e o `ref` chegam ao `<input>`, então o foco por `ref` (como o `setFocus` do react-hook-form) e o foco no primeiro erro funcionam.
+- O texto de ajuda e a mensagem de erro são ligados ao campo por `aria-describedby`, e o campo recebe `aria-invalid` quando há erro.
+
+**No campo**
+
+| Tecla | Ação |
+| --- | --- |
+| `↓` ou `Alt+↓` | Abre o calendário e leva o foco para o dia selecionado (ou para hoje) |
+| `↑` | Leva o foco para o calendário quando ele está desenhado acima do campo |
+| `Enter` | Abre o calendário; com ele aberto, confirma a data digitada |
+| `Esc` | Fecha o calendário |
+| `Tab` / `Shift+Tab` | Saem do campo normalmente e fecham o calendário |
+| Dígitos | Digitam a data; a máscara (`DD/MM/AAAA` ou `MM/DD/YYYY`) é aplicada sozinha, inclusive ao colar |
+
+**No calendário**
+
+| Tecla | Ação |
+| --- | --- |
+| Setas | Movem o foco entre os dias |
+| `Home` / `End` | Início e fim da semana |
+| `PageUp` / `PageDown` | Mês anterior e próximo mês (com `Shift`, ano anterior e próximo ano) |
+| `Enter` ou `Espaço` | Seleciona o dia, fecha o calendário e devolve o foco ao campo |
+| `Tab` / `Shift+Tab` | Percorrem os controles (mês anterior, próximo mês, ano e dia). No último, `Tab` fecha o calendário e segue para o próximo componente da página; no primeiro, `Shift+Tab` fecha e volta para o campo |
+| `Esc` | Fecha o calendário e devolve o foco ao campo |
+
+**Na grade de mês e ano** (aberta pelo botão do mês ou do ano)
+
+| Tecla | Ação |
+| --- | --- |
+| Setas, `Home` / `End` | Movem o foco entre os meses ou anos |
+| `PageUp` / `PageDown` | Página anterior e próxima de anos |
+| `Tab` / `Shift+Tab` | Circulam pelos controles da grade, sem sair dela |
+| `Esc` | Fecha só a grade e devolve o foco ao botão do ano |
+
+<div style={{ marginTop: '48px' }} />
+
+## Migração para a v13
+
+A prop `error` deixou de ser `string` e passou a ser `boolean`; a mensagem foi para a nova prop `errorMessage`, no mesmo padrão do `TextField`. A concatenação `"helperText • erro"` foi removida: com erro, a mensagem substitui o `helperText`.
+
+```tsx
+// antes
+<DatePicker error={errors.date?.message} />
+
+// depois
+<DatePicker error={!!errors.date} errorMessage={errors.date?.message} />
+```
+
+Também mudaram:
+
+- **`id`** agora vai para o `<input>`, e não para a `<div>` externa. Se algum CSS ou teste buscava a `<div>` pelo `id`, use `className` ou `data-testid`.
+- **`ref`** passa a apontar para o `<input>` (antes não era aceito).
+- **Prioridade das mensagens:** o erro externo (`error` + `errorMessage`) agora vence a validação interna, como no `TextField`.
 
 <div style={{ marginTop: '48px' }} />
 

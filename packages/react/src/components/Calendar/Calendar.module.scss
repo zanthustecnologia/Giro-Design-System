@@ -1,5 +1,11 @@
 @use '../../styles/mixins/scale' as *;
 
+// Indicador de foco para navegação por teclado (não aparece em clique de mouse)
+@mixin focus-ring {
+  outline: scale(var(--border-width-2)) solid var(--color-brand-primary-default);
+  outline-offset: scale(1px);
+}
+
 .root[data-broadcast-calendar="true"] {
   opacity: unset;
 }
@@ -53,6 +59,10 @@
   background-color: var(--calendar-hover-background);
 }
 
+.day_button:focus-visible {
+  @include focus-ring;
+}
+
 .caption_label {
   position: relative;
   display: inline-flex;
@@ -81,10 +91,13 @@
   width: scale(var(--calendar-nav-size));
   height: scale(var(--calendar-nav-size));
 
-  &:hover,
+  &:hover {
+    background-color: transparent;
+  }
+
   &:focus-visible {
     background-color: transparent;
-    outline: none;
+    @include focus-ring;
   }
 }
 
@@ -425,10 +438,13 @@
   text-transform: capitalize;
   line-height: 130%;
 
-  &:hover,
+  &:hover {
+    background-color: transparent;
+  }
+
   &:focus-visible {
     background-color: transparent;
-    outline: none;
+    @include focus-ring;
   }
 
   &[aria-pressed="true"] {
@@ -480,10 +496,13 @@
 }
 
 .gridOverlayCaption .caption_grid_btn {
-  &:hover,
+  &:hover {
+    background-color: transparent;
+  }
+
   &:focus-visible {
     background-color: transparent;
-    outline: none;
+    @include focus-ring;
   }
 }
 
@@ -533,6 +552,10 @@
     border-color: var(--calendar-hover-background);
   }
 
+  &:focus-visible {
+    @include focus-ring;
+  }
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -561,6 +584,10 @@
   color: var(--calendar-color);
   padding: 0;
   flex-shrink: 0;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
 
   &:disabled {
     opacity: 0.5;

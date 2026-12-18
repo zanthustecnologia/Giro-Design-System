@@ -22,8 +22,16 @@ interface DatePickerBaseProps extends ScalableProps {
   /** Label do campo de data */
   label?: string;
 
-  /** Mensagem de erro a ser exibida */
-  error?: string;
+  /** Sinaliza erro externo para controle via formulários (react-hook-form, formik, etc.) */
+  error?: boolean;
+
+  /**
+   * Mensagem exibida no lugar do `helperText` quando `error` é `true`.
+   * Tem prioridade sobre os erros internos de validação ("Data inválida", "Data fora do intervalo
+   * permitido" e, no modo `range`, "A data final não pode ser anterior à inicial"), como no
+   * `TextField`: prioridade erro externo > validação interna > `helperText`.
+   */
+  errorMessage?: string;
 
   /** Data mínima selecionável */
   minDate?: Date;
@@ -33,6 +41,12 @@ interface DatePickerBaseProps extends ScalableProps {
 
   /** Define se o calendário pode ser aberto ao clicar/focar no campo */
   showCalendar?: boolean;
+
+  /**
+   * ID do campo de data (o `<input>`). Use com um `<label htmlFor>` externo ou para focar o campo.
+   * Quando omitido, é gerado automaticamente.
+   */
+  id?: string;
 
   /** ID para testes automatizados */
   'data-testid'?: string;
@@ -116,7 +130,8 @@ export interface DatePickerRangeProps extends DatePickerBaseProps {
  *   helperText="Selecione a data de início do projeto"
  *   minDate={new Date()}
  *   calendarSide="right"
- *   error={errorMessage}
+ *   error={!!errors.startDate}
+ *   errorMessage={errors.startDate?.message}
  * />
  * ```
  */
