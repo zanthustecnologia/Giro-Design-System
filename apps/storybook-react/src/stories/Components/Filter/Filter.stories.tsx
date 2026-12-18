@@ -7,7 +7,7 @@ import {
 import { Chips, DatePicker, Filter, Select } from '@giro-ds/react';
 import { useState } from 'react';
 
-import type { FilterProps } from '@giro-ds/react';
+import type { DateRange, FilterProps } from '@giro-ds/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta: Meta<typeof Filter> = {
@@ -63,6 +63,15 @@ const meta: Meta<typeof Filter> = {
       table: {
         type: { summary: "'multiple' | 'single' | 'calendar'" },
         defaultValue: { summary: 'multiple' },
+      },
+    },
+    calendarMode: {
+      control: 'select',
+      options: ['single', 'range'],
+      description: 'Modo de seleção do calendário (tipo `calendar`): uma data (`single`) ou um intervalo (`range`). No modo `range`, use `selectedRange` e `onRangeSelect`.',
+      table: {
+        type: { summary: "'single' | 'range'" },
+        defaultValue: { summary: 'single' },
       },
     },
     disabled: {
@@ -136,6 +145,9 @@ const categoryItems = [
 
 const FilterTemplate = (args: FilterProps) => {
   const [appliedFilters, setAppliedFilters] = useState<string[]>([]);
+  // Guarda a data e o intervalo para os controles `type="calendar"` e `calendarMode` funcionarem
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedRange, setSelectedRange] = useState<DateRange | undefined>();
 
   const handleApplyFilter = (selectedIds: string[]) => {
     setAppliedFilters(selectedIds);
@@ -146,6 +158,14 @@ const FilterTemplate = (args: FilterProps) => {
         {...args}
         selectedIds={appliedFilters}
         onApplyFilter={handleApplyFilter}
+        selectedDate={selectedDate}
+        onDateSelect={setSelectedDate}
+        selectedRange={selectedRange}
+        onRangeSelect={setSelectedRange}
+        onClearDate={() => {
+          setSelectedDate(null);
+          setSelectedRange(undefined);
+        }}
       />
   );
 };
@@ -240,6 +260,28 @@ export const FiltroCalendario: Story = {
     );
   },
 };
+
+export const FiltroPeriodo: Story = {
+  render: () => {
+    const [period, setPeriod] = useState<DateRange | undefined>();
+
+    return (
+      <div style={{ padding: '2rem' }}>
+        <Filter
+          type="calendar"
+          calendarMode="range"
+          buttonText="Selecionar período"
+          selectedRange={period}
+          onRangeSelect={setPeriod}
+          locale="pt-br"
+          variant="outlined"
+          side="bottom"
+        />
+      </div>
+    );
+  },
+};
+FiltroPeriodo.storyName = 'Filtro de período';
 
 export const MultiplosFiltros: Story = {
   render: () => {

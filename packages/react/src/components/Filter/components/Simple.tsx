@@ -15,9 +15,12 @@ import Popover from '../../Popover/Popover';
 import Search from '../../Search';
 import styles from '../Filter.module.scss';
 
+import type { DateRange } from '../../Calendar/Calendar.types';
 import type { FilterItem, FilterProps } from '../Filter.types';
 
 type SelectionState = Record<string, boolean>;
+
+const RANGE_SEPARATOR = ' - ';
 
 const Simple: React.FC<FilterProps> = ({
   items,
@@ -35,8 +38,11 @@ const Simple: React.FC<FilterProps> = ({
   align = 'start',
   disabled = false,
   className,
+  calendarMode = 'single',
   selectedDate,
+  selectedRange,
   onDateSelect,
+  onRangeSelect,
   onClearDate,
   minDate,
   maxDate,
@@ -47,15 +53,24 @@ const Simple: React.FC<FilterProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [tempSelectedItems, setTempSelectedItems] = useState<SelectionState>({});
   const [searchQuery, setSearchQuery] = useState('');
+  const isRange = calendarMode === 'range';
+  const rangeStart = isRange ? selectedRange?.from : undefined;
   const [currentCalendarDate, setCurrentCalendarDate] = useState<Date | null>(
-    () => selectedDate || new Date()
+    () => (isRange ? selectedRange?.from : selectedDate) || new Date()
   );
 
   useEffect(() => {
-    if (selectedDate) {
+    if (!isRange && selectedDate) {
       setCurrentCalendarDate(selectedDate);
     }
-  }, [selectedDate]);
+  }, [isRange, selectedDate]);
+
+  const rangeStartTime = rangeStart?.getTime();
+  useEffect(() => {
+    if (rangeStartTime !== undefined) {
+      setCurrentCalendarDate(new Date(rangeStartTime));
+    }
+  }, [rangeStartTime]);
 
   const handleCalendarNavigation = useCallback((date: Date) => {
     setCurrentCalendarDate(date);
@@ -68,6 +83,23 @@ const Simple: React.FC<FilterProps> = ({
       onClose?.();
     },
     [onDateSelect, onClose]
+  );
+
+  const handleRangeSelection = useCallback(
+    (range: DateRange | undefined) => {
+      if (!range?.from) {
+        onRangeSelect?.(undefined);
+        return;
+      }
+      const isSameDay = !!range.to && range.to.getTime() === range.from.getTime();
+      const next: DateRange = { from: range.from, to: isSameDay ? undefined : range.to };
+      onRangeSelect?.(next);
+      if (next.to) {
+        setIsOpen(false);
+        onClose?.();
+      }
+    },
+    [onRangeSelect, onClose]
   );
 
   const handleClear = useCallback((): void => {
@@ -143,15 +175,21 @@ const Simple: React.FC<FilterProps> = ({
   }, [items, searchQuery]);
 
   const buttonDisplayText = useMemo(() => {
+    const formatDate = (date: Date) =>
+      date.toLocaleDateString(locale === 'pt-br' ? 'pt-BR' : 'en-US');
+
+    if (type === 'calendar' && isRange) {
+      if (!selectedRange?.from) return buttonText;
+      const start = formatDate(selectedRange.from) + RANGE_SEPARATOR;
+      return selectedRange.to ? start + formatDate(selectedRange.to) : start;
+    }
     if (type === 'calendar' && selectedDate) {
-      return selectedDate.toLocaleDateString(
-        locale === 'pt-br' ? 'pt-BR' : 'en-US'
-      );
+      return formatDate(selectedDate);
     }
     if (!selectedIds?.length) return buttonText;
     const firstItem = items?.find((item) => item.id === selectedIds[0]);
     return firstItem?.text || selectedIds[0];
-  }, [type, selectedDate, selectedIds, items, buttonText, locale]);
+  }, [type, isRange, selectedRange, selectedDate, selectedIds, items, buttonText, locale]);
 
   const getBadgeValue = useCallback(() => {
     if (!selectedIds || selectedIds.length <= 1) return null;
@@ -185,16 +223,26 @@ const Simple: React.FC<FilterProps> = ({
   const popoverContent =
     type === 'calendar' ? (
       <Calendar
+        {...(isRange
+          ? {
+            mode: 'range' as const,
+            // `undefined` deixa o Calendar não controlado, como `selected` no modo `single`
+            selectedRange,
+            onRangeSelect: handleRangeSelection,
+          }
+          : {
+            mode: 'single' as const,
+            selected: selectedDate,
+            onDaySelect: handleDateSelection,
+          })}
         currentDate={currentCalendarDate}
-        selected={selectedDate}
-        onDaySelect={handleDateSelection}
         onDateChange={handleCalendarNavigation}
         minDate={minDate}
         maxDate={maxDate}
         locale={locale}
         onClear={handleClear}
         id={`filter-calendar-${id || ''}`}
-        aria-label="Selecionar data para filtro"
+        aria-label={isRange ? 'Selecionar período para filtro' : 'Selecionar data para filtro'}
       />
     ) : (
       <div className={styles.panel}>

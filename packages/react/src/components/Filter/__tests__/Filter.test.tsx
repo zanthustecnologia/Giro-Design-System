@@ -36,20 +36,43 @@ vi.mock('../../Drawer/Drawer', () => ({
     ) : null,
 }));
 
+// Props recebidas pelo Calendar mockado, para conferir o que o Filter repassa
+const calendarProps = vi.hoisted(() => ({ current: {} as Record<string, unknown> }));
+
 vi.mock('../../Calendar/Calendar', () => ({
-  default: ({ onDaySelect, onClear }: any) => (
-    <div data-testid="calendar">
-      <button
-        data-testid="calendar-select-day"
-        onClick={() => onDaySelect(new Date('2024-06-15'))}
-      >
-        Selecionar dia
-      </button>
-      <button data-testid="calendar-clear" onClick={onClear}>
-        Limpar data
-      </button>
-    </div>
-  ),
+  default: (props: any) => {
+    calendarProps.current = props;
+    const { onDaySelect, onClear, onRangeSelect } = props;
+    return (
+      <div data-testid="calendar">
+        <button
+          data-testid="calendar-select-day"
+          onClick={() => onDaySelect?.(new Date('2024-06-15'))}
+        >
+          Selecionar dia
+        </button>
+        <button data-testid="calendar-clear" onClick={onClear}>
+          Limpar data
+        </button>
+        {/* O react-day-picker marca o primeiro clique como { from: dia, to: dia } */}
+        <button
+          data-testid="calendar-range-start"
+          onClick={() => onRangeSelect?.({ from: new Date(2024, 5, 10), to: new Date(2024, 5, 10) })}
+        >
+          Início
+        </button>
+        <button
+          data-testid="calendar-range-end"
+          onClick={() => onRangeSelect?.({ from: new Date(2024, 5, 10), to: new Date(2024, 5, 20) })}
+        >
+          Fim
+        </button>
+        <button data-testid="calendar-range-clear" onClick={() => onRangeSelect?.(undefined)}>
+          Desmarcar
+        </button>
+      </div>
+    );
+  },
 }));
 
 vi.mock('../../Badge', () => ({
@@ -499,6 +522,115 @@ describe('Filter', () => {
   });
 
   // ── Simple: Badge com múltiplas seleções ────────────────────────────────────
+  describe('Simple - Tipo calendar com intervalo (calendarMode="range")', () => {
+    it('repassa mode="range" e o intervalo ao Calendar', async () => {
+      const user = userEvent.setup();
+      const range = { from: new Date(2024, 5, 10), to: new Date(2024, 5, 20) };
+      render(<Filter type="calendar" calendarMode="range" selectedRange={range} />);
+
+      await user.click(screen.getByTestId('popover-trigger'));
+      expect(calendarProps.current.mode).toBe('range');
+      expect(calendarProps.current.selectedRange).toBe(range);
+      expect(calendarProps.current.onDaySelect).toBeUndefined();
+    });
+
+    it('repassa selectedRange undefined ao Calendar quando não informado, para ele não ficar controlado', async () => {
+      const user = userEvent.setup();
+      render(<Filter type="calendar" calendarMode="range" />);
+
+      await user.click(screen.getByTestId('popover-trigger'));
+      expect(calendarProps.current.selectedRange).toBeUndefined();
+    });
+
+    it('repassa mode="single" ao Calendar por padrão', async () => {
+      const user = userEvent.setup();
+      render(<Filter type="calendar" />);
+
+      await user.click(screen.getByTestId('popover-trigger'));
+      expect(calendarProps.current.mode).toBe('single');
+      expect(calendarProps.current.onRangeSelect).toBeUndefined();
+    });
+
+    it('no primeiro clique chama onRangeSelect só com o início e mantém o popover aberto', async () => {
+      const onRangeSelect = vi.fn();
+      const user = userEvent.setup();
+      render(<Filter type="calendar" calendarMode="range" onRangeSelect={onRangeSelect} />);
+
+      await user.click(screen.getByTestId('popover-trigger'));
+      await user.click(screen.getByTestId('calendar-range-start'));
+
+      expect(onRangeSelect).toHaveBeenLastCalledWith({ from: new Date(2024, 5, 10), to: undefined });
+      expect(screen.getByTestId('popover-content')).toBeInTheDocument();
+    });
+
+    it('no segundo clique chama onRangeSelect com o intervalo e fecha o popover', async () => {
+      const onRangeSelect = vi.fn();
+      const onClose = vi.fn();
+      const user = userEvent.setup();
+      render(
+        <Filter type="calendar" calendarMode="range" onRangeSelect={onRangeSelect} onClose={onClose} />
+      );
+
+      await user.click(screen.getByTestId('popover-trigger'));
+      await user.click(screen.getByTestId('calendar-range-end'));
+
+      expect(onRangeSelect).toHaveBeenLastCalledWith({
+        from: new Date(2024, 5, 10),
+        to: new Date(2024, 5, 20),
+      });
+      expect(screen.queryByTestId('popover-content')).not.toBeInTheDocument();
+      expect(onClose).toHaveBeenCalled();
+    });
+
+    it('chama onRangeSelect com undefined quando a seleção é desmarcada', async () => {
+      const onRangeSelect = vi.fn();
+      const user = userEvent.setup();
+      render(<Filter type="calendar" calendarMode="range" onRangeSelect={onRangeSelect} />);
+
+      await user.click(screen.getByTestId('popover-trigger'));
+      await user.click(screen.getByTestId('calendar-range-clear'));
+
+      expect(onRangeSelect).toHaveBeenLastCalledWith(undefined);
+    });
+
+    it('exibe o intervalo formatado no texto do botão', () => {
+      render(
+        <Filter
+          type="calendar"
+          calendarMode="range"
+          selectedRange={{ from: new Date(2024, 5, 10), to: new Date(2024, 5, 20) }}
+        />
+      );
+
+      expect(screen.getByText('10/06/2024 - 20/06/2024')).toBeInTheDocument();
+    });
+
+    it('exibe só o início e o separador enquanto falta a data final', () => {
+      render(
+        <Filter
+          type="calendar"
+          calendarMode="range"
+          selectedRange={{ from: new Date(2024, 5, 10), to: undefined }}
+        />
+      );
+
+      expect(screen.getByText((_, el) => el?.textContent === '10/06/2024 - ' && el.tagName === 'SPAN')).toBeInTheDocument();
+    });
+
+    it('exibe o buttonText quando não há intervalo, mesmo com selectedDate', () => {
+      render(
+        <Filter
+          type="calendar"
+          calendarMode="range"
+          buttonText="Período"
+          selectedDate={new Date(2024, 5, 15)}
+        />
+      );
+
+      expect(screen.getByText('Período')).toBeInTheDocument();
+    });
+  });
+
   describe('Simple - Badge de contagem', () => {
     it('exibe badge "+2" quando há 3 itens selecionados', () => {
       render(

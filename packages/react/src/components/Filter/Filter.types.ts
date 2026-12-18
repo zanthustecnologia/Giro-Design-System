@@ -2,6 +2,8 @@ import { ReactNode, ReactElement } from 'react';
 
 import { Variant, BaseProps, Locale, Side, Align } from '../../types/common.types';
 
+import type { DateRange } from '../Calendar/Calendar.types';
+
 export interface FilterItem {
   /** Identificador único do item (usado em `selectedIds` e `onApplyFilter`) */
   id?: BaseProps['id'];
@@ -38,6 +40,15 @@ export type FilterTypes = 'single' | 'multiple' | 'calendar';
  *   minDate={new Date('2024-01-01')}
  *   locale="pt-br"
  *   icon={<CalendarIcon />}
+ * />
+ * ```
+ * @example
+ * ```tsx
+ * <Filter 
+ *   type="calendar"
+ *   calendarMode="range"
+ *   selectedRange={period}
+ *   onRangeSelect={setPeriod}
  * />
  * ```
  */
@@ -81,8 +92,26 @@ export interface FilterProps extends BaseProps {
   /** Alinhamento do popover em relação ao botão */
   align?: Exclude<Align, 'center'>;
   
-  /** Data selecionada (para tipo calendar) */
+  /**
+   * Modo de seleção do calendário (para tipo calendar): uma data (`single`) ou um
+   * intervalo de datas (`range`). No modo `range`, use `selectedRange` e `onRangeSelect`
+   * no lugar de `selectedDate` e `onDateSelect`.
+   * @default 'single'
+   */
+  calendarMode?: 'single' | 'range';
+
+  /** Data selecionada (para tipo calendar no modo `single`) */
   selectedDate?: Date | null;
+
+  /** Intervalo selecionado (para tipo calendar no modo `range`) */
+  selectedRange?: DateRange | null;
+
+  /**
+   * Callback executado ao selecionar um intervalo (modo `range`): (range) => void.
+   * Recebe `{ from, to: undefined }` após o primeiro clique, o intervalo completo após
+   * o segundo (quando o popover fecha) e `undefined` quando a seleção é desmarcada.
+   */
+  onRangeSelect?: (range: DateRange | undefined) => void;
   
   /** Callback executado ao selecionar data: (date) => void */
   onDateSelect?: (date: Date) => void;

@@ -77,6 +77,18 @@ Quando o critério de filtragem for uma data, o painel exibe um calendário para
 
 <Canvas of={FilterStories.FiltroCalendario} />
 
+### Filtro de período
+
+Com `type="calendar"` e `calendarMode="range"`, o filtro seleciona um intervalo de datas. O primeiro clique no calendário define a data inicial e o segundo, a final; o popover fecha quando o intervalo fica completo. Nesse modo, use `selectedRange` e `onRangeSelect` no lugar de `selectedDate` e `onDateSelect`. O botão mostra o intervalo (`DD/MM/AAAA - DD/MM/AAAA`) e, sem seleção, o `buttonText`.
+
+```tsx
+const [period, setPeriod] = useState<DateRange | undefined>();
+
+<Filter type="calendar" calendarMode="range" selectedRange={period} onRangeSelect={setPeriod} />
+```
+
+<Canvas of={FilterStories.FiltroPeriodo} />
+
 ### Múltiplos filtros
 
 Vários filtros podem coexistir na mesma interface para permitir combinações de critérios independentes.
