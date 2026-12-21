@@ -14,7 +14,7 @@
   overflow-x: auto;
   scrollbar-width: none;
   user-select: none;
-  padding: 4px;
+  padding: var(--spacing-4);
 
   &::-webkit-scrollbar {
     display: none;
@@ -37,7 +37,7 @@
 
 .List {
   display: flex;
-  gap: 8px;
+  gap: var(--spacing-8);
   min-width: max-content;
 
   // Anima a volta do efeito elástico (bounce) ao soltar o drag/toque além do início/fim da lista
@@ -53,7 +53,7 @@
   justify-content: center;
   width: 24px;
   height: 40px;
-  padding: 0;
+  padding: var(--spacing-0);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -81,8 +81,8 @@
 .Trigger {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-16);
   border-radius: var(--border-radius-pill);
   scroll-snap-align: start;
   background-color: var(--color-neutral-high-medium);
@@ -130,6 +130,6 @@
 }
 
 .Content {
-  padding: 16px 0;
+  padding: var(--spacing-16) var(--spacing-0);
 }
 
