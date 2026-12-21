@@ -6,7 +6,7 @@ argument-hint: "[número do MR | branch ou commit] [destino] (vazio = branch atu
 
 # Revisão de MR do @giro-ds/react
 
-Você faz a **primeira passada** da revisão. Quem decide o que vai para o MR é o revisor humano. Você **não altera código, não comenta no GitLab, não aprova e não faz merge** sem um pedido explícito.
+Você faz a **primeira passada** da revisão. Quem decide o que vai para o MR é o revisor humano. Você **não altera código, não comenta no GitLab sem um pedido explícito, e nunca aprova nem faz merge**.
 
 Argumento recebido: `$ARGUMENTS`
 
@@ -21,9 +21,12 @@ Argumento recebido: `$ARGUMENTS`
 O segundo argumento, opcional, é o **destino** (padrão: `origin/developer`; num MR, a branch de destino do próprio MR). O diff é sempre `git diff <destino>...<ref>` (três pontos: só o que o ref mudou desde que saiu do destino).
 
 Para um **MR**:
-1. Se o `glab` estiver disponível e autenticado (`glab auth status`), leia o MR com `glab mr view <n>` (título, descrição, branch de origem e de destino) e o diff com `glab mr diff <n>`.
-2. Sem `glab`, busque o código com `git fetch origin merge-requests/<n>/head:mr-<n>` e compare `mr-<n>` com a branch de destino (normalmente `origin/developer`). Peça ao usuário para colar a **descrição do MR**: ela é necessária para DS-02 e DS-05. Se o `git fetch` pedir login, mostre o comando para o usuário rodar no terminal dele e espere.
-3. **Sem a descrição do MR** (o usuário não colou ou não existe): DS-02 e DS-05 ficam como **"não verificado"** em Versionamento e em Pontos para o revisor. Isso não vira bloqueante nem muda o veredito.
+1. Confira o login: `glab auth status --hostname gitlab.zanthus.com.br`.
+2. Com o `glab` autenticado:
+   - Dados do MR: `glab mr view <n> -F json`. Use `title`, `description`, `source_branch`, `target_branch`, `draft`, `web_url` e `diff_refs` (`base_sha`, `head_sha`). Guarde o `head_sha`: é a versão revisada e a base das linhas dos comentários (seção 8).
+   - Código: `git fetch origin merge-requests/<n>/head:mr-<n> <target_branch>` e `git diff origin/<target_branch>...mr-<n>`. Confira que `git rev-parse mr-<n>` é igual ao `head_sha`.
+3. Sem o `glab` (não instalado ou sem login): use o mesmo `git fetch` e peça ao usuário para colar a **descrição do MR**, necessária para DS-02 e DS-05. Se o `git fetch` pedir login, mostre o comando para o usuário rodar no terminal dele e espere. Sem `glab`, a seção 8 não publica nada: os comentários ficam no relatório para copiar.
+4. **Sem a descrição do MR** (o usuário não colou ou não existe): DS-02 e DS-05 ficam como **"não verificado"** em Versionamento e em Pontos para o revisor. Isso não vira bloqueante nem muda o veredito.
 
 Para uma **branch**: `git fetch origin developer` (se falhar por falta de login, siga com a cópia local e avise no relatório) e use `git diff origin/developer...<branch>` (três pontos: só o que a branch mudou).
 
@@ -146,8 +149,28 @@ Caso contrário: "Não se aplica", e, se for correção visível para quem usa, 
 
 Veredito: qualquer bloqueante → ❌; só recomendações → ⚠️; nada → ✅. Se alguma verificação ficou ⏭️, acrescente na frase do veredito: "verificações pendentes".
 
-## 8. Depois do relatório
+## 8. Publicar no GitLab
 
-- Pergunte ao revisor quais comentários ele quer usar. Só publique no GitLab (`glab mr note <n> -m "..."`) os que ele aprovar, um a um ou em bloco, e só com `glab` autenticado.
-- Nunca aprove, feche ou faça merge do MR.
-- Se o revisor discordar de um apontamento, aceite e registre em "Observações" se a regra parecer precisar de ajuste: isso alimenta a evolução de `docs/react/rules/`.
+Só no modo **Revisão de um MR** (argumento numérico) e com o `glab` autenticado. Autorrevisão e revisão de branch ou commit não publicam nada.
+
+1. **Pergunte antes.** Numere os comentários do relatório e pergunte quais publicar (todos, alguns, nenhum). Nada vai para o GitLab sem essa resposta.
+2. **Confira se o MR mudou.** Rode `glab mr view <n> -F json` de novo: o MR precisa estar aberto e o `diff_refs.head_sha` igual ao revisado. Se o autor enviou commits novos, as linhas podem ter mudado: avise e revise de novo antes de publicar.
+3. **Publique como revisão pendente** (rascunho), visível só para o revisor até ele enviar. Um comando por comentário:
+   - Escreva o corpo num arquivo temporário e passe pela entrada padrão (`< corpo.md`). Nunca use `-m "..."`: crases, `$` e aspas do Markdown quebram no shell.
+   - No corpo do comentário em linha, mantenha `**[ID · severidade]**` e o O quê / Por quê / Como corrigir; o caminho e a linha já ficam no lugar do comentário.
+   - Linha nova ou alterada: `glab mr note draft create <n> --file <caminho> --line <linha> < corpo.md` (intervalo: `--line 10:15`).
+   - Linha removida: `--old-line <linha na versão do destino>` no lugar de `--line`.
+   - Mesma violação em vários arquivos: um rascunho na primeira ocorrência, listando as outras no corpo.
+   - Se o GitLab recusar a linha (fora do diff), crie no arquivo (`--file` sem `--line`) e cite a linha no corpo.
+   - Apontamento sem linha (versionamento, escopo, descrição do MR): `glab mr note draft create <n> < corpo.md`.
+   - O comando imprime o **ID do rascunho**: guarde-o junto do número do comentário no relatório.
+   - Se um comando falhar, continue com os outros e informe no fim quais falharam e o erro.
+4. **Confira e entregue.** Rode `glab mr note draft list <n>`, diga quantos rascunhos foram criados e passe o link do MR (`web_url`). O revisor abre o MR, ajusta ou apaga o que quiser e clica em **Submit review**. Só rode `glab mr note draft publish <n> --yes` se o revisor pedir com essas palavras.
+   - Para apagar um rascunho a pedido do revisor: `glab mr note draft delete <n> <id> --yes`. Fora de um terminal interativo, `publish` e `delete` exigem `--yes`.
+
+Nunca:
+- aprove, feche, faça merge ou rebase do MR (`glab mr approve`, `merge`, `close`, `rebase`);
+- resolva, edite ou apague discussões e comentários que não são rascunhos desta revisão;
+- publique sem a resposta do passo 1.
+
+Se o revisor discordar de um apontamento, aceite e registre em "Observações" se a regra parecer precisar de ajuste: isso alimenta a evolução de `docs/react/rules/`.
