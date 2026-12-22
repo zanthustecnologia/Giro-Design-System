@@ -97,7 +97,9 @@ const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
   const texts = TEXTS[locale] ?? TEXTS['pt-br'];
   const twelveHour = is12h(locale);
 
-  const fieldId = useId();
+  // O id do consumidor vai para o input (o mesmo elemento que recebe o ref), para um label externo achar o campo
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   const boxId = `${fieldId}-time-picker`;
   const titleId = `${fieldId}-time-picker-title`;
 
@@ -444,7 +446,6 @@ const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
   return (
     <div
       ref={wrapperRef}
-      id={id}
       className={clsx(styles.timePicker, className)}
       style={{ ...containerStyle, ...style }}
       {...rest}

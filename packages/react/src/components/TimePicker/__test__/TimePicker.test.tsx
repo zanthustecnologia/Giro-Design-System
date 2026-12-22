@@ -178,6 +178,12 @@ describe('TimePicker', () => {
       expect(ref.current).toBe(getInput());
     });
 
+    it('o id vai para o input, para um label externo achar o campo', () => {
+      const { container } = render(<TimePicker id="hora" />);
+      expect(getInput()).toHaveAttribute('id', 'hora');
+      expect(container.querySelectorAll('#hora')).toHaveLength(1);
+    });
+
     it('mostra o erro externo (error + errorMessage)', () => {
       render(<TimePicker error errorMessage="Campo obrigatório" helperText="Das 08:00 às 18:00" />);
       expect(screen.getByText('Campo obrigatório')).toBeInTheDocument();
