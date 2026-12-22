@@ -35,7 +35,6 @@ const { kind } = Astro.props;
   <svg class="art" viewBox="0 0 200 96" aria-hidden="true">
     <rect x="0.5" y="0.5" width="52" height="95" rx="10" />
     <path d="M20.5 8.5h12" />
-    <path class="soft" d="M9.5 24.5h26M9.5 34.5h34M9.5 42.5h20" />
     <rect class="solid accent" x="9" y="76" width="35" height="10" rx="5" />
   </svg>
 )}
@@ -86,17 +85,14 @@ const { kind } = Astro.props;
 {kind === 'a11y' && (
   <svg class="art" viewBox="0 0 200 96" aria-hidden="true">
     <rect x="40.5" y="30.5" width="120" height="36" rx="18" />
-    <path class="soft" d="M78.5 48.5h44" />
     <rect class="accent ring" x="33.5" y="23.5" width="134" height="50" rx="25" />
   </svg>
 )}
 
 {kind === 'patterns' && (
   <svg class="art" viewBox="0 0 200 96" aria-hidden="true">
-    <path class="soft" d="M40.5 8.5h30M40.5 44.5h22" />
     <rect x="40.5" y="14.5" width="120" height="20" rx="5" />
     <rect x="40.5" y="50.5" width="120" height="20" rx="5" />
-    <path class="soft" d="M86.5 85.5h20" />
     <rect class="solid accent" x="114" y="78" width="47" height="15" rx="7.5" />
   </svg>
 )}
