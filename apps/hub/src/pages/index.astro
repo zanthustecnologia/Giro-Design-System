@@ -1,14 +1,14 @@
 ﻿---
 import Layout from '@/layouts/Layout.astro';
-import PrincipleArt from '@/components/PrincipleArt.astro';
-import TileArt from '@/components/TileArt.astro';
+import PrincipleArt from '@/principles/PrincipleArt.astro';
+import TileArt from '@/home/TileArt.astro';
 import { FIGMA, HUB } from '@/lib/links';
-import { PRINCIPLES, PRINCIPLES_TITLE_LINES } from '@/data/principles';
+import { PRINCIPLES, PRINCIPLES_TITLE_LINES } from '@/principles/principles';
 import { aiAddressHtml } from '@/ai/ai-address';
 import { formatDate, getPosts } from '@/blog/blog';
 import generations from '../../../../packages/version/src/generations.json';
 import { PACKAGE_VERSIONS } from '../../../../packages/version/src/generated/semver';
-import '@/styles/home.css';
+import '@/home/home.css';
 
 // Dados reais, lidos do monorepo no build.
 const componentCount = new Set(

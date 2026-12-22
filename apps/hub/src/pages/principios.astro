@@ -2,10 +2,10 @@
 import { ArrowRight16Regular } from '@fluentui/react-icons';
 import Breadcrumb from '@/chrome/Breadcrumb.astro';
 import Layout from '@/layouts/Layout.astro';
-import PrincipleArt from '@/components/PrincipleArt.astro';
-import { PRINCIPLES, PRINCIPLES_STATEMENT, PRINCIPLES_TITLE, PRINCIPLES_USAGE } from '@/data/principles';
+import PrincipleArt from '@/principles/PrincipleArt.astro';
+import { PRINCIPLES, PRINCIPLES_STATEMENT, PRINCIPLES_TITLE, PRINCIPLES_USAGE } from '@/principles/principles';
 import '@/styles/page.css';
-import '@/styles/principles.css';
+import '@/principles/principles.css';
 
 // Trechos entre crases no texto da prática viram <code>.
 const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
