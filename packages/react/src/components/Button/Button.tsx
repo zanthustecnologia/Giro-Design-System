@@ -212,7 +212,9 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
     return {};
   };
 
-  if (tooltipText && !loading) {
+  // O Tooltip continua montado durante `loading`: removê-lo muda a árvore, o React
+  // recria o <button> e o foco vai para o <body>.
+  if (tooltipText) {
     return (
       <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign}>
         <Component
