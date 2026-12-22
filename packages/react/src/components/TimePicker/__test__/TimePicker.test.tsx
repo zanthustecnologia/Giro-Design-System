@@ -172,6 +172,17 @@ describe('TimePicker', () => {
       expect(container.querySelector('input[type="hidden"][name="retirada"]')).toHaveValue('09:15');
     });
 
+    it('desabilitado, não envia o horário no formulário', () => {
+      const { container, rerender } = render(
+        <form><TimePicker name="retirada" defaultValue="09:15" /></form>
+      );
+      const form = container.querySelector('form') as HTMLFormElement;
+      expect(new FormData(form).get('retirada')).toBe('09:15');
+
+      rerender(<form><TimePicker name="retirada" defaultValue="09:15" disabled /></form>);
+      expect(new FormData(form).has('retirada')).toBe(false);
+    });
+
     it('repassa a ref para o input', () => {
       const ref = React.createRef<HTMLInputElement>();
       render(<TimePicker ref={ref} />);

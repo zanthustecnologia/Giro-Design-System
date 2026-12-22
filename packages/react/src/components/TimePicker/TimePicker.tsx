@@ -574,7 +574,8 @@ const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
           </div>
         }
       />
-      {name && <input type="hidden" name={name} value={committedValue ?? ''} />}
+      {/* Como num campo nativo, desabilitado não é enviado no formulário */}
+      {name && <input type="hidden" name={name} value={committedValue ?? ''} disabled={disabled} />}
     </div>
   );
 });
