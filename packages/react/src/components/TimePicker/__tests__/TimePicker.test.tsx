@@ -289,6 +289,24 @@ describe('TimePicker', () => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
+    it.each([
+      ['desabilitado', { disabled: true }],
+      ['com showPicker={false}', { showPicker: false }],
+    ])('fecha a caixa aberta quando fica %s e não reabre quando volta', async (_, props) => {
+      const user = userEvent.setup();
+      const { rerender } = render(<TimePicker label="Horário" />);
+      await user.click(getInput());
+      await screen.findByRole('dialog');
+
+      rerender(<TimePicker label="Horário" {...props} />);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(getInput()).not.toHaveAttribute('aria-expanded', 'true');
+
+      rerender(<TimePicker label="Horário" />);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(getInput()).toHaveAttribute('aria-expanded', 'false');
+    });
+
     it('Esc fecha sem mudar o valor', async () => {
       const user = userEvent.setup();
       const onValue = vi.fn();

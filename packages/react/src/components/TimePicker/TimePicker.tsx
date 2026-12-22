@@ -110,6 +110,11 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
   }, [hasNoSlots, minTime, maxTime]);
 
   const [isOpen, setIsOpen] = useState(false);
+  // Desabilitado ou sem caixa, ela fecha; quando volta, não reabre sozinha. O ajuste é feito no render
+  // (e não num useEffect): o React refaz o render antes de pintar, sem um frame com a caixa aberta.
+  const canOpen = showPicker && !disabled;
+  if (isOpen && !canOpen) setIsOpen(false);
+  const isPickerOpen = isOpen && canOpen;
   const [columnFocusRequest, setColumnFocusRequest] = useState(0);
 
   // Rascunho da caixa: rolar muda só o rascunho; o campo muda quando a pessoa toca em Salvar
@@ -144,7 +149,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     constraints,
     allowedSlots,
     // Com a caixa aberta, o horário digitado também move as colunas
-    onTypedTime: (minutes) => { if (isOpen) setDraft(minutes); },
+    onTypedTime: (minutes) => { if (isPickerOpen) setDraft(minutes); },
   });
 
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -159,10 +164,6 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
   }, [ref]);
 
-  useEffect(() => {
-    if (disabled) setIsOpen(false);
-  }, [disabled]);
-
   const focusInput = () => {
     const input = inputRef.current;
     if (!input || document.activeElement === input) return;
@@ -175,7 +176,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
   const isFocusInsideBox = () => !!boxRef.current?.contains(document.activeElement);
 
   const openPicker = () => {
-    if (disabled || !showPicker || isOpen) return;
+    if (!canOpen || isPickerOpen) return;
     resetDraft(committedMinutes);
     setIsOpen(true);
   };
@@ -187,7 +188,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
 
   // Clique fora da caixa e do campo fecha sem mudar nada. O Popover em modo âncora não faz isso sozinho.
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isPickerOpen) return undefined;
     const handleMouseDown = (event: MouseEvent) => {
       const target = event.target as Node;
       if (wrapperRef.current?.contains(target) || boxRef.current?.contains(target)) return;
@@ -195,12 +196,12 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     };
     document.addEventListener('mousedown', handleMouseDown);
     return () => document.removeEventListener('mousedown', handleMouseDown);
-  }, [isOpen]);
+  }, [isPickerOpen]);
 
   // ↓ no campo leva o foco para a coluna de horas. A caixa fica num Portal e pode ainda não existir
   // no DOM logo depois de abrir, então tenta por alguns frames.
   useEffect(() => {
-    if (!isOpen || columnFocusRequest === 0) return undefined;
+    if (!isPickerOpen || columnFocusRequest === 0) return undefined;
     let frame = 0;
     let attempts = 0;
     const tryFocus = () => {
@@ -214,7 +215,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     };
     tryFocus();
     return () => cancelAnimationFrame(frame);
-  }, [isOpen, columnFocusRequest]);
+  }, [isPickerOpen, columnFocusRequest]);
 
   const handleSave = () => {
     // O rascunho só vira valor se for um horário permitido; sem nenhum horário possível, Salvar não grava nada
@@ -246,7 +247,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     const { key } = event;
 
     if (key === 'ArrowDown') {
-      if (disabled || !showPicker) return;
+      if (!canOpen) return;
       event.preventDefault();
       openPicker();
       setColumnFocusRequest((n) => n + 1);
@@ -255,7 +256,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
 
     if (key === 'Enter') {
       // Fechada, o Enter segue para o formulário
-      if (isOpen) {
+      if (isPickerOpen) {
         event.preventDefault();
         setIsOpen(false);
       }
@@ -263,7 +264,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     }
 
     if (key === 'Escape') {
-      if (isOpen) {
+      if (isPickerOpen) {
         event.preventDefault();
         setIsOpen(false);
       }
@@ -271,7 +272,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     }
 
     if (key === 'Tab') {
-      if (isOpen) setIsOpen(false);
+      if (isPickerOpen) setIsOpen(false);
       return;
     }
 
@@ -323,7 +324,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
       {...rest}
     >
       <Popover
-        open={showPicker && isOpen}
+        open={isPickerOpen}
         onOpenChange={(open) => {
           if (open) return;
           // Esc com o foco na caixa: fecha sem mudar e devolve o foco ao campo
@@ -346,8 +347,8 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
             inputMode="numeric"
             icon={
               <Clock16Regular
-                onClick={!disabled && showPicker ? () => (isOpen ? setIsOpen(false) : openPicker()) : undefined}
-                className={clsx(styles.timePickerIcon, (disabled || !showPicker) && styles.timePickerIconDisabled)}
+                onClick={canOpen ? () => (isPickerOpen ? setIsOpen(false) : openPicker()) : undefined}
+                className={clsx(styles.timePickerIcon, !canOpen && styles.timePickerIconDisabled)}
               />
             }
             onChange={(next: string | number) => handleTextChange(String(next))}
@@ -369,8 +370,8 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
             placeholder={texts.placeholder}
             aria-label={label ? undefined : texts.fallbackLabel}
             aria-haspopup={showPicker ? 'dialog' : undefined}
-            aria-expanded={showPicker ? isOpen : undefined}
-            aria-controls={showPicker && isOpen ? boxId : undefined}
+            aria-expanded={showPicker ? isPickerOpen : undefined}
+            aria-controls={isPickerOpen ? boxId : undefined}
           />
           </div>
         }
