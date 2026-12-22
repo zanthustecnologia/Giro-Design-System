@@ -1,0 +1,72 @@
+@use '../../../../styles/mixins/scale' as *;
+
+// A coluna é uma janela de 5 linhas; a trilha dentro dela se move com o arraste e a inércia
+.column {
+  --time-picker-row-height: #{scale(var(--time-picker-option-height))};
+  position: relative;
+  width: scale(var(--time-picker-column-width));
+  height: calc(var(--time-picker-row-height) * 5);
+  overflow: hidden;
+  border-radius: scale(var(--time-picker-option-radius));
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: scale(var(--time-picker-focus-outline-width)) solid var(--time-picker-focus-outline-color);
+  }
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.option {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: scale(var(--time-picker-option-height));
+  border-radius: scale(var(--time-picker-option-radius));
+  font-size: scale(var(--time-picker-option-font-size));
+  font-weight: var(--time-picker-option-font-weight);
+  line-height: scale(var(--time-picker-option-line-height));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover:not(.optionDisabled):not(.optionBlank) {
+    background-color: var(--time-picker-option-background-hover);
+  }
+}
+
+.optionSelected {
+  color: var(--time-picker-option-color-selected);
+}
+
+.optionNear {
+  color: var(--time-picker-option-color-near);
+}
+
+.optionFar {
+  color: var(--time-picker-option-color-far);
+}
+
+.optionDisabled,
+.optionDisabled.optionSelected,
+.optionDisabled.optionNear,
+.optionDisabled.optionFar {
+  color: var(--time-picker-option-color-disabled);
+  cursor: not-allowed;
+}
+
+.optionBlank {
+  cursor: default;
+}

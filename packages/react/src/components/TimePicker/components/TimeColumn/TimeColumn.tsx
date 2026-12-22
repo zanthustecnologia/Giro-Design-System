@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import React, { useEffect, useLayoutEffect, useRef, useState, KeyboardEvent, PointerEvent } from 'react';
 
-import styles from './TimePicker.module.scss';
+import styles from './TimeColumn.module.scss';
 
 export interface TimeColumnOption {
   value: number;

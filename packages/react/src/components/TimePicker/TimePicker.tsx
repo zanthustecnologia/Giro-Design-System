@@ -7,7 +7,7 @@ import { forwardRef } from '../../utils/forwardRef';
 import Button from '../Button';
 import Popover from '../Popover';
 import TextField from '../TextField';
-import TimeColumn from './TimeColumn';
+import TimeColumn from './components/TimeColumn/TimeColumn';
 import styles from './TimePicker.module.scss';
 import {
   applyTimeMask,
@@ -27,7 +27,7 @@ import {
   validatePartialTime,
 } from './Utils/TimeUtils';
 
-import type { TimeColumnOption } from './TimeColumn';
+import type { TimeColumnOption } from './components/TimeColumn/TimeColumn';
 import type { TimePickerProps } from './TimePicker.types';
 import type { Period, TimeConstraints } from './Utils/TimeUtils';
 
