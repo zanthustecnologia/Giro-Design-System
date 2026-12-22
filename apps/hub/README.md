@@ -98,14 +98,14 @@ cd packages/tokens && node ./config/style-dictionary.config.js
 
 ## Como publicar um post
 
-O blog é feito de arquivos Markdown no repositório. Não existe editor no site publicado: o post entra no site por merge request, e quem revisa o merge request aprova a publicação.
+O blog é feito de arquivos Markdown no repositório. Não existe editor no site publicado: o post entra por merge request, e quem revisa o merge request aprova o texto. O site no ar é sempre o da branch `main`.
 
 1. Crie uma branch a partir da `developer`.
 2. Rode `pnpm hub` e abra <http://localhost:4321/admin>.
 3. Em **Blog**, crie o post. Ele nasce como **rascunho**: aparece no ambiente local com o selo "Rascunho" e fica fora do site publicado. No ambiente local, cada post tem um link **Editar no Tina**, que abre o post direto no editor.
 4. Quando o texto estiver pronto, desmarque **Rascunho** e salve. O Tina grava o arquivo em `src/content/blog`.
 5. Faça o commit (inclua as imagens novas de `public/images`) e abra o merge request para a `developer`.
-6. Depois do merge, o pipeline gera o site. O RSS (`/rss.xml`), o sitemap e as prévias de link se atualizam sozinhos.
+6. Depois do merge, o post fica na `developer`. Ele vai ao ar na próxima publicação do site, que parte da `main`: quando a `developer` é levada à `main` e o site é publicado. O RSS (`/rss.xml`), o sitemap e as prévias de link se atualizam sozinhos nessa publicação.
 
 Sem o editor, `pnpm --filter hub new-post` cria o arquivo pelo terminal.
 
@@ -132,7 +132,7 @@ O post aponta para o arquivo do autor. Se o autor não existir, o build falha.
 
 ## Acesso
 
-O controle de acesso é o do GitLab: quem tem acesso ao repositório propõe posts, e só quem pode fazer merge na `developer` publica. O TinaCMS roda em modo local, sem login e sem serviço externo.
+O controle de acesso é o do GitLab: quem tem acesso ao repositório propõe posts, e só quem pode fazer merge na `developer` aprova. O post vai ao ar quando a `developer` chega à `main` e o site é publicado. O TinaCMS roda em modo local, sem login e sem serviço externo.
 
 ## Manter em sincronia
 
