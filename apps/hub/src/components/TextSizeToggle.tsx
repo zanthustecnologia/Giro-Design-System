@@ -1,7 +1,7 @@
 import { Button } from '@giro-ds/react';
 import { useEffect, useState } from 'react';
 
-import { TEXT_SIZE_KEY } from './nav';
+import { TEXT_SIZE_KEY } from '@/lib/nav';
 
 /** Níveis em %: cada clique passa para o próximo e, no último, volta ao normal. */
 const SIZES = ['100', '125', '150'] as const;

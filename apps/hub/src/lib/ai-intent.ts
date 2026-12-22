@@ -9,7 +9,7 @@
  * está o que mudou. Tudo vem do índice, que sai do código a cada build.
  */
 import { PIN_PAGE } from './ai-pin';
-import { HUB } from '@/components/links';
+import { HUB } from './links';
 import { AI_HUB_TITLE } from '@/data/ai-hub';
 
 import type { AiFocus, AiMode } from './ai-prompt';

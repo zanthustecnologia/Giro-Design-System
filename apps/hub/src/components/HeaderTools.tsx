@@ -1,6 +1,6 @@
 import { Button } from '@giro-ds/react';
 
-import { FIGMA, GITHUB } from './links';
+import { FIGMA, GITHUB } from '@/lib/links';
 
 /** Ícones de traço, no mesmo desenho dos ícones de tema e de tamanho do texto. */
 const GitHubIcon = () => (

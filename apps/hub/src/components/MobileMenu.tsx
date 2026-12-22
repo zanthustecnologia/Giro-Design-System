@@ -1,7 +1,7 @@
 import { Button, Drawer } from '@giro-ds/react';
 import { useEffect, useState } from 'react';
 
-import { FEEDBACK_URL, NAV_GITHUB, NAV_MENU, currentOf, type NavLink } from './nav';
+import { FEEDBACK_URL, NAV_GITHUB, NAV_MENU, currentOf, type NavLink } from '@/lib/nav';
 
 const MenuIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">

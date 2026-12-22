@@ -1,7 +1,7 @@
 import { Button } from '@giro-ds/react';
 import { useEffect, useState } from 'react';
 
-import { THEME_KEY } from './nav';
+import { THEME_KEY } from '@/lib/nav';
 
 type Theme = 'light' | 'dark';
 

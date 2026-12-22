@@ -14,7 +14,7 @@ import {
 } from '@/lib/feedback';
 import { PERSONA_MOTION, type PersonaState } from '@/lib/persona';
 import { VOICE } from '@/lib/persona-voice';
-import { FEEDBACK_URL } from '@/components/nav';
+import { FEEDBACK_URL } from '@/lib/nav';
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
