@@ -3,6 +3,7 @@ import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
 import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
 import { AI_COMPONENTS, AI_FILES, CODE_RULES, componentMarkdown } from '../lib/ai';
 import { AI_FLUTTER, flutterMarkdown } from '../lib/ai-docs';
+import { SITE } from '../lib/ai-prompt';
 import { components } from '../lib/componentTokens';
 
 import type { APIContext } from 'astro';
@@ -13,7 +14,7 @@ import type { APIContext } from 'astro';
  * são as mesmas do /ai/instrucoes.md e da raiz do Hub (CODE_RULES, em lib/ai.ts).
  */
 export function GET(context: APIContext) {
-  const site = (context.site?.href ?? 'https://giro.zanthusonline.com.br/').replace(/\/$/, '');
+  const site = (context.site?.href ?? SITE).replace(/\/$/, '');
   const link = (label: string, path: string, description?: string) =>
     `- [${label}](${path.startsWith('http') ? path : site + path})${description ? `: ${description}` : ''}`;
 

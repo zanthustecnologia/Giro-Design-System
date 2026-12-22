@@ -22,7 +22,7 @@ O Uso mostra para que serve o componente, o código de exemplo (com o botão de 
 
 - o resumo do card do Hub ([`apps/hub/src/data/components.json`](../../apps/hub/src/data/components.json));
 - os blocos `dart` da seção "Uso" do README do componente;
-- a versão do pacote.
+- a versão do pacote e o endereço do Hub (`HUB_SITE` no Giro MCP).
 
 O gerador roda antes de `lint`, `test` e `build-widgetbook`. Para mudar o texto ou o exemplo, mude a fonte e rode `pnpm --filter widgetbook-flutter generate-docs`; o arquivo gerado vai para o git.
 

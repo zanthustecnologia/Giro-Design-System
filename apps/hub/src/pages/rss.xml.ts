@@ -1,7 +1,10 @@
 import rss from '@astrojs/rss';
-import type { APIContext } from 'astro';
 
+
+import { SITE } from '../lib/ai-prompt';
 import { CATEGORY_LABELS, getPosts } from '../lib/blog';
+
+import type { APIContext } from 'astro';
 
 /** Feed do blog: só posts publicados, nunca rascunhos. */
 export async function GET(context: APIContext) {
@@ -9,7 +12,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Blog do Giro Design System',
     description: 'Novidades, releases e artigos do Giro Design System',
-    site: context.site ?? 'https://giro.zanthusonline.com.br',
+    site: context.site ?? SITE,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

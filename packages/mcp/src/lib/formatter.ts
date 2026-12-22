@@ -1,4 +1,6 @@
 import { flutterOf } from '../data/flutter/components.js';
+import { HUB_SITE } from '../data/guidelines.js';
+
 import type { ComponentMetadata, ComponentProp, DesignToken } from '../types.js';
 
 // ── Props table ──────────────────────────────────────────────────────────────
@@ -23,7 +25,7 @@ const TABLE_HEAD = `| Prop | Type | Required | Default | Description |
 
 // ── Component metadata block ─────────────────────────────────────────────────
 
-const WIDGETBOOK = 'https://giro.zanthusonline.com.br/widgetbook/#/?path=';
+const WIDGETBOOK = `${HUB_SITE}/widgetbook/#/?path=`;
 
 /** Situação do componente no Flutter (de packages/flutter/components.json), numa linha. */
 export function formatFlutter(name: string): string | undefined {

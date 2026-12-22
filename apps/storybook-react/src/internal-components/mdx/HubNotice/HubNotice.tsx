@@ -2,9 +2,7 @@ import { ArrowRightRegular } from '@fluentui/react-icons';
 import React from 'react';
 
 import styles from './HubNotice.module.scss';
-
-/** Endereço público do Giro Hub (o site em apps/hub). */
-const HUB_SITE = 'https://giro.zanthusonline.com.br';
+import { HUB_SITE } from '../../../../../../packages/mcp/src/data/guidelines';
 
 /**
  * Publicado dentro do Hub (`/storybook/`), o link aponta para o próprio site e abre fora

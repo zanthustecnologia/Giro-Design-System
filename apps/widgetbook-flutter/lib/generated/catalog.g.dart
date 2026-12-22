@@ -1,9 +1,12 @@
 // GERADO por scripts/generate-docs.mjs. Não edite: mude a fonte e rode `pnpm --filter widgetbook-flutter generate-docs`.
 // Fontes: packages/flutter/components.json, o README de cada componente (seção "Uso"),
-// apps/hub/src/data/components.json e packages/flutter/pubspec.yaml.
+// apps/hub/src/data/components.json, packages/flutter/pubspec.yaml e packages/mcp/src/data/guidelines.ts.
 
 /// Versão do flutter_giro.
 const giroVersion = '0.5.0';
+
+/// Endereço do Hub publicado. Só vale com o Widgetbook rodando fora do Hub (`flutter run`).
+const giroHub = 'https://giro.zanthusonline.com.br';
 
 /// O que a story "Uso" mostra de um componente.
 class GiroDoc {

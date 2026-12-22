@@ -26,9 +26,6 @@ WidgetbookComponent withUsage(WidgetbookComponent component) {
   );
 }
 
-/// Endereço do Hub publicado. Só vale com o Widgetbook rodando fora do Hub (`flutter run`).
-const giroHub = 'https://giro.zanthusonline.com.br';
-
 /// Uma página do Hub. Publicado no Hub (em `/widgetbook/`), o link é do mesmo endereço: a cópia de
 /// homologação abre o Hub de homologação. Fora dele (rodando local), vai para o Hub publicado.
 Uri hubUri(String path) {

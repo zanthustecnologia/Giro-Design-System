@@ -5,6 +5,7 @@
 // - resumo de cada componente: o catálogo do Hub (apps/hub/src/data/components.json)
 // - código de exemplo: os blocos dart da seção "## Uso" do README do componente
 // - versão: packages/flutter/pubspec.yaml
+// - endereço do Hub: HUB_SITE em packages/mcp/src/data/guidelines.ts
 //
 // Gera também lib/generated/hub_brand.g.dart: a marca do Playground do Hub no GiroBrand, para a
 // amostra dos componentes (lib/sample). Fontes: o contrato da marca (packages/tokens/build/brand/
@@ -34,7 +35,9 @@ function writeIfChanged(file, text) {
 const catalog = JSON.parse(read('packages/flutter/components.json')).components;
 const hubCatalog = JSON.parse(read('apps/hub/src/data/components.json'));
 const version = read('packages/flutter/pubspec.yaml').match(/^version:\s*(\S+)/m)?.[1];
+const site = read('packages/mcp/src/data/guidelines.ts').match(/export const HUB_SITE = '([^']+)'/)?.[1];
 if (!version) throw new Error('packages/flutter/pubspec.yaml: sem version');
+if (!site) throw new Error('packages/mcp/src/data/guidelines.ts: sem HUB_SITE');
 
 const summaries = new Map(hubCatalog.map(({ name, summary }) => [name, summary]));
 
@@ -68,10 +71,13 @@ ${example}''',
 
 const out = `// GERADO por scripts/generate-docs.mjs. Não edite: mude a fonte e rode \`pnpm --filter widgetbook-flutter generate-docs\`.
 // Fontes: packages/flutter/components.json, o README de cada componente (seção "Uso"),
-// apps/hub/src/data/components.json e packages/flutter/pubspec.yaml.
+// apps/hub/src/data/components.json, packages/flutter/pubspec.yaml e packages/mcp/src/data/guidelines.ts.
 
 /// Versão do flutter_giro.
 const giroVersion = ${dartString(version)};
+
+/// Endereço do Hub publicado. Só vale com o Widgetbook rodando fora do Hub (\`flutter run\`).
+const giroHub = ${dartString(site)};
 
 /// O que a story "Uso" mostra de um componente.
 class GiroDoc {

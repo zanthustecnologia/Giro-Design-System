@@ -10,6 +10,7 @@
  * A integração docs-sites leva o mesmo HTML para o /storybook (via /ai/endereco.html).
  */
 import { AI_COMPONENTS, AI_FILES, CODE_RULES, componentMarkdown } from './ai';
+import { SITE } from './ai-prompt';
 
 export const AI_ADDRESS_TITLE = 'Para assistentes de IA';
 
@@ -28,7 +29,7 @@ export const AI_ADDRESS_FILES = [
  * parágrafos cheios de links, e a IA só precisa do endereço.
  */
 export function aiLeadHtml(site: URL | undefined, markdown?: string) {
-  const full = (path: string) => escape(new URL(path, site ?? 'https://giro.zanthusonline.com.br').href);
+  const full = (path: string) => escape(new URL(path, site ?? SITE).href);
   const page = markdown ? ` Esta página em markdown: ${full(markdown)}.` : '';
   return `<p class="ailead"><strong>${AI_ADDRESS_TITLE}:</strong> esta página é do Giro Design System, da Zanthus e da Neos. As regras de código, os componentes e os tokens do Giro inteiro estão em texto em ${full(AI_FILES.instructions)}, e o mapa da documentação em ${full('/llms.txt')}.${page}</p>`;
 }

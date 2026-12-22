@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
+import { HUB_SITE } from '../../packages/mcp/src/data/guidelines.ts';
 import aiContext from './integrations/ai-context.mjs';
 import docsSites from './integrations/docs-sites.mjs';
 import metrics from './src/metrics/integration.mjs';
@@ -10,7 +11,8 @@ import personaStudio from './integrations/persona-studio.mjs';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://giro.zanthusonline.com.br',
+  // O endereço vem do Giro MCP, a fonte única dele (Hub, Storybook, Widgetbook e MCP).
+  site: HUB_SITE,
   integrations: [
     react(),
     mdx(),
