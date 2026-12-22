@@ -36,6 +36,26 @@ Na raiz do monorepo:
 
 Os dois comandos de relatório só leem: não mudam nada no GitLab.
 
+## Toda semana, sozinho
+
+O retrato roda pelo Agendador de Tarefas do Windows, toda segunda às 9h, na máquina de quem cuida das métricas. Se o computador estiver desligado na hora, roda assim que ligar. O log fica em `%LOCALAPPDATA%\giro-metricas.log`.
+
+Não roda na CI de propósito: o espelho do GitHub é público, e o log de um workflow também seria.
+
+Para criar a tarefa, no PowerShell, na raiz do monorepo (com o `.env.local` da raiz já pronto):
+
+```powershell
+$node = (Get-Command node).Source
+$log = Join-Path $env:LOCALAPPDATA 'giro-metricas.log'
+$arg = "/c `"`"$node`" apps\hub\src\metrics\scripts\reports.mjs generate >> `"$log`" 2>&1`""
+$action = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument $arg -WorkingDirectory (Get-Location)
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 9am
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+Register-ScheduledTask -TaskName 'Giro - retrato semanal das métricas' -Action $action -Trigger $trigger -Settings $settings
+```
+
+Para rodar na hora: `Start-ScheduledTask -TaskName 'Giro - retrato semanal das métricas'`.
+
 ## Como a coleta funciona (`generate`)
 
 1. Lista os projetos ativos do grupo `web`, com os subgrupos. Pula os repositórios do próprio design system e os projetos vazios.
