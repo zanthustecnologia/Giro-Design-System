@@ -1,7 +1,7 @@
 import { TimePicker } from '@giro-ds/react';
 import React, { useState } from 'react';
 
-import type { TimePickerProps } from '@giro-ds/react';
+import type { ITimePickerProps } from '@giro-ds/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
@@ -56,7 +56,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const ControlledTemplate = (args: TimePickerProps) => {
+const ControlledTemplate = (args: ITimePickerProps) => {
   const [value, setValue] = useState<string | null>(args.value ?? null);
   return (
     <div style={{ minHeight: 520 }}>

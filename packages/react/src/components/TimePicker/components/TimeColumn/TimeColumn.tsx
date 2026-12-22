@@ -9,7 +9,7 @@ export interface TimeColumnOption {
   disabled?: boolean;
 }
 
-interface TimeColumnProps {
+interface ITimeColumnProps {
   options: TimeColumnOption[];
   selectedIndex: number;
   onSelect: (index: number) => void;
@@ -70,7 +70,7 @@ const moveBy = (options: TimeColumnOption[], from: number, steps: number, wrap: 
 
 type Motion = 'idle' | 'drag' | 'glide' | 'wheel';
 
-const TimeColumn: React.FC<TimeColumnProps> = ({ options, selectedIndex, onSelect, wrap, ariaLabel, onEnter }) => {
+const TimeColumn: React.FC<ITimeColumnProps> = ({ options, selectedIndex, onSelect, wrap, ariaLabel, onEnter }) => {
   const columnRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   // Com menos de 5 opções, dar a volta repetiria valores na tela

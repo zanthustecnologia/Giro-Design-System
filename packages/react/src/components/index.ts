@@ -79,7 +79,7 @@ export { default as TextArea, default as G_TextArea } from './TextArea';
 export { type TextAreaProps } from './TextArea/TextArea.types';
 
 export { default as TimePicker, default as G_TimePicker } from './TimePicker';
-export { type TimePickerProps } from './TimePicker/TimePicker.types';
+export { type ITimePickerProps } from './TimePicker/TimePicker.types';
 
 export { default as TextField, default as G_TextField } from './TextField';
 export { type TextFieldProps } from './TextField/TextField.types';

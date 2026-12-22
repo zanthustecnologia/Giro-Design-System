@@ -19,7 +19,7 @@ import type { Align, Locale, ScalableProps, Side } from '../../types/common.type
  * />
  * ```
  */
-export interface TimePickerProps extends ScalableProps {
+export interface ITimePickerProps extends ScalableProps {
   /** Idioma: 'pt-br' mostra 24 h; 'en-us' mostra 12 h com AM/PM */
   locale?: Locale;
 

@@ -5,7 +5,7 @@ import { describe, it, expect, vi } from 'vitest';
 
 import TimePicker from '../TimePicker';
 
-import type { TimePickerProps } from '../TimePicker.types';
+import type { ITimePickerProps } from '../TimePicker.types';
 
 // O jsdom não tem PointerEvent: sem ele, os eventos de arraste chegam sem clientY/button/pointerId
 if (typeof window.PointerEvent === 'undefined') {
@@ -30,7 +30,7 @@ const kd = (el: Element, init: KeyboardEventInit) => {
 };
 
 /** Wrapper controlado: guarda o value em estado, como uma tela real faria */
-const Controlled = (props: Partial<TimePickerProps> & { initial?: string | null; onValue?: (v: string | null) => void }) => {
+const Controlled = (props: Partial<ITimePickerProps> & { initial?: string | null; onValue?: (v: string | null) => void }) => {
   const { initial = null, onValue, ...rest } = props;
   const [value, setValue] = React.useState<string | null>(initial);
   return (

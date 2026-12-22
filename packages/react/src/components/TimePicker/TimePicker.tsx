@@ -28,7 +28,7 @@ import {
 } from './Utils/TimeUtils';
 
 import type { TimeColumnOption } from './components/TimeColumn/TimeColumn';
-import type { TimePickerProps } from './TimePicker.types';
+import type { ITimePickerProps } from './TimePicker.types';
 import type { Period, TimeConstraints } from './Utils/TimeUtils';
 
 const TEXTS = {
@@ -64,7 +64,7 @@ const normalizeStep = (step: number | undefined, limit: number) =>
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
+const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
   {
     locale = 'pt-br',
     label,
