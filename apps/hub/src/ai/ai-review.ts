@@ -8,9 +8,9 @@
  * O painel carrega este módulo só quando a tarefa parece código (`looksLikeCode`, em
  * ai/ai-intent.ts): ele traz as props de todos os componentes e todos os tokens.
  */
+import { FLUTTER_COMPONENTS } from '../../../../packages/mcp/src/data/flutter/components';
 import { guideline } from '../../../../packages/mcp/src/data/guidelines';
 import { reviewCounts, type ReviewCounts } from '../../../../packages/mcp/src/data/voice';
-import { FLUTTER_COMPONENTS } from '../../../../packages/mcp/src/data/flutter/components';
 import { auditCssFindings } from '../../../../packages/mcp/src/lib/css-audit';
 import { auditDart, looksLikeDart, type DartFinding } from '../../../../packages/mcp/src/lib/dart-audit';
 import { auditGuidelines, type GuidelineFinding } from '../../../../packages/mcp/src/lib/guideline-audit';

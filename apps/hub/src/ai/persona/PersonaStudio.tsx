@@ -2,11 +2,11 @@ import { Button, ListItem, Switch, TextArea, ToggleButton } from '@giro-ds/react
 import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 
 import Persona, { type PersonaAct, type PersonaSignal } from './Persona';
-import Typed from './Typed';
 import { PERSONA_LOOK, PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, typedAct, type PersonaState } from './persona-model';
 import { cuesFor, forceMood, secretsStill, SECRETS, type SecretId } from './persona-secrets';
 import { SECRET_GROUPS, SECRET_NOTES } from './persona-secrets-studio';
 import { readMs, VOICE } from './persona-voice';
+import Typed from './Typed';
 
 /**
  * O estúdio da Chu (só no servidor de desenvolvimento): ela sozinha, sem o resto do Hub.

@@ -2,8 +2,8 @@
  * Catálogo de componentes: junta os dados de data/components.ts com os links do
  * Storybook, do Widgetbook e da página de tokens de cada componente.
  */
-import { components as tokenContracts } from '@/lib/componentTokens';
 import { CATALOG, type CatalogEntry } from '@/data/components';
+import { components as tokenContracts } from '@/lib/componentTokens';
 
 /** `/storybook/?path=/docs/components-date-picker--docs` */
 const storybookHref = (title: string) =>

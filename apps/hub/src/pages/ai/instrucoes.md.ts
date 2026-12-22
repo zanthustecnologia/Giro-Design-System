@@ -1,4 +1,5 @@
 import { GUIDELINES } from '../../../../../packages/mcp/src/data/guidelines';
+
 import {
   AI_COMPONENTS,
   AI_FILES,

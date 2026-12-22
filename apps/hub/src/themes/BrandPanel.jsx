@@ -8,7 +8,6 @@ import {
 import { Button, Callout, Checkbox, Menu, Select, Switch, TextField, ToggleButton, useToast } from '@giro-ds/react';
 import { useEffect, useRef, useState } from 'react';
 
-import tokensPkg from '../../../../packages/tokens/package.json';
 import {
   BRAND_CONTRACT_VERSION,
   BRAND_SCALES,
@@ -42,6 +41,7 @@ import {
   presetsFor,
   sameScale,
 } from './brand';
+import tokensPkg from '../../../../packages/tokens/package.json';
 
 /* ---------- Arquivos ---------- */
 

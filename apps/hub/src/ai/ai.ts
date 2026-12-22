@@ -7,18 +7,19 @@
  * do HTML no fim do build (integrations/ai-context.mjs), que também confere se nada
  * falta e se nenhum link leva a um arquivo que não existe.
  */
-import { AI_FILES, SITE } from './ai-prompt';
 import { storybookDocs } from './ai-docs';
-import { components as tokenContracts } from '@/lib/componentTokens';
-import { cssVar, describe, resolvedValue, tokens } from '@/lib/tokens';
+import { AI_FILES, SITE } from './ai-prompt';
+import flutterPubspec from '../../../../packages/flutter/pubspec.yaml?raw';
 import { COMPONENTS as GENERATED } from '../../../../packages/mcp/src/data/components.generated';
 import reactPackage from '../../../../packages/react/package.json';
 import tokensPackage from '../../../../packages/tokens/package.json';
-import flutterPubspec from '../../../../packages/flutter/pubspec.yaml?raw';
-import { DOCS, HUB } from '@/lib/links';
-import { CATALOG, type CatalogEntry } from '@/data/components';
+
 import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '@/data/ai-hub';
+import { CATALOG, type CatalogEntry } from '@/data/components';
 import { FOUNDATION_GROUPS, FOUNDATION_PAGES, foundationHref } from '@/data/foundations';
+import { components as tokenContracts } from '@/lib/componentTokens';
+import { DOCS, HUB } from '@/lib/links';
+import { cssVar, describe, resolvedValue, tokens } from '@/lib/tokens';
 
 export { AI_FILES, SITE };
 

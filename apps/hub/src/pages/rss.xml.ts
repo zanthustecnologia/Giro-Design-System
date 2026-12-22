@@ -1,10 +1,11 @@
 import rss from '@astrojs/rss';
 
 
+import type { APIContext } from 'astro';
+
 import { SITE } from '@/ai/ai-prompt';
 import { CATEGORY_LABELS, getPosts } from '@/blog/blog';
 
-import type { APIContext } from 'astro';
 
 /** Feed do blog: só posts publicados, nunca rascunhos. */
 export async function GET(context: APIContext) {

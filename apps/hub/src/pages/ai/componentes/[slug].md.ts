@@ -1,6 +1,7 @@
+import type { GetStaticPaths } from 'astro';
+
 import { AI_COMPONENTS, AI_FILES, SITE, VERSIONS, type AiComponent } from '@/ai/ai';
 
-import type { GetStaticPaths } from 'astro';
 
 /*
  * /ai/componentes/<componente>.md: um componente para assistentes de IA.

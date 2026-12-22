@@ -1,8 +1,6 @@
 import { Button, ToggleButton } from '@giro-ds/react';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import Persona, { type PersonaSignal } from './persona/Persona';
-import Typed from './persona/Typed';
 import {
   answerLines,
   intentEntries,
@@ -16,9 +14,11 @@ import {
 } from './ai-intent';
 import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from './ai-pin';
 import { AI_FILES, SITE, aiPrompt, reviewTask, textPages, type AiFocus, type AiMode } from './ai-prompt';
+import Persona, { type PersonaSignal } from './persona/Persona';
 import { PERSONA_MOTION, typedAct, type PersonaState } from './persona/persona-model';
 import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from './persona/persona-secrets';
 import { readMs, VOICE } from './persona/persona-voice';
+import Typed from './persona/Typed';
 import { isNumber, isString, storedList, storedText, storeText } from './storage';
 
 

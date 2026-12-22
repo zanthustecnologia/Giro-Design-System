@@ -5,8 +5,9 @@
  * Os identificadores abaixo são as perguntas do formulário (o `entry.` de cada uma, na
  * página pública dele). Mudou uma pergunta no Forms, muda aqui.
  */
-import { FEEDBACK_URL } from '@/lib/nav';
 import { readPlatform } from './ai-pin';
+
+import { FEEDBACK_URL } from '@/lib/nav';
 
 /** Onde o formulário recebe as respostas: o mesmo endereço, em /formResponse. */
 export const FEEDBACK_ACTION = FEEDBACK_URL.replace(/\/viewform.*$/, '/formResponse');

@@ -1,5 +1,4 @@
 import { Button, Checkbox, Chips, Switch, TextField } from '@giro-ds/react';
-
 import componentsCss from '@giro-ds/tokens/build/css/components.css?raw';
 import semanticCss from '@giro-ds/tokens/build/css/semantic.css?raw';
 import darkCss from '@giro-ds/tokens/build/css/themes/dark.css?raw';

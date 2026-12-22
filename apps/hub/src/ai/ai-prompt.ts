@@ -4,6 +4,7 @@
  * pedido. ai/ai.ts reexporta daqui.
  */
 import { HUB_SITE } from '../../../../packages/mcp/src/data/guidelines';
+
 import { FOUNDATION_PAGES, foundationHref } from '@/data/foundations';
 
 /**
