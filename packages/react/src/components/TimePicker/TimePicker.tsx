@@ -333,22 +333,22 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
         }}
         asAnchor
         ariaLabelledBy={titleId}
-        className={styles.popoverContent}
+        className={styles['timePicker__popover']}
         side={pickerSide}
         align={pickerAlign}
         sideOffset={8}
         trigger={
           // Âncora é o campo inteiro (label + input + ajuda): a caixa abre 8 px abaixo do texto de ajuda
-          <div className={styles.anchor}>
+          <div className={styles['timePicker__anchor']}>
           <TextField
             ref={setInputRef}
-            className={styles.textfieldContainer}
+            className={styles['timePicker__field']}
             type="text"
             inputMode="numeric"
             icon={
               <Clock16Regular
                 onClick={canOpen ? () => (isPickerOpen ? setIsOpen(false) : openPicker()) : undefined}
-                className={clsx(styles.timePickerIcon, !canOpen && styles.timePickerIconDisabled)}
+                className={clsx(styles['timePicker__icon'], !canOpen && styles['timePicker__icon--disabled'])}
               />
             }
             onChange={(next: string | number) => handleTextChange(String(next))}
@@ -382,14 +382,14 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
           <div
             ref={boxRef}
             id={boxId}
-            className={styles.box}
+            className={styles['timePicker__box']}
             style={containerStyle}
             onKeyDown={handleBoxKeyDown}
           >
-            <p id={titleId} className={styles.title}>{texts.title}</p>
+            <p id={titleId} className={styles['timePicker__title']}>{texts.title}</p>
 
-            <div className={styles.columns}>
-              <div className={styles.selection} aria-hidden="true" />
+            <div className={styles['timePicker__columns']}>
+              <div className={styles['timePicker__selection']} aria-hidden="true" />
               <TimeColumn
                 options={hourOptions}
                 selectedIndex={hourIndex}
@@ -398,7 +398,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
                 ariaLabel={texts.hours}
                 onEnter={handleSave}
               />
-              <div className={styles.separator} aria-hidden="true">:</div>
+              <div className={styles['timePicker__separator']} aria-hidden="true">:</div>
               <TimeColumn
                 options={minuteOptions}
                 selectedIndex={minuteIndex}
@@ -419,7 +419,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
               )}
             </div>
 
-            <div className={styles.footer}>
+            <div className={styles['timePicker__footer']}>
               <Button variant="outlined" size="lg" fullWidth onClick={handleCancel}>
                 {texts.cancel}
               </Button>

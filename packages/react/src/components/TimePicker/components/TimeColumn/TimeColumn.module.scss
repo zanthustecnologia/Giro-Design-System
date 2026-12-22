@@ -1,7 +1,9 @@
 @use '../../../../styles/mixins/scale' as *;
 
+// Classes em BEM adaptado: bloco `timeColumn`, elementos `__` e modificadores `--`
+
 // A coluna é uma janela de 5 linhas; a trilha dentro dela se move com o arraste e a inércia
-.column {
+.timeColumn {
   --time-picker-row-height: #{scale(48px)};
   position: relative;
   width: scale(64px);
@@ -20,53 +22,51 @@
   &:focus-visible {
     outline: scale(var(--time-picker-focus-outline-width)) solid var(--time-picker-focus-outline-color);
   }
-}
 
-.track {
-  display: flex;
-  flex-direction: column;
-  will-change: transform;
-}
-
-.option {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: scale(48px);
-  border-radius: scale(var(--time-picker-option-radius));
-  font-size: scale(var(--time-picker-option-font-size));
-  font-weight: var(--time-picker-option-font-weight);
-  line-height: scale(var(--time-picker-option-line-height));
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  cursor: pointer;
-
-  &:hover:not(.optionDisabled):not(.optionBlank) {
-    background-color: var(--time-picker-option-background-hover);
+  &__track {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
   }
-}
 
-.optionSelected {
-  color: var(--time-picker-option-color-selected);
-}
+  &__option {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: scale(48px);
+    border-radius: scale(var(--time-picker-option-radius));
+    font-size: scale(var(--time-picker-option-font-size));
+    font-weight: var(--time-picker-option-font-weight);
+    line-height: scale(var(--time-picker-option-line-height));
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
 
-.optionNear {
-  color: var(--time-picker-option-color-near);
-}
+    &:hover:not(#{&}--disabled):not(#{&}--blank) {
+      background-color: var(--time-picker-option-background-hover);
+    }
 
-.optionFar {
-  color: var(--time-picker-option-color-far);
-}
+    &--selected {
+      color: var(--time-picker-option-color-selected);
+    }
 
-.optionDisabled,
-.optionDisabled.optionSelected,
-.optionDisabled.optionNear,
-.optionDisabled.optionFar {
-  color: var(--time-picker-option-color-disabled);
-  cursor: not-allowed;
-}
+    &--near {
+      color: var(--time-picker-option-color-near);
+    }
 
-.optionBlank {
-  cursor: default;
+    &--far {
+      color: var(--time-picker-option-color-far);
+    }
+
+    // Depois de selected/near/far: com a mesma especificidade, a ordem faz o desabilitado prevalecer
+    &--disabled {
+      color: var(--time-picker-option-color-disabled);
+      cursor: not-allowed;
+    }
+
+    &--blank {
+      cursor: default;
+    }
+  }
 }

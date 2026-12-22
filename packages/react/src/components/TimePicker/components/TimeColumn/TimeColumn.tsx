@@ -88,7 +88,7 @@ const TimeColumn: React.FC<ITimeColumnProps> = ({ options, selectedIndex, onSele
   return (
     <div
       ref={columnRef}
-      className={styles.column}
+      className={styles.timeColumn}
       role="spinbutton"
       tabIndex={0}
       aria-label={ariaLabel}
@@ -99,7 +99,7 @@ const TimeColumn: React.FC<ITimeColumnProps> = ({ options, selectedIndex, onSele
       onKeyDown={handleKeyDown}
       {...pointerHandlers}
     >
-      <div ref={trackRef} className={styles.track} style={{ transform: trackTransform(offset) }}>
+      <div ref={trackRef} className={styles['timeColumn__track']} style={{ transform: trackTransform(offset) }}>
         {RENDERED_OFFSETS.map((rowOffset) => {
           let index = selectedIndex + rowOffset;
           if (effectiveWrap) index = (index + options.length) % options.length;
@@ -107,7 +107,7 @@ const TimeColumn: React.FC<ITimeColumnProps> = ({ options, selectedIndex, onSele
           const distance = Math.abs(rowOffset);
 
           if (!option) {
-            return <div key={rowOffset} className={clsx(styles.option, styles.optionBlank)} aria-hidden="true" />;
+            return <div key={rowOffset} className={clsx(styles['timeColumn__option'], styles['timeColumn__option--blank'])} aria-hidden="true" />;
           }
 
           return (
@@ -117,11 +117,11 @@ const TimeColumn: React.FC<ITimeColumnProps> = ({ options, selectedIndex, onSele
               data-value={option.value}
               data-selected={rowOffset === 0 || undefined}
               className={clsx(
-                styles.option,
-                distance === 0 && styles.optionSelected,
-                distance === 1 && styles.optionNear,
-                distance >= 2 && styles.optionFar,
-                option.disabled && styles.optionDisabled,
+                styles['timeColumn__option'],
+                distance === 0 && styles['timeColumn__option--selected'],
+                distance === 1 && styles['timeColumn__option--near'],
+                distance >= 2 && styles['timeColumn__option--far'],
+                option.disabled && styles['timeColumn__option--disabled'],
               )}
               onClick={() => {
                 if (consumeClick()) return;

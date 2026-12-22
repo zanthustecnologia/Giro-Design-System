@@ -1,110 +1,112 @@
 @use '../../styles/mixins/scale' as *;
 
-// ─── Campo ───────────────────────────────────────────────────────────────────
+// Classes em BEM adaptado: bloco `timePicker`, elementos `__` e modificadores `--`
 
 .timePicker {
   --giro-scale: 1;
   display: flex;
   flex-direction: column;
   position: relative;
-}
 
-.anchor {
-  width: 100%;
-  max-width: scale(280px);
-}
+  // ─── Campo ─────────────────────────────────────────────────────────────────
 
-.textfieldContainer {
-  width: 100%;
-  max-width: scale(280px);
-}
-
-.timePickerIcon {
-  cursor: pointer;
-}
-
-.timePickerIconDisabled {
-  cursor: not-allowed;
-}
-
-// ─── Caixa ───────────────────────────────────────────────────────────────────
-
-// O Popover traz fundo, canto e sombra próprios; a caixa do Time picker desenha os seus
-.popoverContent.popoverContent {
-  background: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.box {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: scale(var(--time-picker-gap));
-  padding: scale(var(--time-picker-padding));
-  border-radius: scale(var(--time-picker-radius));
-  background-color: var(--time-picker-background);
-  box-shadow: var(--shadow-overlay);
-  font-family: var(--time-picker-font-family);
-
-  * {
-    box-sizing: border-box;
+  &__anchor {
+    width: 100%;
+    max-width: scale(280px);
   }
-}
 
-.title {
-  margin: 0;
-  color: var(--time-picker-title-color);
-  font-size: scale(var(--time-picker-title-font-size));
-  font-weight: var(--time-picker-title-font-weight);
-  line-height: scale(var(--time-picker-title-line-height));
-  white-space: nowrap;
-}
+  &__field {
+    width: 100%;
+    max-width: scale(280px);
+  }
 
-.columns {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: scale(var(--time-picker-column-gap));
-  padding-inline: scale(var(--time-picker-column-gap));
-}
+  &__icon {
+    cursor: pointer;
 
-// Faixa que marca a linha do meio, atrás das colunas
-.selection {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: scale(48px);
-  transform: translateY(-50%);
-  border: scale(var(--time-picker-selection-border-width)) solid var(--time-picker-selection-border);
-  border-radius: scale(var(--time-picker-selection-radius));
-  background-color: var(--time-picker-selection-background);
-  pointer-events: none;
-}
+    &--disabled {
+      cursor: not-allowed;
+    }
+  }
 
-.separator {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: scale(12px);
-  color: var(--time-picker-separator-color);
-  font-size: scale(var(--time-picker-option-font-size));
-  font-weight: var(--time-picker-option-font-weight);
-  line-height: scale(var(--time-picker-option-line-height));
-}
+  // ─── Caixa ─────────────────────────────────────────────────────────────────
 
-// A largura da caixa vem das colunas; o rodapé só acompanha (width 0 + min-width 100%)
-.footer {
-  display: flex;
-  gap: scale(var(--time-picker-footer-gap));
-  width: 0;
-  min-width: 100%;
+  // O Popover traz fundo, canto e sombra próprios; a caixa do Time picker desenha os seus
+  &__popover#{&}__popover {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
 
-  > * {
-    flex: 1 0 0;
-    min-width: scale(92px);
+  &__box {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: scale(var(--time-picker-gap));
+    padding: scale(var(--time-picker-padding));
+    border-radius: scale(var(--time-picker-radius));
+    background-color: var(--time-picker-background);
+    box-shadow: var(--shadow-overlay);
+    font-family: var(--time-picker-font-family);
+
+    * {
+      box-sizing: border-box;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--time-picker-title-color);
+    font-size: scale(var(--time-picker-title-font-size));
+    font-weight: var(--time-picker-title-font-weight);
+    line-height: scale(var(--time-picker-title-line-height));
+    white-space: nowrap;
+  }
+
+  &__columns {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: scale(var(--time-picker-column-gap));
+    padding-inline: scale(var(--time-picker-column-gap));
+  }
+
+  // Faixa que marca a linha do meio, atrás das colunas
+  &__selection {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: scale(48px);
+    transform: translateY(-50%);
+    border: scale(var(--time-picker-selection-border-width)) solid var(--time-picker-selection-border);
+    border-radius: scale(var(--time-picker-selection-radius));
+    background-color: var(--time-picker-selection-background);
+    pointer-events: none;
+  }
+
+  &__separator {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: scale(12px);
+    color: var(--time-picker-separator-color);
+    font-size: scale(var(--time-picker-option-font-size));
+    font-weight: var(--time-picker-option-font-weight);
+    line-height: scale(var(--time-picker-option-line-height));
+  }
+
+  // A largura da caixa vem das colunas; o rodapé só acompanha (width 0 + min-width 100%)
+  &__footer {
+    display: flex;
+    gap: scale(var(--time-picker-footer-gap));
+    width: 0;
+    min-width: 100%;
+
+    > * {
+      flex: 1 0 0;
+      min-width: scale(92px);
+    }
   }
 }
