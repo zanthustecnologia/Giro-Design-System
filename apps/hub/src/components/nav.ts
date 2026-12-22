@@ -1,8 +1,8 @@
 /** Menu do topo e do celular (fonte única). */
 import { DOCS, FIGMA, GITHUB, HUB } from './links';
-import { AI_HUB_OVERVIEW, AI_HUB_SECTIONS, aiHubHref } from '../data/ai-hub';
-import { FOUNDATION_OVERVIEW, FOUNDATION_SECTIONS, foundationHref, type FoundationPage } from '../data/foundations';
-import { inMenu } from '../layouts/section';
+import { AI_HUB_OVERVIEW, AI_HUB_SECTIONS, aiHubHref } from '@/data/ai-hub';
+import { FOUNDATION_OVERVIEW, FOUNDATION_SECTIONS, foundationHref, type FoundationPage } from '@/data/foundations';
+import { inMenu } from '@/layouts/section';
 
 export interface NavLink {
   label: string;

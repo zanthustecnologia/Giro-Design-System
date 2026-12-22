@@ -10,7 +10,7 @@
  */
 // Só ai-prompt (leve): o "Usar com IA" importa este arquivo, e o lib/ai.ts traz o Giro inteiro.
 import { AI_FILES, SITE } from './ai-prompt';
-import { aiHubHref } from '../data/ai-hub';
+import { aiHubHref } from '@/data/ai-hub';
 
 /** A página dos guias (também no índice da IA, em lib/ai.ts). */
 export const PIN_PAGE = aiHubHref('fixar');

@@ -1,13 +1,13 @@
 ---
 import { Code } from 'astro:components';
-import A11yChecklist from '../../components/foundations/A11yChecklist';
-import DoDont from '../../components/foundations/DoDont.astro';
-import SpaceSpec from '../../components/foundations/SpaceSpec.astro';
-import FoundationLayout from '../../layouts/FoundationLayout.astro';
-import { resolvedValue } from '../../lib/tokens';
-import '../../styles/a11y.css';
-import '../../styles/guidance.css';
-import '../../styles/spacing-practice.css';
+import A11yChecklist from '@/components/foundations/A11yChecklist';
+import DoDont from '@/components/foundations/DoDont.astro';
+import SpaceSpec from '@/components/foundations/SpaceSpec.astro';
+import FoundationLayout from '@/layouts/FoundationLayout.astro';
+import { resolvedValue } from '@/lib/tokens';
+import '@/styles/a11y.css';
+import '@/styles/guidance.css';
+import '@/styles/spacing-practice.css';
 
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
 const px = (token: string) => resolvedValue(`space.${token}`);

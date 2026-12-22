@@ -2,8 +2,8 @@
 import { render } from 'astro:content';
 import { Avatar } from '@giro-ds/react';
 
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import Layout from '@/layouts/Layout.astro';
 import {
   CATEGORY_LABELS,
   formatDate,
@@ -12,8 +12,8 @@ import {
   getPosts,
   getReadingTime,
   type Post,
-} from '../../lib/blog';
-import '../../styles/post.css';
+} from '@/lib/blog';
+import '@/styles/post.css';
 
 export async function getStaticPaths() {
   const posts = await getPosts();

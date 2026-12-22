@@ -3,7 +3,7 @@
  * Storybook, do Widgetbook e da página de tokens de cada componente.
  */
 import { components as tokenContracts } from './componentTokens';
-import { CATALOG, type CatalogEntry } from '../data/components';
+import { CATALOG, type CatalogEntry } from '@/data/components';
 
 /** `/storybook/?path=/docs/components-date-picker--docs` */
 const storybookHref = (title: string) =>

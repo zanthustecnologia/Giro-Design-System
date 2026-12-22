@@ -3,7 +3,7 @@
  * menu do topo, do "anterior / próximo" e das páginas que a IA lê (lib/ai.ts). Mesmo formato
  * de data/foundations.ts. A ordem aqui é a ordem de leitura.
  */
-import type { SectionGroup, SectionPage } from '../layouts/section';
+import type { SectionGroup, SectionPage } from '@/layouts/section';
 
 export type AiHubGroupId = 'levar' | 'trabalhar' | 'referencia';
 

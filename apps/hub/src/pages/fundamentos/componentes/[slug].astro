@@ -1,8 +1,8 @@
 ---
-import ComponentSwitch from '../../../components/foundations/ComponentSwitch';
-import TokenTable from '../../../components/foundations/TokenTable.astro';
-import FoundationLayout from '../../../layouts/FoundationLayout.astro';
-import { components, type ComponentContract } from '../../../lib/componentTokens';
+import ComponentSwitch from '@/components/foundations/ComponentSwitch';
+import TokenTable from '@/components/foundations/TokenTable.astro';
+import FoundationLayout from '@/layouts/FoundationLayout.astro';
+import { components, type ComponentContract } from '@/lib/componentTokens';
 
 export function getStaticPaths() {
   return components.map((component, index) => ({

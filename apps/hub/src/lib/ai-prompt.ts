@@ -4,7 +4,7 @@
  * pedido. lib/ai.ts reexporta daqui.
  */
 import { HUB_SITE } from '../../../../packages/mcp/src/data/guidelines';
-import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
+import { FOUNDATION_PAGES, foundationHref } from '@/data/foundations';
 
 /**
  * Endereço público do Hub. Os links do markdown saem absolutos: a IA lê fora do site. Vem do

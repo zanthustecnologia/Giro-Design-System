@@ -1,10 +1,10 @@
-import { DOCS, GITHUB, HUB } from '../components/links';
-import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
-import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
-import { AI_COMPONENTS, AI_FILES, CODE_RULES, componentMarkdown } from '../lib/ai';
-import { AI_FLUTTER, flutterMarkdown } from '../lib/ai-docs';
-import { SITE } from '../lib/ai-prompt';
-import { components } from '../lib/componentTokens';
+import { DOCS, GITHUB, HUB } from '@/components/links';
+import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '@/data/ai-hub';
+import { FOUNDATION_PAGES, foundationHref } from '@/data/foundations';
+import { AI_COMPONENTS, AI_FILES, CODE_RULES, componentMarkdown } from '@/lib/ai';
+import { AI_FLUTTER, flutterMarkdown } from '@/lib/ai-docs';
+import { SITE } from '@/lib/ai-prompt';
+import { components } from '@/lib/componentTokens';
 
 import type { APIContext } from 'astro';
 

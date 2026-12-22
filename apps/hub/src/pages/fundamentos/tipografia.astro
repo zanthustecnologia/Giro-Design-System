@@ -1,7 +1,7 @@
 ---
-import TokenTable from '../../components/foundations/TokenTable.astro';
-import FoundationLayout from '../../layouts/FoundationLayout.astro';
-import { cssVar, getToken, resolvedValue } from '../../lib/tokens';
+import TokenTable from '@/components/foundations/TokenTable.astro';
+import FoundationLayout from '@/layouts/FoundationLayout.astro';
+import { cssVar, getToken, resolvedValue } from '@/lib/tokens';
 
 // Fonte: nome tirado do token (`"Figtree", sans-serif` → Figtree) e pesos do core.
 const fontName = /^["']?([^"',]+)/.exec(resolvedValue('font.family.primary'))?.[1] ?? '';

@@ -41,7 +41,7 @@ import {
   paletteFor,
   presetsFor,
   sameScale,
-} from '../../lib/brand';
+} from '@/lib/brand';
 
 /* ---------- Arquivos ---------- */
 

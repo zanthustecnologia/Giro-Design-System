@@ -1,6 +1,6 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
-import type { CATEGORIES } from '../content.config';
+import type { CATEGORIES } from '@/content.config';
 
 export type Post = CollectionEntry<'blog'>;
 export type Category = (typeof CATEGORIES)[number];

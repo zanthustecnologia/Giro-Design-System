@@ -11,8 +11,8 @@ import {
   VERSIONS,
   componentMarkdown,
   pageMarkdown,
-} from '../../lib/ai';
-import { AI_FLUTTER, flutterMarkdown } from '../../lib/ai-docs';
+} from '@/lib/ai';
+import { AI_FLUTTER, flutterMarkdown } from '@/lib/ai-docs';
 
 /*
  * /ai/instrucoes.md: o texto que a pessoa cola em qualquer IA (ou que a IA abre pelo link).

@@ -1,12 +1,12 @@
 ---
 /* Métricas do Giro: a página interna /metricas. Ver README.md. */
-import Breadcrumb from '../components/Breadcrumb.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
 import MetricsDashboard from './MetricsDashboard';
-import Layout from '../layouts/Layout.astro';
-import { catalog } from '../lib/catalog';
-import { latest } from '../lib/changelog';
+import Layout from '@/layouts/Layout.astro';
+import { catalog } from '@/lib/catalog';
+import { latest } from '@/lib/changelog';
 import { folderNames, readSnapshots, usedInside, withCatalogNames } from './data';
-import '../styles/page.css';
+import '@/styles/page.css';
 import './metrics.css';
 
 const read = readSnapshots();

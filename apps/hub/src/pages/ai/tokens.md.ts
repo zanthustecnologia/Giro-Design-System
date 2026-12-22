@@ -1,4 +1,4 @@
-import { AI_FILES, AI_TOKENS, SITE, TOKEN_ROLES, VERSIONS } from '../../lib/ai';
+import { AI_FILES, AI_TOKENS, SITE, TOKEN_ROLES, VERSIONS } from '@/lib/ai';
 
 /*
  * /ai/tokens.md: todos os tokens semânticos, com o valor nos dois temas e o uso.

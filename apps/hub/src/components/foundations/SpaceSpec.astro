@@ -6,7 +6,7 @@
  * - field: um campo com o rótulo (o espaço entre os dois é do próprio componente).
  * - fields / actions: dois campos ou dois botões lado a lado, com o gap informado.
  */
-import { resolvedValue } from '../../lib/tokens';
+import { resolvedValue } from '@/lib/tokens';
 
 type Block = 'title' | 'text' | 'label' | 'field' | 'fields' | 'actions';
 type Row = { block: Block; gap?: string } | { space: string };

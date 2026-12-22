@@ -14,7 +14,7 @@
  * O padrão foi redesenhado em 09/12/2026. As variações ainda têm
  * os valores de antes (desfoque próprio, sem brilho nem grão), até serem decididas.
  */
-import { cssVar } from '../lib/tokens';
+import { cssVar } from '@/lib/tokens';
 
 /** O véu: um token de cor do tema misturado com transparente, em porcentagem. */
 export interface GlassVeil {

@@ -13,16 +13,16 @@ import {
   readTask,
   type AiIndexEntry,
   type Platform,
-} from '../../lib/ai-intent';
-import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '../../lib/ai-pin';
-import { AI_FILES, SITE, aiPrompt, reviewTask, textPages, type AiFocus, type AiMode } from '../../lib/ai-prompt';
-import { PERSONA_MOTION, typedAct, type PersonaState } from '../../lib/persona';
-import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from '../../lib/persona-secrets';
-import { readMs, VOICE } from '../../lib/persona-voice';
-import { isNumber, isString, storedList, storedText, storeText } from '../../lib/storage';
+} from '@/lib/ai-intent';
+import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, rememberPlatform } from '@/lib/ai-pin';
+import { AI_FILES, SITE, aiPrompt, reviewTask, textPages, type AiFocus, type AiMode } from '@/lib/ai-prompt';
+import { PERSONA_MOTION, typedAct, type PersonaState } from '@/lib/persona';
+import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from '@/lib/persona-secrets';
+import { readMs, VOICE } from '@/lib/persona-voice';
+import { isNumber, isString, storedList, storedText, storeText } from '@/lib/storage';
 
 
-import type { CodeReview } from '../../lib/ai-review';
+import type { CodeReview } from '@/lib/ai-review';
 
 /** O que o console está fazendo agora (o resto do vocabulário vem da interação). */
 type Work = 'rest' | 'working' | 'ready' | 'error';
@@ -510,7 +510,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     let alive = true;
     // A conferência traz as props e os tokens: só carrega quando aparece código.
     setThinking(true);
-    import('../../lib/ai-review')
+    import('@/lib/ai-review')
       .then(({ reviewCode }) => alive && setReview(reviewCode(task)))
       .catch(() => alive && setReview('failed'))
       .finally(() => alive && setThinking(false));

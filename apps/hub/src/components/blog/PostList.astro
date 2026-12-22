@@ -3,8 +3,8 @@
  * Lista do blog, usada na página principal e nas categorias:
  * filtro por categoria, post em destaque (só na primeira página do blog), grade e paginação.
  */
-import PostCover from '../PostCover.astro';
-import { CATEGORY_LABELS, formatDate, getAuthor, getReadingTime, type Category, type Post } from '../../lib/blog';
+import PostCover from '@/components/PostCover.astro';
+import { CATEGORY_LABELS, formatDate, getAuthor, getReadingTime, type Category, type Post } from '@/lib/blog';
 
 interface Props {
   posts: Post[];

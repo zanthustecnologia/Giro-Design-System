@@ -15,10 +15,10 @@ import { COMPONENTS as GENERATED } from '../../../../packages/mcp/src/data/compo
 import reactPackage from '../../../../packages/react/package.json';
 import tokensPackage from '../../../../packages/tokens/package.json';
 import flutterPubspec from '../../../../packages/flutter/pubspec.yaml?raw';
-import { DOCS, HUB } from '../components/links';
-import { CATALOG, type CatalogEntry } from '../data/components';
-import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
-import { FOUNDATION_GROUPS, FOUNDATION_PAGES, foundationHref } from '../data/foundations';
+import { DOCS, HUB } from '@/components/links';
+import { CATALOG, type CatalogEntry } from '@/data/components';
+import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '@/data/ai-hub';
+import { FOUNDATION_GROUPS, FOUNDATION_PAGES, foundationHref } from '@/data/foundations';
 
 export { AI_FILES, SITE };
 

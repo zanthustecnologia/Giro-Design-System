@@ -3,10 +3,10 @@ import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } fr
 
 import Persona, { type PersonaAct, type PersonaSignal } from './Persona';
 import Typed from './Typed';
-import { PERSONA_LOOK, PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, typedAct, type PersonaState } from '../../lib/persona';
-import { cuesFor, forceMood, secretsStill, SECRETS, type SecretId } from '../../lib/persona-secrets';
-import { SECRET_GROUPS, SECRET_NOTES } from '../../lib/persona-secrets-studio';
-import { readMs, VOICE } from '../../lib/persona-voice';
+import { PERSONA_LOOK, PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, typedAct, type PersonaState } from '@/lib/persona';
+import { cuesFor, forceMood, secretsStill, SECRETS, type SecretId } from '@/lib/persona-secrets';
+import { SECRET_GROUPS, SECRET_NOTES } from '@/lib/persona-secrets-studio';
+import { readMs, VOICE } from '@/lib/persona-voice';
 
 /**
  * O estúdio da Chu (só no servidor de desenvolvimento): ela sozinha, sem o resto do Hub.

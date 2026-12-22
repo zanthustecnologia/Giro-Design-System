@@ -12,7 +12,7 @@
  * desenham com `markup`, então o que se vê na folha é o que roda. Geometria num quadro de
  * 48 × 48, com o centro em (0, 0). A cor é `currentColor` (a cor da marca, ver ai-fab.css).
  */
-import type { PersonaAct } from '../components/ai/Persona';
+import type { PersonaAct } from '@/components/ai/Persona';
 
 export type PersonaState = 'rest' | 'attention' | 'speaking' | 'listening' | 'thinking' | 'found' | 'working' | 'ready' | 'error';
 

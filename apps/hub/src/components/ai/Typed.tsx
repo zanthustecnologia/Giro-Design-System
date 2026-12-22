@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { PERSONA_MOTION } from '../../lib/persona';
+import { PERSONA_MOTION } from '@/lib/persona';
 
 const { typing } = PERSONA_MOTION;
 

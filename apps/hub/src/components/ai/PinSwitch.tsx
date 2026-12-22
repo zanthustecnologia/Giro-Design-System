@@ -1,7 +1,7 @@
 import { Select } from '@giro-ds/react';
 import { useEffect, useState } from 'react';
 
-import { PIN_STORAGE } from '../../lib/ai-pin';
+import { PIN_STORAGE } from '@/lib/ai-pin';
 
 interface Props {
   guides: { id: string; name: string }[];

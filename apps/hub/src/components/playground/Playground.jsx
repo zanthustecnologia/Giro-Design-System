@@ -51,7 +51,7 @@ import {
 } from '@giro-ds/react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { applyBrand, isValidBrand, readBrand } from '../../lib/brand';
+import { applyBrand, isValidBrand, readBrand } from '@/lib/brand';
 import BrandPanel from './BrandPanel';
 import BrandSample from './BrandSample';
 import FlutterList, { FLUTTER_SECTIONS } from './FlutterList';

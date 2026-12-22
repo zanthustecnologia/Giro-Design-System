@@ -1,7 +1,7 @@
 import { ToggleButton } from '@giro-ds/react';
 import { useEffect, useState } from 'react';
 
-import { readPlatform, rememberPlatform } from '../lib/ai-pin';
+import { readPlatform, rememberPlatform } from '@/lib/ai-pin';
 
 const PLATFORMS = [
   { value: 'react', label: 'React' },

@@ -16,8 +16,8 @@ import {
   type PersonaLive,
   type PersonaPose,
   type PersonaState,
-} from '../../lib/persona';
-import { claimSecret, cuesFor, moodForced, moodOf, rareLeft, secretHere, spendRare, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '../../lib/persona-secrets';
+} from '@/lib/persona';
+import { claimSecret, cuesFor, moodForced, moodOf, rareLeft, secretHere, spendRare, themeSecret, usePersonaSecrets, type PersonaCue, type SecretDetail, type SecretId, type SecretPlace } from '@/lib/persona-secrets';
 
 /**
  * Os atos dela, sozinha ou pedidos de fora (o estúdio, o console, a página).

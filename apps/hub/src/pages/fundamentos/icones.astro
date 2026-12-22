@@ -1,10 +1,10 @@
 ---
 import * as Fluent from '@fluentui/react-icons';
 import { Code } from 'astro:components';
-import CopyButton from '../../components/foundations/CopyButton.astro';
-import FoundationLayout from '../../layouts/FoundationLayout.astro';
-import { group, resolvedValue } from '../../lib/tokens';
-import '../../styles/token-table.css';
+import CopyButton from '@/components/foundations/CopyButton.astro';
+import FoundationLayout from '@/layouts/FoundationLayout.astro';
+import { group, resolvedValue } from '@/lib/tokens';
+import '@/styles/token-table.css';
 
 type IconComponent = (props: Record<string, unknown>) => unknown;
 const icon = (name: string) => (Fluent as unknown as Record<string, IconComponent>)[name];

@@ -3,8 +3,8 @@
  * No ambiente local (pnpm hub), o tinacms gera public/admin/index.html e /admin leva até ele.
  * O site publicado não tem editor: os posts entram por merge request (veja o README do hub).
  */
-import Layout from '../layouts/Layout.astro';
-import '../styles/blog.css';
+import Layout from '@/layouts/Layout.astro';
+import '@/styles/blog.css';
 
 const isDev = import.meta.env.DEV;
 ---

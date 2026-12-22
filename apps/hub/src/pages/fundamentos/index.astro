@@ -1,8 +1,8 @@
 ---
-import FoundationLayout from '../../layouts/FoundationLayout.astro';
-import { FOUNDATION_SECTIONS, foundationHref } from '../../data/foundations';
-import { chain, cssVar, resolvedValue, stats } from '../../lib/tokens';
-import '../../styles/token-table.css';
+import FoundationLayout from '@/layouts/FoundationLayout.astro';
+import { FOUNDATION_SECTIONS, foundationHref } from '@/data/foundations';
+import { chain, cssVar, resolvedValue, stats } from '@/lib/tokens';
+import '@/styles/token-table.css';
 
 // As três camadas, com um exemplo real: a cadeia do fundo do botão preenchido.
 const example = chain('button.filled.background.default');

@@ -2,7 +2,7 @@ import { Button, ToggleButton } from '@giro-ds/react';
 import { useEffect, useRef, useState } from 'react';
 
 import Persona, { type PersonaSignal } from './Persona';
-import { PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, type PersonaState } from '../../lib/persona';
+import { PERSONA_MOTION, PERSONA_ORDER, PERSONA_STATES, type PersonaState } from '@/lib/persona';
 
 /** Uma conversa de exemplo: o que acontece de abrir o console até copiar. */
 const SCRIPT: { state: PersonaState; ms: number }[] = [

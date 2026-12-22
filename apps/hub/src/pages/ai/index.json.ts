@@ -1,5 +1,5 @@
-import { AI_COMPONENTS, AI_FILES, AI_PAGES, AI_TOKENS, SITE, VERSIONS, componentMarkdown, pageMarkdown } from '../../lib/ai';
-import { AI_FLUTTER, flutterMarkdown } from '../../lib/ai-docs';
+import { AI_COMPONENTS, AI_FILES, AI_PAGES, AI_TOKENS, SITE, VERSIONS, componentMarkdown, pageMarkdown } from '@/lib/ai';
+import { AI_FLUTTER, flutterMarkdown } from '@/lib/ai-docs';
 
 /** A primeira linha da descrição de uma prop: o console mostra só ela. */
 const firstLine = (text = '') => text.split(/\r?\n/)[0].trim();

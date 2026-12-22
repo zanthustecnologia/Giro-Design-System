@@ -1,11 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
-import Breadcrumb from '../../../../components/Breadcrumb.astro';
-import PostList from '../../../../components/blog/PostList.astro';
-import Layout from '../../../../layouts/Layout.astro';
-import { CATEGORY_LABELS, getPosts, getUsedCategories, PAGE_SIZE } from '../../../../lib/blog';
-import '../../../../styles/blog.css';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import PostList from '@/components/blog/PostList.astro';
+import Layout from '@/layouts/Layout.astro';
+import { CATEGORY_LABELS, getPosts, getUsedCategories, PAGE_SIZE } from '@/lib/blog';
+import '@/styles/blog.css';
 
 // /blog/categoria/guia, /blog/categoria/guia/2… Só categorias com posts geram página.
 export const getStaticPaths = (async ({ paginate }) => {

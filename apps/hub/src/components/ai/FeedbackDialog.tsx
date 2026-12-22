@@ -11,10 +11,10 @@ import {
   looksLikeEmail,
   sendFeedback,
   type FeedbackType,
-} from '../../lib/feedback';
-import { PERSONA_MOTION, type PersonaState } from '../../lib/persona';
-import { VOICE } from '../../lib/persona-voice';
-import { FEEDBACK_URL } from '../nav';
+} from '@/lib/feedback';
+import { PERSONA_MOTION, type PersonaState } from '@/lib/persona';
+import { VOICE } from '@/lib/persona-voice';
+import { FEEDBACK_URL } from '@/components/nav';
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
 type Status = 'idle' | 'sending' | 'sent' | 'failed';

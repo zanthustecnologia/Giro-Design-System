@@ -1,34 +1,34 @@
 ---
 import '@giro-ds/tokens/build/css/giro-tokens.css';
 import '@giro-ds/react/dist/styles.css';
-import '../styles/global.css';
-import '../styles/header.css';
-import '../styles/text-size.css';
-import '../styles/brand-fab.css';
-import '../styles/ai-fab.css';
-import '../styles/feedback.css';
+import '@/styles/global.css';
+import '@/styles/header.css';
+import '@/styles/text-size.css';
+import '@/styles/brand-fab.css';
+import '@/styles/ai-fab.css';
+import '@/styles/feedback.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
 import semanticCss from '@giro-ds/tokens/build/css/semantic.css?raw';
 import darkCss from '@giro-ds/tokens/build/css/themes/dark.css?raw';
 import componentsCss from '@giro-ds/tokens/build/css/components.css?raw';
-import { headerGroundCss } from '../lib/header-ground';
-import AiFab from '../components/ai/AiFab';
-import FeedbackDialog from '../components/ai/FeedbackDialog';
-import BrandFab from '../components/BrandFab';
-import Cursor from '../components/Cursor.astro';
-import Footer from '../components/Footer.astro';
-import MobileMenu from '../components/MobileMenu';
-import TextSizeToggle from '../components/TextSizeToggle';
-import ThemeToggle from '../components/ThemeToggle';
-import HeaderNav from '../components/HeaderNav';
-import HeaderTools from '../components/HeaderTools';
-import { FEEDBACK_URL } from '../components/nav';
-import { AI_PAGES, VERSIONS, pageMarkdown } from '../lib/ai';
-import { aiLeadHtml } from '../lib/ai-address';
-import { components as componentPages } from '../lib/componentTokens';
-import { personaArrival } from '../lib/persona-arrival';
+import { headerGroundCss } from '@/lib/header-ground';
+import AiFab from '@/components/ai/AiFab';
+import FeedbackDialog from '@/components/ai/FeedbackDialog';
+import BrandFab from '@/components/BrandFab';
+import Cursor from '@/components/Cursor.astro';
+import Footer from '@/components/Footer.astro';
+import MobileMenu from '@/components/MobileMenu';
+import TextSizeToggle from '@/components/TextSizeToggle';
+import ThemeToggle from '@/components/ThemeToggle';
+import HeaderNav from '@/components/HeaderNav';
+import HeaderTools from '@/components/HeaderTools';
+import { FEEDBACK_URL } from '@/components/nav';
+import { AI_PAGES, VERSIONS, pageMarkdown } from '@/lib/ai';
+import { aiLeadHtml } from '@/lib/ai-address';
+import { components as componentPages } from '@/lib/componentTokens';
+import { personaArrival } from '@/lib/persona-arrival';
 
 interface Props {
   /**
@@ -204,7 +204,7 @@ const logo = logoSvg
     <FeedbackDialog client:only="react" />
 
     <script>
-      import { watchHeaderGround } from '../lib/header-ground-watch';
+      import { watchHeaderGround } from '@/lib/header-ground-watch';
 
       const header = document.querySelector<HTMLElement>('.header');
       if (header) watchHeaderGround(header);
