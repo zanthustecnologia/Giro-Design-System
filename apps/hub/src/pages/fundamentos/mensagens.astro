@@ -1,12 +1,12 @@
 ---
 import { Button, Callout, TextField } from '@giro-ds/react';
 import { CheckmarkCircle20Regular } from '@fluentui/react-icons';
-import A11yChecklist from '@/components/foundations/A11yChecklist';
-import DoDont from '@/components/foundations/DoDont.astro';
-import FoundationLayout from '@/layouts/FoundationLayout.astro';
-import '@/styles/a11y.css';
-import '@/styles/guidance.css';
-import '@/styles/patterns.css';
+import A11yChecklist from '@/foundations/A11yChecklist';
+import DoDont from '@/foundations/DoDont.astro';
+import FoundationLayout from '@/foundations/FoundationLayout.astro';
+import '@/foundations/a11y.css';
+import '@/foundations/guidance.css';
+import '@/foundations/patterns.css';
 
 const CHOOSE = [
   { component: 'TextField', when: 'Problema num campo.', lasts: 'Até o valor ficar válido.', action: 'Corrigir o campo.' },

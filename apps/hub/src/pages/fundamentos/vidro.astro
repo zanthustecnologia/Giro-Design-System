@@ -1,7 +1,7 @@
 ---
 import { Code } from 'astro:components';
-import GlassScene from '@/components/foundations/GlassScene.astro';
-import FoundationLayout from '@/layouts/FoundationLayout.astro';
+import GlassScene from '@/foundations/GlassScene.astro';
+import FoundationLayout from '@/foundations/FoundationLayout.astro';
 import { foundationHref } from '@/data/foundations';
 import {
   GLASS,
@@ -12,11 +12,11 @@ import {
   GLASS_SHADOW,
   glassSampleStyle,
   type Glass,
-} from '@/data/glass';
+} from '@/foundations/glass';
 import { cssVar, dartName } from '@/lib/tokens';
-import '@/styles/token-table.css';
-import '@/styles/guidance.css';
-import '@/styles/glass.css';
+import '@/foundations/token-table.css';
+import '@/foundations/guidance.css';
+import '@/foundations/glass.css';
 
 // As seis propriedades do padrão, no formato dos cards de token (Forma e elevação): o valor,
 // e o mesmo valor em React e em Flutter. Os cards somam uma propriedade por vez; o último é o padrão.

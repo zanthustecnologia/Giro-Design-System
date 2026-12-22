@@ -1,13 +1,13 @@
 ---
 import { Button } from '@giro-ds/react';
 import { Code } from 'astro:components';
-import A11yChecklist from '@/components/foundations/A11yChecklist';
-import DoDont from '@/components/foundations/DoDont.astro';
-import FoundationLayout from '@/layouts/FoundationLayout.astro';
+import A11yChecklist from '@/foundations/A11yChecklist';
+import DoDont from '@/foundations/DoDont.astro';
+import FoundationLayout from '@/foundations/FoundationLayout.astro';
 import { resolvedValue } from '@/lib/tokens';
-import '@/styles/a11y.css';
-import '@/styles/guidance.css';
-import '@/styles/patterns.css';
+import '@/foundations/a11y.css';
+import '@/foundations/guidance.css';
+import '@/foundations/patterns.css';
 
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
 const px = (token: string) => resolvedValue(`space.${token}`);

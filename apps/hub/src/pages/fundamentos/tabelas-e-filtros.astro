@@ -2,11 +2,11 @@
 import { Button, Checkbox, Chips, Filter, Search } from '@giro-ds/react';
 import { ArrowDown16Regular, ChevronLeft16Regular, ChevronRight16Regular, Dismiss16Regular } from '@fluentui/react-icons';
 import { createElement } from 'react';
-import A11yChecklist from '@/components/foundations/A11yChecklist';
-import FoundationLayout from '@/layouts/FoundationLayout.astro';
-import '@/styles/a11y.css';
-import '@/styles/guidance.css';
-import '@/styles/patterns.css';
+import A11yChecklist from '@/foundations/A11yChecklist';
+import FoundationLayout from '@/foundations/FoundationLayout.astro';
+import '@/foundations/a11y.css';
+import '@/foundations/guidance.css';
+import '@/foundations/patterns.css';
 
 // Ícone de limpar a seleção (o Astro não aceita JSX em atributo).
 const dismissIcon = createElement(Dismiss16Regular);

@@ -2,7 +2,7 @@
  * Contraste WCAG entre tokens de cor (texto sobre superfície), nos dois temas.
  * Usado pela página de Cores e pela de Acessibilidade.
  */
-import { resolvedValue, type Theme } from './tokens';
+import { resolvedValue, type Theme } from '@/lib/tokens';
 import contrastPairs from '../../../../packages/tokens/contrast-pairs.json';
 
 /**

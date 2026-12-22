@@ -2,7 +2,7 @@
 import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
 import type { PersonaAct } from '@/ai/persona/Persona';
 import PersonaLab from '@/ai/persona/PersonaLab';
-import DoDont from '@/components/foundations/DoDont.astro';
+import DoDont from '@/foundations/DoDont.astro';
 import { AI_HUB_SECTION, aiHubHref } from '@/data/ai-hub';
 import SectionLayout from '@/layouts/SectionLayout.astro';
 import { ASSISTANTS, GAPS } from '@/ai/ai-intent';
@@ -23,9 +23,9 @@ import {
   type PersonaState,
 } from '@/ai/persona/persona-model';
 import { VOICE } from '@/ai/persona/persona-voice';
-import '@/styles/a11y.css';
-import '@/styles/guidance.css';
-import '@/styles/patterns.css';
+import '@/foundations/a11y.css';
+import '@/foundations/guidance.css';
+import '@/foundations/patterns.css';
 import '@/ai/ai-fab.css';
 import '@/ai/persona/persona.css';
 

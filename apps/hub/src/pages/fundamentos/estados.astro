@@ -1,11 +1,11 @@
 ---
 import { Button, Callout } from '@giro-ds/react';
-import A11yChecklist from '@/components/foundations/A11yChecklist';
-import DoDont from '@/components/foundations/DoDont.astro';
-import FoundationLayout from '@/layouts/FoundationLayout.astro';
-import '@/styles/a11y.css';
-import '@/styles/guidance.css';
-import '@/styles/patterns.css';
+import A11yChecklist from '@/foundations/A11yChecklist';
+import DoDont from '@/foundations/DoDont.astro';
+import FoundationLayout from '@/foundations/FoundationLayout.astro';
+import '@/foundations/a11y.css';
+import '@/foundations/guidance.css';
+import '@/foundations/patterns.css';
 
 // Trechos entre crases viram <code>.
 const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));

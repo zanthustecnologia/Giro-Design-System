@@ -1,14 +1,14 @@
 ---
 import { ArrowRight16Regular, Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
 import { Code } from 'astro:components';
-import BrandScale from '@/components/foundations/BrandScale.astro';
-import ThemeLayers from '@/components/foundations/ThemeLayers.astro';
-import ThemePreview from '@/components/foundations/ThemePreview.astro';
-import FoundationLayout from '@/layouts/FoundationLayout.astro';
-import { AA_TEXT, contrast, formatRatio } from '@/lib/contrast';
+import BrandScale from '@/foundations/BrandScale.astro';
+import ThemeLayers from '@/foundations/ThemeLayers.astro';
+import ThemePreview from '@/foundations/ThemePreview.astro';
+import FoundationLayout from '@/foundations/FoundationLayout.astro';
+import { AA_TEXT, contrast, formatRatio } from '@/foundations/contrast';
 import { darkOverrides, group, resolvedValue } from '@/lib/tokens';
-import '@/styles/a11y.css';
-import '@/styles/themes.css';
+import '@/foundations/a11y.css';
+import '@/foundations/themes.css';
 
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
 
