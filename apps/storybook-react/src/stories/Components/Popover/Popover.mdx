@@ -75,6 +75,22 @@ O Popover pode conter ações simples como arquivamento ou exclusão, sem exigir
 
 <Canvas of={PopoverStories.ComConfirmacao} />
 
+### Com título
+
+O conteúdo do Popover já é anunciado como um diálogo (`role="dialog"`). Para que o leitor de tela anuncie também um nome, coloque um título dentro do conteúdo e passe o `id` dele em `ariaLabelledBy`. Gere o `id` com `useId` para não haver colisão entre instâncias.
+
+```jsx
+const titleId = React.useId();
+
+<Popover
+  ariaLabelledBy={titleId}
+  trigger={<Button variant="outlined">Detalhes do contato</Button>}
+  content={<h2 id={titleId}>Informações do contato</h2>}
+/>
+```
+
+<Canvas of={PopoverStories.ComTitulo} />
+
 <div style={{ marginTop: '48px' }} />
 
 ## O que fazer e não fazer

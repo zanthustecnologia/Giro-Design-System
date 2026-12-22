@@ -130,3 +130,31 @@ export const Posicionamento: Story = {
     </div>
   ),
 };
+
+export const ComTitulo: Story = {
+  name: 'Com título',
+  render: () => {
+    const titleId = React.useId();
+    return (
+      <Popover
+        side="bottom"
+        align="start"
+        ariaLabelledBy={titleId}
+        trigger={<Button variant="outlined" icon={<Info16Regular />}>Detalhes do contato</Button>}
+        content={
+          <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: '240px' }}>
+            <h2 id={titleId} style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--color-neutral-low-dark)' }}>
+              Informações do contato
+            </h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--color-neutral-low-dark)' }}>
+              <Person16Regular /><span>Ana Paula Souza</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--color-neutral-low-dark)' }}>
+              <Mail16Regular /><span>ana.souza@empresa.com</span>
+            </div>
+          </div>
+        }
+      />
+    );
+  },
+};
