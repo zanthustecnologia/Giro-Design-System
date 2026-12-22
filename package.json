@@ -25,8 +25,8 @@
     "build-storybook": "turbo run build-storybook --filter=storybook-react",
     "changeset": "changeset",
     "check:breaking": "node scripts/check-breaking.mjs",
-    "changeset:version": "node scripts/check-breaking.mjs && node scripts/ensure-mcp-release.mjs && changeset version && node scripts/sync-flutter-version.mjs && pnpm --filter @giro-ds/version generate",
-    "test:release": "node --test scripts/ensure-mcp-release.test.mjs scripts/sync-flutter-version.test.mjs scripts/check-breaking.test.mjs",
+    "changeset:version": "node scripts/ensure-main.mjs && node scripts/check-breaking.mjs && node scripts/ensure-mcp-release.mjs && changeset version && node scripts/sync-flutter-version.mjs && pnpm --filter @giro-ds/version generate",
+    "test:release": "node --test scripts/ensure-main.test.mjs scripts/ensure-mcp-release.test.mjs scripts/sync-flutter-version.test.mjs scripts/check-breaking.test.mjs",
     "changeset:publish": "changeset publish --provenance --tag latest",
     "release": "pnpm run changeset:version && pnpm run build && pnpm run changeset:publish"
   },

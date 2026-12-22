@@ -97,6 +97,8 @@ No React e nos tokens, essa pergunta tem uma resposta automática: `pnpm check:b
 
 1. **Merge:** o MR entra na `developer`.
 2. **Changeset:** o revisor roda `pnpm check:breaking` e depois `pnpm changeset`, com o tipo que a checagem confirmar e o texto da mudança escrito como manda [Como escrever o changelog](docs/changelog.md). Quem envia o MR não cria changeset. Se a IA escrever o changeset, ela segue a mesma ordem.
-3. **Publicação:** a versão sai no npm ou no pub.dev, e o texto entra no [changelog](https://giro.zanthusonline.com.br/changelog).
+3. **Publicação:** sai da `main`. Quando o time decide lançar, a `developer` vai para a `main` por um MR. Na `main`, `pnpm release` aplica as versões e publica no npm; o `flutter_giro` vai ao pub.dev com `flutter pub publish`; e o site é publicado da mesma `main`. O commit das versões e as tags voltam para a `developer`. O `pnpm release` para se não estiver na `main`, igual à origin e sem mudanças pendentes.
+
+A `developer` junta o que já foi revisado. A `main` é o que está publicado: o que está no npm, no pub.dev e no [Hub](https://giro.zanthusonline.com.br) é sempre o que está na `main`.
 
 Versão de pacote não é geração. Os pacotes seguem o SemVer a cada mudança; a [geração](https://giro.zanthusonline.com.br/geracoes) só muda num lançamento oficial.

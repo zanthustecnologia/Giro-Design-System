@@ -105,12 +105,20 @@ As versões dos pacotes são descobertas automaticamente em `packages/*`: `packa
 
 ### Release comum
 
+O release sai da `main`. Os changesets se juntam na `developer`, e a `developer` vai para a `main` quando o time decide lançar.
+
 ```bash
-pnpm changeset            # descreve a mudança
-pnpm changeset:version    # aplica as versões e regenera semver.ts
-pnpm build
-pnpm changeset:publish
+pnpm changeset            # na developer, depois do merge: descreve a mudança
+
+# na main, com a developer já levada para ela:
+pnpm release              # aplica as versões, regenera semver.ts, monta e publica no npm
+git commit -am "chore: version packages"
+git push --follow-tags    # o commit das versões e as tags
 ```
+
+Depois, a `main` volta para a `developer`, para ela ter as versões novas.
+
+O `pnpm changeset:version` (chamado pelo `pnpm release`) começa por `scripts/ensure-main.mjs`: ele para se você não estiver na `main`, se houver mudança sem commit ou se a `main` local for diferente da `origin/main`.
 
 O Flutter não passa pelo Changesets. Quando só a versão dele mudar, regenere manualmente:
 

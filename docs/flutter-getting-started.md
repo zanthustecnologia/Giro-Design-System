@@ -103,4 +103,4 @@ O `flutter_giro` segue o fluxo de versão dos outros pacotes: o revisor cria o c
 
 Uma versão do `flutter_giro` leva junto um patch do `@giro-ds/mcp`, que traz a situação e os exemplos do Flutter (`scripts/ensure-mcp-release.mjs`).
 
-O `package.json` é privado: o `changeset publish` não publica o pacote. A publicação no pub.dev (`flutter pub publish`, em `packages/flutter`) ainda é um passo à parte.
+O `package.json` é privado: o `changeset publish` não publica o pacote. A publicação no pub.dev (`flutter pub publish`, em `packages/flutter`) ainda é um passo à parte, feito na `main`, logo depois do `pnpm release`.
