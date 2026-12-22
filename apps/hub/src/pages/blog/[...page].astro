@@ -2,10 +2,10 @@
 import type { GetStaticPaths } from 'astro';
 
 import Breadcrumb from '@/chrome/Breadcrumb.astro';
-import PostList from '@/components/blog/PostList.astro';
+import PostList from '@/blog/PostList.astro';
 import Layout from '@/layouts/Layout.astro';
-import { FIRST_PAGE_SIZE, getPosts, getUsedCategories, PAGE_SIZE } from '@/lib/blog';
-import '@/styles/blog.css';
+import { FIRST_PAGE_SIZE, getPosts, getUsedCategories, PAGE_SIZE } from '@/blog/blog';
+import '@/blog/blog.css';
 
 // /blog, /blog/2, /blog/3… O mais recente vira o destaque da primeira página, que leva
 // FIRST_PAGE_SIZE posts além dele; as outras levam PAGE_SIZE. Por isso a paginação é feita aqui,

@@ -12,8 +12,8 @@ import {
   getPosts,
   getReadingTime,
   type Post,
-} from '@/lib/blog';
-import '@/styles/post.css';
+} from '@/blog/blog';
+import '@/blog/post.css';
 
 export async function getStaticPaths() {
   const posts = await getPosts();

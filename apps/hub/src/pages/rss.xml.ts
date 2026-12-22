@@ -2,7 +2,7 @@ import rss from '@astrojs/rss';
 
 
 import { SITE } from '@/ai/ai-prompt';
-import { CATEGORY_LABELS, getPosts } from '@/lib/blog';
+import { CATEGORY_LABELS, getPosts } from '@/blog/blog';
 
 import type { APIContext } from 'astro';
 
