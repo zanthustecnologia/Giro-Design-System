@@ -260,7 +260,11 @@ const TimeColumn: React.FC<TimeColumnProps> = ({ options, selectedIndex, onSelec
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
     const state = drag.current;
     drag.current = null;
-    if (!state?.dragging) return;
+    if (!state?.dragging) {
+      // Um toque que segurou a coluna no meio do movimento (inércia ou roda) cancelou o encaixe: encaixa aqui
+      if (offsetRef.current !== 0) settle();
+      return;
+    }
     event.currentTarget.releasePointerCapture?.(event.pointerId);
     // Velocidade dos últimos ~100 ms do gesto, em px/ms
     const first = state.samples[0];
@@ -270,7 +274,8 @@ const TimeColumn: React.FC<TimeColumnProps> = ({ options, selectedIndex, onSelec
   };
 
   const handlePointerCancel = () => {
-    if (drag.current?.dragging) settle();
+    // Com ou sem arraste, a coluna não pode ficar entre duas linhas
+    if (drag.current?.dragging || offsetRef.current !== 0) settle();
     drag.current = null;
   };
 

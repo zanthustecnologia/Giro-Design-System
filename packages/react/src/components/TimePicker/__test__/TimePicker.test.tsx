@@ -583,6 +583,30 @@ describe('TimePicker', () => {
       fireEvent.pointerUp(hours, { pointerId: 1, clientY: 200 });
     });
 
+    it.each([
+      ['soltar', 'pointerUp'],
+      ['cancelar o toque', 'pointerCancel'],
+    ] as const)('tocar na coluna enquanto ela se move e %s sem arrastar a encaixa na linha', async (_, endEvent) => {
+      const user = userEvent.setup();
+      render(<TimePicker value="14:30" />);
+      await user.click(getInput());
+      await screen.findByRole('dialog');
+      const minutes = getColumn(/minutos/i);
+      const track = minutes.firstElementChild as HTMLElement;
+
+      // Roda de trackpad (delta pequeno) desloca a trilha sem trocar de linha
+      fireEvent.wheel(minutes, { deltaY: 20 });
+      expect(track.style.transform).toContain('- 20px');
+
+      // O toque segura a coluna (cancela o encaixe da roda); soltar sem arrastar precisa encaixar
+      fireEvent.pointerDown(minutes, { button: 0, pointerId: 1, clientY: 300 });
+      fireEvent[endEvent](minutes, { pointerId: 1, clientY: 300 });
+      // Depois do tempo em que a roda encaixaria sozinha
+      await new Promise((resolve) => { setTimeout(resolve, 200); });
+      expect(track.style.transform).toContain('- 0px');
+      expect(minutes).toHaveAttribute('aria-valuenow', '30');
+    });
+
     it('o Tab circula pelas colunas e botões sem sair da caixa', async () => {
       const user = userEvent.setup();
       render(<TimePicker value="14:30" />);
