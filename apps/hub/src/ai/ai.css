@@ -11,8 +11,9 @@
   color: var(--color-text-secondary);
 }
 
-.aitext + .aitext,
-.scode + .aitext {
+/* Qualquer bloco acima (texto, código, tabela, lista) ganha o mesmo respiro. Depois de um
+   título vale a margem do título. */
+:not(h2, h3) + .aitext {
   margin-top: var(--space-stack-md);
 }
 
