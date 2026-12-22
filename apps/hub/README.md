@@ -10,6 +10,7 @@ Na raiz do monorepo:
 pnpm hub              # site em http://localhost:4321 + editor do blog em /admin
 pnpm hub:build        # build do Hub em apps/hub/dist (com o Storybook e o Widgetbook já gerados)
 pnpm hub:build:site   # gera o Storybook e o Widgetbook e depois o Hub: o site completo
+pnpm --filter hub test # testes da lógica (arquivos *.test.ts ao lado do código)
 ```
 
 ## Organização do código

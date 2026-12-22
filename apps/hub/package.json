@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "lint": "eslint .",
     "eval:ai": "tsx scripts/ai-eval.ts",
+    "test": "tsx --test \"src/**/*.test.ts\" \"src/metrics/scripts/*.test.mjs\"",
     "new-post": "node scripts/new-post.mjs",
     "blog-art": "node scripts/blog-art.mjs"
   },
