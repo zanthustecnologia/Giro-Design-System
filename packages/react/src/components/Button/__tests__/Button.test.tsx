@@ -615,12 +615,26 @@ describe('Button', () => {
       expect(screen.getByTestId('tooltip-icon')).toBeInTheDocument();
     });
 
-    it('não deve envolver com Tooltip quando está em loading', () => {
+    it('deve manter o Tooltip durante loading', () => {
       const { container } = render(
-        <Button iconOnly loading icon={<TestIcon />} tooltipText="Carregando" ariaLabel="Carregando" />
+        <Button iconOnly loading icon={<TestIcon />} tooltipText="Adicionar" />
       );
       const tooltipTrigger = container.querySelector('[data-state]');
-      expect(tooltipTrigger).not.toBeInTheDocument();
+      expect(tooltipTrigger).toBeInTheDocument();
+    });
+
+    it('deve manter o mesmo nó e o foco ao entrar e sair de loading com tooltipText', () => {
+      const { rerender } = render(<Button iconOnly icon={<TestIcon />} tooltipText="Adicionar" />);
+      const button = screen.getByRole('button', { name: 'Adicionar' });
+      button.focus();
+
+      rerender(<Button iconOnly loading icon={<TestIcon />} tooltipText="Adicionar" />);
+      expect(screen.getByRole('button', { name: 'Adicionar' })).toBe(button);
+      expect(button).toHaveFocus();
+
+      rerender(<Button iconOnly icon={<TestIcon />} tooltipText="Adicionar" />);
+      expect(screen.getByRole('button', { name: 'Adicionar' })).toBe(button);
+      expect(button).toHaveFocus();
     });
   });
 });
