@@ -5,7 +5,7 @@ import Keyboard from 'react-simple-keyboard';
 import 'react-simple-keyboard/build/css/index.css';
 
 import TextField from '../TextField';
-import { LAYOUT_DISPLAY, ICON_KEY_MAP, KEY_BUTTON_ATTRIBUTES } from './components/IconDisplay';
+import { LAYOUT_DISPLAY, ICON_KEY_MAP, getKeyButtonAttributes } from './components/IconDisplay';
 import { NATIVE_LAYOUT_KEYS, SHIFT_TOGGLES, getNativeLayout } from './components/Variants';
 import styles from './VirtualKeyboard.module.scss';
 import { DISMISS_OUTSIDE_IGNORE_ATTRIBUTE } from '../../utils/dismissOutside';
@@ -676,6 +676,8 @@ const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
     return display;
   }, [visualType, variant, numpadWithEnter, isNumpadLayout]);
 
+  const keyButtonAttributes = useMemo(() => getKeyButtonAttributes(activeLayout), [activeLayout]);
+
   const keyboardEl = activeLayout ? (
     <div
       ref={keyboardWrapperRef}
@@ -699,7 +701,7 @@ const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
         layout={activeLayout}
         theme='hg-theme-default'
         display={keyboardDisplay}
-        buttonAttributes={KEY_BUTTON_ATTRIBUTES}
+        buttonAttributes={keyButtonAttributes}
         onChange={handleChange}
         onKeyPress={handleKeyPress}
         preventMouseDownDefault

@@ -9,8 +9,10 @@ vi.mock('react-simple-keyboard/build/css/index.css', () => ({}));
 
 /**
  * Mock do Keyboard (react-simple-keyboard).
- * Renderiza botões que simulam teclas para facilitar os testes de interação.
+ * Renderiza `<div>`s que simulam teclas (como a lib real). Papel e nome acessível vêm só de
+ * `buttonAttributes`, para que os testes de acessibilidade não passem por causa do mock.
  */
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- o mock reproduz as <div> clicáveis da lib real */
 vi.mock('react-simple-keyboard', () => ({
   default: function MockKeyboard({ onChange, onKeyPress, layoutName, input, layout, display, keyboardRef, buttonAttributes }: any) {
     // Replica o comportamento de `buttonAttributes` do react-simple-keyboard nas teclas do mock
@@ -56,8 +58,8 @@ vi.mock('react-simple-keyboard', () => ({
       data-has-enter-numeric-default={String(hasEnterInNumericDefault)}
     >
       <div data-testid="display-bksp">{display?.['{bksp}'] ?? ''}</div>
-      <button
-        data-testid="key-char"
+      <div
+        data-testid="key-char" {...attrsFor('a')}
         className="hg-button"
         data-skbtn="a"
         onClick={() => {
@@ -68,8 +70,8 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         a
-      </button>
-      <button
+      </div>
+      <div
         data-testid="key-bksp" {...attrsFor('{bksp}')}
         onClick={() => {
           const nextValue = internalInput.slice(0, -1);
@@ -79,54 +81,54 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         bksp
-      </button>
-      <button data-testid="key-shift" {...attrsFor('{shift}')} onClick={() => onKeyPress?.('{shift}')}>
+      </div>
+      <div data-testid="key-shift" {...attrsFor('{shift}')} onClick={() => onKeyPress?.('{shift}')}>
         shift
-      </button>
-      <button data-testid="key-capslock" {...attrsFor('{capslock}')} onClick={() => onKeyPress?.('{capslock}')}>
+      </div>
+      <div data-testid="key-capslock" {...attrsFor('{capslock}')} onClick={() => onKeyPress?.('{capslock}')}>
         capslock
-      </button>
-      <button data-testid="key-shiftactivated" {...attrsFor('{shiftactivated}')} onClick={() => onKeyPress?.('{shiftactivated}')}>
+      </div>
+      <div data-testid="key-shiftactivated" {...attrsFor('{shiftactivated}')} onClick={() => onKeyPress?.('{shiftactivated}')}>
         shiftactivated
-      </button>
-      <button data-testid="key-numbers" onClick={() => onKeyPress?.('{numbers}')}>
+      </div>
+      <div data-testid="key-numbers" {...attrsFor('{numbers}')} onClick={() => onKeyPress?.('{numbers}')}>
         numbers
-      </button>
-      <button data-testid="key-abc" onClick={() => onKeyPress?.('{abc}')}>
+      </div>
+      <div data-testid="key-abc" {...attrsFor('{abc}')} onClick={() => onKeyPress?.('{abc}')}>
         abc
-      </button>
-      <button data-testid="key-enter" {...attrsFor('{enter}')} onClick={() => onKeyPress?.('{enter}')}>
+      </div>
+      <div data-testid="key-enter" {...attrsFor('{enter}')} onClick={() => onKeyPress?.('{enter}')}>
         enter
-      </button>
-      <button data-testid="key-alt" onClick={() => onKeyPress?.('{alt}')}>
+      </div>
+      <div data-testid="key-alt" {...attrsFor('{alt}')} onClick={() => onKeyPress?.('{alt}')}>
         alt
-      </button>
-      <button data-testid="key-alt2" onClick={() => onKeyPress?.('{alt2}')}>
+      </div>
+      <div data-testid="key-alt2" {...attrsFor('{alt2}')} onClick={() => onKeyPress?.('{alt2}')}>
         alt2
-      </button>
+      </div>
       {hasEmoticonKey && (
-        <button data-testid="key-emoticon" {...attrsFor('{emoticon}')} onClick={() => onKeyPress?.('{emoticon}')}>
+        <div data-testid="key-emoticon" {...attrsFor('{emoticon}')} onClick={() => onKeyPress?.('{emoticon}')}>
           emoticon
-        </button>
+        </div>
       )}
       {hasDownKeyboardKey && (
-        <button data-testid="key-downkeyboard" {...attrsFor('{downkeyboard}')} onClick={() => onKeyPress?.('{downkeyboard}')}>
+        <div data-testid="key-downkeyboard" {...attrsFor('{downkeyboard}')} onClick={() => onKeyPress?.('{downkeyboard}')}>
           close
-        </button>
+        </div>
       )}
-      <button data-testid="key-altright" onClick={() => onKeyPress?.('{altright}')}>
+      <div data-testid="key-altright" {...attrsFor('{altright}')} onClick={() => onKeyPress?.('{altright}')}>
         altright
-      </button>
-      <button data-testid="key-default" onClick={() => onKeyPress?.('{default}')}>
+      </div>
+      <div data-testid="key-default" {...attrsFor('{default}')} onClick={() => onKeyPress?.('{default}')}>
         default
-      </button>
+      </div>
       {/* Sempre presente para cobrir o branch {emoticon} com Emoji=false */}
-      <button data-testid="key-emoticon-direct" onClick={() => onKeyPress?.('{emoticon}')}>
+      <div data-testid="key-emoticon-direct" {...attrsFor('{emoticon}')} onClick={() => onKeyPress?.('{emoticon}')}>
         emoticon-direct
-      </button>
+      </div>
       {/* Botões com classe hg-button para testar long press em letras maiúsculas e sem acento */}
-      <button
-        data-testid="key-uppercase-a"
+      <div
+        data-testid="key-uppercase-a" {...attrsFor('A')}
         className="hg-button"
         data-skbtn="A"
         onClick={() => {
@@ -137,9 +139,9 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         A
-      </button>
-      <button
-        data-testid="key-non-accent"
+      </div>
+      <div
+        data-testid="key-non-accent" {...attrsFor('x')}
         className="hg-button"
         data-skbtn="x"
         onClick={() => {
@@ -150,13 +152,15 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         x
-      </button>
+      </div>
     </div>
     );
   },
 }));
 
-import { KEY_ARIA_LABELS, LAYOUT_DISPLAY } from '../components/IconDisplay';
+/* eslint-enable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
+
+import { KEY_ARIA_LABELS, LAYOUT_DISPLAY, SPACER_KEY, getKeyButtonAttributes } from '../components/IconDisplay';
 import VirtualKeyboard from '../VirtualKeyboard';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -224,6 +228,44 @@ describe('VirtualKeyboard', () => {
           .forEach(([button]) => {
             expect(KEY_ARIA_LABELS[button], `tecla ${button} sem nome acessível`).toBeTruthy();
           });
+      });
+    });
+
+    it('deve expor também as teclas de texto com role="button" e nome pelo conteúdo', () => {
+      render(<VirtualKeyboard variant="fixed" />);
+      expect(screen.getByRole('button', { name: 'a' })).toBe(screen.getByTestId('key-char'));
+    });
+
+    it('não deve tornar as teclas focáveis (o foco permanece no campo)', () => {
+      render(<VirtualKeyboard variant="fixed" />);
+      expect(screen.getByTestId('key-shift')).not.toHaveAttribute('tabindex');
+      expect(screen.getByTestId('key-char')).not.toHaveAttribute('tabindex');
+    });
+
+    describe('getKeyButtonAttributes', () => {
+      const layout = { default: [`${SPACER_KEY} q w {bksp}`, '{shift} a {shift}'], shift: ['Q W {enter}'] };
+      const attrs = getKeyButtonAttributes(layout);
+      const find = (attribute: string) => attrs.filter((a) => a.attribute === attribute);
+
+      it('aplica role="button" a todas as teclas do layout, exceto o espaçador', () => {
+        const [role] = find('role');
+        const buttons = role.buttons.split(' ');
+        expect(role.value).toBe('button');
+        expect(buttons).toEqual(expect.arrayContaining(['q', 'w', 'a', 'Q', 'W', '{bksp}', '{shift}', '{enter}']));
+        expect(buttons).not.toContain(SPACER_KEY);
+        expect(new Set(buttons).size).toBe(buttons.length);
+      });
+
+      it('esconde o espaçador da árvore de acessibilidade', () => {
+        expect(find('aria-hidden')).toEqual([{ attribute: 'aria-hidden', value: 'true', buttons: SPACER_KEY }]);
+      });
+
+      it('aplica aria-label só às teclas de ícone presentes no layout', () => {
+        expect(find('aria-label').map((a) => a.buttons).sort()).toEqual(['{bksp}', '{enter}', '{shift}']);
+      });
+
+      it('não gera atributos sem layout', () => {
+        expect(getKeyButtonAttributes(null)).toEqual([]);
       });
     });
 

@@ -41,11 +41,48 @@ export const KEY_ARIA_LABELS: Record<string, string> = {
   '{space}':          'Espaço',
 };
 
-export const KEY_BUTTON_ATTRIBUTES = Object.entries(KEY_ARIA_LABELS).map(([buttons, value]) => ({
-  attribute: 'aria-label',
-  value,
-  buttons,
-}));
+/** Tecla vazia usada como espaçador visual nos layouts (ver `Variants.ts`). */
+export const SPACER_KEY = '{//}';
+
+export interface KeyButtonAttribute {
+  attribute: string;
+  value: string;
+  buttons: string;
+}
+
+/**
+ * Atributos ARIA aplicados às teclas via `buttonAttributes` do react-simple-keyboard.
+ *
+ * - Toda tecla real recebe `role="button"`: a lib renderiza `<div>`, e a ARIA não permite
+ *   nomear um elemento genérico. Sem `tabindex`, para que o foco continue no campo.
+ * - Teclas de ícone recebem também `aria-label` (ver `KEY_ARIA_LABELS`).
+ * - O espaçador `{//}` fica fora da árvore de acessibilidade.
+ */
+export const getKeyButtonAttributes = (
+  layout: Record<string, string[]> | null | undefined
+): KeyButtonAttribute[] => {
+  const keys = new Set(
+    Object.values(layout ?? {}).flatMap((rows) => rows.flatMap((row) => row.split(' ')))
+  );
+  keys.delete('');
+  const hasSpacer = keys.delete(SPACER_KEY);
+
+  const attributes: KeyButtonAttribute[] = [];
+
+  if (keys.size > 0) {
+    attributes.push({ attribute: 'role', value: 'button', buttons: [...keys].join(' ') });
+  }
+
+  if (hasSpacer) {
+    attributes.push({ attribute: 'aria-hidden', value: 'true', buttons: SPACER_KEY });
+  }
+
+  Object.entries(KEY_ARIA_LABELS).forEach(([buttons, value]) => {
+    if (keys.has(buttons)) attributes.push({ attribute: 'aria-label', value, buttons });
+  });
+
+  return attributes;
+};
 
 const SHARED_DISPLAY: Record<string, string> = {
   '{capslock}':       iconSlot('capslock'),
