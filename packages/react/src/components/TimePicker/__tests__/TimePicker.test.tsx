@@ -30,7 +30,7 @@ const kd = (el: Element, init: KeyboardEventInit) => {
 };
 
 /** Wrapper controlado: guarda o value em estado, como uma tela real faria */
-function Controlled(props: Partial<TimePickerProps> & { initial?: string | null; onValue?: (v: string | null) => void }) {
+const Controlled = (props: Partial<TimePickerProps> & { initial?: string | null; onValue?: (v: string | null) => void }) => {
   const { initial = null, onValue, ...rest } = props;
   const [value, setValue] = React.useState<string | null>(initial);
   return (
@@ -48,7 +48,7 @@ function Controlled(props: Partial<TimePickerProps> & { initial?: string | null;
       <button type="button">fora</button>
     </>
   );
-}
+};
 
 // ---------------------------------------------------------------------------
 // TimePicker

@@ -45,7 +45,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /** Próximo índice habilitado na direção pedida, ou null se a coluna parar antes. */
-function findEnabled(options: TimeColumnOption[], from: number, direction: 1 | -1, wrap: boolean): number | null {
+const findEnabled = (options: TimeColumnOption[], from: number, direction: 1 | -1, wrap: boolean): number | null => {
   const count = options.length;
   let index = from;
   for (let attempt = 0; attempt < count; attempt += 1) {
@@ -55,9 +55,9 @@ function findEnabled(options: TimeColumnOption[], from: number, direction: 1 | -
     if (!options[index].disabled) return index;
   }
   return null;
-}
+};
 
-function moveBy(options: TimeColumnOption[], from: number, steps: number, wrap: boolean): number {
+const moveBy = (options: TimeColumnOption[], from: number, steps: number, wrap: boolean): number => {
   const direction = steps > 0 ? 1 : -1;
   let index = from;
   for (let i = 0; i < Math.abs(steps); i += 1) {
@@ -66,7 +66,7 @@ function moveBy(options: TimeColumnOption[], from: number, steps: number, wrap: 
     index = next;
   }
   return index;
-}
+};
 
 type Motion = 'idle' | 'drag' | 'glide' | 'wheel';
 
