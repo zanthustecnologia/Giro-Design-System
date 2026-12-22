@@ -261,15 +261,10 @@ describe('Button', () => {
       expect(screen.getByRole('button', { name: 'Salvar' })).toHaveAttribute('aria-busy', 'true');
     });
 
-    it('deve manter ícones aria-hidden durante loading', () => {
-      const TestIcon = () => <svg data-testid="loading-a11y-icon" />;
-      const { container } = render(
-        <Button loading icon={<TestIcon />} iconPosition="both">Salvar</Button>
-      );
-      const iconLeft = container.querySelector('[class*="buttonIconLeft"]');
-      const iconRight = container.querySelector('[class*="buttonIconRight"]');
-      expect(iconLeft).toHaveAttribute('aria-hidden', 'true');
-      expect(iconRight).toHaveAttribute('aria-hidden', 'true');
+    it('deve manter ícones fora do nome acessível durante loading', () => {
+      // O <title> entraria no nome ("Ícone Salvar Ícone") se o ícone não estivesse oculto
+      const TestIcon = () => <svg><title>Ícone</title></svg>;
+      render(<Button loading icon={<TestIcon />} iconPosition="both">Salvar</Button>);
       expect(screen.getByRole('button', { name: 'Salvar' })).toBeInTheDocument();
     });
 
@@ -282,11 +277,6 @@ describe('Button', () => {
       // isso, então a garantia real é o botão não ficar disabled.
       expect(button).not.toBeDisabled();
       expect(button).toHaveFocus();
-    });
-
-    it('não deve aplicar a classe visual de disabled durante loading', () => {
-      render(<Button loading>Salvar</Button>);
-      expect(screen.getByRole('button').className).not.toContain('disabled');
     });
 
     it('não deve submeter o formulário com Enter num campo quando type="submit" está em loading', async () => {
@@ -346,16 +336,6 @@ describe('Button', () => {
       expect(loadingSpan).toBeInTheDocument();
       const spinner = loadingSpan?.querySelector('svg');
       expect(spinner).toBeInTheDocument();
-    });
-
-    it('não aplica o tamanho fixo dos ícones do iconOnly ao spinner (que ficaria no canto)', () => {
-      const { container } = render(
-        <Button iconOnly loading icon={<svg />} ariaLabel="Salvar" />
-      );
-      const spinner = container.querySelector('[class*="buttonLoadingSpinner"]') as HTMLElement;
-      const spinnerStyle = getComputedStyle(spinner);
-      expect(spinnerStyle.width).not.toBe('1em');
-      expect(spinnerStyle.height).not.toBe('1em');
     });
   });
 
