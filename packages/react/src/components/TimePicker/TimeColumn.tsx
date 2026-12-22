@@ -318,7 +318,10 @@ const TimeColumn: React.FC<TimeColumnProps> = ({ options, selectedIndex, onSelec
   };
 
   const selected = options[selectedIndex];
-  const enabled = options.filter((option) => !option.disabled);
+  // Limites numéricos, independentes da ordem de exibição: em 12 h a coluna é 12, 1, …, 11
+  const enabledValues = options.filter((option) => !option.disabled).map((option) => option.value);
+  const valueMin = enabledValues.length > 0 ? Math.min(...enabledValues) : undefined;
+  const valueMax = enabledValues.length > 0 ? Math.max(...enabledValues) : undefined;
 
   return (
     <div
@@ -329,8 +332,8 @@ const TimeColumn: React.FC<TimeColumnProps> = ({ options, selectedIndex, onSelec
       aria-label={ariaLabel}
       aria-valuenow={selected?.value}
       aria-valuetext={selected?.label}
-      aria-valuemin={enabled[0]?.value}
-      aria-valuemax={enabled[enabled.length - 1]?.value}
+      aria-valuemin={valueMin}
+      aria-valuemax={valueMax}
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}

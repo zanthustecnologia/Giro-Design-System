@@ -377,6 +377,17 @@ describe('TimePicker', () => {
       expect(within(getDialog()).queryByRole('spinbutton', { name: /período/i })).not.toBeInTheDocument();
     });
 
+    it('no en-us, os limites da coluna de horas são numéricos (1 a 12), não a ordem 12, 1, …, 11', async () => {
+      const user = userEvent.setup();
+      render(<TimePicker locale="en-us" value="00:30" />);
+      await user.click(getInput());
+      await screen.findByRole('dialog');
+      const hours = within(getDialog()).getByRole('spinbutton', { name: /hours/i });
+      expect(hours).toHaveAttribute('aria-valuenow', '12');
+      expect(hours).toHaveAttribute('aria-valuemin', '1');
+      expect(hours).toHaveAttribute('aria-valuemax', '12');
+    });
+
     it('rolar só muda o rascunho; o campo muda ao Salvar', async () => {
       const user = userEvent.setup();
       const onValue = vi.fn();
