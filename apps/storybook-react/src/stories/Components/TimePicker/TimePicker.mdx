@@ -1,0 +1,181 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TimePickerStories from './TimePicker.stories';
+import { TimePicker } from '@giro-ds/react';
+import { UsageGuidelines } from '../../../internal-components/mdx/UsageGuidelines/UsageGuidelines';
+import { ComponentRules } from '../../../internal-components/mdx/Rules/Rules';
+import { Footer } from '../../../internal-components/mdx/Footer/Footer';
+
+<Meta of={TimePickerStories} />
+
+# TimePicker
+
+O TimePicker é um campo de horário que combina um input de texto com uma caixa de seleção em colunas. O usuário pode digitar o horário diretamente ou escolhê-lo rolando as colunas de horas e minutos.
+
+<Canvas of={TimePickerStories.Default} />
+
+## Importação
+
+```js
+import { TimePicker } from '@giro-ds/react';
+```
+
+<div style={{ marginTop: '48px' }} />
+
+## Propriedades
+
+<Controls />
+
+<div style={{ marginTop: '48px' }} />
+
+## Como o valor funciona
+
+- O `value` é sempre um texto `"HH:mm"` em 24 h, como o `<input type="time">`, em qualquer `locale`. O `locale` muda só o que o usuário vê.
+- O `onChange` é chamado quando o usuário toca em **Salvar** na caixa ou termina de digitar um horário válido. Rolar as colunas muda apenas o rascunho da caixa; **Cancelar**, **Esc** ou clicar fora descartam o rascunho.
+- Um horário digitado que não está no passo vai para o passo mais próximo: com `minuteStep={15}`, `08:10` vira `08:15`.
+- Um horário digitado inválido ou fora da faixa mostra a mensagem de erro e chama `onChange(null)`.
+- Com `name`, o valor é enviado em formulários HTML no formato `"HH:mm"`.
+
+<div style={{ marginTop: '48px' }} />
+
+## Uso
+
+<UsageGuidelines
+  guidelines={[
+    <>
+      Use sempre um rótulo descritivo que indique qual horário é esperado, como "Horário de retirada" ou "Início do turno".
+    </>,
+    <>
+      Quando só alguns horários forem válidos, use <code>minTime</code>, <code>maxTime</code>, <code>hourStep</code> e <code>minuteStep</code>. Os horários fora da regra ficam indisponíveis na caixa e geram erro quando digitados.
+    </>,
+    <>
+      A faixa fica dentro do mesmo dia: <code>minTime</code> precisa ser menor ou igual a <code>maxTime</code>. Uma faixa que cruza a meia-noite (como 22:00–02:00) não é suportada. Se a faixa e o passo não deixarem nenhum horário possível, o componente avisa no console em desenvolvimento e o botão Salvar fica desabilitado.
+    </>,
+    <>
+      Use o texto de apoio para dizer a faixa permitida, como "Das 08:00 às 18:00". Assim o usuário sabe a regra antes de errar.
+    </>,
+    <>
+      Em telas onde o horário é sempre digitado (como lançamentos rápidos no caixa), use <code>showPicker=&#123;false&#125;</code> para manter só o campo.
+    </>,
+  ]}
+/>
+
+<div style={{ marginTop: '48px' }} />
+
+## Variações
+
+### Com faixa e passo
+
+Os horários fora da faixa ou do passo ficam indisponíveis na caixa, e a coluna para nas pontas da faixa.
+
+<Canvas of={TimePickerStories.ComFaixaEPasso} />
+
+### Preenchido
+
+<Canvas of={TimePickerStories.Preenchido} />
+
+### Inglês (12 h)
+
+Com `locale="en-us"`, o campo e a caixa mostram 12 h com AM/PM e ganham a coluna Período. O `value` continua em 24 h.
+
+<Canvas of={TimePickerStories.Ingles12h} />
+
+### Só digitando
+
+Com `showPicker={false}`, a caixa não abre e o horário é apenas digitado.
+
+<Canvas of={TimePickerStories.SoDigitando} />
+
+### Estados
+
+<Canvas of={TimePickerStories.Estados} />
+
+### Início e fim lado a lado
+
+<Canvas of={TimePickerStories.LadoALado} />
+
+### Escalas
+
+<Canvas of={TimePickerStories.Escalas} />
+
+<div style={{ marginTop: '48px' }} />
+
+## Acessibilidade e teclado
+
+- A caixa é um diálogo com o título "Selecione o horário". Cada coluna é um `spinbutton` com nome ("Horas", "Minutos" e "Período") e o valor atual anunciado.
+- O `id` recebido vai para o input, então um `<label htmlFor>` externo ou um link de erro de formulário chega ao campo.
+- Animações de encaixe e a inércia da rolagem são desligadas quando o sistema pede movimento reduzido.
+
+**No campo**
+
+- <kbd>↓</kbd>: abre a caixa e leva o foco para a coluna de horas.
+- <kbd>Enter</kbd>: com a caixa aberta, fecha sem salvar; com a caixa fechada, segue para o formulário.
+- <kbd>Esc</kbd>: fecha a caixa sem mudar o valor.
+
+**Numa coluna**
+
+- <kbd>↑</kbd> / <kbd>↓</kbd>: próximo / anterior valor disponível.
+- <kbd>Page Up</kbd> / <kbd>Page Down</kbd>: anda 5 valores.
+- <kbd>Home</kbd> / <kbd>End</kbd>: primeiro / último valor disponível.
+- <kbd>Enter</kbd>: salva o horário.
+
+**Na caixa**
+
+- <kbd>Tab</kbd>: passa pelas colunas e pelos botões sem sair da caixa.
+- <kbd>Esc</kbd>: fecha sem salvar e devolve o foco ao campo.
+
+<div style={{ marginTop: '48px' }} />
+
+## O que fazer e não fazer
+
+<ComponentRules
+  rules={[
+    {
+      negative: {
+        component: (
+          <TimePicker
+            locale="pt-br"
+            label="Horário"
+          />
+        ),
+        description: 'Evite rótulos genéricos. O usuário precisa saber qual horário está sendo pedido antes de interagir com o campo.'
+      },
+      positive: {
+        component: (
+          <TimePicker
+            locale="pt-br"
+            label="Horário de retirada"
+            helperText="Das 08:00 às 18:00"
+          />
+        ),
+        description: 'Use rótulos específicos e texto de apoio para deixar claro o horário esperado e a faixa permitida.'
+      }
+    },
+    {
+      negative: {
+        component: (
+          <TimePicker
+            locale="pt-br"
+            label="Horário de retirada"
+            helperText="Das 08:00 às 18:00"
+          />
+        ),
+        description: 'Informar a faixa só no texto de apoio deixa o usuário escolher horários fora dela.'
+      },
+      positive: {
+        component: (
+          <TimePicker
+            locale="pt-br"
+            label="Horário de retirada"
+            helperText="Das 08:00 às 18:00"
+            minTime="08:00"
+            maxTime="18:00"
+            minuteStep={15}
+          />
+        ),
+        description: 'Configure minTime, maxTime e o passo para que só os horários válidos possam ser escolhidos.'
+      }
+    }
+  ]}
+/>
+
+<Footer />
