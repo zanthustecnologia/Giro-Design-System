@@ -288,9 +288,13 @@ const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
       return;
     }
 
-    // Completo: leva para o passo (08:10 → 08:15 com passo de 15) e confere a faixa
+    // Completo: leva para o passo (08:10 → 08:15 com passo de 15) e confere a faixa.
+    // Dentro da faixa, arredonda só entre os horários permitidos: com faixa 08:05–18:10 e passo de 15,
+    // 18:10 vira 18:00 (e não 18:15, fora da faixa). Sem nenhum horário permitido, cai no passo e dá erro.
     const typed = parseTypedTime(masked, locale) as number;
-    const snapped = snapToStep(typed, constraints);
+    const snapped = isInRange(typed, constraints)
+      ? nearestSlot(typed, allowedSlots) ?? snapToStep(typed, constraints)
+      : snapToStep(typed, constraints);
     if (!isInRange(snapped, constraints)) {
       setInternalError('range');
       emit(null);

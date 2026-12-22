@@ -231,6 +231,35 @@ describe('TimePicker', () => {
       expect(onValue).toHaveBeenLastCalledWith('08:15');
     });
 
+    it('com faixa fora do passo, arredonda só entre os horários permitidos', async () => {
+      const user = userEvent.setup();
+      const onValue = vi.fn();
+      render(<Controlled showPicker={false} minTime="08:05" maxTime="18:10" minuteStep={15} onValue={onValue} />);
+
+      // 18:10 está na faixa: vai para 18:00, e não para 18:15, que fica fora dela
+      await user.type(getInput(), '1810');
+      expect(getInput()).toHaveValue('18:00');
+      expect(onValue).toHaveBeenLastCalledWith('18:00');
+
+      // 08:05 é o próprio minTime: vai para 08:15, e não para 08:00
+      await user.clear(getInput());
+      await user.type(getInput(), '0805');
+      expect(getInput()).toHaveValue('08:15');
+      expect(onValue).toHaveBeenLastCalledWith('08:15');
+      expect(screen.queryByText(/Escolha um horário/)).not.toBeInTheDocument();
+    });
+
+    it('sem nenhum horário permitido, digitar um horário da faixa continua dando erro', async () => {
+      const user = userEvent.setup();
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const onValue = vi.fn();
+      render(<Controlled showPicker={false} minTime="06:00" maxTime="09:00" hourStep={5} onValue={onValue} />);
+      await user.type(getInput(), '0700');
+      expect(screen.getByText('Escolha um horário entre 06:00 e 09:00')).toBeInTheDocument();
+      expect(onValue).not.toHaveBeenCalled();
+      warn.mockRestore();
+    });
+
     it('no en-us, 24 h digitado vira 12 h com PM, e o value continua em 24 h', async () => {
       const user = userEvent.setup();
       const onValue = vi.fn();
