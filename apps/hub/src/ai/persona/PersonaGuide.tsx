@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import Persona, { type PersonaSignal } from './Persona';
 import Typed from './Typed';
-import { PERSONA_MOTION, type PersonaState } from '@/lib/persona';
-import { readMs } from '@/lib/persona-voice';
+import { PERSONA_MOTION, type PersonaState } from './persona-model';
+import { readMs } from './persona-voice';
 
 interface Props {
   /** O que ela diz ao chegar, frase a frase (lib/persona-voice.ts). A última fica. */

@@ -1,17 +1,17 @@
 ---
 import { Button } from '@giro-ds/react';
 import { Code } from 'astro:components';
-import PinSwitch from '@/components/ai/PinSwitch';
+import PinSwitch from '@/ai/PinSwitch';
 import { HUB } from '@/lib/links';
 import { AI_HUB_SECTION, aiHubHref } from '@/data/ai-hub';
 import SectionLayout from '@/layouts/SectionLayout.astro';
-import { AI_FILES, VERSIONS } from '@/lib/ai';
-import { inline } from '@/lib/ai-address';
-import { PIN_GUIDES, PIN_LIMIT, PIN_STORAGE, pinText } from '@/lib/ai-pin';
+import { AI_FILES, VERSIONS } from '@/ai/ai';
+import { inline } from '@/ai/ai-address';
+import { PIN_GUIDES, PIN_LIMIT, PIN_STORAGE, pinText } from '@/ai/ai-pin';
 import '@/styles/start.css';
 import '@/styles/contribute.css';
-import '@/styles/ai.css';
-import '@/styles/pin.css';
+import '@/ai/ai.css';
+import '@/ai/pin.css';
 
 /*
  * Fixe o Giro na sua IA: o texto fixo e o arquivo, uma vez, nas instruções da IA de cada

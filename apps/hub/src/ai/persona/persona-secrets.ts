@@ -8,7 +8,7 @@
  */
 import { useEffect, type MutableRefObject } from 'react';
 
-import type { PersonaAct } from '@/components/ai/Persona';
+import type { PersonaAct } from './Persona';
 
 /** Onde ela está: no canto (o botão), no console ou em destaque numa página (recepção). */
 export type SecretPlace = 'corner' | 'console' | 'reception';

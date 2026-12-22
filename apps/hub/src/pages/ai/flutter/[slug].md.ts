@@ -1,5 +1,5 @@
-import { AI_FLUTTER, flutterMarkdown, type AiFlutterComponent } from '@/lib/ai-docs';
-import { AI_FILES, SITE, VERSIONS } from '@/lib/ai';
+import { AI_FLUTTER, flutterMarkdown, type AiFlutterComponent } from '@/ai/ai-docs';
+import { AI_FILES, SITE, VERSIONS } from '@/ai/ai';
 import { components as tokenContracts } from '@/lib/componentTokens';
 
 import type { GetStaticPaths } from 'astro';

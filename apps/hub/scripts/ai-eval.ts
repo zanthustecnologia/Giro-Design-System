@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { QUESTIONS, type Expectation, type Question } from './ai-eval/questions';
-import { intentEntries, readTask } from '../src/lib/ai-intent';
+import { intentEntries, readTask } from '../src/ai/ai-intent';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const indexFile = path.join(here, '../dist/ai/index.json');

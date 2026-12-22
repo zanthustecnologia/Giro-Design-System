@@ -28,7 +28,7 @@ export default function personaStudio() {
         if (!studioOn(config.root)) return;
         injectRoute({
           pattern: '/rascunho/personalidade',
-          entrypoint: new URL('../src/studio/personalidade.astro', import.meta.url),
+          entrypoint: new URL('../src/ai/persona/personalidade.astro', import.meta.url),
         });
       },
     },

@@ -1,5 +1,5 @@
-import { VERSIONS } from '@/lib/ai';
-import { PIN_LIMIT, pinText } from '@/lib/ai-pin';
+import { VERSIONS } from '@/ai/ai';
+import { PIN_LIMIT, pinText } from '@/ai/ai-pin';
 
 const PIN_TEXT = pinText(VERSIONS);
 

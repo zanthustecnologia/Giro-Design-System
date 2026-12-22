@@ -2,7 +2,7 @@
  * O que ela comenta ao chegar em cada página. Uma fonte só: as frases estão em lib/persona-voice.ts (VOICE.arrive) e os dados
  * da página vêm do índice de IA (AI_PAGES); uma página nova já ganha comentário pelo grupo.
  */
-import { AI_PAGES, VERSIONS } from './ai';
+import { AI_PAGES, VERSIONS } from '@/ai/ai';
 import { VOICE } from './persona-voice';
 
 export function personaArrival(pathname: string): string | undefined {

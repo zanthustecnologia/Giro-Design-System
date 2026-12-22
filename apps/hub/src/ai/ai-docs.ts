@@ -7,7 +7,7 @@
  *   Os exemplos ao vivo (`<Canvas>`) ficam de fora; o texto em volta deles fica.
  * - Flutter: o README de cada componente no pacote `flutter_giro`, como está.
  */
-import { GITHUB } from './links';
+import { GITHUB } from '@/lib/links';
 import flutterData from '../../../../packages/flutter/components.json';
 
 const STORYBOOK_MDX = import.meta.glob('../../../storybook-react/src/stories/Components/*/*.mdx', {

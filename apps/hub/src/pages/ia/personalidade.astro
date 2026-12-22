@@ -1,11 +1,11 @@
 ---
 import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
-import type { PersonaAct } from '@/components/ai/Persona';
-import PersonaLab from '@/components/ai/PersonaLab';
+import type { PersonaAct } from '@/ai/persona/Persona';
+import PersonaLab from '@/ai/persona/PersonaLab';
 import DoDont from '@/components/foundations/DoDont.astro';
 import { AI_HUB_SECTION, aiHubHref } from '@/data/ai-hub';
 import SectionLayout from '@/layouts/SectionLayout.astro';
-import { ASSISTANTS, GAPS } from '@/lib/ai-intent';
+import { ASSISTANTS, GAPS } from '@/ai/ai-intent';
 import {
   PERSONA_CALM,
   PERSONA_ECHO_ON,
@@ -21,13 +21,13 @@ import {
   type PersonaFace,
   type PersonaPose,
   type PersonaState,
-} from '@/lib/persona';
-import { VOICE } from '@/lib/persona-voice';
+} from '@/ai/persona/persona-model';
+import { VOICE } from '@/ai/persona/persona-voice';
 import '@/styles/a11y.css';
 import '@/styles/guidance.css';
 import '@/styles/patterns.css';
-import '@/styles/ai-fab.css';
-import '@/styles/persona.css';
+import '@/ai/ai-fab.css';
+import '@/ai/persona/persona.css';
 
 /*
  * A Chu, a personalidade do Giro para IA: a marca, os estados, as expressões, o movimento, a
@@ -728,7 +728,7 @@ const ACCESSIBILITY = [
 </SectionLayout>
 
 <script>
-  import { personaSvg, type PersonaState } from '@/lib/persona';
+  import { personaSvg, type PersonaState } from '@/ai/persona/persona-model';
 
   // Baixa o quadro do estado com a cor da marca resolvida (a do tema e da marca atuais).
   document.querySelectorAll<HTMLButtonElement>('.pdoc__download').forEach((button) => {

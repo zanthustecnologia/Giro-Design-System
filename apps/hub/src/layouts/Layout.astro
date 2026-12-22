@@ -5,8 +5,8 @@ import '@/styles/global.css';
 import '@/chrome/header.css';
 import '@/chrome/text-size.css';
 import '@/styles/brand-fab.css';
-import '@/styles/ai-fab.css';
-import '@/styles/feedback.css';
+import '@/ai/ai-fab.css';
+import '@/ai/feedback.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
@@ -14,8 +14,8 @@ import semanticCss from '@giro-ds/tokens/build/css/semantic.css?raw';
 import darkCss from '@giro-ds/tokens/build/css/themes/dark.css?raw';
 import componentsCss from '@giro-ds/tokens/build/css/components.css?raw';
 import { headerGroundCss } from '@/chrome/header-ground';
-import AiFab from '@/components/ai/AiFab';
-import FeedbackDialog from '@/components/ai/FeedbackDialog';
+import AiFab from '@/ai/AiFab';
+import FeedbackDialog from '@/ai/FeedbackDialog';
 import BrandFab from '@/components/BrandFab';
 import Cursor from '@/chrome/Cursor.astro';
 import Footer from '@/chrome/Footer.astro';
@@ -25,10 +25,10 @@ import ThemeToggle from '@/chrome/ThemeToggle';
 import HeaderNav from '@/chrome/HeaderNav';
 import HeaderTools from '@/chrome/HeaderTools';
 import { FEEDBACK_URL } from '@/lib/nav';
-import { AI_PAGES, VERSIONS, pageMarkdown } from '@/lib/ai';
-import { aiLeadHtml } from '@/lib/ai-address';
+import { AI_PAGES, VERSIONS, pageMarkdown } from '@/ai/ai';
+import { aiLeadHtml } from '@/ai/ai-address';
 import { components as componentPages } from '@/lib/componentTokens';
-import { personaArrival } from '@/lib/persona-arrival';
+import { personaArrival } from '@/ai/persona/persona-arrival';
 
 interface Props {
   /**

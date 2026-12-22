@@ -1,4 +1,4 @@
-import { AI_COMPONENTS, AI_FILES, SITE, VERSIONS, type AiComponent } from '@/lib/ai';
+import { AI_COMPONENTS, AI_FILES, SITE, VERSIONS, type AiComponent } from '@/ai/ai';
 
 import type { GetStaticPaths } from 'astro';
 

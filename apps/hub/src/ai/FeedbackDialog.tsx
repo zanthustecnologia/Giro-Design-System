@@ -1,8 +1,8 @@
 import { Button, TextArea, TextField, ToggleButton } from '@giro-ds/react';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 
-import Persona, { type PersonaSignal } from './Persona';
-import Typed from './Typed';
+import Persona, { type PersonaSignal } from './persona/Persona';
+import Typed from './persona/Typed';
 import {
   FEEDBACK_LABELS,
   FEEDBACK_MESSAGE_MAX,
@@ -11,9 +11,9 @@ import {
   looksLikeEmail,
   sendFeedback,
   type FeedbackType,
-} from '@/lib/feedback';
-import { PERSONA_MOTION, type PersonaState } from '@/lib/persona';
-import { VOICE } from '@/lib/persona-voice';
+} from './feedback';
+import { PERSONA_MOTION, type PersonaState } from './persona/persona-model';
+import { VOICE } from './persona/persona-voice';
 import { FEEDBACK_URL } from '@/lib/nav';
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';

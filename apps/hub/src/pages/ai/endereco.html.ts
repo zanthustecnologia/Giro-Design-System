@@ -1,4 +1,4 @@
-import { aiAddressHtml } from '@/lib/ai-address';
+import { aiAddressHtml } from '@/ai/ai-address';
 
 /*
  * /ai/endereco.html: o bloco "Para assistentes de IA" (lib/ai-address.ts) sozinho, para a
