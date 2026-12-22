@@ -1,7 +1,7 @@
 /**
  * Ferramentas do Giro MCP, lidas do código do servidor (packages/mcp/src/index.ts) no
- * build. O texto em português e o agrupamento por tarefa ficam aqui; uma ferramenta nova
- * no servidor aparece sozinha em "Outras", com a descrição original, até ganhar o texto.
+ * build. O texto em português e o agrupamento por tarefa ficam aqui. Ferramenta nova no
+ * servidor sem texto aqui, ou texto de ferramenta que saiu do servidor, quebra o build.
  */
 const sources = import.meta.glob('../../../../packages/mcp/src/index.ts', {
   query: '?raw',
@@ -77,18 +77,21 @@ const GROUPS: { title: string; tools: Record<string, string> }[] = [
 const known = new Set(GROUPS.flatMap((group) => Object.keys(group.tools)));
 const names = new Set(registered.map((tool) => tool.name));
 
-export const toolGroups: McpGroup[] = [
-  ...GROUPS.map((group) => ({
-    title: group.title,
-    // Só o que o servidor registra de fato, na ordem do grupo.
-    tools: Object.entries(group.tools)
-      .filter(([name]) => names.has(name))
-      .map(([name, text]) => ({ name, text })),
-  })),
-  {
-    title: 'Outras',
-    tools: registered.filter((tool) => !known.has(tool.name)).map((tool) => ({ name: tool.name, text: tool.description })),
-  },
-].filter((group) => group.tools.length > 0);
+// Os dois lados têm as mesmas ferramentas, como o catálogo de componentes (data/components.ts).
+if (registered.length === 0) {
+  throw new Error('packages/mcp/src/index.ts: nenhuma ferramenta encontrada. O formato server.tool(\'nome\', \'descrição\') mudou?');
+}
+const missing = [...names].filter((name) => !known.has(name));
+const extra = [...known].filter((name) => !names.has(name));
+if (missing.length || extra.length) {
+  throw new Error(
+    `Ferramentas do MCP fora de apps/hub/src/lib/mcp.ts. Sem texto: ${missing.join(', ') || 'nenhuma'}. Saíram do servidor: ${extra.join(', ') || 'nenhuma'}.`,
+  );
+}
+
+export const toolGroups: McpGroup[] = GROUPS.map((group) => ({
+  title: group.title,
+  tools: Object.entries(group.tools).map(([name, text]) => ({ name, text })),
+}));
 
 export const toolCount = registered.length;
