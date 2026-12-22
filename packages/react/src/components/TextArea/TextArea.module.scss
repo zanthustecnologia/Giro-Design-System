@@ -84,11 +84,10 @@
   overflow: hidden;
   display: block;
 
-  // A região viva fica sempre montada; vazia, reserva a altura de uma linha
-  // para o layout não pular quando a mensagem aparecer
-  &:empty::after {
-    content: '\00A0';
-    visibility: hidden;
+  // A região viva fica sempre montada para o leitor de tela anunciar o erro;
+  // vazia, não ocupa espaço (sem display: none, que a tiraria da árvore de acessibilidade)
+  &:empty {
+    padding-top: var(--spacing-0);
   }
 }
 

@@ -196,7 +196,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
 
           {/*
             Região viva sempre montada: o leitor de tela só anuncia mudanças numa região
-            que já existia antes do conteúdo chegar. Vazia, ela reserva a altura de uma linha (:empty no SCSS),
+            que já existia antes do conteúdo chegar. Vazia, ela não ocupa espaço (:empty no SCSS),
             e o aria-describedby só aponta para ela quando há texto.
           */}
           <span
