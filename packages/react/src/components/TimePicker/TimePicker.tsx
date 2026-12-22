@@ -111,6 +111,17 @@ const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
   }), [hourStep, minuteStep, minTime, maxTime]);
   const hasRange = constraints.min !== undefined || constraints.max !== undefined;
   const allowedSlots = useMemo(() => getAllowedSlots(constraints), [constraints]);
+  // Faixa e passo que não deixam nenhum horário (ex.: minTime depois de maxTime) são erro de configuração
+  const hasNoSlots = allowedSlots.length === 0;
+
+  useEffect(() => {
+    if (hasNoSlots && typeof process !== 'undefined' && process.env.NODE_ENV !== 'production') {
+      console.warn(
+        `TimePicker: minTime (${minTime ?? '-'}), maxTime (${maxTime ?? '-'}) e o passo não deixam nenhum horário válido. `
+        + 'A faixa precisa estar dentro do mesmo dia (minTime ≤ maxTime).'
+      );
+    }
+  }, [hasNoSlots, minTime, maxTime]);
 
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<string | null>(defaultValue ?? null);
@@ -226,6 +237,8 @@ const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
   }, [isOpen, columnFocusRequest]);
 
   const handleSave = () => {
+    // O rascunho só vira valor se for um horário permitido; sem nenhum horário possível, Salvar não grava nada
+    if (!allowedSlots.includes(draft)) return;
     emit(toTimeValue(draft));
     setIsEditing(false);
     setTempText('');
@@ -550,7 +563,7 @@ const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>((
               <Button variant="outlined" size="lg" fullWidth onClick={handleCancel}>
                 {texts.cancel}
               </Button>
-              <Button variant="filled" size="lg" fullWidth onClick={handleSave}>
+              <Button variant="filled" size="lg" fullWidth onClick={handleSave} disabled={hasNoSlots}>
                 {texts.save}
               </Button>
             </div>

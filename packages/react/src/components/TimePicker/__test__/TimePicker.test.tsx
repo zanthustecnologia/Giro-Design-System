@@ -394,6 +394,25 @@ describe('TimePicker', () => {
       expect(hours).toHaveAttribute('aria-valuemax', '12');
     });
 
+    it('faixa sem nenhum horário possível: avisa em desenvolvimento e Salvar não grava nada', async () => {
+      const user = userEvent.setup();
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const onChange = vi.fn();
+      render(<TimePicker minTime="22:00" maxTime="02:00" onChange={onChange} />);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('nenhum horário válido'));
+
+      await user.click(getInput());
+      await screen.findByRole('dialog');
+      const save = within(getDialog()).getByRole('button', { name: 'Salvar' });
+      expect(save).toBeDisabled();
+
+      // Enter numa coluna também tenta salvar
+      getColumn(/minutos/i).focus();
+      await user.keyboard('{Enter}');
+      expect(onChange).not.toHaveBeenCalled();
+      warn.mockRestore();
+    });
+
     it('rolar só muda o rascunho; o campo muda ao Salvar', async () => {
       const user = userEvent.setup();
       const onValue = vi.fn();

@@ -53,10 +53,14 @@ export interface TimePickerProps extends ScalableProps {
   /** Mensagem exibida quando `error` é `true` */
   errorMessage?: string;
 
-  /** Primeiro horário permitido, em "HH:mm" (24 h) */
+  /**
+   * Primeiro horário permitido, em "HH:mm" (24 h).
+   * A faixa fica dentro do mesmo dia: `minTime` precisa ser menor ou igual a `maxTime`
+   * (uma faixa que cruza a meia-noite, como 22:00–02:00, não é suportada).
+   */
   minTime?: string;
 
-  /** Último horário permitido, em "HH:mm" (24 h) */
+  /** Último horário permitido, em "HH:mm" (24 h). Precisa ser maior ou igual a `minTime`. */
   maxTime?: string;
 
   /** Passo da coluna de horas (1 = todas as horas) */
