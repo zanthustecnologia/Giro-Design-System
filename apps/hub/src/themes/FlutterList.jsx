@@ -1,7 +1,7 @@
 import { Callout } from '@giro-ds/react';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 
-import flutterData from '../../../../../packages/flutter/components.json';
+import flutterData from '../../../../packages/flutter/components.json';
 
 /** Componentes da lista Flutter, na ordem dela (a mesma de sampleSections no Widgetbook). */
 export const FLUTTER_SECTIONS = Object.entries(flutterData.components)

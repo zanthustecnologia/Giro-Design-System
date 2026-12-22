@@ -1,7 +1,7 @@
 import { Button } from '@giro-ds/react';
 import { useEffect, useState } from 'react';
 
-import { BRAND_EVENT, BRAND_KEY, isDefaultBrand, readBrand, resetBrand, type Brand } from '@/lib/brand';
+import { BRAND_EVENT, BRAND_KEY, isDefaultBrand, readBrand, resetBrand, type Brand } from './brand';
 
 const CloseIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">

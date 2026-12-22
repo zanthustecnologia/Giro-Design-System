@@ -10,7 +10,7 @@
 // Gera também lib/generated/hub_brand.g.dart: a marca do Playground do Hub no GiroBrand, para a
 // amostra dos componentes (lib/sample). Fontes: o contrato da marca (packages/tokens/build/brand/
 // contract.json, com o nome de cada campo do GiroBrand) e a chave do navegador (BRAND_KEY em
-// apps/hub/src/lib/brand.ts).
+// apps/hub/src/themes/brand.ts).
 //
 // Roda antes de lint, test e build (package.json). Os arquivos gerados vão para o git, para quem
 // abre o projeto direto no Flutter.
@@ -106,8 +106,8 @@ console.log(`catalog.g.dart: ${entries.length} componentes, flutter_giro ${versi
 // ---------- A marca do Playground do Hub ----------
 
 const contract = JSON.parse(read('packages/tokens/build/brand/contract.json'));
-const brandKey = read('apps/hub/src/lib/brand.ts').match(/BRAND_KEY\s*=\s*'([^']+)'/)?.[1];
-if (!brandKey) throw new Error('apps/hub/src/lib/brand.ts: sem BRAND_KEY');
+const brandKey = read('apps/hub/src/themes/brand.ts').match(/BRAND_KEY\s*=\s*'([^']+)'/)?.[1];
+if (!brandKey) throw new Error('apps/hub/src/themes/brand.ts: sem BRAND_KEY');
 
 const steps = contract.scales.flatMap((scale) => scale.steps.map((step) => ({ scale: scale.id, ...step })));
 // Passo com regra (mix) é opcional no GiroBrand: sem valor, o Flutter calcula pela regra.
@@ -116,7 +116,7 @@ const lightField = ({ scale, step, dart, mix }) =>
 const darkField = ({ scale, step, dart }) => `      ${dart}: _color(dark, '${scale}', '${step}'),`;
 
 const brandOut = `// GERADO por scripts/generate-docs.mjs. Não edite: mude a fonte e rode \`pnpm --filter widgetbook-flutter generate-docs\`.
-// Fontes: packages/tokens/build/brand/contract.json e BRAND_KEY em apps/hub/src/lib/brand.ts.
+// Fontes: packages/tokens/build/brand/contract.json e BRAND_KEY em apps/hub/src/themes/brand.ts.
 
 import 'package:flutter_giro/flutter_giro.dart';
 

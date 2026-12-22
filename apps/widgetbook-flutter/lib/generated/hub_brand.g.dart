@@ -1,5 +1,5 @@
 // GERADO por scripts/generate-docs.mjs. Não edite: mude a fonte e rode `pnpm --filter widgetbook-flutter generate-docs`.
-// Fontes: packages/tokens/build/brand/contract.json e BRAND_KEY em apps/hub/src/lib/brand.ts.
+// Fontes: packages/tokens/build/brand/contract.json e BRAND_KEY em apps/hub/src/themes/brand.ts.
 
 import 'package:flutter_giro/flutter_giro.dart';
 

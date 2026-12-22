@@ -4,7 +4,7 @@ import '@giro-ds/react/dist/styles.css';
 import '@/styles/global.css';
 import '@/chrome/header.css';
 import '@/chrome/text-size.css';
-import '@/styles/brand-fab.css';
+import '@/themes/brand-fab.css';
 import '@/ai/ai-fab.css';
 import '@/ai/feedback.css';
 import { Button } from '@giro-ds/react';
@@ -16,7 +16,7 @@ import componentsCss from '@giro-ds/tokens/build/css/components.css?raw';
 import { headerGroundCss } from '@/chrome/header-ground';
 import AiFab from '@/ai/AiFab';
 import FeedbackDialog from '@/ai/FeedbackDialog';
-import BrandFab from '@/components/BrandFab';
+import BrandFab from '@/themes/BrandFab';
 import Cursor from '@/chrome/Cursor.astro';
 import Footer from '@/chrome/Footer.astro';
 import MobileMenu from '@/chrome/MobileMenu';
@@ -120,7 +120,7 @@ const logo = logoSvg
           // Tamanho do texto escolhido no botão "Aa" (125 ou 150; 100 é o normal).
           var size = localStorage.getItem('giro-hub-text-size');
           if (size === '125' || size === '150') document.documentElement.dataset.textSize = size;
-          // Marca do produto criada no Playground de temas (lib/brand.ts): vale no Hub inteiro.
+          // Marca do produto criada no Playground de temas (themes/brand.ts): vale no Hub inteiro.
           // O CSS já vem pronto, com o bloco do claro e, se houver, o do escuro.
           var brand = JSON.parse(localStorage.getItem('giro-playground-brand') || 'null');
           var css = localStorage.getItem('giro-playground-brand-css');

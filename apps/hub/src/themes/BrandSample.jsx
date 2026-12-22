@@ -4,7 +4,7 @@ import componentsCss from '@giro-ds/tokens/build/css/components.css?raw';
 import semanticCss from '@giro-ds/tokens/build/css/semantic.css?raw';
 import darkCss from '@giro-ds/tokens/build/css/themes/dark.css?raw';
 
-import { isValidBrand, scopedPaletteCss } from '@/lib/brand';
+import { isValidBrand, scopedPaletteCss } from './brand';
 
 /*
  * Tema num pedaço da página: os tokens semânticos e os de componente são resolvidos no
