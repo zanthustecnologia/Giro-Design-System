@@ -2372,13 +2372,13 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "minTime",
         "type": "string",
         "required": false,
-        "description": "Primeiro horário permitido, em \"HH:mm\" (24 h)"
+        "description": "Primeiro horário permitido, em \"HH:mm\" (24 h).\nA faixa fica dentro do mesmo dia: `minTime` precisa ser menor ou igual a `maxTime`\n(uma faixa que cruza a meia-noite, como 22:00–02:00, não é suportada)."
       },
       {
         "name": "maxTime",
         "type": "string",
         "required": false,
-        "description": "Último horário permitido, em \"HH:mm\" (24 h)"
+        "description": "Último horário permitido, em \"HH:mm\" (24 h). Precisa ser maior ou igual a `minTime`."
       },
       {
         "name": "hourStep",

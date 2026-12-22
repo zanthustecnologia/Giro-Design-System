@@ -81,8 +81,11 @@ function parseComponent(typesFile: string, componentName: string): ComponentEntr
   project.addSourceFileAtPath(typesFile);
   const sourceFile = project.getSourceFile(typesFile)!;
 
-  const declaration = sourceFile.getInterface(`${componentName}Props`)
-    ?? sourceFile.getTypeAlias(`${componentName}Props`);
+  // Aceita os dois nomes: XxxProps (padrão do pacote) e IXxxProps (com prefixo I, como o TimePicker)
+  const propsNames = [`${componentName}Props`, `I${componentName}Props`];
+  const declaration = propsNames
+    .map(name => sourceFile.getInterface(name) ?? sourceFile.getTypeAlias(name))
+    .find(Boolean);
   if (!declaration) return null;
 
   const collected = collectProps(declaration);
@@ -157,7 +160,7 @@ function main() {
         console.log(`✅ ${componentName} — ${entry.props.length} props`);
       } else {
         failed = true;
-        console.warn(`⚠️  ${componentName} — declaration ${componentName}Props not found`);
+        console.warn(`⚠️  ${componentName} — declaration ${componentName}Props or I${componentName}Props not found`);
       }
     } catch (err) {
       failed = true;
