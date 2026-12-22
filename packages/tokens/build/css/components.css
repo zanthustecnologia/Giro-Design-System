@@ -94,9 +94,7 @@
   --time-picker-title-font-size: var(--font-size-title-sm);
   --time-picker-title-line-height: var(--font-line-height-title-sm);
   --time-picker-title-font-weight: var(--font-weight-heading);
-  --time-picker-column-width: var(--size-64);
   --time-picker-column-gap: var(--space-gap-md);
-  --time-picker-option-height: var(--size-component-xl);
   --time-picker-option-radius: var(--radius-sm);
   --time-picker-option-font-size: var(--font-size-heading-md);
   --time-picker-option-line-height: var(--font-line-height-heading-md);
@@ -111,7 +109,6 @@
   --time-picker-selection-border-width: var(--border-width-default);
   --time-picker-selection-radius: var(--radius-md);
   --time-picker-separator-color: var(--color-text-secondary);
-  --time-picker-separator-width: var(--size-12);
   --time-picker-focus-outline-color: var(--color-border-strong);
   --time-picker-focus-outline-width: var(--border-width-focus);
   --time-picker-footer-gap: var(--space-gap-xs);

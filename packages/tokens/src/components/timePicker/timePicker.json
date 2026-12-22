@@ -30,17 +30,11 @@
         "type": "fontWeight" }
     },
     "column": {
-      "width": {
-        "value": "{size.64}",
-        "type": "dimension" },
       "gap": {
         "value": "{space.gap.md}",
         "type": "dimension" }
     },
     "option": {
-      "height": {
-        "value": "{size.component.xl}",
-        "type": "dimension" },
       "radius": {
         "value": "{radius.sm}",
         "type": "borderRadius" },
@@ -90,10 +84,7 @@
     "separator": {
       "color": {
         "value": "{color.text.secondary}",
-        "type": "color" },
-      "width": {
-        "value": "{size.12}",
-        "type": "dimension" }
+        "type": "color" }
     },
     "focus": {
       "outlineColor": {
