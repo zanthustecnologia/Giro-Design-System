@@ -1,10 +1,10 @@
 ---
 import Breadcrumb from '@/chrome/Breadcrumb.astro';
-import ChangelogFilter from '@/components/ChangelogFilter';
+import ChangelogFilter from '@/changelog/ChangelogFilter';
 import Layout from '@/layouts/Layout.astro';
-import { formatDay, latest, packages, timeline, type ChangeSection, type Release } from '@/lib/changelog';
+import { formatDay, latest, packages, timeline, type ChangeSection, type Release } from '@/changelog/changelog';
 import '@/styles/page.css';
-import '@/styles/changelog.css';
+import '@/changelog/changelog.css';
 
 // "2 novidades · 1 correção": resumo no cabeçalho de cada versão.
 const KIND_COUNT: Record<ChangeSection['kind'], [string, string]> = {
