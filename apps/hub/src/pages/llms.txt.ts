@@ -11,7 +11,7 @@ import type { APIContext } from 'astro';
 /*
  * /llms.txt (https://llmstxt.org): o mapa do Giro Hub para assistentes de IA.
  * As listas vêm das mesmas fontes do menu, então acompanham as páginas novas; as regras
- * são as mesmas do /ai/instrucoes.md e da raiz do Hub (CODE_RULES, em lib/ai.ts).
+ * são as mesmas do /ai/instrucoes.md e da raiz do Hub (CODE_RULES, em ai/ai.ts).
  */
 export function GET(context: APIContext) {
   const site = (context.site?.href ?? SITE).replace(/\/$/, '');

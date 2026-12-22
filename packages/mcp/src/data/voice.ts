@@ -1,6 +1,6 @@
 /**
  * A voz da personalidade do Giro para IA na conferência do código. O Giro MCP abre a
- * resposta com estas frases, e o console do Hub (apps/hub/src/lib/persona-voice.ts) usa as
+ * resposta com estas frases, e o console do Hub (apps/hub/src/ai/persona/persona-voice.ts) usa as
  * mesmas: no editor e no Hub, ela diz a mesma coisa do mesmo código.
  *
  * Como ela fala: em primeira pessoa, em frases curtas, dizendo o que achou.

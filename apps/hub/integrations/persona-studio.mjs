@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 /*
  * O estúdio da Chu (/rascunho/personalidade): ela sozinha, com os atos, as falas e os segredos,
  * para trabalhar na personalidade. Fica fora do build publicado, e com ele a lista dos segredos
- * (lib/persona-secrets-studio.ts): a página está em src/studio, fora de src/pages.
+ * (ai/persona/persona-secrets-studio.ts): a página está em src/studio, fora de src/pages.
  *
  * E só existe no servidor de desenvolvimento de quem pediu: com GIRO_STUDIO=1 no
  * apps/hub/.env.local (fora do Git). Sem a variável, a rota nem existe.

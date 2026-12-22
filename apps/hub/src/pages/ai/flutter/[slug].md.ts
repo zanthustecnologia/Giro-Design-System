@@ -6,7 +6,7 @@ import type { GetStaticPaths } from 'astro';
 
 /*
  * /ai/flutter/<componente>.md: um componente do flutter_giro para assistentes de IA.
- * É o README do componente, no pacote, como está (lib/ai-docs.ts): o Widgetbook é um app
+ * É o README do componente, no pacote, como está (ai/ai-docs.ts): o Widgetbook é um app
  * que a IA não lê.
  */
 export const getStaticPaths = (() =>

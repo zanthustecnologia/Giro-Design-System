@@ -1,7 +1,7 @@
 /*
  * Página Vidro (Fundamentos). As amostras são vidro de verdade sobre uma página neutra
  * (GlassScene): título, texto e um gráfico. Os valores de cada vidro chegam em variáveis
- * (data/glass.ts → glassSampleStyle). As propriedades usam os cards de token (token-table.css).
+ * (foundations/glass.ts → glassSampleStyle). As propriedades usam os cards de token (token-table.css).
  */
 
 .fsection > :is(.gscene, .glass-variants) {
@@ -492,7 +492,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* Os valores do padrão (data/glass.ts e .hub-glass, em global.css). */
+/* Os valores do padrão (foundations/glass.ts e .hub-glass, em global.css). */
 .gprop__glass--blur {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

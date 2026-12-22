@@ -70,7 +70,7 @@ const aiPage = aiCurrent && { title: aiCurrent.title, markdown: pageMarkdown(aiC
 // O que a personalidade comenta ao chegar nesta página.
 const arrival = personaArrival(Astro.url.pathname);
 
-// O header troca de tema sobre um fundo do tema oposto (lib/header-ground.ts).
+// O header troca de tema sobre um fundo do tema oposto (chrome/header-ground.ts).
 const groundCss = headerGroundCss(semanticCss, darkCss, componentsCss);
 
 // Logo no HTML: o texto usa currentColor para acompanhar o tema.
@@ -180,7 +180,7 @@ const logo = logoSvg
         </div>
       </header>
 
-      <!-- Para a IA que recebe só o endereço: onde está o Giro em texto (lib/ai-address.ts). -->
+      <!-- Para a IA que recebe só o endereço: onde está o Giro em texto (ai/ai-address.ts). -->
       <Fragment set:html={aiLeadHtml(Astro.site, aiPage?.markdown)} />
 
       <slot />

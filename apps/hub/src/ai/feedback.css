@@ -1,5 +1,5 @@
 /*
- * O feedback (components/ai/FeedbackDialog.tsx): o círculo de vidro do botão do canto cresce
+ * O feedback (ai/FeedbackDialog.tsx): o círculo de vidro do botão do canto cresce
  * até cobrir a tela, e a Chu fica no centro, com o formulário embaixo. O crescimento e o voo
  * dela são animados no componente, com os tokens de movimento.
  */

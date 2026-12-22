@@ -1,6 +1,6 @@
 /**
  * Avaliação da personalidade do Giro para IA: faz as perguntas de scripts/ai-eval/questions.ts
- * à mesma leitura que o console usa (lib/ai-intent.ts) e dá a nota.
+ * à mesma leitura que o console usa (ai/ai-intent.ts) e dá a nota.
  *
  *   pnpm --filter hub build && pnpm --filter hub eval:ai
  *   pnpm --filter hub eval:ai -- --min 0.8   (falha abaixo de 80% de acertos)

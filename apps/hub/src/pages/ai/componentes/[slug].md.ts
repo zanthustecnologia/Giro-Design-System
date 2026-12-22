@@ -5,7 +5,7 @@ import type { GetStaticPaths } from 'astro';
 /*
  * /ai/componentes/<componente>.md: um componente para assistentes de IA.
  * As props e os exemplos saem do código (gerados pelo Giro MCP); o uso, as variações e o que
- * fazer e não fazer saem do MDX do Storybook (lib/ai-docs.ts). Nada é escrito duas vezes.
+ * fazer e não fazer saem do MDX do Storybook (ai/ai-docs.ts). Nada é escrito duas vezes.
  */
 export const getStaticPaths = (() =>
   AI_COMPONENTS.map((component) => ({ params: { slug: component.slug }, props: { component } }))) satisfies GetStaticPaths;

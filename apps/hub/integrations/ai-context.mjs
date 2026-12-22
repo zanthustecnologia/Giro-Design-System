@@ -153,7 +153,7 @@ export default function aiContext() {
         for (const file of readdirSync(out, { recursive: true }).map(String)) {
           if (path.basename(file) !== 'index.html') continue;
           const page = `/${path.dirname(file).split(path.sep).join('/')}`.replace(/\/\.?$/, '') || '/';
-          if (!listed.has(page) && !WITHOUT_AI.test(page)) errors.push(`página sem versão para IA: ${page} (liste em lib/ai.ts ou em WITHOUT_AI)`);
+          if (!listed.has(page) && !WITHOUT_AI.test(page)) errors.push(`página sem versão para IA: ${page} (liste em ai/ai.ts ou em WITHOUT_AI)`);
         }
         const documented = new Set(index.components.flatMap((component) => component.exports));
         for (const name of exported.components) if (!documented.has(name)) errors.push(`componente exportado sem página para IA: ${name}`);

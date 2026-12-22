@@ -669,7 +669,7 @@ const FLUTTER_LINE: Record<NonNullable<AiIndexEntry['flutter']>['status'], (comp
   missing: (component) => `${component} no Flutter: ainda não existe. Não crie um widget com nome do Giro.`,
 };
 
-/** As respostas diretas em texto, para irem junto no pedido à IA (lib/ai-prompt.ts). */
+/** As respostas diretas em texto, para irem junto no pedido à IA (ai/ai-prompt.ts). */
 export function answerLines({ tokens, props, facts }: Pick<AiReading, 'tokens' | 'props' | 'facts'>, site = '') {
   return [
     ...tokens.map((token) => `Token ${token.name}${token.description ? `: ${token.description}` : '.'}`),

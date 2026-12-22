@@ -1,7 +1,7 @@
 /**
- * O texto que o painel "Giro para IA" copia. Fica separado de lib/ai.ts para o painel
+ * O texto que o painel "Giro para IA" copia. Fica separado de ai/ai.ts para o painel
  * (que roda no navegador) não carregar os componentes e os tokens: só os endereços e o
- * pedido. lib/ai.ts reexporta daqui.
+ * pedido. ai/ai.ts reexporta daqui.
  */
 import { HUB_SITE } from '../../../../packages/mcp/src/data/guidelines';
 import { FOUNDATION_PAGES, foundationHref } from '@/data/foundations';

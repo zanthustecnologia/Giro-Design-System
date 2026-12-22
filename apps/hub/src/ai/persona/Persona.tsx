@@ -55,7 +55,7 @@ export type PersonaAct =
   | 'nodoff'
   | 'idea'
   | 'squish'
-  // Os atos dos segredos (lib/persona-secrets.ts).
+  // Os atos dos segredos (ai/persona/persona-secrets.ts).
   | 'phone'
   | 'cheer'
   | 'laugh'
@@ -124,7 +124,7 @@ export interface PersonaSignal {
   paint?: string;
 }
 
-/** As medidas do movimento estão em lib/persona.ts (PERSONA_MOTION), com a geometria. */
+/** As medidas do movimento estão em ai/persona/persona-model.ts (PERSONA_MOTION), com a geometria. */
 const { spring: SPRING, anticipation, blink, shake: SHAKE } = PERSONA_MOTION;
 /** Medidas que crescem com antecipação: antes de crescer, encolhem um instante. */
 const SIZES: (keyof PersonaPose)[] = ['shapeW', 'shapeH'];
@@ -252,7 +252,7 @@ const pick = (items: [PersonaAct, number][]) => {
 };
 
 /**
- * A personalidade do Giro para IA, viva. Desenha a pose do estado (lib/persona.ts) e passa
+ * A personalidade do Giro para IA, viva. Desenha a pose do estado (ai/persona/persona-model.ts) e passa
  * de uma pose à outra por mola, com antecipação; olha para o ponteiro (e, sem ponteiro, o
  * olhar passeia), pisca em repouso, pulsa com os estímulos, solta um eco ao encontrar e ao
  * terminar, e treme no erro. Com movimento reduzido, mostra o quadro parado de cada estado.
@@ -270,7 +270,7 @@ export default function Persona({
   state?: PersonaState;
   size?: number;
   signal?: MutableRefObject<PersonaSignal>;
-  /** Onde ela está, para os segredos (lib/persona-secrets.ts). Sem isso, ela não tem segredos. */
+  /** Onde ela está, para os segredos (ai/persona/persona-secrets.ts). Sem isso, ela não tem segredos. */
   secrets?: SecretPlace | 'studio';
 }) {
   const svg = useRef<SVGSVGElement>(null);

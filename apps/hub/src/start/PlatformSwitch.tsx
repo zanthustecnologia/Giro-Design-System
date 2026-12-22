@@ -16,7 +16,7 @@ const isPlatform = (value: string | null): value is Platform => PLATFORMS.some((
  * Troca a plataforma do Comece aqui com o ToggleButton do Giro. Os passos de cada
  * plataforma já estão na página (`[data-start-platform]`); aqui só mostra um e esconde o
  * outro, e guarda a escolha na URL (`?plataforma=flutter`) para o link ser compartilhável.
- * A escolha também fica lembrada (lib/ai-pin.ts): o Usar com IA passa a falar dessa plataforma.
+ * A escolha também fica lembrada (ai/ai-pin.ts): o Usar com IA passa a falar dessa plataforma.
  */
 export default function PlatformSwitch() {
   const [platform, setPlatform] = useState<Platform>(DEFAULT);

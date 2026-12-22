@@ -6,7 +6,7 @@ import { PERSONA_MOTION, type PersonaState } from './persona-model';
 import { readMs } from './persona-voice';
 
 interface Props {
-  /** O que ela diz ao chegar, frase a frase (lib/persona-voice.ts). A última fica. */
+  /** O que ela diz ao chegar, frase a frase (ai/persona/persona-voice.ts). A última fica. */
   lines: string[];
   size?: number;
 }

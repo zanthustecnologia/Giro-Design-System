@@ -60,7 +60,7 @@ const STORYBOOK_AI_STYLE = `<style>.aiaddr{display:none}</style>`;
  * O Storybook monta a página com JavaScript: uma IA que lê o endereço só vê "Storybook".
  * Aqui o index.html ganha título e descrição reais, o link para o mapa em texto e, dentro
  * do #root (que o Storybook substitui ao carregar), o bloco "Para assistentes de IA" que o
- * Hub gera em /ai/endereco.html (lib/ai-address.ts).
+ * Hub gera em /ai/endereco.html (ai/ai-address.ts).
  */
 function storybookForAi(out, logger) {
   const block = path.join(out, 'ai/endereco.html');

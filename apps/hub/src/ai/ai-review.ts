@@ -6,7 +6,7 @@
  * texto dos botões, os ícones Fluent e o tema do Giro no Flutter.
  *
  * O painel carrega este módulo só quando a tarefa parece código (`looksLikeCode`, em
- * lib/ai-intent.ts): ele traz as props de todos os componentes e todos os tokens.
+ * ai/ai-intent.ts): ele traz as props de todos os componentes e todos os tokens.
  */
 import { guideline } from '../../../../packages/mcp/src/data/guidelines';
 import { reviewCounts, type ReviewCounts } from '../../../../packages/mcp/src/data/voice';

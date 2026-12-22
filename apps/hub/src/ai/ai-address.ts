@@ -6,7 +6,7 @@
  * Giro é, as regras de código e os componentes que existem, cada um com a sua página em
  * markdown. Escrito como documentação, não como ordem à IA.
  *
- * As regras são as mesmas do /llms.txt e do /ai/instrucoes.md (CODE_RULES, em lib/ai.ts).
+ * As regras são as mesmas do /llms.txt e do /ai/instrucoes.md (CODE_RULES, em ai/ai.ts).
  * A integração docs-sites leva o mesmo HTML para o /storybook (via /ai/endereco.html).
  */
 import { AI_COMPONENTS, AI_FILES, CODE_RULES, componentMarkdown } from './ai';

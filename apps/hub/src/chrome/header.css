@@ -14,9 +14,9 @@
 }
 
 /*
- * O fundo sob o header (lib/header-ground-watch.ts). Sobre imagem, o véu fica denso para o texto
+ * O fundo sob o header (chrome/header-ground-watch.ts). Sobre imagem, o véu fica denso para o texto
  * ler sobre qualquer cor; sobre um fundo do tema oposto, o header troca de tema
- * (data-ground, CSS gerado em lib/header-ground.ts).
+ * (data-ground, CSS gerado em chrome/header-ground.ts).
  */
 .header.hub-glass[data-busy] {
   background: color-mix(in srgb, var(--color-surface-default) 64%, transparent);

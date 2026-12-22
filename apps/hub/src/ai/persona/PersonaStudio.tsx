@@ -15,7 +15,7 @@ import { readMs, VOICE } from './persona-voice';
  */
 
 /**
- * A voz dela: as mesmas falas do console (lib/persona-voice.ts), digitadas no ritmo de quem
+ * A voz dela: as mesmas falas do console (ai/persona/persona-voice.ts), digitadas no ritmo de quem
  * fala. `state` é o estado que fica enquanto ela fala (sem ele, ela fala em Falando e depois
  * volta a Atenção).
  */

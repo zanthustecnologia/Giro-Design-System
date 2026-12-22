@@ -589,7 +589,7 @@
 
 /*
  * ===== PARA ASSISTENTES DE IA =====
- * O bloco que a IA lê quando alguém cola o endereço do Hub (lib/ai-address.ts). Fica no HTML,
+ * O bloco que a IA lê quando alguém cola o endereço do Hub (ai/ai-address.ts). Fica no HTML,
  * para a IA, e fora da tela e do leitor de tela, para as pessoas. É display: none na folha de
  * estilo, e não o atributo hidden nem style inline: os leitores de página das IAs descartam
  * o que o HTML marca como oculto, mas não leem o CSS.

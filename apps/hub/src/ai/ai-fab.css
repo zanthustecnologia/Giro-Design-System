@@ -25,7 +25,7 @@ body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock 
   visibility: hidden;
 }
 
-/* ---------- A personalidade (ver lib/persona.ts e Persona.tsx) ---------- */
+/* ---------- A personalidade (ver ai/persona/persona-model.ts e Persona.tsx) ---------- */
 
 .persona {
   display: block;

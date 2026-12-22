@@ -8,11 +8,11 @@
  * /ai/instrucoes.md, que é sempre o atual, e para o giro-completo.md anexado, que é uma
  * cópia com versão. O build falha se ele passar do limite (pages/ai/fixar.md.ts).
  */
-// Só ai-prompt (leve): o "Usar com IA" importa este arquivo, e o lib/ai.ts traz o Giro inteiro.
+// Só ai-prompt (leve): o "Usar com IA" importa este arquivo, e o ai/ai.ts traz o Giro inteiro.
 import { AI_FILES, SITE } from './ai-prompt';
 import { aiHubHref } from '@/data/ai-hub';
 
-/** A página dos guias (também no índice da IA, em lib/ai.ts). */
+/** A página dos guias (também no índice da IA, em ai/ai.ts). */
 export const PIN_PAGE = aiHubHref('fixar');
 
 /** O menor campo de instruções entre as IAs dos guias. */
@@ -45,7 +45,7 @@ export interface Pinned {
   react: string;
 }
 
-/** O texto fixo, com as versões do Giro de agora (`VERSIONS`, em lib/ai.ts). */
+/** O texto fixo, com as versões do Giro de agora (`VERSIONS`, em ai/ai.ts). */
 export const pinText = (versions: { react: string; tokens: string; flutter: string }) => `Uso o Giro Design System (da Zanthus e da Neos) em React e Flutter. Em tudo o que eu pedir de interface, código ou texto de produto:
 
 - Siga o Giro. As regras, os componentes com as props e os tokens estão em ${SITE}${AI_FILES.instructions}. Se o arquivo giro-completo.md estiver anexado, use-o também; se o link mostrar uma versão mais nova que a do arquivo, vale o link.
@@ -155,7 +155,7 @@ export const PIN_GUIDES: PinGuide[] = [
   },
 ];
 
-/** O guia de uma IA citada na tarefa (lib/ai-intent.ts): Adapta e as sem guia próprio vão para Outra IA. */
+/** O guia de uma IA citada na tarefa (ai/ai-intent.ts): Adapta e as sem guia próprio vão para Outra IA. */
 export const pinGuideFor = (assistant: string) =>
   PIN_GUIDES.find((guide) => guide.name === assistant || (assistant === 'Copilot' && guide.id === 'copilot')) ??
   PIN_GUIDES.find((guide) => guide.id === 'outra')!;

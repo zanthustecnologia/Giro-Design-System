@@ -65,7 +65,7 @@ const CloseIcon = () => (
 /**
  * O feedback do Hub. Qualquer elemento com `data-feedback-open` abre: o círculo de vidro do
  * botão do canto cresce até cobrir a tela, e a Chu vai do canto para o centro. Ela pede a
- * mensagem e envia ao Google Forms do Giro (lib/feedback.ts), com a página, o tema e a
+ * mensagem e envia ao Google Forms do Giro (ai/feedback.ts), com a página, o tema e a
  * plataforma. Ao fechar, o círculo encolhe e ela volta para o canto.
  *
  * É um diálogo modal: o resto da página fica inerte, o foco fica dentro e volta para quem

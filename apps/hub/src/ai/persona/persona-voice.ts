@@ -46,7 +46,7 @@ export const VOICE = {
     Object.values(counts).some(Boolean)
       ? `${reviewed(counts)} Copie para a IA corrigir.`
       : `${reviewed(counts)} Se quiser, copie para a IA revisar o resto.`,
-  /** Respostas diretas (lib/ai-intent.ts): ela responde antes de preparar o texto. */
+  /** Respostas diretas (ai/ai-intent.ts): ela responde antes de preparar o texto. */
   token: (tokens: { name: string; description: string }[]) =>
     tokens.length > 1
       ? `Use ${listNames(tokens.map((token) => token.name))}, pelo papel de cada um.`
@@ -100,7 +100,7 @@ export const VOICE = {
     excerpt: 'O trecho que você selecionou vai junto no texto, como contexto. Tire no ×, se não quiser.',
     pin: (where: string) => `Fixe o Giro ${where} uma vez, e toda conversa nova já segue o Giro, sem colar nada.`,
   },
-  /** O Giro fixado na IA da pessoa ficou para trás (lib/ai-pin.ts). */
+  /** O Giro fixado na IA da pessoa ficou para trás (ai/ai-pin.ts). */
   stale: (where: string, from: string, to: string) =>
     `O Giro mudou desde que você o fixou ${where} (${from} → ${to}). Troque o arquivo no projeto da IA.`,
   /** Na visão geral de Giro e IA: ela recebe a pessoa e apresenta os caminhos. A última frase fica. */
@@ -132,7 +132,7 @@ export const VOICE = {
     hello: 'Olá! Eu sou a Chu.\nTe ajudo com o Giro.',
   },
   /**
-   * O comentário ao chegar numa página (lib/persona-arrival.ts escolhe). Sai do que o
+   * O comentário ao chegar numa página (ai/persona/persona-arrival.ts escolhe). Sai do que o
    * Hub sabe da página: páginas com frase própria e, nas outras, uma frase pelo grupo.
    */
   /**
@@ -211,7 +211,7 @@ export const VOICE = {
     rest: 'Vou descansar um pouco. É só chegar perto.',
     back: 'Voltei.',
   },
-  /** O feedback (components/ai/FeedbackDialog.tsx): ela vai ao centro da tela, ouve e envia ao time. */
+  /** O feedback (ai/FeedbackDialog.tsx): ela vai ao centro da tela, ouve e envia ao time. */
   feedback: {
     hello: 'Me conte o que achou do Giro. Eu levo para o time.',
     /** Aberto pelo cartão Problema ou bug da página Contribua, com o tipo já marcado. */

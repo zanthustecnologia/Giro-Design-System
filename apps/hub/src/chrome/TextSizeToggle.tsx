@@ -15,7 +15,7 @@ const TextSizeIcon = () => (
 );
 
 /**
- * Aumenta o texto do Hub em 125% e 150% (data-text-size no <html>; ver styles/text-size.css).
+ * Aumenta o texto do Hub em 125% e 150% (data-text-size no <html>; ver chrome/text-size.css).
  * O tamanho inicial é aplicado antes da pintura pelo script inline do Layout.
  */
 export default function TextSizeToggle() {

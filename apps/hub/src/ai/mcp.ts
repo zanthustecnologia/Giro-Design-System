@@ -85,7 +85,7 @@ const missing = [...names].filter((name) => !known.has(name));
 const extra = [...known].filter((name) => !names.has(name));
 if (missing.length || extra.length) {
   throw new Error(
-    `Ferramentas do MCP fora de apps/hub/src/lib/mcp.ts. Sem texto: ${missing.join(', ') || 'nenhuma'}. Saíram do servidor: ${extra.join(', ') || 'nenhuma'}.`,
+    `Ferramentas do MCP fora de apps/hub/src/ai/mcp.ts. Sem texto: ${missing.join(', ') || 'nenhuma'}. Saíram do servidor: ${extra.join(', ') || 'nenhuma'}.`,
   );
 }
 

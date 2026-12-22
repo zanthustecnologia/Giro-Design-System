@@ -17,7 +17,7 @@ const deprecated = (text = '') => /@deprecated|descontinuad/i.test(text);
  * /ai/index.json: o índice de tudo o que o Hub entrega à IA. Usado pelo painel "Giro para
  * IA" e pela conferência do build (integrations/ai-context.mjs), que gera o markdown das
  * páginas listadas aqui e falha se faltar algum arquivo. As props, a situação no Flutter e os
- * tokens deixam o console responder direto (lib/ai-intent.ts).
+ * tokens deixam o console responder direto (ai/ai-intent.ts).
  */
 export function GET() {
   const index = {

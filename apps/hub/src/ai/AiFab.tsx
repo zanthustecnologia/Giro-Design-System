@@ -39,7 +39,7 @@ const PONDER_MS = 800;
 const SECRET_HOLD_MS = 1800;
 
 /**
- * A apresentação (as falas estão em lib/persona-voice.ts): na primeira vez que o console abre
+ * A apresentação (as falas estão em ai/persona/persona-voice.ts): na primeira vez que o console abre
  * na sessão, ela cumprimenta, diz o que faz e termina no pedido, que fica. Nas outras vezes,
  * vai direto ao pedido.
  */
@@ -65,7 +65,7 @@ export interface AiFabProps {
   versions: { react: string; tokens: string; flutter: string };
   /** A página aberta, quando ela tem versão em markdown. */
   page?: { title: string; markdown: string };
-  /** O que ela comenta ao chegar nesta página (lib/persona-arrival.ts). */
+  /** O que ela comenta ao chegar nesta página (ai/persona/persona-arrival.ts). */
   arrival?: string;
   /** Os endereços (slugs) das páginas de componentes (um segredo: visitar todas). */
   componentPages?: string[];
@@ -282,9 +282,9 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // O índice não veio: "não consegui ler" não é "não achei".
   const [noIndex, setNoIndex] = useState(false);
   const [mac, setMac] = useState(false);
-  // A IA da pessoa: a última citada numa tarefa ou escolhida em /ia/fixar (lib/ai-pin.ts).
+  // A IA da pessoa: a última citada numa tarefa ou escolhida em /ia/fixar (ai/ai-pin.ts).
   const [remembered, setRemembered] = useState<string | null>(null);
-  // A plataforma lembrada (lib/ai-pin.ts): no Flutter, ela diz o widget de cada componente.
+  // A plataforma lembrada (ai/ai-pin.ts): no Flutter, ela diz o widget de cada componente.
   const [platform, setPlatform] = useState<Platform | undefined>(undefined);
   // O trecho que a pessoa selecionou na página antes de abrir: vai junto como contexto.
   const [excerpt, setExcerpt] = useState('');
@@ -301,7 +301,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const titleId = useId();
   const open = phase === 'open';
 
-  // Um segredo do console (lib/persona-secrets.ts): ela faz, se não disparou há pouco.
+  // Um segredo do console (ai/persona/persona-secrets.ts): ela faz, se não disparou há pouco.
   // Até quando o ato de uma palavra secreta está na tela. Pensar e responder esperam
   // por ele: o anel de quem pensa e fala encobre o ato (no "giro", são o mesmo movimento).
   const secretUntil = useRef(0);
@@ -491,7 +491,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // O que a tarefa pede e o Giro não tem; a diretriz que cobre o assunto, se houver, entra no foco.
   // Código colado: ela confere em vez de ler a tarefa.
   const isCode = useMemo(() => looksLikeCode(task), [task]);
-  // A leitura da tarefa (lib/ai-intent.ts): o foco e o que o Giro não tem.
+  // A leitura da tarefa (ai/ai-intent.ts): o foco e o que o Giro não tem.
   // A plataforma citada na tarefa vale sobre a lembrada.
   const said = isCode ? undefined : platformOf(task);
   const reading = useMemo(

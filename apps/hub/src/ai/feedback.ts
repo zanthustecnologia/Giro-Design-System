@@ -1,5 +1,5 @@
 /**
- * O feedback do Hub vai para o Google Forms do Giro (components/nav.ts, FEEDBACK_URL): a Chu
+ * O feedback do Hub vai para o Google Forms do Giro (lib/nav.ts, FEEDBACK_URL): a Chu
  * envia as respostas direto ao formulário, sem login, e elas chegam na planilha dele.
  *
  * Os identificadores abaixo são as perguntas do formulário (o `entry.` de cada uma, na

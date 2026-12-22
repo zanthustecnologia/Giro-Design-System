@@ -5,7 +5,7 @@
  * pequeno); cores vêm do CSS calculado.
  *
  * - `data-ground`: o tema do fundo, quando é o oposto do tema da página (o CSS vem de
- *   lib/header-ground.ts). Cada ponto vota claro ou escuro; o header troca com 60% dos pontos
+ *   chrome/header-ground.ts). Cada ponto vota claro ou escuro; o header troca com 60% dos pontos
  *   no tema oposto e volta com 40%, para não piscar no meio-termo nem trocar por um cartão
  *   estreito no meio.
  * - `data-busy`: um terço ou mais dos pontos estão sobre imagem; o véu do vidro fica mais denso

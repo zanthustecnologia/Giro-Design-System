@@ -19,7 +19,7 @@ A personalidade do Giro para IA (o botão "Usar com IA", o console e a recepçã
 
 ## Onde ver
 
-`pnpm --filter hub exec astro dev --port 4410` e abra `/rascunho/personalidade`. É o estúdio: só ela, sem o resto do Hub. **Ele só existe no servidor de desenvolvimento**: `apps/hub/integrations/persona-studio.mjs` injeta a rota a partir de `apps/hub/src/studio/personalidade.astro` só no `astro dev`, e o build publicado não tem o estúdio nem as notas dos segredos.
+`pnpm --filter hub exec astro dev --port 4410` e abra `/rascunho/personalidade`. É o estúdio: só ela, sem o resto do Hub. **Ele só existe no servidor de desenvolvimento**: `apps/hub/integrations/persona-studio.mjs` injeta a rota a partir de `apps/hub/src/ai/persona/personalidade.astro` só no `astro dev`, e o build publicado não tem o estúdio nem as notas dos segredos.
 
 - Ela grande no centro e, ao lado, nos tamanhos reais do Hub.
 - Os nove estados e "Ver uma conversa".
@@ -31,7 +31,7 @@ A personalidade do Giro para IA (o botão "Usar com IA", o console e a recepçã
   - **Corpo macio**: o corpo novo ou o rígido de antes;
   - **Tema escuro**.
 
-No resto do Hub, a aparência dela é fixa (`PERSONA_LOOK`, em `apps/hub/src/lib/persona.ts`): olhos grandes e corpo macio. A página `/ia/personalidade` e o botão do canto usam o mesmo motor.
+No resto do Hub, a aparência dela é fixa (`PERSONA_LOOK`, em `apps/hub/src/ai/persona/persona-model.ts`): olhos grandes e corpo macio. A página `/ia/personalidade` e o botão do canto usam o mesmo motor.
 
 ## O que o rascunho tem
 
@@ -154,7 +154,7 @@ A cor vem do CSS, pelo atributo `data-state` no SVG (`svg.persona[data-state]`, 
 
 - Ela digita a fala: de 45 a 70 ms por letra, 280 ms de pausa na vírgula e 520 ms no ponto. A primeira versão era rápida demais para ler.
 - O corpo pulsa a cada sílaba.
-- Todas as falas ficam em `apps/hub/src/lib/persona-voice.ts` (`VOICE`): o console, o estúdio, o balão do canto e os comentários de cada página.
+- Todas as falas ficam em `apps/hub/src/ai/persona/persona-voice.ts` (`VOICE`): o console, o estúdio, o balão do canto e os comentários de cada página.
 - No estúdio, a caixa de voz mostra as falas com o tom de cada estado.
 - As falas do balão são afirmações, não perguntas.
 - Para testar sem esperar, `?falar-rapido` na URL divide as esperas por cinco.
@@ -168,7 +168,7 @@ A cor vem do CSS, pelo atributo `data-state` no SVG (`svg.persona[data-state]`, 
 
 ### 8. Ela fala sozinha
 
-- **Ao chegar numa página**, ela comenta a página uma vez por sessão (`apps/hub/src/lib/persona-arrival.ts`, com as frases em `VOICE.arrive`).
+- **Ao chegar numa página**, ela comenta a página uma vez por sessão (`apps/hub/src/ai/persona/persona-arrival.ts`, com as frases em `VOICE.arrive`).
   - O comentário espera uma pausa de 1,2 s sem rolagem, clique ou tecla, por até 30 s. Um campo com foco só a cala enquanto a pessoa digita.
   - Depois que ela começa, rolar não corta a fala: quem lê rola, e a fala sumia antes de ser lida. Só clique ou tecla interrompem.
   - Cada página tem a sua frase, em tom de colega de design: uma ideia da página, e não um resumo dela. Exemplo, em Espaçamento na prática: "Espaço também agrupa: o que está perto parece junto." Nada de "diretriz", e nada de "levo para a sua IA" em toda frase.
@@ -207,7 +207,7 @@ Com os olhos aprovados, a regra virou: **"Dentro da forma, só os olhos, recorta
 
 ## Decisões
 
-Decididas em 08/12/2026. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/lib/persona.ts`).
+Decididas em 08/12/2026. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/ai/persona/persona-model.ts`).
 
 1. **Olhos: sim.** Olhos grandes, recortados na forma. A regra da marca mudou em `/ia/personalidade`, como em "As regras da marca que mudam".
 2. **Corpo macio: sim.** Volta à forma geométrica em repouso; o tremor mínimo de 1% fica sempre.
@@ -225,13 +225,13 @@ Decididas em 08/12/2026. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/li
 > **Situação em 08/12/2026.** O que dava para fazer no esboço já foi feito: itens 2 a 6, 8, 12, 14, e os testes automáticos dos itens 15 e 16 (ver as notas em cada um). Os itens 7, 10, 11, 13, 17 e 18 são código que já está no esboço e só precisa vir junto na branch nova. Falta o item 1 (depois do merge da pilha), o item 9 (depois do MR) e os testes manuais dos itens 15 e 16.
 
 1. Uma branch nova a partir do esboço, trazida para a `developer`, com os commits reorganizados por tema. Rodar o build, o lint, os tipos e o `eval:ai` do Hub (a CI exige no mínimo 90%): a escolha das páginas mudou (item 18).
-2. Trazer de `apps/hub/src/lib/persona.ts`:
+2. Trazer de `apps/hub/src/ai/persona/persona-model.ts`:
    - o corpo macio (`softBody`);
    - os olhos (`eyesMarkup` e `PERSONA_FACES`);
    - o anel atrasado;
    - os campos novos de `PersonaLive` e `PersonaPose`.
    - Tirar os comentários "Rascunho". **Feito.**
-3. Trazer de `apps/hub/src/components/ai/Persona.tsx`:
+3. Trazer de `apps/hub/src/ai/persona/Persona.tsx`:
    - os atos;
    - o comportamento (`BEHAVIOR`, `IDLE_ACTS`);
    - as molas do corpo (`BODY`).
@@ -251,7 +251,7 @@ Decididas em 08/12/2026. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/li
    - nenhum ato pode depender de ser visto.
 8. Desempenho: o SVG é redesenhado a cada quadro (`innerHTML`). Com 64 pontos e a máscara, medir no botão do canto, que fica em todas as páginas. Se pesar, parar a animação quando o botão estiver fora da tela ou a aba estiver escondida, e reduzir os pontos abaixo de 48 px. **Feito:** abaixo de 80 px ela desenha a 30 quadros por segundo, para quando sai da tela e só troca o SVG quando ele muda. Medido no build publicado, numa página parada: o trabalho da página caiu de 269 para 118 ms por segundo, e o recálculo de estilo de 120 para 41.
 9. O Figma: a folha de estados e de expressões, com aprovação. **Fica para depois do MR.**
-10. Trazer o botão, o balão e o console de `apps/hub/src/components/ai/AiFab.tsx` e `apps/hub/src/styles/ai-fab.css`:
+10. Trazer o botão, o balão e o console de `apps/hub/src/ai/AiFab.tsx` e `apps/hub/src/ai/ai-fab.css`:
     - o círculo de vidro;
     - o balão com ponta;
     - as falas sozinha e os comentários de cada página, com `persona-arrival.ts` e a ligação em `Layout.astro`;
@@ -264,7 +264,7 @@ Decididas em 08/12/2026. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/li
 15. Testar o que o esboço não testou: movimento reduzido nos atos novos e no voo dela, um celular de verdade, e o desempenho no botão do canto (item 8). **Feito no navegador automático:** com movimento reduzido, nenhum ato e nenhuma animação ao abrir o console; o desempenho está no item 8. **Falta o celular de verdade.**
 16. Testar com leitor de tela: o balão é decorativo (`aria-hidden`), e o console precisa anunciar a fala e as duas perguntas. **Feito na árvore de acessibilidade:** o SVG dela fica escondido; o console é um `dialog` "Giro para IA", com a fala numa região `status` (lida uma vez, pela cópia `sr-only`; o texto digitado fica escondido) e as duas perguntas como regiões "O que levar" e "Como levar". **Falta ouvir num leitor de tela de verdade.**
 17. **Corrigir um erro que já existe:** quando alguém pergunta pela versão, o console responde "A versão atual é a 12.8.1". Esse número é só do pacote React. A resposta precisa trazer a versão de cada pacote (React, tokens e Flutter). O erro está em `VOICE.changelog` nas branches da pilha (`refactor/hub-tokens-migration`, `ci/pipeline`, `feat/flutter-aicher`); no rascunho já foi corrigido.
-18. **Corrigir outro erro que já existe:** ela destaca no máximo duas páginas por tarefa (`readIntent`, em `apps/hub/src/lib/ai-intent.ts`). Em "Um formulário com envio de arquivo. Inclua acessibilidade e usabilidade", Usabilidade ficava de fora, mesmo pedida pelo nome. No rascunho, as páginas chamadas pelo nome entram todas, até quatro, menos as de Giro e IA ("envio de arquivo" puxava Arquivos para IA). O limite de duas continua para as que ela só deduz. Conferido no console com outras seis tarefas (login, notificações, listagem, cadastro com várias páginas pedidas, fixar no Copilot, confirmação de exclusão): os destaques ficaram certos. Não comparei com o resultado de antes. Como o código não tem testes, vale criar testes com essas tarefas.
+18. **Corrigir outro erro que já existe:** ela destaca no máximo duas páginas por tarefa (`readIntent`, em `apps/hub/src/ai/ai-intent.ts`). Em "Um formulário com envio de arquivo. Inclua acessibilidade e usabilidade", Usabilidade ficava de fora, mesmo pedida pelo nome. No rascunho, as páginas chamadas pelo nome entram todas, até quatro, menos as de Giro e IA ("envio de arquivo" puxava Arquivos para IA). O limite de duas continua para as que ela só deduz. Conferido no console com outras seis tarefas (login, notificações, listagem, cadastro com várias páginas pedidas, fixar no Copilot, confirmação de exclusão): os destaques ficaram certos. Não comparei com o resultado de antes. Como o código não tem testes, vale criar testes com essas tarefas.
 
 ## Como saber se ficou vivo
 
@@ -278,8 +278,8 @@ Decididas em 08/12/2026. As medidas estão em `PERSONA_MOTION` (`apps/hub/src/li
 
 São 43 reações escondidas: palavras no console, gestos com ela, teclas, tema, hora e calendário, celular e alguns raros. Nada no Hub aponta para eles.
 
-- **O que ela faz** está em `apps/hub/src/lib/persona-secrets.ts`: a lista, os detectores e onde cada segredo vale (no canto, no console ou na recepção). Movimento reduzido desliga todos.
-- **Os nomes e o que dispara cada um** estão em `apps/hub/src/lib/persona-secrets-studio.ts`, que só o estúdio usa. Um segredo sem nota não passa na checagem de tipos.
+- **O que ela faz** está em `apps/hub/src/ai/persona/persona-secrets.ts`: a lista, os detectores e onde cada segredo vale (no canto, no console ou na recepção). Movimento reduzido desliga todos.
+- **Os nomes e o que dispara cada um** estão em `apps/hub/src/ai/persona/persona-secrets-studio.ts`, que só o estúdio usa. Um segredo sem nota não passa na checagem de tipos.
 - **No estúdio**, o grupo Segredos dispara qualquer um com um botão, e "Segredos ligados" faz a figura grande reagir como no Hub.
 - **O MR**: entram junto com a personalidade, no mesmo MR, depois do !300. Até a branch nova do MR ser criada, os commits deles (depois de `5df5423f`) ficam só neste computador. No MR, o código e a lista ficam públicos no espelho do GitHub; no Hub publicado, o código dela já é público de qualquer jeito.
 - **Falta testar** num celular de verdade (toque, sacudir e virar). No iPhone, sacudir não funciona: o sensor pede permissão, e ela não pede.

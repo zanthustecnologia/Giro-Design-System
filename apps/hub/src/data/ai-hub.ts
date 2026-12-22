@@ -1,6 +1,6 @@
 /**
  * Giro e IA (/ia): as páginas do sub-hub de IA, em grupos. Fonte única do menu lateral, do
- * menu do topo, do "anterior / próximo" e das páginas que a IA lê (lib/ai.ts). Mesmo formato
+ * menu do topo, do "anterior / próximo" e das páginas que a IA lê (ai/ai.ts). Mesmo formato
  * de data/foundations.ts. A ordem aqui é a ordem de leitura.
  */
 import type { SectionGroup, SectionPage } from '@/layouts/section';
