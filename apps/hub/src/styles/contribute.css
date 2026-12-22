@@ -7,6 +7,11 @@
   margin-top: var(--space-container-xl);
 }
 
+/* Logo depois da introdução o respiro já vem dela, como nos fundamentos. */
+.doc-intro + .csection {
+  margin-top: 0;
+}
+
 /* As notas da página: o texto do start-note, sem a linha, alinhado ao conteúdo. */
 .cnote {
   max-width: none;
