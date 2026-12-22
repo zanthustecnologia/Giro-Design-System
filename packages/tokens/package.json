@@ -13,7 +13,7 @@
     "MIGRATION.md"
   ],
   "scripts": {
-    "build": "node ./config/style-dictionary.config.js && node ./scripts/build-dart.mjs && node ./scripts/build-brand.mjs"
+    "build": "node ./config/style-dictionary.config.js && node ./scripts/build-dart.mjs && node ./scripts/build-brand.mjs && node ./scripts/check-contrast.mjs"
   },
   "devDependencies": {
     "style-dictionary": "^4.4.0"

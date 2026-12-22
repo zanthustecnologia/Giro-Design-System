@@ -3,20 +3,13 @@
  * Usado pela página de Cores e pela de Acessibilidade.
  */
 import { resolvedValue, type Theme } from './tokens';
+import contrastPairs from '../../../../packages/tokens/contrast-pairs.json';
 
-/** Pares texto/superfície documentados (mesmos da documentação do Storybook). */
-export const CONTRAST_PAIRS: [string, string][] = [
-  ['color.text.primary', 'color.surface.default'],
-  ['color.text.secondary', 'color.surface.default'],
-  ['color.text.placeholder', 'color.surface.default'],
-  ['color.text.brand', 'color.surface.default'],
-  ['color.text.success', 'color.surface.default'],
-  ['color.text.alert', 'color.surface.default'],
-  ['color.text.onBrand', 'color.surface.brand.default'],
-  ['color.text.onSuccess', 'color.surface.success.default'],
-  ['color.text.onAlert', 'color.surface.alert.default'],
-  ['color.text.inverse', 'color.surface.inverse'],
-];
+/**
+ * Pares texto/superfície que o Giro garante (packages/tokens/contrast-pairs.json). O build dos
+ * tokens falha se algum ficar abaixo de 4,5:1 em qualquer tema.
+ */
+export const CONTRAST_PAIRS = contrastPairs.pairs as [string, string][];
 
 export const THEMES: { id: Theme; label: string }[] = [
   { id: 'light', label: 'Claro' },

@@ -1,0 +1,15 @@
+{
+  "$description": "Pares texto/superfície que o Giro garante: contraste de pelo menos 4,5:1 (WCAG AA) nos temas claro e escuro. O build dos tokens falha se algum ficar abaixo (scripts/check-contrast.mjs). O Hub mostra os mesmos pares em Cores e Acessibilidade.",
+  "pairs": [
+    ["color.text.primary", "color.surface.default"],
+    ["color.text.secondary", "color.surface.default"],
+    ["color.text.placeholder", "color.surface.default"],
+    ["color.text.brand", "color.surface.default"],
+    ["color.text.success", "color.surface.default"],
+    ["color.text.alert", "color.surface.default"],
+    ["color.text.onBrand", "color.surface.brand.default"],
+    ["color.text.onSuccess", "color.surface.success.default"],
+    ["color.text.onAlert", "color.surface.alert.default"],
+    ["color.text.inverse", "color.surface.inverse"]
+  ]
+}
