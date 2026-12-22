@@ -13,13 +13,23 @@
 //
 // Roda antes de lint, test e build (package.json). Os arquivos gerados vão para o git, para quem
 // abre o projeto direto no Flutter.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const app = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(app, '../..');
 const read = (path) => readFileSync(join(repo, path), 'utf8').replace(/\r\n/g, '\n');
+
+/**
+ * Grava só se o conteúdo mudou. Reescrever o mesmo texto com outro fim de linha faz o Git do
+ * Windows marcar o arquivo como modificado a cada lint, teste ou build.
+ */
+function writeIfChanged(file, text) {
+  if (existsSync(file) && readFileSync(file, 'utf8').replace(/\r\n/g, '\n') === text) return;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, text);
+}
 
 const catalog = JSON.parse(read('packages/flutter/components.json')).components;
 const hubCatalog = JSON.parse(read('apps/hub/src/data/components.json'));
@@ -84,8 +94,7 @@ ${entries.join('\n')}
 `;
 
 const target = join(app, 'lib/generated/catalog.g.dart');
-mkdirSync(dirname(target), { recursive: true });
-writeFileSync(target, out);
+writeIfChanged(target, out);
 console.log(`catalog.g.dart: ${entries.length} componentes, flutter_giro ${version}`);
 
 // ---------- A marca do Playground do Hub ----------
@@ -130,5 +139,5 @@ ${steps.map(darkField).map((line) => '    ' + line).join('\n')}
 `;
 
 const brandTarget = join(app, 'lib/generated/hub_brand.g.dart');
-writeFileSync(brandTarget, brandOut);
+writeIfChanged(brandTarget, brandOut);
 console.log(`hub_brand.g.dart: ${steps.length} campos do GiroBrand`);
