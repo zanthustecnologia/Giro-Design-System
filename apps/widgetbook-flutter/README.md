@@ -18,11 +18,11 @@ As outras stories mostram variações e exemplos de uso.
 
 ## Uso
 
-O Uso mostra para que serve o componente, o código de exemplo (com o botão de copiar) e o link para o componente no Hub. Publicado no Hub, o link é relativo (abre o Hub do mesmo endereço, inclusive em homologação); rodando local, vai para o `site` do Hub. Nada ali é escrito à mão: [`scripts/generate-docs.mjs`](scripts/generate-docs.mjs) gera [`lib/generated/catalog.g.dart`](lib/generated/catalog.g.dart) a partir de:
+O Uso mostra para que serve o componente, o código de exemplo (com o botão de copiar) e o link para o componente no Hub. Publicado no Hub, o link é relativo (abre o Hub do mesmo endereço, inclusive em homologação); rodando local, vai para o Hub publicado. Nada ali é escrito à mão: [`scripts/generate-docs.mjs`](scripts/generate-docs.mjs) gera [`lib/generated/catalog.g.dart`](lib/generated/catalog.g.dart) a partir de:
 
-- o resumo do card do Hub ([`apps/hub/src/data/components.ts`](../../apps/hub/src/data/components.ts));
+- o resumo do card do Hub ([`apps/hub/src/data/components.json`](../../apps/hub/src/data/components.json));
 - os blocos `dart` da seção "Uso" do README do componente;
-- a versão do pacote e o endereço do Hub.
+- a versão do pacote.
 
 O gerador roda antes de `lint`, `test` e `build-widgetbook`. Para mudar o texto ou o exemplo, mude a fonte e rode `pnpm --filter widgetbook-flutter generate-docs`; o arquivo gerado vai para o git.
 

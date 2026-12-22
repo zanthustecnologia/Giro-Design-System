@@ -2,10 +2,9 @@
 //
 // Cada fato tem uma fonte só, e este script só copia:
 // - componentes, widget e README: packages/flutter/components.json
-// - resumo de cada componente: o catálogo do Hub (apps/hub/src/data/components.ts)
+// - resumo de cada componente: o catálogo do Hub (apps/hub/src/data/components.json)
 // - código de exemplo: os blocos dart da seção "## Uso" do README do componente
 // - versão: packages/flutter/pubspec.yaml
-// - endereço do Hub: `site` em apps/hub/astro.config.mjs
 //
 // Gera também lib/generated/hub_brand.g.dart: a marca do Playground do Hub no GiroBrand, para a
 // amostra dos componentes (lib/sample). Fontes: o contrato da marca (packages/tokens/build/brand/
@@ -23,15 +22,11 @@ const repo = join(app, '../..');
 const read = (path) => readFileSync(join(repo, path), 'utf8').replace(/\r\n/g, '\n');
 
 const catalog = JSON.parse(read('packages/flutter/components.json')).components;
-const hubData = read('apps/hub/src/data/components.ts');
+const hubCatalog = JSON.parse(read('apps/hub/src/data/components.json'));
 const version = read('packages/flutter/pubspec.yaml').match(/^version:\s*(\S+)/m)?.[1];
-const site = read('apps/hub/astro.config.mjs').match(/site:\s*'([^']+)'/)?.[1];
 if (!version) throw new Error('packages/flutter/pubspec.yaml: sem version');
-if (!site) throw new Error('apps/hub/astro.config.mjs: sem site');
 
-const summaries = new Map(
-  [...hubData.matchAll(/\{\s*name:\s*'([^']+)',\s*summary:\s*'([^']+)'/g)].map(([, name, summary]) => [name, summary]),
-);
+const summaries = new Map(hubCatalog.map(({ name, summary }) => [name, summary]));
 
 /** Blocos dart da seção "## Uso" do README, na ordem. */
 function usage(readmePath) {
@@ -50,7 +45,7 @@ const entries = Object.entries(catalog)
   .filter(([, info]) => info.status !== 'missing')
   .map(([name, info]) => {
     const summary = summaries.get(name);
-    if (!summary) throw new Error(`${name}: sem resumo em apps/hub/src/data/components.ts`);
+    if (!summary) throw new Error(`${name}: sem resumo em apps/hub/src/data/components.json`);
     const example = usage(info.readme);
     if (example.includes("'''")) throw new Error(`${info.readme}: o exemplo tem ''' e quebra a string Dart`);
     return `  ${dartString(name)}: GiroDoc(
@@ -63,13 +58,10 @@ ${example}''',
 
 const out = `// GERADO por scripts/generate-docs.mjs. Não edite: mude a fonte e rode \`pnpm --filter widgetbook-flutter generate-docs\`.
 // Fontes: packages/flutter/components.json, o README de cada componente (seção "Uso"),
-// apps/hub/src/data/components.ts, packages/flutter/pubspec.yaml e apps/hub/astro.config.mjs.
+// apps/hub/src/data/components.json e packages/flutter/pubspec.yaml.
 
 /// Versão do flutter_giro.
 const giroVersion = ${dartString(version)};
-
-/// Endereço do Hub.
-const giroHub = ${dartString(site)};
 
 /// O que a story "Uso" mostra de um componente.
 class GiroDoc {

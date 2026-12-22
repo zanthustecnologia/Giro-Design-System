@@ -75,7 +75,7 @@ No produto, instale o arquivo gerado (`npm install <caminho>/giro-ds-react-x.y.z
 1. Tokens do componente no JSON (`packages/tokens/src/components/<componente>`), apontando para os semânticos. Rode `pnpm --filter @giro-ds/tokens build`.
 2. A pasta do componente em `components/`, com os arquivos da estrutura acima, e a exportação em `components/index.ts`.
 3. Testes em `__tests__/`: renderização, interação por teclado e estados.
-4. A story no Storybook e o componente na lista do Hub (`apps/hub/src/data/components.ts`).
+4. A story no Storybook e o componente na lista do Hub (`apps/hub/src/data/components.json`).
 5. Rode `pnpm --filter @giro-ds/mcp build` para o MCP conhecer as props novas.
 
 ## Descontinuar
