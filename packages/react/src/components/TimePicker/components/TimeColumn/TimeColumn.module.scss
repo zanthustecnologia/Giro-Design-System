@@ -2,9 +2,9 @@
 
 // A coluna é uma janela de 5 linhas; a trilha dentro dela se move com o arraste e a inércia
 .column {
-  --time-picker-row-height: #{scale(var(--time-picker-option-height))};
+  --time-picker-row-height: #{scale(48px)};
   position: relative;
-  width: scale(var(--time-picker-column-width));
+  width: scale(64px);
   height: calc(var(--time-picker-row-height) * 5);
   overflow: hidden;
   border-radius: scale(var(--time-picker-option-radius));
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: scale(var(--time-picker-option-height));
+  height: scale(48px);
   border-radius: scale(var(--time-picker-option-radius));
   font-size: scale(var(--time-picker-option-font-size));
   font-weight: var(--time-picker-option-font-weight);
