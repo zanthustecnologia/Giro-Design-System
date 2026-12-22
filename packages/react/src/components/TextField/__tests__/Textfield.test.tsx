@@ -230,21 +230,20 @@ describe('TextField', () => {
       expect(screen.queryByText('Texto de ajuda')).not.toBeInTheDocument();
     });
 
-    // Busca por classe aceitável aqui: o efeito (cor do helperText no modo teclado virtual) é só visual
-    it('não aplica a classe de erro quando há errorMessage sem estado de erro', () => {
-      const { container } = render(
-        <TextField attachedToVirtualKeyboard errorMessage="Mensagem" helperText="Texto de ajuda" />
-      );
+    // A cor do helperText no modo attachedToVirtualKeyboard é coberta pelas stories
+    // VirtualKeyboard/ErroSemErrorMessage e VirtualKeyboard/ErrorMessageSemErro
+    it('não entra em estado de erro com errorMessage sem error (attachedToVirtualKeyboard)', () => {
+      render(<TextField attachedToVirtualKeyboard errorMessage="Mensagem" helperText="Texto de ajuda" />);
 
-      expect((container.firstChild as HTMLElement).className).not.toMatch(/error/);
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'false');
+      expect(screen.getByText('Texto de ajuda')).toBeInTheDocument();
     });
 
-    it('aplica a classe de erro quando há estado de erro', () => {
-      const { container } = render(
-        <TextField attachedToVirtualKeyboard error errorMessage="Mensagem" />
-      );
+    it('entra em estado de erro com error e helperText sem errorMessage (attachedToVirtualKeyboard)', () => {
+      render(<TextField attachedToVirtualKeyboard error helperText="Texto de ajuda" />);
 
-      expect((container.firstChild as HTMLElement).className).toMatch(/error/);
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+      expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Texto de ajuda');
     });
 
     it('não exibe estado de erro quando error é undefined', () => {
