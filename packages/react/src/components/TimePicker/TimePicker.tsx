@@ -1,35 +1,25 @@
 import { Clock16Regular } from '@fluentui/react-icons';
 import clsx from 'clsx';
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState, KeyboardEvent } from 'react';
-import { flushSync } from 'react-dom';
 
 import { forwardRef } from '../../utils/forwardRef';
 import Button from '../Button';
 import Popover from '../Popover';
 import TextField from '../TextField';
 import TimeColumn from './components/TimeColumn/TimeColumn';
+import { useTimeDraft } from './hooks/useTimeDraft';
+import { useTimeInput } from './hooks/useTimeInput';
 import styles from './TimePicker.module.scss';
 import {
-  applyTimeMask,
-  formatTime,
   getAllowedSlots,
   getRangeMessage,
   is12h,
-  isInRange,
-  nearestSlot,
   parseTimeValue,
-  parseTypedTime,
-  resolveDraft,
-  snapToStep,
-  to12h,
-  to24h,
   toTimeValue,
-  validatePartialTime,
 } from './Utils/TimeUtils';
 
-import type { TimeColumnOption } from './components/TimeColumn/TimeColumn';
 import type { ITimePickerProps } from './TimePicker.types';
-import type { Period, TimeConstraints } from './Utils/TimeUtils';
+import type { TimeConstraints } from './Utils/TimeUtils';
 
 const TEXTS = {
   'pt-br': {
@@ -56,13 +46,9 @@ const TEXTS = {
   },
 };
 
-const PERIODS: Period[] = ['AM', 'PM'];
-
 /** Passo inválido (0, negativo, fracionado ou maior que a coluna) vira 1 */
 const normalizeStep = (step: number | undefined, limit: number) =>
   Number.isInteger(step) && (step as number) >= 1 && (step as number) < limit ? (step as number) : 1;
-
-const pad = (n: number) => String(n).padStart(2, '0');
 
 const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
   {
@@ -123,26 +109,49 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     }
   }, [hasNoSlots, minTime, maxTime]);
 
-  const isControlled = value !== undefined;
-  const [internalValue, setInternalValue] = useState<string | null>(defaultValue ?? null);
-  const committedValue = isControlled ? value : internalValue;
-  const committedMinutes = parseTimeValue(committedValue);
-
-  const [tempText, setTempText] = useState('');
-  const [isEditing, setIsEditing] = useState(false);
-  const [internalError, setInternalError] = useState<'' | 'invalid' | 'range'>('');
   const [isOpen, setIsOpen] = useState(false);
-  // Rascunho da caixa: rolar muda só o rascunho; o campo muda quando a pessoa toca em Salvar
-  const [draft, setDraft] = useState(0);
   const [columnFocusRequest, setColumnFocusRequest] = useState(0);
+
+  // Rascunho da caixa: rolar muda só o rascunho; o campo muda quando a pessoa toca em Salvar
+  const {
+    draft,
+    setDraft,
+    resetDraft,
+    hourOptions,
+    minuteOptions,
+    periodOptions,
+    hourIndex,
+    minuteIndex,
+    periodIndex,
+    selectHour,
+    selectMinute,
+    selectPeriod,
+  } = useTimeDraft({ twelveHour, constraints, allowedSlots, hasRange });
+
+  const {
+    committedValue,
+    committedMinutes,
+    displayValue,
+    internalError,
+    commit,
+    handleTextChange,
+    discardPartial,
+  } = useTimeInput({
+    value,
+    defaultValue,
+    onChange,
+    locale,
+    constraints,
+    allowedSlots,
+    // Com a caixa aberta, o horário digitado também move as colunas
+    onTypedTime: (minutes) => { if (isOpen) setDraft(minutes); },
+  });
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   // Evita que devolver o foco ao campo (depois de fechar a caixa) a reabra pelo onFocus
   const skipOpenOnFocusRef = useRef(false);
-  // Último valor que o próprio componente emitiu, para distinguir mudanças vindas de fora
-  const lastEmittedRef = useRef<string | null | undefined>(committedValue);
 
   const setInputRef = useCallback((node: HTMLInputElement | null) => {
     inputRef.current = node;
@@ -150,31 +159,9 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
     else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
   }, [ref]);
 
-  const displayValue = isEditing
-    ? tempText
-    : (committedMinutes !== null ? formatTime(committedMinutes, locale) : '');
-
-  // Em modo controlado, um value novo vindo de fora descarta o que estava sendo digitado
-  useEffect(() => {
-    if (!isControlled) return;
-    if (value !== lastEmittedRef.current) {
-      setIsEditing(false);
-      setTempText('');
-      setInternalError('');
-    }
-    lastEmittedRef.current = value;
-  }, [isControlled, value]);
-
   useEffect(() => {
     if (disabled) setIsOpen(false);
   }, [disabled]);
-
-  const emit = (next: string | null) => {
-    if (next === committedValue) return;
-    lastEmittedRef.current = next;
-    if (!isControlled) setInternalValue(next);
-    onChange?.(next);
-  };
 
   const focusInput = () => {
     const input = inputRef.current;
@@ -187,16 +174,9 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
 
   const isFocusInsideBox = () => !!boxRef.current?.contains(document.activeElement);
 
-  const getInitialDraft = () => {
-    if (committedMinutes !== null) return resolveDraft(committedMinutes, constraints);
-    const now = new Date();
-    const nowMinutes = now.getHours() * 60 + now.getMinutes();
-    return nearestSlot(nowMinutes, allowedSlots) ?? nowMinutes;
-  };
-
   const openPicker = () => {
     if (disabled || !showPicker || isOpen) return;
-    setDraft(getInitialDraft());
+    resetDraft(committedMinutes);
     setIsOpen(true);
   };
 
@@ -239,74 +219,13 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
   const handleSave = () => {
     // O rascunho só vira valor se for um horário permitido; sem nenhum horário possível, Salvar não grava nada
     if (!allowedSlots.includes(draft)) return;
-    emit(toTimeValue(draft));
-    setIsEditing(false);
-    setTempText('');
-    setInternalError('');
+    commit(toTimeValue(draft));
     closePicker(true);
   };
 
   const handleCancel = () => closePicker(true);
 
   // ─── Digitação ────────────────────────────────────────────────────────────
-
-  const showText = (masked: string, raw: string) => {
-    // O TextField guarda o que foi digitado no próprio estado. Se a máscara devolver o mesmo texto que
-    // já estava na tela (ex.: apagou os dois-pontos), o value não muda e ele ficaria com o texto cru;
-    // passar pelo texto cru primeiro força o campo a se alinhar com a máscara.
-    if (masked === displayValue && raw !== masked) {
-      flushSync(() => {
-        setIsEditing(true);
-        setTempText(raw);
-      });
-    }
-    setIsEditing(true);
-    setTempText(masked);
-  };
-
-  const handleTextChange = (raw: string) => {
-    const masked = applyTimeMask(raw, locale, raw.length < displayValue.length);
-
-    if (masked === '') {
-      setIsEditing(false);
-      setTempText('');
-      setInternalError('');
-      emit(null);
-      return;
-    }
-
-    showText(masked, raw);
-
-    const status = validatePartialTime(masked, locale);
-    if (status === 'invalid') {
-      setInternalError('invalid');
-      emit(null);
-      return;
-    }
-    if (status === 'incomplete') {
-      setInternalError('');
-      return;
-    }
-
-    // Completo: leva para o passo (08:10 → 08:15 com passo de 15) e confere a faixa.
-    // Dentro da faixa, arredonda só entre os horários permitidos: com faixa 08:05–18:10 e passo de 15,
-    // 18:10 vira 18:00 (e não 18:15, fora da faixa). Sem nenhum horário permitido, cai no passo e dá erro.
-    const typed = parseTypedTime(masked, locale) as number;
-    const snapped = isInRange(typed, constraints)
-      ? nearestSlot(typed, allowedSlots) ?? snapToStep(typed, constraints)
-      : snapToStep(typed, constraints);
-    if (!isInRange(snapped, constraints)) {
-      setInternalError('range');
-      emit(null);
-      return;
-    }
-
-    setInternalError('');
-    setIsEditing(false);
-    setTempText('');
-    emit(toTimeValue(snapped));
-    if (isOpen) setDraft(snapped);
-  };
 
   const handleFocus = () => {
     if (skipOpenOnFocusRef.current) {
@@ -319,10 +238,7 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
   const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
     // Horário pela metade não vale: ao sair do campo, volta a mostrar o valor salvo.
     // Um horário completo com erro continua na tela para a pessoa ver o que corrigir.
-    if (isEditing && !internalError) {
-      setIsEditing(false);
-      setTempText('');
-    }
+    discardPartial();
     onBlur?.(event);
   };
 
@@ -384,67 +300,6 @@ const TimePicker = forwardRef<HTMLInputElement, ITimePickerProps>((
       event.preventDefault();
       first.focus();
     }
-  };
-
-  const draftHours = Math.floor(draft / 60);
-  const draftMinutes = draft % 60;
-  const { hours12: draftHours12, period: draftPeriod } = to12h(draftHours);
-
-  const hasSlotInHour = useCallback(
-    (hours24: number) => allowedSlots.some((slot) => Math.floor(slot / 60) === hours24),
-    [allowedSlots]
-  );
-
-  const hourOptions = useMemo<TimeColumnOption[]>(() => {
-    if (!twelveHour) {
-      const options: TimeColumnOption[] = [];
-      for (let h = 0; h < 24; h += constraints.hourStep) {
-        // Com faixa, a coluna de horas só tem as horas que dá para escolher e para nas pontas
-        if (!hasRange || hasSlotInHour(h)) options.push({ value: h, label: pad(h) });
-      }
-      return options;
-    }
-    return [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-      .filter((h12) => to24h(h12, draftPeriod) % constraints.hourStep === 0)
-      .map((h12) => ({
-        value: h12,
-        label: pad(h12),
-        disabled: !hasSlotInHour(to24h(h12, draftPeriod)),
-      }));
-  }, [twelveHour, constraints.hourStep, hasRange, hasSlotInHour, draftPeriod]);
-
-  const minuteOptions = useMemo<TimeColumnOption[]>(() => {
-    const options: TimeColumnOption[] = [];
-    for (let m = 0; m < 60; m += constraints.minuteStep) {
-      // Minutos fora da faixa aparecem apagados e não podem ser escolhidos
-      options.push({ value: m, label: pad(m), disabled: !allowedSlots.includes(draftHours * 60 + m) });
-    }
-    return options;
-  }, [constraints.minuteStep, allowedSlots, draftHours]);
-
-  const periodOptions = useMemo<TimeColumnOption[]>(() => PERIODS.map((period, index) => ({
-    value: index,
-    label: period,
-    disabled: !allowedSlots.some((slot) => (slot < 12 * 60) === (period === 'AM')),
-  })), [allowedSlots]);
-
-  const hourIndex = Math.max(0, hourOptions.findIndex((o) => o.value === (twelveHour ? draftHours12 : draftHours)));
-  const minuteIndex = Math.max(0, minuteOptions.findIndex((o) => o.value === draftMinutes));
-  const periodIndex = draftPeriod === 'AM' ? 0 : 1;
-
-  const selectHour = (index: number) => {
-    const hours = hourOptions[index].value;
-    const hours24 = twelveHour ? to24h(hours, draftPeriod) : hours;
-    setDraft(resolveDraft(hours24 * 60 + draftMinutes, constraints));
-  };
-
-  const selectMinute = (index: number) => {
-    setDraft(resolveDraft(draftHours * 60 + minuteOptions[index].value, constraints));
-  };
-
-  const selectPeriod = (index: number) => {
-    const hours24 = to24h(draftHours12, PERIODS[index]);
-    setDraft(resolveDraft(hours24 * 60 + draftMinutes, constraints));
   };
 
   // ─── Mensagens ────────────────────────────────────────────────────────────
