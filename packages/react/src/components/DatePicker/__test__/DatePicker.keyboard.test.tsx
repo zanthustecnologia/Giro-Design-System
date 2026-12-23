@@ -286,6 +286,40 @@ describe('DatePicker — navegação por teclado no calendário', () => {
   });
 });
 
+describe('DatePicker — mês sem dias habilitados', () => {
+  it('↓ leva o foco a um controle do calendário quando nenhum dia do mês está habilitado', async () => {
+    const user = userEvent.setup();
+    const today = new Date();
+    const inTwoMonths = new Date(today.getFullYear(), today.getMonth() + 2, 1);
+    render(<DatePicker label="Data" minDate={inTwoMonths} />);
+    const input = screen.getByRole('textbox');
+
+    input.focus();
+    await user.keyboard('{ArrowDown}');
+
+    await waitFor(() => expect(document.activeElement).not.toBe(input));
+    expect(getCalendarRoot(input)).toContainElement(document.activeElement as HTMLElement);
+    // Sem dia habilitado, o foco vai para o botão do ano, que leva a qualquer mês
+    expect(document.activeElement).toBe(screen.getByRole('button', { pressed: false }));
+  });
+
+  it('escolher na grade um mês sem dias habilitados mantém o foco no calendário', async () => {
+    const user = userEvent.setup();
+    const minDate = new Date(2024, 5, 10);
+    render(<DatePicker label="Data" defaultValue={minDate} minDate={minDate} />);
+    const input = screen.getByRole('textbox');
+    await openAndEnterCalendar(user, input);
+    await user.tab({ shift: true }); // dia → botão do ano
+    await user.keyboard('{Enter}'); // abre a grade de anos no ano exibido
+    await user.keyboard('{Enter}'); // ano → grade de meses
+
+    await user.keyboard('{Home}{Enter}'); // janeiro: todos os dias antes do minDate
+
+    await waitFor(() => expect(document.activeElement).not.toBe(document.body));
+    expect(document.activeElement).toBe(screen.getByRole('button', { pressed: false }));
+  });
+});
+
 describe('DatePicker — clique no campo', () => {
   it('depois de escolher um dia com o mouse, clicar no campo reabre o calendário', async () => {
     const user = userEvent.setup();

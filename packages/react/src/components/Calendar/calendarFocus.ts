@@ -5,7 +5,7 @@
  * primeiro habilitado) recebe tabindex="0". Ignora as cópias usadas na animação de troca de mês
  * (marcadas com aria-hidden) e qualquer conteúdo inerte.
  */
-export const getCalendarDayFocusTarget = (
+const getCalendarDayFocusTarget = (
   root: ParentNode | null | undefined
 ): HTMLButtonElement | null =>
   Array.from(
@@ -29,6 +29,23 @@ const isTabbable = (el: HTMLElement) =>
 
 export const getTabbablesIn = (root: ParentNode | null | undefined): HTMLElement[] =>
   Array.from(root?.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR) ?? []).filter(isTabbable);
+
+/**
+ * Elemento que recebe o foco ao entrar no calendário: o dia alvo (ver
+ * `getCalendarDayFocusTarget`) ou, quando nenhum dia do mês exibido está habilitado (ex.: `minDate`
+ * daqui a dois meses), o botão do ano, que leva a qualquer mês e serve tanto para `minDate` quanto
+ * para `maxDate`. Sem ele, o primeiro controle habilitado. Assim o teclado sempre chega à
+ * navegação de mês.
+ */
+export const getCalendarFocusTarget = (root: ParentNode | null | undefined): HTMLElement | null => {
+  const tabbables = getTabbablesIn(root);
+  return (
+    getCalendarDayFocusTarget(root) ??
+    tabbables.find((el) => el.hasAttribute('data-calendar-year-button')) ??
+    tabbables[0] ??
+    null
+  );
+};
 
 /**
  * Próximo elemento da ordem de Tab da página depois de `reference`, ignorando o que estiver

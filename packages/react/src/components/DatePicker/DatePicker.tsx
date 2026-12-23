@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useId, KeyboardEvent }
 
 import { forwardRef } from '../../utils/forwardRef';
 import Calendar from '../Calendar/Calendar';
-import { getCalendarDayFocusTarget, getNextTabbableAfter, getTabbablesIn } from '../Calendar/calendarFocus';
+import { getCalendarFocusTarget, getNextTabbableAfter, getTabbablesIn } from '../Calendar/calendarFocus';
 import Popover from '../Popover';
 import TextField from '../TextField';
 import styles from './DatePicker.module.scss';
@@ -54,7 +54,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
   const calendarContainerRef = useRef<HTMLDivElement>(null);
   // Evita que devolver o foco ao input (após fechar o calendário) o reabra pelo onFocus
   const skipOpenOnFocusRef = useRef(false);
-  const focusDayFrameRef = useRef<number | null>(null);
+  const focusFrameRef = useRef<number | null>(null);
 
   const currentSelectedDate = isControlled ? value : internalDate;
 
@@ -110,7 +110,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
   }, [isCalendarOpen]);
 
   useEffect(() => () => {
-    if (focusDayFrameRef.current !== null) cancelAnimationFrame(focusDayFrameRef.current);
+    if (focusFrameRef.current !== null) cancelAnimationFrame(focusFrameRef.current);
   }, []);
 
   const isFocusInsideCalendar = () =>
@@ -126,18 +126,18 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
   };
 
   // O calendário é renderizado num Portal e pode ainda não existir no DOM quando acabou de abrir;
-  // tenta por alguns frames até encontrar o dia que deve receber o foco.
-  // Com `onlyIfSide`, só foca se o calendário tiver sido desenhado daquele lado do campo.
-  const focusCalendarDay = (attempt = 0, onlyIfSide?: string) => {
-    const day = getCalendarDayFocusTarget(calendarContainerRef.current);
+  // tenta por alguns frames até encontrar o dia (ou, sem dia habilitado, o controle) que deve
+  // receber o foco. Com `onlyIfSide`, só foca se o calendário tiver sido desenhado daquele lado.
+  const focusCalendar = (attempt = 0, onlyIfSide?: string) => {
+    const target = getCalendarFocusTarget(calendarContainerRef.current);
     const side = onlyIfSide ? getRenderedCalendarSide() : undefined;
-    if (day && side !== null) {
-      if (!onlyIfSide || side === onlyIfSide) day.focus();
-      focusDayFrameRef.current = null;
+    if (target && side !== null) {
+      if (!onlyIfSide || side === onlyIfSide) target.focus();
+      focusFrameRef.current = null;
       return;
     }
     if (attempt < 10) {
-      focusDayFrameRef.current = requestAnimationFrame(() => focusCalendarDay(attempt + 1, onlyIfSide));
+      focusFrameRef.current = requestAnimationFrame(() => focusCalendar(attempt + 1, onlyIfSide));
     }
   };
 
@@ -177,7 +177,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
       event.preventDefault();
       if (!showCalendar) return;
       if (!isCalendarOpen) setIsCalendarOpen(true);
-      focusCalendarDay();
+      focusCalendar();
       return;
     }
 
@@ -190,7 +190,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
         if (calendarSide !== 'top') return;
         setIsCalendarOpen(true);
       }
-      focusCalendarDay(0, 'top');
+      focusCalendar(0, 'top');
       return;
     }
 

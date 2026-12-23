@@ -10,7 +10,7 @@ import { DayPicker } from "react-day-picker";
 import { enUS, ptBR } from "react-day-picker/locale";
 
 import styles from "./Calendar.module.scss";
-import { getCalendarDayFocusTarget } from "./calendarFocus";
+import { getCalendarFocusTarget } from "./calendarFocus";
 
 import type { CalendarProps } from "./Calendar.types";
 import type { DateRange, MonthCaptionProps } from "react-day-picker";
@@ -76,6 +76,7 @@ const GridMonthCaption = ({ calendarMonth, displayIndex, ...divProps }: MonthCap
         ref={displayIndex === 0 ? yearButtonRef : undefined}
         type="button"
         className={styles.caption_grid_btn}
+        data-calendar-year-button=""
         aria-pressed={view === "years"}
         onClick={onYearLabelClick}
       >
@@ -168,7 +169,7 @@ const Calendar = ({
       return;
     }
     if (target === "days") {
-      getCalendarDayFocusTarget(wrapperRef.current)?.focus();
+      getCalendarFocusTarget(wrapperRef.current)?.focus();
       return;
     }
     const cells = Array.from(gridCellsRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
