@@ -249,11 +249,99 @@ describe('Button', () => {
       expect(loadingSpan).toBeInTheDocument();
     });
 
-    it('deve ocultar conteúdo visualmente quando loading', () => {
+    it('deve ocultar conteúdo apenas visualmente quando loading', () => {
       const { container } = render(<Button loading>Clique aqui</Button>);
       const hiddenContent = container.querySelector('[class*="buttonContentHidden"]');
+
       expect(hiddenContent).toBeInTheDocument();
-      expect(hiddenContent).toHaveAttribute('aria-hidden', 'true');
+      expect(hiddenContent).not.toHaveAttribute('aria-hidden');
+    });
+
+    it('deve manter o nome acessível durante loading', () => {
+      render(<Button loading>Salvar</Button>);
+
+      expect(screen.getByRole('button', { name: 'Salvar' })).toHaveAttribute('aria-busy', 'true');
+    });
+
+    it('deve manter ícones fora do nome acessível durante loading', () => {
+      // O <title> entraria no nome ("Ícone Salvar Ícone") se o ícone não estivesse oculto
+      const TestIcon = () => <svg><title>Ícone</title></svg>;
+
+      render(<Button loading icon={<TestIcon />} iconPosition="both">Salvar</Button>);
+
+      expect(screen.getByRole('button', { name: 'Salvar' })).toBeInTheDocument();
+    });
+
+    it('deve manter o botão focável e com foco ao entrar em loading', () => {
+      const { rerender } = render(<Button>Salvar</Button>);
+      const button = screen.getByRole('button', { name: 'Salvar' });
+      button.focus();
+
+      rerender(<Button loading>Salvar</Button>);
+
+      // No navegador, um <button disabled> perde o foco; o jsdom não reproduz
+      // isso, então a garantia real é o botão não ficar disabled.
+      expect(button).not.toBeDisabled();
+      expect(button).toHaveFocus();
+    });
+
+    it('não deve submeter o formulário com Enter num campo quando type="submit" está em loading', async () => {
+      const user = userEvent.setup();
+      const handleSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+      render(
+        <form onSubmit={handleSubmit}>
+          <input aria-label="Nome" />
+          <Button type="submit" loading>Enviar</Button>
+        </form>
+      );
+
+      await user.type(screen.getByLabelText('Nome'), 'Ana{Enter}');
+
+      expect(handleSubmit).not.toHaveBeenCalled();
+    });
+
+    it('não deve submeter o formulário com Enter ou Espaço no botão em loading', async () => {
+      const user = userEvent.setup();
+      const handleSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+      render(
+        <form onSubmit={handleSubmit}>
+          <Button type="submit" loading>Enviar</Button>
+        </form>
+      );
+      screen.getByRole('button', { name: 'Enviar' }).focus();
+
+      await user.keyboard('{Enter}');
+      await user.keyboard(' ');
+
+      expect(handleSubmit).not.toHaveBeenCalled();
+    });
+
+    it('deve submeter o formulário com Enter num campo quando não está em loading', async () => {
+      const user = userEvent.setup();
+      const handleSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+      render(
+        <form onSubmit={handleSubmit}>
+          <input aria-label="Nome" />
+          <Button type="submit">Enviar</Button>
+        </form>
+      );
+
+      await user.type(screen.getByLabelText('Nome'), 'Ana{Enter}');
+
+      expect(handleSubmit).toHaveBeenCalledTimes(1);
+    });
+
+    it('deve submeter o formulário quando type="submit" não está em loading', () => {
+      const handleSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+      render(
+        <form onSubmit={handleSubmit}>
+          <Button type="submit">Enviar</Button>
+        </form>
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+
+      expect(handleSubmit).toHaveBeenCalledTimes(1);
     });
 
     it('deve ter spinner dentro de span de loading', () => {
@@ -521,12 +609,29 @@ describe('Button', () => {
       expect(screen.getByTestId('tooltip-icon')).toBeInTheDocument();
     });
 
-    it('não deve envolver com Tooltip quando está em loading', () => {
+    it('deve manter o Tooltip durante loading', () => {
       const { container } = render(
-        <Button iconOnly loading icon={<TestIcon />} tooltipText="Carregando" ariaLabel="Carregando" />
+        <Button iconOnly loading icon={<TestIcon />} tooltipText="Adicionar" />
       );
       const tooltipTrigger = container.querySelector('[data-state]');
-      expect(tooltipTrigger).not.toBeInTheDocument();
+
+      expect(tooltipTrigger).toBeInTheDocument();
+    });
+
+    it('deve manter o mesmo nó e o foco ao entrar e sair de loading com tooltipText', () => {
+      const { rerender } = render(<Button iconOnly icon={<TestIcon />} tooltipText="Adicionar" />);
+      const button = screen.getByRole('button', { name: 'Adicionar' });
+      button.focus();
+
+      rerender(<Button iconOnly loading icon={<TestIcon />} tooltipText="Adicionar" />);
+
+      expect(screen.getByRole('button', { name: 'Adicionar' })).toBe(button);
+      expect(button).toHaveFocus();
+
+      rerender(<Button iconOnly icon={<TestIcon />} tooltipText="Adicionar" />);
+
+      expect(screen.getByRole('button', { name: 'Adicionar' })).toBe(button);
+      expect(button).toHaveFocus();
     });
   });
 });
