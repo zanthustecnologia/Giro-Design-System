@@ -387,8 +387,8 @@ const Calendar = ({
   return (
     <GridCtx.Provider value={gridCtxValue}>
       <div ref={wrapperRef} className={clsx(styles.calendar_grid_wrapper, className)} style={{ ...containerStyle, ...style }}>
-        {/* display: contents mantém o layout; o wrapper existe só para receber `inert` */}
-        <div ref={dayPickerRef} style={{ display: "contents" }}>
+        {/* O wrapper existe só para receber `inert`; a classe o tira do layout */}
+        <div ref={dayPickerRef} className={styles.day_picker_inert_wrapper}>
         {mode === "range" ? (
           <DayPicker
             id={id}

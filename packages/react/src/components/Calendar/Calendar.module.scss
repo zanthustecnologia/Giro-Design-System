@@ -419,6 +419,12 @@
   display: inline-block;
 }
 
+// Wrapper dos dias que recebe `inert` com a grade de mês/ano aberta; display: contents o
+// mantém fora do layout, como se os dias estivessem direto no .calendar_grid_wrapper
+.day_picker_inert_wrapper {
+  display: contents;
+}
+
 .caption_grid_btn {
   display: flex;
   align-items: center;
