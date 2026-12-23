@@ -76,13 +76,12 @@ const Tooltip: React.FC<TooltipProps> = ({
 				<TooltipRadix.Portal>
 					<TooltipRadix.Content
 						{...rest}
-						className={clsx(styles.tooltipContent, className)}
+						className={clsx(styles.tooltipContent, hasMaxWidth && styles.tooltipContentWrap, className)}
 						side={side}
 						align={align}
 						sideOffset={sideOffset}
 						style={{
 							...style,
-							...(hasMaxWidth ? { whiteSpace: style?.whiteSpace ?? 'normal' } : {}),
 							maxWidth: maxWidth ? `${maxWidth}px` : (style?.maxWidth ?? 'auto'),
 						}}
 					>

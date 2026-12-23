@@ -12,6 +12,12 @@
 
 }
 
+// Com largura máxima o texto quebra linha. Fica depois de .tooltipContent para vencer o
+// nowrap; um style.whiteSpace de quem consome continua tendo prioridade (inline).
+.tooltipContentWrap {
+  white-space: normal;
+}
+
 
 .triggerWrapper {
 	display: inline-flex;

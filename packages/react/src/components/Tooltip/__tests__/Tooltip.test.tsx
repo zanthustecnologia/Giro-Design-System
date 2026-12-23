@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import Tooltip from '../Tooltip';
+import styles from '../Tooltip.module.scss';
 
 /** Elemento visível do conteúdo (o `role="tooltip"` do Radix fica numa cópia visualmente oculta). */
 const getContent = () => screen.getByTestId('tooltip-content');
@@ -124,7 +125,7 @@ describe('Tooltip', () => {
         </Tooltip>
       );
 
-      expect(getContent().style.whiteSpace).toBe('');
+      expect(getContent()).not.toHaveClass(styles.tooltipContentWrap);
     });
 
     it('quebra linha quando maxWidth é passado', () => {
@@ -134,7 +135,8 @@ describe('Tooltip', () => {
         </Tooltip>
       );
 
-      expect(getContent().style.whiteSpace).toBe('normal');
+      expect(getContent()).toHaveClass(styles.tooltipContentWrap);
+      expect(getContent().style.whiteSpace).toBe('');
     });
 
     it('quebra linha quando style.maxWidth é passado', () => {
@@ -144,7 +146,8 @@ describe('Tooltip', () => {
         </Tooltip>
       );
 
-      expect(getContent().style.whiteSpace).toBe('normal');
+      expect(getContent()).toHaveClass(styles.tooltipContentWrap);
+      expect(getContent().style.whiteSpace).toBe('');
     });
 
     it('respeita style.whiteSpace customizado junto com maxWidth', () => {
@@ -154,6 +157,8 @@ describe('Tooltip', () => {
         </Tooltip>
       );
 
+      // O inline vence a classe de quebra de linha
+      expect(getContent()).toHaveClass(styles.tooltipContentWrap);
       expect(getContent().style.whiteSpace).toBe('pre-line');
     });
   });

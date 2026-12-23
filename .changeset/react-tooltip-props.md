@@ -13,7 +13,7 @@ Novas props no `Tooltip`:
 
 Com `maxWidth` (ou `style.maxWidth`), o texto agora quebra linha em vez de vazar da caixa. Sem largura máxima continua em uma linha só.
 
-Os componentes do Giro com `tooltipText` (`Button`, `ToggleButton` e o label de `TextField`, `TextArea` e `Select`) passam a usar `asChild`: o `<span>` em volta deles deixa de existir, e quem o estilizava deve revisar o CSS. O `ToggleButton` pressionado com `tooltipText` continua com `data-state="on"` e o estilo de selecionado.
+Os componentes do Giro com `tooltipText` (`Button`, `ToggleButton` e o label de `TextField`, `TextArea` e `Select`) passam a usar `asChild`: o `<span>` em volta deles deixa de existir, e quem o estilizava deve revisar o CSS. Mudança visual: um `Button` com `fullWidth` e `tooltipText` passa a ocupar a largura toda, como já acontecia sem tooltip; antes o `<span>`, com `width: fit-content`, limitava a largura dele. O `ToggleButton` pressionado com `tooltipText` continua com `data-state="on"` e o estilo de selecionado.
 
 Também corrige a ordem das props: `className`, `side`, `align`, `sideOffset` e `style` não são mais sobrescritas por props repassadas. A documentação dos padrões foi corrigida para os valores reais (`side="bottom"`, `align="start"`).
 
