@@ -52,8 +52,9 @@ const scale = ROLES.map((role) => ({
     return {
       name: `${role.id}.${size}`,
       style,
-      size: resolvedValue(sizePath),
-      lineHeight: getToken(lineHeightPath) ? resolvedValue(lineHeightPath) : 'normal',
+      // Notação dos tipógrafos, tamanho sobre entrelinha em px: 96/96.
+      size: resolvedValue(sizePath).replace(/px$/, ''),
+      lineHeight: getToken(lineHeightPath) ? resolvedValue(lineHeightPath).replace(/px$/, '') : 'normal',
     };
   }),
 }));
@@ -111,7 +112,10 @@ const TABLES = [
 
   <section class="fsection" aria-labelledby="escala">
     <h2 class="fsection__title" id="escala">Escala</h2>
-    <p class="fsection__text">Tamanho, altura de linha e peso de cada papel.</p>
+    <p class="fsection__text">
+      Tamanho, altura de linha e peso de cada papel, na notação dos tipógrafos: <code>96/96 · 700</code> é fonte de 96 px
+      em linha de 96 px, peso 700.
+    </p>
 
     <div class="type-scale">
       {scale.map((role) => (
@@ -126,7 +130,7 @@ const TABLES = [
                 <span class="type-row__sample" style={row.style}>{SAMPLE}</span>
                 <span class="type-row__meta">
                   <code class="type-row__name">{row.name}</code>
-                  <span>{row.size} · {row.lineHeight} · {role.weight}</span>
+                  <span>{row.size}/{row.lineHeight} · {role.weight}</span>
                 </span>
               </li>
             ))}
