@@ -1,4 +1,4 @@
-import { Tooltip as TooltipRadix} from "radix-ui";
+import { Slot, Tooltip as TooltipRadix} from "radix-ui";
 import clsx from 'clsx';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 
@@ -10,6 +10,16 @@ const isSingleElement = (children: React.ReactNode): children is React.ReactElem
 
 const isDisabledElement = (children: React.ReactElement) =>
 	!!(children.props as { disabled?: boolean }).disabled;
+
+type TriggerChildProps = React.HTMLAttributes<HTMLElement> & { 'data-state'?: string };
+
+// O Trigger do Radix injeta o próprio `data-state` (closed, delayed-open...) no filho, e ele
+// sobrescreve o do filho (ex.: o "on" do Toggle). Aqui ele é descartado; ref e demais props
+// seguem para o filho.
+const TriggerChild = React.forwardRef<HTMLElement, TriggerChildProps>(
+	({ 'data-state': _tooltipState, ...props }, ref) => <Slot.Root {...props} ref={ref} />
+);
+TriggerChild.displayName = 'TooltipTriggerChild';
 
 const Tooltip: React.FC<TooltipProps> = ({
 	children,
@@ -70,7 +80,7 @@ const Tooltip: React.FC<TooltipProps> = ({
 					</TooltipRadix.Trigger>
 				) : (
 					<TooltipRadix.Trigger asChild ref={triggerRef}>
-						{children}
+						<TriggerChild>{children}</TriggerChild>
 					</TooltipRadix.Trigger>
 				)}
 				<TooltipRadix.Portal>

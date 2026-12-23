@@ -512,12 +512,15 @@ describe('Button', () => {
   describe('Tooltip wrapper', () => {
     const TestIcon = () => <svg data-testid="tooltip-icon" />;
 
-    it('deve envolver botão icon-only com Tooltip quando tooltipText é fornecido', () => {
-      const { container } = render(
+    it('deve envolver botão icon-only com Tooltip quando tooltipText é fornecido', async () => {
+      const user = userEvent.setup();
+      render(
         <Button iconOnly icon={<TestIcon />} tooltipText="Ajuda" ariaLabel="Ajuda" />
       );
-      const tooltipTrigger = container.querySelector('[data-state]');
-      expect(tooltipTrigger).toBeInTheDocument();
+
+      await user.hover(screen.getByRole('button', { name: 'Ajuda' }));
+
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
       expect(screen.getByTestId('tooltip-icon')).toBeInTheDocument();
     });
 

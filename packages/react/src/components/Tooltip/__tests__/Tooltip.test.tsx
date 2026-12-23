@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
+import ToggleButton from '../../ToggleButton';
 import Tooltip from '../Tooltip';
 
 /** Elemento visível do conteúdo (o `role="tooltip"` do Radix fica numa cópia visualmente oculta). */
@@ -294,6 +295,35 @@ describe('Tooltip', () => {
       await user.tab();
       const button = screen.getByRole('button');
       await waitFor(() => expect(button).toHaveAccessibleDescription('Dica'));
+    });
+
+    it('não repassa o próprio data-state ao filho', async () => {
+      // Como o Toggle do Radix: define data-state e depois espalha as props recebidas
+      const StatefulButton = React.forwardRef<HTMLButtonElement, React.ComponentProps<'button'>>(
+        (props, ref) => <button data-state="on" {...props} ref={ref} />
+      );
+      render(
+        <Tooltip text="Dica">
+          <StatefulButton>Trigger</StatefulButton>
+        </Tooltip>
+      );
+      const button = screen.getByRole('button');
+
+      await userEvent.hover(button);
+
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+      expect(button).toHaveAttribute('data-state', 'on');
+    });
+
+    it('mantém data-state="on" no ToggleButton pressionado com tooltipText', async () => {
+      render(<ToggleButton label="Negrito" pressed tooltipText="Dica" />);
+      const toggle = screen.getByRole('button', { name: 'Negrito' });
+
+      await userEvent.hover(toggle);
+
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+      expect(toggle).toHaveAttribute('data-state', 'on');
+      expect(toggle).toHaveAttribute('aria-pressed', 'true');
     });
 
     it('envolve num <span> o filho que não repassa ref, e o tooltip continua abrindo', async () => {
