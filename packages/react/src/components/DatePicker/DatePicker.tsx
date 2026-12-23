@@ -3,12 +3,11 @@ import clsx from 'clsx';
 import React, { useState, useEffect, useRef, useCallback, useId, KeyboardEvent } from 'react';
 
 import { forwardRef } from '../../utils/forwardRef';
-import { getNextTabbableAfter, getTabbablesIn } from '../../utils/tabbable';
 import Calendar from '../Calendar/Calendar';
-import { getCalendarFocusTarget } from '../Calendar/calendarFocus';
 import Popover from '../Popover';
 import TextField from '../TextField';
 import styles from './DatePicker.module.scss';
+import { useCalendarFocus } from './hooks/useCalendarFocus';
 import { formatDate, parseDate, applyDateMask, isValidDateFormat, validatePartialDate, isDateInRange } from './Utils/DateUtils';
 
 import type { DatePickerProps } from './DatePicker.types';
@@ -52,10 +51,15 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
   const [currentDate, setCurrentDate] = useState<Date>(() => value ?? defaultValue ?? new Date());
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const calendarContainerRef = useRef<HTMLDivElement>(null);
-  // Evita que devolver o foco ao input (após fechar o calendário) o reabra pelo onFocus
-  const skipOpenOnFocusRef = useRef(false);
-  const focusFrameRef = useRef<number | null>(null);
+  const {
+    calendarContainerRef,
+    focusCalendar,
+    focusInput,
+    isFocusInsideCalendar,
+    consumeSkipOpenOnFocus,
+    handleCalendarKeyDown,
+    handleEscapeKeyDown,
+  } = useCalendarFocus({ inputRef, setIsCalendarOpen });
 
   const currentSelectedDate = isControlled ? value : internalDate;
 
@@ -109,48 +113,6 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isCalendarOpen]);
-
-  useEffect(() => () => {
-    if (focusFrameRef.current !== null) cancelAnimationFrame(focusFrameRef.current);
-  }, []);
-
-  const isFocusInsideCalendar = () =>
-    !!calendarContainerRef.current?.contains(document.activeElement);
-
-  const focusInput = () => {
-    const input = inputRef.current;
-    if (!input || document.activeElement === input) return;
-    skipOpenOnFocusRef.current = true;
-    input.focus();
-    // Se o foco não chegou (ex.: input desabilitado), não deixa a flag presa
-    skipOpenOnFocusRef.current = false;
-  };
-
-  // O calendário é renderizado num Portal e pode ainda não existir no DOM quando acabou de abrir;
-  // tenta por alguns frames até encontrar o dia (ou, sem dia habilitado, o controle) que deve
-  // receber o foco. Com `onlyIfSide`, só foca se o calendário tiver sido desenhado daquele lado.
-  const focusCalendar = (attempt = 0, onlyIfSide?: string) => {
-    const target = getCalendarFocusTarget(calendarContainerRef.current);
-    const side = onlyIfSide ? getRenderedCalendarSide() : undefined;
-    if (target && side !== null) {
-      if (!onlyIfSide || side === onlyIfSide) target.focus();
-      focusFrameRef.current = null;
-      return;
-    }
-    if (attempt < 10) {
-      focusFrameRef.current = requestAnimationFrame(() => focusCalendar(attempt + 1, onlyIfSide));
-    }
-  };
-
-  // Lado em que o Popover realmente desenhou o calendário: ele vira sozinho quando falta espaço,
-  // então pode diferir do calendarSide. Retorna null enquanto o Radix ainda não posicionou o
-  // conteúdo (até lá o wrapper fica fora da tela em translate(0, -200%) e o data-side é o pedido).
-  const getRenderedCalendarSide = () => {
-    const content = calendarContainerRef.current?.closest<HTMLElement>('[data-side]');
-    const wrapper = content?.closest<HTMLElement>('[data-radix-popper-content-wrapper]');
-    if (!content || wrapper?.style.transform.includes('-200%')) return null;
-    return content.getAttribute('data-side');
-  };
 
   const handleDateChange = useCallback((newDate: Date | null) => {
     if (!isControlled) {
@@ -264,10 +226,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
   };
 
   const handleFocus = () => {
-    if (skipOpenOnFocusRef.current) {
-      skipOpenOnFocusRef.current = false;
-      return;
-    }
+    if (consumeSkipOpenOnFocus()) return;
     if (!disabled && showCalendar) {
       setIsCalendarOpen(true);
     }
@@ -287,55 +246,6 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
   const handleInputClick = () => {
     if (!disabled && showCalendar && !isCalendarOpen) {
       setIsCalendarOpen(true);
-    }
-  };
-
-  // Dentro do calendário o Tab percorre os controles (mês anterior, próximo mês, ano, dia) e só
-  // sai nas bordas: Tab no último fecha e segue para o próximo componente; Shift+Tab no primeiro
-  // fecha e volta para o input. O destino é calculado à mão porque o calendário fica num Portal
-  // no fim do <body>.
-  const handleCalendarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Tab') return;
-    const active = document.activeElement as HTMLElement | null;
-
-    // Grade de mês/ano aberta (role="dialog" aria-modal): o Tab circula dentro dela e o Escape a fecha
-    const overlay = active?.closest<HTMLElement>('[data-calendar-overlay]');
-    if (overlay) {
-      const inOverlay = getTabbablesIn(overlay);
-      const first = inOverlay[0];
-      const last = inOverlay[inOverlay.length - 1];
-      if (!first || !last) return;
-      if (event.shiftKey && active === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && active === last) {
-        event.preventDefault();
-        first.focus();
-      }
-      return;
-    }
-
-    const inside = getTabbablesIn(calendarContainerRef.current);
-    const edge = event.shiftKey ? inside[0] : inside[inside.length - 1];
-    // Fora das bordas, o Tab segue a ordem normal entre os controles do calendário
-    if (edge && active !== edge) return;
-
-    event.preventDefault();
-    setIsCalendarOpen(false);
-    const next = event.shiftKey
-      ? null
-      : getNextTabbableAfter(inputRef.current, calendarContainerRef.current);
-    if (next) {
-      next.focus();
-    } else {
-      focusInput();
-    }
-  };
-
-  // Escape com o foco na grade de mês/ano fecha só a grade (tratado pelo Calendar), não o calendário
-  const handleEscapeKeyDown = (event: globalThis.KeyboardEvent) => {
-    if ((event.target as Element | null)?.closest?.('[data-calendar-overlay]')) {
-      event.preventDefault();
     }
   };
 
