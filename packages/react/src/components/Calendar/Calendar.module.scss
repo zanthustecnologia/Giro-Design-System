@@ -3,7 +3,7 @@
 // Indicador de foco para navegação por teclado (não aparece em clique de mouse)
 @mixin focus-ring {
   outline: scale(var(--border-width-2)) solid var(--color-brand-primary-default);
-  outline-offset: scale(1px);
+  outline-offset: scale(var(--border-width-1));
 }
 
 .root[data-broadcast-calendar="true"] {
