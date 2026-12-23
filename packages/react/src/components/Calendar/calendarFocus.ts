@@ -1,3 +1,5 @@
+import { getTabbablesIn } from '../../utils/tabbable';
+
 /**
  * Retorna o botão de dia que deve receber o foco ao entrar na grade do calendário.
  *
@@ -11,43 +13,6 @@ const getCalendarDayFocusTarget = (
   Array.from(
     root?.querySelectorAll<HTMLButtonElement>('[role="grid"] button[tabindex="0"]') ?? []
   ).find((el) => !el.closest('[aria-hidden="true"], [inert]')) ?? null;
-
-const TABBABLE_SELECTOR = [
-  'a[href]',
-  'button:not(:disabled)',
-  'input:not(:disabled):not([type="hidden"])',
-  'select:not(:disabled)',
-  'textarea:not(:disabled)',
-  '[tabindex]',
-  '[contenteditable="true"]',
-].join(', ');
-
-/**
- * O navegador não foca elementos não renderizados: `display: none` no próprio elemento ou em um
- * ancestral (menu responsivo, accordion fechado) ou `visibility: hidden`/`collapse`.
- * Usa o `checkVisibility` nativo quando existe; senão (ex.: jsdom) confere os estilos computados.
- */
-const isRendered = (el: HTMLElement) => {
-  if (typeof el.checkVisibility === 'function') {
-    return el.checkVisibility({ visibilityProperty: true });
-  }
-  const view = el.ownerDocument.defaultView;
-  if (!view) return true;
-  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
-    if (view.getComputedStyle(node).display === 'none') return false;
-  }
-  const { visibility } = view.getComputedStyle(el);
-  return visibility !== 'hidden' && visibility !== 'collapse';
-};
-
-const isTabbable = (el: HTMLElement) =>
-  el.tabIndex >= 0 &&
-  !el.hasAttribute('data-radix-focus-guard') &&
-  !el.closest('[inert], [hidden], [aria-hidden="true"]') &&
-  isRendered(el);
-
-export const getTabbablesIn = (root: ParentNode | null | undefined): HTMLElement[] =>
-  Array.from(root?.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR) ?? []).filter(isTabbable);
 
 /**
  * Elemento que recebe o foco ao entrar no calendário: o dia alvo (ver
@@ -64,19 +29,4 @@ export const getCalendarFocusTarget = (root: ParentNode | null | undefined): HTM
     tabbables[0] ??
     null
   );
-};
-
-/**
- * Próximo elemento da ordem de Tab da página depois de `reference`, ignorando o que estiver
- * dentro de `exclude` (ex.: o calendário renderizado no Portal). Usado para sair do calendário
- * com Tab indo para o componente seguinte ao campo, como se o foco estivesse no input.
- */
-export const getNextTabbableAfter = (
-  reference: Element | null | undefined,
-  exclude?: Element | null
-): HTMLElement | null => {
-  if (!reference) return null;
-  const tabbables = getTabbablesIn(reference.ownerDocument).filter((el) => !exclude?.contains(el));
-  const index = tabbables.indexOf(reference as HTMLElement);
-  return index === -1 ? null : (tabbables[index + 1] ?? null);
 };

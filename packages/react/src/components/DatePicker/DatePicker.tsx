@@ -3,8 +3,9 @@ import clsx from 'clsx';
 import React, { useState, useEffect, useRef, useCallback, useId, KeyboardEvent } from 'react';
 
 import { forwardRef } from '../../utils/forwardRef';
+import { getNextTabbableAfter, getTabbablesIn } from '../../utils/tabbable';
 import Calendar from '../Calendar/Calendar';
-import { getCalendarFocusTarget, getNextTabbableAfter, getTabbablesIn } from '../Calendar/calendarFocus';
+import { getCalendarFocusTarget } from '../Calendar/calendarFocus';
 import Popover from '../Popover';
 import TextField from '../TextField';
 import styles from './DatePicker.module.scss';
