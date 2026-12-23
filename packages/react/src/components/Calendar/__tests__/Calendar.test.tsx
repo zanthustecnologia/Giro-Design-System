@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { vi, describe, it, expect, beforeEach } from "vitest";
@@ -468,9 +468,8 @@ describe("Calendar — Teclado na seleção de mês/ano", () => {
 
     await openYearsWithKeyboard(user);
 
-    const yearCells = screen
-      .getAllByRole("button")
-      .filter((btn) => btn.classList.contains("gridCell"));
+    const dialog = screen.getByRole("dialog", { name: "Selecione o ano" });
+    const yearCells = within(dialog).getAllByRole("button", { name: /^\d{4}$/ });
     const tabbable = yearCells.filter((btn) => btn.tabIndex === 0);
     expect(tabbable).toHaveLength(1);
     expect(tabbable[0].textContent).toBe("2026");
@@ -523,8 +522,9 @@ describe("Calendar — Teclado na seleção de mês/ano", () => {
     await openYearsWithKeyboard(user);
     await user.keyboard("{ArrowRight}{Enter}");
 
-    expect(screen.getByRole("dialog", { name: "Selecione o mês" })).toBeDefined();
-    expect(document.activeElement?.classList.contains("gridCellActive")).toBe(true);
+    // O mês ativo é o exibido no calendário: março de 2026
+    const dialog = screen.getByRole("dialog", { name: "Selecione o mês" });
+    expect(document.activeElement).toBe(within(dialog).getByRole("button", { name: /^mar/i }));
   });
 
   it("Enter em um mês volta para os dias e tira o inert da grade de dias", async () => {
