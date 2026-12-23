@@ -55,7 +55,7 @@ import { Tooltip } from '@giro-ds/react';
 
 ### Em botão
 
-O Tooltip aplicado a um botão fornece contexto adicional sobre a ação que será executada.
+O Tooltip aplicado a um botão fornece contexto adicional sobre a ação que será executada. Com `asChild`, o próprio botão é o trigger e o leitor de tela anuncia a dica nele.
 
 <Canvas of={TooltipStories.ComBotao} />
 
@@ -100,8 +100,9 @@ Com `disabled`, a dica não abre (nem por hover, foco ou `open`/`defaultOpen`) e
 ## Acessibilidade
 
 - O Tooltip abre ao passar o mouse e ao focar o elemento pelo teclado (Tab), e fecha com Esc.
-- O texto do Tooltip é ligado ao elemento por `aria-describedby`, e o leitor de tela o anuncia como descrição. Para isso, passe um único elemento que repasse `ref` e props ao DOM, como `<button>` ou o `Button` do Giro. Texto solto, vários elementos ou um componente que não repassa `ref` são envolvidos num `<span>`: a dica continua aparecendo, mas a descrição fica no `<span>` e não no elemento focado.
-- Um elemento `disabled` também é envolvido num `<span>`, porque elementos desabilitados não disparam eventos de mouse.
+- Por padrão, o filho fica dentro de um `<span>`, que recebe o `aria-describedby`. A dica aparece no hover e no foco, mas a descrição fica no `<span>`, e não no elemento focado.
+- Com `asChild`, o próprio filho é o trigger e recebe o `aria-describedby`, e o leitor de tela anuncia a dica no elemento focado. Use com um único elemento que repasse `ref` e props ao DOM, como `<button>` ou o `Button` do Giro. Os componentes do Giro com `tooltipText` já usam `asChild`.
+- Com `asChild`, um elemento `disabled` nativo não abre a dica pelo hover, porque elementos desabilitados não disparam eventos de mouse. Sem `asChild`, o `<span>` recebe o hover e a dica abre.
 - O Tooltip é uma descrição, não um nome. Em botões só com ícone, o botão ainda precisa de um nome acessível (`ariaLabel`, ou `tooltipText` no `Button`).
 - Não coloque conteúdo interativo (links, botões) dentro do Tooltip: ele não recebe foco.
 

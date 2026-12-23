@@ -221,7 +221,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
   // O Tooltip fica sempre montado quando há `tooltipText` e só é desligado em
   // `loading`/`disabled`: trocar a árvore remontaria o botão e tiraria o foco.
   return tooltipText ? (
-    <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled || loading}>
+    <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled || loading} asChild>
       {content}
     </Tooltip>
   ) : content;

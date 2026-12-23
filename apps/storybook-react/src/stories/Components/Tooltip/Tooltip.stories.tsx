@@ -32,7 +32,12 @@ const meta: Meta<typeof Tooltip> = {
     },
     children: {
       control: false,
-      description: 'Elemento que dispara o tooltip. Um único elemento que repassa `ref` e props (como `Button`) vira o próprio trigger e recebe o `aria-describedby`; texto, vários elementos ou um elemento `disabled` são envolvidos num `<span>`.',
+      description: 'Elemento que dispara o tooltip. Por padrão fica dentro de um `<span>`, que recebe o `aria-describedby`.',
+    },
+    asChild: {
+      control: 'boolean',
+      description: 'Usa o filho como trigger, sem o `<span>`: ele recebe o `aria-describedby`. O filho precisa ser um único elemento que repasse `ref` e props ao DOM (como `Button`).',
+      table: { defaultValue: { summary: 'false' } },
     },
     sideOffset: {
       control: 'number',
@@ -103,6 +108,7 @@ export const Default: Story = {
 export const ComBotao: Story = {
   args: {
     text: 'Clique no botão para realizar uma ação',
+    asChild: true,
   },
   render: (args) => (
     <Tooltip {...args}>

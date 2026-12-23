@@ -128,7 +128,7 @@ const ToggleGroup: React.FC<ToggleButtonProps> = ({
   if (tooltipText) {
     return (
       // Desabilitado o tooltip não abre, como no Button e no Label dos campos
-      <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled}>
+      <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled} asChild>
         {group}
       </Tooltip>
     );

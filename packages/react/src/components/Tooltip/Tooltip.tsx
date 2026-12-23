@@ -1,15 +1,9 @@
 import { Slot, Tooltip as TooltipRadix} from "radix-ui";
 import clsx from 'clsx';
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 
 import styles from './Tooltip.module.scss';
 import { TooltipProps } from './Tooltip.types';
-
-const isSingleElement = (children: React.ReactNode): children is React.ReactElement =>
-	React.isValidElement(children) && children.type !== React.Fragment;
-
-const isDisabledElement = (children: React.ReactElement) =>
-	!!(children.props as { disabled?: boolean }).disabled;
 
 type TriggerChildProps = React.HTMLAttributes<HTMLElement> & { 'data-state'?: string };
 
@@ -36,21 +30,10 @@ const Tooltip: React.FC<TooltipProps> = ({
 	delayDuration,
 	disableHoverableContent,
 	disabled,
+	asChild = false,
 	...rest
 }) => {
-	const triggerRef = useRef<HTMLButtonElement>(null);
-	const [refNotForwarded, setRefNotForwarded] = useState(false);
 	const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
-
-	// Texto solto e vários elementos sempre vão num <span>. Um elemento `disabled` também,
-	// para o hover abrir a dica; com o tooltip desligado não há dica, então ele fica direto.
-	const useWrapper = !isSingleElement(children)
-		|| (!disabled && (refNotForwarded || isDisabledElement(children)));
-
-	useLayoutEffect(() => {
-		if (disabled || useWrapper) return;
-		if (!(triggerRef.current instanceof Element)) setRefNotForwarded(true);
-	});
 
 	// `disabled` não desmonta nada: só mantém o tooltip fechado. Assim o children não é
 	// remontado ao ligar/desligar (ex.: Button entrando em `loading`) e não perde o foco.
@@ -72,17 +55,15 @@ const Tooltip: React.FC<TooltipProps> = ({
 				delayDuration={delayDuration}
 				disableHoverableContent={disableHoverableContent}
 			>
-				{useWrapper ? (
-					<TooltipRadix.Trigger asChild>
-						<span className={styles.triggerWrapper}>
-							{children}
-						</span>
-					</TooltipRadix.Trigger>
-				) : (
-					<TooltipRadix.Trigger asChild ref={triggerRef}>
+				{/* A estrutura depende só de `asChild`, nunca de `disabled` ou do filho: trocar
+				    entre "com <span>" e "sem <span>" remontaria o filho. */}
+				<TooltipRadix.Trigger asChild>
+					{asChild ? (
 						<TriggerChild>{children}</TriggerChild>
-					</TooltipRadix.Trigger>
-				)}
+					) : (
+						<span className={styles.triggerWrapper}>{children}</span>
+					)}
+				</TooltipRadix.Trigger>
 				<TooltipRadix.Portal>
 					<TooltipRadix.Content
 						{...rest}

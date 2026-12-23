@@ -69,7 +69,7 @@ const LabelComponent = ({
 
   if (tooltip) {
     return (
-      <Tooltip side={side} align={align} text={tooltipText || ''} disabled={disabled}>
+      <Tooltip side={side} align={align} text={tooltipText || ''} disabled={disabled} asChild>
         {container}
       </Tooltip>
     );

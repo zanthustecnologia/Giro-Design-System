@@ -35,12 +35,18 @@ export interface TooltipProps extends BaseProps {
   style?: React.CSSProperties;
 
   /**
-   * Elemento que dispara o tooltip ao hover e ao foco. Um único elemento que repassa
-   * `ref` e props ao DOM (como `<button>` ou `Button`) vira o próprio trigger e recebe
-   * o `aria-describedby`. Texto, vários elementos ou um elemento `disabled` são
-   * envolvidos num `<span>`.
+   * Elemento que dispara o tooltip ao hover e ao foco. Por padrão fica dentro de um
+   * `<span>`, que recebe o `aria-describedby`. Com `asChild`, o próprio filho é o trigger.
    */
   children: React.ReactNode;
+
+  /**
+   * Usa o filho como trigger, sem o `<span>`: ele recebe o `aria-describedby` e o leitor de
+   * tela anuncia a dica no elemento focado. O filho precisa ser um único elemento que
+   * repasse `ref` e props ao DOM (como `<button>` ou `Button`). Um elemento `disabled` nativo
+   * não dispara eventos de ponteiro, então o hover não abre a dica nele. @default false
+   */
+  asChild?: boolean;
 
   /** Classe CSS opcional */
   className?: string;

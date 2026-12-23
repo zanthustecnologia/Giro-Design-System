@@ -160,16 +160,14 @@ describe('Tooltip', () => {
   });
 
   describe('disabled', () => {
-    it('não abre a dica e não envolve o children num <span>', async () => {
-      const { container } = render(
+    it('não abre a dica', async () => {
+      render(
         <Tooltip text="Dica" disabled>
           <button>Trigger</button>
         </Tooltip>
       );
 
       const button = screen.getByRole('button', { name: 'Trigger' });
-      expect(button.parentElement).toBe(container);
-
       await userEvent.hover(button);
       await userEvent.tab();
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
@@ -201,7 +199,7 @@ describe('Tooltip', () => {
     it('não descreve o children quando desabilitado', async () => {
       const user = userEvent.setup();
       render(
-        <Tooltip text="Dica" disabled>
+        <Tooltip text="Dica" disabled asChild>
           <button>Trigger</button>
         </Tooltip>
       );
@@ -210,10 +208,13 @@ describe('Tooltip', () => {
       expect(screen.getByRole('button', { name: 'Trigger' })).not.toHaveAccessibleDescription();
     });
 
-    it('não remonta o children nem tira o foco ao ligar e desligar', async () => {
+    it.each([
+      ['com <span> (padrão)', false],
+      ['com asChild', true],
+    ])('não remonta o children nem tira o foco ao ligar e desligar, %s', async (_mode, asChild) => {
       const user = userEvent.setup();
       const { rerender } = render(
-        <Tooltip text="Dica">
+        <Tooltip text="Dica" asChild={asChild}>
           <button>Trigger</button>
         </Tooltip>
       );
@@ -222,7 +223,7 @@ describe('Tooltip', () => {
       expect(button).toHaveFocus();
 
       rerender(
-        <Tooltip text="Dica" disabled>
+        <Tooltip text="Dica" disabled asChild={asChild}>
           <button>Trigger</button>
         </Tooltip>
       );
@@ -231,12 +232,45 @@ describe('Tooltip', () => {
       await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
 
       rerender(
-        <Tooltip text="Dica">
+        <Tooltip text="Dica" asChild={asChild}>
           <button>Trigger</button>
         </Tooltip>
       );
       expect(screen.getByRole('button', { name: 'Trigger' })).toBe(button);
       expect(button).toHaveFocus();
+    });
+
+    it('não remonta o children quando o disabled do próprio filho muda', () => {
+      const { rerender } = render(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      const button = screen.getByRole('button', { name: 'Trigger' });
+
+      rerender(
+        <Tooltip text="Dica">
+          <button disabled>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(screen.getByRole('button', { name: 'Trigger' })).toBe(button);
+    });
+
+    it('não remonta o children que não repassa ref', () => {
+      const mounts = vi.fn();
+      const NoRefButton = ({ children }: { children: React.ReactNode }) => {
+        React.useEffect(() => mounts(), []);
+        return <button>{children}</button>;
+      };
+
+      render(
+        <Tooltip text="Dica">
+          <NoRefButton>Trigger</NoRefButton>
+        </Tooltip>
+      );
+
+      expect(mounts).toHaveBeenCalledTimes(1);
     });
 
     it('volta a abrir pelo hover depois de reabilitado', async () => {
@@ -257,10 +291,20 @@ describe('Tooltip', () => {
   });
 
   describe('Acessibilidade e trigger', () => {
-    it('descreve o elemento focado com o texto do tooltip', async () => {
-      const user = userEvent.setup();
+    it('por padrão envolve o filho num <span>', () => {
       render(
         <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(screen.getByRole('button').parentElement?.tagName).toBe('SPAN');
+    });
+
+    it('com asChild, descreve o elemento focado com o texto do tooltip', async () => {
+      const user = userEvent.setup();
+      render(
+        <Tooltip text="Dica" asChild>
           <button>Trigger</button>
         </Tooltip>
       );
@@ -271,9 +315,9 @@ describe('Tooltip', () => {
       await waitFor(() => expect(button).toHaveAccessibleDescription('Dica'));
     });
 
-    it('usa o filho como trigger, sem <span> de wrapper', () => {
+    it('com asChild, usa o filho como trigger, sem <span> de wrapper', () => {
       const { container } = render(
-        <Tooltip text="Dica">
+        <Tooltip text="Dica" asChild>
           <button>Trigger</button>
         </Tooltip>
       );
@@ -281,13 +325,13 @@ describe('Tooltip', () => {
       expect(screen.getByRole('button').parentElement).toBe(container);
     });
 
-    it('usa o filho como trigger quando ele repassa ref e props', async () => {
+    it('com asChild, usa o filho como trigger quando ele repassa ref e props', async () => {
       const user = userEvent.setup();
       const ForwardingButton = React.forwardRef<HTMLButtonElement, React.ComponentProps<'button'>>(
         (props, ref) => <button ref={ref} {...props} />
       );
       render(
-        <Tooltip text="Dica">
+        <Tooltip text="Dica" asChild>
           <ForwardingButton>Trigger</ForwardingButton>
         </Tooltip>
       );
@@ -297,13 +341,13 @@ describe('Tooltip', () => {
       await waitFor(() => expect(button).toHaveAccessibleDescription('Dica'));
     });
 
-    it('não repassa o próprio data-state ao filho', async () => {
+    it('com asChild, não repassa o próprio data-state ao filho', async () => {
       // Como o Toggle do Radix: define data-state e depois espalha as props recebidas
       const StatefulButton = React.forwardRef<HTMLButtonElement, React.ComponentProps<'button'>>(
         (props, ref) => <button data-state="on" {...props} ref={ref} />
       );
       render(
-        <Tooltip text="Dica">
+        <Tooltip text="Dica" asChild>
           <StatefulButton>Trigger</StatefulButton>
         </Tooltip>
       );
@@ -324,6 +368,21 @@ describe('Tooltip', () => {
       expect(await screen.findByRole('tooltip')).toBeInTheDocument();
       expect(toggle).toHaveAttribute('data-state', 'on');
       expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    it('abre a dica num filho que repassa ref mas não repassa props', async () => {
+      const RefOnlyButton = React.forwardRef<HTMLButtonElement, { children: React.ReactNode }>(
+        ({ children }, ref) => <button ref={ref}>{children}</button>
+      );
+      render(
+        <Tooltip text="Dica">
+          <RefOnlyButton>Trigger</RefOnlyButton>
+        </Tooltip>
+      );
+
+      await userEvent.hover(screen.getByRole('button'));
+
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
     });
 
     it('envolve num <span> o filho que não repassa ref, e o tooltip continua abrindo', async () => {
