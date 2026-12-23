@@ -22,10 +22,29 @@ const TABBABLE_SELECTOR = [
   '[contenteditable="true"]',
 ].join(', ');
 
+/**
+ * O navegador não foca elementos não renderizados: `display: none` no próprio elemento ou em um
+ * ancestral (menu responsivo, accordion fechado) ou `visibility: hidden`/`collapse`.
+ * Usa o `checkVisibility` nativo quando existe; senão (ex.: jsdom) confere os estilos computados.
+ */
+const isRendered = (el: HTMLElement) => {
+  if (typeof el.checkVisibility === 'function') {
+    return el.checkVisibility({ visibilityProperty: true });
+  }
+  const view = el.ownerDocument.defaultView;
+  if (!view) return true;
+  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+    if (view.getComputedStyle(node).display === 'none') return false;
+  }
+  const { visibility } = view.getComputedStyle(el);
+  return visibility !== 'hidden' && visibility !== 'collapse';
+};
+
 const isTabbable = (el: HTMLElement) =>
   el.tabIndex >= 0 &&
   !el.hasAttribute('data-radix-focus-guard') &&
-  !el.closest('[inert], [hidden], [aria-hidden="true"]');
+  !el.closest('[inert], [hidden], [aria-hidden="true"]') &&
+  isRendered(el);
 
 export const getTabbablesIn = (root: ParentNode | null | undefined): HTMLElement[] =>
   Array.from(root?.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR) ?? []).filter(isTabbable);

@@ -80,6 +80,33 @@ describe('DatePicker — navegação por teclado no calendário', () => {
     expect(input).toHaveValue('15/01/2024');
   });
 
+  it.each([
+    ['display: none', <button key="h" style={{ display: 'none' }}>Oculto</button>],
+    ['visibility: hidden', <button key="h" style={{ visibility: 'hidden' }}>Oculto</button>],
+    [
+      'display: none num ancestral',
+      <div key="h" style={{ display: 'none' }}>
+        <button>Oculto</button>
+      </div>,
+    ],
+  ])('Tab dentro do calendário pula um botão oculto por %s', async (_caso, oculto) => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} />
+        {oculto}
+        <button>Visível</button>
+      </>
+    );
+    const input = screen.getByRole('textbox');
+    await openAndEnterCalendar(user, input);
+
+    await user.tab();
+
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Visível' }));
+    expect(input).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('Tab dentro do calendário fecha e vai para o próximo componente', async () => {
     const user = userEvent.setup();
     render(
