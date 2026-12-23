@@ -27,8 +27,9 @@ const ROLES = [
   { id: 'label', usage: 'Rótulos de campo, captions, badges e tags.' },
 ];
 const SIZES = ['lg', 'md', 'sm'];
-// Pangrama em português (o equivalente ao "The quick brown fox…"): mostra quase todas as letras.
-const SAMPLE = 'Um pequeno jabuti xereta viu dez cegonhas felizes';
+// Frase de amostra: o pedido mais velho do design e a resposta da geração Aicher, que é método.
+// Curta e com a graça no começo, porque nos tamanhos grandes a linha é cortada com reticências.
+const SAMPLE = 'Aumenta o logo? Aicher responderia com um grid.';
 
 /** Variável CSS do token, só se ele existir (ex.: title não tem letter-spacing próprio). */
 const varIfExists = (path: string) => (getToken(path) ? `var(${cssVar(path)})` : undefined);
