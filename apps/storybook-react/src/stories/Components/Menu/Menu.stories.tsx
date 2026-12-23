@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+﻿import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Menu, Button } from '@giro-ds/react';
 import type { MenuProps } from '@giro-ds/react';
@@ -27,6 +27,10 @@ const meta: Meta<typeof Menu> = {
   },
   argTypes: {
     search: { control: 'boolean' },
+    disabled: {
+      control: 'boolean',
+      description: 'Desabilita o trigger e impede a abertura do menu.',
+    },
     align: {
       control: { type: 'select' },
       options: ['start', 'end', 'center'],
@@ -34,8 +38,6 @@ const meta: Meta<typeof Menu> = {
     children: { table: { disable: true } },
     onItemSelect: { table: { disable: true } },
     selectedItems: { table: { disable: true } },
-    onScrollEnd: { table: { disable: true } },
-    onApiSearch: { table: { disable: true } },
     onOpenChange: { table: { disable: true } },
     className: { table: { disable: true } },
     id: { table: { disable: true } },
@@ -104,22 +106,41 @@ const categorias: MenuItemType[] = [
   { id: '4', text: 'Configuracoes', value: '4' },
 ];
 
-const mockProdutos = [
-  { id: '1', text: 'Notebook Dell Inspiron', subText: 'Eletronicos - R$ 3.500', value: '1' },
-  { id: '2', text: 'Notebook Lenovo ThinkPad', subText: 'Eletronicos - R$ 4.200', value: '2' },
-  { id: '3', text: 'MacBook Pro 14"', subText: 'Eletronicos - R$ 12.000', value: '3' },
-  { id: '4', text: 'Mouse Logitech MX Master', subText: 'Perifericos - R$ 450', value: '4' },
-  { id: '5', text: 'Teclado Mecanico Keychron', subText: 'Perifericos - R$ 650', value: '5' },
-  { id: '6', text: 'Monitor LG UltraWide', subText: 'Monitores - R$ 2.500', value: '6' },
-  { id: '7', text: 'Webcam Logitech C920', subText: 'Perifericos - R$ 380', value: '7' },
-  { id: '8', text: 'Headset HyperX Cloud', subText: 'Audio - R$ 550', value: '8' },
-  { id: '9', text: 'SSD Samsung 1TB', subText: 'Armazenamento - R$ 600', value: '9' },
-  { id: '10', text: 'HD Externo Seagate 2TB', subText: 'Armazenamento - R$ 400', value: '10' },
-  { id: '11', text: 'Impressora HP LaserJet', subText: 'Impressoras - R$ 1.800', value: '11' },
-  { id: '12', text: 'Scanner Epson', subText: 'Scanners - R$ 900', value: '12' },
-  { id: '13', text: 'Tablet Samsung Galaxy Tab', subText: 'Tablets - R$ 2.200', value: '13' },
-  { id: '14', text: 'iPad Pro 12.9"', subText: 'Tablets - R$ 9.500', value: '14' },
-  { id: '15', text: 'Camera Canon EOS', subText: 'Cameras - R$ 5.500', value: '15' },
+const modulosComSubitens: MenuItemType[] = [
+  {
+    id: 'vendas', text: 'Vendas', subText: 'Pedidos e orçamentos', value: 'vendas',
+    children: [
+      { id: 'vendas-pedidos', text: 'Pedidos', value: 'vendas-pedidos' },
+      { id: 'vendas-orcamentos', text: 'Orçamentos', value: 'vendas-orcamentos' },
+      { id: 'vendas-devolucoes', text: 'Devoluções', subText: 'Trocas e estornos', value: 'vendas-devolucoes' },
+    ],
+  },
+  {
+    id: 'estoque', text: 'Estoque', value: 'estoque',
+    children: [
+      { id: 'estoque-produtos', text: 'Produtos', value: 'estoque-produtos' },
+      { id: 'estoque-inventario', text: 'Inventário', subText: 'Contagem e ajustes', value: 'estoque-inventario' },
+      { id: 'estoque-transferencias', text: 'Transferências', value: 'estoque-transferencias' },
+    ],
+  },
+  {
+    id: 'financeiro', text: 'Financeiro', value: 'financeiro',
+    children: [
+      { id: 'financeiro-receber', text: 'Contas a receber', value: 'financeiro-receber' },
+      { id: 'financeiro-pagar', text: 'Contas a pagar', value: 'financeiro-pagar' },
+      { id: 'financeiro-conciliacao', text: 'Conciliação bancária', value: 'financeiro-conciliacao' },
+    ],
+  },
+  {
+    id: 'relatorios', text: 'Relatórios', value: 'relatorios',
+    children: [
+      { id: 'relatorios-vendas', text: 'Vendas por período', value: 'relatorios-vendas' },
+      { id: 'relatorios-estoque', text: 'Giro de estoque', value: 'relatorios-estoque' },
+    ],
+  },
+  { id: 'clientes', text: 'Clientes', value: 'clientes' },
+  { id: 'fornecedores', text: 'Fornecedores', value: 'fornecedores' },
+  { id: 'configuracoes', text: 'Configurações', value: 'configuracoes', disabled: true },
 ];
 
 export const Default: Story = {
@@ -159,78 +180,19 @@ export const ComSubmenu: Story = {
   ),
 };
 
-const ApiSearchDemo = () => {
-  const [items, setItems] = useState<MenuItemType[]>(mockProdutos.slice(0, 8));
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-
-  const handleApiSearch = async (term: string) => {
-    setIsLoadingMore(true);
-    await new Promise((r) => setTimeout(r, 400));
-    const filtered = term
-      ? mockProdutos.filter(
-          (p) =>
-            p.text.toLowerCase().includes(term.toLowerCase()) ||
-            p.subText.toLowerCase().includes(term.toLowerCase())
-        )
-      : mockProdutos.slice(0, 8);
-    setItems(filtered);
-    setIsLoadingMore(false);
-  };
-
-  return (
-    <Menu
-      items={items}
-      enableApiSearch
-      onApiSearch={handleApiSearch}
-      isLoadingMore={isLoadingMore}
-      search
-    >
-      <Button variant="outlined">Buscar produto</Button>
+export const ComBuscaESubmenu: Story = {
+  render: () => (
+    <Menu items={modulosComSubitens} search>
+      <Button variant="outlined">Módulos</Button>
     </Menu>
-  );
-};
-
-export const BuscaViaAPI: Story = {
-  render: () => <ApiSearchDemo />,
-};
-
-const generateItems = (page: number, size = 15): MenuItemType[] =>
-  Array.from({ length: size }, (_, i) => {
-    const n = page * size + i + 1;
-    return { id: String(n), text: `Produto ${n}`, subText: `SKU-${String(n).padStart(4, '0')}`, value: String(n) };
-  });
-
-const InfiniteScrollDemo = () => {
-  const [items, setItems] = useState<MenuItemType[]>(() => generateItems(0));
-  const [page, setPage] = useState(0);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const total = 100;
-
-  const handleScrollEnd = async () => {
-    if (isLoadingMore || items.length >= total) return;
-    setIsLoadingMore(true);
-    await new Promise((r) => setTimeout(r, 600));
-    const next = page + 1;
-    setItems((prev) => [...prev, ...generateItems(next)]);
-    setPage(next);
-    setIsLoadingMore(false);
-  };
-
-  return (
-    <Menu
-      items={items}
-      enableInfiniteScroll
-      onScrollEnd={handleScrollEnd}
-      isLoadingMore={isLoadingMore}
-      search
-    >
-      <Button variant="outlined">Lista longa ({total} itens)</Button>
-    </Menu>
-  );
-};
-
-export const ComScrollInfinito: Story = {
-  render: () => <InfiniteScrollDemo />,
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Experimente buscar "inventario", "estornos" ou "contas": a busca procura também nos subitens, pelo texto e pelo subtexto, e ignora acentos. O item pai continua visível e o submenu mostra só os subitens encontrados.',
+      },
+    },
+  },
 };
 
 export const Escalas: Story = {

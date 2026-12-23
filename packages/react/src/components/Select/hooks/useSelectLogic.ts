@@ -260,7 +260,8 @@ export function useSelectLogic({
 
     if (!searchTerm) return items;
 
-    const lowercasedSearchTerm = searchTerm.toLowerCase();
+    // Mesma normalização dos itens (minúsculas e sem acentos)
+    const lowercasedSearchTerm = normalizeText(searchTerm);
     return items.filter((item) => {
       const normalizedText = normalizeText(item.text);
       const normalizedSubTitle = item.subTitle

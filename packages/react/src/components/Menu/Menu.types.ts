@@ -61,10 +61,7 @@ export interface DefaultMenuItemProps {
  * ```tsx
  * <Menu 
  *   items={menuItems}
- *   type="icon"
  *   search={true}
- *   enableInfiniteScroll={true}
- *   onScrollEnd={loadMore}
  *   maxHeight="400px"
  *   align="end"
  * />
@@ -77,17 +74,13 @@ export interface MenuProps extends ScalableProps {
   /** Elemento trigger customizado para abrir o menu */
   children?: ReactElement;
   
-  /**
-   * Tipo de visualização dos itens do menu.
-   * - `'text'` (padrão): exibe texto e ícone lado a lado
-   * - `'icon'`: exibe apenas ícones, sem texto
-   */
-  type?: 'text' | 'icon';
-  
   /** Callback executado quando um item é selecionado: (item) => void */
-  onItemSelect?: (items: MenuItemProps) => void;
+  onItemSelect?: (item: MenuItemProps) => void;
   
-  /** Array de itens selecionados */
+  /**
+   * Itens selecionados (modo controlado). Todos os itens informados são marcados; cada clique seleciona um único item.
+   * Quando informado, a seleção vem desta prop; quando omitido, o Menu guarda o último item clicado.
+   */
   selectedItems?: MenuItemProps[];
   
   /** Habilita campo de busca */
@@ -99,33 +92,6 @@ export interface MenuProps extends ScalableProps {
   /** Altura máxima do menu */
   maxHeight?: number | string;
 
-  /**
-   * @deprecated Futuramente o carregamento remoto será removido do Menu.
-   * Para seleção de dados remotos, utilize o componente recomendado
-   * no guia de migração.
-   */
-  enableInfiniteScroll?: boolean;
-  
-  /**
-   * @deprecated Futuramente será removido do Menu.
-   */
-  onScrollEnd?: () => void;
-  
-  /**
-   * @deprecated Futuramente será removido do Menu.
-   */
-  isLoadingMore?: boolean;
-  
-  /**
-   * @deprecated Futuramente a busca remota será removida do Menu.
-   */
-  enableApiSearch?: boolean;
-  
-  /**
-   * @deprecated Futuramente a busca remota será removida do Menu.
-   */
-  onApiSearch?: (searchTerm: string) => void;
-  
   /** Callback executado quando o menu abre/fecha: (open) => void */
   onOpenChange?: (open: boolean) => void;
 }
