@@ -5,7 +5,8 @@ import { describe, it, expect, vi } from 'vitest';
 
 import DatePicker from '../DatePicker';
 
-// Integração com o Calendar e o react-day-picker reais (sem mocks) para validar o fluxo de foco.
+// Integração com o Calendar e o react-day-picker reais (sem mocks): teclado, foco, clique e
+// colagem. Fica separado do DatePicker.test.tsx porque aquele mocka o Calendar.
 
 const getCalendarRoot = (input: HTMLElement) =>
   document.getElementById(input.getAttribute('aria-controls') ?? '');
