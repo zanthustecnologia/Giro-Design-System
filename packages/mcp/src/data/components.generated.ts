@@ -676,7 +676,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem exibida no lugar do `helperText` quando `error` é `true`.\r\nOs erros internos de validação (\"Data inválida\", \"Data fora do intervalo permitido\") têm prioridade sobre ela."
+        "description": "Mensagem exibida no lugar do `helperText` quando `error` é `true`.\r\nTem prioridade sobre os erros internos de validação (\"Data inválida\", \"Data fora do intervalo\r\npermitido\"), como no `TextField`: prioridade erro externo > validação interna > `helperText`."
       },
       {
         "name": "minDate",
@@ -695,6 +695,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "boolean",
         "required": false,
         "description": "Define se o calendário pode ser aberto ao clicar/focar no campo"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "ID do campo de data (o `<input>`). Use com um `<label htmlFor>` externo ou para focar o campo.\r\nQuando omitido, é gerado automaticamente."
       },
       {
         "name": "'data-testid'",
