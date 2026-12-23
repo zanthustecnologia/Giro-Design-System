@@ -748,19 +748,22 @@ describe('DatePicker', () => {
       });
     });
 
-    it('chama onChange com null ao acionar Limpar do calendário', async () => {
+    it('mantém a data e fecha quando o Calendar desmarca o dia já selecionado', async () => {
       const user = userEvent.setup();
       const onChange = vi.fn();
       render(<DatePicker onChange={onChange} defaultValue={new Date(2024, 0, 15)} />);
-
-      await user.click(screen.getByRole('textbox'));
+      const input = screen.getByRole('textbox');
+      await user.click(input);
       await waitFor(() =>
         expect(screen.getByTestId('calendar-mock')).toBeInTheDocument()
       );
 
+      // O Calendar chama onClear quando o dia já selecionado é acionado de novo
       await user.click(screen.getByTestId('calendar-clear'));
 
-      expect(onChange).toHaveBeenCalledWith(null);
+      expect(onChange).not.toHaveBeenCalled();
+      expect(input).toHaveValue('15/01/2024');
+      expect(input).toHaveAttribute('aria-expanded', 'false');
     });
   });
 

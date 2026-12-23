@@ -225,6 +225,15 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
     if (shouldRestoreFocus) focusInput();
   };
 
+  // O react-day-picker trata acionar o dia já selecionado (clique ou Enter/Espaço) como desmarcar,
+  // e o Calendar avisa por onClear. No DatePicker isso confirma a data: mantém o valor, fecha o
+  // calendário e devolve o foco ao campo. Para apagar a data, o usuário limpa o texto do campo.
+  const handleSelectedDayReselect = () => {
+    const shouldRestoreFocus = isFocusInsideCalendar();
+    setIsCalendarOpen(false);
+    if (shouldRestoreFocus) focusInput();
+  };
+
   const handleFocus = () => {
     if (consumeSkipOpenOnFocus()) return;
     if (!disabled && showCalendar) {
@@ -362,10 +371,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(({
               maxDate={maxDate}
               scale={scale}
               id={calendarId}
-              onClear={() => {
-                handleDateChange(null);
-                setCurrentDate(new Date());
-              }}
+              onClear={handleSelectedDayReselect}
             />
             </div>
           }

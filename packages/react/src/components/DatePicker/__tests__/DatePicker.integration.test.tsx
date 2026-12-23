@@ -68,6 +68,35 @@ describe('DatePicker — navegação por teclado no calendário', () => {
     expect(input).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('Enter no dia já selecionado mantém a data, fecha e devolve o foco ao input', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} onChange={onChange} />);
+    const input = screen.getByRole('textbox');
+    await openAndEnterCalendar(user, input);
+
+    await user.keyboard('{Enter}');
+
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'false'));
+    expect(input).toHaveValue('15/01/2024');
+    expect(onChange).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('clicar no dia já selecionado mantém a data e fecha o calendário', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} onChange={onChange} />);
+    const input = screen.getByRole('textbox');
+    await openAndEnterCalendar(user, input);
+
+    await user.click(document.activeElement as HTMLElement);
+
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'false'));
+    expect(input).toHaveValue('15/01/2024');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('Escape dentro do calendário fecha e devolve o foco ao input', async () => {
     const user = userEvent.setup();
     render(<DatePicker label="Data" defaultValue={new Date(2024, 0, 15)} />);
