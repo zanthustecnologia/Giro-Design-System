@@ -34,6 +34,11 @@ const meta: Meta<typeof Popover> = {
     },
     trigger: { table: { disable: true } },
     content: { table: { disable: true } },
+    onEscapeKeyDown: {
+      action: 'escape-key-down',
+      description: 'Chamado quando Esc é pressionado com o Popover aberto. Chame `event.preventDefault()` para impedir que ele feche.',
+      table: { type: { summary: '(event: KeyboardEvent) => void' } },
+    },
   },
   args: {
     side: 'bottom',
@@ -130,3 +135,46 @@ export const Posicionamento: Story = {
     </div>
   ),
 };
+
+export const InterceptandoEsc: Story = {
+  render: () => {
+    const [nota, setNota] = React.useState('');
+    const [aviso, setAviso] = React.useState(false);
+    return (
+      <Popover
+        side="bottom"
+        align="start"
+        trigger={<Button variant="outlined">Adicionar nota</Button>}
+        onEscapeKeyDown={(event) => {
+          // Com texto digitado, o Esc não descarta a nota sem querer
+          if (nota.trim()) {
+            event.preventDefault();
+            setAviso(true);
+          }
+        }}
+        content={
+          <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px', width: '240px' }}>
+            <label htmlFor="popover-nota" style={{ fontSize: '13px', color: 'var(--color-neutral-low-dark)' }}>
+              Nota
+            </label>
+            <textarea
+              id="popover-nota"
+              rows={3}
+              value={nota}
+              onChange={(e) => {
+                setNota(e.target.value);
+                setAviso(false);
+              }}
+            />
+            {aviso && (
+              <span role="status" style={{ fontSize: '12px', color: 'var(--color-feedback-alert-default)' }}>
+                Apague a nota para fechar com Esc.
+              </span>
+            )}
+          </div>
+        }
+      />
+    );
+  },
+};
+InterceptandoEsc.storyName = 'Interceptando o Esc';
