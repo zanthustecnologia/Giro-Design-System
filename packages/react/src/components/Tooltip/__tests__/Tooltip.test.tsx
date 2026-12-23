@@ -273,6 +273,32 @@ describe('Tooltip', () => {
       expect(mounts).toHaveBeenCalledTimes(1);
     });
 
+    it('não reabre sozinho ao reabilitar se estava aberto quando foi desabilitado', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      const button = screen.getByRole('button', { name: 'Trigger' });
+      await user.hover(button);
+      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+
+      rerender(
+        <Tooltip text="Dica" disabled>
+          <button>Trigger</button>
+        </Tooltip>
+      );
+      await user.unhover(button);
+      rerender(
+        <Tooltip text="Dica">
+          <button>Trigger</button>
+        </Tooltip>
+      );
+
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
     it('volta a abrir pelo hover depois de reabilitado', async () => {
       const user = userEvent.setup();
       const { rerender } = render(

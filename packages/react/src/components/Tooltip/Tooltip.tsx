@@ -34,14 +34,23 @@ const Tooltip: React.FC<TooltipProps> = ({
 	...rest
 }) => {
 	const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
+	const [prevDisabled, setPrevDisabled] = useState(disabled);
+
+	// Ao desabilitar, a dica aberta é fechada de vez: sem isso, `internalOpen` continuaria
+	// `true` e ela reabriria sozinha ao reabilitar, mesmo com o ponteiro já fora.
+	if (disabled !== prevDisabled) {
+		setPrevDisabled(disabled);
+		if (disabled) setInternalOpen(false);
+	}
 
 	// `disabled` não desmonta nada: só mantém o tooltip fechado. Assim o children não é
 	// remontado ao ligar/desligar (ex.: Button entrando em `loading`) e não perde o foco.
 	// O Root fica sempre controlado para não alternar entre controlado e não controlado.
 	const isOpen = !disabled && (open ?? internalOpen);
 	const handleOpenChange = (next: boolean) => {
+		// Desabilitado, só o fechamento é registrado; a abertura é ignorada
+		if (open === undefined && (!disabled || !next)) setInternalOpen(next);
 		if (disabled) return;
-		if (open === undefined) setInternalOpen(next);
 		onOpenChange?.(next);
 	};
 
