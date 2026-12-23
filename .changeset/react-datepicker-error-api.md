@@ -21,4 +21,4 @@ Migração:
 <DatePicker error={!!errors.date} errorMessage={errors.date?.message} />
 ```
 
-O `id` agora vai para o `<input>`, e não para a `<div>` externa, e o componente aceita `ref`, que também aponta para o `<input>`. Assim um `<label htmlFor>` externo, o `setFocus` e o foco no primeiro erro do react-hook-form alcançam o campo. Se algum CSS ou teste buscava a `<div>` pelo `id`, use `className` ou `data-testid`.
+O `id` agora vai para o `<input>`, e não para a `<div>` externa, e o componente aceita `ref`, que também aponta para o `<input>`. Assim um `<label htmlFor>` externo, o `setFocus` e o foco no primeiro erro do react-hook-form alcançam o campo. Se algum CSS ou teste buscava a `<div>` pelo `id`, use `className`, que continua nela.
