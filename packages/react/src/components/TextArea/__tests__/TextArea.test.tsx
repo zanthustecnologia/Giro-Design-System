@@ -136,6 +136,54 @@ describe('TextArea', () => {
       expect(screen.queryByText('Texto de ajuda')).not.toBeInTheDocument();
     });
 
+    it('não define aria-describedby quando error é true sem mensagem nem helperText', () => {
+      render(<TextArea id="campo" error />);
+
+      expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
+      expect(document.getElementById('campo-error')).not.toBeInTheDocument();
+      expect(document.getElementById('campo-helper')).not.toBeInTheDocument();
+    });
+
+    it('mantém a região viva montada e vazia quando não há mensagem', () => {
+      const { container } = render(<TextArea />);
+
+      const liveRegion = container.querySelector('[aria-live="polite"]');
+      expect(liveRegion).toBeInTheDocument();
+      expect(liveRegion).toBeEmptyDOMElement();
+    });
+
+    it('mostra o erro na mesma região viva que já existia antes', () => {
+      const { container, rerender } = render(<TextArea id="campo" />);
+      const liveRegion = container.querySelector('[aria-live="polite"]');
+
+      rerender(<TextArea id="campo" error errorMessage="Erro do formulário" />);
+
+      expect(container.querySelector('[aria-live="polite"]')).toBe(liveRegion);
+      expect(liveRegion).toHaveTextContent('Erro do formulário');
+      expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Erro do formulário');
+    });
+
+    it('aria-describedby aponta para o helperText renderizado', () => {
+      render(<TextArea id="campo" helperText="Texto de ajuda" />);
+
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'campo-helper');
+      expect(document.getElementById('campo-helper')).toHaveTextContent('Texto de ajuda');
+    });
+
+    it('aria-describedby aponta para a mensagem de erro renderizada', () => {
+      render(<TextArea id="campo" error errorMessage="Erro do formulário" />);
+
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'campo-error');
+      expect(document.getElementById('campo-error')).toHaveTextContent('Erro do formulário');
+    });
+
+    it('error sem errorMessage mantém helperText descrito com id de erro', () => {
+      render(<TextArea id="campo" error helperText="Texto de ajuda" />);
+
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'campo-error');
+      expect(document.getElementById('campo-error')).toHaveTextContent('Texto de ajuda');
+    });
+
     it('não exibe estado de erro quando error é undefined', () => {
       render(<TextArea error={undefined} />);
 
