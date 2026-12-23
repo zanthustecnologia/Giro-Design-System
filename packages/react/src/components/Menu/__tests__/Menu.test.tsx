@@ -370,6 +370,23 @@ describe('Menu', () => {
       });
     });
 
+    it('marca todos os itens informados em selectedItems', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems} selectedItems={[mockItems[0], mockItems[1]]}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      const item1 = (await screen.findByText('Item 1')).closest('div[role="menuitem"]');
+      const item2 = screen.getByText('Item 2').closest('div[role="menuitem"]');
+      expect(item1).toHaveAttribute('data-selected', 'true');
+      expect(item2).toHaveAttribute('data-selected', 'true');
+    });
+
     it('fecha o menu após selecionar um item', async () => {
       const onItemSelect = vi.fn();
       const user = userEvent.setup();

@@ -78,7 +78,7 @@ export interface MenuProps extends ScalableProps {
   onItemSelect?: (item: MenuItemProps) => void;
   
   /**
-   * Itens selecionados (modo controlado). O Menu é single-select: apenas um item é considerado.
+   * Itens selecionados (modo controlado). Todos os itens informados são marcados; cada clique seleciona um único item.
    * Quando informado, a seleção vem desta prop; quando omitido, o Menu guarda o último item clicado.
    */
   selectedItems?: MenuItemProps[];
