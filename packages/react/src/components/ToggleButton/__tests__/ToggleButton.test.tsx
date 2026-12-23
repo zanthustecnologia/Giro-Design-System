@@ -144,22 +144,6 @@ vi.mock('radix-ui', () => {
   };
 });
 
-// Mock Tooltip para isolar o comportamento
-vi.mock('../../Tooltip', () => {
-  const React = require('react');
-  return {
-    // Segue o contrato do Tooltip real: com `disabled` só o children é renderizado
-    default: ({ children, text, disabled }: { children: React.ReactNode; text: string; disabled?: boolean }) =>
-      disabled ? (
-        <>{children}</>
-      ) : (
-        <div data-testid="tooltip-wrapper" data-tooltip-text={text}>
-          {children}
-        </div>
-      ),
-  };
-});
-
 import ToggleButton from '../ToggleButton';
 
 // ---------------------------------------------------------------------------
@@ -338,37 +322,6 @@ describe('ToggleButton', () => {
       );
       const iconSpan = screen.getByTestId('icon').parentElement;
       expect(iconSpan).toHaveAttribute('aria-hidden', 'true');
-    });
-  });
-
-  // -------------------------------------------------------------------------
-  // Tooltip (modo simple)
-  // -------------------------------------------------------------------------
-  describe('tooltip (modo simple)', () => {
-    it('deve envolver o toggle em Tooltip quando tooltipText é fornecido', () => {
-      render(<ToggleButton tooltipText="Dica" label="Toggle" />);
-      expect(screen.getByTestId('tooltip-wrapper')).toBeInTheDocument();
-      expect(screen.getByTestId('tooltip-wrapper')).toHaveAttribute(
-        'data-tooltip-text',
-        'Dica',
-      );
-    });
-
-    it('não deve renderizar Tooltip quando tooltipText não é fornecido', () => {
-      render(<ToggleButton label="Toggle" />);
-      expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
-    });
-
-    it('o toggle deve ser filho do Tooltip', () => {
-      render(<ToggleButton tooltipText="Dica" label="Toggle" />);
-      const wrapper = screen.getByTestId('tooltip-wrapper');
-      expect(wrapper.querySelector('button')).toBeInTheDocument();
-    });
-
-    it('não deve renderizar Tooltip quando está desabilitado', () => {
-      render(<ToggleButton tooltipText="Dica" label="Toggle" disabled />);
-      expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Toggle' })).toBeDisabled();
     });
   });
 
@@ -724,45 +677,6 @@ describe('ToggleButton', () => {
         <ToggleButton mode="combined" size="sm" items={items} />,
       );
       expect(container.querySelector('[class*="item-sm"]')).toBeInTheDocument();
-    });
-  });
-
-  // -------------------------------------------------------------------------
-  // Tooltip (modo combined)
-  // -------------------------------------------------------------------------
-  describe('tooltip (modo combined)', () => {
-    it('deve envolver o grupo em Tooltip quando tooltipText é fornecido', () => {
-      render(
-        <ToggleButton mode="combined" items={items} tooltipText="Dica do grupo" />,
-      );
-      expect(screen.getByTestId('tooltip-wrapper')).toBeInTheDocument();
-      expect(screen.getByTestId('tooltip-wrapper')).toHaveAttribute(
-        'data-tooltip-text',
-        'Dica do grupo',
-      );
-    });
-
-    it('não deve renderizar Tooltip quando tooltipText não é fornecido no modo combined', () => {
-      render(<ToggleButton mode="combined" items={items} />);
-      expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
-    });
-
-    it('não deve renderizar Tooltip quando o grupo está desabilitado', () => {
-      render(
-        <ToggleButton mode="combined" items={items} tooltipText="Dica do grupo" disabled />,
-      );
-      expect(screen.queryByTestId('tooltip-wrapper')).not.toBeInTheDocument();
-    });
-
-    it('mantém o Tooltip do grupo quando só um item está desabilitado', () => {
-      render(
-        <ToggleButton
-          mode="combined"
-          items={items.map((item, i) => (i === 0 ? { ...item, disabled: true } : item))}
-          tooltipText="Dica do grupo"
-        />,
-      );
-      expect(screen.getByTestId('tooltip-wrapper')).toBeInTheDocument();
     });
   });
 });

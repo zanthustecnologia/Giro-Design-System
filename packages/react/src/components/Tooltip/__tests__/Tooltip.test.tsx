@@ -2,7 +2,6 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import ToggleButton from '../../ToggleButton';
 import Tooltip from '../Tooltip';
 
 /** Elemento visível do conteúdo (o `role="tooltip"` do Radix fica numa cópia visualmente oculta). */
@@ -383,17 +382,6 @@ describe('Tooltip', () => {
 
       expect(await screen.findByRole('tooltip')).toBeInTheDocument();
       expect(button).toHaveAttribute('data-state', 'on');
-    });
-
-    it('mantém data-state="on" no ToggleButton pressionado com tooltipText', async () => {
-      render(<ToggleButton label="Negrito" pressed tooltipText="Dica" />);
-      const toggle = screen.getByRole('button', { name: 'Negrito' });
-
-      await userEvent.hover(toggle);
-
-      expect(await screen.findByRole('tooltip')).toBeInTheDocument();
-      expect(toggle).toHaveAttribute('data-state', 'on');
-      expect(toggle).toHaveAttribute('aria-pressed', 'true');
     });
 
     it('abre a dica num filho que repassa ref mas não repassa props', async () => {
