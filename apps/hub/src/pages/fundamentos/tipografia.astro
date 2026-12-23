@@ -27,9 +27,9 @@ const ROLES = [
   { id: 'label', usage: 'Rótulos de campo, captions, badges e tags.' },
 ];
 const SIZES = ['lg', 'md', 'sm'];
-// Frase de amostra: o pedido mais velho do design e a resposta da geração Aicher, que é método.
-// Curta e com a graça no começo, porque nos tamanhos grandes a linha é cortada com reticências.
-const SAMPLE = 'Aumenta o logo? Aicher responderia com um grid.';
+// Pangrama completo, como nos espécimes das fundições: usa as 26 letras, com k, w e y.
+// Nos tamanhos grandes a linha é cortada com reticências e mostra só o começo.
+const SAMPLE = 'Fábrica de tipos: zelo exato, juízo, kerning, verve e um quê de whisky.';
 
 /** Variável CSS do token, só se ele existir (ex.: title não tem letter-spacing próprio). */
 const varIfExists = (path: string) => (getToken(path) ? `var(${cssVar(path)})` : undefined);
