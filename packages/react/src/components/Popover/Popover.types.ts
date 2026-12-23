@@ -39,6 +39,12 @@ export interface PopoverProps {
   /** Callback chamado quando o foco automático é ativado ao fechar o popover */
   onCloseAutoFocus?: (event: Event) => void;
 
+  /**
+   * Callback chamado quando Escape é pressionado com o popover aberto.
+   * Chame `event.preventDefault()` para impedir que o popover feche.
+   */
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+
   /** Quando `true`, exibe uma seta apontando para o trigger */
   showArrow?: boolean;
 

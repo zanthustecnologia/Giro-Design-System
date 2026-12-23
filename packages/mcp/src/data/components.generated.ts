@@ -668,9 +668,15 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "error",
+        "type": "boolean",
+        "required": false,
+        "description": "Sinaliza erro externo para controle via formulários (react-hook-form, formik, etc.)"
+      },
+      {
+        "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro a ser exibida"
+        "description": "Mensagem exibida no lugar do `helperText` quando `error` é `true`.\r\nTem prioridade sobre os erros internos de validação (\"Data inválida\", \"Data fora do intervalo\r\npermitido\"), como no `TextField`: prioridade erro externo > validação interna > `helperText`."
       },
       {
         "name": "minDate",
@@ -691,6 +697,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Define se o calendário pode ser aberto ao clicar/focar no campo"
       },
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "ID do campo de data (o `<input>`). Use com um `<label htmlFor>` externo ou para focar o campo.\r\nQuando omitido, é gerado automaticamente."
+      },
+      {
         "name": "'data-testid'",
         "type": "string",
         "required": false,
@@ -699,7 +711,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     ],
     "examples": [
       "<DatePicker \n  label=\"Data de nascimento\"\n  value={birthDate}\n  onChange={setBirthDate}\n  locale=\"pt-br\"\n/>",
-      "<DatePicker \n  label=\"Data de início\"\n  required\n  helperText=\"Selecione a data de início do projeto\"\n  minDate={new Date()}\n  calendarSide=\"right\"\n  error={errorMessage}\n/>"
+      "<DatePicker \n  label=\"Data de início\"\n  required\n  helperText=\"Selecione a data de início do projeto\"\n  minDate={new Date()}\n  calendarSide=\"right\"\n  error={!!errors.startDate}\n  errorMessage={errors.startDate?.message}\n/>"
     ],
     "keywords": [
       "datepicker",
@@ -1496,6 +1508,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "(event: Event) => void",
         "required": false,
         "description": "Callback chamado quando o foco automático é ativado ao fechar o popover"
+      },
+      {
+        "name": "onEscapeKeyDown",
+        "type": "(event: KeyboardEvent) => void",
+        "required": false,
+        "description": "Callback chamado quando Escape é pressionado com o popover aberto.\r\nChame `event.preventDefault()` para impedir que o popover feche."
       },
       {
         "name": "showArrow",

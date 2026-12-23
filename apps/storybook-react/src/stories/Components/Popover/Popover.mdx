@@ -75,6 +75,12 @@ O Popover pode conter ações simples como arquivamento ou exclusão, sem exigir
 
 <Canvas of={PopoverStories.ComConfirmacao} />
 
+### Interceptando o Esc
+
+Por padrão, `Esc` fecha o Popover. Use `onEscapeKeyDown` para reagir a ele e chame `event.preventDefault()` para manter o Popover aberto, por exemplo quando há texto digitado que seria perdido. No exemplo, com a nota preenchida, o `Esc` não fecha.
+
+<Canvas of={PopoverStories.InterceptandoEsc} />
+
 <div style={{ marginTop: '48px' }} />
 
 ## O que fazer e não fazer
