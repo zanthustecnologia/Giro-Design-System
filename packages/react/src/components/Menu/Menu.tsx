@@ -102,7 +102,7 @@ const Menu: React.FC<MenuProps> = ({
                 collisionPadding={20}
               >
                 {item.children!.map((childItem, childIndex) =>
-                  renderMenuItem(childItem, `${key}-${childIndex}`)
+                  renderMenuItem(childItem, `${key}-${getItemKey(childItem) || childIndex}`)
                 )}
               </DropdownMenu.SubContent>
             </DropdownMenu.Portal>
