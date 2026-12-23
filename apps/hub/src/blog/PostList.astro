@@ -22,6 +22,7 @@ const { posts, featured, categories, activeCategory, currentPage, lastPage, prev
 const heading = activeCategory ? `${CATEGORY_LABELS[activeCategory].many} do blog` : 'Blog do Giro Design System';
 const isEmpty = !featured && posts.length === 0;
 const featuredAuthor = featured && (await getAuthor(featured));
+const authors = await Promise.all(posts.map((post) => getAuthor(post)));
 ---
 
 <h1 class="sr-only">{heading}{currentPage > 1 ? `, página ${currentPage}` : ''}</h1>
@@ -68,7 +69,7 @@ const featuredAuthor = featured && (await getAuthor(featured));
         </article>
       </li>
     )}
-    {posts.map((post) => (
+    {posts.map((post, index) => (
       <li>
         <article class="post-card">
           <PostCover post={post} />
@@ -83,7 +84,7 @@ const featuredAuthor = featured && (await getAuthor(featured));
             </h2>
             <p class="post-card__desc">{post.data.description}</p>
             <p class="post-card__foot">
-              <span>{getReadingTime(post)} min de leitura</span>
+              <span>{authors[index]?.name} · {getReadingTime(post)} min de leitura</span>
             </p>
           </div>
         </article>
