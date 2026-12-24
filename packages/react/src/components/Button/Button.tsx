@@ -126,13 +126,13 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
       return (
         <>
           {!iconOnly && (
-            <span className={styles.buttonContentHidden} aria-hidden="true">
+            <span className={styles.buttonContentHidden}>
               {resolvedIcon && (iconPosition === 'left' || iconPosition === 'both') && (
-                <span className={styles.buttonIconLeft}>{resolvedIcon}</span>
+                <span className={styles.buttonIconLeft} aria-hidden="true">{resolvedIcon}</span>
               )}
               {children}
               {resolvedIcon && (iconPosition === 'right' || iconPosition === 'both') && (
-                <span className={styles.buttonIconRight}>{resolvedIcon}</span>
+                <span className={styles.buttonIconRight} aria-hidden="true">{resolvedIcon}</span>
               )}
             </span>
           )}
@@ -200,6 +200,9 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
       };
     }
     if (Component === 'button') {
+      // `loading` não usa `disabled` nativo: um <button disabled> perde o foco
+      // (vai para o <body>) e quem usa teclado se perde a cada envio. O clique,
+      // inclusive o da submissão implícita por Enter, já é cancelado no handleClick.
       return {
         type,
         disabled,

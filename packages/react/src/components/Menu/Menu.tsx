@@ -1,11 +1,11 @@
 import { ChevronRight16Filled } from '@fluentui/react-icons';
 import clsx from 'clsx';
 import { DropdownMenu } from 'radix-ui';
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 
 import Search from '../Search';
 import MenuItem from './components/MenuItem';
-import { useMenuLogic } from './hooks/useMenuLogic';
+import { getItemKey, useMenuLogic } from './hooks/useMenuLogic';
 import { useSearchLogic } from './hooks/useSearchLogic';
 import styles from './Menu.module.scss';
 import { MenuItemProps, MenuProps } from './Menu.types';
@@ -15,11 +15,6 @@ const Menu: React.FC<MenuProps> = ({
   children,
   onItemSelect,
   search,
-  enableInfiniteScroll,
-  onScrollEnd,
-  isLoadingMore,
-  onApiSearch,
-  enableApiSearch,
   selectedItems,
   onOpenChange,
   align = 'start',
@@ -27,17 +22,16 @@ const Menu: React.FC<MenuProps> = ({
   className,
   style,
   maxHeight = 400,
+  disabled = false,
   ...rest
 }) => {
   const itemsWrapperRef = useRef<HTMLDivElement>(null);
-  const hasReachedEndRef = useRef<boolean>(false);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const onScrollEndRef = useRef(onScrollEnd);
-  const isLoadingMoreRef = useRef(isLoadingMore);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const closedByPointerRef = useRef(false);
+  const suppressTooltipOnFocusRef = useRef(false);
 
+  const [openedByKeyboard, setOpenedByKeyboard] = useState(false);
   const [searchInput, setSearchInput] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
 
   const maxHeightStyle = typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight;
 
@@ -62,103 +56,21 @@ const Menu: React.FC<MenuProps> = ({
   const { filteredItems } = useSearchLogic({
     items,
     searchValue: searchInput,
-    searchTerm: searchTerm,
-    onApiSearch,
-    enableApiSearch,
   });
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setSearchInput(value);
-
-    if (value.trim() === '') {
-      setSearchTerm('');
-    }
+    setSearchInput(e.target.value);
   };
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     e.stopPropagation();
-    if (e.key === 'Enter') {
+    if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSearchTerm(searchInput);
+      itemsWrapperRef.current
+        ?.querySelector<HTMLElement>('[role="menuitem"]:not([data-disabled])')
+        ?.focus();
     }
   };
-
-  useEffect(() => {
-    onScrollEndRef.current = onScrollEnd;
-    isLoadingMoreRef.current = isLoadingMore;
-  }, [onScrollEnd, isLoadingMore]);
-
-  useEffect(() => {
-    if (!open || !enableInfiniteScroll) {
-      return;
-    }
-
-    const setupTimer = setTimeout(() => {
-      const container = itemsWrapperRef.current;
-      const sentinel = sentinelRef.current;
-      
-      if (!container || !sentinel) {
-        return;
-      }
-
-      observerRef.current = new IntersectionObserver(
-        ([entry]) => {
-          if (
-            entry.isIntersecting &&
-            !hasReachedEndRef.current &&
-            !isLoadingMoreRef.current &&
-            onScrollEndRef.current
-          ) {
-            hasReachedEndRef.current = true;
-            onScrollEndRef.current();
-          }
-        },
-        {
-          root: container,
-          threshold: 0.1,
-          rootMargin: '50px',
-        }
-      );
-
-      observerRef.current.observe(sentinel);
-    }, 50);
-    return () => {
-      clearTimeout(setupTimer);
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-        observerRef.current = null;
-      }
-    };
-  }, [open, enableInfiniteScroll]);
-
-  useEffect(() => {
-    if (!isLoadingMore && open && enableInfiniteScroll) {
-      hasReachedEndRef.current = false;
-    }
-  }, [isLoadingMore, open, enableInfiniteScroll]);
-
-  useEffect(() => {
-    if (!open || !enableInfiniteScroll || !onScrollEnd || isLoadingMore) {
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      const container = itemsWrapperRef.current;
-      if (!container) {
-        return;
-      }
-
-      const { scrollHeight, clientHeight } = container;
-      
-      if (scrollHeight <= clientHeight && !hasReachedEndRef.current) {
-        hasReachedEndRef.current = true;
-        onScrollEnd();
-      }
-    }, 200);
-
-    return () => clearTimeout(timer);
-  }, [open, enableInfiniteScroll, onScrollEnd, isLoadingMore, filteredItems.length]);
 
   const renderMenuItem = useCallback(
     (item: MenuItemProps, key: string | number) => {
@@ -190,7 +102,7 @@ const Menu: React.FC<MenuProps> = ({
                 collisionPadding={20}
               >
                 {item.children!.map((childItem, childIndex) =>
-                  renderMenuItem(childItem, `${key}-${childIndex}`)
+                  renderMenuItem(childItem, `${key}-${getItemKey(childItem) || childIndex}`)
                 )}
               </DropdownMenu.SubContent>
             </DropdownMenu.Portal>
@@ -209,18 +121,39 @@ const Menu: React.FC<MenuProps> = ({
     [handleItemSelect, isItemSelected]
   );
 
-  const closedByPointerRef = useRef(false);
-
   const handleOpenChange = (newOpen: boolean) => {
     setOpen(newOpen);
-    if (!newOpen) {
-      hasReachedEndRef.current = false;
-    }
+  };
+
+  // Ao fechar por mouse (seleção ou clique fora), o Radix devolve o foco ao trigger logo em
+  // seguida. O Tooltip do trigger abriria nesse foco; marcar o evento com preventDefault faz o
+  // Tooltip ignorá-lo sem impedir que o onFocus de quem usa o Menu (ou de outra lib) dispare.
+  const handleCloseAutoFocus = () => {
+    if (!closedByPointerRef.current) return;
+    closedByPointerRef.current = false;
+    suppressTooltipOnFocusRef.current = true;
+    // Proteção: se o foco não chegar ao trigger (ex.: desmontado ao fechar), a marca não
+    // pode valer para um foco futuro. O foco do Radix vem logo após este handler.
+    setTimeout(() => { suppressTooltipOnFocusRef.current = false; }, 0);
+  };
+
+  const handleTriggerFocus = (event: React.FocusEvent) => {
+    if (!suppressTooltipOnFocusRef.current) return;
+    suppressTooltipOnFocusRef.current = false;
+    event.preventDefault();
   };
 
   return (
     <DropdownMenu.Root open={open} onOpenChange={handleOpenChange}>
-      <DropdownMenu.Trigger asChild>{triggerWithScale}</DropdownMenu.Trigger>
+      <DropdownMenu.Trigger
+        asChild
+        disabled={disabled}
+        onPointerDown={() => setOpenedByKeyboard(false)}
+        onKeyDown={() => setOpenedByKeyboard(true)}
+        onFocus={handleTriggerFocus}
+      >
+        {triggerWithScale}
+      </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           className={clsx(styles.content, className)}
@@ -228,16 +161,21 @@ const Menu: React.FC<MenuProps> = ({
           sideOffset={8}
           align={align}
           onPointerDown={() => { closedByPointerRef.current = true; }}
-          onInteractOutside={() => { closedByPointerRef.current = true; }}
-          onCloseAutoFocus={(e) => {
-            if (closedByPointerRef.current) {
-              e.preventDefault();
-              closedByPointerRef.current = false;
-            }
-          }}
+          onPointerDownOutside={() => { closedByPointerRef.current = true; }}
+          onKeyDownCapture={() => { closedByPointerRef.current = false; }}
+          onCloseAutoFocus={handleCloseAutoFocus}
           onKeyDown={(e) => {
-            if (search) {
-              e.stopPropagation();
+            if (!search) return;
+            e.stopPropagation();
+
+            if (e.key === 'ArrowUp') {
+              const firstItem = itemsWrapperRef.current?.querySelector<HTMLElement>(
+                '[role="menuitem"]:not([data-disabled])'
+              );
+              if (firstItem && e.target === firstItem) {
+                e.preventDefault();
+                searchInputRef.current?.focus();
+              }
             }
           }}
           {...rest}
@@ -245,6 +183,10 @@ const Menu: React.FC<MenuProps> = ({
           {search && (
             <div className={styles.searchWrapper}>
               <Search
+                ref={searchInputRef}
+                // Foco só na abertura por teclado; o FocusScope do Radix não move o foco se já estiver dentro do conteúdo.
+                // eslint-disable-next-line jsx-a11y/no-autofocus
+                autoFocus={openedByKeyboard}
                 placeholder="Buscar"
                 onChange={handleSearchChange}
                 value={searchInput}
@@ -260,20 +202,10 @@ const Menu: React.FC<MenuProps> = ({
           >
             {filteredItems.length > 0 ? (
               filteredItems.map((item, index) =>
-                renderMenuItem(item, item.value || item.text || `item-${index}`)
+                renderMenuItem(item, getItemKey(item) || `item-${index}`)
               )
             ) : (
               <div className={styles.noResults}>Nenhum resultado encontrado</div>
-            )}
-            {enableInfiniteScroll && isLoadingMore && (
-              <div className={styles.loadingMore}>Carregando mais itens...</div>
-            )}
-            {enableInfiniteScroll && (
-              <div
-                ref={sentinelRef}
-                data-scroll-sentinel
-                style={{ height: '1px', visibility: 'hidden' }}
-              />
             )}
           </div>
         </DropdownMenu.Content>

@@ -117,14 +117,14 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
     );
 
     const showCustomIcon = (inputValue.trim().length === 0 || !isFocused) && icon;
-    const showClearIcon = isFocused && inputValue.trim().length > 0;
+    const showClearIcon = !disabled && isFocused && inputValue.trim().length > 0;
     const hasError = Boolean(inputError) || Boolean(error);
-    const displayHelperText = (error ? errorMessage : undefined) || inputError || helperText || '\u00A0';
-    const helperId = (inputError || error)
-      ? `${componentId}-error`
-      : helperText
-        ? `${componentId}-helper`
-        : undefined;
+    // Prioridade: erro externo (error + errorMessage) > validação interna > helperText
+    const errorText = (error ? errorMessage : undefined) || inputError;
+    const helperContent = errorText || helperText;
+    const helperId = helperContent
+      ? `${componentId}-${hasError ? 'error' : 'helper'}`
+      : undefined;
 
     const containerStyle = { '--giro-scale': scale } as React.CSSProperties;
 
@@ -132,7 +132,6 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
       [styles.attachedToVirtualKeyboard]: attachedToVirtualKeyboard,
       [styles.disabled]: disabled,
       [styles.error]: hasError,
-      [styles.errorWithMessage]: !!errorMessage,
     });
 
     return (
@@ -195,15 +194,18 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>((
             )}
           </div>
 
-          {((error && errorMessage) || inputError || helperText) && (  
-            <span
-              id={helperId}
-              className={styles.helperText}
-              aria-live={hasError ? 'polite' : undefined}
-            >
-              {displayHelperText}
-            </span>
-          )}
+          {/*
+            Região viva sempre montada: o leitor de tela só anuncia mudanças numa região
+            que já existia antes do conteúdo chegar. Vazia, ela não ocupa espaço (:empty no SCSS),
+            e o aria-describedby só aponta para ela quando há texto.
+          */}
+          <span
+            id={helperId}
+            className={styles.helperText}
+            aria-live="polite"
+          >
+            {helperContent}
+          </span>
         </div>
 
         {(virtualKeyboard === 'default' || virtualKeyboard === 'numeric') && (
