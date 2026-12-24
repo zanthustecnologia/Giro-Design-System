@@ -124,6 +124,13 @@ vi.mock('radix-ui', () => {
     },
   };
 
+  // Usado pelo Tooltip para repassar ref e props ao filho
+  const Slot = {
+    Root: React.forwardRef(({ children, ...rest }: any, ref: any) =>
+      React.isValidElement(children) ? React.cloneElement(children, { ref, ...rest }) : children
+    ),
+  };
+
   const Checkbox = {
     Root: React.forwardRef(({ checked, onCheckedChange, disabled, id, children, ...rest }: any, ref: any) => {
       return React.createElement('button', {
@@ -161,6 +168,7 @@ vi.mock('radix-ui', () => {
     },
     Label,
     Tooltip,
+    Slot,
     RadioGroup: {
       Root: () => null,
       Item: () => null,

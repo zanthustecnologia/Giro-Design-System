@@ -212,22 +212,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
     return {};
   };
 
-  // O Tooltip continua montado durante `loading`: removê-lo muda a árvore, o React
-  // recria o <button> e o foco vai para o <body>.
-  if (tooltipText) {
-    return (
-      <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign}>
-        <Component
-          {...baseProps}
-          {...getNavigationProps()}
-        >
-          {renderContent()}
-        </Component>
-      </Tooltip>
-    );
-  }
-
-  return (
+  const content = (
     <Component
       {...baseProps}
       {...getNavigationProps()}
@@ -235,6 +220,14 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
       {renderContent()}
     </Component>
   );
+
+  // O Tooltip fica sempre montado quando há `tooltipText` e só é desligado em
+  // `loading`/`disabled`: trocar a árvore remontaria o botão e tiraria o foco.
+  return tooltipText ? (
+    <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled || loading} asChild>
+      {content}
+    </Tooltip>
+  ) : content;
 });
 
 Button.displayName = 'Button';
