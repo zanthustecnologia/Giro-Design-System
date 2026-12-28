@@ -41,10 +41,13 @@ export default function MobileMenu() {
         title="Menu"
         customWidth="320px"
         footer={
-          // O feedback abre sobre a página (FeedbackDialog): o menu fecha antes.
-          <Button href={FEEDBACK_URL} external fullWidth data-feedback-open onClick={() => setOpen(false)}>
-            Enviar feedback
-          </Button>
+          // O feedback abre sobre a página (FeedbackDialog): o menu fecha antes. O rodapé do
+          // Drawer não tem respiro próprio; o .mobile-menu__footer dá a margem do corpo.
+          <div className="mobile-menu__footer">
+            <Button href={FEEDBACK_URL} external variant="outlined" size="sm" data-feedback-open onClick={() => setOpen(false)}>
+              Enviar feedback
+            </Button>
+          </div>
         }
       >
         <nav className="mobile-menu" aria-label="Menu principal">

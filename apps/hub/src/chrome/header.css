@@ -250,7 +250,11 @@
 .mobile-menu__group {
   display: flex;
   flex-direction: column;
-  padding: var(--space-stack-sm) 0;
+  padding: var(--space-stack-md) 0;
+}
+
+.mobile-menu__group:first-child {
+  padding-top: 0;
 }
 
 .mobile-menu__group + .mobile-menu__group {
@@ -258,7 +262,7 @@
 }
 
 .mobile-menu__heading {
-  margin: 0 0 var(--space-stack-xs);
+  margin: 0 0 var(--space-stack-2xs);
   font-size: var(--font-size-label-sm);
   font-weight: var(--font-weight-label-strong);
   color: var(--color-text-secondary);
@@ -271,23 +275,50 @@
 }
 
 .mobile-menu__subheading {
-  margin: var(--space-stack-sm) 0 var(--space-stack-xs);
+  margin: var(--space-stack-md) 0 var(--space-stack-2xs);
   font-size: var(--font-size-label-sm);
   font-weight: var(--font-weight-label);
   color: var(--color-text-secondary);
 }
 
+/*
+ * Cada link é uma linha como as do menu do topo: 12px de respiro, cantos arredondados e
+ * fundo ao passar. A margem negativa mantém o texto alinhado aos títulos.
+ */
 .mobile-menu a:not([class*='button']) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-inset-xs) 0;
-  font-size: var(--font-size-body-md);
+  margin: 0 calc(-1 * var(--space-inset-sm));
+  padding: var(--space-inset-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label);
   color: var(--color-text-primary);
+  text-decoration: none;
 }
 
-.mobile-menu a[aria-current] {
-  font-weight: var(--font-weight-label-strong);
+.mobile-menu a:not([class*='button']):hover {
+  background: var(--color-surface-subtle);
+}
+
+.mobile-menu a:not([class*='button']):focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: -2px;
+}
+
+/* A página atual, sublinhada como no menu do topo. */
+.mobile-menu a[aria-current] span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* O botão fica do tamanho do texto, como os botões do topo. */
+.mobile-menu__footer {
+  display: flex;
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 /*
