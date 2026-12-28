@@ -109,6 +109,49 @@ describe('Select: teclado com Radix real', () => {
     expect(onValueChange).toHaveBeenCalledWith('c2');
   });
 
+  describe('lista mista (itens com filhos e itens simples, sem busca)', () => {
+    const mixed: SelectItemProps[] = [
+      ...nested,
+      { value: 's1', text: 'Simples 1' },
+      { value: 's2', text: 'Simples 2' },
+    ];
+
+    it('sem seleção, começa no primeiro item-pai e as setas seguem a ordem da lista', async () => {
+      const user = userEvent.setup();
+      render(<Select items={mixed} variant="text" label="Campo" />);
+
+      await openWithKeyboard(user);
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Pai 1' })).toHaveFocus());
+
+      await user.keyboard('{ArrowDown}');
+      expect(screen.getByRole('button', { name: 'Pai 2' })).toHaveFocus();
+
+      await user.keyboard('{ArrowDown}');
+      expect(screen.getByRole('option', { name: 'Simples 1' })).toHaveFocus();
+    });
+
+    it('com um item simples selecionado, começa nele', async () => {
+      const user = userEvent.setup();
+      render(<Select items={mixed} variant="text" label="Campo" value="s2" />);
+
+      await openWithKeyboard(user);
+      await waitFor(() => expect(screen.getByRole('option', { name: 'Simples 2' })).toHaveFocus());
+
+      await user.keyboard('{ArrowUp}');
+      expect(screen.getByRole('option', { name: 'Simples 1' })).toHaveFocus();
+    });
+
+    it('com o selecionado dentro de um pai recolhido, começa nesse pai', async () => {
+      const user = userEvent.setup();
+      render(<Select items={mixed} variant="text" label="Campo" value="c3" />);
+
+      await openWithKeyboard(user);
+      const parent2 = screen.getByRole('button', { name: 'Pai 2' });
+      await waitFor(() => expect(parent2).toHaveFocus());
+      expect(parent2).toHaveAttribute('aria-expanded', 'false');
+    });
+  });
+
   it('variante checkbox: Espaço marca a opção focada sem fechar a lista', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();

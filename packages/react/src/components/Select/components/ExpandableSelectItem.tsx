@@ -8,6 +8,9 @@ import styles from '../Select.module.scss';
 import type { SelectItemProps, SelectVariant } from '../Select.types';
 
 
+const containsValue = (item: SelectItemProps, values: string[]): boolean =>
+  (item.children ?? []).some((child) => values.includes(child.value) || containsValue(child, values));
+
 interface ExpandableSelectItemProps {
   item: SelectItemProps;
   variant: SelectVariant;
@@ -27,6 +30,8 @@ const ExpandableSelectItem: React.FC<ExpandableSelectItemProps> = ({
   const hasChildren = item.children && item.children.length > 0;
   const isSelected = selectedValues.includes(item.value);
   const isCheckboxLeaf = variant === 'checkbox' && !hasChildren;
+  // Pai recolhido com o selecionado dentro: o Select foca este pai ao abrir.
+  const containsSelected = hasChildren && !isExpanded && containsValue(item, selectedValues);
 
   const handleClick = (e: React.SyntheticEvent) => {
     if (hasChildren) {
@@ -79,6 +84,7 @@ const ExpandableSelectItem: React.FC<ExpandableSelectItemProps> = ({
           aria-selected={hasChildren ? undefined : isSelected}
           aria-disabled={!hasChildren && item.disabled ? true : undefined}
           data-select-row=""
+          data-contains-selected={containsSelected || undefined}
           data-disabled={item.disabled || undefined}
           data-selected={isSelected && !hasChildren && !isCheckboxLeaf ? 'true' : undefined}
           data-testid={`select-item-${item.value}`}

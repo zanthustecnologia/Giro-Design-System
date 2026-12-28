@@ -57,6 +57,7 @@ const Select: React.FC<SelectProps> = ({
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   const hasReachedEndRef = useRef<boolean>(false);
   const wasLoadingMoreRef = useRef<boolean>(false);
+  const initialFocusPendingRef = useRef<boolean>(false);
   const isApiSearch = Boolean(onApiSearch);
   // `enableInfiniteScroll` (depreciada) só serve para desligar: com `false`, ignora o `onScrollEnd`.
   const isInfiniteScroll = Boolean(onScrollEnd) && enableInfiniteScroll !== false;
@@ -99,6 +100,11 @@ const Select: React.FC<SelectProps> = ({
       viewport.removeEventListener('scroll', handleScroll);
     };
   }, [viewport, isInfiniteScroll, onScrollEnd, isLoadingMore, hasMore]);
+
+  // Arma a correção do foco inicial a cada abertura (ver handleContentFocus).
+  useEffect(() => {
+    initialFocusPendingRef.current = state.isOpen;
+  }, [state.isOpen]);
 
   useEffect(() => {
     if (state.isOpen && isInfiniteScroll) {
@@ -227,14 +233,25 @@ const Select: React.FC<SelectProps> = ({
     rows[nextIndex].focus();
   };
 
+  // O Radix foca o `Select.Item` selecionado ou, sem seleção, o primeiro `Select.Item`,
+  // e não conhece as linhas próprias (itens-pai e checkbox). Por isso o primeiro foco
+  // de cada abertura é corrigido aqui; depois dele, setas e mouse seguem livres.
   const handleContentFocus = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (!hasCustomRows || search || e.target !== e.currentTarget) return;
+    if (!initialFocusPendingRef.current) return;
+    initialFocusPendingRef.current = false;
+    if (!hasCustomRows || search) return;
 
     const rows = getNavigableRows(e.currentTarget);
-    const initialRow = rows.find(
-      (row) => row.getAttribute('aria-selected') === 'true' || row.getAttribute('data-selected') === 'true'
-    ) ?? rows[0];
-    initialRow?.focus();
+    const initialRow =
+      rows.find(
+        (row) =>
+          row.getAttribute('aria-selected') === 'true' ||
+          row.getAttribute('data-selected') === 'true' ||
+          row.getAttribute('data-state') === 'checked'
+      ) ??
+      rows.find((row) => row.hasAttribute('data-contains-selected')) ??
+      rows[0];
+    if (initialRow && initialRow !== e.target) initialRow.focus();
   };
 
   return (
