@@ -10,7 +10,7 @@
       "alert":      { "value": "{color.feedback.alert.300}",   "type": "color" },
       "onInverse": {
         "brand":    { "value": "{color.brand.primary.500}",    "type": "color" },
-        "success":  { "value": "{color.feedback.success.800}", "type": "color" },
+        "success":  { "value": "{color.feedback.success.600}", "type": "color" },
         "alert":    { "value": "{color.feedback.alert.700}",   "type": "color" }
       }
     }

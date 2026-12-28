@@ -54,7 +54,7 @@ Conteúdo textual da interface.
 | `text.brand` | `color.brand.primary.500` | Texto de marca |
 | `text.onBrand` | `color.brand.primary.on` | Texto sobre surface de marca |
 | `text.onSecondary` | `color.brand.secondary.on` | Texto sobre surface secundária |
-| `text.success` | `color.feedback.success.800` | Texto contextual positivo |
+| `text.success` | `color.feedback.success.600` | Texto contextual positivo |
 | `text.onSuccess` | `color.neutral.900` | Texto sobre surface de sucesso |
 | `text.alert` | `color.feedback.alert.700` | Texto contextual de alerta |
 | `text.onAlert` | `color.neutral.0` | Texto sobre surface de alerta |
@@ -74,7 +74,7 @@ Espelha a hierarquia de `text`.
 | `icon.brand` | `color.brand.primary.500` | Ícone de marca |
 | `icon.onBrand` | `color.brand.primary.on` | Ícone sobre surface de marca |
 | `icon.onSecondary` | `color.brand.secondary.on` | Ícone sobre surface secundária |
-| `icon.success` | `color.feedback.success.800` | Ícone contextual positivo |
+| `icon.success` | `color.feedback.success.600` | Ícone contextual positivo |
 | `icon.onSuccess` | `color.neutral.900` | Ícone sobre surface de sucesso |
 | `icon.alert` | `color.feedback.alert.700` | Ícone contextual de alerta |
 | `icon.onAlert` | `color.neutral.0` | Ícone sobre surface de alerta |
@@ -153,10 +153,10 @@ Os valores do tema escuro ficam em `src/themes/dark/` e sobrescrevem apenas toke
 - **Entry point:** `giro-tokens.css` já inclui `themes/dark.css`; sem o atributo, nada muda.
 - **Elementos nativos:** `giro-tokens.css` também inclui `themes/color-scheme.css` (mantido à mão), que define `color-scheme: dark` junto com o atributo. Barras de rolagem, campos de data e cor e preenchimento automático do navegador acompanham o tema.
 - **Barras de rolagem dos componentes:** finas, com `color.border.strong` no indicador (token `<componente>.scrollbar.thumb`).
-- **Ação primária:** usa os mesmos tons do tema claro (`primary.500`, hover `primary.300`, pressed `primary.700`) com conteúdo `onBrand` (`brand.primary.on`, branco por padrão).
+- **Ação primária:** sobe um tom em relação ao claro (`primary.400`, hover `primary.500`, pressed `primary.600`), com conteúdo `onBrand` (`brand.primary.on`, branco por padrão).
 - **Camadas neutras:** espelham a escada do tema claro com passos curtos a partir do fundo `neutral.900`: `surface.subtle`/`background.subtle` → `neutral.875`, `surface.sunken` e `border.subtle`/`border.disabled` → `neutral.850`, `surface.pressed` e `border.default` → `neutral.825`, `border.strong` → `neutral.700`. Os tons 825/850/875 existem só para o tema escuro.
 - **Scrim** não muda entre temas.
-- **Sucesso suave** usa `color.feedback.success.900` (tom exclusivo do escuro).
+- **Sucesso suave** usa `color.feedback.success.700`, como a marca e o alerta usam o `700` delas.
 
 ---
 
@@ -165,7 +165,7 @@ Os valores do tema escuro ficam em `src/themes/dark/` e sobrescrevem apenas toke
 Valores ajustados para atender a WCAG 2.2 AA no tema claro (texto 4,5:1; foco e ícones 3:1):
 
 - `focus.ring.default` → `neutral.700` (3,5:1 sobre branco).
-- `text.success` e `icon.success` → `feedback.success.800` (#0C784B), tom criado para texto e ícone (5,5:1 sobre branco; 4,7:1 sobre `surface.success.subtle`).
+- `text.success` e `icon.success` → `feedback.success.600` (#0C784B), tom criado para texto e ícone (5,5:1 sobre branco; 4,7:1 sobre `surface.success.subtle`).
 - `text.onSuccess` e `icon.onSuccess` → `neutral.900`: conteúdo escuro sobre o verde claro de `surface.success.default` (12,1:1).
 - `surface.alert.default` → `feedback.alert.700`: o texto branco passa de 4,4:1 para 7,0:1.
 - `text.placeholder` → `neutral.800` (7,8:1). Também usado em textos de ajuda.

@@ -64,6 +64,19 @@ void main() {
       expect(_orange.palette(Brightness.dark).brandPrimary400, isNot(const Color(0xFF435EF6)));
     });
 
+    test('tons intermediários: meio a meio dos vizinhos, com o mesmo hex dos tokens', () {
+      final giro = GiroBrand.giro.palette(Brightness.light);
+      expect(giro.brandPrimary200, const Color(0xFF8DAFFD));
+      expect(giro.brandSecondary200, const Color(0xFFE1FFB9));
+      expect(giro.brandSecondary400, const Color(0xFFB0EC62));
+      expect(giro.feedbackAlert200, const Color(0xFFFF9EB7));
+      expect(giro.feedbackAlert400, const Color(0xFFF4496C));
+      expect(giro.feedbackAlert600, const Color(0xFFCE1239));
+      expect(giro.feedbackSuccess200, const Color(0xFF97F7D5));
+      expect(giro.feedbackSuccess400, const Color(0xFF3BF1AF));
+      expect(_orange.palette(Brightness.light).brandPrimary200, const Color(0xFFFFB785));
+    });
+
     test('keepColorScheme mantém o esquema e o fundo do app', () {
       final base = ThemeData.from(colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00897B)));
       final theme = applyGiroTheme(base, keepColorScheme: true);

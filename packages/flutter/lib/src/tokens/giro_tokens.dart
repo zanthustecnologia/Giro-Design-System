@@ -329,6 +329,7 @@ abstract final class GiroTokens {
 class GiroPalette {
   const GiroPalette({
     this.brandPrimary100 = const Color(0xFFCADAFF),
+    this.brandPrimary200 = const Color(0xFF8DAFFD),
     this.brandPrimary300 = const Color(0xFF4F83FB),
     this.brandPrimary400 = const Color(0xFF435EF6),
     this.brandPrimary500 = const Color(0xFF3B45F2),
@@ -336,21 +337,27 @@ class GiroPalette {
     this.brandPrimary700 = const Color(0xFF0D1874),
     this.brandPrimaryOn = const Color(0xFFFFFFFF),
     this.brandSecondary100 = const Color(0xFFEEFFD8),
+    this.brandSecondary200 = const Color(0xFFE1FFB9),
     this.brandSecondary300 = const Color(0xFFD3FF9A),
+    this.brandSecondary400 = const Color(0xFFB0EC62),
     this.brandSecondary500 = const Color(0xFF8CD92A),
     this.brandSecondary600 = const Color(0xFF7FC721),
     this.brandSecondary700 = const Color(0xFF549500),
     this.brandSecondaryOn = const Color(0xFF111119),
     this.feedbackAlert100 = const Color(0xFFFFC7D8),
+    this.feedbackAlert200 = const Color(0xFFFF9EB7),
     this.feedbackAlert300 = const Color(0xFFFF7495),
+    this.feedbackAlert400 = const Color(0xFFF4496C),
     this.feedbackAlert500 = const Color(0xFFE81E42),
+    this.feedbackAlert600 = const Color(0xFFCE1239),
     this.feedbackAlert700 = const Color(0xFFB4052F),
     this.feedbackSuccess100 = const Color(0xFFC1FAE6),
+    this.feedbackSuccess200 = const Color(0xFF97F7D5),
     this.feedbackSuccess300 = const Color(0xFF6CF4C3),
+    this.feedbackSuccess400 = const Color(0xFF3BF1AF),
     this.feedbackSuccess500 = const Color(0xFF0AED9B),
-    this.feedbackSuccess700 = const Color(0xFF0AB16B),
-    this.feedbackSuccess800 = const Color(0xFF0C784B),
-    this.feedbackSuccess900 = const Color(0xFF0A4D33),
+    this.feedbackSuccess600 = const Color(0xFF0C784B),
+    this.feedbackSuccess700 = const Color(0xFF0A4D33),
     this.neutral0 = const Color(0xFFFFFFFF),
     this.neutral100 = const Color(0xFFF5F5FA),
     this.neutral200 = const Color(0xFFE8E8EE),
@@ -366,6 +373,11 @@ class GiroPalette {
 
   /// `--color-brand-primary-100`
   final Color brandPrimary100;
+
+  /// `--color-brand-primary-200`
+  ///
+  /// Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa.
+  final Color brandPrimary200;
 
   /// `--color-brand-primary-300`
   final Color brandPrimary300;
@@ -394,8 +406,18 @@ class GiroPalette {
   /// `--color-brand-secondary-100`
   final Color brandSecondary100;
 
+  /// `--color-brand-secondary-200`
+  ///
+  /// Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa.
+  final Color brandSecondary200;
+
   /// `--color-brand-secondary-300`
   final Color brandSecondary300;
+
+  /// `--color-brand-secondary-400`
+  ///
+  /// Meio a meio do 300 com o 500. Completa a escala; nenhum papel usa.
+  final Color brandSecondary400;
 
   /// `--color-brand-secondary-500`
   final Color brandSecondary500;
@@ -416,11 +438,26 @@ class GiroPalette {
   /// `--color-feedback-alert-100`
   final Color feedbackAlert100;
 
+  /// `--color-feedback-alert-200`
+  ///
+  /// Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa.
+  final Color feedbackAlert200;
+
   /// `--color-feedback-alert-300`
   final Color feedbackAlert300;
 
+  /// `--color-feedback-alert-400`
+  ///
+  /// Meio a meio do 300 com o 500. Completa a escala; nenhum papel usa.
+  final Color feedbackAlert400;
+
   /// `--color-feedback-alert-500`
   final Color feedbackAlert500;
+
+  /// `--color-feedback-alert-600`
+  ///
+  /// Meio a meio do 500 com o 700. Completa a escala; nenhum papel usa.
+  final Color feedbackAlert600;
 
   /// `--color-feedback-alert-700`
   final Color feedbackAlert700;
@@ -428,20 +465,27 @@ class GiroPalette {
   /// `--color-feedback-success-100`
   final Color feedbackSuccess100;
 
+  /// `--color-feedback-success-200`
+  ///
+  /// Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa.
+  final Color feedbackSuccess200;
+
   /// `--color-feedback-success-300`
   final Color feedbackSuccess300;
+
+  /// `--color-feedback-success-400`
+  ///
+  /// Meio a meio do 300 com o 500. Completa a escala; nenhum papel usa.
+  final Color feedbackSuccess400;
 
   /// `--color-feedback-success-500`
   final Color feedbackSuccess500;
 
+  /// `--color-feedback-success-600`
+  final Color feedbackSuccess600;
+
   /// `--color-feedback-success-700`
   final Color feedbackSuccess700;
-
-  /// `--color-feedback-success-800`
-  final Color feedbackSuccess800;
-
-  /// `--color-feedback-success-900`
-  final Color feedbackSuccess900;
 
   /// `--color-neutral-0`
   final Color neutral0;
@@ -577,7 +621,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         iconBrand: p.brandPrimary500,
         iconOnBrand: p.brandPrimaryOn,
         iconOnSecondary: p.brandSecondaryOn,
-        iconSuccess: p.feedbackSuccess800,
+        iconSuccess: p.feedbackSuccess600,
         iconOnSuccess: p.neutral900,
         iconAlert: p.feedbackAlert700,
         iconOnAlert: p.neutral0,
@@ -617,7 +661,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         textBrand: p.brandPrimary500,
         textOnBrand: p.brandPrimaryOn,
         textOnSecondary: p.brandSecondaryOn,
-        textSuccess: p.feedbackSuccess800,
+        textSuccess: p.feedbackSuccess600,
         textOnSuccess: p.neutral900,
         textAlert: p.feedbackAlert700,
         textOnAlert: p.neutral0,
@@ -629,7 +673,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         backgroundSubtle: p.neutral875,
         backgroundInverse: p.neutral0,
         backgroundBrandSubtle: p.brandPrimary700,
-        backgroundSuccessSubtle: p.feedbackSuccess900,
+        backgroundSuccessSubtle: p.feedbackSuccess700,
         backgroundAlertSubtle: p.feedbackAlert700,
         borderSubtle: p.neutral850,
         borderDefault: p.neutral825,
@@ -653,7 +697,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         iconAlert: p.feedbackAlert300,
         iconOnAlert: p.neutral0,
         iconOnInverseBrand: p.brandPrimary500,
-        iconOnInverseSuccess: p.feedbackSuccess800,
+        iconOnInverseSuccess: p.feedbackSuccess600,
         iconOnInverseAlert: p.feedbackAlert700,
         interactivePrimaryDefault: p.brandPrimary400,
         interactivePrimaryHover: p.brandPrimary500,
@@ -677,7 +721,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         surfaceBrandDefault: p.brandPrimary500,
         surfaceBrandSubtle: p.brandPrimary700,
         surfaceSuccessDefault: p.feedbackSuccess500,
-        surfaceSuccessSubtle: p.feedbackSuccess900,
+        surfaceSuccessSubtle: p.feedbackSuccess700,
         surfaceAlertDefault: p.feedbackAlert700,
         surfaceAlertSubtle: p.feedbackAlert700,
         textPrimary: p.neutral0,

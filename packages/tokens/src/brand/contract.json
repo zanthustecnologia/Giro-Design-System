@@ -1,6 +1,6 @@
 {
   "$description": "Contrato de marca do Giro: os tokens core que o produto pode trocar e os pares de cor que a marca precisa sustentar. Fonte única para o README, o Playground de temas do Hub e o GiroBrand do Flutter. Mudou a lista de tokens → nova versão. Um passo com { \"mix\": [a, b, t] } tem cálculo próprio: se a marca não o informar, ele é a mistura do passo a com t do passo b, em sRGB.",
-  "version": 4,
+  "version": 5,
   "minContrast": 4.5,
   "font": {
     "token": "font.family.primary",
@@ -14,6 +14,7 @@
       "token": "color.brand.primary",
       "steps": [
         ["100", "Fundo suave"],
+        ["200", "Tom intermediário", { "mix": ["100", "300", 0.5] }],
         ["300", "Texto, ícone e borda no escuro"],
         ["400", "Ação no escuro", { "mix": ["500", "300", 0.4] }],
         ["500", "Principal; hover no escuro"],
@@ -39,7 +40,9 @@
       "token": "color.brand.secondary",
       "steps": [
         ["100", "Fundo suave"],
+        ["200", "Tom intermediário", { "mix": ["100", "300", 0.5] }],
         ["300", "Texto, ícone e borda no escuro"],
+        ["400", "Tom intermediário", { "mix": ["300", "500", 0.5] }],
         ["500", "Principal"],
         ["600", "Hover"],
         ["700", "Pressionado; fundo suave no escuro"],
@@ -58,18 +61,19 @@
       "token": "color.feedback.success",
       "steps": [
         ["100", "Fundo suave"],
+        ["200", "Tom intermediário", { "mix": ["100", "300", 0.5] }],
         ["300", "Texto e ícone no escuro"],
+        ["400", "Tom intermediário", { "mix": ["300", "500", 0.5] }],
         ["500", "Fundo de destaque"],
-        ["700", "Tom escuro"],
-        ["800", "Texto e ícone no claro"],
-        ["900", "Fundo suave no escuro"]
+        ["600", "Texto e ícone no claro"],
+        ["700", "Fundo suave no escuro"]
       ],
       "checks": [
         { "label": "Texto sobre sucesso (escuro sobre 500)", "theme": "both", "fg": "{color.text.onSuccess}", "bg": "500" },
-        { "label": "Texto de sucesso (800 sobre o fundo)", "theme": "light", "fg": "800", "bg": "{color.background.default}" },
+        { "label": "Texto de sucesso (600 sobre o fundo)", "theme": "light", "fg": "600", "bg": "{color.background.default}" },
         { "label": "Texto de sucesso (300 sobre o fundo)", "theme": "dark", "fg": "300", "bg": "{color.background.default}" },
         { "label": "Chip e aviso (texto sobre o 100)", "theme": "light", "fg": "{color.text.primary}", "bg": "100" },
-        { "label": "Chip e aviso (texto sobre o 900)", "theme": "dark", "fg": "{color.text.primary}", "bg": "900" }
+        { "label": "Chip e aviso (texto sobre o 700)", "theme": "dark", "fg": "{color.text.primary}", "bg": "700" }
       ]
     },
     {
@@ -79,8 +83,11 @@
       "token": "color.feedback.alert",
       "steps": [
         ["100", "Fundo suave"],
+        ["200", "Tom intermediário", { "mix": ["100", "300", 0.5] }],
         ["300", "Texto, ícone e ação no escuro"],
+        ["400", "Tom intermediário", { "mix": ["300", "500", 0.5] }],
         ["500", "Ação no claro"],
+        ["600", "Tom intermediário", { "mix": ["500", "700", 0.5] }],
         ["700", "Texto e ícone no claro; fundo de destaque"]
       ],
       "checks": [

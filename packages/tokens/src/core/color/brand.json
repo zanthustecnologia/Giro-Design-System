@@ -6,6 +6,11 @@
           "value": "#CADAFF",
           "type": "color"
         },
+        "200": {
+          "value": "#8DAFFD",
+          "type": "color",
+          "comment": "Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa."
+        },
         "300": {
           "value": "#4F83FB",
           "type": "color"
@@ -39,9 +44,19 @@
           "value": "#EEFFD8",
           "type": "color"
         },
+        "200": {
+          "value": "#E1FFB9",
+          "type": "color",
+          "comment": "Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa."
+        },
         "300": {
           "value": "#D3FF9A",
           "type": "color"
+        },
+        "400": {
+          "value": "#B0EC62",
+          "type": "color",
+          "comment": "Meio a meio do 300 com o 500. Completa a escala; nenhum papel usa."
         },
         "500": {
           "value": "#8CD92A",

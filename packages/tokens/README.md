@@ -84,7 +84,7 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
 
 O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contraste e a versão) fica em `src/brand/contract.json`. Dele saem o `build/brand/contract.json`, lido pelo Playground de temas do Hub, e o `GiroBrand` do Flutter.
 
-**Versão do contrato: 4.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. A versão 4 incluiu o tom `400` da primária, a ação no tema escuro. Os arquivos das versões anteriores continuam valendo, mas um arquivo sem o `400` deixa o botão do tema escuro no azul do Giro: exporte a marca de novo no Playground de temas, ou acrescente o `400` (60% do `500` com 40% do `300`). Quando a lista de tokens abaixo mudar, a versão sobe.
+**Versão do contrato: 5.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. A versão 4 incluiu o tom `400` da primária, a ação no tema escuro. Os arquivos das versões anteriores continuam valendo, mas um arquivo sem o `400` deixa o botão do tema escuro no azul do Giro: exporte a marca de novo no Playground de temas, ou acrescente o `400` (60% do `500` com 40% do `300`). A versão 5 deixou as quatro escalas com os mesmos tons, de `100` a `700`: entraram tons intermediários, opcionais, e o sucesso foi renumerado (o `800` virou `600`, o `900` virou `700` e o `700` antigo saiu). O Playground converte sozinho um `brand.json` antigo; num `brand.css` escrito à mão, troque os números do sucesso. Quando a lista de tokens abaixo mudar, a versão sobe.
 
 ```css
 @import '@giro-ds/tokens/build/css/giro-tokens.css';
@@ -92,6 +92,7 @@ O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contra
 /* Marca do produto — sempre depois do import do Giro */
 :root {
   --color-brand-primary-100: #FFE3CC;
+  --color-brand-primary-200: #FFB785;
   --color-brand-primary-300: #FF8A3D;
   --color-brand-primary-400: #F76E1B;
   --color-brand-primary-500: #F25C05;
@@ -100,7 +101,9 @@ O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contra
   --color-brand-primary-on: #FFFFFF;
 
   --color-brand-secondary-100: #EEFFD8;
+  --color-brand-secondary-200: #E1FFB9;
   --color-brand-secondary-300: #D3FF9A;
+  --color-brand-secondary-400: #B0EC62;
   --color-brand-secondary-500: #8CD92A;
   --color-brand-secondary-600: #7FC721;
   --color-brand-secondary-700: #549500;
@@ -113,8 +116,9 @@ O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contra
 | Token | Papel |
 | --- | --- |
 | `100` | Fundo suave de marca (callout, chip e fundos "brand") |
+| `200` | Tom intermediário (metade do `100`, metade do `300`). Opcional: nenhum papel usa |
 | `300` | Tom claro: texto, ícone e borda de marca no tema escuro |
-| `400` | Só na primária: ação no tema escuro (60% do `500` com 40% do `300`). No escuro, o `500` fica abaixo de 3:1 sobre o fundo |
+| `400` | Na primária: ação no tema escuro (60% do `500` com 40% do `300`), onde o `500` fica abaixo de 3:1 sobre o fundo. Na secundária: tom intermediário (metade do `300`, metade do `500`), opcional |
 | `500` | Cor principal: ação primária no tema claro e hover no escuro; texto, ícone e borda de marca no tema claro |
 | `600` | Hover da ação no claro e pressionado no escuro (um pouco mais escuro que o `500`) |
 | `700` | Tom escuro: pressionado no claro; fundo suave de marca no tema escuro |
@@ -130,13 +134,14 @@ Quando a marca é verde ou vermelha, a mensagem de sucesso ou de alerta pode par
 | `--color-feedback-success-100` | Fundo suave de sucesso (callout, chip) |
 | `--color-feedback-success-300` | Texto, ícone e borda de sucesso no tema escuro |
 | `--color-feedback-success-500` | Fundo de destaque de sucesso; borda no tema claro |
-| `--color-feedback-success-700` | Tom escuro |
-| `--color-feedback-success-800` | Texto e ícone de sucesso no tema claro |
-| `--color-feedback-success-900` | Fundo suave de sucesso no tema escuro |
+| `--color-feedback-success-600` | Texto e ícone de sucesso no tema claro |
+| `--color-feedback-success-700` | Fundo suave de sucesso no tema escuro |
 | `--color-feedback-alert-100` | Fundo suave de alerta (callout, chip) |
 | `--color-feedback-alert-300` | Texto, ícone, borda e ação de alerta no tema escuro |
 | `--color-feedback-alert-500` | Ação de alerta e borda no tema claro |
 | `--color-feedback-alert-700` | Texto e ícone de alerta no tema claro; fundo de destaque (badge) e fundo suave no escuro |
+
+Os outros tons (`200` e `400` das duas escalas e `600` do alerta) são intermediários: metade de cada vizinho. São opcionais, e nenhum papel os usa.
 
 O texto sobre essas cores é fixo e fica fora do contrato: escuro sobre o `success-500` e branco sobre o `alert-700`. A cor escolhida precisa de 4,5:1 com eles.
 
@@ -166,10 +171,10 @@ O bloco do escuro aceita os mesmos tokens do contrato (marca e feedback) e vem s
 
 - Sobrescreva em `:root` (e, se precisar, em `[data-theme="dark"]`, no mesmo elemento `<html>`). Os tokens semânticos e de componente são resolvidos ali; sobrescrever em `body` ou num wrapper não tem efeito.
 - Sobrescreva só os tokens deste contrato. Não sobrescreva tokens semânticos (`--color-interactive-*`, `--color-text-brand` etc.) nem de componente: eles deixariam de seguir o tema escuro.
-- Os 5 tons precisam respeitar a ordem de claridade: `100` mais claro → `700` mais escuro.
+- Os tons precisam respeitar a ordem de claridade: `100` mais claro → `700` mais escuro.
 - `on` precisa de contraste mínimo de 4,5:1 sobre `500`, `600` e `700`, os fundos em que ele aparece. Para marcas claras, use um `on` escuro.
 - O `300` precisa de 4,5:1 sobre o fundo do tema escuro, porque vira texto de marca.
-- O texto principal precisa de 4,5:1 sobre os fundos suaves: o `100` no claro e o `700` no escuro (na marca e no alerta) ou o `900` (no sucesso).
+- O texto principal precisa de 4,5:1 sobre os fundos suaves: o `100` no claro e o `700` no escuro.
 - Os nomes legados de cor (`--color-brand-primary-default` etc.) não fazem parte do contrato.
 - A fonte precisa ter os pesos 400, 500 e 700, e o produto é responsável por carregá-la (Google Fonts ou `@font-face` próprio).
 

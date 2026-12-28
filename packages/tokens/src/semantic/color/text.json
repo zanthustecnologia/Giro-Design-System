@@ -34,7 +34,7 @@
         "type": "color"
       },
       "success": {
-        "value": "{color.feedback.success.800}",
+        "value": "{color.feedback.success.600}",
         "type": "color"
       },
       "onSuccess": {
