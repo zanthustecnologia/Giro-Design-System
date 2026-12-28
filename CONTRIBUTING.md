@@ -39,7 +39,7 @@ git checkout -b fix/react-textfield-mensagem-erro
 
 Uma mudança visual vem com a documentação atualizada: Storybook, Widgetbook ou Hub.
 
-Os guias de cada plataforma explicam as regras e a estrutura do código: [React no repositório](docs/react.md) e [Flutter no repositório](docs/flutter-getting-started.md).
+Os guias de cada plataforma explicam as regras e a estrutura do código: [React no repositório](docs/react.md) e [Flutter no repositório](docs/flutter/flutter-getting-started.md).
 
 | Pasta | O que tem |
 | --- | --- |
