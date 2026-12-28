@@ -11,7 +11,7 @@ import Typed from './Typed';
 /**
  * O estúdio da Chu (só no servidor de desenvolvimento): ela sozinha, sem o resto do Hub.
  * À esquerda, o palco: ela grande, a voz e os tamanhos de verdade. À direita, o painel, em
- * abas: estados e falas, atos, segredos e aparência (as chaves de comparação e o tema). As decisões estão em docs/persona-viva.md.
+ * abas: estados e falas, atos, segredos e aparência (as chaves de comparação e o tema).
  */
 
 /**

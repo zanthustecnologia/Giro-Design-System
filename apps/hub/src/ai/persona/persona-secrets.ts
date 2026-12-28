@@ -4,7 +4,6 @@
  * Esta é a lista que roda no navegador: só o id, onde vale, o que ela faz e de quanto em quanto
  * tempo. Os nomes e os gatilhos escritos ficam em persona-secrets-studio.ts, que só o estúdio
  * lê. Nada daqui vai para a documentação do Hub, o /llms.txt, os /ai/*.md ou as falas dela.
- * As regras estão em docs/persona-viva.md, "Os segredos".
  */
 import { useEffect, type MutableRefObject } from 'react';
 

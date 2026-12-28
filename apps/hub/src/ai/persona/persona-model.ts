@@ -33,7 +33,7 @@ export const PERSONA_STATES: Record<PersonaState, { label: string; when: string 
 
 /**
  * A expressão dos olhos. Os olhos são recortes na forma, na geometria do Giro: a marca
- * continua com uma cor só e simétrica. As decisões estão em docs/persona-viva.md.
+ * continua com uma cor só e simétrica.
  */
 export type PersonaFace = 'open' | 'wide' | 'surprised' | 'happy' | 'closed' | 'squint';
 
