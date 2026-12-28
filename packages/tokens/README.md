@@ -84,7 +84,7 @@ O design system entrega a marca Giro como padrão. Cada produto aplica a sua mar
 
 O contrato (os tokens que a marca troca, o papel de cada tom, os pares de contraste e a versão) fica em `src/brand/contract.json`. Dele saem o `build/brand/contract.json`, lido pelo Playground de temas do Hub, e o `GiroBrand` do Flutter.
 
-**Versão do contrato: 5.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. A versão 4 incluiu o tom `400` da primária, a ação no tema escuro. Os arquivos das versões anteriores continuam valendo, mas um arquivo sem o `400` deixa o botão do tema escuro no azul do Giro: exporte a marca de novo no Playground de temas, ou acrescente o `400` (60% do `500` com 40% do `300`). A versão 5 deixou as quatro escalas com os mesmos tons, de `100` a `700`: entraram tons intermediários, opcionais, e o sucesso foi renumerado (o `800` virou `600`, o `900` virou `700` e o `700` antigo saiu). O Playground converte sozinho um `brand.json` antigo; num `brand.css` escrito à mão, troque os números do sucesso. Quando a lista de tokens abaixo mudar, a versão sobe.
+**Versão do contrato: 5.** A versão 2 incluiu o tom `600`, usado no hover. A versão 3 incluiu as escalas de feedback (opcionais) e o bloco opcional do tema escuro. A versão 4 incluiu o tom `400` da primária, a ação no tema escuro. Os arquivos das versões anteriores continuam valendo, mas um arquivo sem o `400` deixa o botão do tema escuro no azul do Giro: exporte a marca de novo no Playground de temas, ou acrescente o `400` (60% do `500` com 40% do `300`). A versão 5 deixou as quatro escalas com os mesmos tons, de `100` a `700`: entraram tons intermediários, opcionais, e o sucesso foi renumerado (o `800` virou `700`; o `700` e o `900` antigos saíram). O Playground converte sozinho um `brand.json` antigo; num `brand.css` escrito à mão, troque os números do sucesso. Quando a lista de tokens abaixo mudar, a versão sobe.
 
 ```css
 @import '@giro-ds/tokens/build/css/giro-tokens.css';
@@ -134,14 +134,13 @@ Quando a marca é verde ou vermelha, a mensagem de sucesso ou de alerta pode par
 | `--color-feedback-success-100` | Fundo suave de sucesso (callout, chip) |
 | `--color-feedback-success-300` | Texto, ícone e borda de sucesso no tema escuro |
 | `--color-feedback-success-500` | Fundo de destaque de sucesso; borda no tema claro |
-| `--color-feedback-success-600` | Texto e ícone de sucesso no tema claro |
-| `--color-feedback-success-700` | Fundo suave de sucesso no tema escuro |
+| `--color-feedback-success-700` | Texto e ícone de sucesso no tema claro; fundo suave no escuro |
 | `--color-feedback-alert-100` | Fundo suave de alerta (callout, chip) |
 | `--color-feedback-alert-300` | Texto, ícone, borda e ação de alerta no tema escuro |
 | `--color-feedback-alert-500` | Ação de alerta e borda no tema claro |
 | `--color-feedback-alert-700` | Texto e ícone de alerta no tema claro; fundo de destaque (badge) e fundo suave no escuro |
 
-Os outros tons (`200` e `400` das duas escalas e `600` do alerta) são intermediários: metade de cada vizinho. São opcionais, e nenhum papel os usa.
+Os outros tons (`200`, `400` e `600` das duas escalas) são intermediários: metade de cada vizinho. São opcionais, e nenhum papel os usa.
 
 O texto sobre essas cores é fixo e fica fora do contrato: escuro sobre o `success-500` e branco sobre o `alert-700`. A cor escolhida precisa de 4,5:1 com eles.
 

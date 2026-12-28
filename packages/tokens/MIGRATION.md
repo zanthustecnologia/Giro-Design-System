@@ -70,7 +70,7 @@ O anel de foco dos componentes também passou a `--color-focus-ring-default` (#8
 
 ## Escala de sucesso
 
-As quatro escalas de cor (primária, secundária, sucesso e alerta) têm os mesmos tons, de `100` a `700`. Para isso, o `--color-feedback-success-700` **mudou de cor**: era #0AB16B e passou a #0A4D33, bem mais escuro. O nome continua o mesmo, então nada avisa no build.
+As quatro escalas de cor (primária, secundária, sucesso e alerta) têm os mesmos tons, de `100` a `700`. Para isso, o `--color-feedback-success-700` **mudou de cor**: era #0AB16B e passou a #0C784B, mais escuro. O nome continua o mesmo, então nada avisa no build.
 
 **Como migrar**, se o CSS do produto usa `--color-feedback-success-700` direto:
 

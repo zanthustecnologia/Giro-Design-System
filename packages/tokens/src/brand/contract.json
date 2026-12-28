@@ -65,12 +65,12 @@
         ["300", "Texto e ícone no escuro"],
         ["400", "Tom intermediário", { "mix": ["300", "500", 0.5] }],
         ["500", "Fundo de destaque"],
-        ["600", "Texto e ícone no claro"],
-        ["700", "Fundo suave no escuro"]
+        ["600", "Tom intermediário", { "mix": ["500", "700", 0.5] }],
+        ["700", "Texto e ícone no claro; fundo suave no escuro"]
       ],
       "checks": [
         { "label": "Texto sobre sucesso (escuro sobre 500)", "theme": "both", "fg": "{color.text.onSuccess}", "bg": "500" },
-        { "label": "Texto de sucesso (600 sobre o fundo)", "theme": "light", "fg": "600", "bg": "{color.background.default}" },
+        { "label": "Texto de sucesso (700 sobre o fundo)", "theme": "light", "fg": "700", "bg": "{color.background.default}" },
         { "label": "Texto de sucesso (300 sobre o fundo)", "theme": "dark", "fg": "300", "bg": "{color.background.default}" },
         { "label": "Chip e aviso (texto sobre o 100)", "theme": "light", "fg": "{color.text.primary}", "bg": "100" },
         { "label": "Chip e aviso (texto sobre o 700)", "theme": "dark", "fg": "{color.text.primary}", "bg": "700" }

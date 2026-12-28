@@ -74,6 +74,7 @@ void main() {
       expect(giro.feedbackAlert600, const Color(0xFFCE1239));
       expect(giro.feedbackSuccess200, const Color(0xFF97F7D5));
       expect(giro.feedbackSuccess400, const Color(0xFF3BF1AF));
+      expect(giro.feedbackSuccess600, const Color(0xFF0BB373));
       expect(_orange.palette(Brightness.light).brandPrimary200, const Color(0xFFFFB785));
     });
 

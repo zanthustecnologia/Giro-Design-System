@@ -34,8 +34,8 @@ class GiroBrand {
     this.feedbackSuccess300 = const Color(0xFF6CF4C3),
     this.feedbackSuccess400,
     this.feedbackSuccess500 = const Color(0xFF0AED9B),
-    this.feedbackSuccess600 = const Color(0xFF0C784B),
-    this.feedbackSuccess700 = const Color(0xFF0A4D33),
+    this.feedbackSuccess600,
+    this.feedbackSuccess700 = const Color(0xFF0C784B),
     this.feedbackAlert100 = const Color(0xFFFFC7D8),
     this.feedbackAlert200,
     this.feedbackAlert300 = const Color(0xFFFF7495),
@@ -122,10 +122,11 @@ class GiroBrand {
   /// `--color-feedback-success-500`: Sucesso, fundo de destaque.
   final Color feedbackSuccess500;
 
-  /// `--color-feedback-success-600`: Sucesso, texto e ícone no claro.
-  final Color feedbackSuccess600;
+  /// `--color-feedback-success-600`: Sucesso, tom intermediário.
+  /// Se ficar de fora, é calculado: 50% do 500 com 50% do 700 da própria marca.
+  final Color? feedbackSuccess600;
 
-  /// `--color-feedback-success-700`: Sucesso, fundo suave no escuro.
+  /// `--color-feedback-success-700`: Sucesso, texto e ícone no claro; fundo suave no escuro.
   final Color feedbackSuccess700;
 
   /// `--color-feedback-alert-100`: Alerta, fundo suave.
@@ -176,7 +177,6 @@ class GiroBrand {
     final feedbackSuccess100 = d?.feedbackSuccess100 ?? this.feedbackSuccess100;
     final feedbackSuccess300 = d?.feedbackSuccess300 ?? this.feedbackSuccess300;
     final feedbackSuccess500 = d?.feedbackSuccess500 ?? this.feedbackSuccess500;
-    final feedbackSuccess600 = d?.feedbackSuccess600 ?? this.feedbackSuccess600;
     final feedbackSuccess700 = d?.feedbackSuccess700 ?? this.feedbackSuccess700;
     final feedbackAlert100 = d?.feedbackAlert100 ?? this.feedbackAlert100;
     final feedbackAlert300 = d?.feedbackAlert300 ?? this.feedbackAlert300;
@@ -204,7 +204,7 @@ class GiroBrand {
       feedbackSuccess300: feedbackSuccess300,
       feedbackSuccess400: d?.feedbackSuccess400 ?? (d?.feedbackSuccess300 == null && d?.feedbackSuccess500 == null ? feedbackSuccess400 : null) ?? _mix(feedbackSuccess300, feedbackSuccess500, 0.5),
       feedbackSuccess500: feedbackSuccess500,
-      feedbackSuccess600: feedbackSuccess600,
+      feedbackSuccess600: d?.feedbackSuccess600 ?? (d?.feedbackSuccess500 == null && d?.feedbackSuccess700 == null ? feedbackSuccess600 : null) ?? _mix(feedbackSuccess500, feedbackSuccess700, 0.5),
       feedbackSuccess700: feedbackSuccess700,
       feedbackAlert100: feedbackAlert100,
       feedbackAlert200: d?.feedbackAlert200 ?? (d?.feedbackAlert100 == null && d?.feedbackAlert300 == null ? feedbackAlert200 : null) ?? _mix(feedbackAlert100, feedbackAlert300, 0.5),
@@ -384,7 +384,7 @@ final List<GiroBrandCheck> giroBrandChecks = [
   (scale: 'Secundária', label: 'Hover (on sobre 600)', theme: 'both', foreground: (p, c) => p.brandSecondaryOn, background: (p, c) => p.brandSecondary600),
   (scale: 'Secundária', label: 'Pressionado (on sobre 700)', theme: 'both', foreground: (p, c) => p.brandSecondaryOn, background: (p, c) => p.brandSecondary700),
   (scale: 'Sucesso', label: 'Texto sobre sucesso (escuro sobre 500)', theme: 'both', foreground: (p, c) => c.textOnSuccess, background: (p, c) => p.feedbackSuccess500),
-  (scale: 'Sucesso', label: 'Texto de sucesso (600 sobre o fundo)', theme: 'light', foreground: (p, c) => p.feedbackSuccess600, background: (p, c) => c.backgroundDefault),
+  (scale: 'Sucesso', label: 'Texto de sucesso (700 sobre o fundo)', theme: 'light', foreground: (p, c) => p.feedbackSuccess700, background: (p, c) => c.backgroundDefault),
   (scale: 'Sucesso', label: 'Texto de sucesso (300 sobre o fundo)', theme: 'dark', foreground: (p, c) => p.feedbackSuccess300, background: (p, c) => c.backgroundDefault),
   (scale: 'Sucesso', label: 'Chip e aviso (texto sobre o 100)', theme: 'light', foreground: (p, c) => c.textPrimary, background: (p, c) => p.feedbackSuccess100),
   (scale: 'Sucesso', label: 'Chip e aviso (texto sobre o 700)', theme: 'dark', foreground: (p, c) => c.textPrimary, background: (p, c) => p.feedbackSuccess700),

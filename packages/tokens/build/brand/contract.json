@@ -296,17 +296,22 @@
         },
         {
           "step": "600",
-          "role": "Texto e ícone no claro",
+          "role": "Tom intermediário",
           "cssVar": "--color-feedback-success-600",
           "dart": "feedbackSuccess600",
-          "giro": "#0C784B"
+          "giro": "#0BB373",
+          "mix": [
+            "500",
+            "700",
+            0.5
+          ]
         },
         {
           "step": "700",
-          "role": "Fundo suave no escuro",
+          "role": "Texto e ícone no claro; fundo suave no escuro",
           "cssVar": "--color-feedback-success-700",
           "dart": "feedbackSuccess700",
-          "giro": "#0A4D33"
+          "giro": "#0C784B"
         }
       ],
       "checks": [
@@ -320,9 +325,9 @@
           "bg": "500"
         },
         {
-          "label": "Texto de sucesso (600 sobre o fundo)",
+          "label": "Texto de sucesso (700 sobre o fundo)",
           "theme": "light",
-          "fg": "600",
+          "fg": "700",
           "bg": {
             "light": "#FFFFFF",
             "dark": "#111119"

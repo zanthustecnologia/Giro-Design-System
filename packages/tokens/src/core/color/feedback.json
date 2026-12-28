@@ -58,11 +58,12 @@
           "type": "color"
         },
         "600": {
-          "value": "#0C784B",
-          "type": "color"
+          "value": "#0BB373",
+          "type": "color",
+          "comment": "Meio a meio do 500 com o 700. Completa a escala; nenhum papel usa."
         },
         "700": {
-          "value": "#0A4D33",
+          "value": "#0C784B",
           "type": "color"
         }
       }

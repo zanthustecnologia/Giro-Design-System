@@ -14,7 +14,7 @@ test('as quatro escalas têm os mesmos tons, de 100 a 700', () => {
 // Marca salva no contrato 4: sucesso até o 900, sem os tons intermediários.
 const primary = { 100: '#FFE3CC', 300: '#FF8A3D', 400: '#F76E1B', 500: '#F25C05', 600: '#D94C00', 700: '#A63B00', on: '#FFFFFF' };
 const success = { 100: '#B8D8D3', 300: '#66B0A6', 500: '#0D9488', 700: '#0C6D64', 800: '#044942', 900: '#062D29' };
-const converted = { 100: '#B8D8D3', 200: '#8FC4BD', 300: '#66B0A6', 400: '#3AA297', 500: '#0D9488', 600: '#044942', 700: '#062D29' };
+const converted = { 100: '#B8D8D3', 200: '#8FC4BD', 300: '#66B0A6', 400: '#3AA297', 500: '#0D9488', 600: '#096F65', 700: '#044942' };
 
 test('marca do contrato 4: o sucesso é renumerado, no claro e no escuro', () => {
   const brand = normalizeBrand({ primary, secondary: GIRO_PALETTE.secondary, success, dark: { success } } as never);

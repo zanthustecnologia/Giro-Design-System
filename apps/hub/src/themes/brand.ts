@@ -186,13 +186,13 @@ export const isDefaultBrand = (brand: Brand) =>
   samePalette(brand, GIRO_PALETTE) && !brand.dark && isDefaultFont(brand.font);
 
 /**
- * Até o contrato 4, o sucesso ia até o 900. O 800 virou 600, o 900 virou 700 e o 700 antigo
- * saiu. O script do Layout faz o mesmo com a marca salva no navegador.
+ * Até o contrato 4, o sucesso ia até o 900. O 800 virou 700; o 700 e o 900 antigos
+ * saíram. O script do Layout faz o mesmo com a marca salva no navegador.
  */
 function renumberSuccess(colors: Scale): Scale {
   if (!colors['800'] && !colors['900']) return colors;
-  const { 700: _old, 800: text, 900: subtle, ...rest } = colors;
-  return { ...rest, ...(text ? { 600: text } : {}), ...(subtle ? { 700: subtle } : {}) };
+  const { 700: _old, 800: text, 900: _subtle, ...rest } = colors;
+  return text ? { ...rest, 700: text } : rest;
 }
 
 /**

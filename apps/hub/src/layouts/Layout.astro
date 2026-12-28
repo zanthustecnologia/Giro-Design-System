@@ -125,25 +125,23 @@ const logo = logoSvg
           var brand = JSON.parse(localStorage.getItem('giro-playground-brand') || 'null');
           var css = localStorage.getItem('giro-playground-brand-css');
           if (brand && brand.primary && brand.secondary) {
-            // Marca salva até o contrato 4: o sucesso ia até o 900. O 800 virou 600, o 900 virou
-            // 700 e o 700 antigo saiu (o mesmo do renumberSuccess, em themes/brand.ts).
+            // Marca salva até o contrato 4: o sucesso ia até o 900. O 800 virou 700; o 700 e o
+            // 900 antigos saíram (o mesmo do renumberSuccess, em themes/brand.ts).
             var old = [brand, brand.dark].filter(function (palette) {
               return palette && palette.success && palette.success['900'];
             });
             if (old.length) {
               old.forEach(function (palette) {
                 var tones = palette.success;
-                tones['600'] = tones['800'];
-                tones['700'] = tones['900'];
+                tones['700'] = tones['800'];
                 delete tones['800'];
                 delete tones['900'];
               });
               localStorage.setItem('giro-playground-brand', JSON.stringify(brand));
               if (css) {
                 css = css
-                  .replace(/ *--color-feedback-success-700:[^;]*;\n?/g, '')
-                  .replace(/(--color-feedback-success-)800:/g, '$1600:')
-                  .replace(/(--color-feedback-success-)900:/g, '$1700:');
+                  .replace(/ *--color-feedback-success-[79]00:[^;]*;\n?/g, '')
+                  .replace(/(--color-feedback-success-)800:/g, '$1700:');
                 localStorage.setItem('giro-playground-brand-css', css);
               }
             }

@@ -38,7 +38,7 @@ GiroBrand brandFromHub(Map<String, dynamic> json) {
     feedbackSuccess300: _color(json, 'success', '300') ?? GiroBrand.giro.feedbackSuccess300,
     feedbackSuccess400: _color(json, 'success', '400'),
     feedbackSuccess500: _color(json, 'success', '500') ?? GiroBrand.giro.feedbackSuccess500,
-    feedbackSuccess600: _color(json, 'success', '600') ?? GiroBrand.giro.feedbackSuccess600,
+    feedbackSuccess600: _color(json, 'success', '600'),
     feedbackSuccess700: _color(json, 'success', '700') ?? GiroBrand.giro.feedbackSuccess700,
     feedbackAlert100: _color(json, 'alert', '100') ?? GiroBrand.giro.feedbackAlert100,
     feedbackAlert200: _color(json, 'alert', '200'),

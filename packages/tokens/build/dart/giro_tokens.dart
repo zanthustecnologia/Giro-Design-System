@@ -356,8 +356,8 @@ class GiroPalette {
     this.feedbackSuccess300 = const Color(0xFF6CF4C3),
     this.feedbackSuccess400 = const Color(0xFF3BF1AF),
     this.feedbackSuccess500 = const Color(0xFF0AED9B),
-    this.feedbackSuccess600 = const Color(0xFF0C784B),
-    this.feedbackSuccess700 = const Color(0xFF0A4D33),
+    this.feedbackSuccess600 = const Color(0xFF0BB373),
+    this.feedbackSuccess700 = const Color(0xFF0C784B),
     this.neutral0 = const Color(0xFFFFFFFF),
     this.neutral100 = const Color(0xFFF5F5FA),
     this.neutral200 = const Color(0xFFE8E8EE),
@@ -482,6 +482,8 @@ class GiroPalette {
   final Color feedbackSuccess500;
 
   /// `--color-feedback-success-600`
+  ///
+  /// Meio a meio do 500 com o 700. Completa a escala; nenhum papel usa.
   final Color feedbackSuccess600;
 
   /// `--color-feedback-success-700`
@@ -621,7 +623,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         iconBrand: p.brandPrimary500,
         iconOnBrand: p.brandPrimaryOn,
         iconOnSecondary: p.brandSecondaryOn,
-        iconSuccess: p.feedbackSuccess600,
+        iconSuccess: p.feedbackSuccess700,
         iconOnSuccess: p.neutral900,
         iconAlert: p.feedbackAlert700,
         iconOnAlert: p.neutral0,
@@ -661,7 +663,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         textBrand: p.brandPrimary500,
         textOnBrand: p.brandPrimaryOn,
         textOnSecondary: p.brandSecondaryOn,
-        textSuccess: p.feedbackSuccess600,
+        textSuccess: p.feedbackSuccess700,
         textOnSuccess: p.neutral900,
         textAlert: p.feedbackAlert700,
         textOnAlert: p.neutral0,
@@ -697,7 +699,7 @@ class GiroColorScheme extends ThemeExtension<GiroColorScheme> {
         iconAlert: p.feedbackAlert300,
         iconOnAlert: p.neutral0,
         iconOnInverseBrand: p.brandPrimary500,
-        iconOnInverseSuccess: p.feedbackSuccess600,
+        iconOnInverseSuccess: p.feedbackSuccess700,
         iconOnInverseAlert: p.feedbackAlert700,
         interactivePrimaryDefault: p.brandPrimary400,
         interactivePrimaryHover: p.brandPrimary500,
