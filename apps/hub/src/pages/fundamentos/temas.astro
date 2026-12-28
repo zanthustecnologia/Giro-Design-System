@@ -32,6 +32,7 @@ const BRAND_CSS = `@import '@giro-ds/tokens/build/css/giro-tokens.css';
 /* Marca do produto: sempre depois do import do Giro */
 :root {
   --color-brand-primary-100: #FFE3CC;
+  --color-brand-primary-200: #FFB785;
   --color-brand-primary-300: #FF8A3D;
   --color-brand-primary-400: #F76E1B;
   --color-brand-primary-500: #F25C05;
@@ -66,11 +67,12 @@ const BRAND_DARK_CSS = `:root {
 const BRAND_FEEDBACK_CSS = `:root {
   /* Marca verde: o sucesso vai para o petróleo */
   --color-feedback-success-100: #B8D8D3;
+  --color-feedback-success-200: #8FC4BD;
   --color-feedback-success-300: #66B0A6;
+  --color-feedback-success-400: #3AA297;
   --color-feedback-success-500: #0D9488;
-  --color-feedback-success-700: #0C6D64;
-  --color-feedback-success-800: #044942;
-  --color-feedback-success-900: #062D29;
+  --color-feedback-success-600: #044942;
+  --color-feedback-success-700: #062D29;
 }`;
 
 const IMPORT = `@import '@giro-ds/tokens/build/css/giro-tokens.css';
@@ -154,7 +156,7 @@ const STEPS = [
   <section class="fsection" aria-labelledby="marca">
     <h2 class="fsection__title" id="marca">Marca do produto</h2>
     <p class="fsection__text">
-      O Giro é multimarcas: cada produto aplica a própria marca sobrescrevendo só o <strong>contrato de marca</strong>: cinco tons e o
+      O Giro é multimarcas: cada produto aplica a própria marca sobrescrevendo só o <strong>contrato de marca</strong>: os tons de <code>100</code> a <code>700</code> e o
       <code>on</code> de cada escala, mais a fonte. Abaixo, os valores da marca Giro e onde cada tom aparece.
     </p>
     <BrandScale />
@@ -162,10 +164,11 @@ const STEPS = [
       <Code code={BRAND_CSS} lang="css" themes={CODE_THEMES} defaultColor={false} />
     </div>
     <p class="a11y-note">
-      <strong>Contrato versão 4.</strong> A versão 2 incluiu o tom <code>600</code>, do hover. A versão 3 incluiu as cores de
+      <strong>Contrato versão 5.</strong> A versão 2 incluiu o tom <code>600</code>, do hover. A versão 3 incluiu as cores de
       feedback e o bloco opcional do tema escuro. A versão 4 incluiu o <code>400</code> da primária, a ação no tema escuro.
       Arquivos das versões anteriores continuam valendo, mas sem o <code>400</code> o botão do escuro fica no azul do Giro:
-      exporte a marca de novo. O cabeçalho do brand.css indica a versão.
+      exporte a marca de novo. A versão 5 deixou as quatro escalas com os mesmos tons, de <code>100</code> a <code>700</code>: no
+      sucesso, o <code>800</code> virou <code>600</code> e o <code>900</code> virou <code>700</code>. O cabeçalho do brand.css indica a versão.
     </p>
 
     <h3 class="fsection__subtitle">Cores de feedback</h3>
@@ -198,7 +201,7 @@ const STEPS = [
       <li>
         Sobrescreva só o contrato. Tokens semânticos e de componente sobrescritos deixam de seguir o tema escuro.
       </li>
-      <li>Os cinco tons seguem a ordem de claridade: <code>100</code> o mais claro, <code>700</code> o mais escuro.</li>
+      <li>Os tons seguem a ordem de claridade: <code>100</code> o mais claro, <code>700</code> o mais escuro.</li>
       <li>
         O <code>on</code> tem contraste de pelo menos 4,5:1 sobre <code>500</code>, <code>600</code> e <code>700</code>, os fundos
         em que ele aparece.

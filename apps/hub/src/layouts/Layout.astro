@@ -125,6 +125,28 @@ const logo = logoSvg
           var brand = JSON.parse(localStorage.getItem('giro-playground-brand') || 'null');
           var css = localStorage.getItem('giro-playground-brand-css');
           if (brand && brand.primary && brand.secondary) {
+            // Marca salva até o contrato 4: o sucesso ia até o 900. O 800 virou 600, o 900 virou
+            // 700 e o 700 antigo saiu (o mesmo do renumberSuccess, em themes/brand.ts).
+            var old = [brand, brand.dark].filter(function (palette) {
+              return palette && palette.success && palette.success['900'];
+            });
+            if (old.length) {
+              old.forEach(function (palette) {
+                var tones = palette.success;
+                tones['600'] = tones['800'];
+                tones['700'] = tones['900'];
+                delete tones['800'];
+                delete tones['900'];
+              });
+              localStorage.setItem('giro-playground-brand', JSON.stringify(brand));
+              if (css) {
+                css = css
+                  .replace(/ *--color-feedback-success-700:[^;]*;\n?/g, '')
+                  .replace(/(--color-feedback-success-)800:/g, '$1600:')
+                  .replace(/(--color-feedback-success-)900:/g, '$1700:');
+                localStorage.setItem('giro-playground-brand-css', css);
+              }
+            }
             var root = document.documentElement.style;
             var family = brand.font && String(brand.font.family || '').trim();
             var validFamily = family && family !== 'Figtree' && /^[A-Za-z0-9][A-Za-z0-9 -]*$/.test(family);
@@ -136,8 +158,18 @@ const logo = logoSvg
             } else {
               // Marca salva antes do CSS pronto: só a escala da marca, nos dois temas.
               var hex = /^#[0-9a-f]{6}$/i;
+              // Essas marcas não têm o 400, a ação no escuro: 60% do 500 com 40% do 300.
+              var from = brand.primary['500'];
+              var to = brand.primary['300'];
+              if (!hex.test(brand.primary['400'] || '') && hex.test(from || '') && hex.test(to || '')) {
+                brand.primary['400'] = '#' + [1, 3, 5].map(function (i) {
+                  var a = parseInt(from.slice(i, i + 2), 16);
+                  var b = parseInt(to.slice(i, i + 2), 16);
+                  return ('0' + Math.round(a + (b - a) * 0.4).toString(16)).slice(-2);
+                }).join('');
+              }
               ['primary', 'secondary'].forEach(function (scale) {
-                ['100', '300', '500', '600', '700', 'on'].forEach(function (step) {
+                ['100', '200', '300', '400', '500', '600', '700', 'on'].forEach(function (step) {
                   var value = brand[scale][step];
                   if (hex.test(value || '')) root.setProperty('--color-brand-' + scale + '-' + step, value);
                 });
