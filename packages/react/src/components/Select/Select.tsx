@@ -6,18 +6,13 @@ import React, { useMemo, useId, useRef, useEffect, useState } from 'react';
 import CheckboxSelectItem from './components/CheckboxSelectItem';
 import ExpandableSelectItem from './components/ExpandableSelectItem';
 import SelectItem from './components/SelectItem';
+import { useSelectKeyboard } from './hooks/useSelectKeyboard';
 import { useSelectLogic } from './hooks/useSelectLogic';
 import styles from './Select.module.scss';
 import { SelectProps } from './Select.types';
 import LabelComponent from '../../shared/Label';
 import Search from '../Search/Search';
 
-const ROW_SELECTOR = '[role="option"], [data-select-row]';
-
-const getNavigableRows = (content: HTMLElement) =>
-  Array.from(content.querySelectorAll<HTMLElement>(ROW_SELECTOR)).filter(
-    (row) => !row.hasAttribute('data-disabled') && row.getAttribute('aria-disabled') !== 'true'
-  );
 const Select: React.FC<SelectProps> = ({
   items,
   onValueChange,
@@ -57,7 +52,6 @@ const Select: React.FC<SelectProps> = ({
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   const hasReachedEndRef = useRef<boolean>(false);
   const wasLoadingMoreRef = useRef<boolean>(false);
-  const initialFocusPendingRef = useRef<boolean>(false);
   const isApiSearch = Boolean(onApiSearch);
   // `enableInfiniteScroll` (depreciada) só serve para desligar: com `false`, ignora o `onScrollEnd`.
   const isInfiniteScroll = Boolean(onScrollEnd) && enableInfiniteScroll !== false;
@@ -77,6 +71,14 @@ const Select: React.FC<SelectProps> = ({
     onApiSearch,
     isSearching,
     error,
+  });
+
+  const { handleContentKeyDown, handleContentFocus } = useSelectKeyboard({
+    items,
+    variant,
+    search,
+    isOpen: state.isOpen,
+    searchInputRef: refs.searchInputRef,
   });
 
   useEffect(() => {
@@ -100,11 +102,6 @@ const Select: React.FC<SelectProps> = ({
       viewport.removeEventListener('scroll', handleScroll);
     };
   }, [viewport, isInfiniteScroll, onScrollEnd, isLoadingMore, hasMore]);
-
-  // Arma a correção do foco inicial a cada abertura (ver handleContentFocus).
-  useEffect(() => {
-    initialFocusPendingRef.current = state.isOpen;
-  }, [state.isOpen]);
 
   useEffect(() => {
     if (state.isOpen && isInfiniteScroll) {
@@ -199,60 +196,6 @@ const Select: React.FC<SelectProps> = ({
   const isRequiredError = required && state.selectedValues.length === 0;
   const errorText = errorMessage || (isRequiredError ? 'Campo obrigatório' : helperText);
   const describedBy = showError && errorText ? errorId : showHelper ? helperId : undefined;
-
-  // Itens fora do Select.Item do Radix não entram na navegação por setas dele.
-  const hasCustomRows =
-    variant === 'checkbox' || items.some((item) => item.children && item.children.length > 0);
-
-  const handleContentKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
-
-    const rows = getNavigableRows(e.currentTarget);
-    if (rows.length === 0) return;
-
-    const currentRow = (e.target as HTMLElement).closest<HTMLElement>(ROW_SELECTOR);
-    const currentIndex = currentRow ? rows.indexOf(currentRow) : -1;
-
-    const searchInput = refs.searchInputRef.current;
-    if (search && searchInput && e.key === 'ArrowUp' && currentIndex === 0) {
-      e.preventDefault();
-      searchInput.focus();
-      return;
-    }
-
-    if (!hasCustomRows) return;
-    const lastIndex = rows.length - 1;
-
-    let nextIndex: number;
-    if (e.key === 'Home') nextIndex = 0;
-    else if (e.key === 'End') nextIndex = lastIndex;
-    else if (e.key === 'ArrowDown') nextIndex = Math.min(currentIndex + 1, lastIndex);
-    else nextIndex = currentIndex === -1 ? lastIndex : Math.max(currentIndex - 1, 0);
-
-    e.preventDefault();
-    rows[nextIndex].focus();
-  };
-
-  // O Radix foca o `Select.Item` selecionado ou, sem seleção, o primeiro `Select.Item`,
-  // e não conhece as linhas próprias (itens-pai e checkbox). Por isso o primeiro foco
-  // de cada abertura é corrigido aqui; depois dele, setas e mouse seguem livres.
-  const handleContentFocus = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (!initialFocusPendingRef.current) return;
-    initialFocusPendingRef.current = false;
-    if (!hasCustomRows || search) return;
-
-    const rows = getNavigableRows(e.currentTarget);
-    const initialRow =
-      rows.find(
-        (row) =>
-          row.getAttribute('aria-selected') === 'true' ||
-          row.getAttribute('data-selected') === 'true' ||
-          row.getAttribute('data-state') === 'checked'
-      ) ??
-      rows.find((row) => row.hasAttribute('data-contains-selected')) ??
-      rows[0];
-    if (initialRow && initialRow !== e.target) initialRow.focus();
-  };
 
   return (
     <SelectRadix.Root

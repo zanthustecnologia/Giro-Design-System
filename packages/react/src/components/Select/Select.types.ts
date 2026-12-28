@@ -316,3 +316,33 @@ export interface UseSelectLogicReturn {
     getFilteredItems: (items: SelectItemProps[], searchTerm: string) => SelectItemProps[];
   };
 }
+/**
+ * Props do hook useSelectKeyboard
+ */
+export interface UseSelectKeyboardProps {
+  /** Itens do select (define se há itens-pai, fora da navegação do Radix) */
+  items: SelectItemProps[];
+
+  /** Variante do select (`checkbox` usa linhas próprias, fora da navegação do Radix) */
+  variant: SelectVariant;
+
+  /** Indica se há campo de busca */
+  search: boolean;
+
+  /** Indica se a lista está aberta (cada abertura arma a correção do foco inicial) */
+  isOpen: boolean;
+
+  /** Ref do campo de busca, que recebe o foco com `ArrowUp` na primeira linha */
+  searchInputRef: React.RefObject<HTMLInputElement | null>;
+}
+
+/**
+ * Retorno do hook useSelectKeyboard
+ */
+export interface UseSelectKeyboardReturn {
+  /** Handler para o `onKeyDown` do conteúdo da lista */
+  handleContentKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => void;
+
+  /** Handler para o `onFocus` do conteúdo da lista */
+  handleContentFocus: (e: React.FocusEvent<HTMLDivElement>) => void;
+}

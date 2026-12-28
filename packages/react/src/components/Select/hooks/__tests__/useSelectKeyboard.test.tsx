@@ -1,16 +1,16 @@
 /**
- * Navegação por teclado com o Radix Select real (sem mock), dirigida por
- * userEvent. O `Select.test.tsx` mocka o `radix-ui` inteiro, então não cobre
- * o foco, a abertura e a seleção de verdade.
+ * O hook age sobre o DOM do Radix Select (linhas, foco inicial), então é testado
+ * pelo `Select` com o Radix real (sem mock), dirigido por userEvent. O
+ * `Select.test.tsx` mocka o `radix-ui` inteiro e não cobre o foco de verdade.
  */
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import Select from '../Select';
+import Select from '../../Select';
 
-import type { SelectItemProps } from '../Select.types';
+import type { SelectItemProps } from '../../Select.types';
 
 // APIs que o Radix Select usa e o jsdom não implementa.
 beforeAll(() => {
@@ -38,7 +38,7 @@ const openWithKeyboard = async (user: ReturnType<typeof userEvent.setup>) => {
   await screen.findByRole('listbox');
 };
 
-describe('Select: teclado com Radix real', () => {
+describe('useSelectKeyboard', () => {
   it('abre com Enter, navega com setas, seleciona com Enter e devolve o foco ao trigger', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
