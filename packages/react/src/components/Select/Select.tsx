@@ -1,11 +1,12 @@
 import { ChevronUp16Regular, ChevronDown16Regular } from '@fluentui/react-icons';
 import clsx from 'clsx';
 import { Select as SelectRadix } from 'radix-ui';
-import React, { useMemo, useId, useRef, useEffect } from 'react';
+import React, { useMemo, useId, useRef, useEffect, useState } from 'react';
 
 import CheckboxSelectItem from './components/CheckboxSelectItem';
 import ExpandableSelectItem from './components/ExpandableSelectItem';
 import SelectItem from './components/SelectItem';
+import { useSelectKeyboard } from './hooks/useSelectKeyboard';
 import { useSelectLogic } from './hooks/useSelectLogic';
 import styles from './Select.module.scss';
 import { SelectProps } from './Select.types';
@@ -35,43 +36,27 @@ const Select: React.FC<SelectProps> = ({
   tooltipText,
   tooltipSide = 'bottom',
   tooltipAlign = 'start',
-  enableInfiniteScroll = false,
   onScrollEnd,
+  enableInfiniteScroll,
   hasMore = true,
   isLoadingMore = false,
-  enableApiSearch,
   onApiSearch,
   isSearching = false,
   scale = 1,
+  // Depreciada e sem efeito: retirada aqui para não chegar ao DOM pelo `rest`.
+  multiple: _multiple,
   ...rest
 }) => {
   const componentId = useId();
   const selectId = `select-${componentId}`;
-  const viewportRef = useRef<HTMLDivElement>(null);
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   const hasReachedEndRef = useRef<boolean>(false);
   const wasLoadingMoreRef = useRef<boolean>(false);
-
-  const isApiSearch = enableApiSearch ?? Boolean(onApiSearch);
-
-  useEffect(() => {
-    if (process.env.NODE_ENV !== 'production' && enableApiSearch !== undefined) {
-      console.warn(
-        '[Giro DS] `enableApiSearch` está depreciado. ' +
-        'A busca remota será ativada pela presença de `onApiSearch`. ' +
-        'Remoção psera feita futuramente.'
-      );
-    }
-  }, [enableApiSearch]);
-
-  useEffect(() => {
-    if (process.env.NODE_ENV !== 'production' && enableApiSearch === false && onApiSearch) {
-      console.warn(
-        '[Giro DS] A combinação `enableApiSearch={false}` com `onApiSearch` ' +
-        'futuramente o comportamento ira mudar'
-      );
-    }
-  }, [enableApiSearch, onApiSearch]);
-
+  const isApiSearch = Boolean(onApiSearch);
+  // `enableInfiniteScroll` (depreciada) só serve para desligar: com `false`, ignora o `onScrollEnd`.
+  const isInfiniteScroll = Boolean(onScrollEnd) && enableInfiniteScroll !== false;
+  const helperId = `${selectId}-helper`;
+  const errorId = `${selectId}-error`;
   const {
     state,
     actions,
@@ -83,15 +68,21 @@ const Select: React.FC<SelectProps> = ({
     search,
     onValueChange,
     onOpenChange,
-    enableApiSearch: isApiSearch,
     onApiSearch,
     isSearching,
     error,
   });
 
+  const { handleContentKeyDown, handleContentFocus } = useSelectKeyboard({
+    items,
+    variant,
+    search,
+    isOpen: state.isOpen,
+    searchInputRef: refs.searchInputRef,
+  });
+
   useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport || !enableInfiniteScroll) return;
+    if (!viewport || !isInfiniteScroll) return;
 
     const handleScroll = () => {
       const { scrollTop, scrollHeight, clientHeight } = viewport;
@@ -110,20 +101,20 @@ const Select: React.FC<SelectProps> = ({
     return () => {
       viewport.removeEventListener('scroll', handleScroll);
     };
-  }, [state.isOpen, enableInfiniteScroll, onScrollEnd, isLoadingMore, hasMore]);
+  }, [viewport, isInfiniteScroll, onScrollEnd, isLoadingMore, hasMore]);
 
   useEffect(() => {
-    if (state.isOpen && enableInfiniteScroll) {
+    if (state.isOpen && isInfiniteScroll) {
       hasReachedEndRef.current = false;
     }
-  }, [state.isOpen, enableInfiniteScroll]);
+  }, [state.isOpen, isInfiniteScroll]);
 
   useEffect(() => {
-    if (wasLoadingMoreRef.current && !isLoadingMore && enableInfiniteScroll) {
+    if (wasLoadingMoreRef.current && !isLoadingMore && isInfiniteScroll) {
       hasReachedEndRef.current = false;
     }
     wasLoadingMoreRef.current = isLoadingMore;
-  }, [isLoadingMore, enableInfiniteScroll]);
+  }, [isLoadingMore, isInfiniteScroll]);
 
   const displayText = useMemo(
     () => utils.getDisplayText(state.selectedValues, placeholder, variant, items),
@@ -136,12 +127,9 @@ const Select: React.FC<SelectProps> = ({
   }, [items, state.searchTerm, state.searchInput, isApiSearch, utils]);
 
   useEffect(() => {
-    if (!state.isOpen || !enableInfiniteScroll || !onScrollEnd || isLoadingMore) return;
+    if (!state.isOpen || !viewport || !isInfiniteScroll || !onScrollEnd || isLoadingMore) return;
 
     const timer = setTimeout(() => {
-      const viewport = viewportRef.current;
-      if (!viewport) return;
-
       const { scrollHeight, clientHeight } = viewport;
 
       if (scrollHeight <= clientHeight && !hasReachedEndRef.current && hasMore) {
@@ -151,7 +139,7 @@ const Select: React.FC<SelectProps> = ({
     }, 150);
 
     return () => clearTimeout(timer);
-  }, [state.isOpen, enableInfiniteScroll, onScrollEnd, isLoadingMore, hasMore, filteredItems.length]);
+  }, [state.isOpen, viewport, isInfiniteScroll, onScrollEnd, isLoadingMore, hasMore, filteredItems.length]);
 
   const containerStyle = useMemo(() => ({
     maxWidth: maxWidth ? `${maxWidth}px` : undefined,
@@ -176,6 +164,11 @@ const Select: React.FC<SelectProps> = ({
     }
     
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (filteredItems.length === 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       e.currentTarget.blur();
       return;
     }
@@ -191,10 +184,18 @@ const Select: React.FC<SelectProps> = ({
 
   const handleClear = () => {
     actions.resetSearch();
-    if (isApiSearch && onApiSearch) {
+    if (onApiSearch) {
       onApiSearch('');
     }
   };
+
+  const showError = state.hasError && state.touched;
+  const showHelper = Boolean(helperText) && !showError;
+  // "Campo obrigatório" só descreve o erro de obrigatoriedade. Um `error`
+  // externo sem `errorMessage` mostra o `helperText` como erro (ou nada).
+  const isRequiredError = required && state.selectedValues.length === 0;
+  const errorText = errorMessage || (isRequiredError ? 'Campo obrigatório' : helperText);
+  const describedBy = showError && errorText ? errorId : showHelper ? helperId : undefined;
 
   return (
     <SelectRadix.Root
@@ -220,7 +221,7 @@ const Select: React.FC<SelectProps> = ({
               tooltip={!!tooltipText}
               side={tooltipSide}
               align={tooltipAlign}
-              error={state.hasError && state.touched}
+              error={showError}
               disabled={disabled}
               scale={scale}
             >
@@ -229,13 +230,15 @@ const Select: React.FC<SelectProps> = ({
             
             <SelectRadix.Trigger
               className={clsx(styles.trigger, {
-                [styles.error]: state.hasError && state.touched,
+                [styles.error]: showError,
                 [styles.disabled]: disabled,
                 [styles.hasValue]: state.selectedValues.length > 0,
                 [styles.open]: state.isOpen,
               })}
               id={selectId}
               aria-label={ariaLabel}
+              aria-invalid={showError || undefined}
+              aria-describedby={describedBy}
               data-testid={`${testId}-trigger`}
             >
               {variant === 'checkbox' ? (
@@ -248,8 +251,8 @@ const Select: React.FC<SelectProps> = ({
               </div>
             </SelectRadix.Trigger>
 
-            {!state.isOpen && helperText && !state.hasError && (
-              <span className={clsx(
+            {showHelper && (
+              <span id={helperId} className={clsx(
                 styles.helper,
                 {
                   [styles.disabled]: disabled
@@ -257,9 +260,9 @@ const Select: React.FC<SelectProps> = ({
               )}>{helperText}</span>
             )}
             
-            {state.hasError && state.touched && (
-              <span className={styles.errorMessage}>
-                {errorMessage || 'Campo obrigatório'}
+            {showError && errorText && (
+              <span id={errorId} className={styles.errorMessage}>
+                {errorText}
               </span>
             )}
           </div>
@@ -274,6 +277,8 @@ const Select: React.FC<SelectProps> = ({
             sideOffset={8}
             align="start"
             avoidCollisions={true}
+            onKeyDown={handleContentKeyDown}
+            onFocus={handleContentFocus}
           >
             {search && (
               <div className={styles.searchWrapper}>
@@ -291,7 +296,7 @@ const Select: React.FC<SelectProps> = ({
               </div>
             )}
             
-            <SelectRadix.Viewport ref={viewportRef} className={styles.viewport} data-testid={testId ? `${testId}-viewport` : undefined}>
+            <SelectRadix.Viewport ref={setViewport} className={styles.viewport} data-testid={testId ? `${testId}-viewport` : undefined}>
               <SelectRadix.Group className={styles.group}>
                 {filteredItems.length === 0 ? (
                   <div className={styles.noResults}>
@@ -339,7 +344,7 @@ const Select: React.FC<SelectProps> = ({
                         />
                       );
                     })}
-                    {enableInfiniteScroll && isLoadingMore && (
+                    {isInfiniteScroll && isLoadingMore && (
                       <div className={styles.loadingMore}>
                         Carregando mais itens...
                       </div>

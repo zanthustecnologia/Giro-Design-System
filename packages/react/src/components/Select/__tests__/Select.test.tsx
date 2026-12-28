@@ -36,6 +36,8 @@ vi.mock('radix-ui', () => {
       },
       'data-testid': rest['data-testid'],
       'aria-label': rest['aria-label'],
+      'aria-invalid': rest['aria-invalid'],
+      'aria-describedby': rest['aria-describedby'],
     };
     
     if (asChild && React.isValidElement(children)) {
@@ -519,7 +521,7 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
+          onScrollEnd={vi.fn()}
           isLoadingMore={false}
           data-testid="select"
         />
@@ -536,7 +538,6 @@ describe('Select Component', () => {
           items={mockItems}
           variant="text"
           search={true}
-          enableApiSearch={true}
           onApiSearch={handleApiSearch}
           data-testid="select"
         />
@@ -701,7 +702,7 @@ describe('Select Component', () => {
       expect(screen.queryByTestId('select-search')).not.toBeInTheDocument();
     });
 
-    it('suporta prop enableApiSearch', () => {
+    it('suporta prop onApiSearch para ativar busca via API', () => {
       const handleApiSearch = vi.fn();
 
       render(
@@ -709,7 +710,6 @@ describe('Select Component', () => {
           items={mockItems}
           variant="text"
           search={true}
-          enableApiSearch={true}
           onApiSearch={handleApiSearch}
           data-testid="select"
         />
@@ -785,6 +785,24 @@ describe('Select Component', () => {
 
       expect(screen.getByText('Item 1')).toBeInTheDocument();
     });
+
+    it('ignora a prop depreciada multiple: a variante text continua com seleção única', async () => {
+      const handleValueChange = vi.fn();
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          multiple
+          onValueChange={handleValueChange}
+          data-testid="select"
+        />
+      );
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      fireEvent.click(await screen.findByRole('option', { name: 'Item 1' }));
+
+      await waitFor(() => expect(handleValueChange).toHaveBeenCalledWith('1'));
+    });
   });
 
   describe('Infinite Scroll', () => {
@@ -795,7 +813,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={false}
           data-testid="select"
@@ -810,7 +827,7 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
+          onScrollEnd={vi.fn()}
           isLoadingMore={true}
           data-testid="select"
         />
@@ -1142,7 +1159,7 @@ describe('Select Component', () => {
       });
     });
 
-    it('chama onApiSearch quando enableApiSearch está ativo', async () => {
+    it('chama onApiSearch quando informado (busca via API)', async () => {
       const handleApiSearch = vi.fn();
 
       render(
@@ -1150,7 +1167,6 @@ describe('Select Component', () => {
           items={mockItems}
           variant="text"
           search={true}
-          enableApiSearch={true}
           onApiSearch={handleApiSearch}
           data-testid="select"
         />
@@ -1378,6 +1394,46 @@ describe('Select Component', () => {
         expect(screen.getByText('Selecione ao menos um item')).toBeInTheDocument();
       });
     });
+
+    it('mostra "Campo obrigatório" por padrão no erro de obrigatoriedade', async () => {
+      render(<Select items={mockItems} variant="text" required={true} data-testid="select" />);
+
+      const trigger = screen.getByTestId('select-trigger');
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+
+      await waitFor(() => {
+        expect(screen.getByText('Campo obrigatório')).toBeInTheDocument();
+      });
+    });
+
+    it('não diz "Campo obrigatório" num erro externo sem errorMessage: usa o helperText', () => {
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          value="item1"
+          error={true}
+          helperText="Item indisponível"
+          data-testid="select"
+        />
+      );
+
+      const trigger = screen.getByTestId('select-trigger');
+      expect(screen.queryByText('Campo obrigatório')).not.toBeInTheDocument();
+      expect(trigger).toHaveAttribute('aria-invalid', 'true');
+      expect(document.getElementById(trigger.getAttribute('aria-describedby') as string))
+        .toHaveTextContent('Item indisponível');
+    });
+
+    it('erro externo sem errorMessage nem helperText não mostra mensagem', () => {
+      render(<Select items={mockItems} variant="text" error={true} data-testid="select" />);
+
+      const trigger = screen.getByTestId('select-trigger');
+      expect(screen.queryByText('Campo obrigatório')).not.toBeInTheDocument();
+      expect(trigger).toHaveAttribute('aria-invalid', 'true');
+      expect(trigger).not.toHaveAttribute('aria-describedby');
+    });
   });
 
   describe('Infinite Scroll', () => {
@@ -1388,7 +1444,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={false}
           data-testid="select"
@@ -1425,7 +1480,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={true}
           data-testid="select"
@@ -1459,7 +1513,7 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
+          onScrollEnd={vi.fn()}
           isLoadingMore={true}
           data-testid="select"
         />
@@ -1473,6 +1527,30 @@ describe('Select Component', () => {
       });
     });
 
+    it('desliga o scroll infinito com a prop depreciada enableInfiniteScroll={false}', async () => {
+      const handleScrollEnd = vi.fn();
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          onScrollEnd={handleScrollEnd}
+          enableInfiniteScroll={false}
+          isLoadingMore={true}
+          data-testid="select"
+        />
+      );
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      const viewport = await screen.findByTestId('select-viewport');
+      Object.defineProperty(viewport, 'scrollTop', { value: 100, writable: true });
+      Object.defineProperty(viewport, 'scrollHeight', { value: 200, writable: true });
+      Object.defineProperty(viewport, 'clientHeight', { value: 100, writable: true });
+      viewport.dispatchEvent(new Event('scroll', { bubbles: true }));
+
+      expect(handleScrollEnd).not.toHaveBeenCalled();
+      expect(screen.queryByText('Carregando mais itens...')).not.toBeInTheDocument();
+    });
+
     it('reseta hasReachedEnd ao abrir novamente', async () => {
       const handleScrollEnd = vi.fn();
 
@@ -1480,7 +1558,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           data-testid="select"
         />
@@ -1507,7 +1584,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={false}
           data-testid="select"
@@ -1542,7 +1618,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={false}
           hasMore={false}
@@ -1576,7 +1651,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={false}
           hasMore={true}
@@ -1604,7 +1678,6 @@ describe('Select Component', () => {
         <Select
           items={mockItems}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={true}
           hasMore={true}
@@ -1617,7 +1690,6 @@ describe('Select Component', () => {
         <Select
           items={[...mockItems, ...extraItems]}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={false}
           hasMore={true}
@@ -1635,7 +1707,6 @@ describe('Select Component', () => {
         <Select
           items={[...mockItems, ...extraItems]}
           variant="text"
-          enableInfiniteScroll={true}
           onScrollEnd={handleScrollEnd}
           isLoadingMore={false}
           hasMore={false}
@@ -1768,6 +1839,336 @@ describe('Select Component', () => {
       const disabledItem = screen.getByRole('option', { name: 'Item 3' });
       fireEvent.click(disabledItem);
 
+      expect(handleValueChange).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('ARIA do trigger', () => {
+    it('não marca aria-invalid sem erro', () => {
+      render(<Select items={mockItems} variant="text" data-testid="select" />);
+
+      expect(screen.getByTestId('select-trigger')).not.toHaveAttribute('aria-invalid');
+    });
+
+    it('marca aria-invalid e liga o trigger à mensagem de erro', () => {
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          helperText="Texto de ajuda"
+          error={true}
+          errorMessage="Valor inválido"
+          data-testid="select"
+        />
+      );
+
+      const trigger = screen.getByTestId('select-trigger');
+      const errorId = trigger.getAttribute('aria-describedby');
+
+      expect(trigger).toHaveAttribute('aria-invalid', 'true');
+      expect(errorId).toBeTruthy();
+      expect(document.getElementById(errorId as string)).toHaveTextContent('Valor inválido');
+    });
+
+    it('liga o trigger ao helper text enquanto ele está renderizado', () => {
+      render(
+        <Select items={mockItems} variant="text" helperText="Texto de ajuda" data-testid="select" />
+      );
+
+      const trigger = screen.getByTestId('select-trigger');
+      const helperId = trigger.getAttribute('aria-describedby');
+
+      expect(helperId).toBeTruthy();
+      expect(document.getElementById(helperId as string)).toHaveTextContent('Texto de ajuda');
+    });
+
+    it('não referencia helper inexistente no aria-describedby', () => {
+      render(
+        <Select items={mockItems} variant="text" data-testid="select" />
+      );
+      expect(screen.getByTestId('select-trigger')).not.toHaveAttribute('aria-describedby');
+    });
+
+    it('mantém o helper text visível e referenciado com o select aberto', async () => {
+      render(
+        <Select items={mockItems} variant="text" helperText="Texto de ajuda" data-testid="select" />
+      );
+      const trigger = screen.getByTestId('select-trigger');
+      fireEvent.click(trigger);
+
+      expect(await screen.findAllByRole('option')).not.toHaveLength(0);
+
+      const helperId = trigger.getAttribute('aria-describedby');
+      expect(helperId).toBeTruthy();
+      expect(document.getElementById(helperId as string)).toHaveTextContent('Texto de ajuda');
+    });
+
+    it('marca o asterisco de required como aria-hidden', () => {
+      render(
+        <Select items={mockItems} variant="text" label="Campo" required={true} data-testid="select" />
+      );
+
+      expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true');
+    });
+  });
+
+  describe('Seleção real', () => {
+    it('dispara onValueChange com o valor do item clicado (variante text)', async () => {
+      const handleValueChange = vi.fn();
+
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          onValueChange={handleValueChange}
+          data-testid="select"
+        />
+      );
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      fireEvent.click(await screen.findByRole('option', { name: 'Item 2' }));
+
+      expect(handleValueChange).toHaveBeenCalledWith('2');
+    });
+  });
+
+  describe('Navegação por teclado (variante checkbox)', () => {
+    const openCheckboxSelect = async (
+      props: {
+        value?: string[];
+        search?: boolean;
+        onValueChange?: (value: string | string[]) => void;
+      } = {}
+    ) => {
+      render(<Select items={mockItems} variant="checkbox" data-testid="select" {...props} />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      return screen.findByRole('listbox');
+    };
+
+    it('foca o primeiro item habilitado quando o conteúdo recebe foco', async () => {
+      const content = await openCheckboxSelect();
+
+      fireEvent.focus(content);
+
+      expect(screen.getByTestId('checkbox-item-1')).toHaveFocus();
+    });
+
+    it('foca o primeiro item selecionado quando o conteúdo recebe foco', async () => {
+      const content = await openCheckboxSelect({ value: ['2'] });
+
+      fireEvent.focus(content);
+
+      expect(screen.getByTestId('checkbox-item-2')).toHaveFocus();
+    });
+
+    it('ArrowDown/ArrowUp percorrem os itens pulando os desabilitados', async () => {
+      await openCheckboxSelect();
+      const item1 = screen.getByTestId('checkbox-item-1');
+      item1.focus();
+
+      fireEvent.keyDown(item1, { key: 'ArrowDown' });
+      expect(screen.getByTestId('checkbox-item-2')).toHaveFocus();
+
+      fireEvent.keyDown(screen.getByTestId('checkbox-item-2'), { key: 'ArrowDown' });
+      expect(screen.getByTestId('checkbox-item-4')).toHaveFocus();
+
+      fireEvent.keyDown(screen.getByTestId('checkbox-item-4'), { key: 'ArrowUp' });
+      expect(screen.getByTestId('checkbox-item-2')).toHaveFocus();
+    });
+
+    it('Home e End vão para o primeiro e o último item', async () => {
+      await openCheckboxSelect();
+      const item2 = screen.getByTestId('checkbox-item-2');
+      item2.focus();
+
+      fireEvent.keyDown(item2, { key: 'End' });
+      expect(screen.getByTestId('checkbox-item-4')).toHaveFocus();
+
+      fireEvent.keyDown(screen.getByTestId('checkbox-item-4'), { key: 'Home' });
+      expect(screen.getByTestId('checkbox-item-1')).toHaveFocus();
+    });
+
+    it('Enter e Espaço alternam o item focado', async () => {
+      const handleValueChange = vi.fn();
+      await openCheckboxSelect({ onValueChange: handleValueChange });
+      const item1 = screen.getByTestId('checkbox-item-1');
+      item1.focus();
+
+      fireEvent.keyDown(item1, { key: 'Enter' });
+      expect(handleValueChange).toHaveBeenLastCalledWith(['1']);
+
+      fireEvent.keyDown(item1, { key: ' ' });
+      expect(handleValueChange).toHaveBeenCalledTimes(2);
+    });
+
+    it('ArrowDown no campo de busca leva o foco ao primeiro item', async () => {
+      await openCheckboxSelect({ search: true });
+      const searchInput = screen.getByTestId('select-search') as HTMLInputElement;
+      searchInput.focus();
+
+      fireEvent.keyDown(searchInput, { key: 'ArrowDown' });
+
+      expect(screen.getByTestId('checkbox-item-1')).toHaveFocus();
+    });
+
+    it('ArrowUp no primeiro item devolve o foco ao campo de busca', async () => {
+      await openCheckboxSelect({ search: true });
+      const item1 = screen.getByTestId('checkbox-item-1');
+      item1.focus();
+
+      fireEvent.keyDown(item1, { key: 'ArrowUp' });
+
+      expect(screen.getByTestId('select-search')).toHaveFocus();
+    });
+
+    it('ArrowUp fora do primeiro item continua navegando entre os itens com busca', async () => {
+      await openCheckboxSelect({ search: true });
+      const item2 = screen.getByTestId('checkbox-item-2');
+      item2.focus();
+
+      fireEvent.keyDown(item2, { key: 'ArrowUp' });
+
+      expect(screen.getByTestId('checkbox-item-1')).toHaveFocus();
+    });
+
+    it('ArrowUp no primeiro item sem busca mantém o foco no item', async () => {
+      await openCheckboxSelect();
+      const item1 = screen.getByTestId('checkbox-item-1');
+      item1.focus();
+
+      fireEvent.keyDown(item1, { key: 'ArrowUp' });
+
+      expect(item1).toHaveFocus();
+    });
+
+    it('ArrowUp no primeiro item da variante text devolve o foco ao campo de busca', async () => {
+      render(<Select items={mockItems} variant="text" search data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      const [firstOption] = await screen.findAllByRole('option');
+
+      fireEvent.keyDown(firstOption, { key: 'ArrowUp' });
+
+      expect(screen.getByTestId('select-search')).toHaveFocus();
+    });
+
+    it('mantém o foco no campo de busca com ArrowDown/ArrowUp quando não há resultados', async () => {
+      await openCheckboxSelect({ search: true });
+      const searchInput = screen.getByTestId('select-search') as HTMLInputElement;
+      searchInput.focus();
+      fireEvent.change(searchInput, { target: { value: 'zzz' } });
+      expect(await screen.findByText('Nenhum resultado encontrado')).toBeInTheDocument();
+
+      fireEvent.keyDown(searchInput, { key: 'ArrowDown' });
+      expect(searchInput).toHaveFocus();
+
+      fireEvent.keyDown(searchInput, { key: 'ArrowUp' });
+      expect(searchInput).toHaveFocus();
+    });
+  });
+
+  describe('Itens com filhos', () => {
+    const twoParents: SelectItemProps[] = [
+      { value: 'p1', text: 'Pai 1', children: [{ value: 'c1', text: 'Filho 1' }, { value: 'c2', text: 'Filho 2' }] },
+      { value: 'p2', text: 'Pai 2', children: [{ value: 'c3', text: 'Filho 3' }] },
+    ];
+
+    it('expõe aria-expanded nos itens-pai e o atualiza ao expandir', async () => {
+      render(<Select items={twoParents} variant="text" data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      const parent = await screen.findByTestId('select-item-p1');
+      expect(parent).toHaveAttribute('aria-expanded', 'false');
+
+      fireEvent.click(parent);
+      expect(parent).toHaveAttribute('aria-expanded', 'true');
+      expect(screen.getByTestId('select-item-c1')).not.toHaveAttribute('aria-expanded');
+    });
+
+    it('expõe as folhas como option com aria-selected e os pais como botão (variante text)', async () => {
+      render(<Select items={twoParents} variant="text" value="c2" data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      const parent = await screen.findByTestId('select-item-p1');
+      expect(parent).toHaveAttribute('role', 'button');
+      expect(parent).not.toHaveAttribute('aria-selected');
+
+      fireEvent.click(parent);
+      expect(screen.getByRole('option', { name: 'Filho 1' })).toHaveAttribute('aria-selected', 'false');
+      expect(screen.getByRole('option', { name: 'Filho 2' })).toHaveAttribute('aria-selected', 'true');
+    });
+
+    it('marca folha desabilitada com aria-disabled', async () => {
+      const items: SelectItemProps[] = [
+        { value: 'p1', text: 'Pai 1', children: [{ value: 'c1', text: 'Filho 1', disabled: true }] },
+      ];
+      render(<Select items={items} variant="icon" data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      fireEvent.click(await screen.findByTestId('select-item-p1'));
+
+      expect(screen.getByRole('option', { name: 'Filho 1' })).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    it('alcança os itens-pai por teclado', async () => {
+      render(<Select items={twoParents} variant="text" data-testid="select" />);
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      const parent1 = await screen.findByTestId('select-item-p1');
+      parent1.focus();
+
+      fireEvent.keyDown(parent1, { key: 'ArrowDown' });
+      expect(screen.getByTestId('select-item-p2')).toHaveFocus();
+
+      fireEvent.keyDown(screen.getByTestId('select-item-p2'), { key: 'ArrowUp' });
+      expect(parent1).toHaveFocus();
+    });
+
+    it('renderiza Checkbox real nas folhas da variante checkbox e seleciona uma vez ao clicar nele', async () => {
+      const handleValueChange = vi.fn();
+
+      render(
+        <Select
+          items={twoParents}
+          variant="checkbox"
+          onValueChange={handleValueChange}
+          data-testid="select"
+        />
+      );
+      fireEvent.click(screen.getByTestId('select-trigger'));
+
+      fireEvent.click(await screen.findByTestId('select-item-p1'));
+
+      const checkboxes = screen.getAllByRole('checkbox');
+      expect(checkboxes).toHaveLength(2);
+
+      fireEvent.click(checkboxes[0]);
+      expect(handleValueChange).toHaveBeenCalledTimes(1);
+      expect(handleValueChange).toHaveBeenCalledWith(['c1']);
+    });
+
+    it('seleciona folha da variante checkbox com Enter e não a seleciona quando desabilitada', async () => {
+      const handleValueChange = vi.fn();
+      const items: SelectItemProps[] = [
+        {
+          value: 'p1',
+          text: 'Pai 1',
+          children: [
+            { value: 'c1', text: 'Filho 1' },
+            { value: 'c2', text: 'Filho 2', disabled: true },
+          ],
+        },
+      ];
+
+      render(
+        <Select items={items} variant="checkbox" onValueChange={handleValueChange} data-testid="select" />
+      );
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      fireEvent.click(await screen.findByTestId('select-item-p1'));
+
+      fireEvent.keyDown(screen.getByTestId('select-item-c1'), { key: 'Enter' });
+      expect(handleValueChange).toHaveBeenLastCalledWith(['c1']);
+
+      handleValueChange.mockClear();
+      fireEvent.click(screen.getByTestId('select-item-c2'));
       expect(handleValueChange).not.toHaveBeenCalled();
     });
   });
