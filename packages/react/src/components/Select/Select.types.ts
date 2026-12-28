@@ -139,6 +139,11 @@ interface SelectPropsBase extends ScalableProps {
   error?: boolean;
 
   /**
+   * @deprecated Não tem efeito. Use `variant="checkbox"` para seleção múltipla. Será removida na próxima major.
+   */
+  multiple?: boolean;
+
+  /**
    * Mensagem de erro a ser exibida. Sem ela, o erro de obrigatoriedade mostra
    * "Campo obrigatório" e um `error` externo mostra o `helperText` (ou nenhuma mensagem).
    */
@@ -155,6 +160,12 @@ interface SelectPropsBase extends ScalableProps {
    * Quando informado, ativa o scroll infinito (carregamento por páginas).
    */
   onScrollEnd?: () => void;
+
+  /**
+   * @deprecated O scroll infinito é ativado pela presença de `onScrollEnd`; para desligá-lo,
+   * deixe de passar `onScrollEnd`. Com `false`, ainda desliga o scroll infinito. Será removida na próxima major.
+   */
+  enableInfiniteScroll?: boolean;
 
   /** Indica se há mais itens disponíveis para carregamento. Com `false`, `onScrollEnd` deixa de ser chamado */
   hasMore?: boolean;

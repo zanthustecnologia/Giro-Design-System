@@ -777,6 +777,24 @@ describe('Select Component', () => {
 
       expect(screen.getByText('Item 1')).toBeInTheDocument();
     });
+
+    it('ignora a prop depreciada multiple: a variante text continua com seleção única', async () => {
+      const handleValueChange = vi.fn();
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          multiple
+          onValueChange={handleValueChange}
+          data-testid="select"
+        />
+      );
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      fireEvent.click(await screen.findByRole('option', { name: 'Item 1' }));
+
+      await waitFor(() => expect(handleValueChange).toHaveBeenCalledWith('1'));
+    });
   });
 
   describe('Infinite Scroll', () => {
@@ -1499,6 +1517,30 @@ describe('Select Component', () => {
       await waitFor(() => {
         expect(screen.getByText('Carregando mais itens...')).toBeInTheDocument();
       });
+    });
+
+    it('desliga o scroll infinito com a prop depreciada enableInfiniteScroll={false}', async () => {
+      const handleScrollEnd = vi.fn();
+      render(
+        <Select
+          items={mockItems}
+          variant="text"
+          onScrollEnd={handleScrollEnd}
+          enableInfiniteScroll={false}
+          isLoadingMore={true}
+          data-testid="select"
+        />
+      );
+
+      fireEvent.click(screen.getByTestId('select-trigger'));
+      const viewport = await screen.findByTestId('select-viewport');
+      Object.defineProperty(viewport, 'scrollTop', { value: 100, writable: true });
+      Object.defineProperty(viewport, 'scrollHeight', { value: 200, writable: true });
+      Object.defineProperty(viewport, 'clientHeight', { value: 100, writable: true });
+      viewport.dispatchEvent(new Event('scroll', { bubbles: true }));
+
+      expect(handleScrollEnd).not.toHaveBeenCalled();
+      expect(screen.queryByText('Carregando mais itens...')).not.toBeInTheDocument();
     });
 
     it('reseta hasReachedEnd ao abrir novamente', async () => {

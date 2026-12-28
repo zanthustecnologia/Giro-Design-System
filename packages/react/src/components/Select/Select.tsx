@@ -42,11 +42,14 @@ const Select: React.FC<SelectProps> = ({
   tooltipSide = 'bottom',
   tooltipAlign = 'start',
   onScrollEnd,
+  enableInfiniteScroll,
   hasMore = true,
   isLoadingMore = false,
   onApiSearch,
   isSearching = false,
   scale = 1,
+  // Depreciada e sem efeito: retirada aqui para não chegar ao DOM pelo `rest`.
+  multiple: _multiple,
   ...rest
 }) => {
   const componentId = useId();
@@ -55,7 +58,8 @@ const Select: React.FC<SelectProps> = ({
   const hasReachedEndRef = useRef<boolean>(false);
   const wasLoadingMoreRef = useRef<boolean>(false);
   const isApiSearch = Boolean(onApiSearch);
-  const isInfiniteScroll = Boolean(onScrollEnd);
+  // `enableInfiniteScroll` (depreciada) só serve para desligar: com `false`, ignora o `onScrollEnd`.
+  const isInfiniteScroll = Boolean(onScrollEnd) && enableInfiniteScroll !== false;
   const helperId = `${selectId}-helper`;
   const errorId = `${selectId}-error`;
   const {

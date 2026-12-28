@@ -1824,10 +1824,17 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Indica estado de erro externo"
       },
       {
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "deprecated": "Não tem efeito. Use `variant=\"checkbox\"` para seleção múltipla. Será removida na próxima major."
+      },
+      {
         "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro a ser exibida"
+        "description": "Mensagem de erro a ser exibida. Sem ela, o erro de obrigatoriedade mostra\r\n\"Campo obrigatório\" e um `error` externo mostra o `helperText` (ou nenhuma mensagem)."
       },
       {
         "name": "'aria-label'",
@@ -1846,6 +1853,13 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "() => void",
         "required": false,
         "description": "Callback executado ao chegar ao final do scroll: () => void.\r\nQuando informado, ativa o scroll infinito (carregamento por páginas)."
+      },
+      {
+        "name": "enableInfiniteScroll",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "deprecated": "O scroll infinito é ativado pela presença de `onScrollEnd`; para desligá-lo,\r\ndeixe de passar `onScrollEnd`. Com `false`, ainda desliga o scroll infinito. Será removida na próxima major."
       },
       {
         "name": "hasMore",
