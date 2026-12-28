@@ -132,7 +132,7 @@ O MCP ganha uma versão a cada versão do React ou dos tokens (veja o [README do
 
 ## Do changeset ao changelog
 
-1. Depois do merge, o revisor roda `pnpm changeset` (veja o [CONTRIBUTING](../CONTRIBUTING.md)). O texto do changeset já é escrito como os itens acima: um item por mudança, com o componente em negrito.
+1. Depois do merge, o revisor roda `pnpm changeset` (veja o [CONTRIBUTING](../CONTRIBUTING.md)). O texto do changeset já é escrito como os itens acima: um item por mudança, com o componente em negrito. O [modelo de changeset](./react/changeset-template.md) está pronto para copiar.
 2. No release, o `pnpm changeset:version` começa pelo `pnpm check:breaking` (abaixo) e, se ele passar, junta os changesets no `CHANGELOG.md` de cada pacote.
 3. O revisor organiza a entrada da versão no formato deste guia: título com data, as quatro seções e o "Como migrar". No `flutter_giro`, a data do título é posta pelo `scripts/sync-flutter-version.mjs`.
 4. Antes de publicar, confira a entrada com a lista abaixo.
