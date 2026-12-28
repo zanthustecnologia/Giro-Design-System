@@ -560,6 +560,7 @@ export function ThemePreview() {
 const BRAND_ROLES: Record<string, string> = {
   '100': 'Fundos suaves de marca',
   '300': 'Marca no tema escuro',
+  '400': 'Primária: ação no tema escuro',
   '500': 'Cor principal da ação',
   '600': 'Hover da ação',
   '700': 'Pressionado; fundo suave no escuro',
