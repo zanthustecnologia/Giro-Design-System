@@ -241,34 +241,147 @@
   display: none;
 }
 
-/* Os mesmos grupos do topo, cada um com o nome em cima. */
-.mobile-menu {
+/*
+ * Menu do celular em dois níveis: a primeira tela com os grupos do topo, a segunda com os
+ * links do grupo. As linhas seguem o menu do topo: 12px de respiro, cantos arredondados e
+ * fundo ao passar. A margem negativa mantém o texto alinhado ao título do Drawer.
+ */
+.mobile-menu__panel {
   display: flex;
   flex-direction: column;
 }
 
-.mobile-menu__group {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-stack-md) 0;
+.mobile-menu__panel--in {
+  animation: mobile-menu-in var(--motion-duration-moderate) var(--motion-easing-decelerate);
 }
 
-.mobile-menu__group:first-child {
-  padding-top: 0;
+.mobile-menu__panel--out {
+  animation: mobile-menu-out var(--motion-duration-moderate) var(--motion-easing-decelerate);
 }
 
-.mobile-menu__group + .mobile-menu__group {
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes mobile-menu-out {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu__panel--in,
+  .mobile-menu__panel--out {
+    animation: none;
+  }
+}
+
+.mobile-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu__list li + li {
   border-top: var(--border-width-default) solid var(--color-border-subtle);
 }
 
-.mobile-menu__heading {
-  margin: 0 0 var(--space-stack-2xs);
-  font-size: var(--font-size-label-sm);
-  font-weight: var(--font-weight-label-strong);
+.mobile-menu__row,
+.mobile-menu__link,
+.mobile-menu__back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-sm);
+  width: calc(100% + 2 * var(--space-inset-sm));
+  margin: 0 calc(-1 * var(--space-inset-sm));
+  padding: var(--space-inset-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mobile-menu__row {
+  min-height: 56px;
+}
+
+.mobile-menu__row:hover,
+.mobile-menu__link:hover,
+.mobile-menu__back:hover {
+  background: var(--color-surface-subtle);
+}
+
+.mobile-menu__row:focus-visible,
+.mobile-menu__link:focus-visible,
+.mobile-menu__back:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: -2px;
+}
+
+.mobile-menu__row svg {
+  flex: none;
   color: var(--color-text-secondary);
 }
 
-/* Grupos dentro de um item (Fundamentos: Estilos, Temas e tokens, Diretrizes). */
+.mobile-menu__rowText {
+  display: grid;
+  gap: 2px;
+}
+
+.mobile-menu__rowLabel {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+}
+
+.mobile-menu__rowHint {
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* O grupo da página atual: uma barra da cor da marca na borda da linha, sem mover o texto. */
+.mobile-menu__row {
+  position: relative;
+}
+
+.mobile-menu__row[data-current]::before,
+.mobile-menu__row[aria-current]::before {
+  content: '';
+  position: absolute;
+  top: var(--space-inset-sm);
+  bottom: var(--space-inset-sm);
+  left: 0;
+  width: 3px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--color-interactive-primary-default);
+}
+
+/* Segunda tela. */
+.mobile-menu__back {
+  justify-content: flex-start;
+  gap: var(--space-gap-2xs);
+  width: auto;
+  align-self: flex-start;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-brand);
+}
+
+.mobile-menu__title {
+  margin: var(--space-stack-xs) 0 var(--space-stack-sm);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  letter-spacing: -0.01em;
+}
+
 .mobile-menu__section {
   display: flex;
   flex-direction: column;
@@ -277,48 +390,36 @@
 .mobile-menu__subheading {
   margin: var(--space-stack-md) 0 var(--space-stack-2xs);
   font-size: var(--font-size-label-sm);
-  font-weight: var(--font-weight-label);
+  font-weight: var(--font-weight-label-strong);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 
-/*
- * Cada link é uma linha como as do menu do topo: 12px de respiro, cantos arredondados e
- * fundo ao passar. A margem negativa mantém o texto alinhado aos títulos.
- */
-.mobile-menu a:not([class*='button']) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 calc(-1 * var(--space-inset-sm));
-  padding: var(--space-inset-sm);
-  border-radius: var(--radius-sm);
+.mobile-menu__link {
   font-size: var(--font-size-label-lg);
   font-weight: var(--font-weight-label);
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.mobile-menu a:not([class*='button']):hover {
-  background: var(--color-surface-subtle);
-}
-
-.mobile-menu a:not([class*='button']):focus-visible {
-  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
-  outline-offset: -2px;
 }
 
 /* A página atual, sublinhada como no menu do topo. */
-.mobile-menu a[aria-current] span:first-child {
+.mobile-menu__link[aria-current] span:first-child {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
-/* O botão fica do tamanho do texto, como os botões do topo. */
+/* Rodapé: o feedback à esquerda, GitHub e Figma à direita. */
 .mobile-menu__footer {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: var(--space-inset-md) var(--space-inset-lg);
   border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.mobile-menu__icons {
+  display: flex;
+  gap: var(--space-gap-2xs);
 }
 
 /*
