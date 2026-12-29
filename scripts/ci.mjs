@@ -71,6 +71,9 @@ const JOBS = {
     { title: 'Compilação do showcase, sem avisos', ...script('apps/showcase-compose', 'lint') },
     { title: 'Testes do showcase', ...script('apps/showcase-compose', 'test') },
     { title: 'Build web do showcase', ...script('apps/showcase-compose', 'build-showcase') },
+    { title: 'App Android do showcase', ...script('apps/showcase-compose', 'build-android') },
+    { title: 'Pacote do giro_compose, numa pasta local', ...script('packages/compose', 'publish-local') },
+    { title: 'Instalação do pacote num app vazio, com as versões mínimas', ...script('packages/compose', 'test-install') },
   ],
   storybook: [
     // Numa máquina limpa, o Storybook precisa dos pacotes do workspace já construídos (o dist do React).

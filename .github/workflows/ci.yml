@@ -122,6 +122,13 @@ jobs:
           name: showcase
           path: apps/showcase-compose/build/dist/wasmJs/productionExecutable/
           retention-days: 7
+      # O app Android do showcase, para instalar num celular.
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: showcase-android
+          path: apps/showcase-compose/android/build/outputs/apk/debug/*.apk
+          retention-days: 7
 
   storybook:
     runs-on: ubuntu-24.04

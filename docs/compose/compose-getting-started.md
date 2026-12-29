@@ -28,6 +28,7 @@ packages/compose/
 │   └── icons/         # gerado: os ícones que os componentes desenham
 ├── src/commonMain/composeResources/   # Figtree e os textos para o leitor de tela (pt e en)
 ├── src/desktopTest/                   # os testes, sem emulador
+├── install-test/                      # um app vazio que instala o pacote, com as versões mínimas
 ├── gradle/libs.versions.toml          # todas as versões
 ├── components.json                    # situação de cada componente do Giro no Compose
 ├── package.json                       # a versão do pacote e os comandos do monorepo
@@ -60,6 +61,12 @@ Abre numa janela, sem emulador. Para gerar a versão web, em `apps/showcase-comp
 pnpm --filter showcase-compose build-showcase
 ```
 
+Para ver num celular, baixe o `showcase-android` nos arquivos da CI e instale o APK. Com o SDK do Android na máquina, gere o seu, em `apps/showcase-compose/android/build/outputs/apk/debug`:
+
+```bash
+pnpm --filter showcase-compose build-android
+```
+
 Cada página tem um endereço, com a aba e o tema: `#/button/variacoes?theme=dark`.
 
 ## Testes
@@ -81,6 +88,17 @@ O `pnpm lint` e o `pnpm test` da raiz também os rodam, em quem já usou o Compo
 | `LargeTextTest` | Nada corta com o texto do sistema a 200% |
 | `Giro<Componente>Test` | Toque, teclado, estados, cores na tela e o que o leitor de tela recebe |
 | `ShowcaseTest` | Todo componente pronto tem uma página, que abre no claro e no escuro |
+
+## Instalação
+
+O `install-test` é um app vazio que instala o Giro como um produto: pelo pacote, e não pelo código. Ele usa as versões mínimas do README, para uma mudança nossa não impedir ninguém de instalar:
+
+```bash
+pnpm --filter giro_compose publish-local   # gera o pacote em packages/compose/build/repo
+pnpm --filter giro_compose test-install
+```
+
+Antes de subir o Compose no `libs.versions.toml`, veja o que ele passa a exigir dos apps. O 1.12, por exemplo, pede o SDK 37 e o plugin do Android 9.1.
 
 ## Componente novo
 

@@ -72,7 +72,7 @@ São quatro jobs. Cada um é um comando só, e você pode rodar o mesmo comando 
 | --- | --- | --- |
 | `node` | `pnpm ci:node` | Lint, tipos, testes e build do React, dos tokens, do utilities, do MCP e do Hub; os testes dos scripts de lançamento; as respostas da IA do Hub (mínimo de 90% de acertos); e se os arquivos gerados estão no commit |
 | `flutter` | `pnpm ci:flutter` | O analyzer e os testes do `flutter_giro` e do Widgetbook, e o build web do Widgetbook |
-| `compose` | `pnpm ci:compose` | A compilação do `giro_compose` para Android, desktop e web, em que qualquer aviso falha; os testes dele e do showcase; e o build web do showcase |
+| `compose` | `pnpm ci:compose` | A compilação do `giro_compose` para Android, desktop e web, em que qualquer aviso falha; os testes dele e do showcase; o showcase na web e no Android; e a instalação do pacote num app vazio, com as versões mínimas |
 | `storybook` | `pnpm ci:storybook` | Se o Storybook compila (antes, constrói os pacotes que ele usa) |
 
 Os passos de cada job estão em [`scripts/ci.mjs`](../scripts/ci.mjs). A configuração do GitHub Actions está em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), comentada.
@@ -102,7 +102,7 @@ Os passos de cada job estão em [`scripts/ci.mjs`](../scripts/ci.mjs). A configu
 
 ## Ver o resultado sem rodar nada
 
-Cada pipeline guarda por 7 dias o Hub, o Storybook, o Widgetbook e o showcase do Compose compilados. No log do GitHub, eles estão no fim da página do pipeline, em **Artifacts**: baixe o zip e abra o `index.html`. O showcase precisa de um servidor: na pasta dele, rode `npx serve`.
+Cada pipeline guarda por 7 dias o Hub, o Storybook, o Widgetbook e o showcase do Compose compilados, na web e no Android. No log do GitHub, eles estão no fim da página do pipeline, em **Artifacts**: baixe o zip e abra o `index.html`. O showcase precisa de um servidor: na pasta dele, rode `npx serve`.
 
 ## Rodar na sua máquina antes do push
 
