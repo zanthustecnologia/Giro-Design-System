@@ -9,10 +9,20 @@ vi.mock('react-simple-keyboard/build/css/index.css', () => ({}));
 
 /**
  * Mock do Keyboard (react-simple-keyboard).
- * Renderiza botões que simulam teclas para facilitar os testes de interação.
+ * Renderiza `<div>`s que simulam teclas (como a lib real). Papel e nome acessível vêm só de
+ * `buttonAttributes`, para que os testes de acessibilidade não passem por causa do mock.
  */
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- o mock reproduz as <div> clicáveis da lib real */
 vi.mock('react-simple-keyboard', () => ({
-  default: function MockKeyboard({ onChange, onKeyPress, layoutName, input, layout, display, keyboardRef }: any) {
+  default: function MockKeyboard({ onChange, onKeyPress, layoutName, input, layout, display, keyboardRef, buttonAttributes }: any) {
+    // Replica o comportamento de `buttonAttributes` do react-simple-keyboard nas teclas do mock
+    const attrsFor = (button: string) =>
+      Object.fromEntries(
+        ((buttonAttributes ?? []) as { attribute: string; value: string; buttons?: string }[])
+          .filter((attr) => !attr.buttons || attr.buttons.split(' ').includes(button))
+          .map((attr) => [attr.attribute, attr.value])
+      );
+
     const [internalInput, setInternalInput] = React.useState(input ?? '');
 
     React.useEffect(() => {
@@ -48,8 +58,8 @@ vi.mock('react-simple-keyboard', () => ({
       data-has-enter-numeric-default={String(hasEnterInNumericDefault)}
     >
       <div data-testid="display-bksp">{display?.['{bksp}'] ?? ''}</div>
-      <button
-        data-testid="key-char"
+      <div
+        data-testid="key-char" {...attrsFor('a')}
         className="hg-button"
         data-skbtn="a"
         onClick={() => {
@@ -60,9 +70,9 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         a
-      </button>
-      <button
-        data-testid="key-bksp"
+      </div>
+      <div
+        data-testid="key-bksp" {...attrsFor('{bksp}')}
         onClick={() => {
           const nextValue = internalInput.slice(0, -1);
           setInternalInput(nextValue);
@@ -71,54 +81,54 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         bksp
-      </button>
-      <button data-testid="key-shift" onClick={() => onKeyPress?.('{shift}')}>
+      </div>
+      <div data-testid="key-shift" {...attrsFor('{shift}')} onClick={() => onKeyPress?.('{shift}')}>
         shift
-      </button>
-      <button data-testid="key-capslock" onClick={() => onKeyPress?.('{capslock}')}>
+      </div>
+      <div data-testid="key-capslock" {...attrsFor('{capslock}')} onClick={() => onKeyPress?.('{capslock}')}>
         capslock
-      </button>
-      <button data-testid="key-shiftactivated" onClick={() => onKeyPress?.('{shiftactivated}')}>
+      </div>
+      <div data-testid="key-shiftactivated" {...attrsFor('{shiftactivated}')} onClick={() => onKeyPress?.('{shiftactivated}')}>
         shiftactivated
-      </button>
-      <button data-testid="key-numbers" onClick={() => onKeyPress?.('{numbers}')}>
+      </div>
+      <div data-testid="key-numbers" {...attrsFor('{numbers}')} onClick={() => onKeyPress?.('{numbers}')}>
         numbers
-      </button>
-      <button data-testid="key-abc" onClick={() => onKeyPress?.('{abc}')}>
+      </div>
+      <div data-testid="key-abc" {...attrsFor('{abc}')} onClick={() => onKeyPress?.('{abc}')}>
         abc
-      </button>
-      <button data-testid="key-enter" onClick={() => onKeyPress?.('{enter}')}>
+      </div>
+      <div data-testid="key-enter" {...attrsFor('{enter}')} onClick={() => onKeyPress?.('{enter}')}>
         enter
-      </button>
-      <button data-testid="key-alt" onClick={() => onKeyPress?.('{alt}')}>
+      </div>
+      <div data-testid="key-alt" {...attrsFor('{alt}')} onClick={() => onKeyPress?.('{alt}')}>
         alt
-      </button>
-      <button data-testid="key-alt2" onClick={() => onKeyPress?.('{alt2}')}>
+      </div>
+      <div data-testid="key-alt2" {...attrsFor('{alt2}')} onClick={() => onKeyPress?.('{alt2}')}>
         alt2
-      </button>
+      </div>
       {hasEmoticonKey && (
-        <button data-testid="key-emoticon" onClick={() => onKeyPress?.('{emoticon}')}>
+        <div data-testid="key-emoticon" {...attrsFor('{emoticon}')} onClick={() => onKeyPress?.('{emoticon}')}>
           emoticon
-        </button>
+        </div>
       )}
       {hasDownKeyboardKey && (
-        <button data-testid="key-downkeyboard" onClick={() => onKeyPress?.('{downkeyboard}')}>
+        <div data-testid="key-downkeyboard" {...attrsFor('{downkeyboard}')} onClick={() => onKeyPress?.('{downkeyboard}')}>
           close
-        </button>
+        </div>
       )}
-      <button data-testid="key-altright" onClick={() => onKeyPress?.('{altright}')}>
+      <div data-testid="key-altright" {...attrsFor('{altright}')} onClick={() => onKeyPress?.('{altright}')}>
         altright
-      </button>
-      <button data-testid="key-default" onClick={() => onKeyPress?.('{default}')}>
+      </div>
+      <div data-testid="key-default" {...attrsFor('{default}')} onClick={() => onKeyPress?.('{default}')}>
         default
-      </button>
+      </div>
       {/* Sempre presente para cobrir o branch {emoticon} com Emoji=false */}
-      <button data-testid="key-emoticon-direct" onClick={() => onKeyPress?.('{emoticon}')}>
+      <div data-testid="key-emoticon-direct" {...attrsFor('{emoticon}')} onClick={() => onKeyPress?.('{emoticon}')}>
         emoticon-direct
-      </button>
+      </div>
       {/* Botões com classe hg-button para testar long press em letras maiúsculas e sem acento */}
-      <button
-        data-testid="key-uppercase-a"
+      <div
+        data-testid="key-uppercase-a" {...attrsFor('A')}
         className="hg-button"
         data-skbtn="A"
         onClick={() => {
@@ -129,9 +139,9 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         A
-      </button>
-      <button
-        data-testid="key-non-accent"
+      </div>
+      <div
+        data-testid="key-non-accent" {...attrsFor('x')}
         className="hg-button"
         data-skbtn="x"
         onClick={() => {
@@ -142,12 +152,15 @@ vi.mock('react-simple-keyboard', () => ({
         }}
       >
         x
-      </button>
+      </div>
     </div>
     );
   },
 }));
 
+/* eslint-enable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
+
+import { KEY_ARIA_LABELS, LAYOUT_DISPLAY, SPACER_KEY, getKeyButtonAttributes } from '../components/IconDisplay';
 import VirtualKeyboard from '../VirtualKeyboard';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -180,6 +193,94 @@ describe('VirtualKeyboard', () => {
       const { container } = render(<VirtualKeyboard variant="fixed" className="classe-customizada" />);
       const wrapper = container.firstChild as HTMLElement;
       expect(wrapper.className).toContain('classe-customizada');
+    });
+  });
+
+  // ───────────────────────────────────────────────────────────────────────────
+  describe('Acessibilidade — nome acessível das teclas', () => {
+    it.each([
+      ['Apagar'],
+      ['Shift'],
+      ['Caps Lock'],
+      ['Desativar Caps Lock'],
+      ['Enter'],
+    ])('deve expor a tecla de ícone com nome acessível "%s"', (name) => {
+      render(<VirtualKeyboard variant="fixed" />);
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    });
+
+    it('deve expor a tecla {downkeyboard} como "Fechar teclado" no modo native', async () => {
+      render(<VirtualKeyboard variant="native" />);
+      expect(await screen.findByRole('button', { name: 'Fechar teclado' })).toBeInTheDocument();
+    });
+
+    it('deve expor a tecla {emoticon} como "Emojis" quando Emoji estiver habilitado', () => {
+      render(<VirtualKeyboard variant="fixed" Emoji />);
+      expect(screen.getByTestId('key-emoticon')).toHaveAccessibleName('Emojis');
+    });
+
+    it('toda tecla exibida só como ícone ou vazia deve ter nome acessível definido', () => {
+      const isIconOrEmpty = (content: string) => content.includes('data-icon-key') || content.trim() === '';
+
+      Object.values(LAYOUT_DISPLAY).forEach((display) => {
+        Object.entries(display ?? {})
+          .filter(([, content]) => isIconOrEmpty(content))
+          .forEach(([button]) => {
+            expect(KEY_ARIA_LABELS[button], `tecla ${button} sem nome acessível`).toBeTruthy();
+          });
+      });
+    });
+
+    it('deve expor também as teclas de texto com role="button" e nome pelo conteúdo', () => {
+      render(<VirtualKeyboard variant="fixed" />);
+      expect(screen.getByRole('button', { name: 'a' })).toBe(screen.getByTestId('key-char'));
+    });
+
+    it('não deve tornar as teclas focáveis (o foco permanece no campo)', () => {
+      render(<VirtualKeyboard variant="fixed" />);
+      expect(screen.getByTestId('key-shift')).not.toHaveAttribute('tabindex');
+      expect(screen.getByTestId('key-char')).not.toHaveAttribute('tabindex');
+    });
+
+    describe('getKeyButtonAttributes', () => {
+      const layout = { default: [`${SPACER_KEY} q w {bksp}`, '{shift} a {shift}'], shift: ['Q W {enter}'] };
+      const attrs = getKeyButtonAttributes(layout);
+      const find = (attribute: string) => attrs.filter((a) => a.attribute === attribute);
+
+      it('aplica role="button" a todas as teclas do layout, exceto o espaçador', () => {
+        const [role] = find('role');
+        const buttons = role.buttons.split(' ');
+        expect(role.value).toBe('button');
+        expect(buttons).toEqual(expect.arrayContaining(['q', 'w', 'a', 'Q', 'W', '{bksp}', '{shift}', '{enter}']));
+        expect(buttons).not.toContain(SPACER_KEY);
+        expect(new Set(buttons).size).toBe(buttons.length);
+      });
+
+      it('esconde o espaçador da árvore de acessibilidade', () => {
+        expect(find('aria-hidden')).toEqual([{ attribute: 'aria-hidden', value: 'true', buttons: SPACER_KEY }]);
+      });
+
+      it('aplica aria-label só às teclas de ícone presentes no layout', () => {
+        expect(find('aria-label').map((a) => a.buttons).sort()).toEqual(['{bksp}', '{enter}', '{shift}']);
+      });
+
+      it('não gera atributos sem layout', () => {
+        expect(getKeyButtonAttributes(null)).toEqual([]);
+      });
+    });
+
+    it('deve expor o menu de acentos como grupo de botões com nome acessível', () => {
+      vi.useFakeTimers();
+      render(<VirtualKeyboard variant="fixed" value="" />);
+
+      fireEvent.pointerDown(screen.getByTestId('key-char'));
+      act(() => {
+        vi.advanceTimersByTime(450);
+      });
+
+      const menu = screen.getByRole('group', { name: 'Opções de acento para a' });
+      expect(menu).toBeInTheDocument();
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     });
   });
 
@@ -328,7 +429,7 @@ describe('VirtualKeyboard', () => {
         vi.advanceTimersByTime(450);
       });
 
-      const menu = screen.getByRole('listbox');
+      const menu = screen.getByRole('group', { name: /opções de acento/i });
       expect(menu.className).toContain('minha-classe-zindex');
     });
 
@@ -491,7 +592,7 @@ describe('VirtualKeyboard', () => {
         vi.advanceTimersByTime(450);
       });
 
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'á' })).toBeInTheDocument();
     });
 
@@ -508,7 +609,7 @@ describe('VirtualKeyboard', () => {
       fireEvent.pointerUp(screen.getByTestId('key-char'));
       fireEvent.click(screen.getByTestId('key-char'));
 
-      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      expect(screen.queryByRole('group', { name: /opções de acento/i })).not.toBeInTheDocument();
       expect(onChange).toHaveBeenCalledWith('a');
     });
 
@@ -845,13 +946,13 @@ describe('VirtualKeyboard', () => {
 
       fireEvent.pointerDown(screen.getByTestId('key-char'));
       act(() => { vi.advanceTimersByTime(450); });
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
 
       act(() => {
         fireEvent.pointerDown(document.body);
       });
 
-      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      expect(screen.queryByRole('group', { name: /opções de acento/i })).not.toBeInTheDocument();
     });
 
     it('deve fechar o menu de acentos ao pressionar Escape', () => {
@@ -860,13 +961,13 @@ describe('VirtualKeyboard', () => {
 
       fireEvent.pointerDown(screen.getByTestId('key-char'));
       act(() => { vi.advanceTimersByTime(450); });
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
 
       act(() => {
         fireEvent.keyDown(document, { key: 'Escape' });
       });
 
-      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      expect(screen.queryByRole('group', { name: /opções de acento/i })).not.toBeInTheDocument();
     });
 
     it('deve manter o menu de acentos aberto ao clicar dentro dele', () => {
@@ -875,13 +976,13 @@ describe('VirtualKeyboard', () => {
 
       fireEvent.pointerDown(screen.getByTestId('key-char'));
       act(() => { vi.advanceTimersByTime(450); });
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
 
       act(() => {
-        fireEvent.pointerDown(screen.getByRole('listbox'));
+        fireEvent.pointerDown(screen.getByRole('group', { name: /opções de acento/i }));
       });
 
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
     });
 
     it('deve atualizar a posição do menu de acentos ao rolar a página', () => {
@@ -890,14 +991,14 @@ describe('VirtualKeyboard', () => {
 
       fireEvent.pointerDown(screen.getByTestId('key-char'));
       act(() => { vi.advanceTimersByTime(450); });
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
 
       act(() => {
         window.dispatchEvent(new Event('scroll'));
       });
 
       // Menu ainda visível após scroll (posição atualizada internamente)
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
     });
 
     it('deve atualizar a posição do menu de acentos ao redimensionar a janela', () => {
@@ -906,13 +1007,13 @@ describe('VirtualKeyboard', () => {
 
       fireEvent.pointerDown(screen.getByTestId('key-char'));
       act(() => { vi.advanceTimersByTime(450); });
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
 
       act(() => {
         window.dispatchEvent(new Event('resize'));
       });
 
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
     });
 
     it('deve chamar preventDefault e stopPropagation ao pressionar sobre uma opção de acento', () => {
@@ -944,12 +1045,12 @@ describe('VirtualKeyboard', () => {
 
       fireEvent.pointerDown(screen.getByTestId('key-char'));
       act(() => { vi.advanceTimersByTime(450); });
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole('button', { name: 'á' }));
 
       expect(onChange).not.toHaveBeenCalled();
-      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      expect(screen.queryByRole('group', { name: /opções de acento/i })).not.toBeInTheDocument();
     });
 
     it('deve inserir acento e resetar layout shift após seleção', () => {
@@ -1018,7 +1119,7 @@ describe('VirtualKeyboard', () => {
       fireEvent.pointerDown(screen.getByTestId('key-uppercase-a'));
       act(() => { vi.advanceTimersByTime(450); });
 
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Á' })).toBeInTheDocument();
     });
 
@@ -1031,7 +1132,7 @@ describe('VirtualKeyboard', () => {
       fireEvent.pointerDown(screen.getByTestId('key-non-accent'));
       act(() => { vi.advanceTimersByTime(450); });
 
-      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      expect(screen.queryByRole('group', { name: /opções de acento/i })).not.toBeInTheDocument();
     });
 
     it('deve inserir a tecla ao soltar sem acionar menu (short press em tecla sem acento)', () => {
@@ -1070,7 +1171,7 @@ describe('VirtualKeyboard', () => {
 
       fireEvent.pointerDown(screen.getByTestId('key-char'));
       act(() => { vi.advanceTimersByTime(450); });
-      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: /opções de acento/i })).toBeInTheDocument();
 
       // pointerLeave cancela o long press
       act(() => {

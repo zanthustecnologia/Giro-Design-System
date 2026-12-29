@@ -1,41 +1,13 @@
 import * as React from 'react';
 import { ReactNode } from 'react';
 
-import { BaseProps,ScalableProps, Scale } from '../../types/common.types';
+import { BaseProps, ScalableProps, Scale, TooltipConfig } from '../../types/common.types';
 
 /**
- * Props base compartilhadas por todas as configurações de tooltip do select.
+ * Configuração de tooltip do Select.
+ * Alias de `TooltipConfig` (ver `types/common.types.ts`), mantido por compatibilidade.
  */
-interface BaseTooltipConfig {
-  /** Lado em que o tooltip será exibido */
-  tooltipSide?: 'top' | 'bottom' | 'left' | 'right';
-  /** Alinhamento do tooltip */
-  tooltipAlign?: 'start' | 'center' | 'end';
-}
-
-/**
- * Configuração de tooltip com texto.
- * Exibe um tooltip ao redor da label do select.
- */
-interface WithTooltip extends BaseTooltipConfig {
-  /** Texto do tooltip exibido no hover */
-  tooltipText: string;
-}
-
-/**
- * Configuração sem tooltip.
- */
-interface WithoutTooltip {
-  tooltipText?: never;
-  tooltipSide?: never;
-  tooltipAlign?: never;
-}
-
-/**
- * Union type representando a configuração de tooltip do select.
- * Pode ter tooltip com texto (e opcionalmente side/align) ou sem tooltip.
- */
-export type SelectTooltipConfig = WithTooltip | WithoutTooltip;
+export type SelectTooltipConfig = TooltipConfig;
 
 /**
  * Representa um item do select
@@ -94,7 +66,6 @@ export type SelectVariant = 'text' | 'icon' | 'checkbox';
  * <Select 
  *   items={options}
  *   variant="checkbox"
- *   multiple={true}
  *   search={true}
  *   label="Selecione múltiplas opções"
  *   helperText="Você pode selecionar mais de uma"
@@ -121,9 +92,6 @@ interface SelectPropsBase extends ScalableProps {
   /** Valor(es) selecionado(s) */
   value?: string | string[];
   
-  /** Habilita seleção múltipla */
-  multiple?: boolean;
-  
   /** Placeholder do campo */
   placeholder?: string;
   
@@ -142,7 +110,15 @@ interface SelectPropsBase extends ScalableProps {
   /** Indica estado de erro externo */
   error?: boolean;
 
-  /** Mensagem de erro a ser exibida */
+  /**
+   * @deprecated Não tem efeito. Use `variant="checkbox"` para seleção múltipla. Será removida na próxima major.
+   */
+  multiple?: boolean;
+
+  /**
+   * Mensagem de erro a ser exibida. Sem ela, o erro de obrigatoriedade mostra
+   * "Campo obrigatório" e um `error` externo mostra o `helperText` (ou nenhuma mensagem).
+   */
   errorMessage?: string;
   
   /** Label acessível para leitores de tela */
@@ -151,25 +127,29 @@ interface SelectPropsBase extends ScalableProps {
   /** ID para testes automatizados */
   'data-testid'?: string;
 
-  /** Habilita scroll infinito */
-  enableInfiniteScroll?: boolean;
-  
-  /** Callback executado ao chegar ao final do scroll: () => void */
+  /**
+   * Callback executado ao chegar ao final do scroll: () => void.
+   * Quando informado, ativa o scroll infinito (carregamento por páginas).
+   */
   onScrollEnd?: () => void;
-  
-  /** Indica se há mais itens disponíveis para carregamento */
+
+  /**
+   * @deprecated O scroll infinito é ativado pela presença de `onScrollEnd`; para desligá-lo,
+   * deixe de passar `onScrollEnd`. Com `false`, ainda desliga o scroll infinito. Será removida na próxima major.
+   */
+  enableInfiniteScroll?: boolean;
+
+  /** Indica se há mais itens disponíveis para carregamento. Com `false`, `onScrollEnd` deixa de ser chamado */
   hasMore?: boolean;
 
   /** Estado de carregamento de mais itens */
   isLoadingMore?: boolean;
   
   /**
-   * @deprecated Futuramente a busca remota será identificada pela presença de
-   * `onApiSearch`. Futuramente será removida.
+   * Callback executado na busca: (term) => void.
+   * Quando informado, o Select entra automaticamente em modo de busca via API
+   * (o filtro local é desativado e a filtragem passa a ser responsabilidade do consumidor).
    */
-  enableApiSearch?: boolean;
-  
-  /** Callback executado na busca via API: (term) => void */
   onApiSearch?: (term: string) => void;
   
   /** Estado de busca em andamento */
@@ -238,12 +218,9 @@ export interface UseSelectLogicProps {
   onOpenChange?: (open: boolean) => void;
   
   /**
-   * @deprecated A busca remota será identificada pela presença de
-   * `onApiSearch`. Futuramente será removida.
+   * Callback executado na busca: (term) => void.
+   * Quando informado, ativa o modo de busca via API.
    */
-  enableApiSearch?: boolean;
-  
-  /** Callback executado na busca via API: (term) => void */
   onApiSearch?: (term: string) => void;
   
   /** Estado de busca em andamento */
@@ -310,4 +287,34 @@ export interface UseSelectLogicReturn {
     /** Filtra os itens pela busca */
     getFilteredItems: (items: SelectItemProps[], searchTerm: string) => SelectItemProps[];
   };
+}
+/**
+ * Props do hook useSelectKeyboard
+ */
+export interface UseSelectKeyboardProps {
+  /** Itens do select (define se há itens-pai, fora da navegação do Radix) */
+  items: SelectItemProps[];
+
+  /** Variante do select (`checkbox` usa linhas próprias, fora da navegação do Radix) */
+  variant: SelectVariant;
+
+  /** Indica se há campo de busca */
+  search: boolean;
+
+  /** Indica se a lista está aberta (cada abertura arma a correção do foco inicial) */
+  isOpen: boolean;
+
+  /** Ref do campo de busca, que recebe o foco com `ArrowUp` na primeira linha */
+  searchInputRef: React.RefObject<HTMLInputElement | null>;
+}
+
+/**
+ * Retorno do hook useSelectKeyboard
+ */
+export interface UseSelectKeyboardReturn {
+  /** Handler para o `onKeyDown` do conteúdo da lista */
+  handleContentKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => void;
+
+  /** Handler para o `onFocus` do conteúdo da lista */
+  handleContentFocus: (e: React.FocusEvent<HTMLDivElement>) => void;
 }

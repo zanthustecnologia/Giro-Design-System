@@ -12,13 +12,16 @@ vi.mock('@fluentui/react-icons', () => ({
 
 // Mock do componente Search
 vi.mock('../../Search', () => ({
-  default: ({ placeholder, onChange, value, onKeyDown }: any) => (
+  default: ({ placeholder, onChange, value, onKeyDown, autoFocus, ref }: any) => (
     <input
+      ref={ref}
       data-testid="search-input"
       placeholder={placeholder}
       value={value}
       onChange={onChange}
       onKeyDown={onKeyDown}
+      // eslint-disable-next-line jsx-a11y/no-autofocus
+      autoFocus={autoFocus}
     />
   ),
 }));
@@ -192,6 +195,97 @@ describe('Menu', () => {
       });
     });
 
+    describe('busca nos subitens', () => {
+      const tree: MenuItemProps[] = [
+        {
+          id: 'arquivo',
+          text: 'Arquivo',
+          children: [
+            { id: 'novo', text: 'Novo documento' },
+            { id: 'exportar', text: 'Exportar', subText: 'PDF ou planilha' },
+          ],
+        },
+        {
+          id: 'editar',
+          text: 'Editar',
+          children: [{ id: 'colar', text: 'Colar' }],
+        },
+        { id: 'ajuda', text: 'Ajuda' },
+      ];
+
+      const openSearch = async (user: ReturnType<typeof userEvent.setup>, term: string) => {
+        render(
+          <Menu items={tree} search>
+            <button>Abrir Menu</button>
+          </Menu>
+        );
+        await user.click(screen.getByText('Abrir Menu'));
+        await user.type(await screen.findByTestId('search-input'), term);
+      };
+
+      const openSubmenu = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+        // O nome do subtrigger inclui o chevron mockado ("→")
+        screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }).focus();
+        await user.keyboard('{ArrowRight}');
+      };
+
+      it('mantém o pai quando só um subitem casa, com apenas os subitens que casam', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'export');
+
+        expect(screen.getByRole('menuitem', { name: /^Arquivo/ })).toBeInTheDocument();
+        expect(screen.queryByText('Editar')).not.toBeInTheDocument();
+        expect(screen.queryByText('Ajuda')).not.toBeInTheDocument();
+
+        await openSubmenu(user, 'Arquivo');
+        expect(await screen.findByText('Exportar')).toBeInTheDocument();
+        expect(screen.queryByText('Novo documento')).not.toBeInTheDocument();
+      });
+
+      it('busca também no subtexto dos subitens', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'planilha');
+
+        await openSubmenu(user, 'Arquivo');
+        expect(await screen.findByText('Exportar')).toBeInTheDocument();
+      });
+
+      it('mantém todos os subitens quando o próprio pai casa', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'arquivo');
+
+        await openSubmenu(user, 'Arquivo');
+        expect(await screen.findByText('Novo documento')).toBeInTheDocument();
+        expect(screen.getByText('Exportar')).toBeInTheDocument();
+      });
+
+      it('ignora acentos no termo e nos itens', async () => {
+        const user = userEvent.setup();
+        render(
+          <Menu items={[{ id: 'inv', text: 'Inventário' }, { id: 'prod', text: 'Produtos' }]} search>
+            <button>Abrir Menu</button>
+          </Menu>
+        );
+        await user.click(screen.getByText('Abrir Menu'));
+        const searchInput = await screen.findByTestId('search-input');
+
+        await user.type(searchInput, 'inventario');
+        expect(screen.getByText('Inventário')).toBeInTheDocument();
+        expect(screen.queryByText('Produtos')).not.toBeInTheDocument();
+
+        await user.clear(searchInput);
+        await user.type(searchInput, 'invENTÁRIO');
+        expect(screen.getByText('Inventário')).toBeInTheDocument();
+      });
+
+      it('mostra a mensagem de vazio quando nenhum item nem subitem casa', async () => {
+        const user = userEvent.setup();
+        await openSearch(user, 'inexistente');
+
+        expect(screen.getByText('Nenhum resultado encontrado')).toBeInTheDocument();
+      });
+    });
+
     it('limpa o termo de busca quando o input é esvaziado', async () => {
       const user = userEvent.setup();
       render(
@@ -204,7 +298,6 @@ describe('Menu', () => {
 
       const searchInput = await screen.findByTestId('search-input');
       await user.type(searchInput, 'Item 1');
-      fireEvent.keyDown(searchInput, { key: 'Enter', code: 'Enter' });
 
       await waitFor(() => {
         expect(screen.queryByText('Item 2')).not.toBeInTheDocument();
@@ -277,6 +370,23 @@ describe('Menu', () => {
       });
     });
 
+    it('marca todos os itens informados em selectedItems', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems} selectedItems={[mockItems[0], mockItems[1]]}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      const item1 = (await screen.findByText('Item 1')).closest('div[role="menuitem"]');
+      const item2 = screen.getByText('Item 2').closest('div[role="menuitem"]');
+      expect(item1).toHaveAttribute('data-selected', 'true');
+      expect(item2).toHaveAttribute('data-selected', 'true');
+    });
+
     it('fecha o menu após selecionar um item', async () => {
       const onItemSelect = vi.fn();
       const user = userEvent.setup();
@@ -295,6 +405,305 @@ describe('Menu', () => {
       await waitFor(() => {
         expect(screen.queryByText('Item 2')).not.toBeInTheDocument();
       });
+    });
+
+    it('mantém a seleção interna no modo não controlado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+      await user.click(await screen.findByText('Item 2'));
+      await waitFor(() => expect(screen.queryByText('Item 2')).not.toBeInTheDocument());
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      const item2 = (await screen.findByText('Item 2')).closest('div[role="menuitem"]');
+      expect(item2).toHaveAttribute('data-selected', 'true');
+    });
+
+    it('passa a refletir selectedItems quando muda de não controlado para controlado', async () => {
+      const user = userEvent.setup();
+
+      const { rerender } = render(
+        <Menu items={mockItems}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      rerender(
+        <Menu items={mockItems} selectedItems={[mockItems[1]]}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      const item2 = (await screen.findByText('Item 2')).closest('div[role="menuitem"]');
+      expect(item2).toHaveAttribute('data-selected', 'true');
+    });
+
+    it('não altera a seleção no modo controlado quando o pai não atualiza selectedItems', async () => {
+      const user = userEvent.setup();
+      const selectedItems = [mockItems[0]];
+
+      render(
+        <Menu items={mockItems} selectedItems={selectedItems}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+      await user.click(await screen.findByText('Item 2'));
+      await waitFor(() => expect(screen.queryByText('Item 2')).not.toBeInTheDocument());
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      const item1 = (await screen.findByText('Item 1')).closest('div[role="menuitem"]');
+      const item2 = screen.getByText('Item 2').closest('div[role="menuitem"]');
+      expect(item1).toHaveAttribute('data-selected', 'true');
+      expect(item2).not.toHaveAttribute('data-selected');
+    });
+  });
+
+  describe('Foco e Teclado', () => {
+    it('devolve o foco ao trigger após selecionar um item com o mouse', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      const trigger = screen.getByText('Abrir Menu');
+      await user.click(trigger);
+      await user.click(await screen.findByText('Item 1'));
+
+      await waitFor(() => expect(trigger).toHaveFocus());
+    });
+
+    it('devolve o foco ao trigger após selecionar um item com o teclado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      const trigger = screen.getByText('Abrir Menu');
+      trigger.focus();
+      await user.keyboard('{Enter}');
+      await screen.findByText('Item 1');
+      await user.keyboard('{ArrowDown}{Enter}');
+
+      await waitFor(() => expect(trigger).toHaveFocus());
+    });
+
+    it('não abre o tooltip do trigger ao devolver o foco após seleção com o mouse', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems}>
+          <Button tooltipText="Mais ações">Abrir Menu</Button>
+        </Menu>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      await user.click(trigger);
+      await user.click(await screen.findByText('Item 1'));
+
+      await waitFor(() => expect(trigger).toHaveFocus());
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('mantém o onFocus de quem usa o Menu ao devolver o foco após seleção com o mouse', async () => {
+      const user = userEvent.setup();
+      const onFocus = vi.fn();
+
+      render(
+        <Menu items={mockItems}>
+          <Button tooltipText="Mais ações" onFocus={onFocus}>Abrir Menu</Button>
+        </Menu>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      await user.click(trigger);
+      await screen.findByText('Item 1');
+      onFocus.mockClear();
+      await user.click(screen.getByText('Item 1'));
+
+      await waitFor(() => expect(trigger).toHaveFocus());
+      expect(onFocus).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('abre o tooltip do trigger ao devolver o foco após seleção com o teclado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems}>
+          <Button tooltipText="Mais ações">Abrir Menu</Button>
+        </Menu>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      trigger.focus();
+      await user.keyboard('{Enter}');
+      await screen.findByText('Item 1');
+      await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
+      await user.keyboard('{ArrowDown}{Enter}');
+
+      await waitFor(() => expect(trigger).toHaveFocus());
+      await waitFor(() => expect(screen.getByRole('tooltip')).toBeInTheDocument());
+    });
+
+    it('foca o campo de busca ao abrir o menu pelo teclado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems} search>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      screen.getByText('Abrir Menu').focus();
+      await user.keyboard('{Enter}');
+
+      expect(await screen.findByTestId('search-input')).toHaveFocus();
+    });
+
+    it('não foca o campo de busca ao abrir o menu com o mouse', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems} search>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+
+      expect(await screen.findByTestId('search-input')).not.toHaveFocus();
+    });
+
+    it('move o foco da busca para o primeiro item habilitado com ArrowDown', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems} search>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      screen.getByText('Abrir Menu').focus();
+      await user.keyboard('{Enter}');
+      await waitFor(() => expect(screen.getByTestId('search-input')).toHaveFocus());
+
+      await user.keyboard('{ArrowDown}');
+
+      const item1 = screen.getByText('Item 1').closest('div[role="menuitem"]');
+      expect(item1).toHaveFocus();
+    });
+
+    it('devolve o foco à busca com ArrowUp no primeiro item habilitado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems} search>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      screen.getByText('Abrir Menu').focus();
+      await user.keyboard('{Enter}');
+      const searchInput = await screen.findByTestId('search-input');
+      await waitFor(() => expect(searchInput).toHaveFocus());
+
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+      expect(screen.getByText('Item 2').closest('div[role="menuitem"]')).toHaveFocus();
+
+      await user.keyboard('{ArrowUp}');
+      expect(screen.getByText('Item 1').closest('div[role="menuitem"]')).toHaveFocus();
+
+      await user.keyboard('{ArrowUp}');
+      expect(searchInput).toHaveFocus();
+    });
+
+    it('não move o foco com ArrowUp no primeiro item quando search está desligado', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Menu items={mockItems}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      screen.getByText('Abrir Menu').focus();
+      await user.keyboard('{Enter}');
+      const item1 = (await screen.findByText('Item 1')).closest('div[role="menuitem"]');
+      await waitFor(() => expect(item1).toHaveFocus());
+
+      await user.keyboard('{ArrowUp}');
+      expect(item1).toHaveFocus();
+    });
+
+    it('não abre o tooltip do trigger ao fechar o menu clicando fora', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <div>
+          <p data-testid="fora">Fora</p>
+          <Menu items={mockItems}>
+            <Button tooltipText="Mais ações">Abrir Menu</Button>
+          </Menu>
+        </div>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      await user.click(trigger);
+      await screen.findByText('Item 1');
+      await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
+
+      // O Radix aplica pointer-events: none no body com o menu aberto; dispara o pointerdown direto.
+      const fora = screen.getByTestId('fora');
+      fireEvent.pointerDown(fora, { button: 0, pointerType: 'mouse' });
+      fireEvent.pointerUp(fora);
+      fireEvent.click(fora);
+
+      await waitFor(() => expect(screen.queryByText('Item 1')).not.toBeInTheDocument());
+      await waitFor(() => expect(trigger).toHaveFocus());
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('disabled', () => {
+    it('não abre o menu e desabilita o trigger', async () => {
+      const user = userEvent.setup();
+      const onOpenChange = vi.fn();
+
+      render(
+        <Menu items={mockItems} disabled onOpenChange={onOpenChange}>
+          <Button>Abrir Menu</Button>
+        </Menu>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Abrir Menu' });
+      expect(trigger).toBeDisabled();
+      expect(trigger).toHaveAttribute('data-disabled');
+
+      fireEvent.pointerDown(trigger, { button: 0, pointerType: 'mouse' });
+      fireEvent.keyDown(trigger, { key: 'Enter' });
+      await user.keyboard('{ArrowDown}');
+
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+      expect(onOpenChange).not.toHaveBeenCalled();
     });
   });
 
@@ -415,79 +824,6 @@ describe('Menu', () => {
       await waitFor(() => {
         expect(onOpenChange).toHaveBeenCalledWith(false);
       });
-    });
-  });
-
-  describe('Infinite Scroll', () => {
-    it('renderiza sentinel quando enableInfiniteScroll=true', async () => {
-      const onScrollEnd = vi.fn();
-      const user = userEvent.setup();
-
-      render(
-        <Menu 
-          items={mockItems} 
-          enableInfiniteScroll 
-          onScrollEnd={onScrollEnd}
-        >
-          <button>Abrir Menu</button>
-        </Menu>
-      );
-
-      await user.click(screen.getByText('Abrir Menu'));
-
-      await waitFor(() => {
-        const sentinel = document.querySelector('[data-scroll-sentinel]');
-        expect(sentinel).toBeInTheDocument();
-      });
-    });
-
-    it('mostra indicador de loading quando isLoadingMore=true', async () => {
-      const user = userEvent.setup();
-
-      render(
-        <Menu 
-          items={mockItems} 
-          enableInfiniteScroll 
-          isLoadingMore
-          onScrollEnd={vi.fn()}
-        >
-          <button>Abrir Menu</button>
-        </Menu>
-      );
-
-      await user.click(screen.getByText('Abrir Menu'));
-
-      await waitFor(() => {
-        expect(screen.getByText('Carregando mais itens...')).toBeInTheDocument();
-      });
-    });
-  });
-
-  describe('API Search', () => {
-    it('chama onApiSearch com termo de busca ao pressionar Enter', async () => {
-      const onApiSearch = vi.fn();
-      const user = userEvent.setup();
-
-      render(
-        <Menu 
-          items={mockItems} 
-          search 
-          enableApiSearch
-          onApiSearch={onApiSearch}
-        >
-          <button>Abrir Menu</button>
-        </Menu>
-      );
-
-      await user.click(screen.getByText('Abrir Menu'));
-
-      const searchInput = await screen.findByTestId('search-input');
-      await user.type(searchInput, 'teste');
-      fireEvent.keyDown(searchInput, { key: 'Enter', code: 'Enter' });
-
-      await waitFor(() => {
-        expect(onApiSearch).toHaveBeenCalled();
-      }, { timeout: 3000 });
     });
   });
 
@@ -638,6 +974,24 @@ describe('Menu', () => {
       await waitFor(() => {
         expect(screen.getByText('Item sem ID')).toBeInTheDocument();
       });
+    });
+
+    it('usa chaves únicas para itens com o mesmo texto e ids diferentes', async () => {
+      const user = userEvent.setup();
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        <Menu items={[{ id: 'a', text: 'Repetido' }, { id: 'b', text: 'Repetido' }]}>
+          <button>Abrir Menu</button>
+        </Menu>
+      );
+
+      await user.click(screen.getByText('Abrir Menu'));
+      expect(await screen.findAllByText('Repetido')).toHaveLength(2);
+      expect(
+        consoleError.mock.calls.some((args) => String(args[0]).includes('same key'))
+      ).toBe(false);
+      consoleError.mockRestore();
     });
 
     it('lida com múltiplas aberturas e fechamentos', async () => {
