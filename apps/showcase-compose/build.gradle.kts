@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -6,7 +7,12 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose)
+    alias(libs.plugins.android.kmp.library) apply false
 }
+
+// Como na biblioteca: sem o SDK do Android, o build segue com desktop e web.
+val hasAndroidSdk = findProject(":showcase-android") != null
+if (hasAndroidSdk) apply(plugin = libs.plugins.android.kmp.library.get().pluginId)
 
 kotlin {
     compilerOptions { allWarningsAsErrors = true }
@@ -41,6 +47,17 @@ kotlin {
             }
         }
     }
+}
+
+// Android: a tela fica aqui (androidMain), e o app que a abre, em android/.
+if (hasAndroidSdk) {
+    kotlin.extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
+        namespace = "com.zanthus.giro.showcase"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        compilerOptions { jvmTarget = JvmTarget.JVM_17 }
+    }
+    dependencies { "androidMainImplementation"(libs.activity.compose) }
 }
 
 compose.desktop {

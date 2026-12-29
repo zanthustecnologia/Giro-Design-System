@@ -3,8 +3,9 @@
   "private": true,
   "description": "Liga o showcase do Compose ao pipeline do monorepo (lint, test e o build web). O projeto Gradle é o de packages/compose.",
   "scripts": {
-    "lint": "node ../../scripts/compose.mjs :showcase:compileKotlinDesktop :showcase:compileKotlinWasmJs",
+    "lint": "node ../../scripts/compose.mjs :showcase:compileKotlinDesktop :showcase:compileKotlinWasmJs :showcase:compileAndroidMain",
     "test": "node ../../scripts/compose.mjs :showcase:desktopTest",
-    "build-showcase": "node ../../scripts/compose.mjs :showcase:wasmJsBrowserDistribution"
+    "build-showcase": "node ../../scripts/compose.mjs :showcase:wasmJsBrowserDistribution",
+    "build-android": "node ../../scripts/compose.mjs :showcase-android:assembleDebug"
   }
 }

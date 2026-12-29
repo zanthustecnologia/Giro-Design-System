@@ -19,3 +19,9 @@ rootProject.name = "giro-compose"
 
 include(":showcase")
 project(":showcase").projectDir = file("../../apps/showcase-compose")
+
+// O app Android do showcase, que só existe com o SDK do Android.
+if (providers.environmentVariable("ANDROID_HOME").orNull?.let { file(it).isDirectory } == true) {
+    include(":showcase-android")
+    project(":showcase-android").projectDir = file("../../apps/showcase-compose/android")
+}
