@@ -7,9 +7,10 @@
 //
 // Os passos rodam em ordem. Se um falha, os seguintes não rodam, e o fim do log diz qual foi
 // e o comando para repetir só ele. O que cada passo roda vem dos package.json (não se repete aqui).
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { delimiter, resolve } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 
 /**
  * Um script do package.json de uma pasta, rodado nela como o `pnpm run <script>` faz: com os
@@ -105,18 +106,44 @@ const escape = (text, property = false) => {
   return property ? escaped.replace(/:/g, '%3A').replace(/,/g, '%2C') : escaped;
 };
 
+/** Roda o comando mostrando a saída na hora, e guarda o fim dela para o resumo do erro. */
+const run = (step) =>
+  new Promise((done) => {
+    const child = spawn(step.command, {
+      cwd: step.cwd ?? '.',
+      env: { ...process.env, ...step.env },
+      stdio: github ? ['inherit', 'pipe', 'pipe'] : 'inherit',
+      shell: true,
+    });
+    let output = '';
+    for (const [from, to] of [[child.stdout, process.stdout], [child.stderr, process.stderr]]) {
+      from?.setEncoding('utf8').on('data', (text) => {
+        to.write(text);
+        output = (output + text).slice(-50_000);
+      });
+    }
+    child.on('error', (error) => done({ ok: false, output: String(error) }));
+    child.on('close', (code) => done({ ok: code === 0, output }));
+  });
+
+/** O trecho que explica a falha: no Gradle, o "What went wrong"; nos outros, as últimas linhas. */
+const reason = (output) => {
+  const text = stripVTControlCharacters(output).trim();
+  const errors = text.split('\n').filter((line) => /^(e|ERROR): /.test(line)).slice(0, 10);
+  const gradle = [...text.matchAll(/\* What went wrong:\n([\s\S]*?)\n\* Try:/g)].map((match) => match[1].trim());
+  return (gradle.length ? [...errors, ...gradle] : text.split('\n').slice(-20)).join('\n').slice(0, 3000);
+};
+
 for (const [index, step] of steps.entries()) {
   const label = `[${index + 1}/${steps.length}] ${step.title}`;
   console.log(github ? `::group::${label}` : `\n▶ ${label}\n`);
   const started = Date.now();
-  const ok = step.check
-    ? step.check()
-    : spawnSync(step.command, { cwd: step.cwd ?? '.', env: { ...process.env, ...step.env }, stdio: 'inherit', shell: true }).status === 0;
+  const { ok, output = '' } = step.check ? { ok: step.check() } : await run(step);
   const seconds = Math.round((Date.now() - started) / 1000);
   if (github) console.log('::endgroup::');
   if (!ok) {
     const again = step.again ?? step.command;
-    if (github) console.log(`::error title=${escape(`Falhou no job ${job}: ${label}`, true)}::${escape(`Para repetir só este passo: ${again}`)}`);
+    if (github) console.log(`::error title=${escape(`Falhou no job ${job}: ${label}`, true)}::${escape(`Para repetir só este passo: ${again}\n\n${reason(output)}`.trim())}`);
     console.error(`\n✗ Falhou: ${label} (${seconds}s)`);
     console.error(`  Para repetir só este passo: ${again}`);
     process.exit(1);
