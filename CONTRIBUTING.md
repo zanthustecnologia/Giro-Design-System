@@ -15,13 +15,14 @@ O Giro cresce com quem usa. Este arquivo resume o caminho; a versão completa es
 
 ### 1. Prepare o ambiente
 
-Precisa do Node 18 ou mais novo e do pnpm. Para o Flutter, também do Flutter 3.
+Precisa do Node 18 ou mais novo e do pnpm. Para o Flutter, também do Flutter 3; para o Compose, do JDK 17.
 
 ```bash
 pnpm install
 
 pnpm storybook   # componentes React
 pnpm widgetbook  # componentes Flutter
+pnpm showcase    # componentes Compose
 pnpm hub         # Giro Hub
 ```
 
@@ -37,17 +38,19 @@ git checkout -b fix/react-textfield-mensagem-erro
 
 ### 3. Faça a mudança onde ela mora
 
-Uma mudança visual vem com a documentação atualizada: Storybook, Widgetbook ou Hub.
+Uma mudança visual vem com a documentação atualizada: Storybook, Widgetbook, showcase ou Hub.
 
-Os guias de cada plataforma explicam as regras e a estrutura do código: [React no repositório](docs/react.md) e [Flutter no repositório](docs/flutter/flutter-getting-started.md).
+Os guias de cada plataforma explicam as regras e a estrutura do código: [React no repositório](docs/react.md), [Flutter no repositório](docs/flutter/flutter-getting-started.md) e [Compose no repositório](docs/compose/compose-getting-started.md).
 
 | Pasta | O que tem |
 | --- | --- |
 | `packages/tokens/src/` | Tokens: core, semantic e de componente |
 | `packages/react/src/` | Componentes React |
 | `packages/flutter/lib/` | Componentes Flutter |
+| `packages/compose/src/` | Componentes Compose |
 | `apps/storybook-react/` | Documentação React |
 | `apps/widgetbook-flutter/` | Documentação Flutter |
+| `apps/showcase-compose/` | Documentação Compose |
 | `apps/hub/` | Giro Hub |
 
 ### 4. Valide antes de enviar
