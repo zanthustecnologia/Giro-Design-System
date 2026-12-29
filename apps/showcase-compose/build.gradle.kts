@@ -66,5 +66,8 @@ compose.desktop {
 
 tasks.withType<Test>().configureEach {
     inputs.file("../../packages/compose/components.json").withPathSensitivity(PathSensitivity.RELATIVE)
+    // As imagens do ScreenshotTest. Com -Pscreenshots=update, ele as grava em vez de comparar.
+    inputs.files(fileTree("screenshots")).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("screenshots", providers.gradleProperty("screenshots").getOrElse("check"))
     workingDir = projectDir
 }

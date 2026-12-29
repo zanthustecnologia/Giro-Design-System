@@ -5,6 +5,7 @@
   "scripts": {
     "lint": "node ../../scripts/compose.mjs :showcase:compileKotlinDesktop :showcase:compileKotlinWasmJs :showcase:compileAndroidMain",
     "test": "node ../../scripts/compose.mjs :showcase:desktopTest",
+    "update-screenshots": "node ../../scripts/compose.mjs :showcase:desktopTest --tests ScreenshotTest -Pscreenshots=update --rerun",
     "build-showcase": "node ../../scripts/compose.mjs :showcase:wasmJsBrowserDistribution",
     "build-android": "node ../../scripts/compose.mjs :showcase-android:assembleDebug"
   }

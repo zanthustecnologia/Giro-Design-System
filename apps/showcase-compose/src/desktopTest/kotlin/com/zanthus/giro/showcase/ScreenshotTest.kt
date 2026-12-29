@@ -1,0 +1,115 @@
+package com.zanthus.giro.showcase
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.v2.runSkikoComposeUiTest
+import com.zanthus.giro.showcase.stories.stories
+import com.zanthus.giro.theme.GiroTheme
+import com.zanthus.giro.tokens.GiroTokens
+import java.awt.image.BufferedImage
+import java.io.File
+import javax.imageio.ImageIO
+import kotlin.math.abs
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+/**
+ * Compara a aba Variações de cada componente, no claro e no escuro, com a imagem guardada em `screenshots/`.
+ *
+ * Mudou o visual de propósito? Rode `pnpm --filter showcase-compose update-screenshots`, olhe as imagens e
+ * faça commit delas.
+ */
+@OptIn(ExperimentalTestApi::class)
+class ScreenshotTest {
+    private val expected = File("screenshots")
+    private val actual = File("build/screenshots")
+    private val isUpdating = System.getProperty("screenshots") == "update"
+
+    @Test
+    fun `cada componente continua com o mesmo visual`() {
+        if (isUpdating) expected.deleteRecursively()
+        actual.deleteRecursively()
+        val changed = stories.flatMap { story -> listOf("light", "dark").map { story to it } }.mapNotNull { (story, theme) ->
+            val name = "${story.id}-$theme.png"
+            val image = draw(story, isDark = theme == "dark")
+            if (isUpdating) {
+                save(image, expected.resolve(name))
+                return@mapNotNull null
+            }
+            val problem = expected.resolve(name).takeIf { it.exists() }?.let { difference(ImageIO.read(it), image) } ?: "não tem imagem guardada".takeUnless { expected.resolve(name).exists() }
+            problem?.let {
+                save(image, actual.resolve(name))
+                "$name: $it"
+            }
+        }
+
+        assertEquals(emptyList(), changed, "O visual mudou. As imagens de agora estão em apps/showcase-compose/build/screenshots.")
+    }
+
+    @Test
+    fun `cada imagem guardada é de um componente do showcase`() {
+        val names = stories.flatMap { listOf("${it.id}-light.png", "${it.id}-dark.png") }.toSet()
+
+        assertEquals(names, expected.list().orEmpty().toSet())
+    }
+
+    private fun draw(story: Story, isDark: Boolean): BufferedImage {
+        lateinit var image: BufferedImage
+        runSkikoComposeUiTest(Size(WIDTH, HEIGHT)) {
+            // Parado no começo, para uma animação sair sempre igual.
+            mainClock.autoAdvance = false
+            setContent {
+                GiroTheme(isDark) {
+                    Column(
+                        Modifier.testTag("page").fillMaxWidth().background(GiroTheme.colors.backgroundDefault).padding(GiroTokens.spaceContainerSm),
+                        Arrangement.spacedBy(GiroTokens.spaceStackLg),
+                    ) { story.Variations() }
+                }
+            }
+            image = onNodeWithTag("page").captureToImage().toAwtImage()
+        }
+        return image
+    }
+
+    private fun save(image: BufferedImage, file: File) {
+        file.parentFile.mkdirs()
+        ImageIO.write(image, "png", file)
+    }
+
+    /**
+     * Compara a cor média de cada quadrado de [BLOCK] pixels, e não pixel a pixel: a borda das letras sai um
+     * pouco diferente em cada sistema. Uma cor, uma medida ou um elemento trocado muda a média.
+     */
+    private fun difference(before: BufferedImage, now: BufferedImage): String? {
+        if (before.width != now.width || before.height != now.height) {
+            return "era ${before.width}x${before.height} e agora é ${now.width}x${now.height}"
+        }
+        for (y in 0 until now.height step BLOCK) for (x in 0 until now.width step BLOCK) {
+            val distance = average(before, x, y).zip(average(now, x, y)).maxOf { (a, b) -> abs(a - b) }
+            if (distance > TOLERANCE) return "mudou perto de x=$x, y=$y (diferença de $distance em 255)"
+        }
+        return null
+    }
+
+    private fun average(image: BufferedImage, left: Int, top: Int): List<Int> {
+        val pixels = (top until minOf(top + BLOCK, image.height)).flatMap { y -> (left until minOf(left + BLOCK, image.width)).map { image.getRGB(it, y) } }
+        return listOf(16, 8, 0).map { shift -> pixels.sumOf { (it shr shift) and 0xFF } / pixels.size }
+    }
+
+    private companion object {
+        const val WIDTH = 900f
+        const val HEIGHT = 1200f
+        const val BLOCK = 8
+        const val TOLERANCE = 10
+    }
+}
