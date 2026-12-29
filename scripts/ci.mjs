@@ -2,6 +2,7 @@
 //
 //   pnpm ci:node        React, tokens, utilities, MCP e Hub
 //   pnpm ci:flutter     flutter_giro e Widgetbook (precisa do Flutter instalado)
+//   pnpm ci:compose     o Giro para Compose e o showcase (precisa do JDK 17 e do SDK do Android)
 //   pnpm ci:storybook   o build do Storybook
 //
 // Os passos rodam em ordem. Se um falha, os seguintes não rodam, e o fim do log diz qual foi
@@ -28,6 +29,8 @@ const script = (dir, name) => {
 const GENERATED = [
   'packages/tokens/build',
   'packages/flutter/lib/src/tokens',
+  'packages/compose/src/commonMain/kotlin/com/zanthus/giro/tokens',
+  'packages/compose/src/desktopTest/kotlin/com/zanthus/giro/tokens/GiroCssValues.kt',
   'packages/mcp/src/data',
   'packages/version/src/generated',
 ];
@@ -49,7 +52,7 @@ const JOBS = {
   node: [
     {
       title: 'Lint, tipos, testes e build (React, tokens, utilities, MCP e Hub)',
-      command: 'pnpm turbo run lint typecheck test build --continue --filter=!flutter_giro --filter=!widgetbook-flutter',
+      command: 'pnpm turbo run lint typecheck test build --continue --filter=!flutter_giro --filter=!widgetbook-flutter --filter=!giro_compose --filter=!showcase-compose',
     },
     { title: 'Testes dos scripts de lançamento', command: 'pnpm test:release' },
     { title: 'Respostas da IA do Hub (mínimo de 90% de acertos)', command: 'pnpm --filter hub eval:ai -- --min 0.9' },
@@ -61,6 +64,13 @@ const JOBS = {
     { title: 'Analyzer do Widgetbook', ...script('apps/widgetbook-flutter', 'lint') },
     { title: 'Testes do Widgetbook', ...script('apps/widgetbook-flutter', 'test') },
     { title: 'Build web do Widgetbook', ...script('apps/widgetbook-flutter', 'build-widgetbook') },
+  ],
+  compose: [
+    { title: 'Compilação do giro_compose (Android, desktop e web), sem avisos', ...script('packages/compose', 'lint') },
+    { title: 'Testes do giro_compose', ...script('packages/compose', 'test') },
+    { title: 'Compilação do showcase, sem avisos', ...script('apps/showcase-compose', 'lint') },
+    { title: 'Testes do showcase', ...script('apps/showcase-compose', 'test') },
+    { title: 'Build web do showcase', ...script('apps/showcase-compose', 'build-showcase') },
   ],
   storybook: [
     // Numa máquina limpa, o Storybook precisa dos pacotes do workspace já construídos (o dist do React).
@@ -80,6 +90,8 @@ if (!steps) {
 process.env.CI = 'true';
 // No job do Flutter, a falta do Flutter é erro (sem isso, o scripts/flutter.mjs só avisa e pula).
 if (job === 'flutter') process.env.GIRO_REQUIRE_FLUTTER = '1';
+// O mesmo no do Compose, com o Java e o SDK do Android (scripts/compose.mjs).
+if (job === 'compose') process.env.GIRO_REQUIRE_COMPOSE = '1';
 
 // No GitHub Actions, o log de cada passo fica dobrado sob o título dele, e o passo que falha
 // aparece no resumo da rodada. Na sua máquina, nada disso é impresso.

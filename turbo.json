@@ -41,6 +41,32 @@
       "env": ["GIRO_REQUIRE_FLUTTER"],
       "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
     },
+    "giro_compose#lint": {
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_COMPOSE"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "JAVA_HOME", "GRADLE_USER_HOME", "ANDROID_HOME", "ANDROID_SDK_ROOT"]
+    },
+    "giro_compose#test": {
+      "dependsOn": ["giro_compose#lint"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/tokens/build/css/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_COMPOSE"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "JAVA_HOME", "GRADLE_USER_HOME", "ANDROID_HOME", "ANDROID_SDK_ROOT"]
+    },
+    "showcase-compose#lint": {
+      "dependsOn": ["giro_compose#lint"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/compose/**", "!$TURBO_ROOT$/packages/compose/{build,.gradle,.kotlin}/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_COMPOSE"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "JAVA_HOME", "GRADLE_USER_HOME", "ANDROID_HOME", "ANDROID_SDK_ROOT"]
+    },
+    "showcase-compose#test": {
+      "dependsOn": ["giro_compose#test", "showcase-compose#lint"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/compose/**", "!$TURBO_ROOT$/packages/compose/{build,.gradle,.kotlin}/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_COMPOSE"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "JAVA_HOME", "GRADLE_USER_HOME", "ANDROID_HOME", "ANDROID_SDK_ROOT"]
+    },
     "clean": { "cache": false }
   }
 }

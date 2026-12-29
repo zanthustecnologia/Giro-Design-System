@@ -1,6 +1,6 @@
 // Mostra no GitLab o resultado da CI, que roda no GitHub Actions (.github/workflows/ci.yml).
 //
-//   node scripts/gitlab-status.mjs node flutter storybook
+//   node scripts/gitlab-status.mjs node flutter compose storybook
 //       O resultado de cada job, lido de RESULTS (o "needs" do GitHub, em JSON).
 //
 // O commit no GitLab ganha uma linha "github / <job>" com ✓ ou ✗ e o link da rodada. É uma
