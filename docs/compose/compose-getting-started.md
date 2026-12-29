@@ -88,6 +88,13 @@ O `pnpm lint` e o `pnpm test` da raiz também os rodam, em quem já usou o Compo
 | `LargeTextTest` | Nada corta com o texto do sistema a 200% |
 | `Giro<Componente>Test` | Toque, teclado, estados, cores na tela e o que o leitor de tela recebe |
 | `ShowcaseTest` | Todo componente pronto tem uma página, que abre no claro e no escuro |
+| `ScreenshotTest` | A aba Variações de cada componente igual à imagem guardada, no claro e no escuro |
+
+Mudou o visual de propósito? Grave as imagens de novo, olhe cada uma e faça commit delas:
+
+```bash
+pnpm --filter showcase-compose update-screenshots   # grava em apps/showcase-compose/screenshots
+```
 
 ## Instalação
 
@@ -105,7 +112,7 @@ Antes de subir o Compose no `libs.versions.toml`, veja o que ele passa a exigir 
 1. Tokens do componente no JSON (`packages/tokens/src/components`), se ainda não existirem. Rode o build dos tokens.
 2. O componente em `components/Giro<Nome>.kt`, lendo o `Giro<Nome>Spec`, com a documentação no código e um exemplo de uso.
 3. O teste em `src/desktopTest`, com teclado e leitor de tela, e o componente no `LargeTextTest`.
-4. A página no showcase (`stories/<Nome>Story.kt`), incluída em `stories/Stories.kt`.
+4. A página no showcase (`stories/<Nome>Story.kt`), incluída em `stories/Stories.kt`, e as imagens dela (`update-screenshots`).
 5. A situação em `packages/compose/components.json`: `"status": "giro"`.
 
 O comportamento e o visual seguem os do React. Os nomes dos parâmetros seguem o costume do Compose (`enabled`, `onClick`, `onValueChange`).
