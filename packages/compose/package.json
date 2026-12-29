@@ -1,0 +1,11 @@
+{
+  "name": "giro_compose",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Liga o Giro para Compose ao pipeline do monorepo: lint, test e versão. O changesets muda a versão aqui, e o Gradle lê daqui; as dependências ficam no gradle/libs.versions.toml.",
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "lint": "node ../../scripts/compose.mjs :compileKotlinDesktop :compileKotlinWasmJs :compileAndroidMain",
+    "test": "node ../../scripts/compose.mjs :desktopTest"
+  }
+}

@@ -1,0 +1,8 @@
+# Gerados pelos scripts, que gravam LF: assim o build não deixa os arquivos "modificados" no
+# Windows, onde o checkout trocaria por CRLF.
+src/commonMain/kotlin/com/zanthus/giro/tokens/** text eol=lf
+src/commonMain/kotlin/com/zanthus/giro/icons/** text eol=lf
+src/desktopTest/kotlin/com/zanthus/giro/tokens/GiroCssValues.kt text eol=lf
+# O gradlew roda no Linux da CI, e o .bat, no Windows.
+gradlew text eol=lf
+*.bat text eol=crlf

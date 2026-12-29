@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O que os componentes dizem ao leitor de tela. O texto visível é sempre do app. -->
+<resources>
+    <string name="giro_clear">Limpar campo</string>
+    <string name="giro_loading">Carregando</string>
+    <string name="giro_required">%1$s, obrigatório</string>
+</resources>

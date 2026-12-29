@@ -22,7 +22,8 @@ export function readPackageVersions(): Record<string, string> {
     if (existsSync(pkgJsonPath)) {
       try {
         const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf-8')) as { name?: string; version?: string };
-        if (pkg.name && pkg.name !== SELF_PKG && pkg.version) {
+        // 0.0.0 é um pacote que ainda não teve versão: não aparece no Hub nem nas gerações.
+        if (pkg.name && pkg.name !== SELF_PKG && pkg.version && pkg.version !== '0.0.0') {
           versions[pkg.name.replace(/^@giro-ds\//, '')] = pkg.version;
         }
       } catch {

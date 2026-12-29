@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="giro_clear">Clear field</string>
+    <string name="giro_loading">Loading</string>
+    <string name="giro_required">%1$s, required</string>
+</resources>

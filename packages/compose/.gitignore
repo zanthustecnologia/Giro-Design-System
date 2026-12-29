@@ -1,0 +1,6 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+# O lock do build web (o porquê está no build.gradle.kts).
+kotlin-js-store/

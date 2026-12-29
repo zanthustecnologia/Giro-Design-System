@@ -1,0 +1,220 @@
+package com.zanthus.giro.components
+
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.zanthus.giro.icons.GiroIcons
+import com.zanthus.giro.resources.Res
+import com.zanthus.giro.resources.giro_loading
+import com.zanthus.giro.theme.GiroTheme
+import com.zanthus.giro.tokens.GiroButtonSpec
+import org.jetbrains.compose.resources.stringResource
+
+/** A ênfase do [GiroButton]. */
+public enum class GiroButtonVariant {
+    /** A ação principal da tela: a cor da marca. */
+    Filled,
+
+    /** A ação secundária: fundo da superfície e borda. */
+    Outlined,
+
+    /** A ação de menor ênfase: sem fundo até o hover. */
+    Text,
+}
+
+/** O tamanho do [GiroButton]. */
+public enum class GiroButtonSize { Lg, Sm }
+
+/** O lado do ícone em relação ao texto. */
+public enum class GiroIconPosition { Left, Right }
+
+/**
+ * O botão do Giro.
+ *
+ * ```kotlin
+ * GiroButton(text = "Salvar", onClick = ::salvar)
+ * ```
+ *
+ * @param text o texto do botão. Com [iconOnly], não aparece: é o nome que o leitor de tela lê.
+ * @param icon um `Icon` sem descrição. O botão dá o tamanho e a cor.
+ * @param iconOnly mostra só o [icon], num botão quadrado.
+ * @param fullWidth ocupa a largura disponível.
+ * @param loading troca o conteúdo pelo spinner e ignora o toque. O botão mantém a largura, as cores e o foco.
+ */
+@Composable
+public fun GiroButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    variant: GiroButtonVariant = GiroButtonVariant.Filled,
+    size: GiroButtonSize = GiroButtonSize.Lg,
+    icon: (@Composable () -> Unit)? = null,
+    iconPosition: GiroIconPosition = GiroIconPosition.Left,
+    iconOnly: Boolean = false,
+    fullWidth: Boolean = false,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+) {
+    require(!iconOnly || icon != null) { "GiroButton: iconOnly precisa do icon." }
+
+    val spec = GiroButtonSpec(GiroTheme.colors)
+    val interaction = remember { MutableInteractionSource() }
+    val shape = RoundedCornerShape(GiroButtonSpec.radius)
+    val busy = loading && enabled
+    val loadingText = stringResource(Res.string.giro_loading)
+
+    val background = interaction.background(variant, spec, enabled)
+    val content = when (variant) {
+        GiroButtonVariant.Filled -> if (enabled) spec.filledColorDefault else spec.filledColorDisabled
+        GiroButtonVariant.Outlined -> if (enabled) spec.outlinedColorDefault else spec.outlinedColorDisabled
+        GiroButtonVariant.Text -> if (enabled) spec.textColorDefault else spec.textColorDisabled
+    }
+    val border = if (enabled) spec.outlinedBorderDefault else spec.outlinedBorderDisabled
+    val isLg = size == GiroButtonSize.Lg
+    val square = if (isLg) GiroButtonSpec.lgIconSize else GiroButtonSpec.smIconSize
+
+    Box(
+        modifier = modifier
+            .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
+            .then(
+                if (iconOnly) {
+                    Modifier.size(square)
+                } else {
+                    Modifier
+                        .height(if (isLg) GiroButtonSpec.lgHeight else GiroButtonSpec.smHeight)
+                        .widthIn(min = if (isLg) GiroButtonSpec.lgMinWidth else GiroButtonSpec.smMinWidth)
+                },
+            )
+            .focusRing(
+                visible = interaction.isFocusVisible(),
+                color = spec.focusOutlineColor,
+                width = GiroButtonSpec.focusOutlineWidth,
+                offset = GiroButtonSpec.focusOutlineOffset,
+                radius = GiroButtonSpec.radius,
+            )
+            .clip(shape)
+            .background(background)
+            .then(if (variant == GiroButtonVariant.Outlined) Modifier.border(GiroButtonSpec.outlinedBorderWidth, border, shape) else Modifier)
+            // Carregando, o botão continua focável e só ignora o toque: quem usa o teclado não perde o lugar.
+            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button) { if (!busy) onClick() }
+            .semantics { if (busy) stateDescription = loadingText }
+            .padding(if (iconOnly) PaddingValues(0.dp) else padding(variant, isLg, icon != null, iconPosition)),
+        contentAlignment = Alignment.Center,
+    ) {
+        CompositionLocalProvider(LocalContentColor provides content) {
+            Row(
+                // Invisível, mas no lugar: segura a largura e o nome do botão enquanto o spinner roda.
+                modifier = Modifier.alpha(if (busy) 0f else 1f),
+                horizontalArrangement = Arrangement.spacedBy(GiroButtonSpec.gap),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (iconOnly) {
+                    ButtonIcon(icon, Modifier.semantics { contentDescription = text })
+                } else {
+                    if (iconPosition == GiroIconPosition.Left) ButtonIcon(icon)
+                    Text(
+                        text = text,
+                        style = GiroTheme.typography.labelLarge.copy(fontSize = GiroButtonSpec.fontSize, fontWeight = GiroButtonSpec.fontWeight),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    if (iconPosition == GiroIconPosition.Right) ButtonIcon(icon)
+                }
+            }
+            if (busy) Spinner()
+        }
+    }
+}
+
+@Composable
+private fun MutableInteractionSource.background(variant: GiroButtonVariant, spec: GiroButtonSpec, enabled: Boolean): Color = when (variant) {
+    GiroButtonVariant.Filled ->
+        pick(enabled, spec.filledBackgroundDefault, spec.filledBackgroundHover, spec.filledBackgroundPressed, spec.filledBackgroundDisabled)
+    GiroButtonVariant.Outlined ->
+        pick(enabled, spec.outlinedBackgroundDefault, spec.outlinedBackgroundHover, spec.outlinedBackgroundPressed, spec.outlinedBackgroundDisabled)
+    GiroButtonVariant.Text ->
+        pick(enabled, Color.Transparent, spec.textBackgroundHover, spec.textBackgroundPressed, Color.Transparent)
+}
+
+/** O espaço interno de cada lado. Com ícone, o lado dele é menor. */
+private fun padding(variant: GiroButtonVariant, isLg: Boolean, hasIcon: Boolean, position: GiroIconPosition): PaddingValues {
+    val isText = variant == GiroButtonVariant.Text
+    val side: Dp = when {
+        isText && isLg -> GiroButtonSpec.textLgPaddingInline
+        isText -> GiroButtonSpec.textSmPaddingInline
+        isLg -> GiroButtonSpec.lgPaddingInline
+        else -> GiroButtonSpec.smPaddingInline
+    }
+    val iconSide: Dp = when {
+        !hasIcon || (isText && isLg) -> side
+        isText -> GiroButtonSpec.textSmPaddingInlineIcon
+        isLg -> GiroButtonSpec.lgPaddingInlineIcon
+        else -> GiroButtonSpec.smPaddingInlineIcon
+    }
+    return if (position == GiroIconPosition.Left) PaddingValues(start = iconSide, end = side) else PaddingValues(start = side, end = iconSide)
+}
+
+/** O ícone no tamanho do token, seja qual for o tamanho do desenho dele. */
+@Composable
+private fun ButtonIcon(icon: (@Composable () -> Unit)?, modifier: Modifier = Modifier) {
+    if (icon != null) Box(modifier.size(GiroButtonSpec.iconSize), propagateMinConstraints = true) { icon() }
+}
+
+/** O spinner do Fluent, uma volta por segundo. Com as animações do sistema desligadas, fica parado. */
+@Composable
+private fun Spinner() {
+    val turn by rememberInfiniteTransition().animateFloat(
+        initialValue = 0f,
+        targetValue = FULL_TURN,
+        animationSpec = infiniteRepeatable(tween(SPINNER_TURN_MILLIS, easing = LinearEasing)),
+    )
+    Icon(
+        imageVector = GiroIcons.SpinnerIos16Regular,
+        contentDescription = null,
+        modifier = Modifier
+            .size(GiroButtonSpec.iconSize)
+            .graphicsLayer { rotationZ = turn }
+            .clearAndSetSemantics {},
+    )
+}
+
+private const val FULL_TURN = 360f
+private const val SPINNER_TURN_MILLIS = 1000

@@ -1,0 +1,26 @@
+# Plano do Giro para Compose
+
+O Giro para Compose tem os mesmos componentes do Flutter e as mesmas regras, sobre os mesmos tokens. É independente de produto: ninguém o usa ainda, e a API pode mudar até a primeira versão.
+
+## Etapas
+
+| Etapa | O que entra | Pronta quando | Situação |
+| --- | --- | --- | --- |
+| 1. Base | Projeto, tokens em Kotlin, `GiroTheme` (claro, escuro e marca), showcase, testes e CI | O showcase abre com a aparência do Giro | Feita |
+| 2. Piloto | Button, TextField, Checkbox e Card | Estão no showcase, com testes | Feita |
+| 3. Simples | Os componentes que no Flutter são o widget do Material com o tema do Giro | Estão no showcase, com testes | A fazer |
+| 4. Próprios | Os demais, como Select, Filter e FileUpload | O `components.json` não tem mais o que o Flutter já tem | A fazer |
+| 5. Entrega | Showcase no Hub, dados no MCP e publicação | Um app consegue instalar | A fazer |
+
+## Decisões
+
+- **Todo componente é `Giro…`.** No Flutter, o tema do Material ajusta cada widget. No Compose, ele só define cores, textos e cantos: não dá para dizer nele a altura do Switch. Por isso, mesmo os simples têm um componente do Giro.
+- **Valor só nos tokens.** Um componente lê o `Giro<Componente>Spec`, gerado dos JSON. Um valor que falta entra no JSON, e as três plataformas ganham juntas.
+- **O React é a referência** de visual e comportamento, como no Flutter.
+- **Um build só.** A biblioteca e o showcase são o mesmo projeto Gradle, com as mesmas versões.
+- **Sem legado.** Enquanto ninguém usa, o que perde uso é apagado, não depreciado.
+
+## A decidir
+
+- Onde publicar: num repositório interno ou no Maven Central.
+- O que fazer com a marca exportada pelo Playground de temas, que hoje gera CSS e Dart.
