@@ -4,15 +4,16 @@
 // um dos dois vira erro (use onde o Compose inteiro precisa rodar, como na CI).
 // O primeiro uso baixa o Gradle, o Kotlin e o Compose, uns minutos. Pelo turbo (pnpm lint, pnpm
 // test), isso só acontece em quem já trabalhou no Compose alguma vez (pnpm showcase, por exemplo).
+// Com "-p <pasta>" no começo, roda o projeto dessa pasta, com o Gradle dela (o install-test).
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const tasks = process.argv.slice(2);
+const [folder, tasks] = process.argv[2] === '-p' ? [process.argv[3], process.argv.slice(4)] : ['.', process.argv.slice(2)];
 const windows = process.platform === 'win32';
-const project = resolve(dirname(fileURLToPath(import.meta.url)), '../packages/compose');
+const project = resolve(dirname(fileURLToPath(import.meta.url)), '../packages/compose', folder);
 const required = Boolean(process.env.GIRO_REQUIRE_COMPOSE);
 
 const java = process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin/java') : 'java';

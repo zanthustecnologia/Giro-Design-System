@@ -13,9 +13,11 @@ android {
     }
     sourceSets["main"].kotlin.srcDir("../src")
     // Com o R8, como numa versão de loja: ele tira o que acha sem uso.
-    buildTypes.release {
-        isMinifyEnabled = true
-        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
