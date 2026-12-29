@@ -22,7 +22,7 @@ const script = (dir, name) => {
   // No Windows a variável é "Path"; no Linux, "PATH".
   const key = Object.keys(process.env).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH';
   const path = [resolve(dir, 'node_modules/.bin'), resolve('node_modules/.bin'), process.env[key]].join(delimiter);
-  return { command, cwd: dir, env: { ...process.env, [key]: path }, again: `cd ${dir} && pnpm run ${name}` };
+  return { command, cwd: dir, env: { [key]: path }, again: `cd ${dir} && pnpm run ${name}` };
 };
 
 /** Arquivos gerados que ficam no Git: depois do build, precisam estar iguais ao commit. */
@@ -108,7 +108,7 @@ for (const [index, step] of steps.entries()) {
   const started = Date.now();
   const ok = step.check
     ? step.check()
-    : spawnSync(step.command, { cwd: step.cwd ?? '.', env: step.env, stdio: 'inherit', shell: true }).status === 0;
+    : spawnSync(step.command, { cwd: step.cwd ?? '.', env: { ...process.env, ...step.env }, stdio: 'inherit', shell: true }).status === 0;
   const seconds = Math.round((Date.now() - started) / 1000);
   if (github) console.log('::endgroup::');
   if (!ok) {
