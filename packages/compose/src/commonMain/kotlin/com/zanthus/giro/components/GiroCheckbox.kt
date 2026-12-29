@@ -48,13 +48,10 @@ public fun GiroCheckbox(
     val interaction = remember { MutableInteractionSource() }
     val isMarked = checked || indeterminate
     val state = if (indeterminate) ToggleableState.Indeterminate else ToggleableState(checked)
-    val halo = when {
-        enabled && interaction.isFocusVisible() -> spec.wrapperBackgroundPressed
-        else -> interaction.pick(enabled, Color.Transparent, spec.wrapperBackgroundHover, spec.wrapperBackgroundPressed, Color.Transparent)
-    }
+    val halo = interaction.halo(enabled, spec.wrapperBackgroundHover, spec.wrapperBackgroundPressed)
 
     Row(
-        modifier = modifier.triStateToggleable(state, interaction, indication = null, enabled = enabled, role = Role.Checkbox) {
+        modifier = modifier.leavesKeyboardOnTouch().triStateToggleable(state, interaction, indication = null, enabled = enabled, role = Role.Checkbox) {
             onCheckedChange(indeterminate || !checked)
         },
         horizontalArrangement = Arrangement.spacedBy(GiroCheckboxSpec.gap),

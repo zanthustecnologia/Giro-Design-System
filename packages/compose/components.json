@@ -27,11 +27,11 @@
     "Popover": { "status": "missing" },
     "ProgressIndicator": { "status": "missing" },
     "Quantity": { "status": "missing" },
-    "Radio": { "status": "missing" },
+    "Radio": { "status": "giro", "composable": "GiroRadioGroup", "showcase": "radio/playground" },
     "Search": { "status": "missing" },
     "Select": { "status": "missing" },
-    "Slider": { "status": "missing" },
-    "Switch": { "status": "missing" },
+    "Slider": { "status": "giro", "composable": "GiroSlider", "showcase": "slider/playground" },
+    "Switch": { "status": "giro", "composable": "GiroSwitch", "showcase": "switch/playground" },
     "TabBar": { "status": "missing" },
     "Table": { "status": "missing" },
     "TextArea": { "status": "missing" },
@@ -39,7 +39,7 @@
     "TimePicker": { "status": "missing" },
     "Toast": { "status": "missing" },
     "ToggleButton": { "status": "missing" },
-    "Tooltip": { "status": "missing" },
+    "Tooltip": { "status": "giro", "composable": "GiroTooltip", "showcase": "tooltip/playground" },
     "VerificationCode": { "status": "missing" },
     "VirtualKeyboard": { "status": "missing" }
   }

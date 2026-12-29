@@ -22,6 +22,7 @@ class LargeTextTest {
                     GiroButton("Salvar", onClick = {})
                     GiroButton("Salvar", onClick = {}, size = GiroButtonSize.Sm)
                     GiroCheckbox(false, {}, label = "Aceito os termos")
+                    GiroRadioGroup(listOf(GiroRadioItem(1, "Mensal")), 1, {})
                     GiroTextField("Ágil", {}, label = "Nome", helperText = "Ajuda")
                     GiroTextField("", {}, placeholder = "Nome", errorMessage = "Erro")
                 }
@@ -29,7 +30,7 @@ class LargeTextTest {
         }
 
         val texts = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes()
-        assertTrue(texts.size >= 8)
+        assertTrue(texts.size >= 9)
         for (node in texts) {
             val layout = mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }.first()
             val name = layout.layoutInput.text.text

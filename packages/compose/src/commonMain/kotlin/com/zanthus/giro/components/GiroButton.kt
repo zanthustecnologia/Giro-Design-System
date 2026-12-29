@@ -122,7 +122,7 @@ public fun GiroButton(
                         .widthIn(min = if (isLg) GiroButtonSpec.lgMinWidth else GiroButtonSpec.smMinWidth)
                 },
             )
-            .focusRing(
+            .outline(
                 visible = interaction.isFocusVisible(),
                 color = spec.focusOutlineColor,
                 width = GiroButtonSpec.focusOutlineWidth,
@@ -133,6 +133,7 @@ public fun GiroButton(
             .background(background)
             .then(if (variant == GiroButtonVariant.Outlined) Modifier.border(GiroButtonSpec.outlinedBorderWidth, border, shape) else Modifier)
             // Carregando, o botão continua focável e só ignora o toque: quem usa o teclado não perde o lugar.
+            .leavesKeyboardOnTouch()
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button) { if (!busy) onClick() }
             .semantics { if (busy) stateDescription = loadingText }
             .padding(if (iconOnly) PaddingValues(0.dp) else padding(variant, isLg, icon != null, iconPosition)),

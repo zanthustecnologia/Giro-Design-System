@@ -70,7 +70,7 @@ public fun GiroCard(
             .clip(shape)
             .background(if (isFilled) spec.backgroundFilled else spec.backgroundDefault)
             .border(GiroCardSpec.borderWidth, border, shape)
-            .then(if (onClick == null) Modifier else Modifier.clickable(interaction, indication = null, role = Role.Button, onClick = onClick))
+            .then(if (onClick == null) Modifier else Modifier.leavesKeyboardOnTouch().clickable(interaction, indication = null, role = Role.Button, onClick = onClick))
             .padding(GiroCardSpec.borderWidth)
             .padding(padding),
         content = content,

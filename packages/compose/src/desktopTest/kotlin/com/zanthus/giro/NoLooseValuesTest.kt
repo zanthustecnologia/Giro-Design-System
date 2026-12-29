@@ -17,10 +17,30 @@ class NoLooseValuesTest {
             "1000" to "o tempo de uma volta do spinner, como no Flutter",
         ),
         "components/GiroCheckbox.kt" to mapOf("18" to "o lado da caixa: fixo no React, sem token"),
+        "components/GiroRadioGroup.kt" to mapOf(
+            "20" to "o lado do círculo: fixo no React, sem token",
+            "10" to "o lado do indicador: fixo no React, sem token",
+        ),
+        "components/GiroSlider.kt" to mapOf(
+            "0.01f" to "o passo do teclado num valor livre, 1% da faixa",
+            "10" to "quantos passos anda o Page Up",
+        ),
+        "components/GiroSwitch.kt" to mapOf(
+            "54" to "a largura: fixa no React, sem token",
+            "34" to "a altura: fixa no React, sem token",
+            "22" to "o botão desligado: fixo no React, sem token",
+            "26" to "o botão ligado: fixo no React, sem token",
+        ),
+        "components/GiroTooltip.kt" to mapOf(
+            "10" to "a folga até o elemento: fixa no React, sem token",
+            "700L" to "a espera para abrir com o mouse, a do React",
+            "300L" to "a espera para fechar, para dar tempo de levar o mouse até a dica",
+            "1500L" to "o tempo de leitura depois de segurar, o do Material",
+        ),
     )
     private val generated = listOf("tokens/", "icons/")
 
-    private val number = Regex("""(?<![\w.${'$'}"%])\d+(\.\d+)?f?(?![\w"%])""")
+    private val number = Regex("""(?<![\w.${'$'}"%])\d+(\.\d+)?[fL]?(?![\w"%])""")
     private val color = Regex("""Color\(0x|Color\.(?!Transparent\b|Unspecified\b|Companion\b)[A-Z]\w+|\bIcons\.\w+""")
 
     @Test

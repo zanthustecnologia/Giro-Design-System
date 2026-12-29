@@ -1,5 +1,7 @@
 package com.zanthus.giro.components
 
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Box
@@ -178,5 +180,14 @@ class GiroButtonTest {
 
         onNodeWithText("Salvar").assertWidthIsEqualTo(200.dp)
         onNodeWithText("Um texto", substring = true).assertWidthIsEqualTo(200.dp).assertHeightIsEqualTo(GiroButtonSpec.lgHeight)
+    }
+
+    @Test
+    fun `o toque não mostra o foco do teclado`() = runComposeUiTest {
+        giroContent { GiroButton("Salvar", onClick = {}) }
+
+        onNodeWithText("Salvar").performTouchInput { click() }
+
+        assertFalse(screenShows(GiroButtonSpec(light).focusOutlineColor))
     }
 }
