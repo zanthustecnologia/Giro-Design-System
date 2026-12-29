@@ -266,17 +266,22 @@ export default function Persona({
   size = 32,
   signal,
   secrets,
+  secretsOff = false,
 }: {
   state?: PersonaState;
   size?: number;
   signal?: MutableRefObject<PersonaSignal>;
   /** Onde ela está, para os segredos (ai/persona/persona-secrets.ts). Sem isso, ela não tem segredos. */
   secrets?: SecretPlace | 'studio';
+  /** Escondida agora (a do canto, com o console aberto): os segredos são da outra. */
+  secretsOff?: boolean;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const group = useRef<SVGGElement>(null);
   const target = useRef(state);
   target.current = state;
+  const off = useRef(secretsOff);
+  off.current = secretsOff;
   const uid = `persona${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const behavior = size >= 80 ? BEHAVIOR.full : BEHAVIOR.quiet;
   // Os segredos que a página detecta chegam aqui; o efeito abaixo decide o que ela faz.
@@ -470,6 +475,7 @@ export default function Persona({
       queue = [...cues];
     };
     fire.current = (id, detail) => {
+      if (off.current) return;
       // Desfazer: só se ela fez algo nos últimos 10 s. Chega sem reserva: só reserva se for valer.
       if (id === 'desfazer' && (live.time - lastActAt > 10 || !claimSecret('desfazer'))) return;
       // O ponteiro voltou: o lado dele, a partir dela.
@@ -490,7 +496,7 @@ export default function Persona({
     };
     // Um segredo dos gestos sobre ela: só nela, não nas outras da página.
     const place = secrets;
-    const here = (id: SecretId) => !!place && secretHere(id, place);
+    const here = (id: SecretId) => !!place && !off.current && secretHere(id, place);
     const local = (id: SecretId, detail?: SecretDetail) => {
       if (here(id) && claimSecret(id)) play(cuesFor(id, detail));
     };

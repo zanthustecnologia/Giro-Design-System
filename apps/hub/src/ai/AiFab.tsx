@@ -16,7 +16,7 @@ import { PIN_STORAGE, pinGuide, pinGuideFor, pinHref, readPinned, readPlatform, 
 import { AI_FILES, SITE, aiPrompt, reviewTask, textPages, type AiFocus, type AiMode } from './ai-prompt';
 import Persona, { type PersonaSignal } from './persona/Persona';
 import { PERSONA_MOTION, typedAct, type PersonaState } from './persona/persona-model';
-import { claimSecret, cuesFor, emitSecret, secretWord, type SecretId, type SecretDetail } from './persona/persona-secrets';
+import { claimSecret, cuesFor, emitSecret, secretReply, secretWord, smallTalk, type SecretId, type SecretDetail } from './persona/persona-secrets';
 import { readMs, VOICE } from './persona/persona-voice';
 import Typed from './persona/Typed';
 import { isNumber, isString, storedList, storedText, storeText } from './storage';
@@ -297,6 +297,9 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // O lugar dela no console. Ao abrir, ela sobe do canto até aqui; ao fechar, desce.
   const core = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  const closeTimer = useRef<number | undefined>(undefined);
+  // A cópia em andamento. Fechar o console ou copiar de novo troca o número, e a anterior se cala.
+  const job = useRef(0);
   const found = useRef(new Set<string>());
   const titleId = useId();
   const open = phase === 'open';
@@ -400,6 +403,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   useEffect(
     () => () => {
       window.clearTimeout(timer.current);
+      window.clearTimeout(closeTimer.current);
       window.clearTimeout(moodTimer.current);
       window.clearTimeout(introTimer.current);
       window.clearTimeout(typingTimer.current);
@@ -408,16 +412,35 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     [],
   );
 
-  const close = useCallback(() => {
-    setPhase((current) => (current === 'open' ? 'closing' : current));
-    window.setTimeout(() => {
-      setPhase('closed');
-      setMessage('');
-      setExplaining(null);
-      setState('rest');
-      fab.current?.focus();
-    }, CLOSE_MS);
+  /** O console volta ao começo: sem frase de estado, sem cópia e sem digitação em andamento. */
+  const settleDown = useCallback(() => {
+    job.current += 1;
+    [closeTimer, timer, typingTimer, ponderTimer].forEach((pending) => window.clearTimeout(pending.current));
+    pendingFound.current = false;
+    setMessage('');
+    setExplaining(null);
+    setState('rest');
+    setTyping(false);
+    setPondering(false);
+    setHolding(false);
   }, []);
+  /**
+   * Fecha. O foco volta para o botão dela (Esc e o X), menos quando a pessoa clicou em outro
+   * lugar da página: aí ele é de onde ela clicou.
+   */
+  const close = useCallback(
+    (refocus = true) => {
+      job.current += 1;
+      setPhase((current) => (current === 'open' ? 'closing' : current));
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = window.setTimeout(() => {
+        setPhase('closed');
+        settleDown();
+        if (refocus) fab.current?.focus();
+      }, CLOSE_MS);
+    },
+    [settleDown],
+  );
 
   /*
    * Ela sobe do canto até o topo do console e desce de volta ao fechar, no tempo e
@@ -450,6 +473,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // Ao abrir: foco no campo, o índice do Giro para ler a tarefa; Esc e clique fora fecham.
   useEffect(() => {
     if (!open) return;
+    // Reaberto enquanto fechava: o fechamento não termina.
+    settleDown();
     // Vale a seleção de agora; a guardada, só se o clique que abriu acabou de tirá-la. Uma
     // seleção desfeita antes (clique em outro lugar e atalho depois) não volta.
     const kept = Date.now() - selection.current.at < KEPT_MS ? selection.current.text : '';
@@ -476,7 +501,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       const target = event.target as Node;
       // Um botão que abre o console (data-ai-open) troca a tarefa: não fecha.
       const opener = (target as Element).closest?.('[data-ai-open]');
-      if (!panel.current?.contains(target) && !fab.current?.contains(target) && !opener) close();
+      if (!panel.current?.contains(target) && !fab.current?.contains(target) && !opener) close(false);
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);
@@ -484,7 +509,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onPointer);
     };
-  }, [open, close]);
+  }, [open, close, settleDown]);
 
   // A página aberta, quando é uma diretriz, um padrão ou um estilo: vai junto com a tarefa.
   const context = useMemo(() => readContext(page?.markdown, entries), [page, entries]);
@@ -644,6 +669,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
 
   const copy = async (text: () => Promise<string>, done: string) => {
     const began = Date.now();
+    job.current += 1;
+    const mine = job.current;
     setState('working');
     setMessage('');
     // Sem as páginas, não há o que copiar: o erro é de baixar, não do navegador.
@@ -651,7 +678,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     try {
       content = await text();
     } catch {
-      fail(VOICE.loadFailed);
+      if (mine === job.current) fail(VOICE.loadFailed);
       return;
     }
     try {
@@ -659,9 +686,9 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
       // até o mínimo de WORK_MS: assim se vê ela trabalhar antes do Pronto.
       await navigator.clipboard.writeText(content);
       await new Promise((resolve) => window.setTimeout(resolve, Math.max(0, WORK_MS - (Date.now() - began))));
-      settle('ready', done);
+      if (mine === job.current) settle('ready', done);
     } catch {
-      fail(VOICE.blocked);
+      if (mine === job.current) fail(VOICE.blocked);
     }
   };
   // No código colado, a tarefa é corrigir o que a conferência achou.
@@ -684,15 +711,19 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   const prompt = aiPrompt({ task: promptTask, mode, focus, missing, answers, instructions, appendix, ...extra });
   const current = MODES.find((entry) => entry.value === mode) ?? MODES[0];
   const size = mode === 'text' && !instructions ? '…' : tokensOf(prompt);
+  // Só conversa ("alô", "oi, tudo bem?"): ela responde à pessoa, já durante o ato.
+  const chat = isCode ? undefined : smallTalk(task);
   // A pessoa está digitando no console. A fala dela dá lugar a "(Prestando atenção)"
   // e ela ouve; quando a pessoa para, ela responde.
-  const attending = open && (typing || pondering) && state === 'rest' && !message;
+  // Um segredo no meio de uma tarefa: ela só responde depois do ato.
+  const attending = open && (typing || pondering || (holding && !chat)) && state === 'rest' && !message;
   // O trabalho manda; depois "encontrou", a escuta enquanto a pessoa digita, a fala dela, a busca e a atenção.
   const persona: PersonaState =
     state !== 'rest'
       ? state
-      : holding && open
-        ? 'attention'
+      : open && (holding || (chat && !typing))
+        ? // Um segredo, ou a resposta a ele: o anel de quem fala encobriria o ato e a acordaria do cochilo.
+          'attention'
         : mood === 'found'
         ? 'found'
         : attending
@@ -767,7 +798,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
           ? notice
           : !task.trim()
             ? ask
-            : answer;
+            : ((chat && secretReply(chat)) ?? answer);
 
   // Na apresentação, cada frase digitada espera a leitura e dá lugar à próxima.
   useEffect(() => {
@@ -794,11 +825,12 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
         onClick={() => setPhase('open')}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
-        onFocus={() => setHover(true)}
+        // Só quem chega pelo Tab: o foco que volta ao fechar o console não abre o balão.
+        onKeyUp={(event) => event.key === 'Tab' && setHover(true)}
         onBlur={() => setHover(false)}
       >
         {/* Ela é o botão; o nome dele vira a fala dela, num balão ao lado. */}
-        <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} secrets="corner" />
+        <Persona state={persona} size={48} signal={phase === 'closed' ? signal : undefined} secrets="corner" secretsOff={open} />
         <span className="aifab__label">Leve o Giro para a sua IA</span>
         <span className="aifab__bubble hub-glass-leitura" aria-hidden="true" data-show={bubble || undefined}>
           {/* A fala fica no balão enquanto ele some; a cada vez que aparece, ela diz de novo. */}
@@ -823,7 +855,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
           <div className="aiconsole__scroll">
             <header className="aiconsole__head">
               <div className="aiconsole__core" ref={core}>
-                <Persona state={persona} size={56} signal={signal} secrets="console" />
+                <Persona state={persona} size={56} signal={signal} secrets="console" secretsOff={!open} />
               </div>
               <div className="aiconsole__speech">
                 {/* O nome é o título do console para o leitor de tela; na vista, quem fala é ela. */}
@@ -847,7 +879,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                   )}
                 </p>
               </div>
-              <Button variant="text" size="sm" iconOnly icon={<CloseIcon />} ariaLabel="Fechar" onClick={close} />
+              <Button variant="text" size="sm" iconOnly icon={<CloseIcon />} ariaLabel="Fechar" onClick={() => close()} />
             </header>
 
             <div className="aiconsole__body">
@@ -927,10 +959,16 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
                         typingTimer.current = window.setTimeout(() => {
                           // A última palavra também conta quando a pessoa para de digitar
                           // (se escreveu por último; apagar até sobrar uma palavra não conta).
-                          const last = value.length > task.length && secretWord(value, `${value} `);
+                          const last = value.length > task.length && secretWord(task, `${value} `);
                           if (last) secret(last.id, last.detail);
                           setTyping(false);
+                          const talk = !!smallTalk(value);
                           const ponder = () => {
+                            // Só conversa: não há o que procurar.
+                            if (talk) {
+                              pendingFound.current = false;
+                              return;
+                            }
                             setPondering(true);
                             ponderTimer.current = window.setTimeout(() => {
                               setPondering(false);
