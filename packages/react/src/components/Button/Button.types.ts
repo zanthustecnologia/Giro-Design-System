@@ -1,40 +1,12 @@
 import React from 'react';
 
-import { Size, ScalableProps, Variant, Position } from '../../types/common.types';
+import { Size, ScalableProps, Variant, Position, TooltipConfig } from '../../types/common.types';
 
 /**
- * Props base compartilhadas por todas as configurações de tooltip do botão.
+ * Configuração de tooltip do Button.
+ * Alias de `TooltipConfig` (ver `types/common.types.ts`), mantido por compatibilidade.
  */
-interface BaseTooltipConfig {
-  /** Lado em que o tooltip será exibido */
-  tooltipSide?: 'top' | 'bottom' | 'left' | 'right';
-  /** Alinhamento do tooltip */
-  tooltipAlign?: 'start' | 'center' | 'end';
-}
-
-/**
- * Configuração de tooltip com texto.
- * Exibe um tooltip ao redor do botão — útil especialmente para botões icon-only.
- */
-interface WithTooltip extends BaseTooltipConfig {
-  /** Texto do tooltip exibido no hover */
-  tooltipText: string;
-}
-
-/**
- * Configuração sem tooltip.
- */
-interface WithoutTooltip {
-  tooltipText?: never;
-  tooltipSide?: never;
-  tooltipAlign?: never;
-}
-
-/**
- * Union type representando a configuração de tooltip do botão.
- * Pode ter tooltip com texto (e opcionalmente side/align) ou sem tooltip.
- */
-export type ButtonTooltipConfig = WithTooltip | WithoutTooltip;
+export type ButtonTooltipConfig = TooltipConfig;
 
 /**
  * Props base do Button, independentes da variante iconOnly/icon.

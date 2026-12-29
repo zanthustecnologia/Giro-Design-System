@@ -18,7 +18,7 @@ import {
 
 # Menu
 
-O Menu é um painel flutuante com lista de ações contextuais, vinculado a um gatilho. Ele abre ao clicar no gatilho e fecha ao selecionar um item ou clicar fora. Suporta ícones, subtexto, itens desabilitados, submenus aninhados e busca integrada, tanto local quanto via API.
+O Menu é um painel flutuante com lista de ações contextuais, vinculado a um gatilho. Ele abre ao clicar no gatilho e fecha ao selecionar um item ou clicar fora. Suporta ícones, subtexto, itens desabilitados, submenus aninhados e busca local integrada.
 
 <Canvas of={MenuStories.Default} />
 
@@ -56,7 +56,7 @@ import { Menu } from '@giro-ds/react';
       Desabilite itens que não estão disponíveis no momento em vez de ocultá-los. Itens desabilitados comunicam que a ação existe, mas não pode ser executada naquele contexto.
     </>,
     <>
-      Use <code>search</code> para listas longas onde o usuário precisa localizar um item rapidamente. Para listas curtas (até 7 itens), a busca adiciona complexidade desnecessária.
+      Use <code>search</code> para listas longas onde o usuário precisa localizar um item rapidamente. Para listas curtas (até 7 itens), a busca adiciona complexidade desnecessária. A busca também procura nos submenus: um subitem que casa mantém o item pai visível, e o submenu mostra só os subitens encontrados.
     </>,
     <>
       Submenus são adequados para categorias com agrupamentos claros. Evite mais de dois níveis de aninhamento, pois a navegação se torna difícil em dispositivos com toque.
@@ -86,17 +86,11 @@ Itens com filhos exibem um indicador de seta e expandem um submenu ao passar o c
 
 <Canvas of={MenuStories.ComSubmenu} />
 
-### Com busca via API
+### Com busca e submenus
 
-Quando a lista de itens é extensa e vive no servidor, ative a busca via API. A pesquisa é disparada ao pressionar Enter e os resultados substituem a lista atual.
+A busca também procura nos submenus, pelo texto e pelo subtexto, e ignora acentos: "inventario" encontra "Inventário". Quando um subitem casa com o termo, o item pai continua visível e o submenu mostra só os subitens encontrados. Quando o próprio pai casa, todos os subitens dele continuam disponíveis.
 
-<Canvas of={MenuStories.BuscaViaAPI} />
-
-### Com scroll infinito
-
-Para listas muito longas, o scroll infinito carrega novos itens automaticamente conforme o usuário chega ao final da lista.
-
-<Canvas of={MenuStories.ComScrollInfinito} />
+<Canvas of={MenuStories.ComBuscaESubmenu} />
 
 <div style={{ marginTop: '48px' }} />
 

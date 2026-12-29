@@ -856,9 +856,15 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "error",
+        "type": "boolean",
+        "required": false,
+        "description": "Sinaliza erro externo para controle via formulários (react-hook-form, formik, etc.)"
+      },
+      {
+        "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro a ser exibida"
+        "description": "Mensagem exibida no lugar do `helperText` quando `error` é `true`.\r\nTem prioridade sobre os erros internos de validação (\"Data inválida\", \"Data fora do intervalo\r\npermitido\"), como no `TextField`: prioridade erro externo > validação interna > `helperText`."
       },
       {
         "name": "minDate",
@@ -879,6 +885,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Define se o calendário pode ser aberto ao clicar/focar no campo"
       },
       {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "ID do campo de data (o `<input>`). Use com um `<label htmlFor>` externo ou para focar o campo.\r\nQuando omitido, é gerado automaticamente."
+      },
+      {
         "name": "'data-testid'",
         "type": "string",
         "required": false,
@@ -889,7 +901,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     "types": [],
     "examples": [
       "<DatePicker \n  label=\"Data de nascimento\"\n  value={birthDate}\n  onChange={setBirthDate}\n  locale=\"pt-br\"\n/>",
-      "<DatePicker \n  label=\"Data de início\"\n  required\n  helperText=\"Selecione a data de início do projeto\"\n  minDate={new Date()}\n  calendarSide=\"right\"\n  error={errorMessage}\n/>"
+      "<DatePicker \n  label=\"Data de início\"\n  required\n  helperText=\"Selecione a data de início do projeto\"\n  minDate={new Date()}\n  calendarSide=\"right\"\n  error={!!errors.startDate}\n  errorMessage={errors.startDate?.message}\n/>"
     ],
     "keywords": [
       "datepicker",
@@ -1912,6 +1924,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Callback chamado quando o foco automático é ativado ao fechar o popover"
       },
       {
+        "name": "onEscapeKeyDown",
+        "type": "(event: KeyboardEvent) => void",
+        "required": false,
+        "description": "Callback chamado quando Escape é pressionado com o popover aberto.\r\nChame `event.preventDefault()` para impedir que o popover feche."
+      },
+      {
         "name": "showArrow",
         "type": "boolean",
         "required": false,
@@ -2381,12 +2399,6 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Valor(es) selecionado(s)"
       },
       {
-        "name": "multiple",
-        "type": "boolean",
-        "required": false,
-        "description": "Habilita seleção múltipla"
-      },
-      {
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -2423,10 +2435,17 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Indica estado de erro externo"
       },
       {
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "deprecated": "Não tem efeito. Use `variant=\"checkbox\"` para seleção múltipla. Será removida na próxima major."
+      },
+      {
         "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro a ser exibida"
+        "description": "Mensagem de erro a ser exibida. Sem ela, o erro de obrigatoriedade mostra\r\n\"Campo obrigatório\" e um `error` externo mostra o `helperText` (ou nenhuma mensagem)."
       },
       {
         "name": "'aria-label'",
@@ -2441,22 +2460,23 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "ID para testes automatizados"
       },
       {
-        "name": "enableInfiniteScroll",
-        "type": "boolean",
-        "required": false,
-        "description": "Habilita scroll infinito"
-      },
-      {
         "name": "onScrollEnd",
         "type": "() => void",
         "required": false,
-        "description": "Callback executado ao chegar ao final do scroll: () => void"
+        "description": "Callback executado ao chegar ao final do scroll: () => void.\r\nQuando informado, ativa o scroll infinito (carregamento por páginas)."
+      },
+      {
+        "name": "enableInfiniteScroll",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "deprecated": "O scroll infinito é ativado pela presença de `onScrollEnd`; para desligá-lo,\r\ndeixe de passar `onScrollEnd`. Com `false`, ainda desliga o scroll infinito. Será removida na próxima major."
       },
       {
         "name": "hasMore",
         "type": "boolean",
         "required": false,
-        "description": "Indica se há mais itens disponíveis para carregamento"
+        "description": "Indica se há mais itens disponíveis para carregamento. Com `false`, `onScrollEnd` deixa de ser chamado"
       },
       {
         "name": "isLoadingMore",
@@ -2465,17 +2485,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Estado de carregamento de mais itens"
       },
       {
-        "name": "enableApiSearch",
-        "type": "boolean",
-        "required": false,
-        "description": "",
-        "deprecated": "Futuramente a busca remota será identificada pela presença de\r\n`onApiSearch`. Futuramente será removida."
-      },
-      {
         "name": "onApiSearch",
         "type": "(term: string) => void",
         "required": false,
-        "description": "Callback executado na busca via API: (term) => void"
+        "description": "Callback executado na busca: (term) => void.\r\nQuando informado, o Select entra automaticamente em modo de busca via API\r\n(o filtro local é desativado e a filtragem passa a ser responsabilidade do consumidor)."
       },
       {
         "name": "isSearching",
@@ -2579,7 +2592,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     ],
     "examples": [
       "<Select \n  items={[\n    { value: '1', text: 'Opção 1' },\n    { value: '2', text: 'Opção 2' }\n  ]}\n  variant=\"text\"\n  placeholder=\"Selecione uma opção\"\n  onValueChange={(value) => console.log(value)}\n/>",
-      "<Select \n  items={options}\n  variant=\"checkbox\"\n  multiple={true}\n  search={true}\n  label=\"Selecione múltiplas opções\"\n  helperText=\"Você pode selecionar mais de uma\"\n  required={true}\n/>"
+      "<Select \n  items={options}\n  variant=\"checkbox\"\n  search={true}\n  label=\"Selecione múltiplas opções\"\n  helperText=\"Você pode selecionar mais de uma\"\n  required={true}\n/>"
     ],
     "keywords": [
       "select",

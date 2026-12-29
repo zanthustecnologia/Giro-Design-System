@@ -43,8 +43,11 @@
       border: var(--text-area-border-width-default, var(--border-width-1)) solid var(--text-area-border-hover, var(--color-neutral-low-medium));
     }
 
+    // Borda de 2px no foco desenhada com box-shadow: mudar a espessura da borda
+    // aumentaria a altura do textarea (altura automática) em 2px
     &:focus-visible {
-      border: var(--text-area-border-width-focus, var(--border-width-2)) solid var(--text-area-border-focus, var(--color-brand-primary-default));
+      border-color: var(--text-area-border-focus, var(--color-brand-primary-default));
+      box-shadow: 0 0 0 var(--border-width-1) var(--text-area-border-focus, var(--color-brand-primary-default));
     }
 
     &::placeholder {
@@ -63,6 +66,14 @@
   width: 100%;
 }
 
+.footerWithoutHelper {
+  justify-content: flex-start;
+
+  .helperText {
+    width: 0;
+  }
+}
+
 .helperText {
   font-size: var(--text-area-helper-font-size, var(--font-size-12));
   color: var(--text-area-helper-color-default, var(--color-neutral-low-dark));
@@ -76,9 +87,10 @@
   overflow: hidden;
   display: block;
 
-  &:empty::after {
-    content: '\00A0';
-    visibility: hidden;
+  // A região viva fica sempre montada para o leitor de tela anunciar o erro;
+  // vazia, não ocupa espaço (sem display: none, que a tiraria da árvore de acessibilidade)
+  &:empty {
+    padding-top: 0;
   }
 }
 
@@ -101,7 +113,8 @@
     border: var(--text-area-border-width-default, var(--border-width-1)) solid var(--text-area-border-error, var(--color-feedback-alert-default));
 
     &:focus-visible {
-      border: var(--text-area-border-width-focus, var(--border-width-2)) solid var(--text-area-border-error, var(--color-feedback-alert-default));
+      border-color: var(--text-area-border-error, var(--color-feedback-alert-default));
+      box-shadow: 0 0 0 var(--border-width-1) var(--text-area-border-error, var(--color-feedback-alert-default));
     }
   }
 }

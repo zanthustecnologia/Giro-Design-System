@@ -140,9 +140,10 @@
   font-weight: inherit;
   font-family: inherit;
 
-  &:empty::after {
-    content: '\00A0';
-    visibility: hidden;
+  // A região viva fica sempre montada para o leitor de tela anunciar o erro;
+  // vazia, não ocupa espaço (sem display: none, que a tiraria da árvore de acessibilidade)
+  &:empty {
+    padding-top: 0;
   }
 }
 
@@ -239,9 +240,13 @@
     color: var(--text-field-helper-color-attached, var(--color-neutral-low-default));
     padding: var(--text-field-helper-padding-top, var(--spacing-8)) 0 0;
     box-sizing: border-box;
+
+    &:empty {
+      padding-top: 0;
+    }
   }
 
-  &.errorWithMessage {
+  &.error {
     .helperText {
       color: var(--text-field-helper-color-error, var(--color-feedback-alert-dark));
     }
