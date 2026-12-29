@@ -69,6 +69,8 @@ if (androidSdk != null) {
         namespace = "com.zanthus.giro"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+        // Sem isto, o pacote exigiria do app o mesmo SDK com que foi compilado.
+        aarMetadata.minCompileSdk = libs.versions.android.minCompileSdk.get().toInt()
         // As fontes do pacote entram nos assets do app.
         androidResources.enable = true
         compilerOptions { jvmTarget = JvmTarget.JVM_17 }
