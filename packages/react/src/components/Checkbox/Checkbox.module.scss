@@ -72,8 +72,8 @@
 }
 .wrapperCheckbox {
   flex-shrink: 0;
-  width: scale(40px);
-  height: scale(40px);
+  width: scale(var(--checkbox-wrapper-size, 40px));
+  height: scale(var(--checkbox-wrapper-size, 40px));
   transition: all 0.1s ease-in-out;
   @include reduced-motion;
   display: flex;

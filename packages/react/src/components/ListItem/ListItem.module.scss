@@ -16,7 +16,7 @@
 
 /* ── Row (div interativo) ───────────────────────────────────── */
 .listItemRow {
-    height: scale(44px);
+    height: scale(var(--list-item-height, 44px));
     display: flex;
     flex-direction: row;
     align-items: center;

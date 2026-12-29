@@ -4,10 +4,10 @@
 .content,
 .subContent {
   --giro-scale: 1;
-  min-width: scale(200px);
+  min-width: scale(var(--menu-min-width, 200px));
   background-color: var(--menu-background, var(--color-neutral-high-default));
   border-radius: scale(var(--menu-radius, var(--border-radius-8)));
-  box-shadow: 0 scale(2px) scale(16px) 0px rgba(0, 0, 0, 0.20);
+  box-shadow: var(--shadow-overlay, 0 2px 16px 0 rgba(0, 0, 0, 0.20));
   border: scale(var(--menu-border-width, var(--border-width-1))) solid var(--menu-border, var(--color-neutral-high-dark));
   display: flex;
   flex-direction: column;
@@ -30,7 +30,7 @@
 }
 .item,
 .subTrigger {
-  height: scale(44px);
+  height: scale(var(--menu-item-height, 44px));
   color: var(--menu-item-color, var(--color-neutral-low-default));
   font-size: scale(var(--menu-item-font-size, var(--font-size-16)));
   border-radius: scale(var(--menu-radius, var(--border-radius-8)));

@@ -24,7 +24,7 @@
 
   textarea {
     min-width: 150px;
-    min-height: 70px;
+    min-height: var(--text-area-min-height, 70px);
     width: 100%;
     display: block;
     padding: var(--text-area-padding-block, var(--spacing-12)) var(--text-area-padding-inline, var(--spacing-16));

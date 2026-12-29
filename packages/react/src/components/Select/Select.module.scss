@@ -3,7 +3,7 @@
 @use '../../styles/mixins/transitions' as *;
 
 // Variaveis
-$select-trigger-height: 44px;
+$select-trigger-height: var(--select-height, 44px);
 $select-field-min-height: 92px;
 $select-content-min-width: 200px;
 $select-content-max-height: 300px;

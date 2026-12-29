@@ -24,7 +24,7 @@
   align-items: center;
   align-self: stretch;
   width: 100%;
-  height: scale(44px);
+  height: scale(var(--text-field-height, 44px));
   border-radius: scale(var(--text-field-radius, var(--border-radius-8)));
   border: scale(var(--text-field-border-width-default, var(--border-width-1))) solid var(--text-field-border-default, var(--color-neutral-high-dark));
   background-color: var(--text-field-background, var(--color-neutral-high-default));

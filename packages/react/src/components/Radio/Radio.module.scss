@@ -15,7 +15,7 @@
 
 .wrapper {
   display: flex;
-  min-height: scale(40px);
+  min-height: scale(var(--radio-wrapper-size, 40px));
   align-items: center;
   cursor: pointer;
 
@@ -45,8 +45,8 @@
 }
 
 .itemWrapper {
-  width: scale(40px);
-  height: scale(40px);
+  width: scale(var(--radio-wrapper-size, 40px));
+  height: scale(var(--radio-wrapper-size, 40px));
   display: flex;
   align-items: center;
   justify-content: center;

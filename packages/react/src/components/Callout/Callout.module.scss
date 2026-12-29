@@ -13,7 +13,7 @@
   color: var(--callout-text);
 
   &.withTitle {
-    min-height: 84px;
+    min-height: var(--callout-min-height-with-title, 84px);
   }
 }
 
