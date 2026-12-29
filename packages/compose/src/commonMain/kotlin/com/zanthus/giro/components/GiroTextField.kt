@@ -139,7 +139,8 @@ public fun GiroTextField(
                 horizontalArrangement = Arrangement.spacedBy(GiroTokens.spaceGapXs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.weight(1f), Alignment.CenterStart) {
+                // Pelo alto, e não no centro: vazio, o campo pode medir 1 px a mais do que com texto.
+                Box(Modifier.weight(1f), Alignment.TopStart) {
                     if (value.isEmpty() && placeholder != null) {
                         Text(
                             text = placeholder,

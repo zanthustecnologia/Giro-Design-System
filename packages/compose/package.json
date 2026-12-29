@@ -6,6 +6,8 @@
   "scripts": {
     "generate-icons": "node scripts/generate-icons.mjs",
     "lint": "node ../../scripts/compose.mjs :compileKotlinDesktop :compileKotlinWasmJs :compileAndroidMain",
-    "test": "node ../../scripts/compose.mjs :desktopTest"
+    "test": "node ../../scripts/compose.mjs :desktopTest",
+    "publish-local": "node ../../scripts/compose.mjs :publishAllPublicationsToLocalRepository",
+    "test-install": "node ../../scripts/compose.mjs -p install-test :desktop:test :android:assembleRelease"
   }
 }

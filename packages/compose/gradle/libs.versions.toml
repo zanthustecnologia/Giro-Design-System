@@ -1,14 +1,22 @@
 # As versões ficam só aqui, para a biblioteca e o showcase. Ao subir uma, confira a faixa
 # suportada: https://kotlinlang.org/docs/gradle-configure-project.html
+#
+# "compose", "kotlin-api" e "kotlin-stdlib" decidem quem consegue instalar a biblioteca. O Compose 1.12
+# obrigaria o app a usar o SDK 37 e o plugin do Android 9.1; o 1.11 aceita o 35 e o 8.6. O mínimo
+# aceito está no README, e o install-test o confere.
 [versions]
+activity = "1.12.4"
 agp = "9.3.1"
 android-compileSdk = "37"
 android-minSdk = "24"
-compose = "1.12.2"
+compose = "1.11.1"
 compose-material3 = "1.9.0"
 kotlin = "2.4.21"
+kotlin-api = "2.2"
+kotlin-stdlib = "2.2.20"
 
 [libraries]
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
 compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
@@ -17,6 +25,7 @@ compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 
 [plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
 android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 compose = { id = "org.jetbrains.compose", version.ref = "compose" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

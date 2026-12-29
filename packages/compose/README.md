@@ -9,6 +9,19 @@ O Giro Design System para Compose. Os tokens são um só (`@giro-ds/tokens`) e o
 - **Componentes:** `GiroButton`, `GiroCard`, `GiroCheckbox` e `GiroTextField`. A situação de cada um está em [`components.json`](components.json).
 - **Tokens:** gerados dos JSON do `@giro-ds/tokens`, com o mesmo nome.
 
+## Requisitos
+
+O mínimo que o app precisa ter:
+
+| | Mínimo |
+| --- | --- |
+| Kotlin | 2.2 |
+| Android (`minSdk`) | 24, o Android 7 |
+| SDK de compilação (`compileSdk`) | 35 |
+| Plugin do Android (AGP) | 8.6 |
+
+Um app vazio confere o Kotlin e os dois números do Android a cada mudança, instalando o pacote ([`install-test`](install-test)). O do plugin é o que o próprio Compose exige.
+
 ## Tema
 
 O tema fica uma vez só, em volta do app. Sem `darkTheme`, segue o sistema:

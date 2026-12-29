@@ -6,7 +6,7 @@ O Giro para Compose tem os mesmos componentes do Flutter e as mesmas regras, sob
 
 | Etapa | O que entra | Pronta quando | Situação |
 | --- | --- | --- | --- |
-| 1. Base | Projeto, tokens em Kotlin, `GiroTheme` (claro, escuro e marca), showcase, testes e CI | O showcase abre com a aparência do Giro | Feita |
+| 1. Base | Projeto, tokens em Kotlin, `GiroTheme` (claro, escuro e marca), showcase, testes e CI | O showcase abre com a aparência do Giro, no Android também, e um app vazio instala o pacote | Feita |
 | 2. Piloto | Button, TextField, Checkbox e Card | Estão no showcase, com testes | Feita |
 | 3. Simples | Os componentes que no Flutter são o widget do Material com o tema do Giro | Estão no showcase, com testes | A fazer |
 | 4. Próprios | Os demais, como Select, Filter e FileUpload | O `components.json` não tem mais o que o Flutter já tem | A fazer |
@@ -18,6 +18,7 @@ O Giro para Compose tem os mesmos componentes do Flutter e as mesmas regras, sob
 - **Valor só nos tokens.** Um componente lê o `Giro<Componente>Spec`, gerado dos JSON. Um valor que falta entra no JSON, e as três plataformas ganham juntas.
 - **O React é a referência** de visual e comportamento, como no Flutter.
 - **Um build só.** A biblioteca e o showcase são o mesmo projeto Gradle, com as mesmas versões.
+- **O mínimo de versões manda.** A biblioteca usa o Compose mais novo que ainda não obriga os apps a trocar de SDK e de plugin do Android. O `install-test` confere.
 - **Sem legado.** Enquanto ninguém usa, o que perde uso é apagado, não depreciado.
 
 ## A decidir

@@ -1,6 +1,7 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.targets.js.npm.LockFileMismatchReport
 import org.jetbrains.kotlin.gradle.targets.wasm.npm.WasmNpmExtension
 
@@ -9,6 +10,8 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose)
     alias(libs.plugins.android.kmp.library) apply false
+    alias(libs.plugins.android.application) apply false
+    `maven-publish`
 }
 
 group = "com.zanthus"
@@ -22,7 +25,14 @@ if (androidSdk != null) apply(plugin = libs.plugins.android.kmp.library.get().pl
 
 kotlin {
     explicitApi()
-    compilerOptions { allWarningsAsErrors = true }
+    // O código sai para um Kotlin mais antigo que o do build: um app não consegue ler uma biblioteca
+    // feita para um Kotlin bem mais novo que o dele.
+    coreLibrariesVersion = libs.versions.kotlin.stdlib.get()
+    compilerOptions {
+        allWarningsAsErrors = true
+        languageVersion = KotlinVersion.fromVersion(libs.versions.kotlin.api.get())
+        apiVersion = languageVersion
+    }
 
     // Desktop: roda os testes sem emulador.
     jvm("desktop") {
@@ -39,6 +49,10 @@ kotlin {
             api(libs.compose.material3)
             api(libs.compose.ui)
             implementation(libs.compose.resources)
+        }
+        named("wasmJsMain") {
+            // Na web, a stdlib precisa ser a do compilador.
+            dependencies { implementation(kotlin("stdlib", libs.versions.kotlin.asProvider().get())) }
         }
         named("desktopTest") {
             dependencies {
@@ -70,6 +84,16 @@ compose.resources {
 extensions.configure<WasmNpmExtension> {
     packageLockMismatchReport = LockFileMismatchReport.NONE
     packageLockAutoReplace = true
+}
+
+// Onde publicar ainda será decidido (ROADMAP). Por enquanto, só uma pasta, para o install-test.
+publishing {
+    repositories {
+        maven {
+            name = "local"
+            url = uri(layout.buildDirectory.dir("repo"))
+        }
+    }
 }
 
 tasks.withType<Test>().configureEach {
