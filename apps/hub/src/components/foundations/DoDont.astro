@@ -1,0 +1,33 @@
+---
+/**
+ * Um lado do par "Evite / Prefira" (Usabilidade, Escrita e Espaçamento na prática).
+ * - sample (padrão): a amostra fica inerte, porque é ilustração e não controle; o texto
+ *   abaixo explica o exemplo, e é ele que o leitor de tela lê.
+ * - code: o trecho de código fica legível e selecionável.
+ */
+import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
+
+interface Props {
+  /** true = Prefira; false = Evite. */
+  good: boolean;
+  text: string;
+  kind?: 'sample' | 'code';
+}
+
+const { good, text, kind = 'sample' } = Astro.props;
+---
+
+<figure class:list={['dodont__item', good ? 'dodont__item--do' : 'dodont__item--dont']}>
+  <figcaption class="dodont__label">
+    {good ? <Checkmark16Regular aria-hidden="true" /> : <Dismiss16Regular aria-hidden="true" />}
+    {good ? 'Prefira' : 'Evite'}
+  </figcaption>
+  {kind === 'code' ? (
+    <div class="dodont__code"><slot /></div>
+  ) : (
+    <div class="gsample" inert aria-hidden="true">
+      <slot />
+    </div>
+  )}
+  <p class="dodont__text">{text}</p>
+</figure>

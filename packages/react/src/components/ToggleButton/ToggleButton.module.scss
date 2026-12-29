@@ -53,7 +53,7 @@
     color: var(--toggle-button-on-color-default, var(--color-neutral-high-default));
 
     &:hover {
-      background-color: var(--toggle-button-on-background-hover, var(--color-brand-primary-medium));
+      background-color: var(--toggle-button-on-background-hover, #3032D6);
       border-color: var(--toggle-button-on-border-hover, var(--color-neutral-low-medium));
     }
 

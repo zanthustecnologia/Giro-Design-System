@@ -2,8 +2,13 @@
  * generate-tokens.ts — Auto-generates src/data/tokens.generated.ts from @giro-ds/tokens build output
  * Run: pnpm --filter @giro-ds/mcp generate:tokens
  *
- * Reads packages/tokens/build/css/tokens.css (gerado pelo Style Dictionary) e extrai
- * todos os CSS custom properties, inferindo a categoria a partir do prefixo do token.
+ * Lê o build do Style Dictionary em packages/tokens/build/css:
+ * - semantic.css: os tokens que o produto usa (por papel: texto, fundo, borda, espaço…).
+ *   O valor de cada um é uma referência a um token core; aqui a referência é resolvida
+ *   até o valor final do tema claro, para a revisão de CSS comparar com valores fixos.
+ * - core.css: para resolver as referências, e os nomes core, para a revisão apontar quando
+ *   um deles aparece no CSS do produto (a exceção é o contrato de marca, sobrescrito em :root).
+ * - tokens.css: os nomes legados, para a revisão apontar quando um deles aparece.
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -11,45 +16,54 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const CSS_INPUT = path.resolve(__dirname, '../../tokens/build/css/tokens.css');
+const CSS_DIR = path.resolve(__dirname, '../../tokens/build/css');
+const SEMANTIC_CSS = path.join(CSS_DIR, 'semantic.css');
+const CORE_CSS = path.join(CSS_DIR, 'core.css');
+const LEGACY_CSS = path.join(CSS_DIR, 'tokens.css');
 const OUTPUT_FILE = path.resolve(__dirname, '../src/data/tokens.generated.ts');
 
 interface TokenEntry {
   name: string;
   value: string;
+  ref: string;
   category: string;
 }
 
+/** Categoria pelo prefixo: color-text, color-surface, space-inset, radius, typography… */
 function inferCategory(tokenName: string): string {
-  if (tokenName.startsWith('--border-radius')) return 'border-radius';
-  if (tokenName.startsWith('--border-width')) return 'border-width';
-  if (tokenName.startsWith('--color-brand')) return 'color-brand';
-  if (tokenName.startsWith('--color-feedback')) return 'color-feedback';
-  if (tokenName.startsWith('--color-neutral')) return 'color-neutral';
-  if (tokenName.startsWith('--color')) return 'color';
-  if (tokenName.startsWith('--spacing')) return 'spacing';
-  if (tokenName.startsWith('--font-')) return 'typography';
-  return 'other';
+  const [group, kind] = tokenName.slice(2).split('-');
+  if (group === 'color' || group === 'space') return `${group}-${kind}`;
+  if (group === 'border') return 'border-width';
+  if (group === 'font') return 'typography';
+  return group;
 }
 
-function parseCssTokens(css: string): TokenEntry[] {
-  const tokens: TokenEntry[] = [];
-  // Matches lines like:   --token-name: value;
-  const regex = /^\s*(--[\w-]+)\s*:\s*(.+?)\s*;/gm;
-  let match: RegExpExecArray | null;
-
-  while ((match = regex.exec(css)) !== null) {
-    const name = match[1];
-    const value = match[2];
-    tokens.push({ name, value, category: inferCategory(name) });
+/** Declarações `--nome: valor;` de um arquivo CSS, na ordem em que aparecem. */
+function readDeclarations(file: string): Map<string, string> {
+  const css = fs.readFileSync(file, 'utf-8');
+  const declarations = new Map<string, string>();
+  for (const [, name, value] of css.matchAll(/^\s*(--[\w-]+)\s*:\s*(.+?)\s*;/gm)) {
+    declarations.set(name, value);
   }
-
-  return tokens;
+  return declarations;
 }
 
-function generateFileContent(tokens: TokenEntry[]): string {
+/** Troca cada `var(--x)` pelo valor de --x, até não sobrar referência. */
+function resolve(value: string, all: Map<string, string>, depth = 0): string {
+  if (depth > 10) return value;
+  return value.replace(/var\((--[\w-]+)\)/g, (match, name: string) => {
+    const next = all.get(name);
+    return next === undefined ? match : resolve(next, all, depth + 1);
+  });
+}
+
+function quote(text: string): string {
+  return `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+}
+
+function generateFileContent(tokens: TokenEntry[], core: string[], legacy: string[]): string {
   const lines = tokens.map(
-    (t) => `  { name: '${t.name}', value: '${t.value.replace(/'/g, "\\'")}', category: '${t.category}' },`,
+    (t) => `  { name: ${quote(t.name)}, value: ${quote(t.value)}, ref: ${quote(t.ref)}, category: ${quote(t.category)} },`,
   );
 
   return `/**
@@ -58,31 +72,53 @@ function generateFileContent(tokens: TokenEntry[]): string {
  */
 import type { DesignToken } from '../types.js';
 
+/** Tokens semânticos, com o valor resolvido do tema claro. */
 export const GENERATED_TOKENS: DesignToken[] = [
 ${lines.join('\n')}
+];
+
+/** Nomes dos tokens core: base dos semânticos, não use no CSS do produto. */
+export const GENERATED_CORE_TOKEN_NAMES: string[] = [
+${core.map((name) => `  ${quote(name)},`).join('\n')}
+];
+
+/** Nomes dos tokens legados (tokens.css): não use no CSS novo. */
+export const GENERATED_LEGACY_TOKEN_NAMES: string[] = [
+${legacy.map((name) => `  ${quote(name)},`).join('\n')}
 ];
 `;
 }
 
 function main() {
-  if (!fs.existsSync(CSS_INPUT)) {
-    console.error(`[generate-tokens] CSS file not found: ${CSS_INPUT}`);
+  const missing = [SEMANTIC_CSS, CORE_CSS, LEGACY_CSS].filter((file) => !fs.existsSync(file));
+  if (missing.length) {
+    console.error(`[generate-tokens] CSS file not found: ${missing.join(', ')}`);
     console.error('[generate-tokens] Run "pnpm --filter @giro-ds/tokens build" first.');
     process.exit(1);
   }
 
-  const css = fs.readFileSync(CSS_INPUT, 'utf-8');
-  const tokens = parseCssTokens(css);
+  const core = readDeclarations(CORE_CSS);
+  const semantic = readDeclarations(SEMANTIC_CSS);
+  const all = new Map([...core, ...semantic]);
+
+  const tokens: TokenEntry[] = [...semantic].map(([name, ref]) => ({
+    name,
+    value: resolve(ref, all),
+    ref,
+    category: inferCategory(name),
+  }));
+
+  const legacy = [...readDeclarations(LEGACY_CSS).keys()].filter((name) => !all.has(name));
 
   if (tokens.length === 0) {
-    console.warn('[generate-tokens] No tokens found in CSS file. Check the file format.');
+    console.warn('[generate-tokens] No tokens found in semantic.css. Check the file format.');
     process.exit(1);
   }
 
   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
-  fs.writeFileSync(OUTPUT_FILE, generateFileContent(tokens), 'utf-8');
+  fs.writeFileSync(OUTPUT_FILE, generateFileContent(tokens, [...core.keys()], legacy), 'utf-8');
 
-  console.log(`[generate-tokens] Generated ${tokens.length} tokens -> ${OUTPUT_FILE}`);
+  console.log(`[generate-tokens] Generated ${tokens.length} semantic tokens, ${core.size} core and ${legacy.length} legacy names -> ${OUTPUT_FILE}`);
 }
 
 main();

@@ -14,6 +14,11 @@
           "value": "#3B45F2",
           "type": "color"
         },
+        "600": {
+          "value": "#3032D6",
+          "type": "color",
+          "comment": "Hover da ação primária. Mais escuro que o 500, para manter o contraste do on."
+        },
         "700": {
           "value": "#0D1874",
           "type": "color"
@@ -37,8 +42,13 @@
           "value": "#8CD92A",
           "type": "color"
         },
+        "600": {
+          "value": "#7FC721",
+          "type": "color",
+          "comment": "Hover da ação secundária. Mais escuro que o 500, para manter o contraste do on."
+        },
         "700": {
-          "value": "#3C7A2C",
+          "value": "#549500",
           "type": "color"
         },
         "on": {

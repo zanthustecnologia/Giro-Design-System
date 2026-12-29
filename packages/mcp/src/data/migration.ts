@@ -56,7 +56,7 @@ export const DEPRECATED_PROPS: PropDeprecation[] = [
     since: 'v4',
     removedIn: 'v4',
     replacement: 'native layout + spacing tokens',
-    note: 'Container component was removed in v4; use flex/grid layouts with --spacing-* tokens',
+    note: 'Container component was removed in v4; use flex/grid layouts with --space-gap-* and --space-container-* tokens',
   },
 ];
 

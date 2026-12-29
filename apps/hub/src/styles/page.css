@@ -1,0 +1,47 @@
+/*
+ * Casca das páginas de conteúdo do Hub (Princípios e as próximas: Fundamentos,
+ * Acessibilidade…). Mesmo ritmo da home e de Temas: o respiro entre o header e o título
+ * é o mesmo entre o texto de abertura e o conteúdo.
+ * 88px = 16 (topo do header fixo) + 70 (altura) + 2 (bordas).
+ */
+.doc {
+  --intro-gap: var(--space-container-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(88px + var(--intro-gap)) var(--space-container-lg) var(--space-container-2xl);
+}
+
+.doc-intro {
+  padding-bottom: var(--intro-gap);
+}
+
+/* text-box corta a sobra da fonte: o respiro visível fica igual ao token. */
+.doc-title {
+  text-box: trim-start cap alphabetic;
+  max-width: 760px;
+  font-size: clamp(2rem, 4vw, var(--font-size-heading-lg));
+  font-weight: var(--font-weight-heading);
+  letter-spacing: var(--font-letter-spacing-heading);
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.doc-text {
+  text-box: trim-end cap alphabetic;
+  max-width: 620px;
+  margin-top: var(--space-stack-md);
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  /* 72px = altura do header (70) + bordas (2); o topo do header é a margem da página. */
+  .doc {
+    --intro-gap: var(--space-container-lg);
+    padding: calc(var(--hub-gutter-mobile) + 72px + var(--intro-gap)) var(--hub-gutter-mobile)
+      var(--space-container-xl);
+  }
+}

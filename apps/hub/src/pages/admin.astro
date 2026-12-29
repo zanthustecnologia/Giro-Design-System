@@ -1,4 +1,27 @@
 ---
-// Redireciona /admin para a interface do TinaCMS gerada em /admin/index.html
+/*
+ * No ambiente local (pnpm hub), o tinacms gera public/admin/index.html e /admin leva até ele.
+ * O site publicado não tem editor: os posts entram por merge request (veja o README do hub).
+ */
+import Layout from '../layouts/Layout.astro';
+import '../styles/blog.css';
+
+const isDev = import.meta.env.DEV;
 ---
-<meta http-equiv="refresh" content="0; url=/admin/index.html" />
+
+{isDev ? (
+  <meta http-equiv="refresh" content="0; url=/admin/index.html" />
+) : (
+  <Layout title="Editor do blog — Giro DS" description="O editor do blog roda só no ambiente local.">
+    <main class="section">
+      <div class="container">
+        <h1 class="post-card__title">O editor do blog roda só no ambiente local</h1>
+        <p class="post-card__desc">
+          Para escrever um post, rode <code>pnpm hub</code> no repositório e abra <code>/admin</code>. O post entra no
+          site por merge request.
+        </p>
+        <p class="post-card__desc"><a href="/blog">Voltar ao blog</a></p>
+      </div>
+    </main>
+  </Layout>
+)}

@@ -4,7 +4,8 @@
 .container {
   --giro-scale: 1;
   display: flex;
-  align-items: center;
+  // Topo: com rótulo de várias linhas, a caixa fica alinhada com a primeira linha.
+  align-items: flex-start;
   gap: scale(var(--checkbox-gap, var(--spacing-8)));
 }
 
@@ -70,6 +71,7 @@
   }
 }
 .wrapperCheckbox {
+  flex-shrink: 0;
   width: scale(40px);
   height: scale(40px);
   transition: all 0.1s ease-in-out;
@@ -115,7 +117,9 @@
   font-size: scale(var(--checkbox-label-font-size, var(--font-size-16)));
   font-family: var(--checkbox-label-font-family, var(--font-family-primary));
   font-weight: var(--checkbox-label-font-weight, var(--font-weight-regular));
-  line-height: 1;
+  line-height: scale(var(--checkbox-label-line-height, 24px));
+  // Centraliza a primeira linha na área de 40px da caixa.
+  padding-top: calc((#{scale(40px)} - #{scale(var(--checkbox-label-line-height, 24px))}) / 2);
   &:hover {
     cursor: pointer;
   }

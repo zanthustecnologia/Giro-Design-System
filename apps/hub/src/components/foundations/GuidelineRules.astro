@@ -1,0 +1,52 @@
+---
+/**
+ * As diretrizes executáveis de uma página (packages/mcp/src/data/guidelines.ts): a regra, o
+ * porquê e o par Evite / Prefira em código. São as mesmas que a IA recebe nas instruções e que
+ * o Usar com IA e o Giro MCP conferem; a página só mostra. Uma regra nova aparece sozinha na
+ * página que ela aponta (FoundationLayout).
+ */
+import { Code } from 'astro:components';
+import DoDont from './DoDont.astro';
+import { GUIDELINES } from '../../../../../packages/mcp/src/data/guidelines';
+import '../../styles/a11y.css';
+
+interface Props {
+  /** Caminho da página, sem âncora (`/fundamentos/escrita`). */
+  path: string;
+}
+
+const rules = GUIDELINES.filter((rule) => rule.page.path.split('#')[0] === Astro.props.path);
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+/** JSX começa com `<`; o resto é CSS. */
+const lang = (code: string) => (code.trimStart().startsWith('<') ? 'tsx' : 'css');
+---
+
+{
+  rules.length > 0 && (
+    <section class="fsection" aria-labelledby="conferido">
+      <h2 class="fsection__title" id="conferido">
+        Conferido no código
+      </h2>
+      <p class="fsection__text">
+        A IA recebe estas regras junto com o Giro, e o Usar com IA e o Giro MCP conferem no código que ela gera. Veja
+        <a class="flink" href="/ia/revisar">o que a conferência acha</a>.
+      </p>
+      {rules.map((rule) => (
+        <>
+          <h3 class="fsection__subtitle" id={`regra-${rule.id}`}>
+            {rule.title}
+          </h3>
+          <p class="fsection__text">{rule.rule}</p>
+          <div class="dodont">
+            <DoDont good={false} kind="code" text="A conferência aponta este trecho.">
+              <Code code={rule.avoid} lang={lang(rule.avoid)} themes={CODE_THEMES} defaultColor={false} />
+            </DoDont>
+            <DoDont good kind="code" text={rule.why}>
+              <Code code={rule.prefer} lang={lang(rule.prefer)} themes={CODE_THEMES} defaultColor={false} />
+            </DoDont>
+          </div>
+        </>
+      ))}
+    </section>
+  )
+}

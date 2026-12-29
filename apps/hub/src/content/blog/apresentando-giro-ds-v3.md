@@ -2,8 +2,10 @@
 title: "Apresentando o Giro Design System v3"
 description: "Nova arquitetura de tokens, componentes Flutter e muito mais no maior release do Giro DS até hoje."
 pubDate: 2026-05-05
-author: "Time Giro DS"
+author: src/content/authors/time-giro-ds.json
 tags: ["release", "tokens", "flutter"]
+category: release
+draft: true
 ---
 
 O Giro Design System v3 representa uma reescrita profunda da nossa arquitetura de tokens e a chegada oficial dos componentes Flutter ao ecossistema.

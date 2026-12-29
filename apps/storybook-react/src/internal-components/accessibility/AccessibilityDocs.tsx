@@ -22,6 +22,7 @@ const PRINCIPLES = [
   ['Robusto', 'HTML semântico e ARIA corretos, para funcionar com navegadores e leitores de tela atuais e futuros.'],
 ] as const;
 
+/** @deprecated A página Acessibilidade agora está no Giro Hub (/fundamentos/acessibilidade). Não use em páginas novas. */
 export function Principles() {
   return (
     <div className={block(styles.principles)}>
@@ -40,6 +41,7 @@ export function Principles() {
 /* Dica                                                                */
 /* ------------------------------------------------------------------ */
 
+/** @deprecated A página Acessibilidade agora está no Giro Hub (/fundamentos/acessibilidade). Não use em páginas novas. */
 export function Tip({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className={block(styles.tip)} role="note">
@@ -53,7 +55,11 @@ export function Tip({ title, children }: { title: string; children: React.ReactN
 /* Exemplo de foco (ao vivo)                                           */
 /* ------------------------------------------------------------------ */
 
-/** Componentes reais do Giro para testar a navegação por teclado e o foco visível. */
+/**
+ * Componentes reais do Giro para testar a navegação por teclado e o foco visível.
+ *
+ * @deprecated A página Acessibilidade agora está no Giro Hub (/fundamentos/acessibilidade). Não use em páginas novas.
+ */
 export function FocusDemo() {
   const [name, setName] = useState('');
   return (
@@ -78,6 +84,7 @@ export function FocusDemo() {
 /* Cor não é a única informação                                        */
 /* ------------------------------------------------------------------ */
 
+/** @deprecated A página Acessibilidade agora está no Giro Hub (/fundamentos/acessibilidade). Não use em páginas novas. */
 export function ColorOnlyBad() {
   return (
     <div className={styles.statusRow}>
@@ -88,6 +95,7 @@ export function ColorOnlyBad() {
   );
 }
 
+/** @deprecated A página Acessibilidade agora está no Giro Hub (/fundamentos/acessibilidade). Não use em páginas novas. */
 export function ColorOnlyGood() {
   return (
     <div className={styles.statusRow}>
@@ -105,7 +113,11 @@ export function ColorOnlyGood() {
 const MIN_TARGET = 24; // WCAG 2.2 · 2.5.8 (AA)
 const RECOMMENDED_TARGET = 44; // WCAG 2.2 · 2.5.5 (AAA) e diretrizes de plataforma
 
-/** Alturas de componente do Giro comparadas com a área mínima de toque. */
+/**
+ * Alturas de componente do Giro comparadas com a área mínima de toque.
+ *
+ * @deprecated A página Acessibilidade agora está no Giro Hub (/fundamentos/acessibilidade). Não use em páginas novas.
+ */
 export function TargetSizes() {
   const rows = group('semantic', 'size.component');
   return (
@@ -172,6 +184,7 @@ const CHECKLIST: [string, string[]][] = [
   ],
 ];
 
+/** @deprecated A página Acessibilidade agora está no Giro Hub (/fundamentos/acessibilidade). Não use em páginas novas. */
 export function Checklist() {
   return (
     <div className={block(styles.checklist)}>

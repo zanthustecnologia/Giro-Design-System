@@ -2,23 +2,35 @@ import type { ComponentMetadata, ComponentProp, DesignToken } from '../types.js'
 
 // ── Props table ──────────────────────────────────────────────────────────────
 
+/** A table cell: `|` would end the cell, even inside code (`'sm' | 'lg'`). */
+const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+
 export function formatPropsTable(props: ComponentProp[]): string {
   if (props.length === 0) return '_No props documented._';
   return props
     .map(
       (p) =>
-        `| \`${p.name}\` | \`${p.type}\` | ${p.required ? '✅ required' : 'optional'} | ${
-          p.defaultValue ? `\`${p.defaultValue}\`` : '—'
-        } | ${p.description} |`,
+        `| \`${p.name}\` | \`${cell(p.type)}\` | ${p.required ? '✅ required' : 'optional'} | ${
+          p.defaultValue ? `\`${cell(p.defaultValue)}\`` : '—'
+        } | ${cell(p.description)} |`,
     )
     .join('\n');
 }
+
+const TABLE_HEAD = `| Prop | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|`;
 
 // ── Component metadata block ─────────────────────────────────────────────────
 
 export function formatComponentBlock(c: ComponentMetadata): string {
   const propsTable = formatPropsTable(c.props);
   const examples = c.examples.map((e) => `\`\`\`tsx\n${e}\n\`\`\``).join('\n\n');
+  const inherits = c.extends?.length
+    ? `\n\nAlso accepts the native attributes of: ${c.extends.map((e) => `\`${e}\``).join(', ')}.`
+    : '';
+  const types = (c.types ?? [])
+    .map((t) => `### ${t.name}\n\n${t.description ? `${t.description}\n\n` : ''}${TABLE_HEAD}\n${formatPropsTable(t.props)}`)
+    .join('\n\n');
 
   return `# ${c.name}
 
@@ -28,10 +40,9 @@ ${c.description}
 
 ## Props
 
-| Prop | Type | Required | Default | Description |
-|------|------|----------|---------|-------------|
-${propsTable}
-
+${TABLE_HEAD}
+${propsTable}${inherits}
+${types ? `\n## Types used by the props\n\n${types}\n` : ''}
 ## Examples
 
 ${examples}`;

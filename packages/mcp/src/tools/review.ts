@@ -3,8 +3,12 @@ import { readFileSync, existsSync } from 'fs';
 import { resolve, extname, basename } from 'path';
 import type { ToolResult } from '../types.js';
 import { COMPONENTS, COMPONENT_NAMES } from '../data/react/components.js';
-import { TOKENS } from '../data/react/tokens.js';
+import { auditCssFindings } from '../lib/css-audit.js';
+import { auditUsage, type UsageFinding } from '../lib/usage-audit.js';
+import { auditGuidelines, type GuidelineFinding } from '../lib/guideline-audit.js';
+import { guideline, HUB_SITE } from '../data/guidelines.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
+import { autoFixed, noGiro, reviewCounts, reviewed } from '../data/voice.js';
 import type { PropDeprecation } from '../data/migration.js';
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
@@ -21,155 +25,111 @@ export const reviewCssSchema = {
 
 // ── Handlers ─────────────────────────────────────────────────────────────────
 
+/** A usage finding in English (review-giro-usage). */
+function usageIssue(finding: UsageFinding): string {
+  switch (finding.kind) {
+    case 'unknown-import':
+      return `❌ \`${finding.name}\` is not exported by @giro-ds/react.`;
+    case 'unknown-prop':
+      return `❌ \`<${finding.component}>\`: prop \`${finding.prop}\` is not in the component API. Known props: ${finding.known.join(', ')}`;
+    case 'missing-prop':
+      return `⚠️ \`<${finding.component}>\`: required prop \`${finding.prop}\` (${finding.type}) appears to be missing.`;
+    case 'deprecated-prop': {
+      const since = finding.since ? ` since ${finding.since}` : '';
+      const use = finding.replacement ? ` Use \`${finding.replacement}\`.` : '';
+      return `🔄 \`<${finding.component}>\`: prop \`${finding.prop}\` is deprecated${since}.${use} ${finding.note}`;
+    }
+  }
+}
+
+/** A usage finding in Portuguese (review-giro-file). */
+function usageIssuePt(finding: UsageFinding): string {
+  switch (finding.kind) {
+    case 'unknown-import':
+      return `❌ \`${finding.name}\` não é exportado pelo @giro-ds/react`;
+    case 'unknown-prop':
+      return `❌ \`<${finding.component}>\`: prop \`${finding.prop}\` não existe na API`;
+    case 'missing-prop':
+      return `⚠️ \`<${finding.component}>\`: prop obrigatória \`${finding.prop}\` (${finding.type}) parece ausente`;
+    case 'deprecated-prop': {
+      const since = finding.since ? ` desde ${finding.since}` : '';
+      const use = finding.replacement ? `; use \`${finding.replacement}\`` : '';
+      return `🔄 \`<${finding.component}>\`: prop \`${finding.prop}\` obsoleta${since}${use}`;
+    }
+  }
+}
+
+/** A guideline finding: where, the rule and its page. The rules are in Portuguese, like the UI. */
+function guidelineIssue(finding: GuidelineFinding): string {
+  const entry = guideline(finding.guideline);
+  const use = finding.suggestion ? ` → \`${finding.suggestion}\`` : '';
+  return `📐 \`${finding.where}\`${use}: ${entry.title}. ${entry.rule} ${HUB_SITE}${entry.page.path}`;
+}
+
 export async function handleReviewUsage({
   code,
 }: {
   code: string;
 }): Promise<ToolResult> {
-  const issues: string[] = [];
+  const { components: used, findings } = auditUsage(code);
+  const issues = findings.map(usageIssue);
+  const guidelineFindings = auditGuidelines(code);
+  const guidelineIssues = guidelineFindings.map(guidelineIssue);
   const suggestions: string[] = [];
 
-  const usedComponents = COMPONENTS.filter((c) =>
-    new RegExp(`<${c.name}[\\s/>]`).test(code),
-  );
-
-  if (usedComponents.length === 0) {
+  // An import that does not exist still counts, even with no component in the JSX.
+  if (used.length === 0 && findings.length === 0) {
     return {
       content: [
         {
           type: 'text',
-          text: `No Giro DS components detected in the provided code.\n\nAvailable components: ${COMPONENT_NAMES.join(', ')}`,
+          text: `${noGiro}\n\nNo Giro DS components detected in the provided code.\n\nAvailable components: ${COMPONENT_NAMES.join(', ')}`,
         },
       ],
     };
   }
 
-  for (const c of usedComponents) {
-    const knownPropNames = new Set(c.props.map((p) => p.name));
-    const requiredProps = c.props.filter((p) => p.required);
-
-    const componentRegex = new RegExp(`<${c.name}([^>]*)`, 'g');
-    const componentMatches = [...code.matchAll(componentRegex)];
-
-    for (const match of componentMatches) {
-      const propsStr = match[1] ?? '';
-
-      const usedPropNames = [...propsStr.matchAll(/(\w+)=/g)].map((m) => m[1]);
-      for (const propName of usedPropNames) {
-        if (
-          !knownPropNames.has(propName) &&
-          propName !== 'className' &&
-          propName !== 'style' &&
-          propName !== 'ref' &&
-          propName !== 'key'
-        ) {
-          issues.push(
-            `❌ \`<${c.name}>\`: prop \`${propName}\` is not in the component API. Known props: ${[...knownPropNames].join(', ')}`,
-          );
-        }
-      }
-
-      for (const req of requiredProps) {
-        if (!propsStr.includes(req.name)) {
-          issues.push(
-            `⚠️ \`<${c.name}>\`: required prop \`${req.name}\` (${req.type}) appears to be missing.`,
-          );
-        }
-      }
-    }
-
-    if (c.name === 'Button' && /style=\{/.test(code)) {
-      suggestions.push(
-        `💡 \`<Button>\`: avoid inline \`style\` prop — use \`variant\`, \`size\`, and token-based className instead.`,
-      );
-    }
-    if (c.name === 'TextField' && /onChange.*setState/.test(code)) {
-      suggestions.push(
-        `💡 \`<TextField>\`: consider using \`useForm\` or controlled patterns recommended by the design system.`,
-      );
-    }
+  if (used.includes('Button') && /style=\{/.test(code)) {
+    suggestions.push(
+      `💡 \`<Button>\`: avoid inline \`style\` prop — use \`variant\`, \`size\`, and token-based className instead.`,
+    );
+  }
+  if (used.includes('TextField') && /onChange.*setState/.test(code)) {
+    suggestions.push(
+      `💡 \`<TextField>\`: consider using \`useForm\` or controlled patterns recommended by the design system.`,
+    );
   }
 
-  const detectedList = usedComponents.map((c) => `- \`<${c.name}>\``).join('\n');
+  const detectedList = used.length ? used.map((name) => `- \`<${name}>\``).join('\n') : '- none';
   const issueSection =
     issues.length > 0
       ? `\n\n## Issues\n\n${issues.join('\n')}`
       : '\n\n## Issues\n\n✅ No issues found.';
   const suggestionSection =
     suggestions.length > 0 ? `\n\n## Suggestions\n\n${suggestions.join('\n')}` : '';
+  const guidelineSection =
+    guidelineIssues.length > 0 ? `\n\n## Guidelines\n\n${guidelineIssues.join('\n')}` : '';
 
   return {
     content: [
       {
         type: 'text',
-        text: `# Giro DS Usage Review\n\n**Detected components:**\n${detectedList}${issueSection}${suggestionSection}`,
+        text: `# Giro DS Usage Review\n\n${reviewed(reviewCounts(findings, [], guidelineFindings.length))}\n\n**Detected components:**\n${detectedList}${issueSection}${guidelineSection}${suggestionSection}`,
       },
     ],
   };
 }
 
 export async function handleReviewCss({ code }: { code: string }): Promise<ToolResult> {
-  const issues: string[] = [];
-
-  const valueToToken = new Map<string, string>();
-  for (const token of TOKENS) {
-    valueToToken.set(token.value.toLowerCase(), token.name);
-  }
-
-  const patterns: Array<{ regex: RegExp; label: string }> = [
-    { regex: /#([0-9a-fA-F]{3,8})\b/g, label: 'color' },
-    { regex: /:\s*(rgb|rgba|hsl|hsla)\([^)]+\)/g, label: 'color' },
-    { regex: /:\s*(\d+(?:\.\d+)?px)\b/g, label: 'px value' },
-    { regex: /:\s*(\d+(?:\.\d+)?rem)\b/g, label: 'rem value' },
-  ];
-
-  for (const { regex, label } of patterns) {
-    const matches = [...code.matchAll(regex)];
-    for (const match of matches) {
-      const raw = match[0].replace(/:\s*/, '').trim();
-      const normalized = raw.toLowerCase();
-
-      const exactToken = valueToToken.get(normalized);
-      if (exactToken) {
-        issues.push(`🔄 \`${raw}\` → use \`var(${exactToken})\``);
-        continue;
-      }
-
-      if (label === 'color') {
-        const colorTokens = TOKENS.filter((t) => t.category.startsWith('color')).slice(0, 3);
-        const suggestions = colorTokens.map((t) => `\`var(${t.name})\``).join(', ');
-        issues.push(
-          `⚠️ Hardcoded ${label} \`${raw}\` — no exact token match. Nearest color tokens: ${suggestions}`,
-        );
-      } else if (label === 'px value' || label === 'rem value') {
-        const px = parseFloat(raw);
-        const spacingTokens = TOKENS.filter(
-          (t) => t.category === 'spacing' && Math.abs(parseFloat(t.value) - px) <= 4,
-        );
-        const radiusTokens = TOKENS.filter(
-          (t) =>
-            t.category === 'border-radius' && Math.abs(parseFloat(t.value) - px) <= 4,
-        );
-        const candidates = [...spacingTokens, ...radiusTokens].map(
-          (t) => `\`var(${t.name})\` (${t.value})`,
-        );
-        if (candidates.length) {
-          issues.push(`⚠️ Hardcoded \`${raw}\` — consider: ${candidates.join(', ')}`);
-        } else {
-          issues.push(
-            `⚠️ Hardcoded \`${raw}\` — no close spacing/radius token found. Check \`--spacing-*\` and \`--border-radius-*\``,
-          );
-        }
-      }
-    }
-  }
+  const findings = auditCssFindings(code);
+  const issues = findings.map((finding) => finding.text);
 
   if (issues.length === 0) {
     return {
       content: [
         {
           type: 'text',
-          text: '✅ No hardcoded values found. Code is using tokens correctly.',
+          text: `${reviewed(reviewCounts([], [], 0))}\n\n✅ No hardcoded values, legacy or core tokens found.`,
         },
       ],
     };
@@ -179,7 +139,7 @@ export async function handleReviewCss({ code }: { code: string }): Promise<ToolR
     content: [
       {
         type: 'text',
-        text: `# Giro DS CSS Audit\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nReplace hardcoded values with \`var(--token-name)\` to stay consistent with the design system.`,
+        text: `# Giro DS CSS Audit\n\n${reviewed(reviewCounts([], findings, 0))}\n\n${issues.length} issue(s) found:\n\n${issues.join('\n')}\n\nUse semantic tokens, picked by role: \`var(--color-text-primary)\`, \`var(--space-inset-md)\`. They follow the dark theme and the product brand.`,
       },
     ],
   };
@@ -233,42 +193,6 @@ function applyAutoFixes(
   return { fixed, appliedFixes };
 }
 
-/** Collect CSS issues from source code (reuses the same detection logic as review-giro-css). */
-function collectCssIssues(code: string): string[] {
-  const issues: string[] = [];
-  const valueToToken = new Map<string, string>();
-  for (const token of TOKENS) valueToToken.set(token.value.toLowerCase(), token.name);
-
-  const hexMatches = [...code.matchAll(/#([0-9a-fA-F]{3,8})\b/g)];
-  for (const match of hexMatches) {
-    const raw = match[0];
-    const token = valueToToken.get(raw.toLowerCase());
-    if (token) {
-      issues.push(`🔄 \`${raw}\` tem token exato: \`var(${token})\``);
-    } else {
-      const nearby = TOKENS.filter((t) => t.category.startsWith('color')).slice(0, 2);
-      issues.push(`⚠️ Cor hardcoded \`${raw}\` sem token exato. Verifique: ${nearby.map((t) => `\`var(${t.name})\``).join(', ')}`);
-    }
-  }
-
-  const pxMatches = [...code.matchAll(/:\s*(\d+(?:\.\d+)?px)\b/g)];
-  for (const match of pxMatches) {
-    const raw = match[1];
-    const token = valueToToken.get(raw.toLowerCase());
-    if (token) {
-      issues.push(`🔄 \`${raw}\` tem token exato: \`var(${token})\``);
-    } else {
-      const px = parseFloat(raw);
-      const nearby = TOKENS.filter(
-        (t) => (t.category === 'spacing' || t.category === 'border-radius') && Math.abs(parseFloat(t.value) - px) <= 4,
-      ).slice(0, 2);
-      if (nearby.length) issues.push(`⚠️ Valor hardcoded \`${raw}\`. Próximos tokens: ${nearby.map((t) => `\`var(${t.name})\` (${t.value})`).join(', ')}`);
-    }
-  }
-
-  return issues;
-}
-
 export async function handleReviewFile({
   filePath,
 }: {
@@ -298,39 +222,17 @@ export async function handleReviewFile({
 
   // 2. Detect component usage issues on the FIXED code so already-corrected props aren't re-reported
   const codeToAnalyze = fixedCode;
-  const usageIssues: string[] = [];
-  const usedComponents = COMPONENTS.filter((c) =>
-    new RegExp(`<${c.name}[\\s/>]`).test(codeToAnalyze),
-  );
-
-  for (const c of usedComponents) {
-    const knownProps = new Set(c.props.map((p) => p.name));
-    const requiredProps = c.props.filter((p) => p.required);
-    const matches = [...codeToAnalyze.matchAll(new RegExp(`<${c.name}([^>]*)`, 'g'))];
-
-    for (const match of matches) {
-      const propsStr = match[1] ?? '';
-      const usedPropNames = [...propsStr.matchAll(/(\w+)=/g)].map((m) => m[1]);
-
-      for (const propName of usedPropNames) {
-        if (!knownProps.has(propName) && !['className', 'style', 'ref', 'key', 'id'].includes(propName)) {
-          usageIssues.push(`❌ \`<${c.name}>\`: prop \`${propName}\` não existe na API`);
-        }
-      }
-
-      for (const req of requiredProps) {
-        if (!propsStr.includes(req.name)) {
-          usageIssues.push(`⚠️ \`<${c.name}>\`: prop obrigatória \`${req.name}\` (${req.type}) parece ausente`);
-        }
-      }
-    }
-  }
+  const usageFindings = auditUsage(codeToAnalyze).findings;
+  const usageIssues = usageFindings.map(usageIssuePt);
+  const guidelineFindings = auditGuidelines(codeToAnalyze);
+  const guidelineIssues = guidelineFindings.map(guidelineIssue);
 
   // 3. Detect CSS issues (on original — values haven't been auto-fixed)
-  const cssIssues = collectCssIssues(originalCode);
+  const cssFindings = auditCssFindings(originalCode);
+  const cssIssues = cssFindings.map((finding) => finding.text);
 
   // ── Build response ──────────────────────────────────────────────────────────
-  const remainingIssues = usageIssues.length + cssIssues.length;
+  const remainingIssues = usageIssues.length + guidelineIssues.length + cssIssues.length;
   const hasChanges = appliedFixes.length > 0;
 
   const summaryParts = [];
@@ -338,6 +240,15 @@ export async function handleReviewFile({
   if (remainingIssues > 0) summaryParts.push(`${remainingIssues} requer(em) atenção manual`);
   if (!hasChanges && remainingIssues === 0) summaryParts.push('nenhum problema encontrado');
   const summaryLine = summaryParts.join(' · ');
+  // A voz da personalidade (data/voice.ts), a mesma do console do Hub.
+  const voice = [
+    remainingIssues > 0 || !hasChanges
+      ? reviewed(reviewCounts(usageFindings, cssFindings, guidelineFindings.length))
+      : '',
+    hasChanges ? autoFixed(appliedFixes.length) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const autoFixSection = hasChanges
     ? `\n\n## Corrigido automaticamente\n\n${appliedFixes.map((f) => `- ${f}`).join('\n')}`
@@ -348,13 +259,18 @@ export async function handleReviewFile({
       ? `\n\n## Uso de componentes\n\n${usageIssues.join('\n')}`
       : '';
 
+  const guidelineSection =
+    guidelineIssues.length > 0
+      ? `\n\n## Diretrizes\n\n${guidelineIssues.join('\n')}`
+      : '';
+
   const cssSection =
     cssIssues.length > 0
-      ? `\n\n## Valores hardcoded\n\n${cssIssues.join('\n')}`
+      ? `\n\n## CSS e tokens\n\n${cssIssues.join('\n')}`
       : '';
 
   const noIssues =
-    !hasChanges && usageIssues.length === 0 && cssIssues.length === 0
+    !hasChanges && remainingIssues === 0
       ? '\n\n✅ Nenhum problema encontrado.'
       : '';
 
@@ -363,9 +279,10 @@ export async function handleReviewFile({
     : '';
 
   const text =
-    `# Giro DS — Review: ${fileName}\n\n**${summaryLine}**` +
+    `# Giro DS — Review: ${fileName}\n\n${voice}\n\n**${summaryLine}**` +
     autoFixSection +
     usageSection +
+    guidelineSection +
     cssSection +
     noIssues +
     codeSection;

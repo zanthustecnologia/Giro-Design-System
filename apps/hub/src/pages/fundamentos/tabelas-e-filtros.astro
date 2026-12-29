@@ -1,0 +1,270 @@
+---
+import { Button, Checkbox, Chips, Filter, Search } from '@giro-ds/react';
+import { ArrowDown16Regular, ChevronLeft16Regular, ChevronRight16Regular, Dismiss16Regular } from '@fluentui/react-icons';
+import { createElement } from 'react';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+// Ícone de limpar a seleção (o Astro não aceita JSX em atributo).
+const dismissIcon = createElement(Dismiss16Regular);
+
+// Filtros da demonstração, já aplicados: o botão mostra o primeiro valor e “+1”.
+const STATUS_ITEMS = [
+  { id: 'pendente', text: 'Pendente' },
+  { id: 'faturado', text: 'Faturado' },
+  { id: 'cancelado', text: 'Cancelado' },
+];
+const ORDER_DATE = new Date(2026, 11, 4);
+
+// Trechos entre crases viram <code>.
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
+
+const ANATOMY = [
+  { name: 'Busca', text: 'Opcional. Aparece quando a `header` recebe `onSearchChange`.' },
+  { name: 'Filtros', text: 'Opcionais, acoplados à tabela pela `filterItems`. Cada botão mostra o valor aplicado.' },
+  { name: 'Cabeçalho', text: 'O nome de cada coluna e a ordenação. `enableSorting` liga a ordenação.' },
+  { name: 'Linhas', text: 'Um registro por linha, com a seleção na primeira coluna (`rowSelection`).' },
+  { name: 'Rodapé', text: 'Itens por página e a paginação. Na `TableV2`, a prop `footer`.' },
+];
+
+const FILTERS = [
+  { type: 'single', when: 'Um valor de cada vez.', example: 'Loja' },
+  { type: 'multiple', when: 'Vários valores do mesmo dado.', example: 'Status: Pendente e Faturado' },
+  { type: 'calendar', when: 'Uma data.', example: 'Data do pedido' },
+  { type: 'combined', when: 'Mais de três filtros, reunidos num Drawer com “Aplicar” e “Limpar”.', example: 'Filtrar (3)' },
+];
+
+const ROWS = [
+  { id: '10482', client: 'Mercado São José', date: '04/12/2026', status: 'Pendente', variant: 'neutral', total: 'R$ 1.234,50', selected: true },
+  { id: '10481', client: 'Padaria Central', date: '04/12/2026', status: 'Faturado', variant: 'success', total: 'R$ 389,90', selected: true },
+  { id: '10479', client: 'Casa do Arroz', date: '03/12/2026', status: 'Cancelado', variant: 'alert', total: 'R$ 72,00', selected: false },
+] as const;
+
+const COLUMNS = [
+  { data: 'Texto', align: 'Esquerda', example: 'Mercado São José' },
+  { data: 'Número, moeda e quantidade', align: 'Direita, com as mesmas casas decimais', example: 'R$ 1.234,50' },
+  { data: 'Data e hora', align: 'Esquerda, sempre no mesmo formato', example: '04/12/2026 14:30' },
+  { data: 'Status', align: 'Esquerda, com texto e não só cor', example: 'Faturado' },
+  { data: 'Ações da linha', align: 'Direita, na última coluna', example: 'Mais ações' },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Colunas',
+    [
+      'A primeira coluna identifica a linha e leva ao detalhe.',
+      'Números à direita, texto à esquerda, título no mesmo lado do dado.',
+      'Status com texto, não só com cor.',
+    ],
+  ],
+  [
+    'Encontrar',
+    [
+      'Busca e filtros só quando a lista passa de uma página.',
+      'Placeholder da busca diz por quais critérios.',
+      'Busca, filtros e página mantidos ao voltar do detalhe.',
+    ],
+  ],
+  [
+    'Agir',
+    [
+      'Seleção mostra quantos itens e as ações em lote.',
+      'Ação destrutiva em lote confirma com o número de itens.',
+      'Sem resultado, a tabela diz o critério e como limpar.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="tabelas-e-filtros"
+  intro="Em sistemas de gestão, boa parte do trabalho é encontrar, comparar e agir sobre registros. A tabela mostra; busca, filtros e ordenação ajudam a encontrar; a seleção e as ações em lote poupam repetição. A TableV2 do Giro já traz cada uma dessas partes; busca e filtros são opcionais."
+>
+  <section class="fsection" aria-labelledby="anatomia">
+    <h2 class="fsection__title" id="anatomia">Anatomia</h2>
+    <p class="fsection__text">
+      Cinco partes, sempre no mesmo lugar. Busca e filtros vêm com a <code>TableV2</code> e só aparecem quando você
+      os liga. A pessoa que aprende uma tabela sabe usar todas.
+    </p>
+    <figure class="ptable-demo" inert aria-hidden="true">
+      <div class="ptable-demo__toolbar">
+        <div class="ptable-demo__search" data-marker="1"><Search placeholder="Buscar por cliente ou número" /></div>
+        <div class="ptable-demo__filters" data-marker="2">
+          <span class="ptable-demo__label">Filtros</span>
+          <Filter type="multiple" buttonText="Status" items={STATUS_ITEMS} selectedIds={['pendente', 'faturado']} variant="outlined" />
+          <Filter type="calendar" buttonText="Data do pedido" selectedDate={ORDER_DATE} locale="pt-br" variant="outlined" />
+        </div>
+      </div>
+      <table class="ptable">
+        <thead>
+          <tr>
+            <th class="ptable__check" data-marker="3"><Checkbox /></th>
+            <th>Pedido</th>
+            <th>Cliente</th>
+            <th><span class="ptable__sorted">Data <ArrowDown16Regular /></span></th>
+            <th>Status</th>
+            <th class="ptable__num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ROWS.map((row) => (
+            <tr class:list={{ 'ptable__row--selected': row.selected }}>
+              <td class="ptable__check" data-marker={row.id === "10482" ? "4" : undefined}><Checkbox checked={row.selected} /></td>
+              <td><span class="ptable__link">#{row.id}</span></td>
+              <td>{row.client}</td>
+              <td>{row.date}</td>
+              <td><Chips variant={row.variant}>{row.status}</Chips></td>
+              <td class="ptable__num">{row.total}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="ptable-demo__footer" data-marker="5">
+        <span>Itens por página</span>
+        <span class="ptable-demo__select">10</span>
+        <span class="ptable-demo__push" />
+        <span>1 de 25</span>
+        <span class="ptable-demo__page"><ChevronLeft16Regular /></span>
+        <span class="ptable-demo__page"><ChevronRight16Regular /></span>
+      </div>
+    </figure>
+    <ol class="panatomy__parts panatomy__parts--row">
+      {ANATOMY.map((item, index) => (
+        <li>
+          <span class="panatomy__index">{index + 1}</span>
+          <span>
+            <strong>{item.name}</strong>
+            {parts(item.text).map(({ part, code }) => (code ? <code>{part}</code> : part))}
+          </span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="colunas">
+    <h2 class="fsection__title" id="colunas">Colunas e alinhamento</h2>
+    <p class="fsection__text">
+      O alinhamento segue o tipo de dado. Números à direita deixam as casas decimais umas sobre as outras, e a
+      comparação fica imediata.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Dado</th>
+          <th scope="col">Alinhamento</th>
+          <th scope="col">Exemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {COLUMNS.map((row) => (
+          <tr>
+            <th scope="row">{row.data}</th>
+            <td data-label="Alinhamento">{row.align}</td>
+            <td data-label="Exemplo"><span class="gex">{row.example}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>A primeira coluna identifica a linha, com o nome ou o número, e leva ao detalhe.</li>
+      <li>O título da coluna fica do mesmo lado do dado. Na <code>TableV2</code>, use <code>meta.align</code> na coluna.</li>
+      <li>Números com algarismos de mesma largura (<code>font-variant-numeric: tabular-nums</code>), sem quebra de linha.</li>
+      <li>Texto longo termina em reticências, e o texto inteiro aparece no detalhe.</li>
+      <li>Só as colunas que ajudam a decidir. O resto fica no detalhe do registro.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="encontrar">
+    <h2 class="fsection__title" id="encontrar">Busca e filtros</h2>
+    <p class="fsection__text">
+      Busca serve para quem sabe o que procura; filtro, para quem quer um recorte. Os dois já vêm acoplados à
+      <code>TableV2</code>, na prop <code>header</code>, e são opcionais: ligue só o que a pessoa usa.
+    </p>
+    <ul class="rules">
+      <li>Lista que cabe numa página não precisa de busca nem de filtro.</li>
+      <li>A busca aparece quando você passa <code>onSearchChange</code>. O <code>searchPlaceholder</code> diz por quais critérios ela busca: “Buscar por cliente ou número”.</li>
+      <li><code>searchMode="on-enter"</code>, o padrão, busca ao confirmar, para consultas no servidor. <code>instant</code> busca a cada letra, para dados já carregados.</li>
+      <li>A busca volta para a página 1 sozinha. Ao aplicar um filtro, faça o mesmo com <code>currentPage</code>.</li>
+    </ul>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Tipo do filtro</th>
+          <th scope="col">Quando</th>
+          <th scope="col">Exemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {FILTERS.map((row) => (
+          <tr>
+            <th scope="row"><code>{row.type}</code></th>
+            <td data-label="Quando">{row.when}</td>
+            <td data-label="Exemplo"><span class="gex">{row.example}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>O botão do filtro já mostra o que está aplicado: “Pendente +1”, a data escolhida. Não repita os filtros em outro lugar.</li>
+      <li>O nome do botão é o nome do dado: “Status”, “Data do pedido”. Nunca “Filtro 1”.</li>
+      <li>Até três filtros à vista. Mais do que isso, reúna num <code>combined</code>, com <code>activeCount</code> no badge.</li>
+      <li>Com mais de quatro opções, o filtro ganha uma busca própria. <code>enableSearch</code> liga a busca antes disso.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="ordenar">
+    <h2 class="fsection__title" id="ordenar">Ordenação e estado</h2>
+    <p class="fsection__text">
+      A ordem certa poupa a busca. E a tabela precisa lembrar o que a pessoa fez quando ela volta do detalhe.
+    </p>
+    <ul class="rules">
+      <li>A ordenação começa pela coluna mais útil (em geral a data, da mais recente) e mostra o sentido no título da coluna.</li>
+      <li>Ao voltar do detalhe, a busca, os filtros, a ordenação e a página continuam como estavam. Guarde no endereço e devolva por <code>searchValue</code>, <code>selectedIds</code> e <code>currentPage</code>.</li>
+      <li>Sem resultado, diga o critério e como limpar, com <code>emptyTitle</code> e <code>emptyText</code>. Veja <a href="/fundamentos/estados#vazio">Vazio</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="lote">
+    <h2 class="fsection__title" id="lote">Seleção e ações em lote</h2>
+    <p class="fsection__text">
+      Quando a mesma ação vale para vários registros, a seleção evita repetir. A barra de ações aparece só com algo
+      selecionado.
+    </p>
+    <div class="pbulk" inert aria-hidden="true">
+      <Button variant="text" iconOnly icon={dismissIcon} ariaLabel="Limpar seleção" />
+      <span class="pbulk__count">2 itens selecionados</span>
+      <span class="ptable-demo__push" />
+      <Button variant="outlined" size="sm">Exportar</Button>
+      <Button variant="outlined" size="sm">Cancelar pedidos</Button>
+    </div>
+    <ul class="rules">
+      <li>A barra diz quantos estão selecionados e mostra só as ações que valem para todos. Na <code>TableV2</code>, a prop <code>bulkActions</code>; o “X” limpa a seleção.</li>
+      <li>Selecionar tudo seleciona a página. Se houver mais, ofereça “Selecionar os 248 pedidos”.</li>
+      <li>Ação destrutiva em lote confirma com o número: “Cancelar 2 pedidos?”. Veja <a href="/fundamentos/acoes-destrutivas">Ações destrutivas</a>.</li>
+      <li>Depois da ação, a seleção é limpa e um <code>Toast</code> diz o resultado: “2 pedidos cancelados.”</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="muitos-dados">
+    <h2 class="fsection__title" id="muitos-dados">Muitos registros</h2>
+    <p class="fsection__text">
+      Com centenas de linhas, a tabela precisa continuar rápida de ler e de navegar, no monitor e no celular.
+    </p>
+    <ul class="rules">
+      <li>Paginação com a escolha de itens por página. O padrão é 10 (<code>defaultPageSize</code>); as opções vêm de <code>pageSizeOptions</code>.</li>
+      <li>O cabeçalho fica fixo ao rolar, para o nome das colunas nunca sumir.</li>
+      <li>Tabela larga rola na horizontal dentro dela mesma, com a primeira coluna fixa; a página nunca rola de lado.</li>
+      <li>Com mouse, a densidade compacta cabe mais linhas. Veja <a href="/fundamentos/toque-e-densidade">Toque e densidade</a>.</li>
+      <li>No celular, cada linha vira um card com os três ou quatro dados principais. Veja <a href="/fundamentos/layout#adaptar">Layout</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma tabela.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

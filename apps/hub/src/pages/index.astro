@@ -1,173 +1,187 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
-import FoundationCard from '../components/FoundationCard.astro';
+import PrincipleArt from '../components/PrincipleArt.astro';
+import TileArt from '../components/TileArt.astro';
+import { DOCS as docs, FIGMA, HUB } from '../components/links';
+import { PRINCIPLES, PRINCIPLES_TITLE } from '../data/principles';
+import { aiAddressHtml } from '../lib/ai-address';
+import { formatDate, getPosts } from '../lib/blog';
+import generations from '../../../../packages/version/src/generations.json';
+import { PACKAGE_VERSIONS } from '../../../../packages/version/src/generated/semver';
 import '../styles/home.css';
+
+// Dados reais, lidos do monorepo no build.
+const componentCount = new Set(
+  Object.keys(import.meta.glob('../../../../packages/react/src/components/*/*.tsx')).map((file) =>
+    file.split('/').at(-2),
+  ),
+).size;
+const currentGeneration = generations.find((g) => g.status === 'current');
+const nextGeneration = generations.find((g) => g.status === 'next');
+
+const posts = (await getPosts()).slice(0, 4);
+
+const v = PACKAGE_VERSIONS;
 ---
 
 <Layout title="Giro Design System" description="O design system AI-Driven da Zanthus e da Neos">
+  <!--
+    Até esta versão, a raiz era o Storybook. Os links antigos (/?path=…) seguem para o
+    Storybook, que agora fica em /storybook. O /iframe.html antigo está em public/.
+  -->
+  <script is:inline>
+    if (new URLSearchParams(location.search).has('path')) location.replace('/storybook/' + location.search + location.hash);
+  </script>
+  <main class="home">
+    <!-- ===== INTRODUÇÃO ===== -->
+    <section class="intro container" aria-labelledby="intro-title">
+      <h1 id="intro-title" class="intro__title">Design System da Zanthus e da Neos</h1>
+      <p class="intro__text">
+        Componentes, design tokens e diretrizes para construir produtos consistentes, acessíveis e com a marca de
+        cada produto.
+      </p>
+    </section>
 
-  <main>
+    <!-- ===== BENTO ===== -->
+    <section class="container" aria-label="Explore o Giro">
+      <div class="bento">
+        <!-- React: o único card com a cor da marca -->
+        <article class="tile tile--react">
+          <TileArt kind="react" />
+          <p class="tile__label">Web</p>
+          <h2 class="tile__title"><a href={HUB.components} class="tile__link">Componentes React</a></h2>
+          <p class="tile__text">O catálogo com a prévia de cada componente e os links para o Storybook e os tokens.</p>
+          <div class="tile__footer">
+            <p class="tile__figure">
+              {componentCount}
+              <span>componentes</span>
+            </p>
+            <span class="tile__meta">@giro-ds/react {v.react}</span>
+          </div>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
 
-    <!-- ===== BENTO GRID ===== -->
-    <section class="section">
-      <div class="container">
-        <div class="bento">
+        <article class="tile">
+          <TileArt kind="flutter" />
+          <p class="tile__label">Mobile e desktop</p>
+          <h2 class="tile__title"><a href="/widgetbook/" class="tile__link">Widgets Flutter</a></h2>
+          <span class="tile__meta">flutter_giro {v.flutter_giro}</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
 
-          <!-- Card grande: React / Storybook -->
-          <a href="/storybook" class="bento-card bento-card--react">
-            <div class="bento-card__text">
-              <p class="bento-card__eyebrow">Web</p>
-              <h3 class="bento-card__title">Construa interfaces com os componentes <strong>React</strong></h3>
-              <span class="bento-card__cta">Acessar Storybook →</span>
+        <article class="tile">
+          <TileArt kind="figma" />
+          <p class="tile__label">Design</p>
+          <h2 class="tile__title">
+            <a href={FIGMA} target="_blank" rel="noopener noreferrer" class="tile__link">
+              Biblioteca no Figma<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </h2>
+          <span class="tile__meta">Componentes e estilos</span>
+          <span class="tile__arrow tile__arrow--external" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile tile--wide tile--tonal">
+          <TileArt kind="themes" />
+          <p class="tile__label">Temas e marca</p>
+          <h2 class="tile__title"><a href="/fundamentos/temas" class="tile__link">Claro, escuro e whitelabel</a></h2>
+          <p class="tile__text">
+            O tema escuro vem pronto. Cada produto aplica a própria marca com um único arquivo.
+          </p>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <!-- Princípios: o que guia o sistema, com um grafismo por princípio -->
+        <article class="tile tile--full tile--principles">
+          <div class="principles-tile__head">
+            <p class="tile__label">O que nos guia</p>
+            <h2 class="tile__title"><a href="/principios" class="tile__link">{PRINCIPLES_TITLE}</a></h2>
+          </div>
+          <ul class="principles-tile__list">
+            {PRINCIPLES.map((principle) => (
+              <li>
+                <PrincipleArt kind={principle.id} />
+                <span>{principle.name}</span>
+              </li>
+            ))}
+          </ul>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="tokens" />
+          <p class="tile__label">Fundamentos</p>
+          <h2 class="tile__title"><a href="/fundamentos" class="tile__link">Design tokens</a></h2>
+          <span class="tile__meta">@giro-ds/tokens {v.tokens}</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="a11y" />
+          <p class="tile__label">WCAG 2.2 AA</p>
+          <h2 class="tile__title"><a href="/fundamentos/acessibilidade" class="tile__link">Acessibilidade</a></h2>
+          <span class="tile__meta">Contraste, teclado e foco</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="migration" />
+          <p class="tile__label">Para quem já usa</p>
+          <h2 class="tile__title"><a href={docs.migration} class="tile__link">Guia de migração</a></h2>
+          <span class="tile__meta">Sem breaking changes</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        <article class="tile">
+          <TileArt kind="mcp" />
+          <p class="tile__label">IA</p>
+          <h2 class="tile__title"><a href={HUB.ai} class="tile__link">Giro e IA</a></h2>
+          <span class="tile__meta">@giro-ds/mcp {v.mcp}</span>
+          <span class="tile__arrow" aria-hidden="true"></span>
+        </article>
+
+        {currentGeneration && (
+          <article class="tile tile--full tile--generation">
+            <div class="generation">
+              <p class="tile__label">Geração vigente</p>
+              <h2 class="generation__name">
+                <a href={HUB.generations} class="tile__link">{currentGeneration.name}</a>
+              </h2>
+              <p class="tile__text">{currentGeneration.concept}. {currentGeneration.synthesis}</p>
             </div>
-            <div class="bento-card__visual">
-              <div class="mock-browser">
-                <div class="mock-browser__bar">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="mock-browser__canvas">
-                  <div class="mock-row">
-                    <div class="mock-btn">Button</div>
-                    <div class="mock-btn mock-btn--outline">Outline</div>
-                  </div>
-                  <div class="mock-input"></div>
-                  <div class="mock-card">
-                    <div class="mock-card__avatar"></div>
-                    <div class="mock-card__lines">
-                      <div class="mock-line"></div>
-                      <div class="mock-line mock-line--short"></div>
-                    </div>
-                  </div>
-                  <div class="mock-row mock-row--tags">
-                    <div class="mock-tag mock-tag--blue">primary</div>
-                    <div class="mock-tag mock-tag--green">success</div>
-                    <div class="mock-tag mock-tag--red">alert</div>
-                  </div>
-                </div>
+            {nextGeneration && (
+              <div class="generation generation--next">
+                <p class="tile__label">Próxima</p>
+                <p class="generation__name generation__name--next">{nextGeneration.name}</p>
+                <p class="tile__text">{nextGeneration.concept}. {nextGeneration.synthesis}</p>
               </div>
-            </div>
-          </a>
-
-          <!-- Card pequeno: Flutter / Widgetbook (col 3, row 1) -->
-          <a href="/widgetbook" class="bento-card bento-card--flutter">
-            <div class="bento-card__visual bento-card__visual--icons">
-              <div class="flutter-widgets">
-                <div class="flutter-widget flutter-widget--1"></div>
-                <div class="flutter-widget flutter-widget--2"></div>
-                <div class="flutter-widget flutter-widget--3"></div>
-                <div class="flutter-widget flutter-widget--4"></div>
-              </div>
-            </div>
-            <div class="bento-card__text bento-card__text--bottom">
-              <p class="bento-card__eyebrow">Mobile & Desktop</p>
-              <h3 class="bento-card__title">Widgets para <strong>Flutter</strong></h3>
-              <span class="bento-card__cta">Acessar Widgetbook →</span>
-            </div>
-          </a>
-
-          <!-- Card pequeno: Figma (col 3, row 2) -->
-          <a href="https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7" target="_blank" rel="noopener noreferrer" class="bento-card bento-card--figma">
-            <div class="bento-card__visual bento-card__visual--icons">
-              <div class="figma-bubbles">
-                <div class="figma-bubble figma-bubble--tl"></div>
-                <div class="figma-bubble figma-bubble--tr"></div>
-                <div class="figma-bubble figma-bubble--bl"></div>
-                <div class="figma-bubble figma-bubble--br"></div>
-              </div>
-            </div>
-            <div class="bento-card__text bento-card__text--bottom">
-              <p class="bento-card__eyebrow">Design</p>
-              <h3 class="bento-card__title">Biblioteca no <strong>Figma</strong></h3>
-              <span class="bento-card__cta">Abrir no Figma →</span>
-            </div>
-          </a>
-
-        </div>
+            )}
+            <span class="tile__arrow" aria-hidden="true"></span>
+          </article>
+        )}
       </div>
     </section>
 
-    <!-- ===== FUNDAÇÕES ===== -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section__title">Fundações compartilhadas</h2>
-        <div class="foundations-grid">
-
-          <FoundationCard
-            icon="🎨"
-            title="Tokens de design"
-            description="Cores, tipografia, espaçamento e bordas — a base de toda consistência visual."
-            href="/storybook/?path=/docs/foundation-borders--docs"
-            linkLabel="Ver tokens"
-          />
-
-          <FoundationCard
-            icon="♿"
-            title="Acessibilidade"
-            description="Diretrizes e boas práticas para construir interfaces acessíveis para todos."
-            href="/storybook/?path=/docs/comece-aqui--docs"
-            linkLabel="Ver guia"
-          />
-
-          <FoundationCard
-            icon="📦"
-            title="Componentes"
-            description="Catálogo completo de componentes com documentação e exemplos interativos."
-            href="/storybook/?path=/docs/components-avatar--docs"
-            linkLabel="Ver componentes"
-          />
-
+    <!-- ===== BLOG ===== -->
+    {posts.length > 0 && (
+      <section class="container news" aria-labelledby="news-title">
+        <div class="news__head">
+          <h2 id="news-title" class="news__title">Do blog</h2>
+          <a href="/blog" class="news__more">Ver todos</a>
         </div>
-      </div>
-    </section>
+        <ul class="news__list">
+          {posts.map((post) => (
+            <li class="news__item">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, 'short')}</time>
+              <a href={`/blog/${post.id}`} class="news__link">{post.data.title}</a>
+              <span class="news__arrow" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
-    <!-- ===== LINKS ÚTEIS ===== -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section__title">Links úteis</h2>
-        <div class="links-grid">
-
-          <a href="https://github.com/zanthustecnologia/Giro-Design-System" target="_blank" rel="noopener noreferrer" class="link-card">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-            </svg>
-            <div>
-              <strong>GitHub</strong>
-              <span>Código-fonte, issues e contribuições</span>
-            </div>
-          </a>
-
-          <a href="https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7" target="_blank" rel="noopener noreferrer" class="link-card">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M15.332 8.668a3.333 3.333 0 0 0 0-6.663H8.668a3.333 3.333 0 0 0 0 6.663 3.333 3.333 0 0 0 0 6.665 3.333 3.333 0 1 0 3.333 3.333V8.668h3.331zm-6.664 0a1.333 1.333 0 1 1 0-2.663 1.333 1.333 0 0 1 0 2.663zm0 6.665a1.333 1.333 0 1 1 0-2.665 1.333 1.333 0 0 1 0 2.665zm0 4.666a1.333 1.333 0 1 1 0-2.666 1.333 1.333 0 0 1 0 2.666zm6.664-10.664a1.333 1.333 0 1 1 0-2.665 1.333 1.333 0 0 1 0 2.665z"/>
-            </svg>
-            <div>
-              <strong>Figma</strong>
-              <span>Biblioteca de design e protótipos</span>
-            </div>
-          </a>
-
-          <a href="https://www.npmjs.com/package/@giro-ds/react" target="_blank" rel="noopener noreferrer" class="link-card">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/>
-            </svg>
-            <div>
-              <strong>npm</strong>
-              <span>Pacotes publicados do Giro DS</span>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
+    <!-- ===== PARA ASSISTENTES DE IA (lib/ai-address.ts) ===== -->
+    <div class="container" set:html={aiAddressHtml()} />
   </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span class="footer__brand">Giro Design System</span>
-      <span class="footer__copy">© {new Date().getFullYear()} Zanthus Tecnologia. Todos os direitos reservados.</span>
-    </div>
-  </footer>
-
 </Layout>

@@ -1,12 +1,49 @@
+fragment AuthorParts on Author {
+  __typename
+  name
+  role
+  avatar
+  initials
+  url
+}
+
 fragment BlogParts on Blog {
   __typename
   title
   description
   pubDate
-  author
+  author {
+    ... on Author {
+      __typename
+      name
+      role
+      avatar
+      initials
+      url
+    }
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+  }
+  category
   tags
   cover
   coverAlt
+  versions {
+    __typename
+    package
+    version
+  }
+  generation
   draft
   body
 }

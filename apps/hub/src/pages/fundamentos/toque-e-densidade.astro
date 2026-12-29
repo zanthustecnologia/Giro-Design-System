@@ -1,0 +1,228 @@
+---
+import { Button } from '@giro-ds/react';
+import { Code } from 'astro:components';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import { resolvedValue } from '../../lib/tokens';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
+const px = (token: string) => resolvedValue(`space.${token}`);
+
+// Trechos entre crases viram <code>.
+const parts = (text: string) => text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));
+
+const CONTEXTS = [
+  {
+    title: 'Terminal com toque',
+    text: 'Em pé, com pressa e às vezes com fila. O olhar divide entre a pessoa atendida, o que está na mão e o equipamento.',
+    need: 'Alvos grandes e as ações de sempre no mesmo lugar.',
+  },
+  {
+    title: 'Escritório com mouse',
+    text: 'Sentado, com mouse e teclado, comparando muitos registros ao mesmo tempo.',
+    need: 'Mais informação por área, sem perder a leitura.',
+  },
+  {
+    title: 'Celular',
+    text: 'Uma mão só, andando pela loja, com luz que muda o tempo todo.',
+    need: 'Ações ao alcance do polegar e uma tarefa por página.',
+  },
+];
+
+const DENSITIES = [
+  {
+    name: 'Compacta',
+    where: 'Escritório com mouse: tabelas, filtros e barras de ferramentas.',
+    height: '32 a 36px',
+    how: '`Button` com `size="sm"`.',
+  },
+  {
+    name: 'Padrão',
+    where: 'Qualquer produto, com mouse ou toque. É o ponto de partida.',
+    height: '44px',
+    how: '`Button` com `size="lg"`, `TextField`, `Select`.',
+  },
+  {
+    name: 'Ampliada',
+    where: 'Terminal com toque, totem e autoatendimento.',
+    height: '54 a 88px',
+    how: '`scale={1.5}` ou `scale={2}` nos componentes.',
+  },
+];
+
+const SCALABLE = ['Button', 'Calendar', 'Checkbox', 'Chips', 'DatePicker', 'Menu', 'Quantity', 'Radio', 'Search', 'Select', 'Switch', 'TextField', 'ToggleButton'];
+
+const SCALE_CODE = `<TextField label="Código do produto" scale={1.5} />
+<Button size="lg" scale={1.5}>Finalizar venda</Button>`;
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Densidade',
+    [
+      'A densidade combina com o equipamento: compacta só com mouse.',
+      'No toque, controles com 44px ou mais; no terminal, scale 1.5.',
+      'A mesma scale em todos os componentes da mesma área.',
+    ],
+  ],
+  [
+    'Toque',
+    [
+      `Pelo menos ${px('gap.md')} entre alvos de toque.`,
+      'Ação destrutiva longe da principal.',
+      'Nada depende de hover, gesto complexo ou toque longo.',
+    ],
+  ],
+  [
+    'Ambiente',
+    [
+      'Testado no equipamento real, em pé e com a luz da loja.',
+      'VirtualKeyboard nos campos quando não há teclado físico.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="toque-e-densidade"
+  intro="Densidade é quanto cabe numa área. No escritório, com mouse, cabe mais; no terminal com toque, os controles precisam crescer. O Giro tem os dois caminhos: o tamanho de cada componente e a prop scale."
+>
+  <section class="fsection" aria-labelledby="contextos">
+    <h2 class="fsection__title" id="contextos">Três contextos</h2>
+    <p class="fsection__text">
+      O mesmo produto roda em lugares muito diferentes. Antes de escolher o tamanho, veja onde e como a pessoa vai usar.
+    </p>
+    <ol class="a11y-principles a11y-principles--three">
+      {CONTEXTS.map((item, index) => (
+        <li class="a11y-principle">
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{item.title}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+          <p class="context__need">{item.need}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="densidade">
+    <h2 class="fsection__title" id="densidade">Densidade</h2>
+    <p class="fsection__text">
+      Três densidades cobrem do escritório ao autoatendimento. A altura dos controles segue os tokens de
+      <a class="flink" href="/fundamentos/espacamento#altura">altura de componente</a>.
+    </p>
+    <figure class="densities" aria-hidden="true" inert>
+      <span class="density">
+        <span class="density__stage"><Button variant="filled" size="sm">Salvar</Button></span>
+        <span class="density__name">Compacta</span>
+      </span>
+      <span class="density">
+        <span class="density__stage"><Button variant="filled" size="lg">Salvar</Button></span>
+        <span class="density__name">Padrão</span>
+      </span>
+      <span class="density">
+        <span class="density__stage"><Button variant="filled" size="lg" scale={1.5}>Salvar</Button></span>
+        <span class="density__name">Ampliada</span>
+      </span>
+    </figure>
+    <table class="gtable gtable--short-mid">
+      <thead>
+        <tr>
+          <th scope="col">Densidade</th>
+          <th scope="col">Altura</th>
+          <th scope="col">Onde e como</th>
+        </tr>
+      </thead>
+      <tbody>
+        {DENSITIES.map((row) => (
+          <tr>
+            <th scope="row">{row.name}</th>
+            <td data-label="Altura">{row.height}</td>
+            <td data-label="Onde e como">
+              <span class="gex">{row.where}</span>
+              <span class="gex">{parts(row.how).map(({ part, code }) => (code ? <code>{part}</code> : part))}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>Compacta só com mouse. Com 32px, o alvo ainda passa no mínimo da WCAG (24px), mas fica pequeno para o dedo.</li>
+      <li>Uma densidade por área. Misturar tamanhos na mesma barra parece erro, não hierarquia.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="scale">
+    <h2 class="fsection__title" id="scale">A prop scale</h2>
+    <p class="fsection__text">
+      <code>scale</code> aumenta o componente inteiro na mesma proporção: altura, texto, ícone e espaço interno. Aceita
+      <code>1</code> (padrão), <code>1.5</code> e <code>2</code>.
+    </p>
+    <div class="pcode">
+      <Code code={SCALE_CODE} lang="tsx" themes={CODE_THEMES} defaultColor={false} />
+    </div>
+    <ul class="rules">
+      <li>Use <code>1.5</code> no terminal com toque e <code>2</code> no autoatendimento, em que a pessoa nunca viu a interface.</li>
+      <li>Aplique a mesma escala em todos os componentes da área. Um campo em 1.5 ao lado de um botão em 1 desalinha a linha.</li>
+      <li>Com a escala, aumente também o espaço entre os grupos: o layout cresce junto com os controles.</li>
+      <li>
+        Aceitam <code>scale</code>: {SCALABLE.map((name, index) => (
+          <>
+            <code>{name}</code>{index < SCALABLE.length - 1 ? ', ' : '.'}
+          </>
+        ))}
+      </li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="alvos">
+    <h2 class="fsection__title" id="alvos">Alvos e distância</h2>
+    <p class="fsection__text">
+      No toque, o erro mais comum é acertar o botão do lado. Tamanho e distância evitam o toque errado, e a posição evita
+      o mais grave.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text={`Botões pequenos e a ${px('gap.2xs')} um do outro, com “Cancelar venda” colado em “Finalizar”. Um toque fora do lugar cancela a venda.`}>
+        <div class="gsample__row ptouch-row ptouch-row--tight">
+          <Button variant="outlined" size="sm">Cancelar venda</Button>
+          <Button variant="filled" size="sm">Finalizar</Button>
+        </div>
+      </DoDont>
+      <DoDont good text={`Botões de 44px, a ${px('gap.md')} um do outro. “Cancelar venda” fica do outro lado, longe da ação principal.`}>
+        <div class="gsample__row ptouch-row">
+          <Button variant="text" size="lg">Cancelar venda</Button>
+          <span class="ptouch-row__push" />
+          <Button variant="filled" size="lg">Finalizar</Button>
+        </div>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Alvo de toque com 44px ou mais, com a área contando, não o desenho. Veja <a href="/fundamentos/acessibilidade#toque">Área de toque</a>.</li>
+      <li>Pelo menos <code>gap.md</code> ({px('gap.md')}) entre alvos de toque.</li>
+      <li>As ações de sempre ficam no mesmo lugar em todas as etapas. Com o uso diário, a pessoa toca de memória.</li>
+      <li>No celular, a ação principal fica embaixo, ao alcance do polegar.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="sem-mouse">
+    <h2 class="fsection__title" id="sem-mouse">Sem mouse</h2>
+    <p class="fsection__text">
+      O toque não tem hover nem precisão. O que funciona só com mouse fica escondido para quem usa o toque.
+    </p>
+    <ul class="rules">
+      <li>Nada importante só no hover. <code>Tooltip</code> complementa; a informação essencial fica visível.</li>
+      <li>Arrastar e pinçar sempre têm uma alternativa com um toque simples (WCAG 2.5.1 e 2.5.7). Toque longo também nunca é o único caminho.</li>
+      <li>Todo toque tem resposta visível na hora, com o estado pressionado dos componentes.</li>
+      <li>Sem teclado físico, use a prop <code>virtualKeyboard</code> do <code>TextField</code>, do <code>Search</code> e da <code>TextArea</code>.</li>
+      <li>Para quantidades, <code>Quantity</code> em vez de digitar: um toque soma, outro subtrai.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma página para toque.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

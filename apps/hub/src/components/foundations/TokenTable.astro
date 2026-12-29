@@ -1,0 +1,112 @@
+---
+/**
+ * Catálogo de um grupo de tokens: Token (nome, botão de copiar e uso) · Claro · Escuro.
+ * Os valores vêm do pacote no build; as amostras mostram os dois temas lado a lado,
+ * independente do tema em que o Hub está.
+ */
+import { chain, cssVar, describe, group, referenceOf, resolvedValue, type Layer, type Theme, type Token } from '../../lib/tokens';
+import CopyButton from './CopyButton.astro';
+import '../../styles/token-table.css';
+
+interface Props {
+  prefix?: string;
+  layer?: Layer;
+  /** Colunas Claro e Escuro (padrão: quando o grupo é de cores). */
+  themed?: boolean;
+  /**
+   * Amostra das medidas (tokens dimension): barra com o comprimento do valor (padrão),
+   * caixa com a altura do valor (altura de componente) ou quadrado (tamanho de ícone).
+   */
+  measure?: 'bar' | 'height' | 'square';
+  /** Mostra o nome sem este prefixo (ex.: `button` → `filled.background.default`). */
+  relativeTo?: string;
+  /** Texto embaixo do nome: descrição do README (padrão) ou o token que este referencia. */
+  usage?: 'description' | 'reference';
+  /** Lista pronta de tokens (no lugar do prefixo), ex.: um grupo de um componente. */
+  tokens?: Token[];
+}
+
+const { prefix, layer = 'semantic', measure = 'bar', relativeTo, usage: usageKind = 'description' } = Astro.props;
+const rows = Astro.props.tokens ?? group(layer, prefix ?? '');
+const isColor = rows.length > 0 && rows.every((token) => token.type === 'color');
+const themed = Astro.props.themed ?? isColor;
+const themes: { id: Theme; label: string }[] = themed
+  ? [
+      { id: 'light', label: 'Claro' },
+      { id: 'dark', label: 'Escuro' },
+    ]
+  : [{ id: 'light', label: 'Valor' }];
+
+/** Tipos com amostra "Aa" ao lado do valor (propriedade CSS aplicada na amostra). */
+const PREVIEW: Record<string, string> = {
+  fontWeight: 'font-weight',
+  fontFamily: 'font-family',
+};
+
+const measureStyle = (value: string) =>
+  measure === 'bar' ? `width: ${value}` : measure === 'height' ? `height: ${value}` : `width: ${value}; height: ${value}`;
+
+/** Paleta de origem (`color.neutral.800` → `neutral 800`). */
+function paletteName(path: string, theme: Theme) {
+  const last = chain(path, theme).at(-1) ?? path;
+  return last.replace(/^color\./, '').replace(/\.(\w+)$/, ' $1').replace(/\./g, ' ');
+}
+---
+
+{rows.length > 0 && (
+  <table class:list={['ttable', { 'ttable--themed': themed }]}>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        {themes.map((theme) => <th scope="col">{theme.label}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((token) => {
+        const reference = referenceOf(token.raw);
+        const usage = usageKind === 'reference' ? reference && `usa ${reference}` : describe(token.path);
+        const label = relativeTo ? token.path.slice(relativeTo.length + 1) : token.path;
+        return (
+          <tr>
+            <th scope="row" class="ttable__token">
+              <span class="tname">
+                <code class="tname__path" title={cssVar(token.path)}>{label}</code>
+                <CopyButton path={token.path} />
+              </span>
+              {usage && <span class="tname__usage">{usage}</span>}
+            </th>
+            {themes.map((theme) => {
+              const value = resolvedValue(token.path, theme.id);
+              return (
+                <td data-label={theme.label}>
+                  {token.type === 'color' ? (
+                    <span class="cval">
+                      <span class="cval__swatch" style={`background: ${value}`} />
+                      <span class="cval__text">
+                        <span class="cval__name">{paletteName(token.path, theme.id)}</span>
+                        <span class="cval__hex">{value}</span>
+                      </span>
+                    </span>
+                  ) : token.type === 'dimension' ? (
+                    <span class="cval cval--measure">
+                      <span class="cval__name">{value}</span>
+                      <span class:list={['cval__measure', `cval__measure--${measure}`]} style={measureStyle(value)} aria-hidden="true" />
+                    </span>
+                  ) : PREVIEW[token.type] ? (
+                    <span class="cval">
+                      <span class="cval__preview" style={`${PREVIEW[token.type]}: ${value}`} aria-hidden="true">Aa</span>
+                      <span class="cval__name">{value}</span>
+                    </span>
+                  ) : (
+                    <span class="cval__name">{value}</span>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+)}
+

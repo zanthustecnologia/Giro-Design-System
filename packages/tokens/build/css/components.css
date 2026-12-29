@@ -141,6 +141,7 @@
   --checkbox-label-font-family: var(--font-family-body);
   --checkbox-label-font-size: var(--font-size-body-md);
   --checkbox-label-font-weight: var(--font-weight-body);
+  --checkbox-label-line-height: var(--font-line-height-body-md);
   --checkbox-label-color-default: var(--color-text-primary);
   --checkbox-label-color-disabled: var(--color-text-disabled);
   --chips-background-default: var(--color-surface-sunken);
@@ -434,10 +435,10 @@
   --switch-border: var(--color-border-default);
   --switch-background-default: var(--color-surface-subtle);
   --switch-background-hover: var(--color-surface-sunken);
-  --switch-background-disabled: var(--color-interactive-primary-disabled);
+  --switch-background-disabled: var(--color-surface-pressed);
   --switch-background-checked: var(--color-interactive-primary-default);
   --switch-background-checked-hover: var(--color-interactive-primary-hover);
-  --switch-background-checked-disabled: var(--color-surface-brand-subtle);
+  --switch-background-checked-disabled: var(--color-interactive-primary-disabled);
   --switch-thumb-radius: var(--radius-round);
   --switch-thumb-background-default: var(--color-border-strong);
   --switch-thumb-background-checked: var(--color-icon-on-brand);

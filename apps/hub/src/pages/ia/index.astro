@@ -1,0 +1,90 @@
+---
+import { ArrowRight16Regular } from '@fluentui/react-icons';
+import PersonaGuide from '../../components/ai/PersonaGuide';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import { AI_HUB_OLD_ANCHORS, AI_HUB_SECTION, AI_HUB_SECTIONS, aiHubHref } from '../../data/ai-hub';
+import { VOICE } from '../../lib/persona-voice';
+import '../../styles/start.css';
+import '../../styles/ai-hub.css';
+
+/*
+ * Giro e IA: a visão geral do sub-hub de IA (data/ai-hub.ts). A personalidade recebe a pessoa
+ * e apresenta os caminhos; passar por um caminho faz ela contar como ele funciona.
+ */
+const [paths, work] = ['levar', 'trabalhar'].map((id) => AI_HUB_SECTIONS.find((section) => section.id === id)!);
+---
+
+<SectionLayout
+  section={AI_HUB_SECTION}
+  slug=""
+  title="Giro e IA"
+  intro="O Giro é feito para ser usado com IA. Com ele, qualquer assistente, do chat ao editor de código, cria só com os componentes, as props e os tokens que existem, e diz quando o Giro não tem o que a tarefa pede."
+>
+  <div slot="intro" class="aihub__guide">
+    <PersonaGuide client:only="react" lines={VOICE.hub} />
+  </div>
+
+  <section class="fsection" aria-labelledby="caminhos">
+    <h2 class="fsection__title" id="caminhos">{paths.label}</h2>
+    <p class="fsection__text">
+      Os três levam o mesmo Giro: as regras, os componentes com as props e os tokens. Escolha pelo lugar onde você usa a IA.
+    </p>
+    <ul class="aihub__paths">
+      {paths.pages.map((page) => (
+        <li>
+          <a class="aipath" href={aiHubHref(page.slug)} data-persona-say={VOICE.paths[page.slug]}>
+            <span class="aipath__audience">{page.audience}</span>
+            <strong class="aipath__title">{page.label}</strong>
+            <span class="aipath__text">{page.description}</span>
+            <ArrowRight16Regular className="aipath__icon" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="endereco">
+    <h2 class="fsection__title" id="endereco">Qualquer endereço do Giro serve</h2>
+    <p class="fsection__text">
+      Cole o endereço de qualquer página do Hub numa IA que lê páginas na web. Cada página diz, em texto, onde estão as
+      regras do Giro e a versão dela em markdown. A página inicial e o Storybook trazem as regras e a lista de componentes
+      no próprio HTML. Para a IA seguir o Giro em toda conversa, e não só naquela, fixe o Giro nela.
+    </p>
+    <p class="fsection__text">
+      Os arquivos estão em <a class="start-link" href={aiHubHref('arquivos')}>Arquivos para IA</a>.
+    </p>
+  </section>
+
+  <section class="fsection" aria-labelledby="trabalhe">
+    <h2 class="fsection__title" id="trabalhe">{work.label}</h2>
+    <p class="fsection__text">{work.description}</p>
+    <ul class="start-next__list aihub__work">
+      {work.pages.map((page) => (
+        <li>
+          <a class="snext" href={aiHubHref(page.slug)}>
+            <span class="snext__text">
+              <strong>{page.label}</strong>
+              <span>{page.description}</span>
+            </span>
+            <ArrowRight16Regular className="snext__icon" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="personalidade">
+    <h2 class="fsection__title" id="personalidade">A personalidade</h2>
+    <p class="fsection__text">
+      Quem leva o Giro até a IA é a personalidade do Giro para IA: o anel no botão Usar com IA, no canto de todas as páginas.
+      Ela ouve a tarefa, encontra o que se aplica, avisa o que o Giro não tem e confere o código que a IA gera. A marca, os
+      estados, o movimento e a voz dela estão em <a class="start-link" href={aiHubHref('personalidade')}>Personalidade</a>.
+    </p>
+  </section>
+</SectionLayout>
+
+<!-- Links antigos para as seções da página única (/ia#giro-mcp…) seguem para a página nova. -->
+<script is:inline define:vars={{ anchors: AI_HUB_OLD_ANCHORS }}>
+  var target = anchors[location.hash.slice(1)];
+  if (target) location.replace(target);
+</script>

@@ -108,11 +108,11 @@ Cor de ação e estados interativos.
 | Token | Alias | Descrição |
 | --- | --- | --- |
 | `interactive.primary.default` | `color.brand.primary.500` | Ação primária |
-| `interactive.primary.hover` | `color.brand.primary.300` | Ação primária — hover |
+| `interactive.primary.hover` | `color.brand.primary.600` | Ação primária — hover |
 | `interactive.primary.pressed` | `color.brand.primary.700` | Ação primária — pressed |
 | `interactive.primary.disabled` | `color.neutral.300` | Ação primária — desativada |
 | `interactive.secondary.default` | `color.brand.secondary.500` | Ação secundária |
-| `interactive.secondary.hover` | `color.brand.secondary.300` | Ação secundária — hover |
+| `interactive.secondary.hover` | `color.brand.secondary.600` | Ação secundária — hover |
 | `interactive.secondary.pressed` | `color.brand.secondary.700` | Ação secundária — pressed |
 | `interactive.secondary.disabled` | `color.neutral.300` | Ação secundária — desativada |
 | `interactive.alert.default` | `color.feedback.alert.500` | Ação destrutiva |

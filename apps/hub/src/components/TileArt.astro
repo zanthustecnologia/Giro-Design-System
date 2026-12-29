@@ -1,0 +1,115 @@
+---
+/**
+ * Grafismos dos cards da home: desenho de linha, monocromático, que explica o assunto
+ * do card (linguagem dos relatórios de descoberta). Só o elemento principal (.accent)
+ * ganha a cor da marca, e só no hover. Decorativos: aria-hidden.
+ */
+interface Props {
+  kind: 'react' | 'flutter' | 'figma' | 'themes' | 'tokens' | 'a11y' | 'migration' | 'mcp';
+}
+
+const { kind } = Astro.props;
+---
+
+{kind === 'react' && (
+  <svg class="art art--react" viewBox="0 0 240 170" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="239" height="169" rx="10" />
+    <path d="M0.5 24.5h239M60.5 24.5v145" />
+    <circle cx="12.5" cy="12.5" r="2.5" />
+    <circle cx="21.5" cy="12.5" r="2.5" />
+    <circle cx="30.5" cy="12.5" r="2.5" />
+    <path class="soft" d="M12.5 44.5h34M12.5 58.5h26M12.5 72.5h30" />
+    <path d="M76.5 46.5h70" />
+    <path class="soft" d="M76.5 58.5h120" />
+    <rect x="76.5" y="72.5" width="148" height="24" rx="6" />
+    <path d="M86.5 79.5v10" />
+    <rect x="76.5" y="108.5" width="12" height="12" rx="3" />
+    <path d="M79.5 114.5l2 2 4-4" />
+    <path class="soft" d="M96.5 114.5h74" />
+    <rect x="96.5" y="136.5" width="50" height="22" rx="11" />
+    <rect class="solid accent" x="152.5" y="136.5" width="72" height="22" rx="11" />
+  </svg>
+)}
+
+{kind === 'flutter' && (
+  <svg class="art" viewBox="0 0 200 96" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="52" height="95" rx="10" />
+    <path d="M20.5 8.5h12" />
+    <path class="soft" d="M9.5 24.5h26M9.5 34.5h34M9.5 42.5h20" />
+    <rect class="solid accent" x="9" y="76" width="35" height="10" rx="5" />
+  </svg>
+)}
+
+{kind === 'figma' && (
+  <svg class="art" viewBox="0 0 200 96" aria-hidden="true">
+    <rect class="soft" x="40.5" y="12.5" width="120" height="72" />
+    <path class="accent" d="M56.5 68.5C76.5 22.5 124.5 18.5 144.5 52.5" />
+    <path class="soft" d="M56.5 68.5L72.5 30.5M144.5 52.5L132.5 26.5" />
+    <circle class="knob" cx="72.5" cy="30.5" r="2.5" />
+    <circle class="knob" cx="132.5" cy="26.5" r="2.5" />
+    <rect class="knob" x="53.5" y="65.5" width="6" height="6" />
+    <rect class="knob" x="141.5" y="49.5" width="6" height="6" />
+    <rect class="knob" x="37.5" y="9.5" width="6" height="6" />
+    <rect class="knob" x="157.5" y="9.5" width="6" height="6" />
+    <rect class="knob" x="37.5" y="81.5" width="6" height="6" />
+    <rect class="knob" x="157.5" y="81.5" width="6" height="6" />
+  </svg>
+)}
+
+{kind === 'themes' && (
+  <svg class="art art--themes" viewBox="0 0 400 96" aria-hidden="true">
+    <circle class="brand" cx="16" cy="48" r="12" />
+    <text x="36" y="52">marca do produto</text>
+    <path d="M136.5 48.5h40c8 0 12-4 12-12v-6c0-8 4-12 12-12h38" />
+    <path d="M176.5 48.5c8 0 12 4 12 12v6c0 8 4 12 12 12h38" />
+    <path d="M232.5 14.5l6 4-6 4M232.5 74.5l6 4-6 4" />
+    <rect class="light" x="248.5" y="4.5" width="150" height="28" rx="8" />
+    <text class="on-light" x="262" y="23">Claro</text>
+    <rect class="dark" x="248.5" y="64.5" width="150" height="28" rx="8" />
+    <text class="on-dark" x="262" y="83">Escuro</text>
+  </svg>
+)}
+
+{kind === 'tokens' && (
+  <svg class="art" viewBox="0 0 220 96" aria-hidden="true">
+    <circle class="solid" cx="22" cy="36" r="10" />
+    <circle cx="110" cy="36" r="10.5" />
+    <circle class="soft" cx="110" cy="36" r="16" />
+    <rect class="accent" x="174.5" y="26.5" width="44" height="20" rx="10" />
+    <path d="M40.5 36.5h48M83.5 32.5l5 4-5 4M134.5 36.5h34M163.5 32.5l5 4-5 4" />
+    <text x="22" y="80" text-anchor="middle">core</text>
+    <text x="110" y="80" text-anchor="middle">semântico</text>
+    <text x="196" y="80" text-anchor="middle">componente</text>
+  </svg>
+)}
+
+{kind === 'a11y' && (
+  <svg class="art" viewBox="0 0 200 96" aria-hidden="true">
+    <rect x="40.5" y="30.5" width="120" height="36" rx="18" />
+    <path class="soft" d="M78.5 48.5h44" />
+    <rect class="accent ring" x="33.5" y="23.5" width="134" height="50" rx="25" />
+  </svg>
+)}
+
+{kind === 'migration' && (
+  <svg class="art" viewBox="0 0 220 96" aria-hidden="true">
+    <rect class="dashed" x="0.5" y="4.5" width="84" height="26" rx="6" />
+    <text class="mono" x="42.5" y="21.5" text-anchor="middle">tokens.css</text>
+    <path class="accent" d="M42.5 30.5v24c0 8 4 12 12 12h54" />
+    <path class="accent" d="M102.5 62.5l6 4-6 4" />
+    <rect x="113.5" y="53.5" width="106" height="26" rx="6" />
+    <text class="mono" x="166.5" y="70.5" text-anchor="middle">giro-tokens.css</text>
+  </svg>
+)}
+
+{kind === 'mcp' && (
+  <svg class="art" viewBox="0 0 200 96" aria-hidden="true">
+    <circle class="soft dashed" cx="100" cy="48" r="38" />
+    <path class="soft" d="M62 48h76M100 10v76" />
+    <circle class="knob" cx="62" cy="48" r="5" />
+    <circle class="knob" cx="138" cy="48" r="5" />
+    <circle class="knob" cx="100" cy="10" r="5" />
+    <circle class="knob" cx="100" cy="86" r="5" />
+    <circle class="solid accent" cx="100" cy="48" r="12" />
+  </svg>
+)}

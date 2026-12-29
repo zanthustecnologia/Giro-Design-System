@@ -1,0 +1,18 @@
+---
+/**
+ * Área de demonstração para posts em MDX: mostra componentes reais do Giro.
+ * Uso: <Demo caption="Os três estilos do Button"><Button>Salvar</Button></Demo>
+ */
+interface Props {
+  caption?: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure>
+  <div class="demo">
+    <slot />
+  </div>
+  {caption && <figcaption class="demo__caption">{caption}</figcaption>}
+</figure>

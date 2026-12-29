@@ -1,0 +1,37 @@
+---
+/**
+ * Trilha de navegação (o "voltar" do Hub): mostra onde a página fica e leva às páginas
+ * acima dela. Segue a hierarquia do site, não o histórico do navegador, então funciona
+ * também para quem chega por um link direto.
+ *
+ * Desktop: "Início / Blog / Título". Celular: só o nível de cima, com seta ("← Blog").
+ * Fica acima do título da página, que é o h1.
+ */
+import '../styles/breadcrumb.css';
+
+interface Crumb {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  /** Páginas acima desta, da raiz até a mãe. "Início" já entra sozinho. */
+  parents?: Crumb[];
+  /** Nome curto desta página. */
+  current: string;
+}
+
+const { parents = [], current } = Astro.props;
+const trail: Crumb[] = [{ label: 'Início', href: '/' }, ...parents];
+---
+
+<nav class="crumbs" aria-label="Você está em">
+  <ol>
+    {trail.map((crumb, index) => (
+      <li class:list={{ 'crumbs__parent': index === trail.length - 1 }}>
+        <a href={crumb.href}>{crumb.label}</a>
+      </li>
+    ))}
+    <li aria-current="page"><span class="crumbs__current">{current}</span></li>
+  </ol>
+</nav>

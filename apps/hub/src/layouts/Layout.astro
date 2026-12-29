@@ -1,19 +1,60 @@
 ---
-import '@giro-ds/tokens/build/css/tokens.css';
+import '@giro-ds/tokens/build/css/giro-tokens.css';
 import '@giro-ds/react/dist/styles.css';
 import '../styles/global.css';
 import '../styles/header.css';
+import '../styles/text-size.css';
+import '../styles/brand-fab.css';
+import '../styles/ai-fab.css';
 import { Button } from '@giro-ds/react';
+
+import logoSvg from '../../public/giro-logo.svg?raw';
+import AiFab from '../components/ai/AiFab';
+import BrandFab from '../components/BrandFab';
+import Cursor from '../components/Cursor.astro';
+import Footer from '../components/Footer.astro';
+import MobileMenu from '../components/MobileMenu';
+import TextSizeToggle from '../components/TextSizeToggle';
+import ThemeToggle from '../components/ThemeToggle';
+import HeaderNav from '../components/HeaderNav';
+import HeaderTools from '../components/HeaderTools';
+import { FEEDBACK_URL } from '../components/nav';
+import { AI_PAGES, VERSIONS, pageMarkdown } from '../lib/ai';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Imagem da prévia ao compartilhar o link (caminho público ou URL). */
+  image?: string;
+  imageAlt?: string;
+  /** 'article' nos posts do blog. */
+  type?: 'website' | 'article';
+  publishedTime?: Date;
 }
 
 const {
   title = 'Giro Design System',
   description = 'O design system AI-Driven da Zanthus e da Neos',
+  image,
+  imageAlt,
+  type = 'website',
+  publishedTime,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// No playground de temas, o painel da marca já faz o papel do aviso.
+const isPlayground = Astro.url.pathname.replace(/\/$/, '') === '/temas';
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+
+// Giro para IA: as versões que a IA recebe e a página aberta, se tiver markdown.
+const aiCurrent = AI_PAGES.find((page) => page.path === (Astro.url.pathname.replace(/\/$/, '') || '/'));
+const aiPage = aiCurrent && { title: aiCurrent.title, markdown: pageMarkdown(aiCurrent.path) };
+
+// Logo no HTML: o texto usa currentColor para acompanhar o tema.
+const logo = logoSvg
+  .replace(/\swidth="\d+"\s+height="\d+"/, '')
+  .replace(/fill="#2D2D2D"/g, 'fill="currentColor"')
+  .replace('<svg ', '<svg role="img" aria-label="Giro Design System" ');
 ---
 
 <!doctype html>
@@ -24,37 +65,121 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Blog do Giro Design System" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- Giro para IA: o mapa em texto e, quando a página tem, a versão dela em markdown. -->
+    <link rel="alternate" type="text/plain" title="Mapa para IA" href="/llms.txt" />
+    {aiPage && <link rel="alternate" type="text/markdown" title={`${aiPage.title} em markdown`} href={aiPage.markdown} />}
+    <!-- Prévia ao compartilhar o link (Slack, Teams, WhatsApp…). -->
+    <meta property="og:site_name" content="Giro Design System" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+    <!-- Aplica o tema e o tamanho do texto antes da primeira pintura. -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('giro-hub-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.dataset.theme = 'dark';
+          // Tamanho do texto escolhido no botão "Aa" (125 ou 150; 100 é o normal).
+          var size = localStorage.getItem('giro-hub-text-size');
+          if (size === '125' || size === '150') document.documentElement.dataset.textSize = size;
+          // Marca do produto criada no Playground de temas (lib/brand.ts): vale no Hub inteiro.
+          // O CSS já vem pronto, com o bloco do claro e, se houver, o do escuro.
+          var brand = JSON.parse(localStorage.getItem('giro-playground-brand') || 'null');
+          var css = localStorage.getItem('giro-playground-brand-css');
+          if (brand && brand.primary && brand.secondary) {
+            var root = document.documentElement.style;
+            var family = brand.font && String(brand.font.family || '').trim();
+            var validFamily = family && family !== 'Figtree' && /^[A-Za-z0-9][A-Za-z0-9 -]*$/.test(family);
+            if (css) {
+              var style = document.createElement('style');
+              style.id = 'giro-brand';
+              style.textContent = css;
+              document.head.appendChild(style);
+            } else {
+              // Marca salva antes do CSS pronto: só a escala da marca, nos dois temas.
+              var hex = /^#[0-9a-f]{6}$/i;
+              ['primary', 'secondary'].forEach(function (scale) {
+                ['100', '300', '500', '600', '700', 'on'].forEach(function (step) {
+                  var value = brand[scale][step];
+                  if (hex.test(value || '')) root.setProperty('--color-brand-' + scale + '-' + step, value);
+                });
+              });
+              if (validFamily) root.setProperty('--font-family-primary', '"' + family + '", sans-serif');
+            }
+            if (validFamily) {
+              if (brand.font.googleFonts !== false) {
+                var link = document.createElement('link');
+                link.id = 'brand-font';
+                link.rel = 'stylesheet';
+                link.href = 'https://fonts.googleapis.com/css2?family=' + family.replace(/ /g, '+') + ':wght@400;500;700&display=swap';
+                document.head.appendChild(link);
+              }
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <header class="header">
-      <div class="header__inner">
-        <a href="/" class="header__logo">
-          <img src="/giro-logo.svg" alt="Giro Design System" height="28" />
-        </a>
-        <nav class="header__nav" aria-label="Links principais">
-          <a href="/blog" class="header__nav-link">Blog</a>
-          <a href="https://github.com/zanthustecnologia/Giro-Design-System" target="_blank" rel="noopener noreferrer" class="header__nav-link">GitHub</a>
-          <a href="https://www.figma.com/design/uurFrMGj7AqFDHkm6RBtI7" target="_blank" rel="noopener noreferrer" class="header__nav-link">Figma</a>
-          <Button href="#" variant="filled" size="sm">Feedback</Button>
-        </nav>
-      </div>
-    </header>
+    <div class="page">
+      <header class="header">
+        <div class="header__inner">
+          <a href="/" class="header__logo" set:html={logo}></a>
 
-    <slot />
+          <HeaderNav client:load pathname={Astro.url.pathname} />
+
+          <div class="header__actions">
+            <div class="header__tools">
+              <HeaderTools />
+              <Button href={FEEDBACK_URL} external variant="filled" size="sm">Feedback</Button>
+            </div>
+            <TextSizeToggle client:only="react" />
+            <ThemeToggle client:only="react" />
+            <div class="header__mobile">
+              <MobileMenu client:only="react" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <slot />
+
+      <Footer markdown={aiPage?.markdown} />
+    </div>
+
+    <!-- Fora da casca isolada (.page): fica acima do header e dos portais. -->
+    <Cursor />
+
+    <!--
+      Dock do canto inferior direito: o aviso de marca de produto (fora do playground, onde o
+      painel já mostra a marca) e o Giro para IA.
+    -->
+    <div class="hubdock">
+      {!isPlayground && <BrandFab client:only="react" />}
+      <AiFab client:only="react" versions={VERSIONS} page={aiPage} />
+    </div>
 
     <script>
       const header = document.querySelector('.header');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 0) {
-          header?.classList.add('header--scrolled');
-        } else {
-          header?.classList.remove('header--scrolled');
-        }
-      }, { passive: true });
+      window.addEventListener(
+        'scroll',
+        () => header?.classList.toggle('header--scrolled', window.scrollY > 0),
+        { passive: true },
+      );
     </script>
   </body>
 </html>

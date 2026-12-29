@@ -1,50 +1,11 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { Footer } from '../../../internal-components/mdx/Footer/Footer';
-import { TokenPage, TokenList, TypeScale, DocTable } from '../../../internal-components/tokens/TokenDocs';
+import { HubNotice } from '../../../internal-components/mdx/HubNotice/HubNotice';
 
 <Meta title="Foundation/Tipografia" />
 
-<TokenPage>
-
 # Tipografia
 
-O texto se organiza em cinco papéis, cada um com três tamanhos. Use tamanho, altura de linha e peso do mesmo papel juntos.
-
-<DocTable
-  columns={['Papel', 'Uso']}
-  rows={[
-    ['display', 'Hero, marketing e telas de apresentação'],
-    ['heading', 'Títulos de página e seções principais'],
-    ['title', 'Títulos de seção e cabeçalhos de card'],
-    ['body', 'Texto corrido e descrições'],
-    ['label', 'Rótulos de campo, captions, badges e tags'],
-  ]}
-/>
-
-## Escala
-
-<TypeScale />
-
-## Família
-
-<TokenList prefix="font.family" />
-
-## Peso
-
-<TokenList prefix="font.weight" />
-
-## Tamanho
-
-<TokenList prefix="font.size" />
-
-## Altura de linha
-
-<TokenList prefix="font.lineHeight" />
-
-## Espaçamento entre letras
-
-<TokenList prefix="font.letterSpacing" />
-
-</TokenPage>
+<HubNotice path="/fundamentos/tipografia" page="Tipografia" />
 
 <Footer />

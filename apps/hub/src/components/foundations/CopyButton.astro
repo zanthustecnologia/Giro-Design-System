@@ -1,0 +1,46 @@
+---
+/**
+ * Botão de copiar a variável CSS de um token (`var(--…)`). Aparece no hover da linha ou
+ * do card (estilos em token-table.css). Um ouvinte só para a página inteira.
+ */
+import { cssVar } from '../../lib/tokens';
+
+interface Props {
+  path: string;
+}
+
+const variable = `var(${cssVar(Astro.props.path)})`;
+---
+
+<button type="button" class="tcopy" data-copy={variable} aria-label={`Copiar ${variable}`}>
+  <svg class="tcopy__icon" viewBox="0 0 16 16" aria-hidden="true">
+    <rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect>
+    <path d="M10.5 3.5v-.5a1 1 0 0 0-1-1H3.5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"></path>
+  </svg>
+  <svg class="tcopy__done" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M3.5 8.5l3 3 6-7"></path>
+  </svg>
+</button>
+
+<script>
+  const status = document.createElement('p');
+  status.className = 'sr-only';
+  status.setAttribute('role', 'status');
+  document.body.append(status);
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('.tcopy');
+    if (!button?.dataset.copy) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.dataset.copied = '';
+      status.textContent = `Copiado: ${button.dataset.copy}`;
+      setTimeout(() => {
+        delete button.dataset.copied;
+        status.textContent = '';
+      }, 1400);
+    } catch {
+      /* sem acesso à área de transferência: nada a fazer */
+    }
+  });
+</script>

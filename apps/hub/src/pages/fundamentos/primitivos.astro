@@ -1,0 +1,79 @@
+---
+import Palette from '../../components/foundations/Palette.astro';
+import TokenTable from '../../components/foundations/TokenTable.astro';
+import TokenTiles from '../../components/foundations/TokenTiles.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+
+const PALETTES = [
+  { prefix: 'color.brand.primary', title: 'Brand primary' },
+  { prefix: 'color.brand.secondary', title: 'Brand secondary' },
+  { prefix: 'color.feedback.success', title: 'Success' },
+  { prefix: 'color.feedback.alert', title: 'Alert' },
+  { prefix: 'color.neutral', title: 'Neutral' },
+];
+---
+
+<FoundationLayout
+  slug="primitivos"
+  intro="Os valores brutos que servem de base para os tokens semânticos. Não use direto no produto: eles não mudam com o tema nem com a marca."
+>
+  <section class="fsection" aria-labelledby="cores">
+    <h2 class="fsection__title" id="cores">Cores</h2>
+    <p class="fsection__text">
+      Embaixo de cada tom, quantos tokens semânticos apontam para ele. Os tons <code>825</code>, <code>850</code> e
+      <code>875</code> existem para as camadas do tema escuro.
+    </p>
+    <div class="palettes">
+      {PALETTES.map((palette) => <Palette {...palette} />)}
+    </div>
+  </section>
+
+  <section class="fsection" aria-labelledby="espacamento">
+    <h2 class="fsection__title" id="espacamento">Espaçamento</h2>
+    <p class="fsection__text">Escala de 4px. No produto, use as famílias <a class="flink" href="/fundamentos/espacamento">inset, gap, stack e container</a>.</p>
+    <TokenTable layer="core" prefix="spacing" />
+  </section>
+
+  <section class="fsection" aria-labelledby="tamanho">
+    <h2 class="fsection__title" id="tamanho">Tamanho</h2>
+    <TokenTable layer="core" prefix="size" />
+  </section>
+
+  <section class="fsection" aria-labelledby="tipografia">
+    <h2 class="fsection__title" id="tipografia">Tipografia</h2>
+    <p class="fsection__text">No produto, use os <a class="flink" href="/fundamentos/tipografia">papéis de texto</a>.</p>
+    <TokenTable layer="core" prefix="font.family" />
+    <TokenTable layer="core" prefix="font.size" />
+    <TokenTable layer="core" prefix="font.weight" />
+    <TokenTable layer="core" prefix="font.lineHeight" />
+    <TokenTable layer="core" prefix="font.letterSpacing" />
+  </section>
+
+  <section class="fsection" aria-labelledby="raio">
+    <h2 class="fsection__title" id="raio">Raio</h2>
+    <TokenTiles layer="core" prefix="radius" />
+  </section>
+
+  <section class="fsection" aria-labelledby="borda">
+    <h2 class="fsection__title" id="borda">Borda</h2>
+    <TokenTiles layer="core" prefix="border.width" />
+  </section>
+
+  <section class="fsection" aria-labelledby="sombra">
+    <h2 class="fsection__title" id="sombra">Sombra</h2>
+    <p class="fsection__text">No produto, use os <a class="flink" href="/fundamentos/forma#sombra">níveis de elevação</a>.</p>
+    <TokenTiles layer="core" prefix="shadow" />
+  </section>
+
+  <section class="fsection" aria-labelledby="opacidade">
+    <h2 class="fsection__title" id="opacidade">Opacidade</h2>
+    <TokenTiles layer="core" prefix="opacity" />
+  </section>
+
+  <section class="fsection" aria-labelledby="movimento">
+    <h2 class="fsection__title" id="movimento">Movimento</h2>
+    <p class="fsection__text">No produto, use os <a class="flink" href="/fundamentos/movimento">tokens de movimento</a>, que dizem o tipo de transição.</p>
+    <TokenTable layer="core" prefix="motion.duration" />
+    <TokenTable layer="core" prefix="motion.easing" />
+  </section>
+</FoundationLayout>

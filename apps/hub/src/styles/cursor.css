@@ -1,0 +1,97 @@
+/*
+ * Cursor próprio do Hub (componente Cursor.astro): seleção do Figma. Linha de 1px como os
+ * grafismos, cor da marca sobre cards e links. Só tokens semânticos: acompanha tema e marca.
+ */
+
+/* Esconde o cursor do sistema só quando o cursor próprio está ativo (mouse). */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Em campos de texto o cursor do sistema volta: a barra de texto é necessária. */
+html.has-cursor :is(input, textarea, [contenteditable]:not([contenteditable='false'])) {
+  cursor: text !important;
+}
+
+html.has-cursor select {
+  cursor: auto !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.cursor.is-hidden,
+.cursor.is-native {
+  opacity: 0;
+}
+
+.cursor__shape,
+.cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* Anel: vira a moldura de seleção sobre um card. */
+.cursor__shape {
+  width: 32px;
+  height: 32px;
+  border: var(--border-width-default) solid var(--color-text-primary);
+  border-radius: 50%;
+  /* Origem no centro: o "apertar" (escala no script) encolhe o anel no lugar. */
+  transform-origin: center;
+  transition: border-color 0.2s ease;
+}
+
+.cursor.is-card .cursor__shape,
+.cursor.is-link .cursor__shape {
+  border-color: var(--color-interactive-primary-default);
+}
+
+/* O ponto é o mouse de verdade (sem atraso). */
+.cursor__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+}
+
+/* A moldura fica fora do card, sobre o fundo: no card azul, só o ponto troca de cor. */
+.cursor.is-on-brand .cursor__dot {
+  background: var(--color-text-on-brand);
+}
+
+/* Alças nos 4 cantos, como no Figma. */
+.cursor__handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: var(--border-width-default) solid var(--color-interactive-primary-default);
+  background: var(--color-surface-default);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor__handle--tl { top: -4px; left: -4px; }
+.cursor__handle--tr { top: -4px; right: -4px; }
+.cursor__handle--bl { bottom: -4px; left: -4px; }
+.cursor__handle--br { bottom: -4px; right: -4px; }
+
+.cursor.is-card .cursor__handle {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .cursor__shape,
+  .cursor__handle {
+    transition: none;
+  }
+}

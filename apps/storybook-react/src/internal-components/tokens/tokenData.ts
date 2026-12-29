@@ -5,6 +5,8 @@
  * Lê os JSON-fonte de `packages/tokens/src` (core, semantic, components e
  * tema escuro) e as descrições dos READMEs semânticos. Nada aqui é escrito à
  * mão: a documentação acompanha os tokens automaticamente.
+ *
+ * Hoje só os componentes depreciados (páginas que foram para o Giro Hub) usam esta camada.
  */
 
 type RawValue = string | number | number[] | Record<string, string>;

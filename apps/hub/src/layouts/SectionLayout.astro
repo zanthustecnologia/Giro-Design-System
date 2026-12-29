@@ -1,0 +1,151 @@
+---
+/**
+ * Casca das seções com menu lateral (Fundamentos, Giro e IA): menu lateral fixo (desktop)
+ * ou seletor no topo (celular), trilha "Início / Seção / Página", título e "anterior /
+ * próximo". As páginas e os grupos vêm da seção (data/foundations.ts, data/ai-hub.ts).
+ */
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Layout from './Layout.astro';
+import type { Section } from './section';
+import '../styles/page.css';
+import '../styles/foundations.css';
+
+interface Props {
+  section: Section;
+  /** Página atual (slug das páginas da seção; vazio é a visão geral). */
+  slug: string;
+  /** Título da página (h1). Padrão: o nome no menu. */
+  title?: string;
+  /** Texto de abertura. Padrão: a descrição no menu. */
+  intro?: string;
+  /**
+   * Subpágina (ex.: um componente dentro de Tokens de componente): o nome dela na trilha.
+   * A página do menu (slug) vira um nível da trilha e o menu continua marcando ela.
+   */
+  subpage?: string;
+  /** Anterior e próximo próprios (padrão: as páginas da seção). */
+  pager?: { previous?: PagerLink; next?: PagerLink };
+}
+
+interface PagerLink {
+  label: string;
+  href: string;
+}
+
+const { section, slug } = Astro.props;
+const { title: SECTION_TITLE, pages: PAGES, href: hrefOf } = section;
+const page = PAGES.find((item) => item.slug === slug) ?? PAGES[0];
+const title = Astro.props.title ?? page.label;
+const intro = Astro.props.intro ?? page.description;
+const isOverview = slug === '';
+
+// Anterior e próximo pulam as páginas que ainda não existem.
+const ready = PAGES.filter((item) => item.ready);
+const position = ready.findIndex((item) => item.slug === slug);
+const toLink = (item?: (typeof ready)[number]) => item && { label: item.label, href: hrefOf(item.slug) };
+const { subpage } = Astro.props;
+const previous = Astro.props.pager ? Astro.props.pager.previous : toLink(ready[position - 1]);
+const next = Astro.props.pager ? Astro.props.pager.next : toLink(ready[position + 1]);
+
+// Trilha: Início / Seção / Página [/ Subpágina].
+const parents = isOverview ? [] : [{ label: SECTION_TITLE, href: hrefOf('') }];
+if (subpage) parents.push({ label: page.label, href: hrefOf(slug) });
+const current = subpage ?? (isOverview ? SECTION_TITLE : page.label);
+
+// Menu lateral: a visão geral sozinha e, embaixo, um bloco por grupo com o título.
+const navBlocks = [
+  { id: '', label: '', pages: PAGES.filter((item) => !item.group) },
+  ...section.groups.map((group) => ({ id: group.id, label: group.label, pages: PAGES.filter((item) => item.group === group.id) })),
+];
+---
+
+<Layout
+  title={isOverview ? `${SECTION_TITLE} — Giro Design System` : `${subpage ? `${subpage} — ` : ''}${page.label} — ${SECTION_TITLE} — Giro Design System`}
+  description={intro}
+>
+  <div class="doc fdoc">
+    <aside class="fnav" aria-label={SECTION_TITLE}>
+      <p class="fnav__heading">{SECTION_TITLE}</p>
+      {navBlocks.map((block) => (
+        <>
+          {block.label && <p class="fnav__group" id={`fnav-${block.id}`}>{block.label}</p>}
+          <ul class="fnav__list" aria-labelledby={block.label ? `fnav-${block.id}` : undefined}>
+            {block.pages.map((item) => (
+              <li>
+                {item.ready ? (
+                  <a
+                    class="fnav__link"
+                    href={hrefOf(item.slug)}
+                    aria-current={item.slug === slug ? (subpage ? 'true' : 'page') : undefined}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <span class="fnav__link fnav__link--soon">
+                    {item.label}
+                    <span class="fnav__soon">em breve</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </aside>
+
+    <main class="fdoc__main">
+      <header class="doc-intro">
+        <Breadcrumb parents={parents} current={current} />
+
+        <!-- Celular: o menu lateral vira um seletor acima do título. -->
+        <details class="fnav-mobile">
+          <summary>
+            <span class="fnav-mobile__label">{SECTION_TITLE}</span>
+            <span class="fnav-mobile__current">{page.label}</span>
+          </summary>
+          {navBlocks.map((block) => (
+            <>
+              {block.label && <p class="fnav__group">{block.label}</p>}
+              <ul class="fnav__list" aria-label={block.label || undefined}>
+                {block.pages.filter((item) => item.ready).map((item) => (
+                  <li>
+                    <a
+                      class="fnav__link"
+                      href={hrefOf(item.slug)}
+                      aria-current={item.slug === slug ? (subpage ? 'true' : 'page') : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </details>
+
+        <h1 class="doc-title">{title}</h1>
+        <p class="doc-text">{intro}</p>
+        <slot name="intro" />
+      </header>
+
+      <slot />
+
+      {(previous || next) && (
+        <nav class="pager" aria-label={`Páginas de ${SECTION_TITLE}`}>
+          {previous && (
+            <a class="pager__link" href={previous.href} rel="prev">
+              <span class="pager__hint">Anterior</span>
+              <span class="pager__name">{previous.label}</span>
+            </a>
+          )}
+          {next && (
+            <a class="pager__link pager__link--next" href={next.href} rel="next">
+              <span class="pager__hint">Próximo</span>
+              <span class="pager__name">{next.label}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </main>
+  </div>
+</Layout>

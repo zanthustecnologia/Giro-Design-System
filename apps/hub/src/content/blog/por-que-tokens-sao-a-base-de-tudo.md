@@ -2,8 +2,10 @@
 title: "Por que tokens de design são a base de tudo"
 description: "Como uma boa arquitetura de tokens elimina inconsistências, acelera o desenvolvimento e mantém design e código sincronizados."
 pubDate: 2026-05-05
-author: "Felipe Joaquim"
+author: src/content/authors/felipe-joaquim.json
 tags: ["tokens", "fundamentos", "boas-práticas"]
+category: fundamentos
+draft: true
 ---
 
 Se você já perdeu tempo caçando um valor de cor hardcoded espalhado por dezenas de arquivos, ou descobriu que o botão do mobile tinha um azul ligeiramente diferente do da web, você já sentiu na pele o problema que tokens de design resolvem.

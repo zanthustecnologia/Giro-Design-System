@@ -1,0 +1,61 @@
+---
+/**
+ * Grafismo de cada princípio: mesma linguagem dos cards (linha de 1px, monocromático).
+ * Só o elemento principal (.accent) ganha a cor da marca, e só no hover do card.
+ * Decorativo: aria-hidden.
+ */
+import type { PrincipleId } from '../data/principles';
+import '../styles/glyph.css';
+
+interface Props {
+  kind: PrincipleId;
+  class?: string;
+}
+
+const { kind, class: className } = Astro.props;
+---
+
+<svg class:list={['glyph', className]} viewBox="0 0 64 64" aria-hidden="true">
+  {kind === 'simplicidade' && (
+    <>
+      {/* Uma forma só, universal, e o essencial no centro. */}
+      <circle cx="32" cy="32" r="22" />
+      <circle class="solid accent" cx="32" cy="32" r="4" />
+    </>
+  )}
+
+  {kind === 'consistencia' && (
+    <>
+      {/* Peças iguais, alinhadas: funcionam em conjunto. */}
+      <rect class="soft" x="12.5" y="12.5" width="39" height="10" rx="5" />
+      <rect class="accent" x="12.5" y="27.5" width="39" height="10" rx="5" />
+      <rect class="soft" x="12.5" y="42.5" width="39" height="10" rx="5" />
+    </>
+  )}
+
+  {kind === 'qualidade' && (
+    <>
+      {/* Marcas de corte e mira: atenção a cada detalhe. */}
+      <path class="soft" d="M12.5 20.5v-8h8M43.5 12.5h8v8M51.5 43.5v8h-8M20.5 51.5h-8v-8" />
+      <rect x="20.5" y="20.5" width="23" height="23" />
+      <path class="accent" d="M32 25v14M25 32h14" />
+    </>
+  )}
+
+  {kind === 'empatia' && (
+    <>
+      {/* Duas pessoas, um ponto em comum. */}
+      <circle cx="24" cy="32" r="14" />
+      <circle cx="40" cy="32" r="14" />
+      <path class="solid accent" d="M32 20.51A14 14 0 0 1 32 43.49A14 14 0 0 1 32 20.51Z" />
+    </>
+  )}
+
+  {kind === 'evolucao' && (
+    <>
+      {/* O giro que cresce a cada volta. */}
+      <path d="M32 32A3 3 0 0 1 38 32A6 6 0 0 1 26 32A9 9 0 0 1 44 32A12 12 0 0 1 20 32A15 15 0 0 1 50 32" />
+      <circle class="solid accent" cx="50" cy="32" r="3" />
+    </>
+  )}
+</svg>

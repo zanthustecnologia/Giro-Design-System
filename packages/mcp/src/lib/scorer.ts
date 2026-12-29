@@ -44,65 +44,128 @@ export function scoreComponentsByQuery(
  * Used by scoreTokensByIntent to expand the search terms.
  */
 const INTENT_MAP: Record<string, string[]> = {
+  // Papel da cor
+  cor: ['color'],
+  color: ['color'],
+  texto: ['text'],
+  text: ['text'],
+  ícone: ['icon'],
+  icone: ['icon'],
+  icon: ['icon'],
+  fundo: ['background', 'surface'],
+  background: ['background', 'surface'],
+  superfície: ['surface'],
+  superficie: ['surface'],
+  surface: ['surface'],
+  card: ['surface', 'container'],
+  painel: ['surface', 'container'],
+  modal: ['surface', 'container', 'scrim'],
+  overlay: ['scrim'],
+  borda: ['border'],
+  border: ['border'],
+  divisor: ['border-subtle'],
+  foco: ['focus'],
+  focus: ['focus'],
+  botão: ['interactive'],
+  botao: ['interactive'],
+  button: ['interactive'],
+  ação: ['interactive'],
+  acao: ['interactive'],
+  hover: ['hover'],
+  pressionado: ['pressed'],
+  pressed: ['pressed'],
+  desabilitado: ['disabled'],
+  disabled: ['disabled'],
+  placeholder: ['placeholder'],
+  link: ['link', 'brand'],
+  // Intenção
   erro: ['alert'],
   error: ['alert'],
   alerta: ['alert'],
   sucesso: ['success'],
   success: ['success'],
-  primário: ['primary'],
-  primary: ['primary'],
-  brand: ['brand', 'primary'],
+  primário: ['primary', 'brand'],
+  primária: ['primary', 'brand'],
+  primaria: ['primary', 'brand'],
+  primary: ['primary', 'brand'],
+  marca: ['brand'],
+  brand: ['brand'],
   secundário: ['secondary'],
+  secundária: ['secondary'],
   secondary: ['secondary'],
-  neutro: ['neutral'],
-  neutral: ['neutral'],
-  espaçamento: ['spacing'],
-  spacing: ['spacing'],
-  borda: ['border'],
-  border: ['border'],
+  inverso: ['inverse'],
+  inverse: ['inverse'],
+  // Espaço
+  espaçamento: ['space'],
+  espacamento: ['space'],
+  spacing: ['space'],
+  padding: ['inset', 'container'],
+  interno: ['inset'],
+  gap: ['gap'],
+  entre: ['gap', 'stack'],
+  margem: ['stack'],
+  margin: ['stack'],
+  seção: ['container'],
+  secao: ['container'],
+  // Forma e tipo
   raio: ['radius'],
   radius: ['radius'],
-  pill: ['pill'],
   arredond: ['radius'],
+  pill: ['round'],
+  redondo: ['round'],
+  sombra: ['shadow'],
+  shadow: ['shadow'],
   tipografia: ['font'],
   typography: ['font'],
   fonte: ['font'],
+  peso: ['font-weight'],
   weight: ['font-weight'],
-  tamanho: ['font-size', 'spacing'],
-  verde: ['secondary', 'success'],
-  azul: ['primary', 'brand'],
-  vermelho: ['alert'],
-  fundo: ['high', 'light', 'background'],
-  background: ['high', 'light'],
-  texto: ['low', 'default'],
-  text: ['low', 'default'],
-  grande: ['64', '48', '32', 'lg'],
-  pequeno: ['4', '8', 'sm'],
-  médio: ['16', '24', 'md'],
+  título: ['heading', 'title'],
+  titulo: ['heading', 'title'],
+  heading: ['heading', 'title'],
+  corpo: ['body'],
+  body: ['body'],
+  animação: ['motion'],
+  animacao: ['motion'],
+  motion: ['motion'],
+  duração: ['duration'],
+  duracao: ['duration'],
+  // Tamanho
+  grande: ['lg', 'xl'],
+  large: ['lg', 'xl'],
+  pequeno: ['xs', 'sm'],
+  small: ['xs', 'sm'],
+  médio: ['md'],
+  medio: ['md'],
+  medium: ['md'],
 };
+
+// Palavras curtas e de ligação casam com quase tudo ("de" está em "default").
+const STOPWORDS = new Set(['de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'para', 'com', 'um', 'uma', 'of', 'the', 'for', 'and', 'in', 'on', 'to']);
 
 /**
  * Scores tokens by relevance to a natural language intent string.
- * Expands terms using the INTENT_MAP before scoring.
+ * Each term counts once if the token matches it or one of its INTENT_MAP expansions, so a
+ * token that satisfies every term of the intent ranks first; the number of matched
+ * expansions breaks ties.
  */
 export function scoreTokensByIntent(
   tokens: DesignToken[],
   intent: string,
   topN = 10,
 ): Array<{ token: DesignToken; score: number }> {
-  const terms = intent.toLowerCase().split(/\s+/);
-  const expandedTerms = new Set<string>(terms);
-  for (const term of terms) {
-    const mapped = INTENT_MAP[term];
-    if (mapped) mapped.forEach((m) => expandedTerms.add(m));
-  }
+  const terms = intent
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((term) => term.length > 1 && !STOPWORDS.has(term));
+  const expansions = terms.map((term) => [term, ...(INTENT_MAP[term] ?? [])]);
 
   return tokens
     .map((t) => {
       const haystack = `${t.name} ${t.category} ${t.value}`.toLowerCase();
-      const score = [...expandedTerms].reduce((acc, term) => {
-        return haystack.includes(term) ? acc + 1 : acc;
-      }, 0);
+      const matched = expansions.map((options) => options.filter((option) => haystack.includes(option)).length);
+      const satisfied = matched.filter((count) => count > 0).length;
+      const score = satisfied * 10 + matched.reduce((sum, count) => sum + count, 0);
       return { token: t, score };
     })
     .filter(({ score }) => score > 0)

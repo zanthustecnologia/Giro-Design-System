@@ -1,0 +1,61 @@
+---
+import TokenTiles from '../../components/foundations/TokenTiles.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+
+// Textos e regras dos READMEs de raio, borda, sombra e opacidade.
+const SECTIONS = [
+  {
+    id: 'raio',
+    title: 'Raio',
+    prefix: 'radius',
+    text: 'Quanto maior o elemento, maior o raio.',
+    rules: [
+      'Use o mesmo raio em todas as partes de um componente.',
+      '<code>full</code> é para elementos alongados (badges, chips, botões pílula); <code>round</code>, para elementos quadrados (avatares, botões de ícone).',
+    ],
+  },
+  {
+    id: 'borda',
+    title: 'Borda',
+    prefix: 'border.width',
+    text: 'Espessura das bordas, pelo papel de cada uma.',
+    rules: [
+      '<code>focus</code> e <code>medium</code> têm o mesmo valor, mas intenções diferentes: não troque um pelo outro.',
+    ],
+  },
+  {
+    id: 'sombra',
+    title: 'Sombra',
+    prefix: 'shadow',
+    text: 'Escolha pelo nível de elevação, não pela intensidade. Quanto mais perto do usuário, maior a sombra.',
+    rules: ['Não use <code>dialog</code> em elementos que não são modais.'],
+  },
+  {
+    id: 'opacidade',
+    title: 'Opacidade',
+    prefix: 'opacity',
+    text: 'Camadas de estado e de bloqueio sobre o conteúdo.',
+    rules: [
+      '<code>hover</code> e <code>pressed</code> são camadas de cor sobre o elemento, não a opacidade do elemento inteiro.',
+      '<code>disabled</code> pode ser aplicado direto como <code>opacity</code> do elemento.',
+      '<code>scrim</code> é só para bloquear a interação com o fundo, como atrás de um modal.',
+    ],
+  },
+];
+---
+
+<FoundationLayout
+  slug="forma"
+  intro="Raio, borda, sombra e opacidade definem a forma dos elementos e a profundidade da interface."
+>
+  {SECTIONS.map((section) => (
+    <section class="fsection" aria-labelledby={section.id}>
+      <h2 class="fsection__title" id={section.id}>{section.title}</h2>
+      <p class="fsection__text">{section.text}</p>
+      <TokenTiles prefix={section.prefix} />
+      <ul class="rules">
+        {section.rules.map((rule) => <li set:html={rule} />)}
+      </ul>
+    </section>
+  ))}
+</FoundationLayout>

@@ -1,0 +1,370 @@
+---
+/**
+ * Prévia de um componente no catálogo, na linguagem dos grafismos da home (TileArt):
+ * traço de 1px, monocromático, um objeto por desenho e um único destaque (.accent), a
+ * parte que define o componente, que fica azul no hover do card. Não é o componente de
+ * verdade: assim os complexos (Modal, Table, Toast) cabem sem portal nem dado de exemplo.
+ *
+ * Classes (catalog.css): .soft (traço claro), .solid (cheio), .dot, .on (traço sobre o
+ * cheio), .fill (fundo de superfície), .cut (recorte), .dashed, .accent.
+ */
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+
+/** Dias do Calendar: 7 colunas × 4 linhas. */
+const days = Array.from({ length: 28 }, (_, k) => ({ cx: 53 + (k % 7) * 9, cy: 42 + Math.floor(k / 7) * 9 }));
+
+/** Teclas do VirtualKeyboard: [quantidade, x inicial, y]. */
+const keys = (
+  [
+    [10, 30.5, 28.5],
+    [9, 35.5, 40.5],
+    [7, 45.5, 52.5],
+  ] as const
+).flatMap(([n, x0, y]) => Array.from({ length: n }, (_, i) => ({ x: x0 + i * 10, y })));
+
+/** Campo de texto comum (Search, Select, DatePicker, TextField). */
+const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
+---
+
+<svg class="cart" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+  {
+    name === 'Avatar' && (
+      <g>
+        <circle class="accent" cx="80" cy="48" r="24" />
+        <circle cx="80" cy="42" r="7.5" />
+        <path d="M66.5 64.5c2.5-7.5 7.5-11 13.5-11s11 3.5 13.5 11" />
+      </g>
+    )
+  }
+  {
+    name === 'Badge' && (
+      <g>
+        <rect x="60.5" y="30.5" width="36" height="36" rx="8" />
+        <path class="soft" d="M70.5 44.5h16M70.5 52.5h10" />
+        <circle class="cut" cx="96.5" cy="30.5" r="9.5" />
+        <circle class="solid accent" cx="96.5" cy="30.5" r="6.5" />
+      </g>
+    )
+  }
+  {
+    name === 'Button' && (
+      <g>
+        <rect class="solid accent" x="44" y="35" width="72" height="27" rx="6" />
+        <path class="on" d="M65.5 48.5h29" />
+      </g>
+    )
+  }
+  {
+    name === 'Calendar' && (
+      <g>
+        <rect x="44.5" y="18.5" width="71" height="62" rx="6" />
+        <path d="M52.5 29.5h24M98.5 27.5l-2 2 2 2M106.5 27.5l2 2-2 2" />
+        {days.map((day) => (
+          <circle class="dot" cx={day.cx} cy={day.cy} r="1.5" />
+        ))}
+        <circle class="solid accent" cx="71" cy="51" r="4.5" />
+      </g>
+    )
+  }
+  {
+    name === 'Callout' && (
+      <g>
+        <rect x="28.5" y="30.5" width="103" height="36" rx="6" />
+        <rect class="solid accent" x="33" y="36" width="3" height="25" rx="1.5" />
+        <circle cx="47" cy="42.5" r="4" />
+        <path d="M57.5 42.5h40" />
+        <path class="soft" d="M57.5 50.5h62M57.5 57.5h46" />
+      </g>
+    )
+  }
+  {
+    name === 'Card' && (
+      <g>
+        <rect class="accent" x="48.5" y="14.5" width="63" height="68" rx="8" />
+        <rect class="soft" x="54.5" y="20.5" width="51" height="26" rx="4" />
+        <path class="soft" d="M59.5 41.5l10-10 8 8 6-5 9 7" />
+        <path d="M54.5 56.5h32" />
+        <path class="soft" d="M54.5 64.5h48M54.5 71.5h36" />
+      </g>
+    )
+  }
+  {
+    name === 'Checkbox' && (
+      <g>
+        <rect class="solid accent" x="48" y="28" width="16" height="16" rx="4" />
+        <path class="on" d="M52 36.5l3 3 5.5-6" />
+        <path class="soft" d="M74.5 36.5h40" />
+        <rect x="48.5" y="52.5" width="15" height="15" rx="4" />
+        <path class="soft" d="M74.5 60.5h32" />
+      </g>
+    )
+  }
+  {
+    name === 'Chips' && (
+      <g>
+        <rect x="26.5" y="38.5" width="32" height="20" rx="10" />
+        <path class="soft" d="M34.5 48.5h16" />
+        <rect class="solid accent" x="63" y="38" width="35" height="21" rx="10.5" />
+        <path class="on" d="M71.5 48.5h18" />
+        <rect x="103.5" y="38.5" width="30" height="20" rx="10" />
+        <path class="soft" d="M111.5 48.5h14" />
+      </g>
+    )
+  }
+  {
+    name === 'Container' && (
+      <g>
+        <rect class="soft" x="28.5" y="16.5" width="103" height="64" rx="6" />
+        <rect class="dashed accent" x="44.5" y="24.5" width="71" height="48" rx="2" />
+        <path d="M52.5 34.5h32" />
+        <path class="soft" d="M52.5 42.5h52M52.5 49.5h44" />
+      </g>
+    )
+  }
+  {
+    name === 'DatePicker' && (
+      <g>
+        <rect {...FIELD} />
+        <path class="soft" d="M38.5 48.5h40" />
+        <g class="accent">
+          <rect x="108.5" y="41.5" width="14" height="13" rx="2" />
+          <path d="M108.5 45.5h14M112.5 39.5v4M118.5 39.5v4" />
+        </g>
+      </g>
+    )
+  }
+  {
+    name === 'Dialog' && (
+      <g>
+        <rect x="40.5" y="22.5" width="79" height="52" rx="8" />
+        <path d="M48.5 33.5h30" />
+        <path class="soft" d="M48.5 41.5h56" />
+        <rect x="70.5" y="55.5" width="20" height="12" rx="4" />
+        <rect class="solid accent" x="94" y="55" width="19" height="13" rx="4" />
+      </g>
+    )
+  }
+  {
+    name === 'Drawer' && (
+      <g>
+        <rect class="soft" x="24.5" y="18.5" width="111" height="60" rx="6" />
+        <path class="soft" d="M32.5 30.5h30M32.5 38.5h40" />
+        <rect class="fill accent" x="89.5" y="18.5" width="46" height="60" rx="6" />
+        <path d="M97.5 28.5h18M124.5 26.5l5 5M129.5 26.5l-5 5" />
+        <path class="soft" d="M97.5 38.5h28M97.5 45.5h22" />
+      </g>
+    )
+  }
+  {
+    name === 'FileUpload' && (
+      <g>
+        <rect class="dashed accent" x="32.5" y="20.5" width="95" height="56" rx="8" />
+        <path d="M80.5 54.5v-18M73.5 43.5l7-7 7 7" />
+        <path class="soft" d="M62.5 64.5h36" />
+      </g>
+    )
+  }
+  {
+    name === 'Filter' && (
+      <g>
+        <rect x="36.5" y="34.5" width="87" height="28" rx="6" />
+        <path class="accent" d="M45.5 42.5h14l-5.5 6.5v6l-3 1.5v-7.5z" />
+        <path class="soft" d="M67.5 48.5h28" />
+        <path d="M107.5 46.5l4 4 4-4" />
+      </g>
+    )
+  }
+  {
+    name === 'ListItem' && (
+      <g>
+        <rect x="32.5" y="16.5" width="95" height="64" rx="6" />
+        <path class="soft" d="M32.5 37.5h95M32.5 59.5h95" />
+        <circle cx="44" cy="27" r="4.5" />
+        <path class="soft" d="M54.5 27.5h40" />
+        <circle class="solid accent" cx="44" cy="48.5" r="4.5" />
+        <path d="M54.5 48.5h48" />
+        <circle cx="44" cy="70" r="4.5" />
+        <path class="soft" d="M54.5 70.5h34" />
+      </g>
+    )
+  }
+  {
+    name === 'Menu' && (
+      <g>
+        <rect x="40.5" y="16.5" width="79" height="64" rx="6" />
+        <path class="soft" d="M52.5 29.5h40" />
+        <rect class="accent" x="45.5" y="40.5" width="69" height="16" rx="4" />
+        <path d="M52.5 48.5h46" />
+        <path class="soft" d="M52.5 67.5h34" />
+      </g>
+    )
+  }
+  {
+    name === 'Modal' && (
+      <g>
+        <rect class="accent" x="34.5" y="16.5" width="91" height="64" rx="8" />
+        <path d="M42.5 27.5h32M112.5 24.5l5 5M117.5 24.5l-5 5" />
+        <path class="soft" d="M34.5 36.5h91" />
+        <rect class="soft dashed" x="42.5" y="44.5" width="75" height="28" rx="4" />
+      </g>
+    )
+  }
+  {
+    name === 'Popover' && (
+      <g>
+        <path
+          class="accent"
+          d="M44.5 18.5h71a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8h-29l-6.5 6.5-6.5-6.5h-29a8 8 0 0 1-8-8v-28a8 8 0 0 1 8-8z"
+        />
+        <path d="M46.5 30.5h32" />
+        <path class="soft" d="M46.5 39.5h56M46.5 47.5h40" />
+        <circle cx="80" cy="78" r="3" />
+      </g>
+    )
+  }
+  {
+    name === 'Quantity' && (
+      <g>
+        <rect x="40.5" y="34.5" width="79" height="28" rx="6" />
+        <path class="soft" d="M66.5 34.5v28M93.5 34.5v28" />
+        <path d="M48.5 48.5h10M76.5 48.5h7" />
+        <path class="accent" d="M101.5 48.5h10M106.5 43.5v10" />
+      </g>
+    )
+  }
+  {
+    name === 'Radio' && (
+      <g>
+        <circle cx="56" cy="36" r="8" />
+        <circle class="solid accent" cx="56" cy="36" r="4" />
+        <path class="soft" d="M72.5 36.5h40" />
+        <circle cx="56" cy="60" r="8" />
+        <path class="soft" d="M72.5 60.5h32" />
+      </g>
+    )
+  }
+  {
+    name === 'Search' && (
+      <g>
+        <rect {...FIELD} />
+        <g class="accent">
+          <circle cx="42" cy="47.5" r="5" />
+          <path d="M45.5 51l4 4" />
+        </g>
+        <path class="soft" d="M56.5 48.5h40" />
+        <path d="M116.5 45.5l6 6M122.5 45.5l-6 6" />
+      </g>
+    )
+  }
+  {
+    name === 'Select' && (
+      <g>
+        <rect {...FIELD} />
+        <path class="soft" d="M38.5 48.5h44" />
+        <path class="accent" d="M112.5 45.5l5 5 5-5" />
+      </g>
+    )
+  }
+  {
+    name === 'Switch' && (
+      <g>
+        <rect class="solid accent" x="56" y="36" width="48" height="24" rx="12" />
+        <circle class="fill" cx="92" cy="48" r="8" stroke="none" />
+      </g>
+    )
+  }
+  {
+    name === 'Table' && (
+      <g>
+        <rect x="28.5" y="18.5" width="103" height="60" rx="6" />
+        <path class="accent" d="M28.5 33.5h103" />
+        <path class="soft" d="M28.5 48.5h103M28.5 63.5h103" />
+        <path d="M36.5 26.5h20M70.5 26.5h20M104.5 26.5h18" />
+        <path
+          class="soft"
+          d="M36.5 41.5h24M70.5 41.5h14M104.5 41.5h20M36.5 56.5h18M70.5 56.5h22M104.5 56.5h12M36.5 71.5h28M70.5 71.5h12M104.5 71.5h18"
+        />
+      </g>
+    )
+  }
+  {
+    name === 'TextArea' && (
+      <g>
+        <rect x="28.5" y="22.5" width="103" height="52" rx="6" />
+        <path class="soft" d="M38.5 34.5h80M38.5 42.5h72M38.5 50.5h44" />
+        <path class="accent" d="M119.5 70.5l8-8M124.5 70.5l3-3" />
+      </g>
+    )
+  }
+  {
+    name === 'TextField' && (
+      <g>
+        <path d="M28.5 25.5h28" />
+        <rect {...FIELD} />
+        <path class="soft" d="M38.5 48.5h40" />
+        <path class="accent" d="M84.5 42.5v12" />
+      </g>
+    )
+  }
+  {
+    name === 'Toast' && (
+      <g>
+        <rect x="28.5" y="32.5" width="103" height="32" rx="8" />
+        <circle class="solid accent" cx="42" cy="48.5" r="5" />
+        <path d="M54.5 44.5h40M118.5 45.5l5 5M123.5 45.5l-5 5" />
+        <path class="soft" d="M54.5 52.5h52" />
+      </g>
+    )
+  }
+  {
+    name === 'ToggleButton' && (
+      <g>
+        <rect x="30.5" y="36.5" width="99" height="24" rx="6" />
+        <path class="solid accent" d="M36.5 36.5h27v24h-27a6 6 0 0 1-6-6v-12a6 6 0 0 1 6-6z" />
+        <path d="M96.5 36.5v24" />
+        <path class="on" d="M40.5 48.5h14" />
+        <path class="soft" d="M73.5 48.5h14M106.5 48.5h14" />
+      </g>
+    )
+  }
+  {
+    name === 'Tooltip' && (
+      <g>
+        <path
+          class="solid accent"
+          d="M50 24h60a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-24l-6 6-6-6h-24a6 6 0 0 1-6-6v-14a6 6 0 0 1 6-6z"
+        />
+        <path class="on" d="M56.5 37.5h47" />
+        <circle cx="80" cy="70" r="3" />
+      </g>
+    )
+  }
+  {
+    name === 'VerificationCode' && (
+      <g>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect class={i === 3 ? 'accent' : undefined} x={27.5 + i * 18} y="38.5" width="14" height="20" rx="4" />
+        ))}
+        {[0, 1, 2].map((i) => (
+          <circle class="solid" cx={34.5 + i * 18} cy="48.5" r="2" />
+        ))}
+        <path class="accent" d="M88.5 43.5v10" />
+      </g>
+    )
+  }
+  {
+    name === 'VirtualKeyboard' && (
+      <g>
+        <rect x="24.5" y="20.5" width="111" height="56" rx="6" />
+        {keys.map((key) => (
+          <rect class="soft" x={key.x} y={key.y} width="8" height="8" rx="2" />
+        ))}
+        <rect class="accent" x="50.5" y="64.5" width="59" height="6" rx="2" />
+      </g>
+    )
+  }
+</svg>

@@ -1,0 +1,313 @@
+/*
+ * Espaçamento na prática (Fundamentos). Diagramas no estilo de especificação, como em
+ * Espaçamento e tamanho: blocos com contorno de 1px e o espaço em hachura, sempre com o
+ * valor real do token. Monocromático e só tokens semânticos.
+ */
+
+.fsection > :is(.ladder, .hspec) {
+  margin-top: var(--space-stack-lg);
+}
+
+/* Hachura de 1px: a mesma da página Espaçamento e tamanho. */
+.sspec__space,
+.sspec__hgap,
+.ladder__bar,
+.hspec__demo,
+.inner-demo {
+  background: repeating-linear-gradient(-45deg, var(--color-border-default) 0 1px, transparent 1px 5px);
+}
+
+/* ===== DIAGRAMA VERTICAL (Proximidade) ===== */
+/* Duas colunas: o desenho e, à direita, o nome e o valor de cada espaço. */
+.sspec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.sspec--tags {
+  grid-template-columns: minmax(0, 1fr) 88px;
+  column-gap: var(--space-gap-sm);
+}
+
+.sspec__space {
+  display: block;
+}
+
+/* O rótulo fica centrado no espaço, mesmo quando o espaço é menor que o texto. */
+.sspec__tag {
+  display: flex;
+  align-items: center;
+  height: 0;
+  align-self: center;
+  overflow: visible;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.sspec__tag span {
+  margin-right: 4px;
+  color: var(--color-text-primary);
+}
+
+.sspec__block {
+  display: flex;
+  min-width: 0;
+}
+
+/* Blocos de conteúdo: linhas de texto e caixas com contorno, como um wireframe. */
+.sspec__block--title,
+.sspec__block--text,
+.sspec__block--label {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-primary);
+}
+
+.sspec__block--title {
+  width: 55%;
+  height: 14px;
+}
+
+.sspec__block--text {
+  width: 85%;
+  background: var(--color-border-strong);
+}
+
+.sspec__block--label {
+  width: 30%;
+  height: 8px;
+  background: var(--color-text-secondary);
+}
+
+/* Campo: rótulo e caixa juntos, como o TextField; o espaço entre eles é do componente. */
+.sspec__field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-stack-2xs);
+  min-width: 0;
+}
+
+.sspec__field-label {
+  width: 40%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-secondary);
+}
+
+.sspec__field-box {
+  height: 28px;
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+}
+
+/* A largura vem do token, no atributo style. */
+.sspec__hgap {
+  flex: none;
+}
+
+.sspec__block--actions {
+  justify-content: flex-end;
+}
+
+.sspec__button {
+  width: 64px;
+  height: 24px;
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+}
+
+.sspec__button--primary {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+}
+
+/* ===== ESCADA VERTICAL ===== */
+/* Cada linha mostra o espaço em tamanho real, à esquerda, com o token e o uso. */
+.ladder {
+  list-style: none;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.ladder__row {
+  display: grid;
+  grid-template-columns: 72px 96px 56px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-gap-md);
+  padding-block: var(--space-inset-md);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+}
+
+.ladder__bar {
+  display: block;
+  width: 100%;
+  border-block: var(--border-width-default) solid var(--color-border-strong);
+}
+
+.ladder__token {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  color: var(--color-text-primary);
+}
+
+.ladder__value {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  color: var(--color-text-secondary);
+}
+
+.ladder__relation {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.ladder__example {
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+/* ===== ESCADA HORIZONTAL ===== */
+.hspec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+  list-style: none;
+}
+
+/* A faixa do desenho tem a mesma altura em todos os cards, para o texto ficar alinhado. */
+.hspec__row {
+  display: grid;
+  grid-template-rows: 48px auto;
+  align-content: start;
+  gap: var(--space-stack-md);
+  padding: var(--space-container-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+/* O espaço entre os itens é o token real; a hachura aparece só nos vãos. */
+.hspec__demo {
+  display: flex;
+  align-self: center;
+  justify-self: start;
+}
+
+.hspec__item {
+  display: block;
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+}
+
+/* Ícone e texto: um quadrado de 20px e uma linha de texto. */
+.hspec__demo--tight {
+  align-items: center;
+}
+
+.hspec__demo--tight .hspec__item:first-child {
+  width: 20px;
+  height: 20px;
+}
+
+/* A linha de texto tem a altura do ícone, para a hachura aparecer só no vão entre os dois. */
+.hspec__demo--tight .hspec__item:last-child {
+  width: 96px;
+  height: 20px;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--color-text-primary), var(--color-text-primary)) center / 100% 10px no-repeat,
+    var(--color-surface-default);
+}
+
+.hspec__demo--fields .hspec__item {
+  width: 72px;
+  height: 28px;
+}
+
+.hspec__demo--cards .hspec__item {
+  width: 64px;
+  height: 48px;
+  border-radius: var(--radius-md);
+}
+
+.hspec__demo--columns .hspec__item {
+  width: 120px;
+  height: 48px;
+  border-radius: var(--radius-md);
+}
+
+.hspec__demo--columns .hspec__item:last-child {
+  width: 56px;
+}
+
+.hspec__info {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-gap-xs);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+}
+
+.hspec__relation {
+  grid-column: 1 / -1;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+/* ===== DENTRO DOS BLOCOS ===== */
+/* O card com o padding real; a hachura é o espaço interno. */
+.inner-demo {
+  display: block;
+  width: min(100%, 240px);
+  margin-inline: auto;
+  border: var(--border-width-default) solid var(--color-text-secondary);
+  border-radius: var(--radius-lg);
+}
+
+.inner-demo__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+  background: var(--color-surface-default);
+}
+
+.inner-demo__content .sspec__block--title {
+  width: 60%;
+}
+
+@media (max-width: 960px) {
+  .ladder__row {
+    grid-template-columns: 56px 88px 48px minmax(0, 1fr);
+    row-gap: var(--space-stack-2xs);
+  }
+
+  .ladder__example {
+    grid-column: 4;
+  }
+}
+
+@media (max-width: 760px) {
+  .hspec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ladder__row {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+
+  .ladder__relation,
+  .ladder__example {
+    grid-column: 2 / -1;
+  }
+}

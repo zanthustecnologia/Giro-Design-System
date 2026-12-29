@@ -1,0 +1,48 @@
+---
+import ComponentSwitch from '../../../components/foundations/ComponentSwitch';
+import TokenTable from '../../../components/foundations/TokenTable.astro';
+import FoundationLayout from '../../../layouts/FoundationLayout.astro';
+import { components, type ComponentContract } from '../../../lib/componentTokens';
+
+export function getStaticPaths() {
+  return components.map((component, index) => ({
+    params: { slug: component.slug },
+    props: { component, previous: components[index - 1], next: components[index + 1] },
+  }));
+}
+
+interface Props {
+  component: ComponentContract;
+  previous?: ComponentContract;
+  next?: ComponentContract;
+}
+
+const { component, previous, next } = Astro.props;
+const link = (item?: ComponentContract) => item && { label: item.label, href: item.href };
+---
+
+<FoundationLayout
+  slug="componentes"
+  subpage={component.label}
+  title={component.label}
+  intro={`${component.count} tokens. Cada um aponta para um token semântico: o valor muda com o tema e com a marca, o nome não.`}
+  pager={{ previous: link(previous), next: link(next) }}
+>
+  <!-- Troca de componente sem voltar à lista: escolher no Select já abre a página. -->
+  <div class="cswitch">
+    <ComponentSwitch
+      client:load
+      items={components.map(({ label, href }) => ({ label, href }))}
+      current={component.href}
+    />
+  </div>
+
+  {component.groups.map((group) => (
+    <section class="fsection" aria-labelledby={`parte-${group.part ?? 'geral'}`}>
+      <h2 class="fsection__title" id={`parte-${group.part ?? 'geral'}`}>
+        {group.part ? <code class="fsection__code">{group.part}</code> : 'Geral'}
+      </h2>
+      <TokenTable tokens={group.tokens} layer="component" themed relativeTo={component.name} usage="reference" />
+    </section>
+  ))}
+</FoundationLayout>

@@ -1,0 +1,129 @@
+---
+/**
+ * Cursor próprio do Hub: um anel fino que segue o mouse e, sobre um card, vira a moldura
+ * de seleção do Figma (moldura reta, 4 alças, cor da marca). Sobre links e botões, cresce.
+ *
+ * Só em mouse (pointer fine). Em campos de texto o cursor do sistema volta. Com
+ * "reduzir movimento", acompanha o mouse sem atraso e sem animação.
+ */
+import '../styles/cursor.css';
+---
+
+<div class="cursor is-hidden" aria-hidden="true">
+  <div class="cursor__shape">
+    <span class="cursor__handle cursor__handle--tl"></span>
+    <span class="cursor__handle cursor__handle--tr"></span>
+    <span class="cursor__handle cursor__handle--bl"></span>
+    <span class="cursor__handle cursor__handle--br"></span>
+  </div>
+  <div class="cursor__dot"></div>
+</div>
+
+<script>
+  // Cards que viram moldura de seleção.
+  const CARD = '.tile, .post-card, .news__item';
+  // Demais alvos clicáveis: o anel só cresce.
+  const LINK = 'a, button, [role="button"], summary, label[for]';
+  // Onde o cursor do sistema volta (o CSS faz o mesmo).
+  const NATIVE = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
+  const root = document.documentElement;
+  const cursor = document.querySelector<HTMLElement>('.cursor');
+  const shape = cursor?.querySelector<HTMLElement>('.cursor__shape');
+  const dot = cursor?.querySelector<HTMLElement>('.cursor__dot');
+  const header = document.querySelector<HTMLElement>('.header');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (finePointer && cursor && shape && dot) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    root.classList.add('has-cursor');
+
+    const mouse = { x: -100, y: -100 };
+    const cur = { x: -100, y: -100, w: 32, h: 32, r: 16, s: 1 };
+    let card: Element | null = null;
+    let link: Element | null = null;
+    let pressed = false;
+    let running = false;
+
+    const target = () => {
+      // Ao clicar, o anel encolhe um pouco (a escala é aplicada a partir do centro).
+      const s = pressed ? 0.85 : 1;
+      if (card) {
+        // Como no Figma: moldura reta, com as alças nos cantos, um pouco fora do card.
+        const rect = card.getBoundingClientRect();
+        return { x: rect.left - 6, y: rect.top - 6, w: rect.width + 12, h: rect.height + 12, r: 0, s: 1 };
+      }
+      const size = link ? 44 : 32;
+      return { x: mouse.x - size / 2, y: mouse.y - size / 2, w: size, h: size, r: size / 2, s };
+    };
+
+    const frame = () => {
+      const t = target();
+      const k = reduced.matches ? 1 : 0.22;
+      let moving = false;
+      for (const key of ['x', 'y', 'w', 'h', 'r', 's'] as const) {
+        const d = t[key] - cur[key];
+        const min = key === 's' ? 0.001 : 0.1;
+        cur[key] = Math.abs(d) < min ? t[key] : cur[key] + d * k;
+        if (cur[key] !== t[key]) moving = true;
+      }
+      // A escala vem depois do translate: encolhe no lugar, sem deslocar o anel.
+      shape.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0) scale(${cur.s})`;
+      shape.style.width = `${cur.w}px`;
+      shape.style.height = `${cur.h}px`;
+      shape.style.borderRadius = `${cur.r}px`;
+      // A moldura passa por trás do header: corta o que fica acima da borda de baixo dele.
+      // (O polígono vai 12px além da caixa para manter as alças, que ficam para fora.)
+      const headerBottom = card ? (header?.getBoundingClientRect().bottom ?? 0) : 0;
+      const clipTop = Math.max(0, headerBottom - cur.y);
+      shape.style.clipPath = clipTop
+        ? `polygon(-12px ${clipTop}px, calc(100% + 12px) ${clipTop}px, calc(100% + 12px) calc(100% + 12px), -12px calc(100% + 12px))`
+        : '';
+      dot.style.transform = `translate3d(${mouse.x - 2}px, ${mouse.y - 2}px, 0)`;
+      // A moldura segue o card na rolagem: enquanto houver card, o laço continua.
+      running = moving || card !== null;
+      if (running) requestAnimationFrame(frame);
+    };
+
+    const kick = () => {
+      if (!running) {
+        running = true;
+        requestAnimationFrame(frame);
+      }
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        cursor.classList.remove('is-hidden');
+        kick();
+      },
+      { passive: true },
+    );
+
+    document.addEventListener('pointerover', (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      const native = el?.closest(NATIVE) ?? null;
+      card = native ? null : (el?.closest(CARD) ?? null);
+      link = native || card ? null : (el?.closest(LINK) ?? null);
+      cursor.classList.toggle('is-native', native !== null);
+      cursor.classList.toggle('is-card', card !== null);
+      cursor.classList.toggle('is-link', link !== null);
+      // No card azul de React, o ponto (que fica dentro do card) troca de cor.
+      cursor.classList.toggle('is-on-brand', card?.matches('.tile--react') ?? false);
+      kick();
+    });
+
+    const press = (down: boolean) => {
+      pressed = down;
+      kick();
+    };
+    document.addEventListener('pointerdown', () => press(true));
+    document.addEventListener('pointerup', () => press(false));
+    window.addEventListener('blur', () => press(false));
+    root.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
+    window.addEventListener('scroll', kick, { passive: true });
+  }
+</script>

@@ -1,0 +1,197 @@
+---
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+const QUESTIONS = [
+  { title: 'Onde estou?', text: 'O item do menu marcado e o título da página dizem o lugar, com o mesmo nome.' },
+  { title: 'Para onde posso ir?', text: 'O menu mostra as seções; a página mostra o que dá para fazer ali.' },
+  { title: 'Como volto?', text: 'O caminho até a página e o voltar do navegador levam ao lugar de antes, como estava.' },
+];
+
+const LEVELS = [
+  { level: 'Seção', example: 'Vendas, Produtos, Clientes', arrive: 'Pelo menu lateral.', back: 'É o topo: não há para onde voltar.' },
+  { level: 'Lista', example: 'Pedidos de venda', arrive: 'Pelo item do menu ou pela visão geral da seção.', back: 'Pelo menu.' },
+  { level: 'Detalhe', example: 'Pedido 10482', arrive: 'Pela linha da lista.', back: 'Pelo caminho ou pelo voltar, com os filtros da lista no lugar.' },
+  { level: 'Edição', example: 'Editar o endereço de entrega', arrive: 'Pela ação no detalhe.', back: 'Salvar ou cancelar devolve ao detalhe.' },
+];
+
+const CONTAINERS = [
+  { name: 'Drawer', when: 'Detalhe ou edição rápida, mantendo a lista à vista.', example: 'Ver um pedido sem perder a posição na lista.' },
+  { name: 'Modal', when: 'Tarefa curta e focada, que precisa terminar antes de seguir.', example: 'Informar o motivo de um cancelamento.' },
+  { name: 'Página', when: 'Tarefa longa, com endereço próprio, que pode ser compartilhada ou retomada.', example: 'Cadastrar um produto com fotos, preços e impostos.' },
+];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Lugar',
+    [
+      'O item do menu e o título da página têm o mesmo nome.',
+      'O item atual está marcado, também para o leitor de tela.',
+      'Do terceiro nível em diante, o caminho aparece acima do título.',
+    ],
+  ],
+  [
+    'Caminho',
+    [
+      'Voltar do navegador funciona e mantém filtros e página.',
+      'O endereço muda com a aba, os filtros e o registro aberto.',
+      'Drawer, Modal ou página escolhidos pelo tamanho da tarefa.',
+    ],
+  ],
+  [
+    'Elementos',
+    [
+      'Navegar é link; agir é botão.',
+      'Links externos avisam que abrem em outra aba.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="navegacao"
+  intro="Navegação é como a pessoa se localiza e se move no produto. Num produto com dezenas de páginas, ela precisa saber onde está, para onde pode ir e como voltar, sem pensar nisso."
+>
+  <section class="fsection" aria-labelledby="perguntas">
+    <h2 class="fsection__title" id="perguntas">Três perguntas</h2>
+    <p class="fsection__text">
+      Em qualquer página, a pessoa responde a estas três perguntas sem procurar. Se uma delas falha, ela se perde.
+    </p>
+    <ol class="a11y-principles a11y-principles--three">
+      {QUESTIONS.map((item, index) => (
+        <li class="a11y-principle">
+          <span class="a11y-principle__index">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="a11y-principle__title">{item.title}</h3>
+          <p class="a11y-principle__text">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fsection" aria-labelledby="niveis">
+    <h2 class="fsection__title" id="niveis">Níveis</h2>
+    <p class="fsection__text">
+      Um produto se organiza em até quatro níveis. Cada nível tem um jeito de chegar e um jeito de voltar, sempre o mesmo.
+    </p>
+    <table class="gtable gtable--four">
+      <thead>
+        <tr>
+          <th scope="col">Nível</th>
+          <th scope="col">Exemplo</th>
+          <th scope="col">Como chegar</th>
+          <th scope="col">Como voltar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {LEVELS.map((row) => (
+          <tr>
+            <th scope="row">{row.level}</th>
+            <td data-label="Exemplo">{row.example}</td>
+            <td data-label="Como chegar">{row.arrive}</td>
+            <td data-label="Como voltar">{row.back}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>Quatro níveis bastam. Se precisar de um quinto, a tarefa provavelmente cabe num Drawer ou numa aba.</li>
+      <li>Do terceiro nível em diante, mostre o caminho acima do título: “Vendas / Pedidos / Pedido 10482”.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="menu">
+    <h2 class="fsection__title" id="menu">Menu lateral</h2>
+    <p class="fsection__text">
+      O menu lateral é o mapa do produto. Ele fica no mesmo lugar em todas as páginas e mostra onde a pessoa está.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Oito itens soltos, com nomes de sistema. A pessoa lê a lista toda a cada vez, e “Cadastros” não diz o que tem dentro.">
+        <span class="pnav">
+          {['Cadastros', 'Movimentos', 'Consultas', 'Rotinas', 'Parâmetros', 'Utilitários', 'Integrações', 'Relatórios'].map((name) => (
+            <span class="pnav__item">{name}</span>
+          ))}
+        </span>
+      </DoDont>
+      <DoDont good text="Poucos grupos, com o nome do que a pessoa gerencia. O item atual fica marcado, com o mesmo nome do título da página.">
+        <span class="pnav">
+          <span class="pnav__item">Vendas</span>
+          <span class="pnav__item pnav__item--current">Pedidos</span>
+          <span class="pnav__item">Produtos</span>
+          <span class="pnav__item">Clientes</span>
+          <span class="pnav__item">Financeiro</span>
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Até sete itens no primeiro nível. Mais do que isso, agrupe.</li>
+      <li>Nomes pelo que a pessoa gerencia (“Pedidos”, “Clientes”), não pelo tipo de tela do sistema (“Cadastros”, “Movimentos”).</li>
+      <li>O item atual fica marcado com <code>aria-current="page"</code>, não só com cor.</li>
+      <li>Nas larguras menores, o menu vai para um <code>Drawer</code>. Veja <a href="/fundamentos/layout#adaptar">Layout</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="onde-abrir">
+    <h2 class="fsection__title" id="onde-abrir">Drawer, Modal ou página</h2>
+    <p class="fsection__text">
+      Onde a tarefa abre depende do tamanho dela e de quanto a pessoa precisa ver o que estava antes.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Onde</th>
+          <th scope="col">Quando</th>
+          <th scope="col">Exemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {CONTAINERS.map((row) => (
+          <tr>
+            <th scope="row">{row.name === 'Página' ? row.name : <code>{row.name}</code>}</th>
+            <td data-label="Quando">{row.when}</td>
+            <td data-label="Exemplo">{row.example}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="rules">
+      <li>Nunca um Modal em cima de outro. Se a tarefa precisa de um segundo passo, ela é uma página.</li>
+      <li>Formulário com mais de uma rolagem não cabe num Modal: use um Drawer ou uma página.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="abas-etapas">
+    <h2 class="fsection__title" id="abas-etapas">Abas e etapas</h2>
+    <p class="fsection__text">
+      Abas mostram partes do mesmo assunto; etapas dividem uma tarefa longa. As duas reduzem o que aparece de uma vez.
+    </p>
+    <ul class="rules">
+      <li>Abas para vistas do mesmo registro, em qualquer ordem: “Dados”, “Pedidos”, “Histórico”. Trocar de aba não perde o que foi digitado.</li>
+      <li>Etapas só quando cada uma depende da anterior. Mostre a posição (“Etapa 2 de 4”) e deixe voltar sem perder dados.</li>
+      <li>Para duas ou três vistas do mesmo conteúdo, como lista e grade, use <code>ToggleButton</code>. Na <code>TableV2</code>, a prop <code>viewToggle</code>.</li>
+      <li>O Giro ainda não tem <code>Tabs</code>, <code>Breadcrumb</code> nem <code>Stepper</code>. Se o seu produto precisa, peça pelo <a href="/contribua">Contribua</a>.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="links">
+    <h2 class="fsection__title" id="links">Links, botões e voltar</h2>
+    <p class="fsection__text">
+      O navegador já sabe navegar. Quando a interface respeita isso, o voltar, a nova aba e o favorito funcionam sozinhos.
+    </p>
+    <ul class="rules">
+      <li>Navegar é link (<code>a</code>); agir é botão (<code>Button</code>). Um botão que leva a outra página quebra o “abrir em nova aba”.</li>
+      <li>O endereço muda com a aba, os filtros e o registro aberto. Assim o voltar e o link compartilhado levam ao mesmo lugar.</li>
+      <li>Voltar do navegador nunca perde dados sem avisar. Veja <a href="/fundamentos/acoes-destrutivas#descartar">Descartar alterações</a>.</li>
+      <li>Links abrem na mesma aba. Os externos avisam que abrem em outra, também para o leitor de tela.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar uma página ou um fluxo.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

@@ -1,0 +1,108 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CatalogFilter from '../components/catalog/CatalogFilter';
+import ComponentArt from '../components/catalog/ComponentArt.astro';
+import { FLUTTER_ONLY } from '../data/components';
+import Layout from '../layouts/Layout.astro';
+import { catalog } from '../lib/catalog';
+import '../styles/page.css';
+import '../styles/start.css';
+import '../styles/catalog.css';
+
+/*
+ * Catálogo de componentes em cards: prévia em desenho de linha, para que serve e se
+ * está disponível no React e no Flutter. Os dados ficam em data/components.ts.
+ */
+const inFlutter = catalog.filter((item) => item.flutterAvailable).length;
+---
+
+<Layout
+  title="Componentes — Giro Design System"
+  description="Os componentes do Giro e a disponibilidade de cada um no React e no Flutter."
+>
+  <main class="doc">
+    <header class="doc-intro">
+      <Breadcrumb current="Componentes" />
+      <h1 class="doc-title">Componentes</h1>
+      <p class="doc-text">
+        Os {catalog.length} componentes do Giro estão no React; {inFlutter} deles já estão no Flutter com o visual do
+        Giro. As props e os exemplos ficam no Storybook e no Widgetbook.
+      </p>
+    </header>
+
+    <div class="catbar">
+      <CatalogFilter client:load />
+      <p class="catbar__meta">
+        <span data-catalog-count aria-live="polite">{catalog.length} componentes</span>
+        <span class="catlegend" aria-hidden="true">
+          <span class="cavail cavail--yes">Disponível</span>
+          <span class="cavail cavail--no">Ainda não</span>
+        </span>
+      </p>
+    </div>
+
+    <ul class="cgrid">
+      {
+        catalog.map((item) => (
+          <li
+            class="ccard"
+            data-catalog-item
+            data-search={`${item.name} ${item.summary}`}
+            data-react="true"
+            data-flutter={String(item.flutterAvailable)}
+          >
+            <div class="ccard__preview">
+              <ComponentArt name={item.name} />
+            </div>
+            <div class="ccard__body">
+              <h2 class="ccard__title">{item.name}</h2>
+              <p class="ccard__text">{item.summary}</p>
+              <ul class="ccard__platforms" aria-label="Disponibilidade">
+                <li class="cavail cavail--yes">
+                  React<span class="sr-only">: disponível</span>
+                </li>
+                <li class={`cavail ${item.flutterAvailable ? 'cavail--yes' : 'cavail--no'}`}>
+                  Flutter<span class="sr-only">: {item.flutterAvailable ? 'disponível' : 'ainda não'}</span>
+                </li>
+              </ul>
+              <p class="ccard__links">
+                <a class="start-link" href={item.storybookHref}>
+                  Storybook<span class="sr-only">: {item.name}</span>
+                </a>
+                {item.flutterAvailable && item.widgetbookHref && (
+                  <a class="start-link" href={item.widgetbookHref}>
+                    Widgetbook<span class="sr-only">: {item.name}</span>
+                  </a>
+                )}
+                {item.tokensHref && (
+                  <a class="start-link" href={item.tokensHref}>
+                    Tokens<span class="sr-only"> de {item.name}</span>
+                  </a>
+                )}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="catempty" data-catalog-empty hidden>Nenhum componente encontrado.</p>
+
+    <section class="catsection" aria-labelledby="nomes">
+      <h2 class="start-heading" id="nomes">Um nome em todas as plataformas</h2>
+      <p class="catsection__text">
+        Cada componente tem um nome oficial, igual no Figma e no React. No Flutter, o componente do Giro leva o
+        prefixo <code>Giro</code>: <code>Button</code> no React é <code>GiroButton</code> no Flutter.
+      </p>
+    </section>
+
+    <section class="catsection" aria-labelledby="so-flutter">
+      <h2 class="start-heading" id="so-flutter">Só no Flutter</h2>
+      <p class="catsection__text">
+        Widgets do Material que o Flutter usa e ainda não têm versão do Giro, por isso ficam fora do catálogo:
+      </p>
+      <ul class="cflutter">
+        {FLUTTER_ONLY.map((widget) => <li><code>{widget}</code></li>)}
+      </ul>
+    </section>
+  </main>
+</Layout>

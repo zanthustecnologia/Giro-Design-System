@@ -1,0 +1,61 @@
+---
+/**
+ * Onde o tema e a marca trocam: um token de componente aponta para um semântico, e o
+ * semântico aponta para um core diferente em cada tema. A marca troca o valor do core.
+ * Os nomes e os valores vêm dos JSON dos tokens.
+ */
+import { chain, resolvedValue, type Theme } from '../../lib/tokens';
+
+const COMPONENT = 'button.outlined.color.default';
+const short = (path: string) => path.replace(/^color\./, '');
+
+const [, semantic] = chain(COMPONENT);
+const targets = (['light', 'dark'] as Theme[]).map((theme) => {
+  const path = chain(semantic, theme).find((step) => step.startsWith('color.brand.')) ?? '';
+  return { theme, label: theme === 'light' ? 'claro' : 'escuro', path, value: resolvedValue(path) };
+});
+---
+
+<figure class="tlayers">
+  <div class="tlayers__body">
+    <div class="tlayers__col">
+      <span class="tlayers__layer">Componente</span>
+      <span class="tlayers__node"><code>{COMPONENT}</code></span>
+      <span class="tlayers__note">Usado pelo componente. Não muda.</span>
+    </div>
+
+    <svg class="tlayers__link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50H100" />
+    </svg>
+
+    <div class="tlayers__col">
+      <span class="tlayers__layer">Semântico</span>
+      <span class="tlayers__node"><code>{semantic}</code></span>
+      <span class="tlayers__note tlayers__note--mark"><span class="tlayers__mark">1</span>O tema escolhe a referência.</span>
+    </div>
+
+    <svg class="tlayers__link tlayers__link--fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50H50M50 26V74M50 26H100" />
+      <path class="tlayers__dashed" d="M50 74H100" />
+    </svg>
+
+    <div class="tlayers__col">
+      <span class="tlayers__layer">Core</span>
+      <div class="tlayers__brand">
+        {targets.map((target) => (
+          <span class="tlayers__node tlayers__node--brand">
+            <span class="tlayers__swatch" style={`background: ${target.value}`} aria-hidden="true" />
+            <code>{short(target.path)}</code>
+            <span class="tlayers__theme">{target.label}</span>
+          </span>
+        ))}
+      </div>
+      <span class="tlayers__note tlayers__note--mark"><span class="tlayers__mark">2</span>A marca do produto troca o valor.</span>
+    </div>
+  </div>
+  <figcaption class="tlayers__caption">
+    O botão contornado usa <code>{semantic}</code>. No claro ele aponta para{' '}
+    <code>{short(targets[0].path)}</code>; no escuro, para <code>{short(targets[1].path)}</code>. Um produto com outra
+    marca troca só esses valores, e o botão acompanha nos dois temas.
+  </figcaption>
+</figure>

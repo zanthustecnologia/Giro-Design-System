@@ -1,0 +1,147 @@
+/*
+ * Giro e IA (/ia e subpáginas): a personalidade guiando a página e os cartões dos caminhos.
+ * O resto vem de foundations.css (seções), start.css (cartões e código) e ai.css (texto).
+ * Só tokens semânticos.
+ */
+
+/* ===== A PERSONALIDADE NA PÁGINA (PersonaGuide) ===== */
+.aihub__guide {
+  margin-top: var(--space-stack-lg);
+}
+
+.pguide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-lg);
+  max-width: 720px;
+  min-height: 88px;
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+}
+
+.pguide__core {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-icon-brand);
+}
+
+.pguide__say {
+  min-height: 3lh;
+  font-size: var(--font-size-body-lg);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+/* ===== CAMINHOS ===== */
+.aihub__paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gap-sm);
+  margin-top: var(--space-stack-md);
+  list-style: none;
+}
+
+.aipath {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-stack-xs);
+  height: 100%;
+  padding: var(--space-inset-lg) var(--space-inset-lg) calc(var(--space-inset-lg) + 24px);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.aipath:hover {
+  border-color: var(--color-border-brand);
+}
+
+.aipath:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+.aipath__audience {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.aipath__title {
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-title-strong);
+}
+
+.aipath__text {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.aipath__icon {
+  position: absolute;
+  right: var(--space-inset-lg);
+  bottom: var(--space-inset-lg);
+  color: var(--color-icon-secondary);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.aipath:hover .aipath__icon {
+  color: var(--color-icon-brand);
+  transform: translateX(2px);
+}
+
+.aihub__work {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--space-stack-md);
+}
+
+/* ===== EXEMPLOS (Usar com IA) ===== */
+.aihub__tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-sm);
+  margin-top: var(--space-stack-md);
+}
+
+/* ===== TABELAS DE ARQUIVOS E O QUE A CONFERÊNCIA VÊ ===== */
+.aihub__files code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .aihub__paths,
+  .aihub__work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pguide {
+    align-items: flex-start;
+    gap: var(--space-gap-md);
+  }
+}
+
+/* ===== CÓDIGO E EXEMPLOS ===== */
+.aihub__code {
+  max-width: 760px;
+  margin-top: var(--space-stack-sm);
+}
+
+.aihub__example + .aihub__example {
+  margin-top: var(--space-container-md);
+}
+
+.aitext + .cmap {
+  margin-top: var(--space-stack-md);
+}

@@ -1,0 +1,44 @@
+/*
+ * Tamanho do texto (botão "Aa" do header, TextSizeToggle). Os tokens do Giro estão em px,
+ * então o Hub multiplica os primitivos de tamanho de fonte e de entrelinha por um fator.
+ * Os semânticos (body, label, heading…) e os componentes do Giro apontam para eles e
+ * crescem juntos. Aplicado antes da pintura pelo script inline do Layout.
+ */
+html[data-text-size='125'] {
+  --hub-text-scale: 1.25;
+}
+
+html[data-text-size='150'] {
+  --hub-text-scale: 1.5;
+}
+
+html[data-text-size] {
+  --font-size-12: calc(12px * var(--hub-text-scale));
+  --font-size-14: calc(14px * var(--hub-text-scale));
+  --font-size-16: calc(16px * var(--hub-text-scale));
+  --font-size-18: calc(18px * var(--hub-text-scale));
+  --font-size-20: calc(20px * var(--hub-text-scale));
+  --font-size-24: calc(24px * var(--hub-text-scale));
+  --font-size-28: calc(28px * var(--hub-text-scale));
+  --font-size-32: calc(32px * var(--hub-text-scale));
+  --font-size-40: calc(40px * var(--hub-text-scale));
+  --font-size-48: calc(48px * var(--hub-text-scale));
+  --font-size-64: calc(64px * var(--hub-text-scale));
+  --font-size-96: calc(96px * var(--hub-text-scale));
+  --font-line-height-2: calc(2px * var(--hub-text-scale));
+  --font-line-height-4: calc(4px * var(--hub-text-scale));
+  --font-line-height-6: calc(6px * var(--hub-text-scale));
+  --font-line-height-8: calc(8px * var(--hub-text-scale));
+  --font-line-height-12: calc(12px * var(--hub-text-scale));
+  --font-line-height-16: calc(16px * var(--hub-text-scale));
+  --font-line-height-20: calc(20px * var(--hub-text-scale));
+  --font-line-height-24: calc(24px * var(--hub-text-scale));
+  --font-line-height-28: calc(28px * var(--hub-text-scale));
+  --font-line-height-32: calc(32px * var(--hub-text-scale));
+  --font-line-height-40: calc(40px * var(--hub-text-scale));
+  --font-line-height-48: calc(48px * var(--hub-text-scale));
+  --font-line-height-56: calc(56px * var(--hub-text-scale));
+  --font-line-height-64: calc(64px * var(--hub-text-scale));
+  --font-line-height-72: calc(72px * var(--hub-text-scale));
+  --font-line-height-96: calc(96px * var(--hub-text-scale));
+}

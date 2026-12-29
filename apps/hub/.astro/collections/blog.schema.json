@@ -13,8 +13,53 @@
       "format": "date-time"
     },
     "author": {
-      "default": "Time Giro DS",
-      "type": "string"
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "collection": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "collection"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string"
+            },
+            "collection": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "slug",
+            "collection"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "release",
+        "guia",
+        "fundamentos",
+        "bastidores"
+      ]
     },
     "tags": {
       "default": [],
@@ -33,6 +78,27 @@
     "coverAlt": {
       "type": "string"
     },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "package",
+          "version"
+        ]
+      }
+    },
+    "generation": {
+      "type": "string"
+    },
     "$schema": {
       "type": "string"
     }
@@ -40,6 +106,7 @@
   "required": [
     "title",
     "description",
-    "pubDate"
+    "pubDate",
+    "category"
   ]
 }

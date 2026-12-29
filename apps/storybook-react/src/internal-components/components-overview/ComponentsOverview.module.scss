@@ -1,0 +1,90 @@
+// Visão geral dos componentes: mesma casca das páginas Gerações e tokens
+// (tokens core, que não mudam com o tema da barra do Storybook).
+
+$text: var(--color-neutral-900);
+$text-secondary: var(--color-neutral-800);
+$muted: var(--color-neutral-700);
+$line: var(--color-neutral-200);
+$surface: var(--color-neutral-0);
+$brand: var(--color-brand-primary-500);
+
+.count {
+  margin: 24px 0 0;
+  font-size: 13px;
+  color: $muted;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid $line;
+  border-radius: 16px;
+  background: $surface;
+  color: $text;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $brand;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand;
+    outline-offset: 2px;
+  }
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: $text;
+}
+
+.arrow {
+  color: $muted;
+  transition: transform 0.2s ease, color 0.2s ease;
+
+  .card:hover & {
+    color: $brand;
+    transform: translateX(2px);
+  }
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 14px;
+  line-height: 1.5;
+  color: $text-secondary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow {
+    transition: none;
+  }
+}

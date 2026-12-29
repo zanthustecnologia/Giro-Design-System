@@ -1,37 +1,38 @@
-# 📥 Pull Request
+<!--
+  O código do Giro entra por merge request no GitLab do time, para a branch developer.
+  Aqui no GitHub, abra uma issue para bugs e sugestões: https://github.com/zanthustecnologia/Giro-Design-System/issues/new/choose
+  Os passos estão no CONTRIBUTING.md e em https://giro.design/contribua
+-->
 
-Obrigado por contribuir com o Zanthus Design System!
-Preencha as informações abaixo para facilitar a revisão:
+## O que mudou
 
-## ✨ O que foi feito?
+<!-- O que foi alterado, adicionado ou removido, e por quê. -->
 
-<!-- Descreva de forma objetiva sua alteração -->
+## Tipo de mudança
 
-## 🧪 Como testar?
+<!-- Marque uma opção. Ela define a próxima versão do pacote. -->
 
-<!-- Instruções claras para rodar o projeto, ver comportamento ou validar tokens -->
+- [ ] **PATCH:** correção, documentação ou refatoração interna
+- [ ] **MINOR:** novidade que não quebra nada
+- [ ] **MAJOR:** mudança incompatível (liste o que mudou e mostre o antes e o depois)
 
-## 🧩 Tipo de mudança
+## Pacotes e componentes afetados
 
-* [ ] Novo componente
-* [ ] Correção de bug
-* [ ] Ajuste visual ou token
-* [ ] Documentação
-* [ ] Refatoração técnica
-* [ ] Outro: \_\_\_\_\_
+<!-- Ex.: @giro-ds/react — Select; flutter_giro — GiroButton -->
 
-## 🔍 Checklist
+## Como testar
 
-* [ ] Código segue padrões de estilo
-* [ ] Commit está semântico (conventional commit)
-* [ ] Build está passando (`npx turbo run build`)
-* [ ] Storybook atualizado (se aplicável)
-* [ ] Testes locais realizados
+<!-- Passos para ver a mudança no Storybook, no Widgetbook ou no Hub. -->
 
-## 📎 Relacionado a alguma issue?
+## Checklist
 
-Closes #\_\_\_ ou Relates to #\_\_\_
+- [ ] Tokens semânticos no lugar de valores fixos
+- [ ] [Checklist de acessibilidade](https://giro.design/fundamentos/acessibilidade#checklist) conferido
+- [ ] Testes cobrindo a mudança
+- [ ] Documentação e exemplos atualizados (se visual ou de API)
+- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm build` passando
+- [ ] Commits no padrão Conventional Commits
 
----
+## Issue relacionada
 
-*Para mais informações, consulte o arquivo [`CONTRIBUTING.md`](../CONTRIBUTING.md)*
+<!-- Closes #___ -->

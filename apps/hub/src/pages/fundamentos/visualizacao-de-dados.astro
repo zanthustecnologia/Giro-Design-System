@@ -1,0 +1,257 @@
+---
+import { ArrowUp16Regular, Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
+import A11yChecklist from '../../components/foundations/A11yChecklist';
+import DoDont from '../../components/foundations/DoDont.astro';
+import FoundationLayout from '../../layouts/FoundationLayout.astro';
+import '../../styles/a11y.css';
+import '../../styles/guidance.css';
+import '../../styles/patterns.css';
+
+const FORMS = [
+  { job: 'Mostrar um número', form: 'Número em destaque, com a variação', not: 'Gráfico de uma barra só' },
+  { job: 'Comparar valores', form: 'Barras, da maior para a menor', not: 'Pizza ou rosca' },
+  { job: 'Mostrar a evolução no tempo', form: 'Linha', not: 'Barras em 3D' },
+  { job: 'Destacar um item entre vários', form: 'Ênfase: um na cor, o resto em cinza', not: 'Uma cor para cada item' },
+  { job: 'Comparar duas medidas diferentes', form: 'Dois gráficos lado a lado', not: 'Dois eixos no mesmo gráfico' },
+  { job: 'Ler muitos valores exatos', form: 'Tabela', not: 'Gráfico com um número em cada ponto' },
+];
+
+// Vendas por loja (R$ mil), já em ordem. O exemplo destaca a loja Centro.
+const STORES = [
+  { name: 'Centro', value: 48 },
+  { name: 'Norte', value: 41 },
+  { name: 'Sul', value: 33 },
+  { name: 'Leste', value: 27 },
+  { name: 'Oeste', value: 19 },
+];
+const STORE_MAX = 50;
+const RAINBOW = ['brand', 'success', 'alert', 'secondary', 'strong'];
+
+// Sete dias: vendas (R$ mil) e pedidos. Escalas diferentes: o exemplo ruim usa dois eixos.
+const DAYS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+const SALES = [32, 35, 31, 40, 44, 52, 48];
+const RECEIPTS = [410, 470, 380, 450, 520, 580, 530];
+const line = (values: number[], max: number, width: number, height: number) =>
+  values
+    .map((value, index) => {
+      const x = 8 + (index * (width - 16)) / (values.length - 1);
+      const y = height - 8 - (value / max) * (height - 16);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+const last = (values: number[], max: number, width: number, height: number) => {
+  const point = line(values, max, width, height).split(' ').pop()!.split(',');
+  return { x: Number(point[0]), y: Number(point[1]) };
+};
+const GRID = [0.25, 0.5, 0.75, 1];
+
+const CHECKLIST: [string, string[]][] = [
+  [
+    'Forma',
+    [
+      'A forma segue a tarefa: número, barras, linha ou tabela.',
+      'Um eixo por gráfico; medidas diferentes em gráficos separados.',
+      'Barras começam no zero.',
+    ],
+  ],
+  [
+    'Cor',
+    [
+      'Uma série em color.icon.brand; o contexto em cinza.',
+      'Sucesso e alerta só quando o dado é bom ou ruim, com ícone e texto.',
+      'Texto do gráfico nos tokens de texto, nunca na cor da série.',
+    ],
+  ],
+  [
+    'Leitura',
+    [
+      'Rótulo só no que importa; o resto no tooltip e na tabela.',
+      'Os dados também estão numa tabela.',
+      'Conferido no tema escuro e com a marca do produto.',
+    ],
+  ],
+];
+---
+
+<FoundationLayout
+  slug="visualizacao-de-dados"
+  intro="Painéis respondem a perguntas: quanto vendeu, qual loja foi melhor, o que mudou. Um bom gráfico responde em um segundo. Esta página mostra como escolher a forma, usar a cor e rotular, com os tokens do Giro."
+>
+  <section class="fsection" aria-labelledby="forma">
+    <h2 class="fsection__title" id="forma">Escolha a forma</h2>
+    <p class="fsection__text">
+      Comece pela pergunta, não pelo gráfico. A tarefa de quem lê decide a forma, e às vezes a melhor resposta é um número
+      ou uma tabela.
+    </p>
+    <table class="gtable">
+      <thead>
+        <tr>
+          <th scope="col">Tarefa</th>
+          <th scope="col" class="gtable__head gtable__head--do">
+            <Checkmark16Regular aria-hidden="true" />Use
+          </th>
+          <th scope="col" class="gtable__head gtable__head--dont">
+            <Dismiss16Regular aria-hidden="true" />Evite
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {FORMS.map((row) => (
+          <tr>
+            <th scope="row">{row.job}</th>
+            <td data-label="Use" class="gtable__do"><span class="gex">{row.form}</span></td>
+            <td data-label="Evite" class="gtable__dont"><span class="gex">{row.not}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fsection" aria-labelledby="numero">
+    <h2 class="fsection__title" id="numero">Número em destaque</h2>
+    <p class="fsection__text">
+      Quando a resposta é um valor, o número é o gráfico. Mostre o valor, a variação e a comparação, nessa ordem.
+    </p>
+    <div class="pstats" inert aria-hidden="true">
+      <div class="pstat">
+        <span class="pstat__label">Vendas hoje</span>
+        <span class="pstat__value">R$ 48.230</span>
+        <span class="pstat__delta"><ArrowUp16Regular /> 12% em relação a ontem</span>
+      </div>
+      <div class="pstat">
+        <span class="pstat__label">Ticket médio</span>
+        <span class="pstat__value">R$ 86,40</span>
+        <span class="pstat__delta pstat__delta--flat">Igual a ontem</span>
+      </div>
+      <div class="pstat">
+        <span class="pstat__label">Pedidos</span>
+        <span class="pstat__value">558</span>
+        <span class="pstat__delta"><ArrowUp16Regular /> 31 a mais que ontem</span>
+      </div>
+    </div>
+    <ul class="rules">
+      <li>A variação tem seta e texto. A cor de sucesso ou alerta só entra se subir for bom ou ruim de verdade.</li>
+      <li>Sempre diga a base da comparação: “em relação a ontem”, “à mesma semana do ano passado”.</li>
+      <li>Números com algarismos de mesma largura e no padrão brasileiro: “R$ 48.230”.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="enfase">
+    <h2 class="fsection__title" id="enfase">Uma cor com sentido</h2>
+    <p class="fsection__text">
+      Cor chama o olho. Se tudo tem cor, nada se destaca. Na maior parte dos gráficos, uma cor basta: a do que importa.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Uma cor por loja, inclusive as de sucesso e alerta. Parece que a Sul tem um problema, e o olho não sabe para onde ir.">
+        <span class="pbars">
+          {STORES.map((store, index) => (
+            <span class="pbars__row">
+              <span class="pbars__name">{store.name}</span>
+              <span class="pbars__track">
+                <span class:list={['pbars__bar', `pbars__bar--${RAINBOW[index]}`]} style={`width: ${(store.value / STORE_MAX) * 100}%`} />
+              </span>
+              <span class="pbars__value">{store.value}</span>
+            </span>
+          ))}
+        </span>
+      </DoDont>
+      <DoDont good text="A loja Centro na cor da marca; as outras em cinza, como contexto. O valor aparece só onde importa.">
+        <span class="pbars">
+          {STORES.map((store, index) => (
+            <span class="pbars__row">
+              <span class="pbars__name">{store.name}</span>
+              <span class="pbars__track">
+                <span class:list={['pbars__bar', index === 0 ? 'pbars__bar--brand' : 'pbars__bar--strong']} style={`width: ${(store.value / STORE_MAX) * 100}%`} />
+              </span>
+              <span class="pbars__value">{index === 0 ? `R$ ${store.value} mil` : ''}</span>
+            </span>
+          ))}
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Uma série usa <code>color.icon.brand</code>: tem pelo menos 3:1 sobre a superfície nos temas claro e escuro.</li>
+      <li>O contexto usa <code>color.border.strong</code>. Grade e eixos, <code>color.border.subtle</code>.</li>
+      <li><code>color.text.success</code> e <code>color.text.alert</code> só quando o dado é bom ou ruim, sempre com ícone e texto.</li>
+      <li>O Giro ainda não tem uma paleta para várias séries. Até ela chegar, use no máximo duas (a marca e o cinza); com mais, separe em gráficos pequenos ou use uma tabela.</li>
+      <li>Cada produto tem a sua marca. Confira o contraste de 3:1 com a cor do produto, nos dois temas.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="escala">
+    <h2 class="fsection__title" id="escala">Uma escala por gráfico</h2>
+    <p class="fsection__text">
+      Dois eixos no mesmo gráfico inventam uma relação: o cruzamento das linhas depende só de onde cada escala começa.
+      Medidas diferentes ficam em gráficos diferentes.
+    </p>
+    <div class="dodont">
+      <DoDont good={false} text="Vendas em reais à esquerda e pedidos à direita. As linhas se cruzam no meio da semana, mas isso não quer dizer nada.">
+        <span class="pchart">
+          <svg viewBox="0 0 320 160" role="presentation">
+            {GRID.map((step) => <line class="pchart__grid" x1="8" x2="312" y1={152 - step * 144} y2={152 - step * 144} />)}
+            <polyline class="pchart__line pchart__line--brand" points={line(SALES, 60, 320, 160)} />
+            <polyline class="pchart__line pchart__line--strong" points={line(RECEIPTS, 700, 320, 160)} />
+          </svg>
+          <span class="pchart__axes"><span>R$ 60 mil</span><span>700 pedidos</span></span>
+        </span>
+      </DoDont>
+      <DoDont good text="Dois gráficos pequenos, cada um com a sua escala e o seu título. A semana se lê do mesmo jeito nos dois.">
+        <span class="pmultiples">
+          {[
+            { title: 'Vendas (R$ mil)', values: SALES, max: 60, label: 'R$ 48 mil' },
+            { title: 'Pedidos', values: RECEIPTS, max: 600, label: '530' },
+          ].map((chart) => (
+            <span class="pchart pchart--small">
+              <span class="pchart__title">{chart.title}</span>
+              <svg viewBox="0 0 160 96" role="presentation">
+                {GRID.map((step) => <line class="pchart__grid" x1="8" x2="152" y1={88 - step * 80} y2={88 - step * 80} />)}
+                <polyline class="pchart__line pchart__line--brand" points={line(chart.values, chart.max, 160, 96)} />
+                <circle class="pchart__dot" cx={last(chart.values, chart.max, 160, 96).x} cy={last(chart.values, chart.max, 160, 96).y} r="4" />
+              </svg>
+              <span class="pchart__end">{chart.label}</span>
+              <span class="pchart__days">{DAYS.map((day) => <span>{day}</span>)}</span>
+            </span>
+          ))}
+        </span>
+      </DoDont>
+    </div>
+    <ul class="rules">
+      <li>Para comparar a forma de duas curvas, mostre as duas como índice (o primeiro dia vale 100) num eixo só.</li>
+      <li>Barras começam no zero; linhas podem começar perto do menor valor, se o eixo deixar isso claro.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="marcas">
+    <h2 class="fsection__title" id="marcas">Marcas e rótulos</h2>
+    <p class="fsection__text">
+      O dado aparece; o resto some. Marcas finas, grade discreta e texto só onde ajuda a ler.
+    </p>
+    <ul class="rules">
+      <li>Linhas com 2px. Barras finas, com 2px de espaço entre elas e cantos de 4px só na ponta.</li>
+      <li>Grade e eixos em linha contínua e clara. Linha tracejada parece meta ou projeção.</li>
+      <li>Rótulo só no que importa: o último ponto, o maior valor, a série em destaque. O resto fica no tooltip e na tabela.</li>
+      <li>A partir de duas séries, legenda sempre. Com até quatro, o nome também fica na ponta de cada linha.</li>
+      <li>Texto do gráfico nos tokens de texto (<code>color.text.primary</code> e <code>color.text.secondary</code>), nunca na cor da série.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="acesso">
+    <h2 class="fsection__title" id="acesso">Interação e acessibilidade</h2>
+    <p class="fsection__text">
+      Nem todo mundo lê o gráfico pelo desenho. Os mesmos dados precisam chegar por outro caminho.
+    </p>
+    <ul class="rules">
+      <li>Os dados também estão numa tabela, ao lado ou num botão “Ver como tabela”.</li>
+      <li>Gráfico interativo mostra o valor exato no tooltip, com o mouse e com o foco do teclado.</li>
+      <li>O gráfico tem um texto alternativo que diz a conclusão: “Vendas subiram 12% na semana, com pico no sábado.”</li>
+      <li>Filtros de período e de loja ficam numa linha, acima de todos os gráficos que eles afetam.</li>
+      <li>Ao filtrar, cada série mantém a cor. A loja que era azul continua azul.</li>
+    </ul>
+  </section>
+
+  <section class="fsection" aria-labelledby="checklist">
+    <h2 class="fsection__title" id="checklist">Checklist</h2>
+    <p class="fsection__text">Use antes de entregar um gráfico ou um painel.</p>
+    <A11yChecklist client:visible groups={CHECKLIST} />
+  </section>
+</FoundationLayout>

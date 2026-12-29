@@ -1,0 +1,158 @@
+---
+import { Code } from 'astro:components';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
+import { mcpVersion, toolCount, toolGroups } from '../../lib/mcp';
+import '../../styles/start.css';
+import '../../styles/contribute.css';
+import '../../styles/ai.css';
+
+/*
+ * Giro MCP: o servidor do Giro para assistentes de código. As ferramentas vêm do código do
+ * servidor (lib/mcp.ts); a versão, do package.json.
+ */
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+
+const NPX = `{
+  "servers": {
+    "giro-ds": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@giro-ds/mcp"]
+    }
+  }
+}`;
+
+const CURSOR = `{
+  "mcpServers": {
+    "giro-ds": {
+      "command": "npx",
+      "args": ["-y", "@giro-ds/mcp"]
+    }
+  }
+}`;
+
+const CLIENTS: { title: string; text: string; code: string; lang: 'bash' | 'json' }[] = [
+  {
+    title: 'VS Code com Copilot',
+    text: 'Instale o pacote no projeto: ele cria o .vscode/mcp.json sozinho. Recarregue o VS Code e ative o servidor no painel MCP do chat, no modo Agent.',
+    code: `npm install -D @giro-ds/mcp`,
+    lang: 'bash',
+  },
+  {
+    title: 'VS Code sem instalar',
+    text: 'Crie o .vscode/mcp.json à mão. O npx baixa o servidor na primeira vez.',
+    code: NPX,
+    lang: 'json',
+  },
+  {
+    title: 'Claude Code',
+    text: 'Um comando no terminal, na pasta do projeto. No Windows, o npx precisa passar pelo cmd.',
+    code: `claude mcp add giro-ds -- npx -y @giro-ds/mcp
+
+# Windows
+claude mcp add giro-ds -- cmd /c npx -y @giro-ds/mcp`,
+    lang: 'bash',
+  },
+  {
+    title: 'Cursor',
+    text: 'Em ~/.cursor/mcp.json. O Claude Desktop usa o mesmo formato, no claude_desktop_config.json.',
+    code: CURSOR,
+    lang: 'json',
+  },
+];
+
+const PROMPTS = [
+  'Qual componente uso para uma notificação de sucesso?',
+  'Quais são as props do Drawer?',
+  'Crie um formulário de login com TextField e Button.',
+  'Revise este componente: estou usando o Select do jeito certo?',
+  'Este CSS tem valores fixos que deveriam ser tokens?',
+  'Quais props do Dialog foram descontinuadas?',
+];
+---
+
+<SectionLayout section={AI_HUB_SECTION} slug="mcp">
+  <ul class="aipillars" aria-label="O que o assistente ganha">
+    <li class="aipillar">
+      <strong>Componentes que existem</strong>
+      <span>Busca o componente certo pela descrição, em vez de recriar um botão ou um modal.</span>
+    </li>
+    <li class="aipillar">
+      <strong>Props e valores reais</strong>
+      <span>Lê as props, os tipos e os exemplos direto do código do @giro-ds/react.</span>
+    </li>
+    <li class="aipillar">
+      <strong>Revisão no mesmo lugar</strong>
+      <span>Confere o código gerado e aponta props inválidas e valores fixos.</span>
+    </li>
+  </ul>
+
+  <section class="csection" aria-labelledby="o-que-e">
+    <h2 class="start-heading" id="o-que-e">O que é</h2>
+    <p class="aitext">
+      O <a class="start-link" href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer"
+        >Model Context Protocol</a
+      > é o padrão aberto que liga assistentes a fontes de dados. O <code>@giro-ds/mcp</code>
+      {mcpVersion && <span class="aitext__version">({mcpVersion})</span>} é o servidor do Giro: funciona com qualquer
+      cliente compatível.
+    </p>
+  </section>
+
+  <section class="csection" aria-labelledby="conecte">
+    <h2 class="start-heading" id="conecte">Conecte</h2>
+    <div class="aiclients">
+      {CLIENTS.map((client) => (
+        <div class="aiclient">
+          <div class="aiclient__text">
+            <h3 class="aiclient__title">{client.title}</h3>
+            <p class="aiclient__desc">{client.text}</p>
+          </div>
+          <div class="scode">
+            <Code code={client.code} lang={client.lang} themes={CODE_THEMES} defaultColor={false} />
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="aitext">
+      Para o time todo, salve também o texto fixo no projeto (<code>AGENTS.md</code>, <code>CLAUDE.md</code> ou
+      <code>.github/copilot-instructions.md</code>): veja o guia do editor em
+      <a class="start-link" href={`${aiHubHref('fixar')}?ia=editor`}>Fixe o Giro na sua IA</a>.
+    </p>
+  </section>
+
+  <section class="csection" aria-labelledby="pergunte">
+    <h2 class="start-heading" id="pergunte">Pergunte em linguagem natural</h2>
+    <p class="aitext">
+      O assistente escolhe a ferramenta. Quanto mais contexto na pergunta, melhor o resultado: veja
+      <a class="start-link" href={aiHubHref('pedidos')}>Peça à IA</a>.
+    </p>
+    <ul class="aiprompts">
+      {PROMPTS.map((prompt) => <li>{prompt}</li>)}
+    </ul>
+  </section>
+
+  <section class="csection" aria-labelledby="ferramentas">
+    <h2 class="start-heading" id="ferramentas">As {toolCount} ferramentas</h2>
+    <div class="aitools">
+      {toolGroups.map((group) => (
+        <section class="aitools__group" aria-label={group.title}>
+          <p class="aitools__title">{group.title}</p>
+          <dl class="cmap">
+            {group.tools.map((tool) => (
+              <div class="cmap__row">
+                <dt>{tool.name}</dt>
+                <dd>{tool.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+
+    <p class="start-note">
+      <strong>Hoje o MCP cobre o React.</strong> Os componentes do Flutter ainda não estão nele. Os tokens que ele sugere
+      são os semânticos, os mesmos dos <a class="start-link" href="/fundamentos">Fundamentos</a>.
+    </p>
+  </section>
+</SectionLayout>

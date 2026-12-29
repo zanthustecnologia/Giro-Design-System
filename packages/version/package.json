@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Fonte única de verdade da versão conceitual e técnica do Giro Design System",
+  "description": "Fonte única de verdade da geração e das versões dos pacotes do Giro Design System",
   "main": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./generations.json": "./src/generations.json"
   },
   "scripts": {
-    "generate": "tsx scripts/generate.ts"
+    "generate": "tsx scripts/generate.ts",
+    "generation:activate": "tsx scripts/activate-generation.ts"
   },
   "devDependencies": {
     "tsx": "^4.21.0",

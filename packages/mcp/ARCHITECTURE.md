@@ -27,7 +27,7 @@ O servidor roda como um processo Node.js via stdio e é declarado no `.vscode/mc
 ```text
 packages/mcp/
   src/
-    index.ts              ← Entrypoint thin: só registra as 12 tools
+    index.ts              ← Entrypoint thin: só registra as 13 tools
     types.ts              ← Contratos internos: ComponentProp, ComponentMetadata,
                             DesignToken, ToolResult
     postinstall.ts        ← Cria .vscode/mcp.json no projeto consumidor
@@ -35,11 +35,13 @@ packages/mcp/
       scorer.ts           ← Lógica de scoring para busca semântica de componentes
                             e resolução de tokens por intenção
       formatter.ts        ← Serialização markdown compartilhada entre tools
+      css-audit.ts        ← Auditoria de CSS (valores fixos, tokens legados e core),
+                            usada por review-giro-css e review-giro-file
     tools/
       components.ts       ← Handlers: list-giro-components, get-giro-component-metadata,
                             get-giro-component-examples, find-giro-component
       tokens.ts           ← Handlers: list-giro-tokens, resolve-giro-token
-      review.ts           ← Handlers: review-giro-usage, review-giro-css
+      review.ts           ← Handlers: review-giro-usage, review-giro-css, review-giro-file
       generation.ts       ← Handler: generate-giro-component
       system.ts           ← Handlers: giro-migration-guide, get-giro-changelog,
                             get-giro-system-prompt
@@ -47,18 +49,20 @@ packages/mcp/
       react/
         components.ts     ← Barrel: merge de gerado + estático, exporta COMPONENTS
                             e COMPONENT_NAMES
-        tokens.ts         ← Barrel: re-exporta TOKENS e TOKEN_CATEGORIES
+        tokens.ts         ← Barrel: re-exporta TOKENS, TOKEN_CATEGORIES e os nomes
+                            core e legados
         migration.ts      ← Barrel: re-exporta MIGRATION_GUIDE e DEPRECATED_PROPS
       components.ts       ← Dados estáticos manuais (usado para Button e fallbacks)
       components.generated.ts  ← AUTO-GERADO por scripts/extract-react.ts
       tokens.ts           ← Merge de gerado + overrides manuais
-      tokens.generated.ts ← AUTO-GERADO por scripts/extract-tokens.ts
+      tokens.generated.ts ← AUTO-GERADO por scripts/generate-tokens.ts
       migration.ts        ← Guia de migração v2→v3→v4 e lista de deprecações
   scripts/
     extract-react.ts      ← Extrai props dos .types.ts do React via ts-morph
                             → gera src/data/components.generated.ts
-    extract-tokens.ts     ← Extrai tokens do CSS em packages/tokens/build/
-                            → gera src/data/tokens.generated.ts
+    generate-tokens.ts    ← Lê os tokens semânticos do build em packages/tokens/build/css,
+                            resolve as referências ao core até o valor final e guarda
+                            os nomes core e legados → gera src/data/tokens.generated.ts
   dist/                   ← Build compilado (não versionar, exceto no npm publish)
   ARCHITECTURE.md         ← Este arquivo
   package.json
@@ -74,8 +78,8 @@ packages/react/src/components/**/*.types.ts
         ↓ scripts/extract-react.ts (ts-morph)
 src/data/components.generated.ts
 
-packages/tokens/build/css/tokens.css
-        ↓ scripts/extract-tokens.ts (regex)
+packages/tokens/build/css/semantic.css + core.css + tokens.css
+        ↓ scripts/generate-tokens.ts (regex; resolve var() até o valor final)
 src/data/tokens.generated.ts
 
 src/data/components.ts (manual, fallbacks)
@@ -131,7 +135,7 @@ O dado manual é usado **apenas** se não houver entrada gerada com o mesmo nome
 # Extrair props de packages/react/src/components/**/*.types.ts
 pnpm --filter @giro-ds/mcp generate
 
-# Extrair tokens de packages/tokens/build/css/tokens.css
+# Gerar os tokens semânticos a partir de packages/tokens/build/css
 pnpm --filter @giro-ds/mcp generate:tokens
 
 # Compilar

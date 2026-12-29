@@ -1,0 +1,36 @@
+---
+/**
+ * Pares texto/superfície com o contraste calculado nos dois temas (mínimo AA: 4,5:1).
+ * Mesmos pares da documentação do Storybook.
+ */
+import { AA_TEXT, CONTRAST_PAIRS, THEMES, formatRatio, pairContrast } from '../../lib/contrast';
+
+const short = (path: string) => path.replace(/^color\./, '');
+---
+
+<ul class="pairs">
+  {CONTRAST_PAIRS.map(([fg, bg]) => (
+    <li class="pair">
+      <div class="pair__samples">
+        {THEMES.map((theme) => {
+          const { color, background, ratio } = pairContrast(fg, bg, theme.id);
+          const passes = ratio >= AA_TEXT;
+          return (
+            <div class="pair__sample" style={`color: ${color}; background: ${background}`}>
+              <span class="pair__aa" aria-hidden="true">Aa</span>
+              <span class="pair__ratio">
+                <span class="sr-only">{theme.label}: </span>
+                {formatRatio(ratio)}
+                {!passes && <span class="pair__fail"> · abaixo de AA</span>}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <div class="pair__label">
+        <code>{short(fg)}</code>
+        <span>sobre {short(bg)}</span>
+      </div>
+    </li>
+  ))}
+</ul>

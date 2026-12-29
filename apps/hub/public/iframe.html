@@ -1,0 +1,18 @@
+<!doctype html>
+<!--
+  Até esta versão, o Storybook ficava na raiz do site. Quem incorporou uma história
+  (/iframe.html?id=…) segue para o mesmo endereço em /storybook.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Storybook do Giro Design System</title>
+    <script>
+      location.replace('/storybook/iframe.html' + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>O Storybook do Giro mudou para <a href="/storybook/">/storybook</a>.</p>
+  </body>
+</html>

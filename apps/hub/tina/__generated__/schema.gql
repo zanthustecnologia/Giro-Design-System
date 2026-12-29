@@ -54,11 +54,14 @@ type Query {
   collections: [Collection!]!
   node(id: String): Node!
   document(collection: String, relativePath: String): DocumentNode!
+  author(relativePath: String): Author!
+  authorConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: AuthorFilter): AuthorConnection!
   blog(relativePath: String): Blog!
   blogConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: BlogFilter): BlogConnection!
 }
 
 input DocumentFilter {
+  author: AuthorFilter
   blog: BlogFilter
 }
 
@@ -85,18 +88,14 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Blog | Folder
+union DocumentNode = Author | Blog | Folder
 
-type Blog implements Node & Document {
-  title: String!
-  description: String!
-  pubDate: String!
-  author: String
-  tags: [String]
-  cover: String
-  coverAlt: String
-  draft: Boolean
-  body: JSON
+type Author implements Node & Document {
+  name: String!
+  role: String
+  avatar: String
+  initials: String
+  url: String
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -109,6 +108,57 @@ input StringFilter {
   in: [String]
 }
 
+input ImageFilter {
+  startsWith: String
+  eq: String
+  exists: Boolean
+  in: [String]
+}
+
+input AuthorFilter {
+  name: StringFilter
+  role: StringFilter
+  avatar: ImageFilter
+  initials: StringFilter
+  url: StringFilter
+}
+
+type AuthorConnectionEdges {
+  cursor: String!
+  node: Author
+}
+
+type AuthorConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [AuthorConnectionEdges]
+}
+
+union BlogAuthor = Author
+
+type BlogVersions {
+  package: String!
+  version: String!
+}
+
+type Blog implements Node & Document {
+  title: String!
+  description: String!
+  pubDate: String!
+  author: BlogAuthor!
+  category: String!
+  tags: [String]
+  cover: String
+  coverAlt: String
+  versions: [BlogVersions]
+  generation: String
+  draft: Boolean
+  body: JSON
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
 input DatetimeFilter {
   after: String
   before: String
@@ -117,11 +167,13 @@ input DatetimeFilter {
   in: [String]
 }
 
-input ImageFilter {
-  startsWith: String
-  eq: String
-  exists: Boolean
-  in: [String]
+input BlogAuthorFilter {
+  author: AuthorFilter
+}
+
+input BlogVersionsFilter {
+  package: StringFilter
+  version: StringFilter
 }
 
 input BooleanFilter {
@@ -139,10 +191,13 @@ input BlogFilter {
   title: StringFilter
   description: StringFilter
   pubDate: DatetimeFilter
-  author: StringFilter
+  author: BlogAuthorFilter
+  category: StringFilter
   tags: StringFilter
   cover: ImageFilter
   coverAlt: StringFilter
+  versions: BlogVersionsFilter
+  generation: StringFilter
   draft: BooleanFilter
   body: RichTextFilter
 }
@@ -164,17 +219,34 @@ type Mutation {
   deleteDocument(collection: String, relativePath: String!): DocumentNode!
   createDocument(collection: String, relativePath: String!, params: DocumentMutation!): DocumentNode!
   createFolder(collection: String, relativePath: String!): DocumentNode!
+  updateAuthor(relativePath: String!, params: AuthorMutation!): Author!
+  createAuthor(relativePath: String!, params: AuthorMutation!): Author!
   updateBlog(relativePath: String!, params: BlogMutation!): Blog!
   createBlog(relativePath: String!, params: BlogMutation!): Blog!
 }
 
 input DocumentUpdateMutation {
+  author: AuthorMutation
   blog: BlogMutation
   relativePath: String
 }
 
 input DocumentMutation {
+  author: AuthorMutation
   blog: BlogMutation
+}
+
+input AuthorMutation {
+  name: String
+  role: String
+  avatar: String
+  initials: String
+  url: String
+}
+
+input BlogVersionsMutation {
+  package: String
+  version: String
 }
 
 input BlogMutation {
@@ -182,9 +254,12 @@ input BlogMutation {
   description: String
   pubDate: String
   author: String
+  category: String
   tags: [String]
   cover: String
   coverAlt: String
+  versions: [BlogVersionsMutation]
+  generation: String
   draft: Boolean
   body: JSON
 }

@@ -1,5 +1,10 @@
 import type { ComponentMetadata } from '../types.js';
 
+/**
+ * @deprecated Catálogo escrito à mão, desatualizado (inclui a Table, que não é mais exportada).
+ * Os metadados vêm só de ./components.generated.ts (pnpm --filter @giro-ds/mcp generate),
+ * usados em ./react/components.ts.
+ */
 export const COMPONENTS: ComponentMetadata[] = [
   {
     name: 'Avatar',

@@ -1,0 +1,187 @@
+---
+/**
+ * Grafismos da página de Acessibilidade. Mesma linguagem da home: linha de 1px que não
+ * escala, monocromática, só tokens semânticos. A cor da marca aparece só onde tem
+ * intenção (o anel de foco) ou no hover do card. Decorativos: o texto ao lado explica.
+ */
+import '../../styles/glyph.css';
+
+type A11yArtKind =
+  'perceptivel' | 'operavel' | 'compreensivel' | 'robusto' | 'movimento' | 'zoom' | 'temas' | 'focus-order' | 'focus-trap' | 'target' | 'landmarks';
+
+interface Props {
+  kind: A11yArtKind;
+}
+
+const { kind } = Astro.props;
+const GLYPHS = ['perceptivel', 'operavel', 'compreensivel', 'robusto', 'movimento', 'zoom', 'temas'];
+---
+
+{GLYPHS.includes(kind) && (
+  <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+    {kind === 'perceptivel' && (
+      <>
+        {/* Um olho: a informação chega a quem vê, ouve ou toca. */}
+        <path d="M8 32C15 21 23 16 32 16S49 21 56 32C49 43 41 48 32 48S15 43 8 32Z" />
+        <circle cx="32" cy="32" r="8" />
+        <circle class="solid accent" cx="32" cy="32" r="3" />
+      </>
+    )}
+    {kind === 'operavel' && (
+      <>
+        {/* A tecla Tab: tudo funciona pelo teclado. */}
+        <rect x="12.5" y="18.5" width="39" height="28" rx="6" />
+        <rect class="soft" x="16.5" y="21.5" width="31" height="20" rx="4" />
+        <path class="accent" d="M24 31.5h13M33 27.5l4 4-4 4M40.5 26.5v10" />
+      </>
+    )}
+    {kind === 'compreensivel' && (
+      <>
+        {/* Um balão: linguagem simples e erros explicados. */}
+        <path d="M16.5 14.5h31a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5h-19l-8 8v-8h-4a5 5 0 0 1-5-5v-17a5 5 0 0 1 5-5Z" />
+        <path class="soft" d="M20.5 23.5h23" />
+        <path class="accent" d="M20.5 31.5h15" />
+      </>
+    )}
+    {kind === 'robusto' && (
+      <>
+        {/* Marcação: HTML semântico e ARIA corretos. */}
+        <path d="M23 21L12 32l11 11M41 21l11 11-11 11" />
+        <path class="accent" d="M36 16l-8 32" />
+      </>
+    )}
+    {kind === 'movimento' && (
+      <>
+        {/* Um ponto em movimento que pode parar. */}
+        <path class="soft" d="M8 26h14M12 32h10M8 38h14" />
+        <circle cx="38" cy="32" r="12" />
+        <path class="accent" d="M35 27.5v9M41 27.5v9" />
+      </>
+    )}
+    {kind === 'zoom' && (
+      <>
+        {/* Lupa: a página continua inteira com 200%. */}
+        <circle cx="28" cy="28" r="15" />
+        <path d="M39 39l13 13" />
+        <path class="accent" d="M21.5 28h13M28 21.5v13" />
+      </>
+    )}
+    {kind === 'temas' && (
+      <>
+        {/* Claro e escuro com o mesmo contraste. */}
+        <circle cx="32" cy="32" r="20" />
+        <path class="solid accent" d="M32 12a20 20 0 0 1 0 40Z" />
+      </>
+    )}
+  </svg>
+)}
+
+{kind === 'focus-order' && (
+  <svg class="a11y-art a11y-art--form" viewBox="0 0 300 232" aria-hidden="true">
+    <rect class="soft" x="0.5" y="0.5" width="299" height="231" rx="12" />
+    {/* Formulário: título, dois campos, checkbox e dois botões. */}
+    <rect class="solid" x="44" y="22" width="110" height="8" rx="4" />
+    <rect x="44.5" y="52.5" width="220" height="30" rx="6" />
+    <rect x="44.5" y="98.5" width="220" height="30" rx="6" />
+    <rect x="44.5" y="146.5" width="14" height="14" rx="3" />
+    <path class="soft" d="M66.5 153.5h80" />
+    <rect x="44.5" y="178.5" width="64" height="26" rx="13" />
+    <rect class="filled" x="132.5" y="178.5" width="64" height="26" rx="13" />
+    <path class="soft" d="M56.5 67.5h60M56.5 113.5h90" />
+    {/* O campo com foco: o anel na cor da marca. */}
+    <rect class="accent ring" x="40.5" y="94.5" width="228" height="38" rx="9" />
+    {/* Ordem do Tab: linha tracejada passando pelos números. */}
+    <path class="dashed" d="M22.5 67.5V191.5v12q0 8 8 8h84q6 0 6-6v-14" />
+    {[
+      [22.5, 67.5, 1],
+      [22.5, 113.5, 2],
+      [22.5, 153.5, 3],
+      [22.5, 191.5, 4],
+      [120.5, 191.5, 5],
+    ].map(([x, y, n]) => (
+      <g>
+        <circle class="knob" cx={x} cy={y} r="9" />
+        <text class="mono" x={x} y={Number(y) + 3.5} text-anchor="middle">{n}</text>
+      </g>
+    ))}
+  </svg>
+)}
+
+{kind === 'focus-trap' && (
+  <svg class="a11y-art a11y-art--trap" viewBox="0 0 400 236" aria-hidden="true">
+    {/* Página com o botão que abre o modal. */}
+    <rect class="soft" x="0.5" y="20.5" width="150" height="170" rx="12" />
+    <rect class="soft" x="16" y="40" width="70" height="6" rx="3" />
+    <path class="soft" d="M16.5 62.5h110M16.5 74.5h90" />
+    <rect x="16.5" y="132.5" width="72" height="26" rx="13" />
+    <text x="52.5" y="149.5" text-anchor="middle">Abrir</text>
+
+    {/* Modal: o foco entra e circula aqui dentro. */}
+    <rect x="236.5" y="20.5" width="160" height="170" rx="12" />
+    <rect class="solid" x="252" y="40" width="80" height="6" rx="3" />
+    <rect x="252.5" y="66.5" width="128" height="26" rx="6" />
+    <rect x="252.5" y="140.5" width="60" height="26" rx="13" />
+    <rect class="filled" x="320.5" y="140.5" width="60" height="26" rx="13" />
+    <rect class="accent dashed" x="244.5" y="58.5" width="144" height="116" rx="10" />
+    <path class="accent" d="M388.5 108.5l-4 6m4-6l4 6" />
+    <text x="316.5" y="122.5" text-anchor="middle">Tab circula aqui</text>
+
+    {/* Abre: o foco entra no modal. Fecha: volta ao botão. */}
+    <path class="sharp" d="M88.5 145.5H162.5V79.5H236" />
+    <path class="sharp" d="M230.5 75.5l6 4-6 4" />
+    <text x="199" y="71" text-anchor="middle">abre</text>
+    <path class="dashed sharp" d="M300.5 190.5V210.5H52.5V160" />
+    <path class="sharp" d="M48.5 165.5l4-6 4 6" />
+    <text x="176" y="230" text-anchor="middle">fecha (Esc): o foco volta</text>
+  </svg>
+)}
+
+{kind === 'target' && (
+  <svg class="a11y-art a11y-art--target" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <pattern id="a11y-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <path class="soft" d="M0 0V5" />
+      </pattern>
+    </defs>
+    {/* 44px recomendado, 24px mínimo e o ícone de 16px, em escala 3:1. */}
+    <rect class="dashed" x="34.5" y="34.5" width="132" height="132" rx="10" />
+    <rect class="hatch" x="64.5" y="64.5" width="72" height="72" rx="6" />
+    <rect x="64.5" y="64.5" width="72" height="72" rx="6" />
+    <path class="ring" d="M88.5 88.5l24 24M112.5 88.5l-24 24" />
+    <text class="mono" x="100.5" y="28" text-anchor="middle">44 × 44 recomendado</text>
+    <text class="mono" x="100.5" y="58" text-anchor="middle">24 × 24 mínimo</text>
+    <text class="mono" x="100.5" y="152" text-anchor="middle">ícone 16</text>
+  </svg>
+)}
+
+{kind === 'landmarks' && (
+  <svg class="a11y-art a11y-art--landmarks" viewBox="0 0 360 250" aria-hidden="true">
+    <rect class="soft" x="0.5" y="0.5" width="359" height="249" rx="12" />
+    <path class="soft" d="M0.5 22.5h359" />
+    <circle class="soft" cx="14.5" cy="11.5" r="3" />
+    <circle class="soft" cx="24.5" cy="11.5" r="3" />
+    <circle class="soft" cx="34.5" cy="11.5" r="3" />
+
+    <rect x="12.5" y="32.5" width="335" height="26" rx="6" />
+    <text class="mono" x="24" y="49">header</text>
+
+    <rect x="12.5" y="66.5" width="74" height="146" rx="6" />
+    <text class="mono" x="24" y="84">nav</text>
+    <path class="soft" d="M24.5 102.5h46M24.5 116.5h38M24.5 130.5h44" />
+
+    <rect x="94.5" y="66.5" width="253" height="146" rx="6" />
+    <text class="mono" x="336" y="84" text-anchor="end">main</text>
+    <text class="mono" x="106" y="98">h1</text>
+    <rect class="solid accent" x="128" y="90" width="120" height="9" rx="3" />
+    <path class="soft" d="M128.5 114.5h190M128.5 124.5h160" />
+    <text class="mono" x="106" y="146">h2</text>
+    <rect class="solid" x="128" y="140" width="90" height="6" rx="3" />
+    <path class="soft" d="M128.5 160.5h170" />
+    <text class="mono" x="106" y="186">h3</text>
+    <rect class="solid" x="128" y="181" width="66" height="5" rx="2.5" />
+    <path class="soft" d="M128.5 199.5h120" />
+
+    <rect x="12.5" y="220.5" width="335" height="20" rx="6" />
+    <text class="mono" x="24" y="234">footer</text>
+  </svg>
+)}
