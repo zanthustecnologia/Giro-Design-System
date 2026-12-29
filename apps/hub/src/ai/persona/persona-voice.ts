@@ -217,7 +217,7 @@ export const VOICE = {
     hello: 'Me conte o que achou do Giro. Eu levo para o time.',
     /** Aberto pelo cartão Problema ou bug da página Contribua, com o tipo já marcado. */
     problem: 'Me conte o que deu errado. Eu levo para o time.',
-    type: 'Me diga se é um problema, uma sugestão ou uma dúvida.',
+    type: 'Me diga se é um problema, uma sugestão, uma dúvida ou outro assunto.',
     empty: 'Escreva a mensagem antes de enviar.',
     email: 'Esse e-mail não parece certo. Confira, ou deixe em branco.',
     sending: 'Enviando para o time…',

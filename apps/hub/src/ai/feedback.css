@@ -81,9 +81,11 @@
 }
 
 .fback__type {
+  /* Quatro opções da mesma largura: com menos folga, "Problema ou bug" cabe numa linha. */
+  --toggle-button-padding-inline: var(--space-inset-xs);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-stack-xs);
 }
 

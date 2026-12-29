@@ -19,8 +19,11 @@ const FIELDS = {
   email: 'entry.540481188',
 } as const;
 
-/** As opções da pergunta "Tipo da mensagem", com o texto exato do formulário. */
-export const FEEDBACK_TYPES = ['Problema', 'Sugestão', 'Dúvida'] as const;
+/**
+ * As opções da pergunta "Tipo da mensagem", com o texto exato do formulário. Opção nova entra
+ * primeiro lá: o Forms recusa a resposta inteira quando ela não existe, e daqui não dá para saber.
+ */
+export const FEEDBACK_TYPES = ['Problema', 'Sugestão', 'Dúvida', 'Outro'] as const;
 export type FeedbackType = (typeof FEEDBACK_TYPES)[number];
 
 /** Como cada tipo aparece no Hub. O formulário recebe o texto dele (Problema); a tela diz que bug entra aí. */
@@ -28,6 +31,7 @@ export const FEEDBACK_LABELS: Record<FeedbackType, string> = {
   Problema: 'Problema ou bug',
   Sugestão: 'Sugestão',
   Dúvida: 'Dúvida',
+  Outro: 'Outro',
 };
 
 export const FEEDBACK_MESSAGE_MAX = 2000;
