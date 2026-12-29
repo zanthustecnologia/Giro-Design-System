@@ -38,7 +38,7 @@ export interface DrawerProps extends BaseProps {
   /** Conteúdo customizado do cabeçalho */
   headerContent?: ReactNode;
   
-  /** Largura customizada do drawer (ex: '400px', '50%'). Sem ela, vale o token `--drawer-width` (400px). */
+  /** Largura customizada do drawer (ex: '400px', '50%') */
   customWidth?: string;
   
   /** Callback executado ao fechar o drawer: () => void */
