@@ -11,7 +11,7 @@
 #   storybook  pnpm ci:storybook   o build do Storybook
 #
 # Um job pequeno fala com o GitLab (scripts/gitlab-status.mjs), fora dos que conferem: se o
-# GitLab não responder, a CI não espera por ele.
+# GitLab não responder, a CI não espera por ele nem fica vermelha.
 #   gitlab   espera os três e grava o resultado de cada um no GitLab
 #
 # Como ler o resultado e o que fazer quando fica vermelho: docs/ci.md.
@@ -122,7 +122,8 @@ jobs:
 
   # Grava no GitLab o resultado dos três jobs, quando terminam. A rede da Zanthus às vezes barra as
   # máquinas do GitHub por uns 10 a 15 minutos; por isso o script tenta por uns 15 minutos. Se não
-  # conseguir, o job fica ✗, e "Re-run failed jobs" repete só ele, sem repetir a CI.
+  # conseguir, deixa um aviso na rodada e termina ✓: o envio é opcional. Só fica ✗ se o GitLab recusar
+  # o pedido, como com o token vencido.
   # O token do GitLab só existe neste job, que não roda código de dependências.
   # O Node que vem na máquina do GitHub basta para o script, que não usa pacotes.
   gitlab:
