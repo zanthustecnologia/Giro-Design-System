@@ -12,6 +12,8 @@ export default [
       'src/components/.deprecated/**',
       '**/*.d.ts',
       'rollup.config.cjs',
+      // Temporário que o rollup cria e apaga durante o build: o lint, rodando junto, não pode lê-lo.
+      'rollup.config-*.cjs',
       'src/styles/tokens.js',
     ],
   },

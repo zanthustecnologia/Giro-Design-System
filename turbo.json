@@ -17,7 +17,7 @@
     "storybook": { "dependsOn": ["^build"], "cache": false, "persistent": true },
     "lint": { "dependsOn": ["^lint"], "outputs": [] },
     "typecheck": { "dependsOn": ["^typecheck"], "outputs": [] },
-    "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] },
+    "test": { "dependsOn": ["^test"], "env": ["CI"], "outputs": ["coverage/**", "reports/**"] },
     "flutter_giro#lint": {
       "outputs": [],
       "env": ["GIRO_REQUIRE_FLUTTER"],

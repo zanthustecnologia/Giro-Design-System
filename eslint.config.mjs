@@ -47,6 +47,12 @@ export default [
   // TypeScript configurations
   ...tseslint.configs.recommended,
 
+  // Scripts em Node (.mjs): process, console e os outros globais do Node.
+  {
+    files: ['**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+
   // Main configuration for all JS/TS/React files
   {
     files: ['**/*.{js,jsx,ts,tsx}'],

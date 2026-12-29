@@ -203,7 +203,7 @@ Médio. Cada parte entra assim que o passo de que depende sair.
 - **Lançamento:** o `flutter_giro` entra no mesmo fluxo de versão e changelog dos outros pacotes. Hoje a versão do `pubspec.yaml` e o CHANGELOG são escritos à mão, fora do changesets.
   - Feito: a versão mora no `package.json` do pacote, que o changesets muda; o `scripts/sync-flutter-version.mjs` (no `pnpm changeset:version`) a copia para o `pubspec.yaml` e data o título no CHANGELOG. O `version_test.dart` barra as duas diferentes. Uma versão do Flutter leva um patch do MCP, como as do React e dos tokens.
   - Feito: o Widgetbook ganhou `package.json`: o analyze e o teste dele rodam no `pnpm lint` e no `pnpm test`, e o build publicado no Hub é o `build-widgetbook`.
-  - Falta, para depois: a publicação no pub.dev (por enquanto à mão, com `flutter pub publish`) e a CI rodar o Flutter (`GIRO_REQUIRE_FLUTTER=1`). O repositório ainda não tem configuração de CI (`.gitlab-ci.yml` ou workflow do GitHub).
+  - Falta, para depois: a publicação no pub.dev (por enquanto à mão, com `flutter pub publish`) A CI já roda o Flutter: o job `flutter` de `.github/workflows/ci.yml` (veja `docs/ci.md`).
 
 **Pronto quando:** uma mudança de token, de componente ou de versão no Flutter aparece no Hub, no console e no MCP sem ninguém editar nada à mão.
 

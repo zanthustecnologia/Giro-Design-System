@@ -28,5 +28,8 @@
     "react-dom": "^19.0.0",
     "tinacms": "^3.7.5",
     "ultrahtml": "1.7.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
   }
 }
