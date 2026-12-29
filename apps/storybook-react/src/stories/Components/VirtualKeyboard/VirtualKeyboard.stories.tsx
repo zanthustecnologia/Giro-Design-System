@@ -145,6 +145,33 @@ export const ShiftECapsLock: Story = {
   render: (args) => <KeyboardWrapper {...args} />,
 };
 
+/** Erro ativo com `helperText` e sem `errorMessage`: o `helperText` fica vermelho. */
+export const ErroSemErrorMessage: Story = {
+  args: {
+    variant: 'fixed',
+    type: 'default',
+    Emoji: false,
+    placeholder: 'Digite aqui...',
+    error: true,
+    helperText: 'Texto de ajuda exibido em vermelho',
+  },
+  render: (args) => <KeyboardWrapper {...args} />,
+};
+
+/** `errorMessage` informado sem erro ativo: o `helperText` continua na cor padrão. */
+export const ErrorMessageSemErro: Story = {
+  args: {
+    variant: 'fixed',
+    type: 'default',
+    Emoji: false,
+    placeholder: 'Digite aqui...',
+    error: false,
+    errorMessage: 'Mensagem que não deve aparecer',
+    helperText: 'Texto de ajuda na cor padrão',
+  },
+  render: (args) => <KeyboardWrapper {...args} />,
+};
+
 export const Numerico: Story = {
   args: {
     variant: 'fixed',

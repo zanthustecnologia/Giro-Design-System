@@ -170,6 +170,82 @@ describe('TextField', () => {
       expect(screen.queryByText('Texto de ajuda')).not.toBeInTheDocument();
     });
 
+    it('não define aria-describedby quando error é true sem mensagem nem helperText', () => {
+      render(<TextField id="campo" error />);
+
+      expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
+      expect(document.getElementById('campo-error')).not.toBeInTheDocument();
+      expect(document.getElementById('campo-helper')).not.toBeInTheDocument();
+    });
+
+    it('mantém a região viva montada e vazia quando não há mensagem', () => {
+      const { container } = render(<TextField />);
+
+      const liveRegion = container.querySelector('[aria-live="polite"]');
+      expect(liveRegion).toBeInTheDocument();
+      expect(liveRegion).toBeEmptyDOMElement();
+    });
+
+    it('mostra o erro na mesma região viva que já existia antes', () => {
+      const { container, rerender } = render(<TextField id="campo" />);
+      const liveRegion = container.querySelector('[aria-live="polite"]');
+
+      rerender(<TextField id="campo" error errorMessage="Erro do formulário" />);
+
+      expect(container.querySelector('[aria-live="polite"]')).toBe(liveRegion);
+      expect(liveRegion).toHaveTextContent('Erro do formulário');
+      expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Erro do formulário');
+    });
+
+    it('aria-describedby aponta para o helperText renderizado', () => {
+      render(<TextField id="campo" helperText="Texto de ajuda" />);
+
+      const input = screen.getByRole('textbox');
+      expect(input).toHaveAttribute('aria-describedby', 'campo-helper');
+      expect(document.getElementById('campo-helper')).toHaveTextContent('Texto de ajuda');
+    });
+
+    it('aria-describedby aponta para a mensagem de erro renderizada', () => {
+      render(<TextField id="campo" error errorMessage="Erro do formulário" />);
+
+      const input = screen.getByRole('textbox');
+      expect(input).toHaveAttribute('aria-describedby', 'campo-error');
+      expect(document.getElementById('campo-error')).toHaveTextContent('Erro do formulário');
+    });
+
+    it('error sem errorMessage mantém helperText descrito com id de erro', () => {
+      render(<TextField id="campo" error helperText="Texto de ajuda" />);
+
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'campo-error');
+      expect(document.getElementById('campo-error')).toHaveTextContent('Texto de ajuda');
+    });
+
+    it('erro externo tem prioridade sobre a validação interna', () => {
+      render(<TextField required error errorMessage="Erro do formulário" helperText="Texto de ajuda" />);
+
+      fireEvent.blur(screen.getByRole('textbox'));
+
+      expect(screen.getByText('Erro do formulário')).toBeInTheDocument();
+      expect(screen.queryByText('Campo obrigatório.')).not.toBeInTheDocument();
+      expect(screen.queryByText('Texto de ajuda')).not.toBeInTheDocument();
+    });
+
+    // A cor do helperText no modo attachedToVirtualKeyboard é coberta pelas stories
+    // VirtualKeyboard/ErroSemErrorMessage e VirtualKeyboard/ErrorMessageSemErro
+    it('não entra em estado de erro com errorMessage sem error (attachedToVirtualKeyboard)', () => {
+      render(<TextField attachedToVirtualKeyboard errorMessage="Mensagem" helperText="Texto de ajuda" />);
+
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'false');
+      expect(screen.getByText('Texto de ajuda')).toBeInTheDocument();
+    });
+
+    it('entra em estado de erro com error e helperText sem errorMessage (attachedToVirtualKeyboard)', () => {
+      render(<TextField attachedToVirtualKeyboard error helperText="Texto de ajuda" />);
+
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+      expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Texto de ajuda');
+    });
+
     it('não exibe estado de erro quando error é undefined', () => {
       render(<TextField error={undefined} />);
 
@@ -214,18 +290,26 @@ describe('TextField', () => {
       expect(onChange).not.toHaveBeenCalled();
     });
 
-    it('não limpa campo quando disabled e botão é clicado', () => {
+    it('não mostra o botão de limpar quando disabled', () => {
       const onChange = vi.fn();
       render(<TextField disabled value="texto" onChange={onChange} />);
       const input = screen.getByRole('textbox');
       
       fireEvent.focus(input);
-      const clearButton = screen.queryByRole('button');
-      
-      if (clearButton) {
-        fireEvent.mouseDown(clearButton);
-        expect(onChange).not.toHaveBeenCalled();
-      }
+
+      expect(screen.queryByRole('button', { name: 'Limpar campo' })).not.toBeInTheDocument();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('esconde o botão de limpar quando o campo é desabilitado enquanto está focado', () => {
+      const { rerender } = render(<TextField value="texto" />);
+      const input = screen.getByRole('textbox');
+
+      fireEvent.focus(input);
+      expect(screen.getByRole('button', { name: 'Limpar campo' })).toBeInTheDocument();
+
+      rerender(<TextField value="texto" disabled />);
+      expect(screen.queryByRole('button', { name: 'Limpar campo' })).not.toBeInTheDocument();
     });
   });
 

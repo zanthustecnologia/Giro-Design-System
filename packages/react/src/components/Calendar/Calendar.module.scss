@@ -1,5 +1,11 @@
 @use '../../styles/mixins/scale' as *;
 
+// Indicador de foco para navegação por teclado (não aparece em clique de mouse)
+@mixin focus-ring {
+  outline: scale(var(--border-width-2)) solid var(--color-brand-primary-default);
+  outline-offset: scale(var(--border-width-1));
+}
+
 .root[data-broadcast-calendar="true"] {
   opacity: unset;
 }
@@ -8,7 +14,7 @@
   position: relative; 
   box-sizing: border-box;
   border-radius: scale(var(--calendar-radius));
-  box-shadow: 0px scale(2px) scale(16px) 0px rgba(0, 0, 0, 0.20);
+  box-shadow: var(--spacing-0) scale(2px) scale(16px) var(--spacing-0) rgba(0, 0, 0, 0.20);
   padding: scale(var(--calendar-padding));
   background-color: var(--calendar-background);
   min-width: scale(320px);
@@ -28,8 +34,8 @@
 
 .day_button {
   background: none;
-  padding: 0;
-  margin: 0;
+  padding: var(--spacing-0);
+  margin: var(--spacing-0);
   cursor: pointer;
   font: inherit;
   color: var(--calendar-color);
@@ -53,21 +59,25 @@
   background-color: var(--calendar-hover-background);
 }
 
+.day_button:focus-visible {
+  @include focus-ring;
+}
+
 .caption_label {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: end;
   white-space: nowrap;
-  border: 0;
+  border: var(--spacing-0);
 }
 
 .button_next,
 .button_previous {
-  border: 0;
+  border: var(--spacing-0);
   background: none;
-  padding: 0;
-  margin: 0;
+  padding: var(--spacing-0);
+  margin: var(--spacing-0);
   cursor: pointer;
   font: inherit;
   color: inherit;
@@ -81,10 +91,13 @@
   width: scale(var(--calendar-nav-size));
   height: scale(var(--calendar-nav-size));
 
-  &:hover,
+  &:hover {
+    background-color: transparent;
+  }
+
   &:focus-visible {
     background-color: transparent;
-    outline: none;
+    @include focus-ring;
   }
 }
 
@@ -129,7 +142,7 @@
   width: 100%;
   padding: scale(var(--calendar-gap-sm));
   cursor: inherit;
-  border: 0;
+  border: var(--spacing-0);
   line-height: inherit;
 }
 
@@ -170,7 +183,7 @@
 .root[data-nav-layout="around"] .button_previous {
   position: absolute;
   inset-inline-start: 0;
-  top: 0;
+  top: var(--spacing-0);
   height: scale(22px);
   display: inline-flex;
 }
@@ -178,7 +191,7 @@
 .root[data-nav-layout="around"] .button_next {
   position: absolute;
   inset-inline-end: 0;
-  top: 0;
+  top: var(--spacing-0);
   height: scale(22px);
   display: inline-flex;
   justify-content: center;
@@ -208,7 +221,7 @@
 
 .weekday {
   opacity: 0.75;
-  padding: scale(var(--calendar-gap-sm)) 0;
+  padding: scale(var(--calendar-gap-sm)) var(--spacing-0);
   font-weight: var(--calendar-weekday-font-weight);
   font-size: scale(var(--calendar-weekday-font-size));
   text-align: center;
@@ -406,15 +419,21 @@
   display: inline-block;
 }
 
+// Wrapper dos dias que recebe `inert` com a grade de mês/ano aberta; display: contents o
+// mantém fora do layout, como se os dias estivessem direto no .calendar_grid_wrapper
+.day_picker_inert_wrapper {
+  display: contents;
+}
+
 .caption_grid_btn {
   display: flex;
   align-items: center;
   gap: scale(var(--calendar-gap-sm));
   height: 100%;
   background: none;
-  border: 0;
-  padding: 0 scale(var(--calendar-day-border-width));
-  margin: 0;
+  border: var(--spacing-0);
+  padding: var(--spacing-0) scale(var(--calendar-day-border-width));
+  margin: var(--spacing-0);
   cursor: pointer;
   font: inherit;
   color: var(--calendar-color);
@@ -425,10 +444,13 @@
   text-transform: capitalize;
   line-height: 130%;
 
-  &:hover,
+  &:hover {
+    background-color: transparent;
+  }
+
   &:focus-visible {
     background-color: transparent;
-    outline: none;
+    @include focus-ring;
   }
 
   &[aria-pressed="true"] {
@@ -445,7 +467,7 @@
   display: flex;
   align-items: center;
   height: 100%;
-  padding: 0 scale(var(--calendar-day-border-width));
+  padding: var(--spacing-0) scale(var(--calendar-day-border-width));
   font: inherit;
   color: var(--calendar-color);
   font-weight: var(--calendar-font-weight);
@@ -460,7 +482,7 @@
   inset: 0;
   background-color: var(--calendar-background);
   border-radius: scale(var(--calendar-radius));
-  padding: scale(var(--calendar-padding)) 0;
+  padding: scale(var(--calendar-padding)) var(--spacing-0);
   display: flex;
   flex-direction: column;
   gap: scale(var(--calendar-gap-md));
@@ -476,14 +498,17 @@
   font-weight: var(--calendar-font-weight);
   font-size: scale(var(--calendar-caption-font-size));
   flex-shrink: 0;
-  padding: 0 scale(var(--calendar-padding));
+  padding: var(--spacing-0) scale(var(--calendar-padding));
 }
 
 .gridOverlayCaption .caption_grid_btn {
-  &:hover,
+  &:hover {
+    background-color: transparent;
+  }
+
   &:focus-visible {
     background-color: transparent;
-    outline: none;
+    @include focus-ring;
   }
 }
 
@@ -525,12 +550,16 @@
   font-size: scale(var(--calendar-cell-font-size));
   text-transform: capitalize;
   color: var(--calendar-color);
-  padding: 0;
-  margin: 0;
+  padding: var(--spacing-0);
+  margin: var(--spacing-0);
 
   &:hover:not(:disabled) {
     background-color: var(--calendar-hover-background);
     border-color: var(--calendar-hover-background);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
   }
 
   &:disabled {
@@ -555,12 +584,16 @@
   align-items: center;
   justify-content: center;
   background: none;
-  border: 0;
+  border: var(--spacing-0);
   cursor: pointer;
   font: inherit;
   color: var(--calendar-color);
-  padding: 0;
+  padding: var(--spacing-0);
   flex-shrink: 0;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
 
   &:disabled {
     opacity: 0.5;

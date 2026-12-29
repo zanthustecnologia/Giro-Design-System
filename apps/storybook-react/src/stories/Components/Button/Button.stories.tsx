@@ -191,6 +191,21 @@ export const ApenasIcone: Story = {
   },
 };
 
+/**
+ * Estado `loading` nos casos que mudavam de tamanho ou desalinhavam: com ícone, variante `text`
+ * e `iconOnly`. O botão mantém o tamanho do estado normal e o spinner fica centralizado.
+ */
+export const EmLoading: StoryFn<ButtonProps> = () => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: '24px', alignItems: 'center' }}>
+    <Button icon={<Add16Regular />} iconPosition="left">Com ícone</Button>
+    <Button variant="text">Variante text</Button>
+    <Button iconOnly icon={<Add16Regular />} ariaLabel="Adicionar" />
+    <Button loading icon={<Add16Regular />} iconPosition="left">Com ícone</Button>
+    <Button loading variant="text">Variante text</Button>
+    <Button loading iconOnly icon={<Add16Regular />} ariaLabel="Adicionar" />
+  </div>
+);
+
 export const Escalas: StoryFn<ButtonProps> = () => (
   <div style={{ display: 'flex', gap: '60px', alignItems: 'center' }}>
     <Button scale={1}>Scale 1.0</Button>
