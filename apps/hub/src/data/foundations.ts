@@ -71,6 +71,13 @@ export const FOUNDATION_PAGES: FoundationPage[] = [
     ready: true,
   },
   {
+    slug: 'vidro',
+    label: 'Vidro',
+    description: 'A superfície do que flutua sobre o conteúdo: o padrão e as variações.',
+    group: 'estilos',
+    ready: true,
+  },
+  {
     slug: 'movimento',
     label: 'Movimento',
     description: 'Duração e easing das transições.',

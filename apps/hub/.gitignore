@@ -1,0 +1,5 @@
+# Gerados pelas ferramentas: voltam sozinhos no `pnpm hub` e no build, e mudam a cada execução.
+# .astro/: cache e tipos do Astro (astro dev, astro build, astro sync).
+.astro/
+# tina/__generated__/: cliente e esquema do TinaCMS (tinacms dev). O tina/tina-lock.json fica no Git.
+tina/__generated__/

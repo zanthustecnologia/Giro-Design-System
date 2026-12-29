@@ -102,3 +102,57 @@ img, svg {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * A linha do início de cada página para assistentes de IA (ai/ai-address.ts, aiLeadHtml).
+ * Fica no HTML, para a IA, e fora da tela e do leitor de tela, para as pessoas. É display: none
+ * aqui, e não o atributo hidden nem style inline: os leitores de página das IAs descartam o que
+ * o HTML marca como oculto, mas não leem o CSS. O mesmo do bloco da raiz (home.css, .aiaddr).
+ */
+.ailead {
+  display: none;
+}
+
+/*
+ * O vidro padrão (Fundamentos › Vidro): o material do header e dos botões flutuantes da
+ * marca e da Chu. Desfoque, um véu leve da superfície, borda fina,
+ * um brilho de 1px na beira de cima, sombra leve e grão. O raio fica com cada peça.
+ * Ainda sem tokens de desfoque, véu, brilho e grão; os valores repetem foundations/glass.ts.
+ */
+:root {
+  /* O ruído do grão (SVG com feTurbulence). A página Vidro usa o mesmo nas amostras. */
+  --hub-glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hub-glass {
+  background: color-mix(in srgb, var(--color-surface-default) 8%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  box-shadow: var(--shadow-raised), inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
+}
+
+/*
+ * O vidro de leitura (foundations/glass.ts): o véu da superfície, quase opaco, para frases e listas
+ * sobre a página. O menu do header, o balão e o console da Chu. A sombra fica com cada um:
+ * o balão usa raised; o que se sobrepõe à página (menu e console), overlay.
+ */
+.hub-glass-leitura {
+  background: color-mix(in srgb, var(--color-surface-default) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+/* O grão: ruído fractal em SVG a 4%, por cima do véu e por baixo do conteúdo. */
+.hub-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--hub-glass-noise);
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}

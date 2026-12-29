@@ -1,4 +1,5 @@
 import { GUIDELINES } from '../../../../../packages/mcp/src/data/guidelines';
+
 import {
   AI_COMPONENTS,
   AI_FILES,
@@ -11,7 +12,8 @@ import {
   VERSIONS,
   componentMarkdown,
   pageMarkdown,
-} from '../../lib/ai';
+} from '@/ai/ai';
+import { AI_FLUTTER, flutterMarkdown } from '@/ai/ai-docs';
 
 /*
  * /ai/instrucoes.md: o texto que a pessoa cola em qualquer IA (ou que a IA abre pelo link).
@@ -28,6 +30,10 @@ export function GET() {
 
   const components = AI_COMPONENTS.map(
     (component) => `- [${component.name}](${SITE}${componentMarkdown(component)}): ${component.summary}`,
+  ).join('\n');
+
+  const flutter = AI_FLUTTER.map(
+    (component) => `- [${component.widget}](${SITE}${flutterMarkdown(component)})${component.flutterOnly ? ': só no Flutter' : ''}`,
   ).join('\n');
 
   const tokenCategories = [...new Set(AI_TOKENS.map((token) => token.category))]
@@ -66,6 +72,12 @@ ${guidelines}
 Só estes. Qualquer outro nome não existe no \`@giro-ds/react\`. Abra a página do componente para ver as props.
 
 ${components}
+
+## Componentes no Flutter (${AI_FLUTTER.length})
+
+Num app Flutter, use estes, do \`flutter_giro\`. Abra a página do componente para ver as props e o uso.
+
+${flutter}
 
 ## Tokens que existem (${AI_TOKENS.length})
 

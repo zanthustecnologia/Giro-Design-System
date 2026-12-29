@@ -73,10 +73,29 @@ export function resolve(token, theme = semantic, seen = []) {
   return resolve(next, theme, [...seen, ref]);
 }
 
-/** Cada token do contrato: escala, passo e o token core (`color.brand.primary.500`). */
+/** Mistura de duas cores #RRGGBB em sRGB: a com t de b (`t = 0.4` → 60% de a, 40% de b). */
+export function mixHex(a, b, t) {
+  const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const [x, y] = [channels(a), channels(b)];
+  return `#${x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
+}
+
+/**
+ * Cada token do contrato: escala, passo, o token core (`color.brand.primary.500`) e, se o
+ * passo tem cálculo próprio, a regra `mix: [a, b, t]` (o que a marca recebe se não informar o passo).
+ */
 export const contractTokens = contract.scales.flatMap((scale) =>
-  scale.steps.map(([step, role]) => {
+  scale.steps.map(([step, role, rule]) => {
     const token = core.get(`${scale.token}.${step}`) ?? fail(`o contrato da marca cita ${scale.token}.${step}, que não existe no core`);
-    return { scale, step, role, token };
+    const mix = rule?.mix;
+    if (mix) {
+      const [a, b, t] = mix;
+      const value = (s) => String(core.get(`${scale.token}.${s}`)?.value ?? fail(`a regra do passo ${step} cita o passo ${s}, que a escala ${scale.id} não tem`));
+      const expected = mixHex(value(a), value(b), t);
+      if (String(token.value).toUpperCase() !== expected) {
+        fail(`${scale.token}.${step} é ${token.value}, mas a regra do contrato dá ${expected}`);
+      }
+    }
+    return { scale, step, role, token, mix };
   }),
 );

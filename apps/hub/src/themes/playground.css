@@ -1,0 +1,697 @@
+/*
+ * Página /temas (playground de temas e marca). Classes com prefixo pg- para não colidir
+ * com o Hub. Só tokens semânticos nas cores, para acompanhar tema e marca.
+ * Popovers, menus e toasts vão para o fim do <body> (portais): suas classes não podem
+ * depender de .pg como ancestral.
+ */
+
+/* ===== CASCA ===== */
+/*
+ * Mesmo respiro da home: header → título igual a ações → divisória.
+ * 88px = 16 (topo do header fixo) + 70 (altura) + 2 (bordas).
+ */
+.pg {
+  --intro-gap: var(--space-container-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(88px + var(--intro-gap)) var(--space-container-lg) var(--space-container-2xl);
+}
+
+.pg-intro {
+  padding-bottom: var(--intro-gap);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* text-box corta a sobra da fonte acima das maiúsculas: o respiro visível é o do token. */
+.pg-title {
+  text-box: trim-start cap alphabetic;
+  font-size: clamp(2rem, 4vw, var(--font-size-heading-lg));
+  font-weight: var(--font-weight-heading);
+  letter-spacing: var(--font-letter-spacing-heading);
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+.pg-text {
+  max-width: 640px;
+  margin-top: var(--space-stack-md);
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.pg-text strong {
+  color: var(--color-text-primary);
+}
+
+.pg-link {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-xs);
+  transition: color 0.15s ease;
+}
+
+.pg-link:hover {
+  color: var(--color-text-brand);
+}
+
+.pg-link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+
+/* ===== LAYOUT: painel da marca à esquerda, amostra e vitrine à direita ===== */
+.pg-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--space-container-lg);
+  align-items: start;
+}
+
+.pg-content {
+  min-width: 0;
+  padding-top: var(--space-container-md);
+}
+
+/* ===== PAINEL DA MARCA ===== */
+/* Gruda abaixo do header fixo do Hub (16 + 70 + respiro) e rola por dentro. */
+.pg-brand {
+  position: sticky;
+  top: 102px;
+  max-height: calc(100vh - 118px);
+  overflow-y: auto;
+  margin-top: var(--space-container-md);
+  padding: var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-default);
+  /* Reserva o espaço da barra: o conteúdo não pula quando ela aparece. */
+  scrollbar-gutter: stable;
+}
+
+/* A barra de rolagem vem do global.css; aqui o trilho só fica longe dos cantos arredondados. */
+.pg-brand::-webkit-scrollbar-track {
+  margin: var(--radius-lg) 0;
+}
+
+.pg-brandHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-brandTitleGroup {
+  flex: 1;
+  min-width: 0;
+}
+
+.pg-brandTitle {
+  margin: 0;
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pg-brandStatus {
+  margin: 2px 0 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Só no celular, onde o painel recolhe. */
+.pg-brand .pg-brandToggle {
+  display: none;
+}
+
+.pg-brandDots {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.pg-brandDots i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+
+.pg-brandDots i + i {
+  margin-left: -5px;
+}
+
+.pg-brandBody {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-stack-lg);
+  padding-top: var(--space-stack-lg);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* Grupos do painel (tema, cada escala, feedback, fonte, exportar): perto dentro, separados por fio entre eles. */
+.pg-group {
+  padding-block: var(--space-stack-lg);
+}
+
+.pg-group:first-child {
+  padding-top: 0;
+}
+
+.pg-group:last-child {
+  padding-bottom: 0;
+}
+
+.pg-group + .pg-group {
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pg-group--foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Gerar a partir do 500, no topo de "Ajustar tons". */
+.pg-regenerate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-bottom: var(--space-stack-md);
+}
+
+.pg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pg-fieldTitle {
+  padding: 0;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* A legenda do fieldset não entra no gap do flex: a margem faz o mesmo respiro. */
+legend.pg-fieldTitle {
+  margin-bottom: 12px;
+}
+
+/* Cores prontas: círculos; a escolhida ganha o anel. */
+.pg-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pg-swatch {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+  cursor: pointer;
+}
+
+.pg-swatch[aria-pressed='true'],
+.pg-swatch[data-active] {
+  outline: var(--border-width-medium) solid var(--color-border-strong);
+  outline-offset: 2px;
+}
+
+.pg-swatch:focus-visible,
+.pg-swatch:has(input:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* "Outra cor": o seletor nativo, num círculo com o círculo cromático. */
+.pg-swatch--custom {
+  background: conic-gradient(#f25c05, #f2c200, #8cd92a, #059669, #3b45f2, #7c3aed, #f25c05);
+  overflow: hidden;
+}
+
+.pg-swatch--custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pg-scaleStrip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+
+.pg-scaleStrip li {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+}
+
+/* Disclosures ("Ajustar tons", contraste): uma linha de texto com chevron. */
+.pg-disclosure summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  list-style: none;
+  border-radius: var(--radius-xs);
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.pg-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.pg-disclosure summary:hover {
+  color: var(--color-text-primary);
+}
+
+.pg-disclosure summary:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+.pg-disclosure summary svg {
+  transition: transform 0.15s ease;
+}
+
+.pg-disclosure[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.pg-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pg-stepRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: 10px;
+}
+
+.pg-stepSwatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  background: none;
+  cursor: pointer;
+}
+
+.pg-stepInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.pg-stepInfo strong {
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Contraste: um ponto de estado e a frase; abre com os pares. */
+.pg-contrastStatus {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-surface-alert-default);
+}
+
+.pg-contrastStatus[data-ok] {
+  background: var(--color-surface-success-default);
+}
+
+.pg-contrast > summary {
+  color: var(--color-text-primary);
+}
+
+.pg-contrastGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pg-contrastTitle {
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.pg-contrastRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-body-sm);
+}
+
+.pg-contrastSample {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+  font-weight: 600;
+}
+
+.pg-contrastLabel {
+  color: var(--color-text-secondary);
+}
+
+.pg-contrastRatio {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.pg-contrastRatio[data-low] {
+  font-weight: 600;
+  color: var(--color-text-alert);
+}
+
+.pg-contrast > p {
+  margin-top: 12px;
+}
+
+.pg-brandActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-hint {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Tema escuro com cores próprias: interruptor, aviso e as abas Claro | Escuro. */
+.pg-themeMode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pg-switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pg-switchRow .pg-hint {
+  margin-top: 2px;
+}
+
+/* Cores de feedback: recolhidas por padrão; abrem sozinhas quando mudam ou colidem. */
+.pg-feedback > summary {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.pg-feedbackBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-lg);
+  margin-top: 12px;
+}
+
+/* Escalas do mesmo grupo (primária e secundária; sucesso e alerta):
+ * só o espaço as separa, o mesmo nos dois grupos (o intervalo da coluna
+ * mais este). O fio fica para a divisa entre grupos. */
+.pg-scales {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-lg);
+}
+
+.pg-scaleItem + .pg-scaleItem {
+  padding-top: var(--space-stack-lg);
+}
+
+/* ===== AMOSTRA: a marca nos dois temas, lado a lado ===== */
+.pg-sample {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-gap-md);
+}
+
+.pg-scheme {
+  margin: 0;
+  padding: var(--space-inset-md);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-default);
+  color: var(--color-text-primary);
+  color-scheme: light;
+}
+
+.pg-scheme[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+.pg-schemeLabel {
+  margin-bottom: var(--space-stack-md);
+  font-size: var(--font-size-label-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.pg-schemeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pg-schemeTitle {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+}
+
+.pg-schemeText {
+  margin: 4px 0 0;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.pg-schemeBrand {
+  color: var(--color-text-brand);
+  font-weight: 500;
+}
+
+.pg-schemeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ===== ÍNDICE: um Select com busca no lugar da lista lateral ===== */
+.pg-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-container-lg);
+  padding-bottom: var(--space-stack-md);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pg-jumpHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Lista Flutter: a caixa tem a altura da lista inteira; o quadro, a da janela, preso no topo
+ * (por baixo do header de vidro) enquanto a página rola. Ver FlutterList.jsx. */
+.pg-flutter {
+  min-height: 100vh;
+}
+
+.pg-flutterFrame {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  border: 0;
+  background: var(--color-background-default);
+}
+
+.pg-jumpTitle {
+  margin: 0;
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pg-jumpField {
+  width: 260px;
+}
+
+/* ===== VITRINE DE COMPONENTES ===== */
+.pg-component {
+  padding: 24px 0 32px;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.pg-componentName {
+  margin: 0 0 16px;
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-title-strong);
+  color: var(--color-text-primary);
+}
+
+.pg-variant + .pg-variant {
+  margin-top: 20px;
+}
+
+.pg-variantName {
+  margin: 0 0 10px;
+  font-size: calc(13px * var(--hub-text-scale, 1));
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.pg-variantBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pg-variantBody.pg-isColumn {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.pg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 260px;
+}
+
+.pg-cardBody {
+  padding: 16px 24px;
+}
+
+.pg-popoverBody {
+  padding: 12px 16px;
+  max-width: 240px;
+}
+
+.pg-containerDemo {
+  padding: 12px 0;
+  background: var(--color-surface-subtle);
+  text-align: center;
+}
+
+.pg-sectionError {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  background: var(--color-surface-alert-subtle);
+  color: var(--color-text-alert);
+}
+
+/* Celular e tablet: o painel vira uma seção recolhível acima da amostra. */
+@media (max-width: 960px) {
+  .pg-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .pg-brand {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .pg-brand .pg-brandToggle {
+    display: inline-flex;
+  }
+
+  .pg-brand .pg-brandToggle svg {
+    transition: transform 0.15s ease;
+  }
+
+  .pg-brand[data-expanded] .pg-brandToggle svg {
+    transform: rotate(180deg);
+  }
+
+  .pg-brand:not([data-expanded]) .pg-brandBody {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pg {
+    --intro-gap: var(--space-container-lg);
+    padding: calc(var(--hub-gutter-mobile) + 72px + var(--intro-gap)) var(--hub-gutter-mobile) var(--space-container-xl);
+  }
+
+  .pg-sample {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-jumpField {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-disclosure summary svg,
+  .pg-brand .pg-brandToggle svg {
+    transition: none;
+  }
+}

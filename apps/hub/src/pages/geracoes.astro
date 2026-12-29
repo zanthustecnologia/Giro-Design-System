@@ -1,11 +1,11 @@
 ---
-import Breadcrumb from '../components/Breadcrumb.astro';
-import GenerationArt from '../components/GenerationArt.astro';
-import Layout from '../layouts/Layout.astro';
-import { formatDay, generationOf, latest, releases } from '../lib/changelog';
+import Breadcrumb from '@/chrome/Breadcrumb.astro';
+import GenerationArt from '@/generations/GenerationArt.astro';
+import Layout from '@/layouts/Layout.astro';
+import { formatDay, generationOf, latest, releases } from '@/changelog/changelog';
 import generationsData from '../../../../packages/version/src/generations.json';
-import '../styles/page.css';
-import '../styles/generations.css';
+import '@/styles/page.css';
+import '@/generations/generations.css';
 
 /*
  * Lê packages/version/src/generations.json, a mesma fonte do pacote @giro-ds/version,
@@ -60,7 +60,7 @@ const releaseCount = (id: string) => releases.filter((release) => generationOf(r
 ---
 
 <Layout
-  title="Gerações — Giro Design System"
+  title="Gerações"
   description="Os grandes ciclos de evolução do Giro, nomeados em homenagem a personalidades da história do design."
 >
   <main class="doc">

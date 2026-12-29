@@ -1,0 +1,10 @@
+/* Post de plataformas: papel claro. Web em vermelhão, Flutter em cobalto, o comum em mostarda. */
+:root { --ink: #F3EFE6; --card: #FFFFFF; --card2: #EAE5DA; --line: #DDD6C8; --text: #16161D; --muted: #5F5B66;
+  --web: #E4572E; --fl: #2B59C3; --both: #F2B701; }
+.art { background: var(--ink); color: var(--text); }
+.eyebrow { color: var(--web); }
+.pulse { background: var(--both); }
+.card { box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+.tk { font-family: var(--mono); }
+.chip-web, .chip-fl { display: inline-block; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; color: #fff; }
+.chip-web { background: var(--web); } .chip-fl { background: var(--fl); }

@@ -1,14 +1,14 @@
 ﻿---
-import Layout from '../layouts/Layout.astro';
-import PrincipleArt from '../components/PrincipleArt.astro';
-import TileArt from '../components/TileArt.astro';
-import { DOCS as docs, FIGMA, HUB } from '../components/links';
-import { PRINCIPLES, PRINCIPLES_TITLE } from '../data/principles';
-import { aiAddressHtml } from '../lib/ai-address';
-import { formatDate, getPosts } from '../lib/blog';
+import Layout from '@/layouts/Layout.astro';
+import PrincipleArt from '@/principles/PrincipleArt.astro';
+import TileArt from '@/home/TileArt.astro';
+import { FIGMA, HUB } from '@/lib/links';
+import { PRINCIPLES, PRINCIPLES_TITLE_LINES } from '@/principles/principles';
+import { aiAddressHtml } from '@/ai/ai-address';
+import { formatDate, getPosts } from '@/blog/blog';
 import generations from '../../../../packages/version/src/generations.json';
 import { PACKAGE_VERSIONS } from '../../../../packages/version/src/generated/semver';
-import '../styles/home.css';
+import '@/home/home.css';
 
 // Dados reais, lidos do monorepo no build.
 const componentCount = new Set(
@@ -24,7 +24,7 @@ const posts = (await getPosts()).slice(0, 4);
 const v = PACKAGE_VERSIONS;
 ---
 
-<Layout title="Giro Design System" description="O design system AI-Driven da Zanthus e da Neos">
+<Layout description="O design system AI-Driven da Zanthus e da Neos">
   <!--
     Até esta versão, a raiz era o Storybook. Os links antigos (/?path=…) seguem para o
     Storybook, que agora fica em /storybook. O /iframe.html antigo está em public/.
@@ -49,7 +49,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile tile--react">
           <TileArt kind="react" />
           <p class="tile__label">Web</p>
-          <h2 class="tile__title"><a href={HUB.components} class="tile__link">Componentes React</a></h2>
+          <h2 class="tile__title"><a href={`${HUB.components}?plataforma=react`} class="tile__link">Componentes React</a></h2>
           <p class="tile__text">O catálogo com a prévia de cada componente e os links para o Storybook e os tokens.</p>
           <div class="tile__footer">
             <p class="tile__figure">
@@ -64,7 +64,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile">
           <TileArt kind="flutter" />
           <p class="tile__label">Mobile e desktop</p>
-          <h2 class="tile__title"><a href="/widgetbook/" class="tile__link">Componentes Flutter</a></h2>
+          <h2 class="tile__title"><a href={`${HUB.components}?plataforma=flutter`} class="tile__link">Componentes Flutter</a></h2>
           <span class="tile__meta">flutter_giro {v.flutter_giro}</span>
           <span class="tile__arrow" aria-hidden="true"></span>
         </article>
@@ -84,7 +84,7 @@ const v = PACKAGE_VERSIONS;
         <article class="tile tile--wide tile--tonal">
           <TileArt kind="themes" />
           <p class="tile__label">Temas e marca</p>
-          <h2 class="tile__title"><a href="/fundamentos/temas" class="tile__link">Claro, escuro e whitelabel</a></h2>
+          <h2 class="tile__title"><a href="/fundamentos/temas" class="tile__link">Claro, escuro e multimarcas</a></h2>
           <p class="tile__text">
             O tema escuro vem pronto. Cada produto aplica a própria marca com um único arquivo.
           </p>
@@ -94,8 +94,8 @@ const v = PACKAGE_VERSIONS;
         <!-- Princípios: o que guia o sistema, com um grafismo por princípio -->
         <article class="tile tile--full tile--principles">
           <div class="principles-tile__head">
-            <p class="tile__label">O que nos guia</p>
-            <h2 class="tile__title"><a href="/principios" class="tile__link">{PRINCIPLES_TITLE}</a></h2>
+            <p class="tile__label">Princípios</p>
+            <h2 class="tile__title"><a href="/principios" class="tile__link">{PRINCIPLES_TITLE_LINES[0]}<br />{PRINCIPLES_TITLE_LINES[1]}</a></h2>
           </div>
           <ul class="principles-tile__list">
             {PRINCIPLES.map((principle) => (
@@ -125,10 +125,10 @@ const v = PACKAGE_VERSIONS;
         </article>
 
         <article class="tile">
-          <TileArt kind="migration" />
-          <p class="tile__label">Para quem já usa</p>
-          <h2 class="tile__title"><a href={docs.migration} class="tile__link">Guia de migração</a></h2>
-          <span class="tile__meta">Sem breaking changes</span>
+          <TileArt kind="patterns" />
+          <p class="tile__label">Componentes combinados</p>
+          <h2 class="tile__title"><a href="/fundamentos#grupo-padroes" class="tile__link">Padrões</a></h2>
+          <span class="tile__meta">Formulários, mensagens e tabelas</span>
           <span class="tile__arrow" aria-hidden="true"></span>
         </article>
 
@@ -181,7 +181,7 @@ const v = PACKAGE_VERSIONS;
       </section>
     )}
 
-    <!-- ===== PARA ASSISTENTES DE IA (lib/ai-address.ts) ===== -->
+    <!-- ===== PARA ASSISTENTES DE IA (ai/ai-address.ts) ===== -->
     <div class="container" set:html={aiAddressHtml()} />
   </main>
 </Layout>

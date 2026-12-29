@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="600" y1="0" x2="980" y2="0">
+      <stop offset="0" stop-color="#F2EFE8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F2EFE8" stop-opacity="0.16"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="#141A2E"/>
+
+  <!-- A grade: nasce do meio e só fica firme à direita -->
+  <g fill="none" stroke="url(#fade)" stroke-width="2"><path d="M600 150 H1480"/><path d="M600 250 H1480"/><path d="M600 350 H1480"/><path d="M600 450 H1480"/><path d="M600 550 H1480"/><path d="M600 650 H1480"/><path d="M600 750 H1480"/></g>
+  <g fill="none" stroke="#F2EFE8" stroke-opacity="0.16" stroke-width="2"><path d="M980 150 V750"/><path d="M1080 150 V750"/><path d="M1180 150 V750"/><path d="M1280 150 V750"/><path d="M1380 150 V750"/><path d="M1480 150 V750"/></g>
+  <g fill="none" stroke="#F2EFE8" stroke-width="2"><path d="M880 150 V750" stroke-opacity="0.09"/><path d="M780 150 V750" stroke-opacity="0.05"/><path d="M680 150 V750" stroke-opacity="0.025"/></g>
+
+  <!-- Moholy-Nagy: formas livres, giradas, sobrepostas -->
+  <rect x="200" y="260" width="260" height="340" fill="#F2EFE8" opacity="0.1" transform="rotate(14 330 430)"/>
+  <circle cx="250" cy="360" r="120" fill="#E8432F"/>
+  <rect x="355" y="485" width="150" height="150" fill="#F4C430" transform="rotate(24 430 560)"/>
+  <rect x="150" y="630" width="320" height="20" fill="#F2EFE8" transform="rotate(-30 310 640)"/>
+  <path d="M120 190 L640 700" stroke="#F2EFE8" stroke-opacity="0.5" stroke-width="2"/>
+  <polygon points="540,210 620,250 548,300" fill="#6FB7E9"/>
+  <circle cx="520" cy="390" r="46" fill="none" stroke="#F2EFE8" stroke-width="4"/>
+  <circle cx="150" cy="640" r="18" fill="#4CAF6A"/>
+
+  <!-- A passagem: as formas se aproximam da grade -->
+  <rect x="720" y="260" width="80" height="80" fill="#F28C28" transform="rotate(14 760 300)"/>
+  <rect x="840" y="380" width="80" height="80" fill="#6FB7E9" transform="rotate(8 880 420)"/>
+  <circle cx="800" cy="530" r="40" fill="#E8432F"/>
+  <rect x="872" y="590" width="80" height="80" fill="#F4C430" transform="rotate(4 912 630)"/>
+
+  <!-- Aicher: cada forma no seu módulo, por regra -->
+  <rect x="990" y="160" width="80" height="80" fill="#6FB7E9"/>
+  <path d="M1090 240 V160 A80 80 0 0 1 1170 240 Z" fill="#F28C28"/>
+  <circle cx="1330" cy="200" r="40" fill="#F2EFE8"/>
+  <rect x="1390" y="160" width="80" height="80" fill="#4CAF6A"/>
+  <path d="M990 320 A40 40 0 0 1 1070 320 Z" fill="#F4C430"/>
+  <rect x="1190" y="260" width="80" height="80" fill="#E8432F"/>
+  <rect x="1290" y="260" width="80" height="80" fill="#6FB7E9"/>
+  <circle cx="1130" cy="400" r="40" fill="#4CAF6A"/>
+  <rect x="1190" y="360" width="80" height="80" fill="#F2EFE8"/>
+  <path d="M1390 440 V360 A80 80 0 0 1 1470 440 Z" fill="#6FB7E9"/>
+  <rect x="990" y="460" width="80" height="80" fill="#F28C28"/>
+  <circle cx="1330" cy="500" r="40" fill="#E8432F"/>
+  <rect x="1390" y="460" width="80" height="80" fill="#F4C430"/>
+  <rect x="1090" y="560" width="80" height="80" fill="#6FB7E9"/>
+  <path d="M1190 640 V560 A80 80 0 0 1 1270 640 Z" fill="#4CAF6A"/>
+  <circle cx="1430" cy="600" r="40" fill="#F2EFE8"/>
+  <rect x="990" y="660" width="80" height="80" fill="#4CAF6A"/>
+  <rect x="1190" y="660" width="80" height="80" fill="#F28C28"/>
+  <path d="M1290 720 A40 40 0 0 1 1370 720 Z" fill="#F4C430"/>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.06"/>
+</svg>

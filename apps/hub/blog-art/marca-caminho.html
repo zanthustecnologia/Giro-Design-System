@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  :root { --b100: #CDEFEA; --b300: #4FD1C0; --b500: #00796B; --b600: #00695D; --b700: #004D44; }
+  .flow { display: grid; grid-template-columns: 420px 64px 1fr; align-items: center; }
+  .pg { display: grid; gap: 0; padding: 0; overflow: hidden; }
+  .pg-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+  .pg-head b { font-size: 19px; font-weight: 700; }
+  .pg-head span { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+  .step { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .n { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #4A4A5A; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .step p { font-size: 16.5px; font-weight: 600; margin-bottom: 10px; }
+  .field { display: flex; align-items: center; gap: 10px; background: #111119; border: 1px solid #3A3A48; border-radius: 10px; padding: 8px 10px; font-family: var(--mono); font-size: 15px; width: max-content; }
+  .field i { width: 22px; height: 22px; border-radius: 6px; background: var(--b500); }
+  .tones { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .tones div { height: 30px; border-radius: 7px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opts span { font-size: 13.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid #3A3A48; color: var(--muted); }
+  .pairs { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+  .pairs b { color: var(--text); }
+  .dots { display: flex; gap: 4px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--b300); }
+  .export { padding: 18px 22px; }
+  .export span { display: block; text-align: center; font-size: 17px; font-weight: 700; padding: 12px; border-radius: 999px; background: var(--b500); color: #fff; }
+  .arrow { position: relative; height: 100%; }
+  .arrow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .files { display: grid; gap: 18px; }
+  .file { background: #0B0B11; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .fhead { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .fname { font-family: var(--mono); font-size: 16px; color: var(--text); }
+  .fplat { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  pre { font-family: var(--mono); font-size: 14px; line-height: 1.6; padding: 14px 18px; color: #B7B7C6; white-space: pre; }
+  .c { color: #6E6E80; } .k { color: #8FB8FF; } .v { color: #F4F4F8; } .s { color: var(--b300); }
+  .where { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--muted); }
+  .where b { color: var(--text); font-weight: 600; }
+  .parity { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; }
+  .parity .label { color: var(--teal); }
+  .parity p { font-size: 17px; color: var(--muted); }
+  .parity p b { color: var(--text); font-weight: 600; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Da escolha ao produto</p>
+  <h1>Uma escolha no playground, dois arquivos, as duas plataformas.</h1>
+  <div class="flow">
+    <div class="card pg">
+      <div class="pg-head"><b>Playground de temas</b><span>/temas</span></div>
+      <div class="step"><span class="n">1</span><div><p>Informe a cor principal</p><div class="field"><i></i>#00796B</div></div></div>
+      <div class="step"><span class="n">2</span><div><p>A escala sai gerada</p>
+        <div class="tones"><div style="background:var(--b100)"></div><div style="background:var(--b300)"></div><div style="background:var(--b500)"></div><div style="background:var(--b600)"></div><div style="background:var(--b700)"></div><div style="background:#fff"></div></div></div></div>
+      <div class="step"><span class="n">3</span><div><p>Ajuste o que precisar</p>
+        <div class="opts"><span>tons</span><span>secundária</span><span>sucesso e alerta</span><span>escuro próprio</span><span>fonte</span></div></div></div>
+      <div class="step"><span class="n">4</span><div><p>Confira o contraste</p>
+        <div class="pairs"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>7 de 7</b> pares acima de 4,5:1</span></div></div></div>
+      <div class="export"><span>Exportar</span></div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 64 600" preserveAspectRatio="none">
+      <path d="M4 540 C 34 540, 30 190, 58 190" fill="none" stroke="#4A4A5A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="M4 540 C 34 540, 30 455, 58 455" fill="none" stroke="#4A4A5A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg></div>
+    <div class="files">
+      <div class="file">
+        <div class="fhead"><span class="fname">brand.css</span><span class="fplat">Web</span></div>
+<pre><span class="c">/* Importe depois de @giro-ds/tokens/build/css/giro-tokens.css */</span>
+<span class="k">:root</span> {
+  <span class="k">--color-brand-primary-100</span>: <span class="v">#cdefea</span>;
+  <span class="k">--color-brand-primary-500</span>: <span class="v">#00796b</span>;
+  <span class="c">/* … a escala inteira */</span>
+}</pre>
+        <div class="where"><b>Entra depois do Giro</b> e sobrescreve só os tokens core da marca.</div>
+      </div>
+      <div class="file">
+        <div class="fhead"><span class="fname">giro_brand.dart</span><span class="fplat">Flutter</span></div>
+<pre><span class="k">const</span> appBrand = <span class="v">GiroBrand</span>(
+  brandPrimary500: <span class="v">Color</span>(<span class="s">0xFF00796B</span>),
+  <span class="c">// … a escala inteira</span>
+);
+<span class="c">// no app:</span>
+theme: <span class="v">applyGiroTheme</span>(ThemeData.light(), brand: appBrand),</pre>
+        <div class="where"><b>Entra no tema do app</b>, claro e escuro, pelo applyGiroTheme.</div>
+      </div>
+    </div>
+  </div>
+  <div class="parity"><span class="label">Teste de paridade</span><p><b>O Dart é conferido contra o CSS</b> no claro, no escuro e com a marca trocada. As duas plataformas não divergem em silêncio.</p></div>
+  <p class="foot"><span class="pulse"></span><span><b>Nenhum componente muda de código.</b> O produto recebe valores; o Giro continua dono das decisões.</span></p>
+</div>
+</body></html>

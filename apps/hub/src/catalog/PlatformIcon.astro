@@ -1,0 +1,39 @@
+---
+/*
+ * O ícone de uma plataforma, antes do nome no link do card do catálogo. Os dois em traço,
+ * com a mesma espessura e a mesma altura (cerca de 20 do quadro de 24), na cor do texto
+ * (currentColor), como os ícones do header. Decorativo: o nome do link já diz a plataforma.
+ */
+interface Props {
+  platform: 'react' | 'flutter';
+}
+
+const { platform } = Astro.props;
+---
+
+<svg
+  class="picon"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {platform === 'react' ? (
+    <Fragment>
+      <ellipse cx="12" cy="12" rx="10" ry="3.8" />
+      <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" />
+      <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    </Fragment>
+  ) : (
+    // A marca do Flutter (a barra de cima e a seta de baixo), reduzida para a altura do React.
+    <g transform="translate(12 12) scale(0.8) translate(-12 -12)" stroke-width="1.875">
+      <path d="M14.3 0 H21.7 L6 15.7 L2.3 12 Z" />
+      <path d="M14.3 11.1 H21.7 L15.2 17.5 L21.7 24 H14.3 L7.9 17.5 Z" />
+    </g>
+  )}
+</svg>

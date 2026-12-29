@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="tokens.css">
+<style>
+  .grid { display: grid; grid-template-columns: 470px 1fr; gap: 0; background: #0B0B11; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3A3A48; }
+  .bar span { margin-left: 10px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+  .bar em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--lime); }
+  .code { font-family: var(--mono); font-size: 16px; line-height: 1; padding: 10px 0; border-right: 1px solid var(--line); }
+  .ln { height: 46px; display: flex; align-items: center; padding: 0 20px; color: #B7B7C6; white-space: pre; }
+  .ln.ind { padding-left: 46px; }
+  .ln.hit { background: rgba(198, 242, 78, .08); box-shadow: inset 3px 0 0 var(--lime); }
+  .ln .p { color: #8FB8FF; } .ln .v { color: #F4F4F8; } .ln .c { color: #6E6E80; }
+  .notes { padding: 10px 0; }
+  .note { height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 22px; font-size: 16px; color: var(--muted); }
+  .note b { color: var(--text); font-weight: 600; }
+  .note .k { flex: none; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; }
+  .k.papel { background: var(--lime); color: #111119; }
+  .k.core { background: var(--violet); color: #111119; }
+  .k.leg { background: #3A3A48; color: var(--text); }
+  .tk2 { font-family: var(--mono); font-size: 14px; color: #E4E4EC; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">A regra impopular</p>
+  <h1>Quando um valor serve a mais de um papel, a revisão não escolhe: pergunta qual.</h1>
+  <div class="grid">
+    <div class="bar"><i></i><i></i><i></i><span>card.css · do produto</span><em>revisão do Giro</em></div>
+    <div class="code">
+      <div class="ln"><span class="c">.card-title {</span></div>
+      <div class="ln hit ind"><span class="p">color</span>: <span class="v">#111119</span>;</div>
+      <div class="ln hit ind"><span class="p">padding</span>: <span class="v">16px</span>;</div>
+      <div class="ln"><span class="c">}</span></div>
+      <div class="ln"><span class="c">.card-link {</span></div>
+      <div class="ln hit ind"><span class="p">color</span>: <span class="v">var(--color-brand-primary-500)</span>;</div>
+      <div class="ln hit ind"><span class="p">border-color</span>: <span class="v">var(--color-neutral-low-default)</span>;</div>
+      <div class="ln"><span class="c">}</span></div>
+    </div>
+    <div class="notes">
+      <div class="note"></div>
+      <div class="note"><span class="k papel">papel?</span><span>Mesmo valor de <span class="tk2">text-primary</span>, <span class="tk2">text-on-secondary</span>, <span class="tk2">text-on-success</span></span></div>
+      <div class="note"><span class="k papel">papel?</span><span>Mesmo valor de <span class="tk2">space-container-sm</span> e <span class="tk2">space-inset-md</span></span></div>
+      <div class="note"></div>
+      <div class="note"></div>
+      <div class="note"><span class="k core">core</span><span><b>Token da paleta.</b> Não segue o escuro: lá, a marca usa outro tom.</span></div>
+      <div class="note"><span class="k leg">legado</span><span><b>Nome antigo.</b> Não segue o tema escuro nem a marca.</span></div>
+      <div class="note"></div>
+    </div>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>No Hub e no Giro MCP,</b> a mesma conferência, para quem escreve à mão e para quem escreve com IA.</span></p>
+</div>
+</body></html>

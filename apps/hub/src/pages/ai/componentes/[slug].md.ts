@@ -1,10 +1,12 @@
-import { AI_COMPONENTS, AI_FILES, SITE, VERSIONS, type AiComponent } from '../../../lib/ai';
-
 import type { GetStaticPaths } from 'astro';
 
+import { AI_COMPONENTS, AI_FILES, SITE, VERSIONS, type AiComponent } from '@/ai/ai';
+
+
 /*
- * /ai/componentes/<componente>.md: a API de um componente para assistentes de IA.
- * As props saem do código (geradas pelo Giro MCP), então não ficam para trás.
+ * /ai/componentes/<componente>.md: um componente para assistentes de IA.
+ * As props e os exemplos saem do código (gerados pelo Giro MCP); o uso, as variações e o que
+ * fazer e não fazer saem do MDX do Storybook (ai/ai-docs.ts). Nada é escrito duas vezes.
  */
 export const getStaticPaths = (() =>
   AI_COMPONENTS.map((component) => ({ params: { slug: component.slug }, props: { component } }))) satisfies GetStaticPaths;
@@ -59,6 +61,14 @@ Use só estas props. Uma prop que não está aqui não existe no componente.
 
 ${table(active)}${native}
 ${types}${
+  component.examples.length
+    ? `
+## Exemplos
+
+${component.examples.map((example) => `\`\`\`tsx\n${example}\n\`\`\``).join('\n\n')}
+`
+    : ''
+}${component.docs ? `\n${component.docs}\n` : ''}${
   deprecated.length
     ? `
 ## Descontinuadas

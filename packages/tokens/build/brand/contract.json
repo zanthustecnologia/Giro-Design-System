@@ -1,6 +1,6 @@
 {
   "$description": "Gerado por packages/tokens/scripts/build-brand.mjs a partir de src/brand/contract.json. Não edite.",
-  "version": 3,
+  "version": 5,
   "minContrast": 4.5,
   "font": {
     "cssVar": "--font-family-primary",
@@ -29,6 +29,18 @@
           "giro": "#CADAFF"
         },
         {
+          "step": "200",
+          "role": "Tom intermediário",
+          "cssVar": "--color-brand-primary-200",
+          "dart": "brandPrimary200",
+          "giro": "#8DAFFD",
+          "mix": [
+            "100",
+            "300",
+            0.5
+          ]
+        },
+        {
           "step": "300",
           "role": "Texto, ícone e borda no escuro",
           "cssVar": "--color-brand-primary-300",
@@ -36,15 +48,27 @@
           "giro": "#4F83FB"
         },
         {
+          "step": "400",
+          "role": "Ação no escuro",
+          "cssVar": "--color-brand-primary-400",
+          "dart": "brandPrimary400",
+          "giro": "#435EF6",
+          "mix": [
+            "500",
+            "300",
+            0.4
+          ]
+        },
+        {
           "step": "500",
-          "role": "Principal",
+          "role": "Principal; hover no escuro",
           "cssVar": "--color-brand-primary-500",
           "dart": "brandPrimary500",
           "giro": "#3B45F2"
         },
         {
           "step": "600",
-          "role": "Hover",
+          "role": "Hover; pressionado no escuro",
           "cssVar": "--color-brand-primary-600",
           "dart": "brandPrimary600",
           "giro": "#3032D6"
@@ -70,6 +94,12 @@
           "theme": "both",
           "fg": "on",
           "bg": "500"
+        },
+        {
+          "label": "Botão no escuro (on sobre 400)",
+          "theme": "dark",
+          "fg": "on",
+          "bg": "400"
         },
         {
           "label": "Hover (on sobre 600)",
@@ -134,11 +164,35 @@
           "giro": "#EEFFD8"
         },
         {
+          "step": "200",
+          "role": "Tom intermediário",
+          "cssVar": "--color-brand-secondary-200",
+          "dart": "brandSecondary200",
+          "giro": "#E1FFB9",
+          "mix": [
+            "100",
+            "300",
+            0.5
+          ]
+        },
+        {
           "step": "300",
           "role": "Texto, ícone e borda no escuro",
           "cssVar": "--color-brand-secondary-300",
           "dart": "brandSecondary300",
           "giro": "#D3FF9A"
+        },
+        {
+          "step": "400",
+          "role": "Tom intermediário",
+          "cssVar": "--color-brand-secondary-400",
+          "dart": "brandSecondary400",
+          "giro": "#B0EC62",
+          "mix": [
+            "300",
+            "500",
+            0.5
+          ]
         },
         {
           "step": "500",
@@ -203,11 +257,35 @@
           "giro": "#C1FAE6"
         },
         {
+          "step": "200",
+          "role": "Tom intermediário",
+          "cssVar": "--color-feedback-success-200",
+          "dart": "feedbackSuccess200",
+          "giro": "#97F7D5",
+          "mix": [
+            "100",
+            "300",
+            0.5
+          ]
+        },
+        {
           "step": "300",
           "role": "Texto e ícone no escuro",
           "cssVar": "--color-feedback-success-300",
           "dart": "feedbackSuccess300",
           "giro": "#6CF4C3"
+        },
+        {
+          "step": "400",
+          "role": "Tom intermediário",
+          "cssVar": "--color-feedback-success-400",
+          "dart": "feedbackSuccess400",
+          "giro": "#3BF1AF",
+          "mix": [
+            "300",
+            "500",
+            0.5
+          ]
         },
         {
           "step": "500",
@@ -217,25 +295,23 @@
           "giro": "#0AED9B"
         },
         {
+          "step": "600",
+          "role": "Tom intermediário",
+          "cssVar": "--color-feedback-success-600",
+          "dart": "feedbackSuccess600",
+          "giro": "#0BB373",
+          "mix": [
+            "500",
+            "700",
+            0.5
+          ]
+        },
+        {
           "step": "700",
-          "role": "Tom escuro",
+          "role": "Texto e ícone no claro; fundo suave no escuro",
           "cssVar": "--color-feedback-success-700",
           "dart": "feedbackSuccess700",
-          "giro": "#0AB16B"
-        },
-        {
-          "step": "800",
-          "role": "Texto e ícone no claro",
-          "cssVar": "--color-feedback-success-800",
-          "dart": "feedbackSuccess800",
           "giro": "#0C784B"
-        },
-        {
-          "step": "900",
-          "role": "Fundo suave no escuro",
-          "cssVar": "--color-feedback-success-900",
-          "dart": "feedbackSuccess900",
-          "giro": "#0A4D33"
         }
       ],
       "checks": [
@@ -249,9 +325,9 @@
           "bg": "500"
         },
         {
-          "label": "Texto de sucesso (800 sobre o fundo)",
+          "label": "Texto de sucesso (700 sobre o fundo)",
           "theme": "light",
-          "fg": "800",
+          "fg": "700",
           "bg": {
             "light": "#FFFFFF",
             "dark": "#111119"
@@ -276,13 +352,13 @@
           "bg": "100"
         },
         {
-          "label": "Chip e aviso (texto sobre o 900)",
+          "label": "Chip e aviso (texto sobre o 700)",
           "theme": "dark",
           "fg": {
             "light": "#111119",
             "dark": "#FFFFFF"
           },
-          "bg": "900"
+          "bg": "700"
         }
       ]
     },
@@ -299,6 +375,18 @@
           "giro": "#FFC7D8"
         },
         {
+          "step": "200",
+          "role": "Tom intermediário",
+          "cssVar": "--color-feedback-alert-200",
+          "dart": "feedbackAlert200",
+          "giro": "#FF9EB7",
+          "mix": [
+            "100",
+            "300",
+            0.5
+          ]
+        },
+        {
           "step": "300",
           "role": "Texto, ícone e ação no escuro",
           "cssVar": "--color-feedback-alert-300",
@@ -306,11 +394,35 @@
           "giro": "#FF7495"
         },
         {
+          "step": "400",
+          "role": "Tom intermediário",
+          "cssVar": "--color-feedback-alert-400",
+          "dart": "feedbackAlert400",
+          "giro": "#F4496C",
+          "mix": [
+            "300",
+            "500",
+            0.5
+          ]
+        },
+        {
           "step": "500",
           "role": "Ação no claro",
           "cssVar": "--color-feedback-alert-500",
           "dart": "feedbackAlert500",
           "giro": "#E81E42"
+        },
+        {
+          "step": "600",
+          "role": "Tom intermediário",
+          "cssVar": "--color-feedback-alert-600",
+          "dart": "feedbackAlert600",
+          "giro": "#CE1239",
+          "mix": [
+            "500",
+            "700",
+            0.5
+          ]
         },
         {
           "step": "700",

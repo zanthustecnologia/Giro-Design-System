@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.14fr; gap: 24px; align-items: stretch; }
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 14px 0 22px; }
+  .strip div { height: 46px; border-radius: 10px; font-family: var(--mono); font-size: 14px; font-weight: 600; display: flex; align-items: flex-end; padding: 6px 8px; }
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: 58px 1fr auto; gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+  .sample { height: 40px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 19px; }
+  .name { font-size: 16.5px; line-height: 1.25; }
+  .name small { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--muted); letter-spacing: .04em; margin-top: 2px; }
+  .ratio { font-family: var(--mono); font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .ok { color: var(--muted); }
+  .bad { color: var(--yellow); }
+  .mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+  .ok .mark { border: 1.5px solid #4A4A5A; color: var(--muted); }
+  .bad .mark { background: var(--yellow); color: #111119; }
+  .code { background: #0B0B11; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3A3A48; }
+  .bar span { margin-left: 10px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+  pre { font-family: var(--mono); font-size: 13.4px; line-height: 1.6; padding: 18px 20px; color: #B7B7C6; white-space: pre-wrap; }
+  .c { color: #6E6E80; }
+  .w { color: var(--yellow); }
+  .k { color: #8FB8FF; }
+  .v { color: #F4F4F8; }
+  .note { margin-top: auto; padding: 16px 22px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); line-height: 1.4; }
+  .note b { color: var(--text); font-weight: 600; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">O contraste como limite</p>
+  <h1>O contrato mede cada par. O que não passa vai escrito no arquivo.</h1>
+  <div class="grid">
+    <div class="card">
+      <p class="label">Primária de um produto · laranja</p>
+      <div class="strip" id="strip"></div>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="code">
+      <div class="bar"><i></i><i></i><i></i><span>brand.css</span></div>
+      <pre id="pre"></pre>
+      <p class="note"><b>A exportação não trava.</b> O aviso viaja no topo do brand.css e do giro_brand.dart, à vista de quem revisa o código.</p>
+    </div>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>Mínimo de 4,5:1</b> em cada par, nos dois temas. A marca escolhe a cor; o contrato diz onde ela ainda não serve.</span></p>
+</div>
+<script>
+  const scale = { '100': '#FFE3D1', '300': '#FF8A4C', '500': '#F25C05', '600': '#D94F00', '700': '#A33A00', on: '#FFFFFF' };
+  const L = { text: '#111119', bg: '#FFFFFF' }, D = { text: '#FFFFFF', bg: '#111119' };
+  function lum(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const fmt = (r) => `${r.toFixed(2).replace('.', ',')}:1`;
+  const checks = [
+    ['Botão (on sobre 500)', 'on sobre 500', scale.on, scale['500']],
+    ['Hover (on sobre 600)', 'on sobre 600', scale.on, scale['600']],
+    ['Pressionado (on sobre 700)', 'on sobre 700', scale.on, scale['700']],
+    ['Texto de marca (500 sobre o fundo) · claro', '500 sobre o fundo claro', scale['500'], L.bg],
+    ['Texto de marca (300 sobre o fundo) · escuro', '300 sobre o fundo escuro', scale['300'], D.bg],
+    ['Chip e aviso (texto sobre o 100) · claro', 'texto sobre 100', L.text, scale['100']],
+    ['Chip e aviso (texto sobre o 700) · escuro', 'texto sobre 700', D.text, scale['700']],
+  ].map(([label, short, fg, bg]) => ({ label, short, fg, bg, r: ratio(fg, bg) }));
+
+  document.getElementById('strip').innerHTML = Object.entries(scale).map(([k, c]) =>
+    `<div style="background:${c};color:${ratio('#111119', c) > ratio('#FFFFFF', c) ? '#111119' : '#FFFFFF'};${k === 'on' ? 'box-shadow:inset 0 0 0 2px #F25C05;color:#F25C05' : ''}">${k}</div>`).join('');
+  document.getElementById('rows').innerHTML = checks.map((c) => {
+    const pass = c.r >= 4.5;
+    const name = c.label.replace(/ \(.*\)/, '');
+    return `<div class="row"><div class="sample" style="background:${c.bg};color:${c.fg};${c.bg === '#FFFFFF' ? '' : ''}">Aa</div>
+      <div class="name">${name}<small>${c.short}</small></div>
+      <div class="ratio ${pass ? 'ok' : 'bad'}">${fmt(c.r)}<span class="mark">${pass ? '✓' : '!'}</span></div></div>`;
+  }).join('');
+  const failed = checks.filter((c) => c.r < 4.5);
+  const lines = [
+    'Marca do produto — gerado pelo Giro Theme Playground',
+    'Contrato de marca v3 · @giro-ds/tokens 2.0.2 · 2026-12-05',
+    'Importe depois de @giro-ds/tokens/build/css/giro-tokens.css',
+    '',
+    `<span class="w">AVISO: ${failed.length} par(es) abaixo de 4,5:1 de contraste:</span>`,
+    ...failed.map((c) => `<span class="w">- Primária: ${c.label} — ${fmt(c.r)}</span>`),
+  ];
+  document.getElementById('pre').innerHTML =
+    `<span class="c">/*</span>\n${lines.map((l) => `<span class="c"> *</span> ${l.startsWith('<') ? l : `<span class="c">${l}</span>`}`.trimEnd()).join('\n')}\n<span class="c"> */</span>\n` +
+    `<span class="k">:root</span> {\n` +
+    Object.entries(scale).map(([k, c]) => `  <span class="k">--color-brand-primary-${k}</span>: <span class="v">${c.toLowerCase()}</span>;`).join('\n') +
+    `\n}`;
+</script>
+</body></html>

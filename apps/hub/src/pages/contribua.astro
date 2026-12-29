@@ -1,33 +1,44 @@
 ---
 import { ArrowRight16Regular } from '@fluentui/react-icons';
 import { Code } from 'astro:components';
-import Breadcrumb from '../components/Breadcrumb.astro';
-import { GITHUB, HUB } from '../components/links';
-import { FEEDBACK_URL } from '../components/nav';
-import Layout from '../layouts/Layout.astro';
-import '../styles/page.css';
-import '../styles/start.css';
-import '../styles/contribute.css';
+import Breadcrumb from '@/chrome/Breadcrumb.astro';
+import { HUB } from '@/lib/links';
+import { FEEDBACK_URL } from '@/lib/nav';
+import type { FeedbackType } from '@/ai/feedback';
+import Layout from '@/layouts/Layout.astro';
+import '@/styles/page.css';
+import '@/styles/start.css';
+import '@/styles/contribute.css';
 
 /*
- * Como contribuir com o Giro. Segue o que o repositório faz hoje: MR no GitLab para a
- * developer, bug como issue no GitHub, sugestão pelo formulário, e o changeset criado
- * pelo revisor depois do merge.
+ * Como contribuir com o Giro. Segue o que o repositório faz hoje: bug, sugestão e dúvida
+ * pelo feedback da Chu (chegam na planilha do formulário e o time abre a issue no GitLab),
+ * MR no GitLab para a developer, e o changeset criado pelo revisor depois do merge.
  */
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
 
-const CHANNELS = [
+interface Channel {
+  title: string;
+  text: string;
+  action: string;
+  href: string;
+  /** Abre o feedback já com este tipo marcado. */
+  feedbackType?: FeedbackType;
+}
+
+const CHANNELS: Channel[] = [
   {
     title: 'Sugestão ou dúvida',
     text: 'Ideias de componente, melhorias e perguntas gerais.',
-    action: 'Abrir o formulário',
+    action: 'Enviar feedback',
     href: FEEDBACK_URL,
   },
   {
-    title: 'Bug',
-    text: 'Abra uma issue com o modelo Bug Report: versão do pacote, componente e como reproduzir.',
-    action: 'Criar issue no GitHub',
-    href: `${GITHUB}/issues/new/choose`,
+    title: 'Problema ou bug',
+    text: 'Algo errado num componente ou nesta documentação. Diga qual componente, a versão do pacote e como reproduzir.',
+    action: 'Reportar um problema',
+    href: FEEDBACK_URL,
+    feedbackType: 'Problema',
   },
   {
     title: 'Código',
@@ -103,6 +114,14 @@ docs(tokens): explica o tom 600 da marca`,
       ['MAJOR', 'Mudança incompatível: remove ou altera uma API'],
     ],
   },
+  {
+    title: 'Acompanhe a revisão',
+    text: 'O revisor confere o que está na lista abaixo e comenta no MR. Não há pipeline: a revisão é o que segura a qualidade.',
+    items: [
+      ['Comentário', 'Responda e corrija na mesma branch. O MR se atualiza sozinho.'],
+      ['Aprovação', 'O revisor faz o merge e cuida da versão.'],
+    ],
+  },
 ];
 
 // O item de acessibilidade tem link e fica no template, logo depois do primeiro.
@@ -115,7 +134,7 @@ const REVIEW = [
 ---
 
 <Layout
-  title="Contribua — Giro Design System"
+  title="Contribua"
   description="Como sugerir, reportar um problema e enviar código para o Giro."
 >
   <main class="doc">
@@ -129,7 +148,9 @@ const REVIEW = [
 
     <ul class="cchannels" aria-label="Canais">
       {CHANNELS.map((channel) => {
-        const external = channel.href.startsWith('http');
+        // O feedback abre sobre a página (FeedbackDialog); sem JavaScript, o link leva ao formulário.
+        const feedback = channel.href === FEEDBACK_URL;
+        const external = channel.href.startsWith('http') && !feedback;
         return (
           <li class="cchannel">
             <h2 class="cchannel__title">{channel.title}</h2>
@@ -137,6 +158,7 @@ const REVIEW = [
             <a
               class="cchannel__link"
               href={channel.href}
+              data-feedback-open={feedback ? (channel.feedbackType ?? '') : undefined}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               {channel.action}
@@ -147,6 +169,10 @@ const REVIEW = [
         );
       })}
     </ul>
+    <p class="start-note cnote">
+      <strong>Toda mensagem chega ao time do Giro.</strong> Quando é um problema, o time abre a correção no GitLab. Deixe
+      o seu e-mail se quiser resposta.
+    </p>
 
     <section class="csection" aria-labelledby="enviar-codigo">
       <h2 class="start-heading" id="enviar-codigo">Enviar código</h2>
@@ -204,11 +230,12 @@ const REVIEW = [
         <li class="cflow__item">
           <span class="cflow__name">Publicação</span>
           <span class="cflow__text">
-            A versão sai no npm ou no pub.dev, e o texto entra no <a class="start-link" href={HUB.changelog}>changelog</a>.
+            Quando o time decide lançar, a developer vai para a main. A versão sai da main no npm ou no pub.dev, o
+            texto entra no <a class="start-link" href={HUB.changelog}>changelog</a> e o site é publicado.
           </span>
         </li>
       </ol>
-      <p class="start-note">
+      <p class="start-note cnote">
         <strong>Versão de pacote não é geração.</strong> Os pacotes seguem o SemVer a cada mudança; a
         <a class="start-link" href={HUB.generations}>geração</a> só muda num lançamento oficial.
       </p>

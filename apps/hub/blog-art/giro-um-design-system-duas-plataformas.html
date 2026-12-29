@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  .art { position: relative; width: 1600px; height: 900px; overflow: hidden; background: var(--ground, #F3EFE6); color: #16161D; font-family: Figtree, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+</style>
+<style>
+  .browser { position: absolute; left: 170px; top: 170px; width: 700px; height: 520px; background: #E4572E; border-radius: 28px; overflow: hidden; }
+  .browser .bar { height: 56px; background: #16161D; display: flex; gap: 12px; align-items: center; padding: 0 22px; }
+  .browser .bar i { width: 14px; height: 14px; border-radius: 50%; background: #EEF0F4; opacity: .6; }
+  .b-body { padding: 52px; display: grid; gap: 22px; }
+  .b-body .field { width: 380px; height: 64px; border-radius: 14px; background: #EEF0F4; }
+  .b-body .list { width: 380px; height: 220px; border-radius: 16px; background: #fff; display: grid; gap: 10px; padding: 16px; }
+  .b-body .list span { border-radius: 9px; background: #EEF0F4; } .b-body .list span.on { background: #F2B701; }
+  .phone { position: absolute; left: 1000px; top: 110px; width: 380px; height: 700px; background: #2B59C3; border-radius: 56px; overflow: hidden; border: 14px solid #16161D; }
+  .phone .field { position: absolute; left: 34px; right: 34px; top: 90px; height: 64px; border-radius: 14px; background: #EEF0F4; }
+  .phone .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 360px; background: #fff; border-radius: 36px 36px 0 0; padding: 22px 26px; display: grid; gap: 12px; grid-template-rows: 8px repeat(4, 1fr); }
+  .phone .sheet b { width: 70px; height: 8px; border-radius: 999px; background: #C9C9D3; justify-self: center; }
+  .phone .sheet span { border-radius: 10px; background: #EEF0F4; } .phone .sheet span.on { background: #F2B701; }
+  .dot { position: absolute; left: 880px; top: 400px; width: 116px; height: 116px; border-radius: 50%; background: #F2B701; border: 10px solid var(--ground, #F3EFE6); }
+  :root { --ground: #D5CCEF; }
+</style></head><body>
+<div class="art">
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="b-body"><div class="field"></div><div class="list"><span></span><span class="on"></span><span></span><span></span></div></div></div>
+  <div class="phone"><div class="field"></div><div class="sheet"><b></b><span></span><span class="on"></span><span></span><span></span></div></div>
+  <div class="dot"></div>
+</div></body></html>

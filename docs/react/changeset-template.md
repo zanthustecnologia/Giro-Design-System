@@ -1,82 +1,66 @@
-﻿Ao gerar uma nova entrada de changelog para este projeto, priorize concisão e consistência. Não use emojis nem travessão.
+# Modelo de changeset
 
-Gere apenas a entrada da nova versão, sem reestruturar versões anteriores do arquivo.
+O modelo do texto que vai no changeset e, no release, no `CHANGELOG.md`. Serve para a descrição do MR, para o revisor que roda `pnpm changeset` e para a IA. As regras de escrita, com exemplos, estão em [Como escrever o changelog](../changelog.md).
 
-## Estrutura de seções
+## Antes de escolher o tipo
 
-Use as seções abaixo, incluindo apenas as que tiverem conteúdo:
+Rode `pnpm check:breaking`. Se ele listar uma mudança incompatível (`✗`), o tipo é `major`.
 
-```md
-## [x.y.z]
+| Seção | Tipo |
+| --- | --- |
+| `### Mudanças incompatíveis` | `major` |
+| `### Novidades` | `minor` |
+| `### Correções` | `patch` |
+| `### Descontinuados` | `minor` |
 
-### Breaking Changes
+Com mais de uma seção, vale o tipo mais alto.
 
-### Features
+## Modelo
 
-### Changed
+Mantenha só as seções que tiverem itens, nesta ordem. O nome do pacote e o tipo ficam no alto do arquivo que o `pnpm changeset` cria.
 
-### Deprecated
+````md
+---
+'@giro-ds/react': major
+---
 
-### Removed
+### Mudanças incompatíveis
 
-### Bug Fixes
+- **Componente:** renomeia a prop `antiga` para `nova`.
+
+#### Como migrar
+
+**Componente:** troque `antiga` por `nova`.
+
+```tsx
+// antes
+<Componente antiga="valor" />
+// depois
+<Componente nova="valor" />
 ```
 
-Mapeamento de tipos para o Storybook:
-- `Breaking Changes` e `Removed` contam como **breaking**
-- `Features` e `Changed` contam como **feature**
-- `Bug Fixes` e `Deprecated` contam como **fix**
+### Novidades
 
-## Formato das entradas
+- **Componente:** adiciona a prop `prop`, que faz tal coisa.
 
-Dentro de cada seção, use bullet points com o nome do componente em negrito:
+### Correções
 
-```md
-### Features
+- **Componente:** o que funciona agora, dito para quem usa.
 
-- **ComponenteA:** descrição concisa do que foi adicionado.
-- **ComponenteB:** descrição concisa.
+### Descontinuados
 
-### Bug Fixes
+- **Componente:** a prop `prop` fica obsoleta; use `outra`. Sai na próxima major.
+````
 
-- **ComponenteA:** descrição concisa da correção.
-```
+Na descrição do MR, vai só o texto, sem o bloco entre `---`. O título da versão, com a data, entra no release.
 
-Escreva uma linha por componente. Quando várias mudanças pertencem ao mesmo componente, agrupe em um único bullet usando ponto-e-vírgula.
+## O essencial
 
-## Data
+- Uma mudança por item, em uma frase, com o componente em negrito no início.
+- Escreva o que muda para quem usa. Refatoração, teste, CSS interno e hook interno não entram.
+- Toda mudança incompatível tem o passo no "Como migrar".
+- Português, sem emoji.
 
-Se disponível: `## [x.y.z] - YYYY-MM-DD`. Se não: `## [x.y.z]`.
+## Para a IA
 
-## Regras gerais
-
-- Não invente alterações, componentes, props ou impactos.
-- Use apenas informações fornecidas nos commits, changesets ou descrição da release.
-- Não crie seções vazias.
-
-## Exemplo
-
-```md
-## [9.0.0]
-
-### Breaking Changes
-
-- **Filter:** renomeia `type="checkbox"` → `type="multiple"` e `type="text"` → `type="single"`.
-
-### Features
-
-- **Filter:** adiciona modo `combined` via prop `mode`; no modo combined o filtro abre um `Drawer` com botões "Aplicar" e "Limpar" fixos no rodapé.
-- **Drawer:** adiciona prop `footer` para conteúdo fixo abaixo da área rolável.
-- **Search:** adiciona prop `searchMode` (`'instant'` | `'on-enter'`) e callback `onSearch`.
-- **TableV2:** adiciona `header.searchValue`, `header.onSearchChange`, `footer.manualPagination` e suporte a `CombinedFilterItem`; `enableRowSelection` agora aceita função `(row, index) => boolean`.
-
-### Removed
-
-- **TableV2:** remove prop `enableFilters`.
-
-### Bug Fixes
-
-- **Label:** corrige altura do ícone de tooltip trocando `inline-block` por `inline-flex` no `.triggerWrapper`.
-```
-
-A partir das mudanças informadas, gere uma entrada nova de changelog seguindo exatamente esse padrão.
+Siga o modelo acima e o [guia do changelog](../changelog.md#para-a-ia). Gere só o texto da mudança atual, sem mexer em versões anteriores. Use apenas o que está nos commits, no diff ou na descrição recebida: não invente componentes, props nem efeitos. Na dúvida se quem usa percebe a mudança, pergunte.

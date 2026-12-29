@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="plat.css">
+<style>
+  .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: end; }
+  .col { display: grid; gap: 14px; }
+  .browser { background: #fff; border: 2px solid var(--text); border-radius: 16px; overflow: hidden; height: 400px; }
+  .bbar { height: 40px; border-bottom: 2px solid var(--text); display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #F7F4EE; }
+  .bbar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .bbar span { margin-left: 14px; flex: 1; height: 20px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .page { padding: 34px 40px; }
+  .flabel { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .field { height: 48px; border: 2px solid var(--fl); border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 17px; }
+  .field.web { border-color: #3b45f2; width: 340px; }
+  .list { width: 340px; margin-top: 6px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(22,22,29,.16); border: 1px solid var(--line); padding: 6px; }
+  .opt { padding: 11px 12px; font-size: 16.5px; border-radius: 8px; }
+  .opt.sel { background: #cadaff; font-weight: 600; }
+  .phone { justify-self: center; width: 280px; height: 520px; background: #fff; border: 2px solid var(--text); border-radius: 40px; position: relative; overflow: hidden; }
+  .notch { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); width: 90px; height: 20px; border-radius: 999px; background: var(--text); }
+  .phone .content { padding: 64px 22px; }
+  .phone .field { border-color: #3b45f2; }
+  .shade { position: absolute; inset: 0; background: rgba(17,17,25,.3); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; padding: 12px 16px 22px; }
+  .grab { width: 40px; height: 5px; border-radius: 999px; background: #C9C9D3; margin: 0 auto 12px; }
+  .sheet .opt { font-size: 16px; padding: 13px 12px; }
+  .name { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  .name .tk { font-size: 15px; }
+  .same { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--both); border-radius: 18px; padding: 16px 22px; }
+  .same .label { color: #16161D; opacity: .75; }
+  .same p { font-size: 18px; } .same p b { font-weight: 700; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Cada plataforma fala a própria língua</p>
+  <h1>A decisão é uma só. A expressão é nativa.</h1>
+  <div class="two">
+    <div class="col">
+      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span></span></div>
+        <div class="page"><p class="flabel">Loja</p><div class="field web"><span>Centro</span><span>⌃</span></div>
+          <div class="list"><div class="opt">Norte</div><div class="opt sel">Centro</div><div class="opt">Sul</div><div class="opt">Oeste</div></div></div>
+      </div>
+      <div class="name"><span class="chip-web">Web</span><span class="tk">--color-background-default</span></div>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="notch"></div>
+        <div class="content"><p class="flabel">Loja</p><div class="field"><span>Centro</span><span>⌃</span></div></div>
+        <div class="shade"></div>
+        <div class="sheet"><div class="grab"></div><div class="opt">Norte</div><div class="opt sel">Centro</div><div class="opt">Sul</div><div class="opt">Oeste</div></div>
+      </div>
+      <div class="name"><span class="chip-fl">Flutter</span><span class="tk" style="font-size:13.5px">GiroColorScheme.of(context).backgroundDefault</span></div>
+    </div>
+  </div>
+  <div class="same"><span class="label">Igual</span><p><b>Opções, estados, cores e regras.</b> Muda o recipiente: lista presa ao campo na web, folha que sobe da base no celular.</p></div>
+  <p class="foot"><span class="pulse"></span><span><b>O nome é o mesmo; a gramática é a de cada plataforma.</b></span></p>
+</div>
+</body></html>

@@ -1,7 +1,7 @@
 ---
-import TokenTable from '../../components/foundations/TokenTable.astro';
-import FoundationLayout from '../../layouts/FoundationLayout.astro';
-import { cssVar, getToken, resolvedValue } from '../../lib/tokens';
+import TokenTable from '@/foundations/TokenTable.astro';
+import FoundationLayout from '@/foundations/FoundationLayout.astro';
+import { cssVar, getToken, resolvedValue } from '@/lib/tokens';
 
 // Fonte: nome tirado do token (`"Figtree", sans-serif` → Figtree) e pesos do core.
 const fontName = /^["']?([^"',]+)/.exec(resolvedValue('font.family.primary'))?.[1] ?? '';
@@ -27,8 +27,9 @@ const ROLES = [
   { id: 'label', usage: 'Rótulos de campo, captions, badges e tags.' },
 ];
 const SIZES = ['lg', 'md', 'sm'];
-// Pangrama em português (o equivalente ao "The quick brown fox…"): mostra quase todas as letras.
-const SAMPLE = 'Um pequeno jabuti xereta viu dez cegonhas felizes';
+// Pangrama completo, como nos espécimes das fundições: usa as 26 letras, com k, w e y.
+// Nos tamanhos grandes a linha é cortada com reticências e mostra só o começo.
+const SAMPLE = 'Fábrica de tipos: zelo exato, juízo, kerning, verve e um quê de whisky.';
 
 /** Variável CSS do token, só se ele existir (ex.: title não tem letter-spacing próprio). */
 const varIfExists = (path: string) => (getToken(path) ? `var(${cssVar(path)})` : undefined);
@@ -51,8 +52,9 @@ const scale = ROLES.map((role) => ({
     return {
       name: `${role.id}.${size}`,
       style,
-      size: resolvedValue(sizePath),
-      lineHeight: getToken(lineHeightPath) ? resolvedValue(lineHeightPath) : 'normal',
+      // Notação dos tipógrafos, tamanho sobre entrelinha em px: 96/96.
+      size: resolvedValue(sizePath).replace(/px$/, ''),
+      lineHeight: getToken(lineHeightPath) ? resolvedValue(lineHeightPath).replace(/px$/, '') : 'normal',
     };
   }),
 }));
@@ -110,7 +112,10 @@ const TABLES = [
 
   <section class="fsection" aria-labelledby="escala">
     <h2 class="fsection__title" id="escala">Escala</h2>
-    <p class="fsection__text">Tamanho, altura de linha e peso de cada papel.</p>
+    <p class="fsection__text">
+      Tamanho, altura de linha e peso de cada papel, na notação dos tipógrafos: <code>96/96 · 700</code> é fonte de 96 px
+      em linha de 96 px, peso 700.
+    </p>
 
     <div class="type-scale">
       {scale.map((role) => (
@@ -125,7 +130,7 @@ const TABLES = [
                 <span class="type-row__sample" style={row.style}>{SAMPLE}</span>
                 <span class="type-row__meta">
                   <code class="type-row__name">{row.name}</code>
-                  <span>{row.size} · {row.lineHeight} · {role.weight}</span>
+                  <span>{row.size}/{row.lineHeight} · {role.weight}</span>
                 </span>
               </li>
             ))}

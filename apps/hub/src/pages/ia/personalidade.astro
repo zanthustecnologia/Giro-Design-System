@@ -1,13 +1,15 @@
 ---
 import { Checkmark16Regular, Dismiss16Regular } from '@fluentui/react-icons';
-import PersonaLab from '../../components/ai/PersonaLab';
-import DoDont from '../../components/foundations/DoDont.astro';
-import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
-import SectionLayout from '../../layouts/SectionLayout.astro';
-import { ASSISTANTS, GAPS } from '../../lib/ai-intent';
+import type { PersonaAct } from '@/ai/persona/Persona';
+import PersonaLab from '@/ai/persona/PersonaLab';
+import DoDont from '@/foundations/DoDont.astro';
+import { AI_HUB_SECTION, aiHubHref } from '@/data/ai-hub';
+import SectionLayout from '@/layouts/SectionLayout.astro';
+import { ASSISTANTS, GAPS } from '@/ai/ai-intent';
 import {
   PERSONA_CALM,
   PERSONA_ECHO_ON,
+  PERSONA_FACES,
   PERSONA_GEOMETRY,
   PERSONA_MOTION,
   PERSONA_ORDER,
@@ -16,26 +18,28 @@ import {
   personaMarkup,
   personaStill,
   STILL,
+  type PersonaFace,
   type PersonaPose,
   type PersonaState,
-} from '../../lib/persona';
-import { VOICE } from '../../lib/persona-voice';
-import '../../styles/a11y.css';
-import '../../styles/guidance.css';
-import '../../styles/patterns.css';
-import '../../styles/ai-fab.css';
-import '../../styles/persona.css';
+} from '@/ai/persona/persona-model';
+import { VOICE } from '@/ai/persona/persona-voice';
+import '@/foundations/a11y.css';
+import '@/foundations/guidance.css';
+import '@/foundations/patterns.css';
+import '@/ai/ai-fab.css';
+import '@/ai/persona/persona.css';
 
 /*
- * A personalidade do Giro para IA: a marca, os estados, o movimento, a voz e o que ela sabe.
+ * A Chu, a personalidade do Giro para IA: a marca, os estados, as expressões, o movimento, a
+ * vontade própria, a voz e o que ela sabe.
  * Tudo sai das fontes que rodam no console: a geometria, as poses e o movimento de
- * lib/persona.ts, as falas de lib/persona-voice.ts e o que ela reconhece de lib/ai-intent.ts.
+ * ai/persona/persona-model.ts, as falas de ai/persona/persona-voice.ts e o que ela reconhece de ai/ai-intent.ts.
  * Mudou lá, muda aqui.
  */
 
-const frame = (state: PersonaState, suffix = '') => personaMarkup(PERSONA_POSES[state], personaStill(state), `doc-${state}${suffix}`);
+const frame = (state: PersonaState, suffix = '') => personaMarkup(PERSONA_POSES[state], personaStill(state), `doc-${state}${suffix}`, state);
 const label = (state: PersonaState) => PERSONA_STATES[state].label;
-const labels = (states: PersonaState[]) => states.map(label).join(' e ');
+const labels = (states: PersonaState[]) => new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(states.map(label));
 
 /** Número em português: vírgula no decimal. */
 const n = (value: number, digits = 1) => value.toLocaleString('pt-BR', { maximumFractionDigits: digits });
@@ -48,7 +52,7 @@ const { rest: REST } = PERSONA_POSES;
 
 // O desenho: a pose de Atenção (com o segundo anel) e um eco parado, só para mostrar onde ele passa.
 const echoRadius = g.ring + g.echoReach;
-const anatomyFigure = `${personaMarkup(PERSONA_POSES.attention, STILL, 'doc-anatomy')}<circle r="${echoRadius}" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="1.5 1.5"/>`;
+const anatomyFigure = `${personaMarkup(PERSONA_POSES.attention, STILL, 'doc-anatomy', 'attention')}<circle r="${echoRadius}" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="1.5 1.5"/>`;
 // Marcadores: o ponto da parte e onde fica o número.
 const at = (radius: number, degrees: number) => {
   const angle = (degrees * Math.PI) / 180;
@@ -83,9 +87,9 @@ const ANATOMY = [
 
 const MARK_RULES = [
   'Simétrica sempre. Quando a forma se divide, vira um par oposto; quando o anel se divide, as partes são iguais.',
-  'O estado se lê pela forma e pelo movimento, nunca por outra cor. No erro, ela encolhe e treme, mas continua na cor da marca.',
+  'O estado se lê pela forma e pelo movimento. A cor só muda no Pronto e no Erro, e nunca sozinha: no erro, ela também encolhe e treme.',
   'A forma nunca encosta no anel, nem no pico de um pulso.',
-  'Nada além do anel e da forma: sem texto, ícone ou segunda cor dentro. A forma já olha, pisca e respira.',
+  'Dentro da forma, só os olhos, recortados nela: nunca outra cor, texto ou ícone. Com eles, ela olha, pisca e mostra a expressão.',
 ];
 
 /* ---------- Movimento ---------- */
@@ -114,11 +118,19 @@ const MOTION = [
   },
   {
     name: 'Olhar',
-    text: `A forma vai na direção do ponteiro; em Atenção, ${n(PERSONA_POSES.attention.gaze)} vez mais longe. Sem ponteiro por ${n(m.wanderAfterMs / 1000)} s, o olhar passeia devagar.`,
+    text: `Os olhos vão primeiro na direção do ponteiro, rápidos; o corpo vem depois, devagar. Em Atenção, ${n(PERSONA_POSES.attention.gaze)} vez mais longe. Sem ponteiro por ${n(m.wanderAfterMs / 1000)} s, o olhar passeia devagar.`,
+  },
+  {
+    name: 'Corpo macio',
+    text: `Achata ao parar e estica ao pular, com uma mola mais solta que a da pose (rigidez ${m.body.stretch.stiffness}, amortecimento ${m.body.stretch.damping}). Em repouso, volta à forma geométrica.`,
+  },
+  {
+    name: 'Anel atrasado',
+    text: `O anel segue o corpo com uma mola mais lenta (rigidez ${m.body.ring.stiffness}, amortecimento ${m.body.ring.damping}): chega por último.`,
   },
   {
     name: 'Giro',
-    text: `${label('thinking')}: ${PERSONA_POSES.thinking.spin}° por segundo; ${label('working')}: ${PERSONA_POSES.working.spin}°. O anel gira ao contrário, na metade da velocidade. Ao parar, ela termina a meia volta e assenta.`,
+    text: `Só o anel gira; o corpo e o rosto ficam. ${label('thinking')}: ${PERSONA_POSES.thinking.ringSpin}° por segundo, em 2 partes; ${label('working')}: ${PERSONA_POSES.working.ringSpin}°, em 4.`,
   },
   {
     name: 'Eco',
@@ -138,11 +150,58 @@ const MOTION = [
   },
 ];
 
+/* ---------- Expressões ---------- */
+
+/** As expressões dos olhos. Os estados de cada uma saem de PERSONA_FACES. */
+const FACES: Record<PersonaFace, { label: string; text: string }> = {
+  open: { label: 'Aberta', text: 'O rosto de sempre: olha para o ponteiro e pisca.' },
+  wide: { label: 'Atenta', text: 'Olhos maiores, de quem presta atenção.' },
+  surprised: { label: 'Surpresa', text: 'O susto, quando algo muda de repente.' },
+  happy: { label: 'Feliz', text: 'Olhos em arco, de quem sorri: pulos, cantoria e comemoração.' },
+  closed: { label: 'Fechada', text: 'Olhos fechados: ela cochila.' },
+  squint: { label: 'Apertada', text: 'Olhos apertados: esforço, desconfiança ou impaciência.' },
+};
+const faceStates = (face: PersonaFace) => PERSONA_ORDER.filter((state) => PERSONA_FACES[state] === face);
+const faceFrame = (face: PersonaFace) =>
+  personaMarkup(PERSONA_POSES.rest, { ...personaStill('rest'), face }, `doc-face-${face}`, 'rest');
+
+/* ---------- Vontade própria ---------- */
+
+const idle = m.idle;
+const every = (range: readonly [number, number]) => `${range[0]} a ${range[1]} s`;
+/** O que é cada ato que ela faz sozinha. Um ato novo sem nome aparece pelo id. */
+const IDLE_NAMES: Partial<Record<PersonaAct, string>> = {
+  look: 'Olha para um lado e para o outro.',
+  blink2: 'Piscadinha dupla, olhando um pouco de lado.',
+  wiggle: 'Balança o corpo.',
+  hum: 'Cantarola: olhos felizes e a cabeça no ritmo.',
+  fly: 'Segue uma mosca imaginária com os olhos.',
+  hop: 'Um pulinho.',
+  idea: 'Tem uma ideia: olha para cima, pensa e pula.',
+  squish: 'Vira massinha: achata e estica.',
+  spinring: 'Empurra o anel e acompanha o giro com os olhos.',
+  peek: 'Espia pela borda do anel.',
+  stretch: 'Espreguiça.',
+  nodoff: 'Quase cochila e acorda num susto.',
+  sneeze: 'Espirra.',
+};
+const totalWeight = m.idleActs.reduce((sum, [, weight]) => sum + weight, 0);
+const IDLE = m.idleActs.map(([act, weight]) => `${(IDLE_NAMES[act] ?? act).replace(/.$/, '')} (${percent(weight / totalWeight)}).`);
+const REACTIONS = [
+  'O ponteiro: os olhos seguem; parado em cima dela, em destaque, ela fica tímida.',
+  'Um clique: uma cutucada. Várias seguidas, ela se afasta.',
+  'Rolar rápido: fica tonta.',
+  'Copiar algo da página: comemora.',
+  'Selecionar um texto: olha para ele.',
+  'Voltar à aba depois de um tempo: boas-vindas.',
+  'No console: colar um bloco arregala os olhos, apagar os faz voltar e uma pergunta a deixa curiosa.',
+];
+
 /* ---------- Voz ---------- */
 
 const VOICE_RULES = [
   'Primeira pessoa e frases curtas: o que ela faz e o próximo passo.',
-  'Explica a funcionalidade e ensina a usar. Não faz propaganda do Giro nem fala dela mesma.',
+  'Explica a funcionalidade e ensina a usar. Não faz propaganda do Giro; de si, só diz o nome, ao se apresentar.',
   'Sem “talvez”, sem desculpas e sem exclamação. A exceção é o cumprimento.',
   'Uma fala por vez, digitada no ritmo de quem fala. O leitor de tela recebe a frase inteira.',
 ];
@@ -165,6 +224,10 @@ const SAYS: { moment: string; lines: string[] }[] = [
   { moment: 'Copiando', lines: [VOICE.working] },
   { moment: 'Copiado', lines: [VOICE.ready] },
   { moment: 'Não copiou', lines: [VOICE.blocked] },
+  { moment: 'Abriu o feedback', lines: [VOICE.feedback.hello] },
+  { moment: 'Abriu o feedback para um problema', lines: [VOICE.feedback.problem] },
+  { moment: 'Enviou o feedback', lines: [VOICE.feedback.sent] },
+  { moment: 'O feedback não foi', lines: [VOICE.feedback.failed] },
 ];
 
 /* ---------- Inteligência ---------- */
@@ -225,8 +288,9 @@ const KNOWS = [
 /* ---------- Onde ela está ---------- */
 
 const PLACES = [
-  { where: 'Em todas as páginas do Hub', what: 'O botão Usar com IA, no canto, abre o console: a tarefa, as respostas e o texto para a IA.' },
+  { where: 'Em todas as páginas do Hub', what: 'O botão do canto (Leve o Giro para a sua IA) abre o console: a tarefa, as respostas e o texto para a IA.' },
   { where: 'Em Giro e IA', what: 'Ela recebe a pessoa, apresenta os caminhos e conta como cada um funciona.', href: aiHubHref('') },
+  { where: 'No Feedback', what: 'O vidro do botão do canto cresce até cobrir a tela e ela vai para o centro: ouve a mensagem e envia ao time do Giro, com a página, o tema e a plataforma.' },
   {
     where: 'Nas diretrizes',
     what: 'As regras de “Conferido no código” são as que ela confere no código que a IA gera.',
@@ -250,9 +314,9 @@ const LIMITS = [
 /* ---------- Tamanho ---------- */
 
 const SIZES = [
-  { size: 28, where: 'O botão do canto, em todas as páginas.' },
-  { size: 48, where: 'O console aberto, ao lado da fala.' },
-  { size: 88, where: 'A recepção de Giro e IA e a grade de estados desta página.' },
+  { size: 48, where: 'O botão do canto, em todas as páginas.' },
+  { size: 56, where: 'O console aberto, ao lado da fala.' },
+  { size: 88, where: 'A recepção de Giro e IA, o feedback e a grade de estados desta página.' },
   { size: 168, where: 'Destaque, como o laboratório desta página.' },
 ];
 
@@ -270,7 +334,7 @@ const ringOf = (pose: PersonaPose) =>
     : `fechado, espessura ${n(pose.ringWidth)}`;
 const extrasOf = (pose: PersonaPose) =>
   [
-    pose.spin ? `gira ${pose.spin}°/s` : '',
+    pose.ringSpin ? `anel gira ${pose.ringSpin}°/s` : '',
     pose.halo ? `segundo anel ${percent(pose.halo)}` : '',
     pose.glow ? `brilho ${percent(pose.glow)}` : '',
   ].filter(Boolean);
@@ -280,16 +344,17 @@ const ACCESSIBILITY = [
   'A fala é uma região viva educada (role="status"): o leitor de tela lê a frase inteira, não letra por letra.',
   'O campo da tarefa é descrito pela fala, então quem navega pelo teclado ouve a instrução ao chegar nele.',
   'O console não é modal: Esc ou um clique fora fecham, e o foco volta para o botão do canto.',
-  'Com movimento reduzido, nada se move: quadros parados e fala inteira.',
-  'A cor é a de ícone da marca, a mesma dos ícones do Giro, no tema claro e no escuro.',
+  'Com movimento reduzido, nada se move: quadros parados e fala inteira. Os atos e as reações também param.',
+  'Os atos e as expressões são enfeite: nenhum diz algo que a fala não diga.',
+  'A cor é a de ícone da marca, a mesma dos ícones do Giro; no Pronto e no Erro, a de sucesso e a de alerta. As três seguem o tema claro e o escuro.',
 ];
 ---
 
 <SectionLayout
   section={AI_HUB_SECTION}
   slug="personalidade"
-  title="A personalidade do Giro para IA"
-  intro="Ela prepara o Giro para a IA que a pessoa usa: lê a tarefa, encontra os componentes e as diretrizes que se aplicam, responde o que dá para responder na hora e monta o texto para colar na conversa. Depois, confere o código que a IA devolve. É uma marca simples e um vocabulário de estados com nome, todos a mesma geometria em outra pose. Por isso ela é reconhecida, desenhada e replicada igual em qualquer lugar."
+  title="Chu, a personalidade do Giro para IA"
+  intro="A Chu prepara o Giro para a IA que a pessoa usa: lê a tarefa, encontra os componentes e as diretrizes que se aplicam, responde o que dá para responder na hora e monta o texto para colar na conversa. Depois, confere o código que a IA devolve. É uma marca simples e um vocabulário de estados com nome, todos a mesma geometria em outra pose. Por isso ela é reconhecida, desenhada e replicada igual em qualquer lugar."
 >
   <div class="pdoc">
 
@@ -370,7 +435,7 @@ const ACCESSIBILITY = [
         {
           PERSONA_ORDER.map((state) => (
             <li class="psheet__cell">
-              <svg class="persona" viewBox="-24 -24 48 48" width="88" height="88" aria-hidden="true" set:html={frame(state)} />
+              <svg class="persona" data-state={state} viewBox="-24 -24 48 48" width="88" height="88" aria-hidden="true" set:html={frame(state)} />
               <p class="psheet__name">{label(state)}</p>
               <p class="psheet__when">{PERSONA_STATES[state].when}</p>
             </li>
@@ -378,18 +443,40 @@ const ACCESSIBILITY = [
         }
       </ol>
       <div class="psheet__small">
-        <p class="psheet__small-label">No botão, 28 px</p>
+        <p class="psheet__small-label">No botão, 48 px</p>
         <ul class="psheet__strip">
           {
             PERSONA_ORDER.map((state) => (
               <li title={label(state)}>
-                <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" aria-hidden="true" set:html={frame(state, '-sm')} />
+                <svg class="persona" data-state={state} viewBox="-24 -24 48 48" width="48" height="48" aria-hidden="true" set:html={frame(state, '-sm')} />
                 <span class="psheet__strip-name">{label(state)}</span>
               </li>
             ))
           }
         </ul>
       </div>
+    </section>
+
+    <section class="fsection" aria-labelledby="expressoes">
+      <h2 class="fsection__title" id="expressoes">Expressões</h2>
+      <p class="fsection__text">
+        Os olhos são recortes na forma, na cor da marca. Cada estado tem uma expressão, e um ato pode trocá-la por um
+        instante.
+      </p>
+      <ol class="psheet__grid">
+        {
+          (Object.keys(FACES) as PersonaFace[]).map((face) => (
+            <li class="psheet__cell">
+              <svg class="persona" viewBox="-24 -24 48 48" width="88" height="88" aria-hidden="true" set:html={faceFrame(face)} />
+              <p class="psheet__name">{FACES[face].label}</p>
+              <p class="psheet__when">
+                {FACES[face].text}
+                {faceStates(face).length > 0 && ` Em ${labels(faceStates(face))}.`}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
     </section>
 
     <section class="fsection" aria-labelledby="movimento">
@@ -416,6 +503,19 @@ const ACCESSIBILITY = [
           }
         </tbody>
       </table>
+    </section>
+
+    <section class="fsection" aria-labelledby="vontade">
+      <h2 class="fsection__title" id="vontade">Vontade própria</h2>
+      <p class="fsection__text">
+        Parada, ela faz algo sozinha: no botão do canto, a cada {every(idle.corner.every)}; em destaque, a cada
+        {every(idle.featured.every)}. Nunca repete o ato anterior. Depois de {idle.corner.dozeAfter} s sem ninguém mexer no
+        canto ({idle.featured.dozeAfter} s em destaque), ela cochila; o ponteiro perto a acorda.
+      </p>
+      <ul class="rules">{IDLE.map((act) => <li>{act}</li>)}</ul>
+      <h3 class="fsection__subtitle">Ela reage</h3>
+      <ul class="rules">{REACTIONS.map((reaction) => <li>{reaction}</li>)}</ul>
+      <p class="fsection__text">E guarda alguns segredos, para quem descobrir.</p>
     </section>
 
     <section class="fsection" aria-labelledby="voz">
@@ -447,13 +547,13 @@ const ACCESSIBILITY = [
       <div class="dodont">
         <DoDont good={false} text="Exclamação, desculpa e emoji não dizem o que houve nem o que fazer.">
           <div class="pdoc__say">
-            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-bad')} />
+            <svg class="persona" data-state="error" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-bad')} />
             <p>Ops! Algo deu errado 😕 Tente de novo!</p>
           </div>
         </DoDont>
         <DoDont good text="O que aconteceu e a saída, numa frase.">
           <div class="pdoc__say">
-            <svg class="persona" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-good')} />
+            <svg class="persona" data-state="error" viewBox="-24 -24 48 48" width="28" height="28" set:html={frame('error', '-good')} />
             <p>{VOICE.blocked}</p>
           </div>
         </DoDont>
@@ -556,7 +656,7 @@ const ACCESSIBILITY = [
     <section class="fsection" aria-labelledby="cor-e-tamanho">
       <h2 class="fsection__title" id="cor-e-tamanho">Cor e tamanho</h2>
       <p class="fsection__text">
-        Uma cor só: <code>--color-icon-brand</code>. Ela segue a marca do produto e o tema escuro sem nenhum ajuste. Abaixo de 24
+        A cor da marca, <code>--color-icon-brand</code>; no Pronto, a de sucesso, <code>--color-icon-success</code>; e no erro, a de alerta, <code>--color-icon-alert</code>. As três seguem a marca do produto e o tema escuro sem nenhum ajuste. Abaixo de 24
         px, o segundo anel e o eco somem na vista; use a partir de 28.
       </p>
       <table class="gtable gtable--two">
@@ -606,7 +706,7 @@ const ACCESSIBILITY = [
               <tr>
                 <th scope="row">
                   <span class="pdoc__state">
-                    <svg class="persona" viewBox="-24 -24 48 48" width="24" height="24" aria-hidden="true" set:html={frame(state, '-row')} />
+                    <svg class="persona" data-state={state} viewBox="-24 -24 48 48" width="24" height="24" aria-hidden="true" set:html={frame(state, '-row')} />
                     {label(state)}
                   </span>
                 </th>
@@ -628,7 +728,7 @@ const ACCESSIBILITY = [
 </SectionLayout>
 
 <script>
-  import { personaSvg, type PersonaState } from '../../lib/persona';
+  import { personaSvg, type PersonaState } from '@/ai/persona/persona-model';
 
   // Baixa o quadro do estado com a cor da marca resolvida (a do tema e da marca atuais).
   document.querySelectorAll<HTMLButtonElement>('.pdoc__download').forEach((button) => {

@@ -1,28 +1,44 @@
 ---
 import '@giro-ds/tokens/build/css/giro-tokens.css';
 import '@giro-ds/react/dist/styles.css';
-import '../styles/global.css';
-import '../styles/header.css';
-import '../styles/text-size.css';
-import '../styles/brand-fab.css';
-import '../styles/ai-fab.css';
+import '@/styles/global.css';
+import '@/chrome/header.css';
+import '@/chrome/text-size.css';
+import '@/themes/brand-fab.css';
+import '@/ai/ai-fab.css';
+import '@/ai/feedback.css';
 import { Button } from '@giro-ds/react';
 
 import logoSvg from '../../public/giro-logo.svg?raw';
-import AiFab from '../components/ai/AiFab';
-import BrandFab from '../components/BrandFab';
-import Cursor from '../components/Cursor.astro';
-import Footer from '../components/Footer.astro';
-import MobileMenu from '../components/MobileMenu';
-import TextSizeToggle from '../components/TextSizeToggle';
-import ThemeToggle from '../components/ThemeToggle';
-import HeaderNav from '../components/HeaderNav';
-import HeaderTools from '../components/HeaderTools';
-import { FEEDBACK_URL } from '../components/nav';
-import { AI_PAGES, VERSIONS, pageMarkdown } from '../lib/ai';
+import semanticCss from '@giro-ds/tokens/build/css/semantic.css?raw';
+import darkCss from '@giro-ds/tokens/build/css/themes/dark.css?raw';
+import componentsCss from '@giro-ds/tokens/build/css/components.css?raw';
+import { headerGroundCss } from '@/chrome/header-ground';
+import AiFab from '@/ai/AiFab';
+import FeedbackDialog from '@/ai/FeedbackDialog';
+import BrandFab from '@/themes/BrandFab';
+import Cursor from '@/chrome/Cursor.astro';
+import Footer from '@/chrome/Footer.astro';
+import MobileMenu from '@/chrome/MobileMenu';
+import TextSizeToggle from '@/chrome/TextSizeToggle';
+import ThemeToggle from '@/chrome/ThemeToggle';
+import HeaderNav from '@/chrome/HeaderNav';
+import HeaderTools from '@/chrome/HeaderTools';
+import { FEEDBACK_URL } from '@/lib/nav';
+import { AI_PAGES, VERSIONS, pageMarkdown } from '@/ai/ai';
+import { aiLeadHtml } from '@/ai/ai-address';
+import { components as componentPages } from '@/lib/componentTokens';
+import { personaArrival } from '@/ai/persona/persona-arrival';
 
 interface Props {
+  /**
+   * Só o nome da página, como no h1 ("Contribua", "Cores"). A aba mostra "Contribua · Giro":
+   * o nome primeiro, porque a aba corta o fim, e o ponto médio no lugar de traço. Sem título,
+   * é o Início: "Giro Design System".
+   */
   title?: string;
+  /** O que vem depois do ponto. "Giro" em todo o Hub; "Blog do Giro" no blog. */
+  site?: 'Giro' | 'Blog do Giro';
   description?: string;
   /** Imagem da prévia ao compartilhar o link (caminho público ou URL). */
   image?: string;
@@ -33,7 +49,8 @@ interface Props {
 }
 
 const {
-  title = 'Giro Design System',
+  title: name,
+  site = 'Giro',
   description = 'O design system AI-Driven da Zanthus e da Neos',
   image,
   imageAlt,
@@ -41,6 +58,7 @@ const {
   publishedTime,
 } = Astro.props;
 
+const title = name ? `${name} · ${site}` : 'Giro Design System';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // No playground de temas, o painel da marca já faz o papel do aviso.
 const isPlayground = Astro.url.pathname.replace(/\/$/, '') === '/temas';
@@ -49,6 +67,11 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 // Giro para IA: as versões que a IA recebe e a página aberta, se tiver markdown.
 const aiCurrent = AI_PAGES.find((page) => page.path === (Astro.url.pathname.replace(/\/$/, '') || '/'));
 const aiPage = aiCurrent && { title: aiCurrent.title, markdown: pageMarkdown(aiCurrent.path) };
+// O que a personalidade comenta ao chegar nesta página.
+const arrival = personaArrival(Astro.url.pathname);
+
+// O header troca de tema sobre um fundo do tema oposto (chrome/header-ground.ts).
+const groundCss = headerGroundCss(semanticCss, darkCss, componentsCss);
 
 // Logo no HTML: o texto usa currentColor para acompanhar o tema.
 const logo = logoSvg
@@ -86,6 +109,7 @@ const logo = logoSvg
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+    <style is:inline set:html={groundCss}></style>
     <!-- Aplica o tema e o tamanho do texto antes da primeira pintura. -->
     <script is:inline>
       (function () {
@@ -96,11 +120,31 @@ const logo = logoSvg
           // Tamanho do texto escolhido no botão "Aa" (125 ou 150; 100 é o normal).
           var size = localStorage.getItem('giro-hub-text-size');
           if (size === '125' || size === '150') document.documentElement.dataset.textSize = size;
-          // Marca do produto criada no Playground de temas (lib/brand.ts): vale no Hub inteiro.
+          // Marca do produto criada no Playground de temas (themes/brand.ts): vale no Hub inteiro.
           // O CSS já vem pronto, com o bloco do claro e, se houver, o do escuro.
           var brand = JSON.parse(localStorage.getItem('giro-playground-brand') || 'null');
           var css = localStorage.getItem('giro-playground-brand-css');
           if (brand && brand.primary && brand.secondary) {
+            // Marca salva até o contrato 4: o sucesso ia até o 900. O 800 virou 700; o 700 e o
+            // 900 antigos saíram (o mesmo do renumberSuccess, em themes/brand.ts).
+            var old = [brand, brand.dark].filter(function (palette) {
+              return palette && palette.success && palette.success['900'];
+            });
+            if (old.length) {
+              old.forEach(function (palette) {
+                var tones = palette.success;
+                tones['700'] = tones['800'];
+                delete tones['800'];
+                delete tones['900'];
+              });
+              localStorage.setItem('giro-playground-brand', JSON.stringify(brand));
+              if (css) {
+                css = css
+                  .replace(/ *--color-feedback-success-[79]00:[^;]*;\n?/g, '')
+                  .replace(/(--color-feedback-success-)800:/g, '$1700:');
+                localStorage.setItem('giro-playground-brand-css', css);
+              }
+            }
             var root = document.documentElement.style;
             var family = brand.font && String(brand.font.family || '').trim();
             var validFamily = family && family !== 'Figtree' && /^[A-Za-z0-9][A-Za-z0-9 -]*$/.test(family);
@@ -112,8 +156,18 @@ const logo = logoSvg
             } else {
               // Marca salva antes do CSS pronto: só a escala da marca, nos dois temas.
               var hex = /^#[0-9a-f]{6}$/i;
+              // Essas marcas não têm o 400, a ação no escuro: 60% do 500 com 40% do 300.
+              var from = brand.primary['500'];
+              var to = brand.primary['300'];
+              if (!hex.test(brand.primary['400'] || '') && hex.test(from || '') && hex.test(to || '')) {
+                brand.primary['400'] = '#' + [1, 3, 5].map(function (i) {
+                  var a = parseInt(from.slice(i, i + 2), 16);
+                  var b = parseInt(to.slice(i, i + 2), 16);
+                  return ('0' + Math.round(a + (b - a) * 0.4).toString(16)).slice(-2);
+                }).join('');
+              }
               ['primary', 'secondary'].forEach(function (scale) {
-                ['100', '300', '500', '600', '700', 'on'].forEach(function (step) {
+                ['100', '200', '300', '400', '500', '600', '700', 'on'].forEach(function (step) {
                   var value = brand[scale][step];
                   if (hex.test(value || '')) root.setProperty('--color-brand-' + scale + '-' + step, value);
                 });
@@ -136,7 +190,7 @@ const logo = logoSvg
   </head>
   <body>
     <div class="page">
-      <header class="header">
+      <header class="header hub-glass">
         <div class="header__inner">
           <a href="/" class="header__logo" set:html={logo}></a>
 
@@ -145,7 +199,7 @@ const logo = logoSvg
           <div class="header__actions">
             <div class="header__tools">
               <HeaderTools />
-              <Button href={FEEDBACK_URL} external variant="filled" size="sm">Feedback</Button>
+              <Button href={FEEDBACK_URL} external variant="filled" size="sm" data-feedback-open>Feedback</Button>
             </div>
             <TextSizeToggle client:only="react" />
             <ThemeToggle client:only="react" />
@@ -155,6 +209,9 @@ const logo = logoSvg
           </div>
         </div>
       </header>
+
+      <!-- Para a IA que recebe só o endereço: onde está o Giro em texto (ai/ai-address.ts). -->
+      <Fragment set:html={aiLeadHtml(Astro.site, aiPage?.markdown)} />
 
       <slot />
 
@@ -170,11 +227,17 @@ const logo = logoSvg
     -->
     <div class="hubdock">
       {!isPlayground && <BrandFab client:only="react" />}
-      <AiFab client:only="react" versions={VERSIONS} page={aiPage} />
+      <AiFab client:only="react" versions={VERSIONS} page={aiPage} arrival={arrival} componentPages={componentPages.map((component) => component.slug)} />
     </div>
 
+    <!-- O feedback: a Chu sai do botão do canto e o vidro dele cobre a tela ([data-feedback-open]). -->
+    <FeedbackDialog client:only="react" />
+
     <script>
-      const header = document.querySelector('.header');
+      import { watchHeaderGround } from '@/chrome/header-ground-watch';
+
+      const header = document.querySelector<HTMLElement>('.header');
+      if (header) watchHeaderGround(header);
       window.addEventListener(
         'scroll',
         () => header?.classList.toggle('header--scrolled', window.scrollY > 0),

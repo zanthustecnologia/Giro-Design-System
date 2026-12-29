@@ -1,0 +1,594 @@
+/*
+ * Página Vidro (Fundamentos). As amostras são vidro de verdade sobre uma página neutra
+ * (GlassScene): título, texto e um gráfico. Os valores de cada vidro chegam em variáveis
+ * (foundations/glass.ts → glassSampleStyle). As propriedades usam os cards de token (token-table.css).
+ */
+
+.fsection > :is(.gscene, .glass-variants) {
+  margin-top: var(--space-stack-lg);
+}
+
+.fsection > .gscene + .ttiles {
+  margin-top: var(--space-stack-md);
+}
+
+.fsection > .glass-variants + .gtable {
+  margin-top: var(--space-stack-xl);
+}
+
+/* ===== A CENA ===== */
+/* Uma página neutra na linguagem do Hub: linhas de 1px, a cor da marca só no dado, rótulos em mono. */
+.gscene {
+  --art-1: var(--color-icon-brand);
+  --scene-ink: var(--color-text-primary);
+  --scene-muted: var(--color-text-secondary);
+  --scene-line: var(--color-border-subtle);
+  --scene-up: var(--color-text-success);
+  --scene-ground: var(--color-surface-default);
+
+  position: relative;
+  display: block;
+  height: 200px;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--scene-ground);
+  isolation: isolate;
+  color: var(--scene-ink);
+  text-align: left;
+}
+
+/* Como uma foto: o conteúdo sobre a superfície da marca, com uma luz suave. */
+.gscene--brand {
+  --art-1: var(--color-text-on-brand);
+  --scene-ink: var(--color-text-on-brand);
+  --scene-muted: color-mix(in srgb, var(--color-text-on-brand) 72%, transparent);
+  --scene-line: color-mix(in srgb, var(--color-text-on-brand) 24%, transparent);
+  --scene-up: var(--color-text-on-brand);
+  --scene-ground: var(--color-surface-brand-default);
+
+  background:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--color-text-on-brand) 28%, transparent), transparent 55%),
+    var(--scene-ground);
+}
+
+/* A página: título, texto e um gráfico. */
+.gscene__page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+/* Na barra, a página rola por baixo dela. */
+.gscene--page {
+  height: 280px;
+}
+
+.gscene--page .gscene__page {
+  padding: 88px var(--space-container-lg) var(--space-container-lg);
+  animation: gscene-scroll 12s var(--motion-easing-enter) infinite alternate;
+}
+
+@keyframes gscene-scroll {
+  0%,
+  15% {
+    translate: 0 0;
+  }
+
+  85%,
+  100% {
+    translate: 0 -250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gscene--page .gscene__page {
+    animation: none;
+  }
+}
+
+/* Nas variações, a página fica parada e mais compacta. */
+.gscene--content {
+  height: 220px;
+}
+
+.gscene--content .gscene__page {
+  gap: var(--space-stack-xs);
+  padding: var(--space-inset-lg);
+}
+
+.gscene__heading {
+  font-size: 40px;
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.gscene--content .gscene__heading {
+  font-size: 22px;
+}
+
+.gscene__subheading {
+  margin-top: var(--space-stack-md);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-strong);
+}
+
+.gscene__lines {
+  display: grid;
+  gap: 8px;
+}
+
+.gscene__lines span {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--scene-ink) 12%, transparent);
+}
+
+.gscene__lines span:nth-child(2) {
+  width: 78%;
+}
+
+/* ----- O gráfico ----- */
+.gchart {
+  display: grid;
+  gap: var(--space-stack-xs);
+  margin-top: var(--space-stack-xs);
+  padding: var(--space-inset-lg);
+  border: var(--border-width-default) solid var(--scene-line);
+  border-radius: var(--radius-md);
+}
+
+.gscene--content .gchart {
+  padding: var(--space-inset-sm) var(--space-inset-md) var(--space-inset-md);
+}
+
+.gchart__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-gap-sm);
+}
+
+.gchart__label,
+.gchart__days,
+.gchart__legend {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--scene-muted);
+}
+
+.gchart__label {
+  text-transform: uppercase;
+}
+
+.gchart__figure {
+  font-size: 28px;
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gscene--content .gchart__figure {
+  font-size: 18px;
+}
+
+.gchart__delta {
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--scene-up);
+}
+
+.gchart__plot {
+  position: relative;
+  display: block;
+  height: 96px;
+  margin-top: var(--space-stack-xs);
+}
+
+.gscene--content .gchart__plot {
+  height: 48px;
+}
+
+.gchart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gchart__svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.gchart__grid {
+  stroke: var(--scene-line);
+  stroke-width: 1;
+}
+
+.gchart__stop {
+  stop-color: var(--art-1);
+  stop-opacity: 0;
+}
+
+.gchart__stop--top {
+  stop-opacity: 0.24;
+}
+
+.gchart__area {
+  stroke: none;
+}
+
+.gchart__previous {
+  stroke: var(--scene-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+
+.gchart__line {
+  stroke: var(--art-1);
+  stroke-width: 1.5;
+}
+
+/* O último ponto: um anel na cor do fundo e um halo suave. */
+.gchart__marker {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--scene-ground);
+  border-radius: var(--radius-round);
+  background: var(--art-1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--art-1) 22%, transparent);
+  translate: -50% -50%;
+}
+
+.gchart__days {
+  display: flex;
+  justify-content: space-between;
+}
+
+.gchart__legend {
+  display: flex;
+  gap: var(--space-gap-md);
+  margin-top: var(--space-stack-xs);
+}
+
+.gchart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gchart__key::before {
+  content: '';
+  width: 14px;
+  border-top: 1.5px solid var(--art-1);
+}
+
+.gchart__key--previous::before {
+  border-top: 1px dashed var(--scene-muted);
+}
+
+.gscene--content :is(.gchart__days, .gchart__legend) {
+  display: none;
+}
+
+/* ----- Por loja: barras finas, valor em mono ----- */
+.gstores {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.gstore {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: var(--space-gap-md);
+  font-size: var(--font-size-label-md);
+}
+
+.gstore__bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--scene-line);
+}
+
+.gstore__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--art-1);
+}
+
+.gstore__value {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  color: var(--scene-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== O VIDRO ===== */
+.glass-sample {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  border: var(--glass-border);
+  background: var(--glass-veil);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+  color: var(--color-text-primary);
+}
+
+[data-theme='dark'] .glass-sample {
+  border: var(--glass-border-dark);
+  background: var(--glass-veil-dark);
+}
+
+/* O grão (só o padrão tem): o mesmo ruído do Hub, por cima do véu e por baixo do texto. */
+.glass-sample::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--hub-glass-noise);
+  opacity: var(--glass-grain, 0);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Amostra: o vidro cobre a metade direita; à esquerda, o mesmo conteúdo sem vidro. */
+.glass-sample--swatch {
+  top: var(--space-inset-md);
+  right: var(--space-inset-md);
+  bottom: var(--space-inset-md);
+  left: 50%;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-inset-md) var(--space-inset-lg);
+  border-radius: var(--radius-lg);
+}
+
+.glass-sample__text {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  line-height: 1.3;
+}
+
+/* O padrão é o de uma barra: o raio dela. */
+.glass-sample--padrao {
+  border-radius: var(--radius-sm);
+}
+
+/* Tela inteira: cobre tudo, sem contorno. */
+.glass-sample--tela {
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+}
+
+/* A barra, como o header: marca, links e uma ação. */
+.glass-sample--bar {
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  align-items: center;
+  gap: var(--space-gap-md);
+  height: 52px;
+  padding: 0 var(--space-inset-md) 0 var(--space-inset-lg);
+  border-radius: var(--radius-sm);
+}
+
+.glass-sample__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  margin-right: auto;
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-title);
+}
+
+.glass-sample__mark {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-round);
+  background: var(--color-icon-brand);
+}
+
+.glass-sample__links {
+  display: flex;
+  gap: var(--space-gap-md);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.glass-sample__links .is-current {
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.glass-sample__button {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-interactive-primary-default);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-on-brand);
+}
+
+/* ===== AS PROPRIEDADES DO PADRÃO ===== */
+/* Seis cards: três por linha, para não sobrar card sozinho. No celular, a grade dos cards decide. */
+@media (min-width: 761px) {
+  .glass-props {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Cards de token (token-table.css). A prévia monta o vidro uma propriedade por vez, sobre uma
+ * grade de 1px e um ponto da marca: atrás do vidro, a grade some e o ponto desfoca. O último
+ * card é o padrão completo.
+ */
+.gprop-stage {
+  background-color: var(--color-background-default);
+  background-image:
+    linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+/* A etapa, no canto: deixa claro que cada card soma uma propriedade. */
+.gprop-stage {
+  position: relative;
+}
+
+.gprop__step {
+  position: absolute;
+  top: var(--space-inset-sm);
+  left: var(--space-inset-sm);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-default);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.gprop {
+  position: relative;
+  display: block;
+  width: 112px;
+  height: 84px;
+}
+
+.gprop__dot {
+  position: absolute;
+  top: 8px;
+  left: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-round);
+  background: var(--color-icon-brand);
+}
+
+.gprop__glass {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 84px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+}
+
+/* Os valores do padrão (foundations/glass.ts e .hub-glass, em global.css). */
+.gprop__glass--blur {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.gprop__glass--veil {
+  background: color-mix(in srgb, var(--color-surface-default) 8%, transparent);
+}
+
+.gprop__glass--border {
+  border: var(--border-width-default) solid color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+.gprop__glass--highlight {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
+}
+
+.gprop__glass--grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--hub-glass-noise);
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+.gprop__glass--shadow {
+  box-shadow: var(--shadow-raised), inset 0 1px 0 color-mix(in srgb, white 5%, transparent);
+}
+
+.glass-prop__name {
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+/* ===== AS VARIAÇÕES ===== */
+.glass-variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-stack-lg) var(--space-gap-sm);
+  list-style: none;
+}
+
+.glass-variant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-xs);
+}
+
+.glass-variant__name {
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-label-lg);
+  font-weight: var(--font-weight-label-strong);
+  color: var(--color-text-primary);
+}
+
+.glass-variant__text {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Cinco colunas: os valores curtos estreitos, o véu e o uso com espaço para quebrar. */
+.glass-table thead th:first-child {
+  width: 16%;
+}
+
+.glass-table thead th:nth-child(2) {
+  width: 11%;
+}
+
+.glass-table thead th:nth-child(3) {
+  width: 27%;
+}
+
+.glass-table thead th:nth-child(4) {
+  width: 13%;
+}
+
+.glass-table thead th:last-child {
+  width: auto;
+}
+
+@media (max-width: 760px) {
+  .glass-variants {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gscene--page .gscene__heading {
+    font-size: 30px;
+  }
+
+  /* No celular, a barra mostra só o primeiro link. */
+  .glass-sample--bar .glass-sample__links span:nth-child(n + 2) {
+    display: none;
+  }
+}

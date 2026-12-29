@@ -6,7 +6,7 @@
   --color-background-subtle: var(--color-neutral-875);
   --color-background-inverse: var(--color-neutral-0);
   --color-background-brand-subtle: var(--color-brand-primary-700);
-  --color-background-success-subtle: var(--color-feedback-success-900);
+  --color-background-success-subtle: var(--color-feedback-success-700);
   --color-background-alert-subtle: var(--color-feedback-alert-700);
   --color-border-subtle: var(--color-neutral-850);
   --color-border-default: var(--color-neutral-825);
@@ -26,8 +26,11 @@
   --color-icon-success: var(--color-feedback-success-300);
   --color-icon-alert: var(--color-feedback-alert-300);
   --color-icon-on-inverse-brand: var(--color-brand-primary-500);
-  --color-icon-on-inverse-success: var(--color-feedback-success-800);
+  --color-icon-on-inverse-success: var(--color-feedback-success-700);
   --color-icon-on-inverse-alert: var(--color-feedback-alert-700);
+  --color-interactive-primary-default: var(--color-brand-primary-400);
+  --color-interactive-primary-hover: var(--color-brand-primary-500);
+  --color-interactive-primary-pressed: var(--color-brand-primary-600);
   --color-interactive-primary-disabled: var(--color-neutral-700);
   --color-interactive-secondary-disabled: var(--color-neutral-700);
   --color-interactive-alert-default: var(--color-feedback-alert-300);
@@ -41,7 +44,7 @@
   --color-surface-inverse: var(--color-neutral-0);
   --color-surface-inverse-subtle: var(--color-neutral-100);
   --color-surface-brand-subtle: var(--color-brand-primary-700);
-  --color-surface-success-subtle: var(--color-feedback-success-900);
+  --color-surface-success-subtle: var(--color-feedback-success-700);
   --color-surface-alert-subtle: var(--color-feedback-alert-700);
   --color-text-primary: var(--color-neutral-0);
   --color-text-secondary: var(--color-neutral-300);

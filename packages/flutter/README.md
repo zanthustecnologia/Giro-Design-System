@@ -106,4 +106,4 @@ Os exemplos ficam em `apps/widgetbook-flutter`. O plano do pacote está em [`ROA
 
 ## Licença
 
-Veja o arquivo [LICENSE](LICENSE).
+© Zanthus. Todos os direitos reservados. Veja o arquivo [LICENSE](LICENSE).

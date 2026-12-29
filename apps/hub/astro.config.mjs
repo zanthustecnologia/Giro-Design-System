@@ -3,12 +3,16 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
+import { HUB_SITE } from '../../packages/mcp/src/data/guidelines.ts';
 import aiContext from './integrations/ai-context.mjs';
 import docsSites from './integrations/docs-sites.mjs';
+import metrics from './src/metrics/integration.mjs';
+import personaStudio from './integrations/persona-studio.mjs';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://giro.zanthusonline.com.br',
+  // O endereço vem do Giro MCP, a fonte única dele (Hub, Storybook, Widgetbook e MCP).
+  site: HUB_SITE,
   integrations: [
     react(),
     mdx(),
@@ -18,6 +22,10 @@ export default defineConfig({
     docsSites(),
     // Giro para IA: markdown das páginas, giro-completo.md e a conferência de links (ver integrations/ai-context.mjs).
     aiContext(),
+    // O estúdio da Chu: só no servidor de desenvolvimento, com GIRO_STUDIO=1 (ver integrations/persona-studio.mjs).
+    personaStudio(),
+    // As métricas de adoção: página interna, só no servidor de desenvolvimento, com GIRO_METRICS=1 (ver src/metrics/README.md).
+    metrics(),
   ],
   markdown: {
     // Código nos dois temas: o CSS do post escolhe a paleta pelo data-theme.

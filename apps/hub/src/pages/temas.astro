@@ -1,13 +1,13 @@
 ---
-import Breadcrumb from '../components/Breadcrumb.astro';
-import Layout from '../layouts/Layout.astro';
-import Playground from '../components/playground/Playground.jsx';
-import '../components/playground/playground.css';
+import Breadcrumb from '@/chrome/Breadcrumb.astro';
+import Layout from '@/layouts/Layout.astro';
+import Playground from '@/themes/Playground.jsx';
+import '@/themes/playground.css';
 ---
 
 <Layout
-  title="Playground de temas e marca — Giro Design System"
-  description="Todos os componentes do Giro nos temas claro e escuro e o gerador de marca whitelabel (brand.css)."
+  title="Temas e marca"
+  description="Todos os componentes do Giro nos temas claro e escuro e o gerador da marca de cada produto (brand.css), para usar o Giro multimarcas."
 >
   <!-- Só no cliente: a marca salva vem do localStorage e os componentes usam portais. -->
   <Playground client:only="react">

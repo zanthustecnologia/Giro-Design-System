@@ -1,69 +1,59 @@
 ﻿# @giro-ds/mcp
 
-## [1.2.6]
+## [1.2.6] - 2026-11-10
 
-### Changed
+### Correções
 
-- **MCP:** sincroniza metadados de componentes e tokens com `@giro-ds/react@12.8.1` (inclui remoção da entrada obsoleta do `Table` v1).
+- **Dados:** atualizados para o `@giro-ds/react` 12.8.1.
+- **Dados:** o `Table` antigo, que não é mais exportado, sai da lista de componentes.
 
-## [1.2.5]
+## [1.2.5] - 2026-10-28
 
-### Changed
+### Correções
 
-- **MCP:** sincroniza metadados de componentes e design tokens com `@giro-ds/react@12.8.0`.
+- **Dados:** atualizados para o `@giro-ds/react` 12.8.0.
 
-## [1.2.4]
+## [1.2.4] - 2026-10-22
 
-### Changed
+### Correções
 
-- **MCP:** sincroniza metadados de componentes e design tokens com `@giro-ds/react@12.7.0`.
+- **Dados:** atualizados para o `@giro-ds/react` 12.7.0.
 
-## [1.2.3]
+## [1.2.3] - 2026-10-13
 
-### Changed
+### Correções
 
-- **MCP:** sincroniza metadados de componentes e design tokens com `@giro-ds/react@12.6.2`.
+- **Dados:** atualizados para o `@giro-ds/react` 12.6.2.
 
-## [1.2.2]
+## [1.2.2] - 2026-09-29
 
-### Changed
+### Correções
 
-- **MCP:** sincroniza metadados de componentes e design tokens com `@giro-ds/react@12.6.1`.
+- **Dados:** atualizados para o `@giro-ds/react` 12.6.1.
 
-## [1.2.1]
+## [1.2.1] - 2026-09-29
 
-### Changed
+### Correções
 
-- **MCP:** adiciona script `ensure-mcp-release.mjs`, executado antes de `changeset:version`, que cria automaticamente um changeset de patch para o MCP sempre que houver release do `@giro-ds/react` ou `@giro-ds/tokens`, mantendo os metadados sincronizados.
+- **get-giro-component-metadata:** as props de `Button`, `Select`, `TextArea`, `TextField` e `ToggleButton` saem completas, sem marcar como obrigatórias as que valem só para uma variante.
 
-### Bug Fixes
+## [1.2.0] - 2026-07-22
 
-- **MCP:** corrige a geração de metadados para suportar union/intersection types locais em `Button`, `Select`, `TextArea`, `TextField` e `ToggleButton`, sem marcar props específicas de variante como globalmente obrigatórias.
+### Novidades
 
-## [1.2.0]
+- **review-giro-file:** nova ferramenta, que revisa um arquivo `.tsx`, `.jsx`, `.ts`, `.js`, `.css` ou `.scss` e devolve a versão corrigida.
 
-### Features
+### Correções
 
-- **MCP:** adiciona tool `review-giro-file` para análise e auto-fix de arquivos `.tsx/.jsx/.ts/.js/.css/.scss`
-- **Docs:** adiciona `ARCHITECTURE.md` com documentação da stack e roadmap
+- **Dados:** inclui as props `showEnterKey` e `textFieldScale` do `VirtualKeyboard`.
 
-### Changed
+## [1.1.0] - 2026-07-01
 
-- **MCP:** refatora `src/index.ts` (657 → 147 linhas); lógica extraída para `src/tools/`, `src/lib/` e `src/data/react/`
-- **Metadados:** atualiza props do `VirtualKeyboard` (`showEnterKey`, `textFieldScale`)
+### Novidades
 
-## [1.1.0]
+- **Dados:** inclui os componentes `Card`, `Menu`, `Modal`, `Popover`, `TableV2`, `TextArea` e `VirtualKeyboard`.
 
-### Features
+### Correções
 
-- **Metadados:** adiciona componentes `Card`, `Menu`, `Modal`, `Popover`, `TableV2`, `TextArea` e `VirtualKeyboard`
-- **Scripts:** adiciona script `inspect` ao `package.json`
-
-### Changed
-
-- **Metadados:** atualiza `Avatar`, `Badge`, `Calendar`, `Callout`, `Chips`, `Container`, `DatePicker`, `Dialog`, `Drawer`, `Filter`, `ListItem`, `Quantity`, `Search`, `TextField`, `Toast`, `Tooltip` e `Button` para refletir o estado pós v11.0.0
-- **Build:** corrige `generate.ts` para suportar type aliases, herança de interfaces e múltiplas convenções de nomeação
-
-### Removed
-
-- **Metadados:** remove componente `Dropdown` descontinuado
+- **Dados:** as props de `Avatar`, `Badge`, `Button`, `Calendar`, `Callout`, `Chips`, `Container`, `DatePicker`, `Dialog`, `Drawer`, `Filter`, `ListItem`, `Quantity`, `Search`, `TextField`, `Toast` e `Tooltip` acompanham o `@giro-ds/react` 11.0.0.
+- **Dados:** o `Dropdown`, descontinuado, sai da lista de componentes.

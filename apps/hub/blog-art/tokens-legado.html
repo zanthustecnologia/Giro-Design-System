@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="tokens.css">
+<style>
+  .fan { display: grid; grid-template-columns: 330px 120px 1fr; align-items: center; }
+  .legacy { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .legacy .sw { width: 64px; height: 64px; border-radius: 14px; background: #fff; margin-bottom: 18px; }
+  .legacy .tk { font-size: 16.5px; color: var(--text); display: block; }
+  .legacy p { margin-top: 12px; font-size: 16.5px; color: var(--muted); line-height: 1.4; }
+  .legacy .label { display: block; margin-bottom: 14px; }
+  svg { width: 120px; height: 440px; }
+  .targets { display: grid; gap: 12px; }
+  .t { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; height: 76px; }
+  .t .use { font-size: 17.5px; font-weight: 600; }
+  .t .tk { color: var(--lime); font-size: 14.5px; text-align: right; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">Um nome publicado é um contrato</p>
+  <h1>O nome antigo dizia o valor. A migração precisa dizer o papel.</h1>
+  <div class="fan">
+    <div class="legacy">
+      <span class="label">Estrutura antiga · legado</span>
+      <div class="sw"></div>
+      <span class="tk">--color-neutral-high-default</span>
+      <p>O branco, qualquer que fosse o uso. Continua publicado até uma versão maior futura.</p>
+    </div>
+    <svg viewBox="0 0 120 440" id="fan"></svg>
+    <div class="targets">
+      <div class="t"><span class="use">Fundo da página</span><span class="tk">--color-background-default</span></div>
+      <div class="t"><span class="use">Fundo de card, painel, campo, menu</span><span class="tk">--color-surface-default</span></div>
+      <div class="t"><span class="use">Texto sobre o botão primário</span><span class="tk">--color-text-on-brand</span></div>
+      <div class="t"><span class="use">Texto sobre fundo escuro</span><span class="tk">--color-text-inverse</span></div>
+      <div class="t"><span class="use">Ícone sobre fundo escuro</span><span class="tk">--color-icon-inverse</span></div>
+    </div>
+  </div>
+  <p class="foot"><span class="pulse"></span><span><b>O guia de migração lê pelo uso, não pelo nome:</b> uma troca automática daria o mesmo papel a todos os usos.</span></p>
+</div>
+<script>
+  const svg = document.getElementById('fan');
+  const ys = [38, 126, 214, 302, 390];
+  svg.innerHTML = ys.map((y) => `<path d="M0 220 C 60 220, 60 ${y}, 120 ${y}" fill="none" stroke="#5A5A6C" stroke-width="2"/>`).join('') +
+    `<circle cx="2" cy="220" r="5" fill="#C6F24E"/>`;
+</script>
+</body></html>

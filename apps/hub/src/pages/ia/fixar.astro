@@ -1,21 +1,21 @@
 ---
 import { Button } from '@giro-ds/react';
 import { Code } from 'astro:components';
-import PinSwitch from '../../components/ai/PinSwitch';
-import { HUB } from '../../components/links';
-import { AI_HUB_SECTION, aiHubHref } from '../../data/ai-hub';
-import SectionLayout from '../../layouts/SectionLayout.astro';
-import { AI_FILES, VERSIONS } from '../../lib/ai';
-import { inline } from '../../lib/ai-address';
-import { PIN_GUIDES, PIN_LIMIT, PIN_STORAGE, pinText } from '../../lib/ai-pin';
-import '../../styles/start.css';
-import '../../styles/contribute.css';
-import '../../styles/ai.css';
-import '../../styles/pin.css';
+import PinSwitch from '@/ai/PinSwitch';
+import { HUB } from '@/lib/links';
+import { AI_HUB_SECTION, aiHubHref } from '@/data/ai-hub';
+import SectionLayout from '@/layouts/SectionLayout.astro';
+import { AI_FILES, VERSIONS } from '@/ai/ai';
+import { inline } from '@/ai/ai-address';
+import { PIN_GUIDES, PIN_LIMIT, PIN_STORAGE, pinText } from '@/ai/ai-pin';
+import '@/styles/start.css';
+import '@/styles/contribute.css';
+import '@/ai/ai.css';
+import '@/ai/pin.css';
 
 /*
  * Fixe o Giro na sua IA: o texto fixo e o arquivo, uma vez, nas instruções da IA de cada
- * pessoa. Tudo vem de lib/ai-pin.ts. Todos os guias estão no HTML (a IA e a busca leem
+ * pessoa. Tudo vem de ai/ai-pin.ts. Todos os guias estão no HTML (a IA e a busca leem
  * todos); o PinSwitch mostra o da IA escolhida.
  */
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
@@ -50,7 +50,7 @@ const TEST = 'Crie um formulário de login com e-mail e senha.';
     <section class="csection" aria-labelledby="arquivo">
       <h2 class="start-heading" id="arquivo">2. O arquivo</h2>
       <p class="aitext">
-        O Giro inteiro num arquivo: regras, componentes com as props e tokens, de <code>@giro-ds/react {VERSIONS.react}</code>.
+        O Giro inteiro num arquivo: regras, componentes do React e do Flutter, tokens e as páginas do Hub, de <code>@giro-ds/react {VERSIONS.react}</code>.
         Anexado ao projeto, a IA consulta mesmo quando não consegue abrir links.
       </p>
       <div class="pin__actions">
@@ -92,8 +92,8 @@ const TEST = 'Crie um formulário de login com e-mail e senha.';
       </div>
       <p class="aitext">
         A resposta deve importar <code>TextField</code> e <code>Button</code> de <code>@giro-ds/react</code> e usar só
-        tokens semânticos no CSS. Para conferir as props, cole o código no <strong>Usar com IA</strong>, no canto da
-        página: ele confere com as mesmas regras do Giro MCP.
+        tokens semânticos no CSS. Para conferir as props, abra o <strong>Leve o Giro para a sua IA</strong>, no canto da página, escolha
+        <strong>Só uma tarefa</strong> e cole o código: ela confere com as mesmas regras do Giro MCP.
       </p>
     </section>
 
@@ -102,7 +102,7 @@ const TEST = 'Crie um formulário de login com e-mail e senha.';
       <p class="aitext">
         O link do texto fixo é sempre o Giro atual. O arquivo é uma cópia: quando sair uma versão nova do
         <code>@giro-ds/react</code>, troque o arquivo no projeto. Se você copiou o texto fixo por esta página, o
-        <strong>Usar com IA</strong> lembra a versão e avisa quando o Giro mudar. As versões estão no
+        <strong>Leve o Giro para a sua IA</strong> lembra a versão e avisa quando o Giro mudar. As versões estão no
         <a class="start-link" href={HUB.changelog}>changelog</a>.
       </p>
     </section>

@@ -1,9 +1,9 @@
 /**
  * Giro e IA (/ia): as páginas do sub-hub de IA, em grupos. Fonte única do menu lateral, do
- * menu do topo, do "anterior / próximo" e das páginas que a IA lê (lib/ai.ts). Mesmo formato
+ * menu do topo, do "anterior / próximo" e das páginas que a IA lê (ai/ai.ts). Mesmo formato
  * de data/foundations.ts. A ordem aqui é a ordem de leitura.
  */
-import type { SectionGroup, SectionPage } from '../layouts/section';
+import type { SectionGroup, SectionPage } from '@/layouts/section';
 
 export type AiHubGroupId = 'levar' | 'trabalhar' | 'referencia';
 
@@ -26,7 +26,7 @@ export const AI_HUB_GROUPS: SectionGroup<AiHubGroupId>[] = [
   {
     id: 'referencia',
     label: 'Referência',
-    description: 'O que o Giro entrega às IAs e a personalidade que leva o Giro até elas.',
+    description: 'O que o Giro entrega às IAs.',
   },
 ];
 
@@ -42,7 +42,7 @@ export const AI_HUB_PAGES: AiHubPage[] = [
     slug: 'usar-com-ia',
     label: 'Usar com IA',
     description:
-      'O botão do canto de todas as páginas: escreva a tarefa e cole na sua IA o texto com o que se aplica do Giro.',
+      'O botão Leve o Giro para a sua IA, no canto de todas as páginas: escreva a tarefa e cole na sua IA o texto com o que se aplica do Giro.',
     group: 'levar',
     audience: 'Qualquer chat',
     ready: true,
@@ -93,6 +93,7 @@ export const AI_HUB_PAGES: AiHubPage[] = [
     description: 'A marca, os estados, o movimento, a voz e o que a personalidade do Giro para IA sabe.',
     group: 'referencia',
     ready: true,
+    menu: false,
   },
 ];
 
@@ -100,6 +101,7 @@ export const aiHubHref = (slug: string) => (slug ? `/ia/${slug}` : '/ia');
 
 export const AI_HUB_SECTION = {
   title: AI_HUB_TITLE,
+  tab: 'IA',
   pages: AI_HUB_PAGES,
   groups: AI_HUB_GROUPS,
   href: aiHubHref,

@@ -6,9 +6,19 @@
           "value": "#CADAFF",
           "type": "color"
         },
+        "200": {
+          "value": "#8DAFFD",
+          "type": "color",
+          "comment": "Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa."
+        },
         "300": {
           "value": "#4F83FB",
           "type": "color"
+        },
+        "400": {
+          "value": "#435EF6",
+          "type": "color",
+          "comment": "Ação primária no escuro: 60% do 500 com 40% do 300. Texto on a 5,04:1 e 3,73:1 sobre o fundo escuro, onde o 500 fica abaixo de 3:1."
         },
         "500": {
           "value": "#3B45F2",
@@ -34,9 +44,19 @@
           "value": "#EEFFD8",
           "type": "color"
         },
+        "200": {
+          "value": "#E1FFB9",
+          "type": "color",
+          "comment": "Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa."
+        },
         "300": {
           "value": "#D3FF9A",
           "type": "color"
+        },
+        "400": {
+          "value": "#B0EC62",
+          "type": "color",
+          "comment": "Meio a meio do 300 com o 500. Completa a escala; nenhum papel usa."
         },
         "500": {
           "value": "#8CD92A",

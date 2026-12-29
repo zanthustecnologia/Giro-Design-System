@@ -1,18 +1,21 @@
-import { DOCS, GITHUB, HUB } from '../components/links';
-import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '../data/ai-hub';
-import { FOUNDATION_PAGES, foundationHref } from '../data/foundations';
-import { AI_FILES, CODE_RULES } from '../lib/ai';
-import { components } from '../lib/componentTokens';
-
 import type { APIContext } from 'astro';
+
+import { AI_COMPONENTS, AI_FILES, CODE_RULES, componentMarkdown } from '@/ai/ai';
+import { AI_FLUTTER, flutterMarkdown } from '@/ai/ai-docs';
+import { SITE } from '@/ai/ai-prompt';
+import { AI_HUB_PAGES, AI_HUB_TITLE, aiHubHref } from '@/data/ai-hub';
+import { FOUNDATION_PAGES, foundationHref } from '@/data/foundations';
+import { components } from '@/lib/componentTokens';
+import { DOCS, GITHUB, HUB } from '@/lib/links';
+
 
 /*
  * /llms.txt (https://llmstxt.org): o mapa do Giro Hub para assistentes de IA.
  * As listas vêm das mesmas fontes do menu, então acompanham as páginas novas; as regras
- * são as mesmas do /ai/instrucoes.md e da raiz do Hub (CODE_RULES, em lib/ai.ts).
+ * são as mesmas do /ai/instrucoes.md e da raiz do Hub (CODE_RULES, em ai/ai.ts).
  */
 export function GET(context: APIContext) {
-  const site = (context.site?.href ?? 'https://giro.design/').replace(/\/$/, '');
+  const site = (context.site?.href ?? SITE).replace(/\/$/, '');
   const link = (label: string, path: string, description?: string) =>
     `- [${label}](${path.startsWith('http') ? path : site + path})${description ? `: ${description}` : ''}`;
 
@@ -49,6 +52,17 @@ ${foundations.join('\n')}
 ${link('Catálogo de componentes', HUB.components, 'nome oficial e situação de cada componente no React e no Flutter')}
 ${link('Componentes React (Storybook)', DOCS.components, 'props, estados e exemplos de cada componente')}
 ${link('Componentes Flutter (Widgetbook)', '/widgetbook/')}
+
+### React, em markdown
+
+${AI_COMPONENTS.map((component) => link(component.name, componentMarkdown(component), component.summary)).join('\n')}
+
+### Flutter, em markdown
+
+${AI_FLUTTER.map((component) => link(component.widget, flutterMarkdown(component), component.flutterOnly ? 'só no Flutter' : undefined)).join('\n')}
+
+### Tokens de componente
+
 ${components.map((component) => link(`Tokens de ${component.label}`, component.href)).join('\n')}
 
 ## Versões

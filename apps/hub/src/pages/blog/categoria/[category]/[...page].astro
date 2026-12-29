@@ -1,11 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
-import Breadcrumb from '../../../../components/Breadcrumb.astro';
-import PostList from '../../../../components/blog/PostList.astro';
-import Layout from '../../../../layouts/Layout.astro';
-import { CATEGORY_LABELS, getPosts, getUsedCategories, PAGE_SIZE } from '../../../../lib/blog';
-import '../../../../styles/blog.css';
+import Breadcrumb from '@/chrome/Breadcrumb.astro';
+import PostList from '@/blog/PostList.astro';
+import Layout from '@/layouts/Layout.astro';
+import { CATEGORY_LABELS, getPosts, getUsedCategories, PAGE_SIZE } from '@/blog/blog';
+import '@/blog/blog.css';
 
 // /blog/categoria/guia, /blog/categoria/guia/2… Só categorias com posts geram página.
 export const getStaticPaths = (async ({ paginate }) => {
@@ -23,7 +23,7 @@ const { page, category, categories } = Astro.props;
 const label = CATEGORY_LABELS[category].many;
 ---
 
-<Layout title={`${label} — Blog do Giro Design System`} description={`${label} do blog do Giro Design System`}>
+<Layout title={label} site="Blog do Giro" description={`${label} do blog do Giro Design System`}>
   <main class="section">
     <div class="container">
       <Breadcrumb

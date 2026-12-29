@@ -38,6 +38,7 @@ test('Material icons, Material imported directly, widgets flutter_giro hides and
 test('Dart is told apart from JSX and CSS', () => {
   assert.equal(looksLikeDart("import 'package:flutter/material.dart';"), true);
   assert.equal(looksLikeDart('Widget build(BuildContext context) => const Text("Oi");'), true);
+  assert.equal(looksLikeDart("GiroAutocomplete<String>(label: 'Cidade', onSelected: escolher)"), true);
   assert.equal(looksLikeDart('<Button variant="filled">Salvar</Button>'), false);
   assert.equal(looksLikeDart('.card { padding: 16px; }'), false);
 });

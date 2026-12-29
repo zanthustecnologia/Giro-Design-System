@@ -1,123 +1,69 @@
 # @giro-ds/react
 
-Biblioteca de componentes React do Zanthus Design System. Uma coleção completa de componentes acessíveis, responsivos e prontos para produção.
+Os componentes React do Giro, o design system da Zanthus. Seguem os tokens do `@giro-ds/tokens`, por isso acompanham o tema escuro e a marca do produto sem CSS a mais.
 
-## 📦 Instalação
+Documentação completa: [giro.zanthusonline.com.br](https://giro.zanthusonline.com.br/componentes) · Exemplos ao vivo: [Storybook](https://giro.zanthusonline.com.br/storybook/)
+
+## Instalação
+
+Precisa do React 18 ou mais novo.
 
 ```bash
-npm install @giro-ds/react
-# ou
-yarn add @giro-ds/react
-# ou
-pnpm add @giro-ds/react
+pnpm add @giro-ds/react @giro-ds/tokens
+# ou npm install / yarn add
 ```
 
-## 🚀 Uso
+## Uso
 
-### Importação de Componentes
-
-```tsx
-import { Button, Dialog, Avatar, Badge } from '@giro-ds/react';
-```
-
-### ⚠️ Importação dos Estilos (Obrigatório)
-
-**É necessário importar os estilos globalmente no seu projeto:**
+Carregue os estilos uma vez, no arquivo de entrada da aplicação. O `giro-tokens.css` já traz a fonte Figtree e o tema escuro.
 
 ```tsx
+// main.tsx
+import '@giro-ds/tokens/build/css/giro-tokens.css';
 import '@giro-ds/react/dist/styles.css';
 ```
 
-Recomendamos adicionar esta importação no arquivo principal da sua aplicação (ex: `App.tsx`, `main.tsx`, `index.tsx`, ou `_app.tsx`).
-
-### Exemplo Completo
+Depois, importe os componentes que o produto usa:
 
 ```tsx
-// App.tsx
-import '@giro-ds/react/dist/styles.css'; // Importação obrigatória dos estilos
-import { Button, Dialog } from '@giro-ds/react';
+import { Button, TextField } from '@giro-ds/react';
 
-function App() {
+export function Entrar() {
   return (
-    <div>
-      <Button variant="primary" size="md">
-        Clique aqui
-      </Button>
-      
-      <Dialog
-        isOpen={true}
-        title="Meu Dialog"
-        onClose={() => console.log('Fechado')}
-      >
-        Conteúdo do dialog
-      </Dialog>
-    </div>
+    <form>
+      <TextField label="E-mail" type="email" placeholder="nome@empresa.com.br" />
+      <Button variant="filled" type="submit">Entrar</Button>
+    </form>
   );
 }
-
-export default App;
 ```
 
-## 📚 Componentes Disponíveis
+No CSS do produto, use os tokens semânticos (`var(--color-text-primary)`, `var(--space-gap-md)`…), não valores fixos. Assim a tela acompanha o tema e a marca.
 
-### Formulários e Inputs
-- **Checkbox** - Caixa de seleção padrão
-- **CheckboxRadix** - Caixa de seleção com Radix UI
-- **Radio** - Botão de opção padrão
-- **RadioRadix** - Botão de opção com Radix UI
-- **TextField** - Campo de texto
-- **Select** - Seletor padrão
-- **SelectField** - Campo de seleção
-- **SelectRadix** - Seletor com Radix UI
-- **DatePicker** - Seletor de data
-- **Calendar** - Calendário
-- **Search** - Campo de busca
-- **Quantity** - Seletor de quantidade
-- **VerificationCode** - Campo de código de verificação
+### Tema escuro
 
-### Navegação e Layout
-- **Button** - Botão
-- **Menu** - Menu padrão
-- **MenuRadix** - Menu com Radix UI
-- **Dropdown** - Menu suspenso
-- **Container** - Container de layout
-- **ListItem** - Item de lista
+O tema escuro liga com `data-theme="dark"` no elemento `<html>`.
 
-### Feedback e Informação
-- **Dialog** - Caixa de diálogo/modal
-- **Drawer** - Painel lateral
-- **Toast** - Notificação toast
-- **Tooltip** - Dica de ferramenta
-- **Callout** - Caixa de destaque/alerta
-- **Badge** - Etiqueta/selo
-- **Avatar** - Avatar de usuário
+### Marca do produto
 
-### Dados e Tabelas
-- **Table** - Tabela de dados
-- **Filter** - Filtro de dados
-- **Chips** - Chips/tags
+A marca entra sobrescrevendo os tokens core da marca, num arquivo importado depois do Giro. O [Playground de temas](https://giro.zanthusonline.com.br/temas) gera esse arquivo. As regras estão no [README do `@giro-ds/tokens`](https://www.npmjs.com/package/@giro-ds/tokens).
 
-## 🔧 Requisitos
+## Componentes
 
-- React ^18.0.0
-- React DOM ^18.0.0
+Avatar, Badge, Button, Calendar, Callout, Card, Checkbox, Chips, Container, DatePicker, Dialog, Drawer, FileUpload, Filter, ListItem, Menu, Modal, Popover, Quantity, Radio, Search, Select, Switch, TableV2, TextArea, TextField, Toast, ToggleButton, Tooltip, VerificationCode e VirtualKeyboard.
 
-## 📖 Documentação
+Cada componente também é exportado com o prefixo `G_` (`G_Button`), para quando o nome colide com outro do produto. Os tipos das props seguem o nome do componente (`ButtonProps`).
 
-Para documentação completa, exemplos interativos e guias de uso, consulte o Storybook do projeto.
+Quando usar cada um, as props e os exemplos estão na página de [Componentes](https://giro.zanthusonline.com.br/componentes) do Hub.
 
-## 🎨 Integração com Tokens
+## Usar com IA
 
-Este pacote utiliza os design tokens do `@giro-ds/tokens`. Os estilos dos componentes já estão configurados com os tokens do sistema.
+O [`@giro-ds/mcp`](https://www.npmjs.com/package/@giro-ds/mcp) dá aos assistentes de IA (Copilot, Cursor, Claude) as props de cada componente, os tokens e a revisão do código. Veja a página [IA](https://giro.zanthusonline.com.br/ia) do Hub.
 
-## 🌐 Internacionalização
+## Versões
 
-Alguns componentes possuem suporte a i18n (internacionalização), especialmente o componente Calendar, que utiliza `i18next` e `react-i18next`.
+As mudanças de cada versão estão no [changelog](https://giro.zanthusonline.com.br/changelog).
 
-## 📄 Licença
+## Licença
 
-Consulte o arquivo LICENSE na raiz do projeto.
-
-## 🤝 Contribuindo
-
-Consulte o arquivo CONTRIBUTING.md na raiz do projeto para diretrizes de contribuição.
+© Zanthus. Todos os direitos reservados.

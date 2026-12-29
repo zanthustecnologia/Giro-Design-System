@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="tokens.css">
+<style>
+  .wrap { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: stretch; }
+  .value { background: #111119; border: 1px solid #3A3A48; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .value b { font-family: var(--mono); font-size: 34px; font-weight: 600; }
+  .value small { font-family: var(--mono); font-size: 14px; color: var(--muted); display: block; margin-top: 8px; }
+  .value p { font-size: 17px; color: var(--muted); line-height: 1.4; }
+  .value p b { font-family: Figtree; font-size: 17px; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-family: var(--mono); font-size: 13.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 400; text-align: left; padding: 0 12px 12px; }
+  th.c { text-align: center; }
+  td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td.role { font-size: 18px; font-weight: 600; }
+  td.sw { text-align: center; width: 120px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13.5px; }
+  .chip i { width: 26px; height: 26px; border-radius: 7px; border: 1px solid #4A4A5A; }
+  tr.moves td.role::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); margin-right: 10px; vertical-align: middle; }
+  tr.stays td.role::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #6E6E80; margin-right: 10px; vertical-align: middle; box-sizing: border-box; }
+  .legend { display: flex; gap: 24px; margin-top: 16px; font-size: 15.5px; color: var(--muted); }
+  .legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+  .legend .m::before { background: var(--lime); }
+  .legend .s::before { border: 1.5px solid #6E6E80; box-sizing: border-box; }
+</style></head><body>
+<div class="art">
+  <p class="eyebrow">O que um valor não diz</p>
+  <h1>Um valor, sete papéis. O tema escuro separa o que o valor juntava.</h1>
+  <div class="wrap">
+    <div class="value">
+      <div><b>#111119</b><small>--color-neutral-900 · core</small></div>
+      <p><b>No tema claro</b>, os sete papéis ao lado valem este cinza. Escrito direto no código, o valor não diz qual deles se queria.</p>
+    </div>
+    <div class="card" style="padding:20px 14px 16px">
+      <table>
+        <thead><tr><th>Papel</th><th>Token semântico</th><th class="c">Claro</th><th class="c">Escuro</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="legend"><span class="m">muda no escuro: continua contrastando com o fundo</span><span class="s">fica igual: o que está atrás não mudou</span></p>
+  <p class="foot" style="margin-top:22px"><span class="pulse"></span><span><b>O tema escuro não cria trabalho:</b> cobra uma decisão que o valor adiou.</span></p>
+</div>
+<script>
+  const rows = [
+    ['Texto principal', '--color-text-primary', 1],
+    ['Ícone principal', '--color-icon-primary', 1],
+    ['Superfície invertida', '--color-surface-inverse', 1],
+    ['Fundo invertido', '--color-background-inverse', 1],
+    ['Texto sobre sucesso', '--color-text-on-success', 0],
+    ['Ícone sobre sucesso', '--color-icon-on-success', 0],
+    ['Véu atrás do modal', '--color-scrim', 0],
+  ];
+  const chip = (hex) => `<span class="chip"><i style="background:${hex}"></i>${hex.toLowerCase()}</span>`;
+  document.getElementById('rows').innerHTML = rows.map(([r, t, m]) =>
+    `<tr class="${m ? 'moves' : 'stays'}"><td class="role">${r}</td><td class="tk">${t}</td><td class="sw">${chip('#111119')}</td><td class="sw">${chip(m ? '#FFFFFF' : '#111119')}</td></tr>`).join('');
+</script>
+</body></html>

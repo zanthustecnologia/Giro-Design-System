@@ -1,6 +1,6 @@
 /**
  * Avaliação da personalidade do Giro para IA: faz as perguntas de scripts/ai-eval/questions.ts
- * à mesma leitura que o console usa (lib/ai-intent.ts) e dá a nota.
+ * à mesma leitura que o console usa (ai/ai-intent.ts) e dá a nota.
  *
  *   pnpm --filter hub build && pnpm --filter hub eval:ai
  *   pnpm --filter hub eval:ai -- --min 0.8   (falha abaixo de 80% de acertos)
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { QUESTIONS, type Expectation, type Question } from './ai-eval/questions';
-import { intentEntries, readTask } from '../src/lib/ai-intent';
+import { intentEntries, readTask } from '../src/ai/ai-intent';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const indexFile = path.join(here, '../dist/ai/index.json');
@@ -22,7 +22,11 @@ if (!existsSync(indexFile)) {
   process.exit(1);
 }
 const entries = intentEntries(JSON.parse(readFileSync(indexFile, 'utf8')));
-const kindOf = new Map(entries.map((entry) => [entry.markdown, entry.kind]));
+// No Flutter, o foco leva a página do widget (/ai/flutter/…): ela também é do componente.
+const kindOf = new Map([
+  ...entries.map((entry) => [entry.markdown, entry.kind] as const),
+  ...entries.flatMap((entry) => (entry.flutter?.markdown ? [[entry.flutter.markdown, entry.kind] as const] : [])),
+]);
 
 /** Uma resposta ou uma expectativa, como um conjunto de itens com o tipo na frente. */
 const asSet = (expectation: Expectation = {}) =>

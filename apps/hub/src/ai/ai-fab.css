@@ -1,0 +1,752 @@
+/*
+ * Giro para IA: o botão do canto (no dock, ao lado do aviso de tema), a forma animada
+ * (Persona) e o console que nasce do botão.
+ */
+
+/* ---------- Dock: canto inferior direito, alinhado à borda do header ---------- */
+
+.hubdock {
+  position: fixed;
+  right: calc((100% - min(100% - 64px, 1136px)) / 2);
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: right 0.3s ease;
+}
+
+body:has(.header--scrolled) .hubdock {
+  right: calc((100% - min(100% - 48px, 1152px)) / 2);
+}
+
+/* Com um Drawer, Modal ou Dialog aberto, o dock sai: o painel cobre a página. */
+body:has([role='dialog'][aria-modal='true']:not([aria-hidden='true'])) .hubdock {
+  visibility: hidden;
+}
+
+/* ---------- A personalidade (ver ai/persona/persona-model.ts e Persona.tsx) ---------- */
+
+.persona {
+  display: block;
+  flex: none;
+  /* O brilho passa da borda do desenho. */
+  overflow: visible;
+  color: var(--color-icon-brand);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+/* No erro, ela fica com a cor de alerta; no Pronto, com a de sucesso. Volta à da marca quando passa. */
+svg.persona[data-state='error'] {
+  color: var(--color-icon-alert);
+}
+
+svg.persona[data-state='ready'] {
+  color: var(--color-icon-success);
+}
+
+/* ---------- O botão ---------- */
+
+/*
+ * Ela é o botão, num círculo do vidro padrão, o mesmo do aviso de tema ao lado (.hub-glass,
+ * em global.css). O nome do botão vira a fala dela, num balão.
+ */
+.aifab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  animation: aifab-in var(--motion-duration-appear) var(--motion-easing-enter);
+  /* Dá para segurar e puxar no toque, sem rolar a página nem abrir o menu do toque longo. */
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: background-color 0.3s ease;
+}
+
+/*
+ * Um segredo. Copiou um token de cor quase igual ao fundo da página (branco no tema claro,
+ * preto no escuro): enquanto ela está dessa cor, o vidro atrás dela fica na superfície
+ * invertida, como uma amostra. Volta junto com a cor dela.
+ */
+.aifab:has(svg.persona[data-backdrop='inverse']) {
+  background-color: var(--color-background-inverse);
+}
+
+/* O foco do teclado: um anel em volta do círculo. */
+.aifab:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/*
+ * O balão de fala: a superfície e a letra da voz do console, acima dela (não cobre o aviso de
+ * tema ao lado), alinhado à direita e crescendo para a esquerda. A ponta embaixo aponta para
+ * ela, e o balão nasce da ponta: parece que saiu dela.
+ */
+.aifab__bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  padding: 8px 14px;
+  border-radius: var(--radius-lg);
+  /* O texto passa por cima do conteúdo: o vidro de leitura (.hub-glass-leitura), como o console. */
+  box-shadow: var(--shadow-raised);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-title);
+  line-height: var(--font-line-height-body-md);
+  /* Frases longas quebram a linha: o balão cresce para a esquerda até 260 px e depois para cima. */
+  width: max-content;
+  max-width: 260px;
+  text-align: left;
+  text-wrap: pretty;
+  /* Uma quebra de linha no texto vale (o cumprimento com o nome dela). */
+  white-space: pre-line;
+  opacity: 0;
+  transform: translateY(8px) scale(0.5);
+  /* Nasce da ponta, que fica sobre o centro dela (28 px da direita do círculo de 56). */
+  transform-origin: calc(100% - 28px) calc(100% + 8px);
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease-in;
+}
+
+/* Aparece com um pequeno impulso, como quem fala de repente. */
+.aifab__bubble[data-show] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.12s ease,
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* A ponta: um quadrado girado, com a mesma superfície e a borda só nos lados de fora. */
+.aifab__bubble::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  border-bottom-right-radius: 3px;
+  transform: rotate(45deg);
+}
+
+/* Vazio, o balão não ocupa espaço nem aparece. */
+.aifab__bubble:empty {
+  padding: 0;
+  border: 0;
+}
+
+.aifab__bubble:empty::after {
+  display: none;
+}
+
+/* O nome do botão fica só para o leitor de tela: na vista, quem fala é ela. */
+.aifab__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes aifab-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Com o console aberto, ela está lá em cima; o botão some sem animar, quem anima é o voo dela. */
+.aifab[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- O console ---------- */
+
+/*
+ * A mesma linguagem do header do Hub: superfície do tema com desfoque, borda fina e sombra
+ * de sobreposição. Sem brilho nem borda animada: quem tem vida é a personalidade.
+ */
+.aiconsole {
+  /* Ancorado no canto do dock, por cima de onde ela estava. */
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  /* O material é o vidro de leitura (.hub-glass-leitura, em global.css). */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  /* Só antes de começar: depois, sem recorte, a sombra aparece inteira. */
+  animation: aiconsole-in var(--motion-duration-page) var(--motion-easing-enter) backwards;
+}
+
+.aiconsole[data-phase='closing'] {
+  animation: aiconsole-out var(--motion-duration-collapse) var(--motion-easing-exit) both;
+}
+
+.aiconsole__scroll {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Cabeçalho: ela e o que ela diz. Três linhas de fala de altura: o console não pula. */
+.aiconsole__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: calc(var(--font-line-height-body-md) * 3 + 32px);
+  padding: 16px 12px 16px 16px;
+}
+
+/* O lugar dela: ao abrir, ela voa do canto até aqui (AiFab.tsx). */
+.aiconsole__core {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.aiconsole__speech {
+  flex: 1;
+  min-width: 0;
+}
+
+.aiconsole__say {
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-title);
+  line-height: var(--font-line-height-body-md);
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+/* O cursor da fala: firme enquanto digita, piscando quando espera. */
+.typed__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: var(--color-icon-brand);
+  vertical-align: -0.15em;
+  animation: typed-blink 1s steps(1) infinite;
+}
+
+.typed__caret[data-typing] {
+  animation: none;
+}
+
+@keyframes typed-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A rubrica enquanto a pessoa digita: mais apagada que a fala, sem cursor. */
+.aiconsole__aside {
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__say[data-tone='success'] {
+  color: var(--color-text-success);
+}
+
+.aiconsole__say[data-tone='error'] {
+  color: var(--color-text-alert);
+}
+
+.aiconsole__head > :last-child {
+  align-self: flex-start;
+}
+
+/* Corpo */
+
+.aiconsole__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px 16px;
+}
+
+/* O conteúdo sobe em cascata quando o console abre. */
+.aiconsole__body > * {
+  animation: aiconsole-rise var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__body > :nth-child(2) { animation-delay: 40ms; }
+.aiconsole__body > :nth-child(3) { animation-delay: 80ms; }
+
+/* O campo: o mesmo desenho dos campos do Giro, com a barra de ações por dentro. */
+
+/* Cada pergunta (o que levar, como levar) com a dica embaixo. */
+.aiconsole__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.aiconsole__step > .aiconsole__composer {
+  align-self: stretch;
+  margin-top: 4px;
+}
+
+.aiconsole__hint {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.aiconsole__hint .aiconsole__size {
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.aiconsole__composer {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-default);
+  transition: border-color var(--motion-duration-interact) ease;
+}
+
+.aiconsole__composer:hover {
+  border-color: var(--color-border-strong);
+}
+
+.aiconsole__composer:focus-within {
+  border-color: var(--color-border-brand);
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 1px;
+}
+
+/* O trecho que a pessoa selecionou na página: vai junto, acima da tarefa. */
+.aiconsole__excerpt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 2px 4px;
+  margin: 8px 8px 0;
+  padding: 6px 4px 8px 12px;
+  border-left: var(--border-width-focus) solid var(--color-border-brand);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-subtle);
+  animation: aiconsole-found var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__excerpt figcaption {
+  grid-column: 1;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__excerpt blockquote {
+  grid-column: 1;
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-primary);
+  white-space: pre-line;
+}
+
+.aiconsole__excerpt > :last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.aiconsole__input {
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 14px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-body-md);
+  line-height: var(--font-line-height-body-md);
+  resize: none;
+}
+
+.aiconsole__input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* O contorno de foco é o do campo inteiro. */
+.aiconsole__input:focus {
+  outline: none;
+}
+
+/* Os controles que ela explica (mouse ou foco). */
+.aiconsole__explain {
+  display: inline-flex;
+}
+
+.aiconsole__bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* O foco da tarefa: o que ela encontrou no Giro, aparecendo enquanto a pessoa escreve. */
+.aiconsole__focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0 12px 4px;
+  list-style: none;
+}
+
+.aiconsole__focus a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-brand-subtle);
+  color: var(--color-text-brand);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  line-height: var(--font-line-height-label-sm);
+  text-decoration: none;
+  animation: aiconsole-found var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__focus a:hover {
+  text-decoration: underline;
+}
+
+.aiconsole__focus a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* Respostas diretas: o token, a prop, a situação no Flutter, o que mudou. */
+.aiconsole__answers {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0 12px 8px;
+  list-style: none;
+}
+
+.aiconsole__answers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+  animation: aiconsole-found var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.aiconsole__answers code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-primary);
+}
+
+.aiconsole__answers span {
+  flex: 1 1 12ch;
+}
+
+.aiconsole__answers a {
+  color: var(--color-text-brand);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+}
+
+.aiconsole__answers a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* Abaixo do campo: para quais IAs serve o modo e o tamanho do texto. */
+.aiconsole__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -8px 2px 0;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-height-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.aiconsole__size kbd {
+  min-width: 20px;
+  padding: 0 5px;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-xs);
+  font: inherit;
+  font-size: var(--font-size-label-sm);
+  text-align: center;
+}
+
+.aiconsole__size kbd:first-of-type {
+  margin-left: 6px;
+}
+
+/* Leve também */
+
+.aiconsole__extras {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.aiconsole__label {
+  margin: 0;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  line-height: var(--font-line-height-label-sm);
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aiconsole__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-body-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-interact) ease,
+    color var(--motion-duration-interact) ease;
+}
+
+.aiconsole__chip span {
+  color: var(--color-text-secondary);
+}
+
+.aiconsole__chip:hover {
+  border-color: var(--color-border-brand);
+  color: var(--color-text-brand);
+}
+
+.aiconsole__chip:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/*
+ * Mais opções. O modo (Link ou Texto) aparece no título; dentro, o modo, o tamanho do
+ * texto, Leve também e as versões.
+ */
+.aiconsole__more {
+  margin: 0 -16px -16px;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.aiconsole__more summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  line-height: var(--font-line-height-label-sm);
+  color: var(--color-text-secondary);
+  list-style: none;
+  cursor: pointer;
+}
+
+.aiconsole__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.aiconsole__more summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--motion-duration-interact) ease;
+}
+
+.aiconsole__more[open] summary::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.aiconsole__more summary:hover {
+  color: var(--color-text-primary);
+}
+
+.aiconsole__more summary:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: -2px;
+}
+
+.aiconsole__more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 16px 16px;
+}
+
+.aiconsole__more-body .aiconsole__extras {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.aiconsole__more-body .aiconsole__foot {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+
+/* Rodapé: as versões que a IA recebe. */
+.aiconsole__foot {
+  padding: 10px 16px;
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--font-line-height-label-sm);
+  color: var(--color-text-secondary);
+}
+
+/*
+ * O console se abre do círculo dela, no canto, enquanto ela sobe até o topo; ao
+ * fechar, ele se recolhe ao círculo e ela desce junto.
+ */
+@keyframes aiconsole-in {
+  from {
+    clip-path: inset(calc(100% - 56px) 0 0 calc(100% - 56px) round 28px);
+  }
+  to {
+    clip-path: inset(0 round var(--radius-lg));
+  }
+}
+
+@keyframes aiconsole-out {
+  from {
+    clip-path: inset(0 round var(--radius-lg));
+  }
+  to {
+    clip-path: inset(calc(100% - 56px) 0 0 calc(100% - 56px) round 28px);
+  }
+}
+
+@keyframes aiconsole-found {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes aiconsole-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Celular: o console ocupa a largura, a partir do canto dela ---------- */
+
+@media (max-width: 640px) {
+  .hubdock,
+  body:has(.header--scrolled) .hubdock {
+    right: var(--hub-gutter-mobile);
+    bottom: var(--hub-gutter-mobile);
+  }
+
+  /* No celular, o console ocupa a largura, a partir do canto dela. */
+  .aiconsole {
+    position: fixed;
+    right: var(--hub-gutter-mobile);
+    bottom: var(--hub-gutter-mobile);
+    left: var(--hub-gutter-mobile);
+    width: auto;
+    max-height: calc(100dvh - 2 * var(--hub-gutter-mobile));
+  }
+
+  .aifab__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hubdock,
+  .aifab,
+  .aiconsole,
+  .aiconsole__body > *,
+  .aiconsole__focus a,
+  .typed__caret {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Sem teclado físico, o atalho não serve. */
+@media (hover: none) {
+  .aiconsole__size kbd {
+    display: none;
+  }
+}

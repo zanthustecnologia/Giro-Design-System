@@ -114,13 +114,7 @@ Please enter a summary for this change (this will be in the changelogs).
 Summary › 
 ```
 
-**Siga o padrão Conventional Commits:**
-```
-feat: add new Tabs component
-fix: correct Dialog accessibility issue
-docs: update installation instructions
-refactor: simplify Button component logic
-```
+O resumo vira o texto do `CHANGELOG.md`. Escreva em português, para quem usa o pacote, seguindo o [modelo de changeset](./changeset-template.md). O padrão `feat: …` vale só para a mensagem do commit.
 
 #### 2.4. Confirmar
 ```

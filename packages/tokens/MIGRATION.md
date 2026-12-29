@@ -6,7 +6,7 @@ Este arquivo serve para pessoas e para assistentes de IA. A seção [Instruçõe
 
 ## O que muda e o que não muda
 
-- **Nada quebra.** Os tokens legados continuam publicados. Os componentes do `@giro-ds/react` já usam a nova estrutura internamente.
+- **Quase nada quebra.** Os tokens legados continuam publicados. A exceção é o `--color-feedback-success-700`, que mudou de cor: veja [Escala de sucesso](#escala-de-sucesso). Os componentes do `@giro-ds/react` já usam a nova estrutura internamente.
 - **O que muda é o CSS do produto.** Trocar os tokens legados pelos semânticos faz o produto funcionar no tema escuro e com a marca do produto (whitelabel).
 - **No tema claro, o visual fica igual**, exceto nos ajustes de acessibilidade listados em [Valores que mudam](#valores-que-mudam). Nos demais casos, o token semântico indicado tem o mesmo valor do legado que substitui.
 - **Os tokens legados serão removidos numa versão major futura.** Migre antes disso.
@@ -53,7 +53,7 @@ Tudo o que continuar claro no tema escuro ainda usa token legado ou valor fixo.
 
 ### 6. Marca do produto (se for whitelabel)
 
-Sobrescreva só o contrato de marca (`--color-brand-primary-100/300/500/600/700/on`, `--color-brand-secondary-…`, `--font-family-primary`), em `:root`, depois do Giro. Gere o arquivo na página Temas e marca do Hub (`/temas`; regras em `/fundamentos/temas`). Nunca sobrescreva tokens semânticos nem de componente.
+Sobrescreva só o contrato de marca (`--color-brand-primary-100/300/400/500/600/700/on`, `--color-brand-secondary-…`, `--font-family-primary`), em `:root`, depois do Giro. Gere o arquivo na página Temas e marca do Hub (`/temas`; regras em `/fundamentos/temas`). Nunca sobrescreva tokens semânticos nem de componente.
 
 ## Valores que mudam
 
@@ -67,6 +67,21 @@ Para atender a WCAG 2.2 AA, alguns tokens semânticos ficaram mais escuros que o
 | Texto sobre fundo forte de sucesso | branco | `--color-text-on-success` #111119 | 1,5 → 12,1:1 |
 
 O anel de foco dos componentes também passou a `--color-focus-ring-default` (#88898C, 3,5:1).
+
+## Escala de sucesso
+
+As quatro escalas de cor (primária, secundária, sucesso e alerta) têm os mesmos tons, de `100` a `700`. Para isso, o `--color-feedback-success-700` **mudou de cor**: era #0AB16B e passou a #0C784B, mais escuro. O nome continua o mesmo, então nada avisa no build.
+
+**Como migrar**, se o CSS do produto usa `--color-feedback-success-700` direto:
+
+| Uso | Troque por |
+| --- | --- |
+| Texto de sucesso | `--color-text-success` |
+| Ícone de sucesso | `--color-icon-success` |
+| Borda de sucesso | `--color-border-success` |
+| Fundo forte de sucesso | `--color-surface-success-default` |
+
+Quem usa os tokens semânticos ou os componentes do `@giro-ds/react` não precisa mudar nada. O legado `--color-feedback-success-dark` continua #0AB16B.
 
 ## Tabelas de equivalência
 

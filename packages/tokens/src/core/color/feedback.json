@@ -6,13 +6,28 @@
           "value": "#FFC7D8",
           "type": "color"
         },
+        "200": {
+          "value": "#FF9EB7",
+          "type": "color",
+          "comment": "Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa."
+        },
         "300": {
           "value": "#FF7495",
           "type": "color"
         },
+        "400": {
+          "value": "#F4496C",
+          "type": "color",
+          "comment": "Meio a meio do 300 com o 500. Completa a escala; nenhum papel usa."
+        },
         "500": {
           "value": "#E81E42",
           "type": "color"
+        },
+        "600": {
+          "value": "#CE1239",
+          "type": "color",
+          "comment": "Meio a meio do 500 com o 700. Completa a escala; nenhum papel usa."
         },
         "700": {
           "value": "#B4052F",
@@ -24,24 +39,31 @@
           "value": "#C1FAE6",
           "type": "color"
         },
+        "200": {
+          "value": "#97F7D5",
+          "type": "color",
+          "comment": "Meio a meio do 100 com o 300. Completa a escala; nenhum papel usa."
+        },
         "300": {
           "value": "#6CF4C3",
           "type": "color"
+        },
+        "400": {
+          "value": "#3BF1AF",
+          "type": "color",
+          "comment": "Meio a meio do 300 com o 500. Completa a escala; nenhum papel usa."
         },
         "500": {
           "value": "#0AED9B",
           "type": "color"
         },
+        "600": {
+          "value": "#0BB373",
+          "type": "color",
+          "comment": "Meio a meio do 500 com o 700. Completa a escala; nenhum papel usa."
+        },
         "700": {
-          "value": "#0AB16B",
-          "type": "color"
-        },
-        "800": {
           "value": "#0C784B",
-          "type": "color"
-        },
-        "900": {
-          "value": "#0A4D33",
           "type": "color"
         }
       }

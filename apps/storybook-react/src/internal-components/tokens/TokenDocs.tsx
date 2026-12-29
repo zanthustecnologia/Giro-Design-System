@@ -14,6 +14,7 @@ import {
   resolvedValue,
 } from './tokenData';
 import styles from './TokenDocs.module.scss';
+import contrastPairs from '../../../../../packages/tokens/contrast-pairs.json';
 
 /*
  * Documentação de tokens: componentes de apresentação.
@@ -270,18 +271,8 @@ export function TokenTiles({ layer = 'semantic', prefix }: { layer?: Layer; pref
 /* Combinações acessíveis                                              */
 /* ------------------------------------------------------------------ */
 
-const PAIRS: [string, string][] = [
-  ['color.text.primary', 'color.surface.default'],
-  ['color.text.secondary', 'color.surface.default'],
-  ['color.text.placeholder', 'color.surface.default'],
-  ['color.text.brand', 'color.surface.default'],
-  ['color.text.success', 'color.surface.default'],
-  ['color.text.alert', 'color.surface.default'],
-  ['color.text.onBrand', 'color.surface.brand.default'],
-  ['color.text.onSuccess', 'color.surface.success.default'],
-  ['color.text.onAlert', 'color.surface.alert.default'],
-  ['color.text.inverse', 'color.surface.inverse'],
-];
+/** Os pares que o Giro garante (packages/tokens/contrast-pairs.json), os mesmos do Hub. */
+const PAIRS = contrastPairs.pairs as [string, string][];
 
 const short = (path: string) => path.replace(/^color\./, '');
 
@@ -569,6 +560,7 @@ export function ThemePreview() {
 const BRAND_ROLES: Record<string, string> = {
   '100': 'Fundos suaves de marca',
   '300': 'Marca no tema escuro',
+  '400': 'Primária: ação no tema escuro',
   '500': 'Cor principal da ação',
   '600': 'Hover da ação',
   '700': 'Pressionado; fundo suave no escuro',

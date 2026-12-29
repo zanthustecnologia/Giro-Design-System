@@ -1,17 +1,37 @@
-Zanthus Design System — NOTICE
+# Avisos de terceiros
 
-Este repositório contém código, bibliotecas e componentes desenvolvidos pela equipe Zanthus.
+O código do Giro é da Zanthus, com todos os direitos reservados (veja o [LICENSE](LICENSE)). Os pacotes publicados usam as bibliotecas e a fonte abaixo, cada uma sob a própria licença.
 
-Componentes de terceiros podem estar presentes como dependências e são regidos por suas respectivas licenças. Abaixo listamos exemplos relevantes:
+## @giro-ds/react
 
-- React — Licença MIT (https://github.com/facebook/react/blob/main/LICENSE)
-- Storybook — Licença MIT (https://github.com/storybookjs/storybook/blob/next/LICENSE)
-- Style Dictionary — Licença Apache 2.0 (https://github.com/amzn/style-dictionary/blob/main/LICENSE)
-- Turborepo — Licença MPL 2.0 (https://github.com/vercel/turbo/blob/main/LICENSE)
-- Chromatic — Serviço SaaS, sujeito a termos comerciais (https://www.chromatic.com/legal/terms)
-- Fluent UI System Icons — Licença MIT (https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE)
-- Intro.js — Licenciado comercialmente. Intro.js — Licenciado comercialmente. Uso interno autorizado à Zanthus conforme contrato vigente. (https://introjs.com/)
+| Dependência | Licença |
+| --- | --- |
+| [Radix UI](https://github.com/radix-ui/primitives) (`radix-ui` e `@radix-ui/*`) | MIT |
+| [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (`@fluentui/react-icons`) | MIT |
+| [TanStack Table](https://github.com/TanStack/table) (`@tanstack/react-table`) | MIT |
+| [React DayPicker](https://github.com/gpbl/react-day-picker) (`react-day-picker`) | MIT |
+| [date-fns](https://github.com/date-fns/date-fns) | MIT |
+| [i18next](https://github.com/i18next/i18next) e [react-i18next](https://github.com/i18next/react-i18next) | MIT |
+| [react-simple-keyboard](https://github.com/hodgef/react-simple-keyboard) | MIT |
+| [React Loading Skeleton](https://github.com/dvtng/react-loading-skeleton) (`react-loading-skeleton`) | MIT |
+| [React Router](https://github.com/remix-run/react-router) (`react-router-dom`) | MIT |
+| [clsx](https://github.com/lukeed/clsx) | MIT |
 
-Todo o código desenvolvido pela Zanthus está protegido por direitos autorais e sujeito a cláusulas de uso restrito.
+## @giro-ds/mcp
 
-© Zanthus, Todos os direitos reservados.
+| Dependência | Licença |
+| --- | --- |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) (`@modelcontextprotocol/sdk`) | MIT |
+| [ts-morph](https://github.com/dsherret/ts-morph) | MIT |
+| [Zod](https://github.com/colinhacks/zod) | MIT |
+
+## flutter_giro
+
+| Dependência | Licença |
+| --- | --- |
+| [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (`fluentui_system_icons`) | MIT |
+| [Figtree](https://github.com/erikdkennedy/figtree), fonte incluída no pacote | SIL Open Font License 1.1 ([`fonts/OFL.txt`](packages/flutter/fonts/OFL.txt)) |
+
+## @giro-ds/tokens
+
+O `giro-tokens.css` carrega a fonte [Figtree](https://github.com/erikdkennedy/figtree) do Google Fonts, sob a SIL Open Font License 1.1.

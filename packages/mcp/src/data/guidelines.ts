@@ -10,7 +10,10 @@
  * Uma regra nova entra aqui com a conferência dela; a página e as instruções acompanham.
  */
 
-/** Endereço público do Giro Hub, onde estão as diretrizes. */
+/**
+ * Endereço público do Giro Hub, onde estão as diretrizes. Fonte única: o Hub (`site` no
+ * astro.config.mjs), o Storybook e o Widgetbook (scripts/generate-docs.mjs) leem daqui.
+ */
 export const HUB_SITE = 'https://giro.zanthusonline.com.br';
 
 export type GuidelineId =

@@ -2,8 +2,8 @@
 import { render } from 'astro:content';
 import { Avatar } from '@giro-ds/react';
 
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '@/chrome/Breadcrumb.astro';
+import Layout from '@/layouts/Layout.astro';
 import {
   CATEGORY_LABELS,
   formatDate,
@@ -12,8 +12,8 @@ import {
   getPosts,
   getReadingTime,
   type Post,
-} from '../../lib/blog';
-import '../../styles/post.css';
+} from '@/blog/blog';
+import '@/blog/post.css';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -42,7 +42,8 @@ const SB = '/storybook/?path=/docs/';
 ---
 
 <Layout
-  title={`${post.data.title} — Giro DS Blog`}
+  title={post.data.title}
+  site="Blog do Giro"
   description={post.data.description}
   image={cover?.src}
   imageAlt={cover?.alt}
@@ -54,9 +55,15 @@ const SB = '/storybook/?path=/docs/';
       <article class="post">
         <Breadcrumb parents={[{ label: 'Blog', href: '/blog' }]} current={post.data.title} />
 
-        {post.data.draft && (
+        {/* Só no ambiente local: o editor existe com pnpm hub, nunca no site publicado. */}
+        {import.meta.env.DEV && (
           <p class="post-draft" role="note">
-            <strong>Rascunho.</strong> Este post aparece só no ambiente local e fica fora do site publicado.
+            {post.data.draft && (
+              <>
+                <strong>Rascunho.</strong> Este post aparece só no ambiente local e fica fora do site publicado.{' '}
+              </>
+            )}
+            <a href={`/admin/index.html#/collections/edit/blog/${post.id}`}>Editar no Tina</a>
           </p>
         )}
 
@@ -65,7 +72,8 @@ const SB = '/storybook/?path=/docs/';
           <h1 class="post-header__title">{post.data.title}</h1>
           <p class="post-header__desc">{post.data.description}</p>
           <div class="post-header__byline">
-            <Avatar size="sm" text={author.initials} src={author.image} aria-hidden="true" />
+            {/* client:load: o Avatar só troca as iniciais pela foto no navegador, depois que ela carrega. */}
+            <Avatar client:load size="sm" text={author.initials} src={author.image} aria-hidden="true" />
             <p class="post-header__meta">
               <span>
                 {author.url ? (

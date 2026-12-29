@@ -1,0 +1,329 @@
+/*
+ * Lista do blog. Mesma linguagem da home: superfície plana, borda de 1px,
+ * hover só na borda. A capa é a primeira imagem do post ou um grafismo de linha.
+ */
+.section {
+  padding: calc(70px + 16px + 40px) 0 var(--space-container-2xl);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-container-lg);
+}
+
+.post-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* 24px entre colunas (gap) e entre linhas (stack). */
+  column-gap: var(--space-gap-lg);
+  row-gap: var(--space-stack-lg);
+}
+
+.post-list li {
+  display: flex;
+  min-width: 0;
+}
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-default);
+  transition: border-color 0.2s ease;
+}
+
+.post-card:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* O card inteiro é clicável: o link do título cobre o card. */
+.post-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-card__link:focus-visible {
+  outline: none;
+}
+
+.post-card:has(.post-card__link:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 3px;
+}
+
+.post-cover-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  background: var(--color-surface-subtle);
+}
+
+/* A imagem preenche a caixa e o cover corta pelo centro. Sem o absolute, a altura
+   em % não resolve na linha automática da grade e a imagem fica presa no topo. */
+.post-cover-art {
+  position: relative;
+}
+
+.post-cover-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder: grafismo de linha, monocromático. */
+.post-cover-art__placeholder {
+  width: 45%;
+  height: auto;
+  fill: none;
+  stroke: var(--color-border-default);
+  stroke-width: 1;
+}
+
+.post-cover-art__placeholder * {
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease;
+}
+
+.post-cover-art__placeholder .solid {
+  fill: var(--color-text-secondary);
+  stroke: none;
+}
+
+.post-card:hover .post-cover-art__placeholder .solid {
+  fill: var(--color-interactive-primary-default);
+}
+
+.post-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-container-md);
+}
+
+/* Linha de cima do card: categoria, data e, em dev, o selo de rascunho. */
+.post-card__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-xs) var(--space-gap-sm);
+  font-size: var(--font-size-label-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+}
+
+.post-card__eyebrow time {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--font-size-label-sm);
+  font-weight: normal;
+}
+
+.post-card__latest {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xs);
+  color: var(--color-text-brand);
+}
+
+.post-card__latest::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-interactive-primary-default);
+}
+
+.post-card__draft {
+  padding: 0 8px;
+  border: var(--border-width-default) dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+}
+
+.post-card__title {
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title-strong);
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+/* No card, duas linhas: a descrição inteira fica no post e na descrição para buscadores. */
+.post-card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin-top: var(--space-stack-xs);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.post-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-gap-xs) var(--space-gap-md);
+  margin-top: auto;
+  padding-top: var(--space-stack-md);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-text-secondary);
+}
+
+/*
+ * ===== DESTAQUE: o card dos outros, em duas colunas da grade =====
+ * A capa larga em cima e o texto embaixo, com o título maior. O post seguinte fica ao lado.
+ */
+.post-list__featured {
+  grid-column: span 2;
+}
+
+.post-card--featured .post-cover-art {
+  aspect-ratio: 5 / 2;
+}
+
+.post-card--featured .post-cover-art__placeholder {
+  width: 28%;
+}
+
+.post-card--featured .post-card__body {
+  padding: var(--space-container-lg);
+}
+
+.post-card--featured .post-card__title {
+  margin-top: var(--space-stack-sm);
+  font-size: clamp(1.375rem, 2vw, var(--font-size-heading-sm));
+  letter-spacing: var(--font-letter-spacing-heading);
+  line-height: 1.2;
+}
+
+.post-card--featured .post-card__desc {
+  margin-top: var(--space-stack-sm);
+  font-size: var(--font-size-body-md);
+}
+
+/* ===== FILTRO POR CATEGORIA ===== */
+.blog-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xs);
+  margin-bottom: var(--space-container-md);
+}
+
+.blog-filter__link {
+  padding: 6px 14px;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-default);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-secondary);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.blog-filter__link:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.blog-filter__link[aria-current='page'] {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: var(--color-surface-default);
+}
+
+.blog-filter__link:focus-visible,
+.blog-pagination__link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring-default);
+  outline-offset: 2px;
+}
+
+/* ===== PAGINAÇÃO E VAZIO ===== */
+.blog-pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-gap-md);
+  margin-top: var(--space-container-lg);
+  padding-top: var(--space-container-md);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.blog-pagination__link {
+  justify-self: start;
+  padding: 8px 16px;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-default);
+  font-size: var(--font-size-label-md);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-primary);
+  transition: border-color 0.15s ease;
+}
+
+.blog-pagination__link:hover {
+  border-color: var(--color-border-strong);
+}
+
+.blog-pagination__link--next {
+  justify-self: end;
+}
+
+.blog-pagination__status {
+  font-size: var(--font-size-label-md);
+  color: var(--color-text-secondary);
+}
+
+.blog-empty {
+  padding: var(--space-container-2xl) 0;
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .post-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: calc(70px + var(--hub-gutter-mobile) + 40px);
+    padding-bottom: var(--space-container-xl);
+  }
+
+  .container {
+    padding: 0 var(--hub-gutter-mobile);
+  }
+
+  .post-list {
+    grid-template-columns: 1fr;
+  }
+
+  .post-list__featured {
+    grid-column: auto;
+  }
+
+  .post-card--featured .post-cover-art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .post-card--featured .post-card__body {
+    padding: var(--space-container-md);
+  }
+}

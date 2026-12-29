@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'docs/home_page.dart';
 import 'docs/nav_header.dart';
 import 'docs/usage_story.dart';
+import 'sample/sample_page.dart';
 
 import 'stories/app_bar/app_bar_story.dart';
 import 'stories/autocomplete/autocomplete_story.dart';
@@ -46,6 +47,11 @@ import 'stories/tooltips/tooltips_story.dart';
 import 'stories/verification_code/verification_code_story.dart';
 
 void main() {
+  // O Playground de temas do Hub abre só a lista de componentes, num quadro: /widgetbook/?amostra=componentes.
+  if (Uri.base.queryParameters['amostra'] == 'componentes') {
+    runApp(const GiroSampleApp());
+    return;
+  }
   runApp(const WidgetbookApp());
 }
 
