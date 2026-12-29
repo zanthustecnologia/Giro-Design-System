@@ -7,6 +7,7 @@ O processo de contribuição (branch, merge request, revisão, versão) está no
 - [React no repositório](./react.md): a porta de entrada para os guias de `docs/react/`, os tokens nos componentes, componente novo e como descontinuar.
 - [Flutter no repositório](./flutter/flutter-getting-started.md): regras, estrutura, tokens, Widgetbook, testes e componente novo.
 - [Como escrever o changelog](./changelog.md): o padrão de escrita do `CHANGELOG.md` de todos os pacotes.
+- [CI](./ci.md): o que ela confere e como rodar na sua máquina.
 
 Dos pacotes:
 

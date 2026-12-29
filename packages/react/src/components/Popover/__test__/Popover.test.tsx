@@ -118,6 +118,43 @@ describe('Popover', () => {
       });
     });
 
+    it('chama onEscapeKeyDown ao pressionar Escape', async () => {
+      const user = userEvent.setup();
+      const onEscapeKeyDown = vi.fn();
+      render(
+        <Popover
+          trigger={<button>Abrir Popover</button>}
+          content={<div>Conteúdo</div>}
+          onEscapeKeyDown={onEscapeKeyDown}
+        />
+      );
+      await user.click(screen.getByText('Abrir Popover'));
+      await screen.findByText('Conteúdo');
+
+      await user.keyboard('{Escape}');
+
+      expect(onEscapeKeyDown).toHaveBeenCalledTimes(1);
+      expect(onEscapeKeyDown.mock.calls[0][0]).toBeInstanceOf(KeyboardEvent);
+      await waitFor(() => expect(screen.queryByText('Conteúdo')).not.toBeInTheDocument());
+    });
+
+    it('mantém o popover aberto quando onEscapeKeyDown chama preventDefault', async () => {
+      const user = userEvent.setup();
+      render(
+        <Popover
+          trigger={<button>Abrir Popover</button>}
+          content={<div>Conteúdo</div>}
+          onEscapeKeyDown={(event) => event.preventDefault()}
+        />
+      );
+      await user.click(screen.getByText('Abrir Popover'));
+      await screen.findByText('Conteúdo');
+
+      await user.keyboard('{Escape}');
+
+      expect(screen.getByText('Conteúdo')).toBeInTheDocument();
+    });
+
     it('fecha o popover ao clicar fora', async () => {
       const user = userEvent.setup();
       render(

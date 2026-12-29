@@ -8,7 +8,6 @@
  * em densidade 2 (o diagrama de 1200 px sai com 2400; a capa de 1600, com 3200).
  * O navegador vem de BROWSER; sem ela, usa o Edge no caminho padrão do Windows.
  */
-/* global process, setTimeout, fetch, WebSocket, Buffer, console */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

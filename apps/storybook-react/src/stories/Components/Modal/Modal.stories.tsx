@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modal, Button, TextField, VirtualKeyboard } from '@giro-ds/react';
 
 const meta: Meta<typeof Modal> = {

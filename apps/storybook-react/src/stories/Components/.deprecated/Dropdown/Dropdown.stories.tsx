@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { UsbPlug24Regular, Person16Regular, UsbPlug20Filled } from "@fluentui/react-icons";
-import type { Meta, StoryFn } from '@storybook/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { Dropdown } from "@giro-ds/react";
 import type { DropdownItem, DropdownProps } from "@giro-ds/react";
 

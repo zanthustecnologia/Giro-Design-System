@@ -244,7 +244,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "tooltipSide",
-        "type": "'top' | 'bottom' | 'left' | 'right'",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "description": "Lado em que o tooltip será exibido"
       },
@@ -342,7 +342,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "currentDate",
         "type": "Date | null",
         "required": false,
-        "description": "Mês exibido no calendário. Use junto com `onDateChange` para\r\ncontrolar a navegação externamente."
+        "description": "Mês exibido no calendário. Use junto com `onDateChange` para\ncontrolar a navegação externamente."
       },
       {
         "name": "defaultMonth",
@@ -410,7 +410,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "disabled",
         "type": "Matcher | Matcher[]",
         "required": false,
-        "description": "Dias desabilitados — aceita qualquer `Matcher` do react-day-picker\r\n(Date, DateRange, DateBefore, DateAfter, DayOfWeek, função…)."
+        "description": "Dias desabilitados — aceita qualquer `Matcher` do react-day-picker\n(Date, DateRange, DateBefore, DateAfter, DayOfWeek, função…)."
       },
       {
         "name": "format",
@@ -774,7 +774,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "id",
         "type": "string",
         "required": false,
-        "description": "Identificador único do elemento HTML"
+        "description": "ID do campo de data (o `<input>`). Use com um `<label htmlFor>` externo ou para focar o campo.\nQuando omitido, é gerado automaticamente."
       },
       {
         "name": "className",
@@ -856,9 +856,15 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "error",
+        "type": "boolean",
+        "required": false,
+        "description": "Sinaliza erro externo para controle via formulários (react-hook-form, formik, etc.)"
+      },
+      {
+        "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro a ser exibida"
+        "description": "Mensagem exibida no lugar do `helperText` quando `error` é `true`.\nTem prioridade sobre os erros internos de validação (\"Data inválida\", \"Data fora do intervalo\npermitido\"), como no `TextField`: prioridade erro externo > validação interna > `helperText`."
       },
       {
         "name": "minDate",
@@ -889,7 +895,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     "types": [],
     "examples": [
       "<DatePicker \n  label=\"Data de nascimento\"\n  value={birthDate}\n  onChange={setBirthDate}\n  locale=\"pt-br\"\n/>",
-      "<DatePicker \n  label=\"Data de início\"\n  required\n  helperText=\"Selecione a data de início do projeto\"\n  minDate={new Date()}\n  calendarSide=\"right\"\n  error={errorMessage}\n/>"
+      "<DatePicker \n  label=\"Data de início\"\n  required\n  helperText=\"Selecione a data de início do projeto\"\n  minDate={new Date()}\n  calendarSide=\"right\"\n  error={!!errors.startDate}\n  errorMessage={errors.startDate?.message}\n/>"
     ],
     "keywords": [
       "datepicker",
@@ -1015,7 +1021,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "customWidth",
         "type": "string",
         "required": false,
-        "description": "Largura customizada do drawer (ex: '400px', '50%'). Sem ela, vale o token `--drawer-width` (400px)."
+        "description": "Largura customizada do drawer (ex: '400px', '50%')"
       },
       {
         "name": "onClose",
@@ -1123,7 +1129,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro exibida no helperText quando em estado de erro.\r\nErros internos de tipo (accept), tamanho (maxFileSize) e quantidade (maxFilesQuantity)\r\ntambém preenchem o helperText com mensagens padrão."
+        "description": "Mensagem de erro exibida no helperText quando em estado de erro.\nErros internos de tipo (accept), tamanho (maxFileSize) e quantidade (maxFilesQuantity)\ntambém preenchem o helperText com mensagens padrão."
       },
       {
         "name": "descriptionErrorMessage",
@@ -1318,7 +1324,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "mode",
         "type": "'simple' | 'combined'",
         "required": false,
-        "description": "Modo de exibição do filtro\r\n- `'simple'`: filtro simples com popover (padrão)\r\n- `'combined'`: filtro combinado com painel lateral onde o conteúdo é composto via children"
+        "description": "Modo de exibição do filtro\n- `'simple'`: filtro simples com popover (padrão)\n- `'combined'`: filtro combinado com painel lateral onde o conteúdo é composto via children"
       },
       {
         "name": "drawerWidth",
@@ -1604,14 +1610,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Elemento trigger customizado para abrir o menu"
       },
       {
-        "name": "type",
-        "type": "'text' | 'icon'",
-        "required": false,
-        "description": "Tipo de visualização dos itens do menu.\r\n- `'text'` (padrão): exibe texto e ícone lado a lado\r\n- `'icon'`: exibe apenas ícones, sem texto"
-      },
-      {
         "name": "onItemSelect",
-        "type": "(items: MenuItemProps) => void",
+        "type": "(item: MenuItemProps) => void",
         "required": false,
         "description": "Callback executado quando um item é selecionado: (item) => void"
       },
@@ -1619,7 +1619,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "selectedItems",
         "type": "MenuItemProps[]",
         "required": false,
-        "description": "Array de itens selecionados"
+        "description": "Itens selecionados (modo controlado). Todos os itens informados são marcados; cada clique seleciona um único item.\nQuando informado, a seleção vem desta prop; quando omitido, o Menu guarda o último item clicado."
       },
       {
         "name": "search",
@@ -1638,41 +1638,6 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "number | string",
         "required": false,
         "description": "Altura máxima do menu"
-      },
-      {
-        "name": "enableInfiniteScroll",
-        "type": "boolean",
-        "required": false,
-        "description": "",
-        "deprecated": "Futuramente o carregamento remoto será removido do Menu.\r\nPara seleção de dados remotos, utilize o componente recomendado\r\nno guia de migração."
-      },
-      {
-        "name": "onScrollEnd",
-        "type": "() => void",
-        "required": false,
-        "description": "",
-        "deprecated": "Futuramente será removido do Menu."
-      },
-      {
-        "name": "isLoadingMore",
-        "type": "boolean",
-        "required": false,
-        "description": "",
-        "deprecated": "Futuramente será removido do Menu."
-      },
-      {
-        "name": "enableApiSearch",
-        "type": "boolean",
-        "required": false,
-        "description": "",
-        "deprecated": "Futuramente a busca remota será removida do Menu."
-      },
-      {
-        "name": "onApiSearch",
-        "type": "(searchTerm: string) => void",
-        "required": false,
-        "description": "",
-        "deprecated": "Futuramente a busca remota será removida do Menu."
       },
       {
         "name": "onOpenChange",
@@ -1734,7 +1699,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     ],
     "examples": [
       "<Menu \n  items={[\n    { id: '1', text: 'Perfil', icon: <UserIcon /> },\n    { id: '2', text: 'Configurações', icon: <SettingsIcon /> }\n  ]}\n  onItemSelect={(item) => handleSelect(item)}\n>\n  <Button>Menu</Button>\n</Menu>",
-      "<Menu \n  items={menuItems}\n  type=\"icon\"\n  search={true}\n  enableInfiniteScroll={true}\n  onScrollEnd={loadMore}\n  maxHeight=\"400px\"\n  align=\"end\"\n/>"
+      "<Menu \n  items={menuItems}\n  search={true}\n  maxHeight=\"400px\"\n  align=\"end\"\n/>"
     ],
     "keywords": [
       "menu",
@@ -1897,7 +1862,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "asAnchor",
         "type": "boolean",
         "required": false,
-        "description": "Quando `true`, o trigger atua como âncora de posicionamento e o popover\r\né aberto/fechado exclusivamente via `open`/`onOpenChange` (modo DatePicker).\r\nQuando `false` (padrão), o trigger continua abrindo/fechando o popover\r\nnormalmente, mas o estado pode ser sincronizado via `open`/`onOpenChange`\r\n(modo Filter)."
+        "description": "Quando `true`, o trigger atua como âncora de posicionamento e o popover\né aberto/fechado exclusivamente via `open`/`onOpenChange` (modo DatePicker).\nQuando `false` (padrão), o trigger continua abrindo/fechando o popover\nnormalmente, mas o estado pode ser sincronizado via `open`/`onOpenChange`\n(modo Filter)."
       },
       {
         "name": "onOpenAutoFocus",
@@ -1910,6 +1875,12 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "(event: Event) => void",
         "required": false,
         "description": "Callback chamado quando o foco automático é ativado ao fechar o popover"
+      },
+      {
+        "name": "onEscapeKeyDown",
+        "type": "(event: KeyboardEvent) => void",
+        "required": false,
+        "description": "Callback chamado quando Escape é pressionado com o popover aberto.\nChame `event.preventDefault()` para impedir que o popover feche."
       },
       {
         "name": "showArrow",
@@ -2012,7 +1983,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "inputSize",
         "type": "number",
         "required": false,
-        "description": "Tamanho fixo do input, medido em caracteres (unidade CSS `ch`).\r\nO valor define quantos caracteres cabem visivelmente no campo sem necessidade de rolar.\r\nExemplo: `inputSize={4}` reserva espaço para 4 caracteres (\"9999\").\r\nSe omitido, o tamanho é ajustado automaticamente conforme o conteúdo digitado."
+        "description": "Tamanho fixo do input, medido em caracteres (unidade CSS `ch`).\nO valor define quantos caracteres cabem visivelmente no campo sem necessidade de rolar.\nExemplo: `inputSize={4}` reserva espaço para 4 caracteres (\"9999\").\nSe omitido, o tamanho é ajustado automaticamente conforme o conteúdo digitado."
       },
       {
         "name": "minValue",
@@ -2276,13 +2247,13 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "searchMode",
         "type": "'instant' | 'on-enter'",
         "required": false,
-        "description": "Modo de pesquisa:\r\n- `'instant'` (padrão): dispara a busca a cada tecla digitada\r\n- `'on-enter'`: dispara a busca somente ao pressionar Enter"
+        "description": "Modo de pesquisa:\n- `'instant'` (padrão): dispara a busca a cada tecla digitada\n- `'on-enter'`: dispara a busca somente ao pressionar Enter"
       },
       {
         "name": "onSearch",
         "type": "(value: string) => void",
         "required": false,
-        "description": "Callback executado quando a busca é acionada.\r\n- No modo `'instant'`: chamado a cada mudança de valor\r\n- No modo `'on-enter'`: chamado somente ao pressionar Enter"
+        "description": "Callback executado quando a busca é acionada.\n- No modo `'instant'`: chamado a cada mudança de valor\n- No modo `'on-enter'`: chamado somente ao pressionar Enter"
       },
       {
         "name": "'data-testid'",
@@ -2311,7 +2282,7 @@ export const COMPONENTS: ComponentMetadata[] = [
   },
   {
     "name": "Select",
-    "description": "Props completas do Select, incluindo a configuração de tooltip.\r\n\r\nO tooltip é ativado automaticamente quando `tooltipText` é informado,\r\ne as props `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.",
+    "description": "Props completas do Select, incluindo a configuração de tooltip.\n\nO tooltip é ativado automaticamente quando `tooltipText` é informado,\ne as props `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.",
     "category": "Components",
     "props": [
       {
@@ -2381,12 +2352,6 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Valor(es) selecionado(s)"
       },
       {
-        "name": "multiple",
-        "type": "boolean",
-        "required": false,
-        "description": "Habilita seleção múltipla"
-      },
-      {
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -2423,10 +2388,17 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Indica estado de erro externo"
       },
       {
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "deprecated": "Não tem efeito. Use `variant=\"checkbox\"` para seleção múltipla. Será removida na próxima major."
+      },
+      {
         "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro a ser exibida"
+        "description": "Mensagem de erro a ser exibida. Sem ela, o erro de obrigatoriedade mostra\n\"Campo obrigatório\" e um `error` externo mostra o `helperText` (ou nenhuma mensagem)."
       },
       {
         "name": "'aria-label'",
@@ -2441,22 +2413,23 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "ID para testes automatizados"
       },
       {
-        "name": "enableInfiniteScroll",
-        "type": "boolean",
-        "required": false,
-        "description": "Habilita scroll infinito"
-      },
-      {
         "name": "onScrollEnd",
         "type": "() => void",
         "required": false,
-        "description": "Callback executado ao chegar ao final do scroll: () => void"
+        "description": "Callback executado ao chegar ao final do scroll: () => void.\nQuando informado, ativa o scroll infinito (carregamento por páginas)."
+      },
+      {
+        "name": "enableInfiniteScroll",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "deprecated": "O scroll infinito é ativado pela presença de `onScrollEnd`; para desligá-lo,\ndeixe de passar `onScrollEnd`. Com `false`, ainda desliga o scroll infinito. Será removida na próxima major."
       },
       {
         "name": "hasMore",
         "type": "boolean",
         "required": false,
-        "description": "Indica se há mais itens disponíveis para carregamento"
+        "description": "Indica se há mais itens disponíveis para carregamento. Com `false`, `onScrollEnd` deixa de ser chamado"
       },
       {
         "name": "isLoadingMore",
@@ -2465,17 +2438,10 @@ export const COMPONENTS: ComponentMetadata[] = [
         "description": "Estado de carregamento de mais itens"
       },
       {
-        "name": "enableApiSearch",
-        "type": "boolean",
-        "required": false,
-        "description": "",
-        "deprecated": "Futuramente a busca remota será identificada pela presença de\r\n`onApiSearch`. Futuramente será removida."
-      },
-      {
         "name": "onApiSearch",
         "type": "(term: string) => void",
         "required": false,
-        "description": "Callback executado na busca via API: (term) => void"
+        "description": "Callback executado na busca: (term) => void.\nQuando informado, o Select entra automaticamente em modo de busca via API\n(o filtro local é desativado e a filtragem passa a ser responsabilidade do consumidor)."
       },
       {
         "name": "isSearching",
@@ -2485,7 +2451,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "tooltipSide",
-        "type": "'top' | 'bottom' | 'left' | 'right'",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
         "description": "Lado em que o tooltip será exibido"
       },
@@ -2579,7 +2545,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     ],
     "examples": [
       "<Select \n  items={[\n    { value: '1', text: 'Opção 1' },\n    { value: '2', text: 'Opção 2' }\n  ]}\n  variant=\"text\"\n  placeholder=\"Selecione uma opção\"\n  onValueChange={(value) => console.log(value)}\n/>",
-      "<Select \n  items={options}\n  variant=\"checkbox\"\n  multiple={true}\n  search={true}\n  label=\"Selecione múltiplas opções\"\n  helperText=\"Você pode selecionar mais de uma\"\n  required={true}\n/>"
+      "<Select \n  items={options}\n  variant=\"checkbox\"\n  search={true}\n  label=\"Selecione múltiplas opções\"\n  helperText=\"Você pode selecionar mais de uma\"\n  required={true}\n/>"
     ],
     "keywords": [
       "select",
@@ -2718,7 +2684,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "rowSelection",
         "type": "TableV2RowSelectionProps<T>",
         "required": false,
-        "description": "Configuração de seleção de linhas via checkbox.\r\nA presença deste objeto habilita a seleção. Use `disabled` para controlar\r\nlinhas específicas e `onRowChange` para reagir às mudanças."
+        "description": "Configuração de seleção de linhas via checkbox.\nA presença deste objeto habilita a seleção. Use `disabled` para controlar\nlinhas específicas e `onRowChange` para reagir às mudanças."
       },
       {
         "name": "enableSorting",
@@ -2773,19 +2739,19 @@ export const COMPONENTS: ComponentMetadata[] = [
             "name": "selectedRowKeys",
             "type": "(string | number)[]",
             "required": false,
-            "description": "Keys das linhas selecionadas (modo controlado).\r\nQuando fornecido, o componente não gerencia o estado de seleção internamente —\r\no pai é responsável por atualizar este array via `onRowChange`."
+            "description": "Keys das linhas selecionadas (modo controlado).\nQuando fornecido, o componente não gerencia o estado de seleção internamente —\no pai é responsável por atualizar este array via `onRowChange`."
           },
           {
             "name": "disabled",
             "type": "boolean | ((row: T, index: number) => boolean)",
             "required": false,
-            "description": "Desabilita a seleção de uma linha específica.\r\nPode ser um booleano global ou uma função chamada por linha."
+            "description": "Desabilita a seleção de uma linha específica.\nPode ser um booleano global ou uma função chamada por linha."
           },
           {
             "name": "onRowChange",
             "type": "(selectedRows: T[], selectedKeys: (string | number)[]) => void",
             "required": false,
-            "description": "Callback chamado quando a seleção de linhas muda.\r\nRecebe os dados das linhas selecionadas e suas keys (índices)."
+            "description": "Callback chamado quando a seleção de linhas muda.\nRecebe os dados das linhas selecionadas e suas keys (índices)."
           },
           {
             "name": "disableSelectAll",
@@ -2797,13 +2763,13 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "TableV2BulkActionsProps",
-        "description": "Props da barra de ações em massa do TableV2.\r\nExibida quando há linhas selecionadas.",
+        "description": "Props da barra de ações em massa do TableV2.\nExibida quando há linhas selecionadas.",
         "props": [
           {
             "name": "label",
             "type": "(count: number, selectedRows: T[]) => ReactNode",
             "required": false,
-            "description": "Função que retorna o label da barra de ações em massa.\r\nRecebe a contagem de itens selecionados e os itens originais.\r\nSe não fornecido, exibe \"{count} itens selecionados\"."
+            "description": "Função que retorna o label da barra de ações em massa.\nRecebe a contagem de itens selecionados e os itens originais.\nSe não fornecido, exibe \"{count} itens selecionados\"."
           },
           {
             "name": "actions",
@@ -2851,19 +2817,19 @@ export const COMPONENTS: ComponentMetadata[] = [
             "name": "searchValue",
             "type": "string",
             "required": false,
-            "description": "Valor controlado do campo de busca.\r\nPermite que o pai redefina o texto exibido no campo (ex: ao limpar filtros)."
+            "description": "Valor controlado do campo de busca.\nPermite que o pai redefina o texto exibido no campo (ex: ao limpar filtros)."
           },
           {
             "name": "onSearchChange",
             "type": "(value: string) => void",
             "required": false,
-            "description": "Callback chamado quando o valor da busca é confirmado.\r\nA presença deste callback é o que exibe o campo de busca —\r\nquando não fornecido, o campo de busca não é renderizado.\r\nA paginação é automaticamente resetada para a página 1 ao buscar."
+            "description": "Callback chamado quando o valor da busca é confirmado.\nA presença deste callback é o que exibe o campo de busca —\nquando não fornecido, o campo de busca não é renderizado.\nA paginação é automaticamente resetada para a página 1 ao buscar."
           },
           {
             "name": "viewToggle",
             "type": "TableV2ViewToggleProps<T>",
             "required": false,
-            "description": "Quando presente, exibe um ToggleButton de 2 vistas (iconOnly) ao lado do Search.\r\nUse `views` para que o TableV2 alterne internamente entre colunas e dados.\r\nUse `onValueChange` se preferir controlar externamente."
+            "description": "Quando presente, exibe um ToggleButton de 2 vistas (iconOnly) ao lado do Search.\nUse `views` para que o TableV2 alterne internamente entre colunas e dados.\nUse `onValueChange` se preferir controlar externamente."
           }
         ]
       },
@@ -2905,7 +2871,7 @@ export const COMPONENTS: ComponentMetadata[] = [
             "name": "currentPage",
             "type": "number",
             "required": false,
-            "description": "Página atual (1-based) para controle externo da paginação.\r\nQuando fornecido, sincroniza o estado interno com este valor,\r\npermitindo que o pai redefina a página — por exemplo, ao aplicar\r\num filtro externo que deva redefinir para a página 1.\r\nFunciona tanto no modo client-side quanto no modo `manualPagination`."
+            "description": "Página atual (1-based) para controle externo da paginação.\nQuando fornecido, sincroniza o estado interno com este valor,\npermitindo que o pai redefina a página — por exemplo, ao aplicar\num filtro externo que deva redefinir para a página 1.\nFunciona tanto no modo client-side quanto no modo `manualPagination`."
           }
         ]
       },
@@ -2941,7 +2907,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       },
       {
         "name": "FilterItem",
-        "description": "Union type representando um item de filtro da tabela.\r\nPode ser do tipo multiple/single, calendário ou combined (Drawer).",
+        "description": "Union type representando um item de filtro da tabela.\nPode ser do tipo multiple/single, calendário ou combined (Drawer).",
         "props": [
           {
             "name": "id",
@@ -3133,7 +3099,7 @@ export const COMPONENTS: ComponentMetadata[] = [
             "name": "views",
             "type": "Record<string, { columns: ColumnDef<T, any>[]; data: T[] }>",
             "required": false,
-            "description": "Mapa de vistas: cada chave corresponde ao `value` de um item do toggle.\r\nQuando presente, o TableV2 alterna internamente entre as colunas e dados de cada vista."
+            "description": "Mapa de vistas: cada chave corresponde ao `value` de um item do toggle.\nQuando presente, o TableV2 alterna internamente entre as colunas e dados de cada vista."
           }
         ]
       },
@@ -3173,7 +3139,7 @@ export const COMPONENTS: ComponentMetadata[] = [
   },
   {
     "name": "TextArea",
-    "description": "Props completas do TextArea, incluindo a configuração de tooltip.\r\n\r\nO tooltip é ativado automaticamente quando `tooltipText` é informado,\r\ne as props `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.",
+    "description": "Props completas do TextArea, incluindo a configuração de tooltip.\n\nO tooltip é ativado automaticamente quando `tooltipText` é informado,\ne as props `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.",
     "category": "Components",
     "props": [
       {
@@ -3204,7 +3170,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro exibida no campo.\r\nUsada tanto pela validação interna (required, etc.)\r\nquanto pelo controle externo via formulários (react-hook-form, formik, etc.)"
+        "description": "Mensagem de erro exibida no campo.\nUsada tanto pela validação interna (required, etc.)\nquanto pelo controle externo via formulários (react-hook-form, formik, etc.)"
       },
       {
         "name": "error",
@@ -3288,7 +3254,7 @@ export const COMPONENTS: ComponentMetadata[] = [
   },
   {
     "name": "TextField",
-    "description": "Props completas do TextField, incluindo a configuração de tooltip.\r\n\r\nO tooltip é ativado automaticamente quando `tooltipText` é informado,\r\ne as props `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.",
+    "description": "Props completas do TextField, incluindo a configuração de tooltip.\n\nO tooltip é ativado automaticamente quando `tooltipText` é informado,\ne as props `tooltipSide` e `tooltipAlign` ficam disponíveis para posicionamento.",
     "category": "Components",
     "props": [
       {
@@ -3355,7 +3321,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "errorMessage",
         "type": "string",
         "required": false,
-        "description": "Mensagem de erro exibida no campo.\r\nUsada tanto pela validação interna (required, formato, etc.)\r\nquanto pelo controle externo via formulários (react-hook-form, formik, etc.)"
+        "description": "Mensagem de erro exibida no campo.\nUsada tanto pela validação interna (required, formato, etc.)\nquanto pelo controle externo via formulários (react-hook-form, formik, etc.)"
       },
       {
         "name": "error",
@@ -3436,7 +3402,7 @@ export const COMPONENTS: ComponentMetadata[] = [
   },
   {
     "name": "Toast",
-    "description": "Props do componente individual de notificação `Toast`.\r\n\r\nEstende {@link BaseProps} e os atributos nativos do `Toast.Root` do Radix UI,\r\nexcluindo as propriedades controladas internamente (`open`, `onOpenChange`,\r\n`duration`, `className`).",
+    "description": "Props do componente individual de notificação `Toast`.\n\nEstende {@link BaseProps} e os atributos nativos do `Toast.Root` do Radix UI,\nexcluindo as propriedades controladas internamente (`open`, `onOpenChange`,\n`duration`, `className`).",
     "category": "Components",
     "props": [
       {
@@ -3475,13 +3441,13 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "number",
         "required": false,
         "defaultValue": "5000",
-        "description": "Tempo em milissegundos até o toast fechar automaticamente.\r\nSó tem efeito quando `automaticClose` é `true`."
+        "description": "Tempo em milissegundos até o toast fechar automaticamente.\nSó tem efeito quando `automaticClose` é `true`."
       },
       {
         "name": "icon",
         "type": "React.ReactNode",
         "required": false,
-        "description": "Ícone customizado exibido no toast.\r\nQuando fornecido, substitui o ícone gerado automaticamente por `iconType`."
+        "description": "Ícone customizado exibido no toast.\nQuando fornecido, substitui o ícone gerado automaticamente por `iconType`."
       },
       {
         "name": "iconClosed",
@@ -3495,7 +3461,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "'Info' | 'Success' | 'Alert'",
         "required": false,
         "defaultValue": "'Info'",
-        "description": "Tipo do ícone exibido automaticamente no toast.\r\n\r\n- `'Info'` → ícone informativo (`Info20Filled`)\r\n- `'Success'` → ícone de sucesso (`CheckmarkCircle20Filled`)\r\n- `'Alert'` → ícone de alerta/erro (`Warning20Filled`)\r\n\r\nIgnorado quando a prop `icon` for fornecida."
+        "description": "Tipo do ícone exibido automaticamente no toast.\n\n- `'Info'` → ícone informativo (`Info20Filled`)\n- `'Success'` → ícone de sucesso (`CheckmarkCircle20Filled`)\n- `'Alert'` → ícone de alerta/erro (`Warning20Filled`)\n\nIgnorado quando a prop `icon` for fornecida."
       }
     ],
     "extends": [
@@ -3621,13 +3587,13 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "expandOnSelect",
         "type": "boolean",
         "required": false,
-        "description": "Exibe somente o ícone dos itens não selecionados; ícone + label no item selecionado.\r\nAplica-se a todos os itens do grupo. Pode ser sobrescrito individualmente via `item.expandOnSelect`."
+        "description": "Exibe somente o ícone dos itens não selecionados; ícone + label no item selecionado.\nAplica-se a todos os itens do grupo. Pode ser sobrescrito individualmente via `item.expandOnSelect`."
       },
       {
         "name": "requireSelection",
         "type": "boolean",
         "required": false,
-        "description": "Impede desmarcar o item ativo ao clicar novamente nele, garantindo que sempre haja uma seleção.\r\nAplica-se somente quando `selectionType=\"single\"` (ignorado em `\"multiple\"`)."
+        "description": "Impede desmarcar o item ativo ao clicar novamente nele, garantindo que sempre haja uma seleção.\nAplica-se somente quando `selectionType=\"single\"` (ignorado em `\"multiple\"`)."
       },
       {
         "name": "selectionType",
@@ -3651,19 +3617,19 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "onValueChange",
         "type": "((value: string) => void) | ((value: string[]) => void)",
         "required": false,
-        "description": "Callback chamado quando o Toggle selecionado muda.\r\nRetorna o `value` do Toggle selecionado."
+        "description": "Callback chamado quando o Toggle selecionado muda.\nRetorna o `value` do Toggle selecionado."
       },
       {
         "name": "tooltipSide",
-        "type": "'top' | 'bottom' | 'left' | 'right'",
+        "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
-        "description": ""
+        "description": "Lado em que o tooltip será exibido"
       },
       {
         "name": "tooltipAlign",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": ""
+        "description": "Alinhamento do tooltip"
       },
       {
         "name": "tooltipText",
@@ -3748,7 +3714,8 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "Quando `true`, desabilita interações com o componente"
+        "defaultValue": "false",
+        "description": "Quando `true`, a dica não abre (nem por hover, foco ou `open`/`defaultOpen`) e o\n`children` não recebe `aria-describedby`. O `children` continua montado no mesmo\nlugar, então ligar e desligar não o remonta nem tira o foco dele.\nUse para não exibir a dica em componentes desabilitados ou ocupados."
       },
       {
         "name": "text",
@@ -3760,21 +3727,22 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "side",
         "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
-        "defaultValue": "'top'",
+        "defaultValue": "'bottom'",
         "description": "Lado em que o tooltip aparece em relação ao elemento filho."
       },
       {
         "name": "align",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "defaultValue": "'center'",
+        "defaultValue": "'start'",
         "description": "Alinhamento do tooltip em relação ao elemento filho."
       },
       {
         "name": "sideOffset",
         "type": "number",
         "required": false,
-        "description": "Deslocamento em pixels no eixo lateral (side) entre o tooltip e o elemento filho"
+        "defaultValue": "10",
+        "description": "Deslocamento em pixels no eixo lateral (side) entre o tooltip e o elemento filho."
       },
       {
         "name": "alignOffset",
@@ -3786,13 +3754,59 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "maxWidth",
         "type": "number",
         "required": false,
-        "description": "Largura máxima do tooltip em pixels"
+        "description": "Largura máxima do tooltip em pixels. Tem precedência sobre `style.maxWidth`.\nCom largura máxima (por esta prop ou por `style.maxWidth`) o texto quebra linha."
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "description": "Estilos inline do conteúdo do tooltip, mesclados com o `maxWidth` calculado"
       },
       {
         "name": "children",
         "type": "React.ReactNode",
         "required": true,
-        "description": "Elemento que dispara o tooltip ao hover"
+        "description": "Elemento que dispara o tooltip ao hover e ao foco. Por padrão fica dentro de um\n`<span>`, que recebe o `aria-describedby`. Com `asChild`, o próprio filho é o trigger."
+      },
+      {
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Usa o filho como trigger, sem o `<span>`: ele recebe o `aria-describedby` e o leitor de\ntela anuncia a dica no elemento focado. O filho precisa ser um único elemento que\nrepasse `ref` e props ao DOM (como `<button>` ou `Button`). Um elemento `disabled` nativo\nnão dispara eventos de ponteiro, então o hover não abre a dica nele."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "Estado de abertura controlado. Use junto com `onOpenChange`."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Estado de abertura inicial quando não controlado."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "Chamado quando o estado de abertura muda"
+      },
+      {
+        "name": "delayDuration",
+        "type": "number",
+        "required": false,
+        "defaultValue": "700",
+        "description": "Tempo em milissegundos entre o hover no elemento e a abertura do tooltip."
+      },
+      {
+        "name": "disableHoverableContent",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Quando `true`, o tooltip fecha assim que o ponteiro sai do elemento,\nmesmo que vá para cima do próprio tooltip."
       }
     ],
     "extends": [],
@@ -3932,7 +3946,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "'native' | 'fixed'",
         "required": false,
         "defaultValue": "'native'",
-        "description": "Modo de exibição do teclado.\r\n- `native`: comporta-se como teclado nativo (acionamento por foco — futuramente implementado).\r\n- `fixed`: teclado fixo na tela com um TextField próprio acima."
+        "description": "Modo de exibição do teclado.\n- `native`: comporta-se como teclado nativo (acionamento por foco — futuramente implementado).\n- `fixed`: teclado fixo na tela com um TextField próprio acima."
       },
       {
         "name": "value",
@@ -3968,7 +3982,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "onTypeChange",
         "type": "(type: ('default' | 'numeric')) => void",
         "required": false,
-        "description": "Callback executado sempre que o `type` do teclado muda.\r\nÚtil para que o consumidor saiba o tipo atual e possa reagir à mudança\r\n(ex.: buscar dados diferentes, ajustar layout, etc.).\r\n\r\nSempre dispara na montagem inicial, servindo como fallback para consulta do tipo atual."
+        "description": "Callback executado sempre que o `type` do teclado muda.\nÚtil para que o consumidor saiba o tipo atual e possa reagir à mudança\n(ex.: buscar dados diferentes, ajustar layout, etc.).\n\nSempre dispara na montagem inicial, servindo como fallback para consulta do tipo atual."
       },
       {
         "name": "maxLength",
@@ -4006,20 +4020,20 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "boolean",
         "required": false,
         "defaultValue": "true",
-        "description": "Controla a exibição da tecla de alternância entre os layouts default (\"123\") e numeric (\"ABC\").\r\nQuando `false`, a tecla \"123\" (no layout default) é removida — a tecla espaço cresce para ocupar o espaço —\r\ne a tecla \"ABC\" (no layout numeric) é substituída por um espaço vazio."
+        "description": "Controla a exibição da tecla de alternância entre os layouts default (\"123\") e numeric (\"ABC\").\nQuando `false`, a tecla \"123\" (no layout default) é removida — a tecla espaço cresce para ocupar o espaço —\ne a tecla \"ABC\" (no layout numeric) é substituída por um espaço vazio."
       },
       {
         "name": "numpadWithEnter",
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": "Quando `true`, exibe o numpad numérico no formato de 4 colunas (estilo iOS nativo),\r\ncom as teclas `-`, `↵` `_`, `⌫` e `→|` (enter/submit).\r\nSó tem efeito quando `type=\"numeric\"` e `variant=\"native\"`."
+        "description": "Quando `true`, exibe o numpad numérico no formato de 4 colunas (estilo iOS nativo),\ncom as teclas `-`, `↵` `_`, `⌫` e `→|` (enter/submit).\nSó tem efeito quando `type=\"numeric\"` e `variant=\"native\"`."
       },
       {
         "name": "nativeHeight",
         "type": "string",
         "required": false,
-        "description": "Altura do teclado no modo `native` (overlay). Aceita qualquer valor CSS válido\r\nde altura (ex.: `'320px'`, `'50dvh'`, `'40%'`).\r\nSe omitido, o teclado usa uma altura fluida padrão baseada no viewport\r\n(`clamp(280px, 45dvh, 420px)`).\r\nIndependente do valor informado, a altura nunca fica menor que 280px (piso mínimo).\r\nSó tem efeito quando `variant=\"native\"`."
+        "description": "Altura do teclado no modo `native` (overlay). Aceita qualquer valor CSS válido\nde altura (ex.: `'320px'`, `'50dvh'`, `'40%'`).\nSe omitido, o teclado usa uma altura fluida padrão baseada no viewport\n(`clamp(280px, 45dvh, 420px)`).\nIndependente do valor informado, a altura nunca fica menor que 280px (piso mínimo).\nSó tem efeito quando `variant=\"native\"`."
       },
       {
         "name": "helperText",
@@ -4043,7 +4057,7 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "targetRef",
         "type": "RefObject<HTMLInputElement | HTMLTextAreaElement | null>",
         "required": false,
-        "description": "Ref para o campo de input que aciona o teclado no modo `native`.\r\nO teclado aparece ao focar no elemento referenciado e some ao perder o foco.\r\nSe omitido no modo `native`, o teclado permanece sempre visível."
+        "description": "Ref para o campo de input que aciona o teclado no modo `native`.\nO teclado aparece ao focar no elemento referenciado e some ao perder o foco.\nSe omitido no modo `native`, o teclado permanece sempre visível."
       }
     ],
     "extends": [],
