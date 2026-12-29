@@ -1,0 +1,3 @@
+# Gerados pelos scripts do pacote, que gravam LF: assim o build não deixa os arquivos
+# "modificados" no Windows, onde o checkout trocaria por CRLF.
+src/data/**/*.generated.ts text eol=lf
