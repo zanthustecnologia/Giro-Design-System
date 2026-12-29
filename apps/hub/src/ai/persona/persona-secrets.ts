@@ -3,7 +3,8 @@
  *
  * Esta é a lista que roda no navegador: só o id, onde vale, o que ela faz e de quanto em quanto
  * tempo. Os nomes e os gatilhos escritos ficam em persona-secrets-studio.ts, que só o estúdio
- * lê. Nada daqui vai para a documentação do Hub, o /llms.txt, os /ai/*.md ou as falas dela.
+ * lê. Nada daqui vai para a documentação do Hub, o /llms.txt ou os /ai/*.md: por isso as respostas
+ * às palavras secretas estão neste arquivo (secretReply), e não com as falas dela.
  */
 import { useEffect, type MutableRefObject } from 'react';
 
@@ -34,6 +35,8 @@ export interface Secret {
 
 /** Cada segredo dispara no máximo uma vez neste intervalo (ms). */
 export const SECRET_COOLDOWN = 30_000;
+/** As palavras são uma conversa: repetir pouco depois também vale. */
+const WORD_COOLDOWN = 5_000;
 
 const cue = (act: PersonaAct, extra: Omit<PersonaCue, 'act'> = {}): PersonaCue => ({ act, ...extra });
 
@@ -43,15 +46,16 @@ export const PERSONA_NAME = 'Chu';
 /** A lista. A ordem é a do estúdio. */
 export const SECRETS = {
   // Palavras no campo da tarefa, no console.
-  alo: { where: ['console'], cues: [cue('phone')] },
-  nome: { where: ['console'], cues: [cue('shy')] },
-  obrigado: { where: ['console'], cues: [cue('cheer')] },
-  tchau: { where: ['console'], cues: [cue('copied'), cue('doze')] },
-  giro: { where: ['console'], cues: [cue('spinring')] },
-  risada: { where: ['console'], cues: [cue('laugh')] },
-  danca: { where: ['console'], cues: [cue('dance')] },
-  saudacao: { where: ['console'], cues: [cue('glad'), cue('cheer')] },
-  atchim: { where: ['console'], cues: [cue('sneeze')] },
+  alo: { where: ['console'], cues: [cue('phone')], cooldown: WORD_COOLDOWN },
+  oi: { where: ['console'], cues: [cue('copied'), cue('cheer')], cooldown: WORD_COOLDOWN },
+  nome: { where: ['console'], cues: [cue('shy')], cooldown: WORD_COOLDOWN },
+  obrigado: { where: ['console'], cues: [cue('cheer')], cooldown: WORD_COOLDOWN },
+  tchau: { where: ['console'], cues: [cue('copied'), cue('doze')], cooldown: WORD_COOLDOWN },
+  giro: { where: ['console'], cues: [cue('spinring')], cooldown: WORD_COOLDOWN },
+  risada: { where: ['console'], cues: [cue('laugh')], cooldown: WORD_COOLDOWN },
+  danca: { where: ['console'], cues: [cue('dance')], cooldown: WORD_COOLDOWN },
+  saudacao: { where: ['console'], cues: [cue('glad'), cue('cheer')], cooldown: WORD_COOLDOWN },
+  atchim: { where: ['console'], cues: [cue('sneeze')], cooldown: WORD_COOLDOWN },
   enter3: { where: ['console'], cues: [cue('stomp')] },
   // Gestos com ela. Segurar, puxar e a rodinha são manipulação direta: sem intervalo.
   cliques: { where: ['reception'], cues: [cue('faint'), cue('sneeze')] },
@@ -66,19 +70,19 @@ export const SECRETS = {
   // No Hub. A cor do token copiado pinta ela inteira (Persona.tsx).
   // Cada cópia é um gesto da pessoa: ela fica da cor de cada token copiado, sem intervalo.
   cor: { where: ['corner'], cues: [cue('copied')], cooldown: 0 },
-  componentes: { where: ['corner'], cues: [cue('party')] },
-  estreita: { where: ['corner'], cues: [cue('squeeze')] },
-  'duas-janelas': { where: ['corner'], cues: [cue('cheer')] },
+  componentes: { where: ['corner', 'console'], cues: [cue('party')] },
+  estreita: { where: ['corner', 'console'], cues: [cue('squeeze')] },
+  'duas-janelas': { where: ['corner', 'console'], cues: [cue('cheer')] },
   recarregar: { where: ['corner'], cues: [cue('dizzy')] },
-  // Teclado, com o foco fora dos campos de texto.
-  konami: { where: ['corner'], cues: [cue('twirl'), cue('party', { variant: 'big' })] },
-  capslock: { where: ['corner'], cues: [cue('startle')] },
-  desfazer: { where: ['corner'], cues: [cue('rewind')] },
-  setas: { where: ['corner'], cues: [cue('glance')] },
-  tab: { where: ['corner'], cues: [cue('glance')] },
+  // Teclado, com o foco fora dos campos de texto. Com o console aberto, quem reage é ela lá.
+  konami: { where: ['corner', 'console'], cues: [cue('twirl'), cue('party', { variant: 'big' })] },
+  capslock: { where: ['corner', 'console'], cues: [cue('startle')] },
+  desfazer: { where: ['corner', 'console'], cues: [cue('rewind')] },
+  setas: { where: ['corner', 'console'], cues: [cue('glance')] },
+  tab: { where: ['corner', 'console'], cues: [cue('glance')] },
   // Tela e tema.
   escuro: { where: ['corner'], cues: [cue('doze')] },
-  'tela-cheia': { where: ['corner'], cues: [cue('stretch')] },
+  'tela-cheia': { where: ['corner', 'console'], cues: [cue('stretch')] },
   festa: { where: ['corner'], cues: [cue('party')] },
   // Tempo e humor: pela hora local, mudam os pesos dos atos dela (moodOf). Os passos aqui são
   // o que o estúdio mostra. O calendário solta fogos uma vez, na primeira aparição do Ano Novo.
@@ -93,8 +97,8 @@ export const SECRETS = {
   'espirro-forte': { where: ['corner', 'reception'], cues: [cue('sneeze', { variant: 'big' })], rare: true },
   ronco: { where: ['corner', 'reception'], cues: [cue('doze', { variant: 'snore' })], rare: true },
   // Celular, só onde os sensores não pedem permissão (no iOS, chacoalhar não existe).
-  chacoalhar: { where: ['corner'], cues: [cue('dizzy')] },
-  virar: { where: ['corner'], cues: [cue('glance', { x: 1, y: 0, side: 1 })] },
+  chacoalhar: { where: ['corner', 'console'], cues: [cue('dizzy')] },
+  virar: { where: ['corner', 'console'], cues: [cue('glance', { x: 1, y: 0, side: 1 })] },
 } satisfies Record<string, Secret>;
 
 export type SecretId = keyof typeof SECRETS;
@@ -167,6 +171,7 @@ const fold = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-
 /** As palavras do console. Inteiras: "giroscópio" não é "giro"; "alôô" ainda é "alô". */
 const WORDS: [SecretId, RegExp][] = [
   ['alo', /^alo+$/],
+  ['oi', /^(oi+e?|ola+)$/],
   ['obrigado', /^obrigad[oa]+$/],
   ['tchau', /^tchau+$/],
   ['risada', /^(k{3,}|(ha){2,}h?)$/],
@@ -174,27 +179,82 @@ const WORDS: [SecretId, RegExp][] = [
   ['atchim', /^atchi+m+$/],
 ];
 
+/** A palavra (já sem acentos), se for um segredo. */
+const wordId = (word: string): SecretId | undefined =>
+  PERSONA_NAME && word === fold(PERSONA_NAME) ? 'nome' : WORDS.find(([, pattern]) => pattern.test(word))?.[0];
+
+/** "bom dia" ou "boa noite", e se combina com a hora. */
+const greetingOf = (pair: string, hour: number): SecretWord | undefined => {
+  if (pair !== 'bom dia' && pair !== 'boa noite') return undefined;
+  const night = pair === 'boa noite';
+  return { id: 'saudacao', detail: { night, fits: night ? hour >= 18 || hour < 5 : hour >= 5 && hour < 12 } };
+};
+
+const wordsOf = (text: string) => fold(text).split(/[^a-z0-9]+/).filter(Boolean);
+
+/** Uma palavra secreta e o que veio junto com ela. */
+export interface SecretWord {
+  id: SecretId;
+  detail?: SecretDetail;
+}
+
 /**
  * A palavra que a pessoa acabou de digitar no campo da tarefa, se for um segredo. Uma palavra
  * acaba no espaço, na pontuação ou na quebra de linha. "Giro" só vale sozinho no campo, porque
- * aparece nas tarefas de verdade.
+ * aparece nas tarefas de verdade. Mexer no meio do texto não repete a palavra do fim.
  */
-export function secretWord(before: string, after: string, hour = new Date().getHours()): { id: SecretId; detail?: SecretDetail } | undefined {
+export function secretWord(before: string, after: string, hour = new Date().getHours()): SecretWord | undefined {
   if (after.length <= before.length) return undefined;
-  const text = fold(after);
-  if (!/[^a-z0-9]$/.test(text)) return undefined;
-  const words = text.split(/[^a-z0-9]+/).filter(Boolean);
+  if (!/[^a-z0-9]$/.test(fold(after))) return undefined;
+  const words = wordsOf(after);
   const last = words.at(-1);
-  if (!last) return undefined;
-  const pair = words.slice(-2).join(' ');
-  if (pair === 'bom dia' || pair === 'boa noite') {
-    const night = pair === 'boa noite';
-    return { id: 'saudacao', detail: { night, fits: night ? hour >= 18 || hour < 5 : hour >= 5 && hour < 12 } };
-  }
+  if (!last || (!after.startsWith(before) && wordsOf(before).at(-1) === last)) return undefined;
+  const greeting = greetingOf(words.slice(-2).join(' '), hour);
+  if (greeting) return greeting;
   if (words.length === 1 && last === 'giro') return { id: 'giro' };
-  if (PERSONA_NAME && last === fold(PERSONA_NAME)) return { id: 'nome' };
-  const found = WORDS.find(([, pattern]) => pattern.test(last));
-  return found && { id: found[0] };
+  const id = wordId(last);
+  return id && { id };
+}
+
+/** O que acompanha uma saudação sem virar tarefa: "oi, tudo bem?", "muito obrigado". */
+const CHAT = new Set(['muito', 'tudo', 'bem', 'e', 'ai', 'giro']);
+
+/**
+ * O texto inteiro é só conversa com ela ("alô", "oi, tudo bem?")? Devolve o último segredo dele,
+ * para ela responder à pessoa em vez de procurar uma tarefa. Com qualquer outra palavra, é tarefa.
+ */
+export function smallTalk(text: string, hour = new Date().getHours()): SecretWord | undefined {
+  const words = wordsOf(text);
+  if (words.length === 1 && words[0] === 'giro') return { id: 'giro' };
+  let found: SecretWord | undefined;
+  for (let index = 0; index < words.length; index++) {
+    const greeting = greetingOf(words.slice(index, index + 2).join(' '), hour);
+    const id = wordId(words[index]);
+    if (greeting) {
+      found = greeting;
+      index += 1;
+    } else if (id) found = { id };
+    else if (!CHAT.has(words[index])) return undefined;
+  }
+  return found;
+}
+
+/** O que ela responde a cada palavra secreta. O tom é o das outras falas (persona-voice.ts). */
+const REPLIES: Partial<Record<SecretId, string>> = {
+  alo: 'Alô! Quem fala?',
+  oi: 'Oi! Me conte o que você vai criar.',
+  nome: 'Sou eu. O que vamos criar?',
+  obrigado: 'De nada. Quando precisar, é só chamar.',
+  tchau: 'Até mais. Vou descansar um pouco.',
+  giro: 'É comigo mesma. O que vamos criar com ele?',
+  risada: 'Essa foi boa. Ri junto.',
+  danca: 'Só uma música, e a gente volta ao trabalho.',
+  atchim: 'Saúde! Acho que peguei também.',
+};
+export function secretReply({ id, detail }: SecretWord): string | undefined {
+  if (id !== 'saudacao') return REPLIES[id];
+  if (detail?.night) return detail.fits ? 'Boa noite! Já estou com sono.' : 'Boa noite, a esta hora?';
+  return detail?.fits ? 'Bom dia! O que vamos criar hoje?' : 'Bom dia, a esta hora?';
 }
 
 /** Um campo de texto: as teclas dentro dele são da pessoa, não dela. */
