@@ -47,17 +47,25 @@
     },
     "nav": {
       "size": { 
-        "value": "{size.16}",                              
+        "value": "{size.icon.sm}",                              
         "type": "dimension" }
     },
     "selected": {
       "background": { 
         "value": "{color.interactive.primary.default}", 
         "type": "color" },
-      "color": { 
-        "value": "{color.text.inverse}",               
-        "type": "color" 
-      }
+      "color": {
+        "value": "{color.text.onBrand}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.border.brand}",
+        "type": "color" }
+    },
+    "range": {
+      "background": {
+        "value": "{color.surface.brand.subtle}",
+        "type": "color" }
     },
     "today": {
       "color": { 

@@ -3,25 +3,25 @@
 	align-items: center;
 	justify-content: center;
 	vertical-align: middle;
-	border-radius: var(--avatar-radius);
-	background-color: var(--avatar-background);
+	border-radius: var(--avatar-radius, var(--border-radius-circular));
+	background-color: var(--avatar-background, var(--color-neutral-high-medium));
 }
 
 .AvatarRoot.AvatarRoot--sm {
-  width: var(--avatar-sm-size);
-  height: var(--avatar-sm-size);
+  width: var(--avatar-sm-size, 32px);
+  height: var(--avatar-sm-size, 32px);
 }
 
 .AvatarRoot.AvatarRoot--lg {
-  width: var(--avatar-lg-size);
-  height: var(--avatar-lg-size);
+  width: var(--avatar-lg-size, 44px);
+  height: var(--avatar-lg-size, 44px);
 }
 
 .AvatarImage {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-  border-radius: var(--avatar-radius);
+  border-radius: var(--avatar-radius, var(--border-radius-circular));
   display: flex;
 	align-items: center;
 	justify-content: center;
@@ -33,24 +33,24 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: var(--avatar-color);
-  border-radius: var(--avatar-radius);
-	font-weight: var(--avatar-font-weight);
-  font-family: var(--avatar-font-family);
+	color: var(--avatar-color, var(--color-neutral-low-default));
+  border-radius: var(--avatar-radius, var(--border-radius-circular));
+	font-weight: var(--avatar-font-weight, var(--font-weight-medium));
+  font-family: var(--avatar-font-family, var(--font-family-primary));
 }
 
 .AvatarRoot--sm .AvatarFallback {
-	font-size: var(--avatar-sm-font-size);
+	font-size: var(--avatar-sm-font-size, var(--font-size-12));
   svg {
-		width: var(--avatar-sm-icon-size);
-    height: var(--avatar-sm-icon-size);
+		width: var(--avatar-sm-icon-size, 16px);
+    height: var(--avatar-sm-icon-size, 16px);
 	}
 }
 
 .AvatarRoot--lg .AvatarFallback {
-	font-size: var(--avatar-lg-font-size);
+	font-size: var(--avatar-lg-font-size, var(--font-size-18));
   svg {
-		width: var(--avatar-lg-icon-size);
-    height: var(--avatar-lg-icon-size);
+		width: var(--avatar-lg-icon-size, 24px);
+    height: var(--avatar-lg-icon-size, 24px);
 	}
 }

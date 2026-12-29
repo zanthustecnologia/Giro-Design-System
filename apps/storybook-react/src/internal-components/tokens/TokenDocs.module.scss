@@ -1,0 +1,689 @@
+// Estilos da documentação de tokens.
+// A casca usa tokens CORE (não mudam com o tema), para a página continuar legível
+// com qualquer tema ativo na barra do Storybook. Só a prévia de temas (.themePane)
+// usa tokens semânticos, de propósito.
+
+$text: var(--color-neutral-900);
+$text-secondary: var(--color-neutral-800);
+$muted: var(--color-neutral-700);
+$line: var(--color-neutral-200);
+$line-strong: var(--color-neutral-300);
+$surface: var(--color-neutral-0);
+$surface-subtle: var(--color-neutral-100);
+$brand: var(--color-brand-primary-500);
+$mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+/* ---------- Ritmo vertical ---------- */
+
+// Escala única de espaços entre os elementos da página:
+//   seção (h2)        64px acima · 8px abaixo
+//   subseção (h3)     40px acima · 8px abaixo
+//   parágrafo/lista   0 acima    · 16px abaixo
+//   bloco             24px acima · 0 abaixo  (blocos seguidos: 32px)
+// O Storybook zera a margem do primeiro título (:first-of-type) e aplica 20px/8px
+// nos demais. Títulos com âncora (com id) não recebem a classe sbdocs-h2, por isso
+// as regras miram os filhos diretos da página: valem para todo conteúdo do MDX e
+// não atingem o que está dentro dos componentes da documentação.
+
+.page {
+  // Respiro no fim do conteúdo, antes do rodapé (que já tem 48px acima).
+  padding-bottom: 32px;
+
+  > h1 {
+    margin: 0 0 16px;
+  }
+
+  > h2,
+  > h2:first-of-type {
+    margin: 64px 0 8px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  > h3,
+  > h3:first-of-type {
+    margin: 40px 0 8px;
+    padding: 0;
+  }
+
+  > p,
+  > ul {
+    margin: 0 0 16px;
+  }
+
+  > pre,
+  :global(.docblock-source) {
+    margin: 16px 0 24px;
+  }
+
+  // Texto depois de um bloco ganha respiro acima.
+  > .block + p {
+    margin-top: 24px;
+  }
+}
+
+.block {
+  margin: 24px 0 0;
+}
+
+.block + .block {
+  margin-top: 32px;
+}
+
+/* ---------- Texto ---------- */
+
+.mono {
+  font-family: $mono;
+  font-size: 12.5px;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $text;
+  overflow-wrap: anywhere;
+}
+
+.usage {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: $muted;
+}
+
+.valuePrimary {
+  font-size: 13px;
+  color: $text-secondary;
+}
+
+.valueSecondary {
+  font-family: $mono;
+  font-size: 12px;
+  color: $muted;
+}
+
+/* ---------- Copiar ---------- */
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.copy {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: $muted;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s;
+
+  &:hover {
+    background: $surface-subtle;
+    color: $text;
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid $brand;
+    outline-offset: 1px;
+  }
+}
+
+.copyDone {
+  opacity: 1;
+  color: var(--color-feedback-success-700);
+}
+
+.listRow:hover .copy,
+.tile:hover .copy {
+  opacity: 1;
+}
+
+/* ---------- Lista (catálogo) ---------- */
+
+.list {
+  font-family: inherit;
+}
+
+.listHeader,
+.listRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: center;
+}
+
+.listThemed .listHeader,
+.listThemed .listRow {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.listHeader {
+  padding: 0 12px 10px;
+  border-bottom: 1px solid $line;
+  font-size: 12px;
+  font-weight: 600;
+  color: $muted;
+}
+
+.listRow {
+  padding: 16px 12px;
+  border-bottom: 1px solid $line;
+  transition: background 0.12s;
+
+  &:hover {
+    background: $surface-subtle;
+  }
+}
+
+.docGrid {
+  grid-template-columns: var(--columns);
+}
+
+.docFirst {
+  font-weight: 600;
+  color: $text;
+}
+
+.docCell {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $text-secondary;
+}
+
+/* ---------- Valores ---------- */
+
+.colorValue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.swatch {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 25, 0.1);
+}
+
+.swatchSm {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 25, 0.12);
+}
+
+.valueText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.ruler {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rulerBar {
+  display: block;
+  max-width: 160px;
+  height: 8px;
+  min-width: 2px;
+  border-radius: 2px;
+  background: $brand;
+}
+
+/* ---------- Cards visuais ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  border: 1px solid $line;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $surface;
+}
+
+.tileStage {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  background: $surface-subtle;
+}
+
+.tileBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px 16px;
+}
+
+.tileRadius {
+  width: 64px;
+  height: 64px;
+  border: 2px solid $brand;
+  background: color-mix(in srgb, var(--color-brand-primary-500) 8%, transparent);
+}
+
+.tileShadow {
+  width: 80px;
+  height: 56px;
+  border-radius: 8px;
+  background: $surface;
+}
+
+.tileBorder {
+  width: 72px;
+  height: 44px;
+  border-style: solid;
+  border-color: $text;
+  border-radius: 8px;
+  background: $surface;
+}
+
+.tileOpacity {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: $text;
+}
+
+.tileSize {
+  display: block;
+  max-width: 96px;
+  max-height: 96px;
+  border-radius: 4px;
+  background: $brand;
+}
+
+/* ---------- Combinações acessíveis ---------- */
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.pair {
+  border: 1px solid $line;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $surface;
+}
+
+.pairSamples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pairSample {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 88px;
+  padding: 14px 16px;
+}
+
+.pairAa {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pairRatio {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pairFail {
+  text-decoration: underline wavy;
+  text-underline-offset: 3px;
+}
+
+.pairLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-top: 1px solid $line;
+}
+
+/* ---------- Paleta ---------- */
+
+.palette + .palette {
+  margin-top: 24px;
+}
+
+.paletteTitle {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $text;
+}
+
+.paletteStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+}
+
+.paletteStep {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paletteColor {
+  height: 56px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 25, 0.08);
+}
+
+/* ---------- Introdução ---------- */
+
+.layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.layer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: $surface;
+}
+
+.layerStep {
+  font-size: 12px;
+  font-weight: 600;
+  color: $muted;
+}
+
+.layerName {
+  font-size: 17px;
+  font-weight: 700;
+  color: $text;
+}
+
+.layerText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $text-secondary;
+}
+
+.layerExample {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: $mono;
+  font-size: 12px;
+  color: $muted;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tipografia ---------- */
+
+.typeScale {
+  border-top: 1px solid $line;
+}
+
+.typeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 12px;
+  border-bottom: 1px solid $line;
+}
+
+.typeSample {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: $text;
+}
+
+.typeMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+/* ---------- Movimento ---------- */
+
+.motion {
+  display: grid;
+  gap: 14px;
+}
+
+.motionRow {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 16px;
+}
+
+.motionTrack {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  background: $surface-subtle;
+}
+
+.motionDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $brand;
+}
+
+.motionRun {
+  animation-name: travel;
+  animation-fill-mode: forwards;
+}
+
+@keyframes travel {
+  to {
+    left: calc(100% - 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionRun {
+    animation-duration: 1ms !important;
+  }
+}
+
+.button {
+  justify-self: start;
+  padding: 8px 16px;
+  border: 1px solid $line-strong;
+  border-radius: 8px;
+  background: $surface;
+  color: $text;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Explorador ---------- */
+
+.explorer .list {
+  margin-top: 20px;
+}
+
+.selectField {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $text;
+
+  select {
+    min-width: 220px;
+    padding: 8px 12px;
+    border: 1px solid $line-strong;
+    border-radius: 8px;
+    background: $surface;
+    color: $text;
+    font: inherit;
+    font-weight: 400;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $brand;
+      outline-offset: 1px;
+    }
+  }
+}
+
+/* ---------- Prévia de temas (usa tokens semânticos de propósito) ---------- */
+
+.themePreview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.themePane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: var(--color-background-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+
+.themePaneLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.miniCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  background: var(--color-surface-default);
+
+  strong {
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+}
+
+.miniRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.miniChip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.miniChipSuccess {
+  background: var(--color-surface-success-subtle);
+}
+
+.miniChipAlert {
+  background: var(--color-surface-alert-subtle);
+}
+
+.miniInput {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  color: var(--color-text-placeholder);
+  font-size: 14px;
+}
+
+.miniButton,
+.miniButtonSecondary {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.miniButton {
+  background: var(--color-interactive-primary-default);
+  color: var(--color-text-on-brand);
+}
+
+.miniButtonSecondary {
+  border: 1px solid var(--color-border-brand);
+  color: var(--color-text-brand);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 720px) {
+  .listThemed .listHeader,
+  .listThemed .listRow,
+  .listHeader,
+  .listRow {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .listHeader {
+    display: none;
+  }
+}

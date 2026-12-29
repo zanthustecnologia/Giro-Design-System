@@ -73,6 +73,9 @@
     "fontFamily": { "value": "{font.family.body}",  "type": "fontFamily" },
     "fontSize":   { "value": "{font.size.label.md}", "type": "fontSize" },
     "fontWeight": { "value": "{font.weight.label}", "type": "fontWeight" },
+    "icon": {
+      "size": { "value": "{size.icon.sm}", "type": "dimension" }
+    },
     "lg": {
       "height":            { "value": "{size.component.lg}", "type": "dimension" },
       "paddingInline":     { "value": "{space.inset.lg}",    "type": "dimension" },

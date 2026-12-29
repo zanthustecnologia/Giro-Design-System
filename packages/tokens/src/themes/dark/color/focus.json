@@ -2,7 +2,8 @@
   "color": {
     "focus": {
       "ring": {
-        "default": { "value": "{color.brand.primary.300}", "type": "color" }
+        "default": { "value": "{color.brand.primary.300}", "type": "color" },
+        "inverse": { "value": "{color.neutral.900}",       "type": "color" }
       }
     }
   }

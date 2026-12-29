@@ -1,0 +1,48 @@
+{
+  "textField": {
+    "fontFamily":    { "value": "{font.family.body}",      "type": "fontFamily" },
+    "fontWeight":    { "value": "{font.weight.body}",      "type": "fontWeight" },
+    "fontSize":      { "value": "{font.size.body.md}",     "type": "fontSize" },
+    "radius":        { "value": "{radius.sm}",             "type": "borderRadius" },
+    "paddingInline": { "value": "{space.inset.md}",        "type": "dimension" },
+    "background":    { "value": "{color.surface.default}", "type": "color" },
+    "borderWidth": {
+      "default": { "value": "{border.width.default}", "type": "borderWidth" },
+      "focus":   { "value": "{border.width.medium}",  "type": "borderWidth" }
+    },
+    "border": {
+      "default":  { "value": "{color.border.default}",  "type": "color" },
+      "hover":    { "value": "{color.border.strong}",   "type": "color" },
+      "focus":    { "value": "{color.border.brand}",    "type": "color" },
+      "error":    { "value": "{color.border.alert}",    "type": "color" },
+      "disabled": { "value": "{color.border.disabled}", "type": "color" },
+      "attached": { "value": "{color.border.subtle}",   "type": "color" }
+    },
+    "color": {
+      "default":     { "value": "{color.text.primary}",     "type": "color" },
+      "placeholder": { "value": "{color.text.placeholder}", "type": "color" },
+      "disabled":    { "value": "{color.text.disabled}",    "type": "color" }
+    },
+    "icon": {
+      "size":   { "value": "{size.icon.sm}",    "type": "dimension" },
+      "offset": { "value": "{space.inset.md}",  "type": "dimension" },
+      "color": {
+        "error":    { "value": "{color.icon.alert}",    "type": "color" },
+        "disabled": { "value": "{color.icon.disabled}", "type": "color" }
+      }
+    },
+    "clear": {
+      "radius":          { "value": "{radius.round}",         "type": "borderRadius" },
+      "backgroundHover": { "value": "{color.surface.sunken}", "type": "color" }
+    },
+    "helper": {
+      "fontSize":   { "value": "{font.size.label.sm}", "type": "fontSize" },
+      "paddingTop": { "value": "{space.stack.xs}",     "type": "dimension" },
+      "color": {
+        "default":  { "value": "{color.text.placeholder}", "type": "color" },
+        "attached": { "value": "{color.text.primary}",     "type": "color" },
+        "error":    { "value": "{color.text.alert}",       "type": "color" }
+      }
+    }
+  }
+}

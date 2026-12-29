@@ -29,6 +29,18 @@
         "value": "#505255",
         "type": "color"
       },
+      "825": {
+        "value": "#30303B",
+        "type": "color"
+      },
+      "850": {
+        "value": "#24242E",
+        "type": "color"
+      },
+      "875": {
+        "value": "#1A1A23",
+        "type": "color"
+      },
       "900": {
         "value": "#111119",
         "type": "color"

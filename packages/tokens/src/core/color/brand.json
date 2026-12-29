@@ -17,6 +17,11 @@
         "700": {
           "value": "#0D1874",
           "type": "color"
+        },
+        "on": {
+          "value": "{color.neutral.0}",
+          "type": "color",
+          "comment": "Conteúdo (texto e ícone) sobre a cor primária. Produtos whitelabel sobrescrevem junto com a escala."
         }
       },
       "secondary": {
@@ -35,6 +40,11 @@
         "700": {
           "value": "#3C7A2C",
           "type": "color"
+        },
+        "on": {
+          "value": "{color.neutral.900}",
+          "type": "color",
+          "comment": "Conteúdo (texto e ícone) sobre a cor secundária. Produtos whitelabel sobrescrevem junto com a escala."
         }
       }
     }

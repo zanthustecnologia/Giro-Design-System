@@ -28,6 +28,9 @@ const REACT_MAJOR = parseInt(version.split('.')[0], 10);
  *   return <input ref={ref} {...props} />;
  * });
  */
+// `P = {}` espelha a assinatura do `forwardRef` do próprio React; trocar por `object`
+// mudaria a inferência de props dos componentes que usam este shim.
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export function forwardRef<T, P = {}>(
   render: ForwardRefRenderFunction<T, P>,
 ): ForwardRefExoticComponent<P & RefAttributes<T>> {

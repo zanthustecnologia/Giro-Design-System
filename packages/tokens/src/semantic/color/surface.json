@@ -21,6 +21,10 @@
         "value": "{color.neutral.900}",
         "type": "color"
       },
+      "inverseSubtle": {
+        "value": "{color.neutral.800}",
+        "type": "color"
+      },
       "brand": {
         "default": {
           "value": "{color.brand.primary.500}",
@@ -43,7 +47,7 @@
       },
       "alert": {
         "default": {
-          "value": "{color.feedback.alert.500}",
+          "value": "{color.feedback.alert.700}",
           "type": "color"
         },
         "subtle": {

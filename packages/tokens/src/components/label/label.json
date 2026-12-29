@@ -1,0 +1,20 @@
+{
+  "label": {
+    "gap":        { "value": "{space.gap.2xs}",     "type": "dimension" },
+    "marginBottom": { "value": "{space.stack.2xs}", "type": "dimension" },
+    "fontFamily": { "value": "{font.family.body}",  "type": "fontFamily" },
+    "fontSize":   { "value": "{font.size.body.sm}", "type": "fontSize" },
+    "fontWeight": { "value": "{font.weight.body}",  "type": "fontWeight" },
+    "color": {
+      "default":  { "value": "{color.text.primary}",  "type": "color" },
+      "required": { "value": "{color.text.brand}",    "type": "color" },
+      "error":    { "value": "{color.text.alert}",    "type": "color" },
+      "disabled": { "value": "{color.text.disabled}", "type": "color" }
+    },
+    "icon": {
+      "info":     { "value": "{color.icon.brand}",    "type": "color" },
+      "error":    { "value": "{color.icon.alert}",    "type": "color" },
+      "disabled": { "value": "{color.icon.disabled}", "type": "color" }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "radio": {
+    "gap":         { "value": "{space.gap.xs}",        "type": "dimension" },
+    "radius":      { "value": "{radius.md}",           "type": "borderRadius" },
+    "borderWidth": { "value": "{border.width.medium}", "type": "borderWidth" },
+    "padding":     { "value": "{space.inset.xs}",      "type": "dimension" },
+    "border": {
+      "default":  { "value": "{color.border.strong}",               "type": "color" },
+      "checked":  { "value": "{color.border.brand}",                "type": "color" },
+      "disabled": { "value": "{color.interactive.primary.disabled}", "type": "color" }
+    },
+    "indicator": {
+      "radius": { "value": "{radius.round}", "type": "borderRadius" },
+      "background": {
+        "default":  { "value": "{color.interactive.primary.default}",  "type": "color" },
+        "disabled": { "value": "{color.interactive.primary.disabled}", "type": "color" }
+      }
+    },
+    "wrapper": {
+      "radius": { "value": "{radius.round}", "type": "borderRadius" },
+      "background": {
+        "hover":   { "value": "{color.surface.sunken}",  "type": "color" },
+        "pressed": { "value": "{color.surface.pressed}", "type": "color" }
+      }
+    },
+    "focus": {
+      "outlineOffset": { "value": "{border.width.medium}", "type": "borderWidth" }
+    },
+    "label": {
+      "gap":        { "value": "{space.gap.xs}",      "type": "dimension" },
+      "fontFamily": { "value": "{font.family.body}",  "type": "fontFamily" },
+      "fontSize":   { "value": "{font.size.body.md}", "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.body}",  "type": "fontWeight" },
+      "color": {
+        "default":  { "value": "{color.text.primary}",  "type": "color" },
+        "disabled": { "value": "{color.text.disabled}", "type": "color" }
+      }
+    }
+  }
+}

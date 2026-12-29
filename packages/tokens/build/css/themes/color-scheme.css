@@ -1,0 +1,11 @@
+/**
+ * Esquema de cores nativo do navegador (barras de rolagem, campos de data e cor,
+ * preenchimento automatico). Mantido a mao: o Style Dictionary so emite tokens.
+ */
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}

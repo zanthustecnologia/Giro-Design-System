@@ -1,0 +1,47 @@
+{
+  "filter": {
+    "background":  { "value": "{color.surface.default}", "type": "color" },
+    "radius":      { "value": "{radius.sm}",             "type": "borderRadius" },
+    "padding":     { "value": "{space.inset.md}",        "type": "dimension" },
+    "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
+    "borderWidth": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}",  "type": "color" },
+    "search": {
+      "padding":    { "value": "{space.inset.xs}", "type": "dimension" },
+      "paddingTop": { "value": "{space.inset.md}", "type": "dimension" }
+    },
+    "list": {
+      "gap": { "value": "{space.gap.xs}", "type": "dimension" }
+    },
+    "scrollbar": {
+      "thumb": { "value": "{color.border.strong}", "type": "color" }
+    },
+    "item": {
+      "gap":             { "value": "{space.gap.xs}",         "type": "dimension" },
+      "paddingInline":   { "value": "{space.inset.xs}",       "type": "dimension" },
+      "color":           { "value": "{color.text.primary}",   "type": "color" },
+      "colorSelected":   { "value": "{color.text.brand}",     "type": "color" },
+      "iconColor":       { "value": "{color.icon.primary}",   "type": "color" },
+      "fontSize":        { "value": "{font.size.body.md}",    "type": "fontSize" },
+      "fontWeight":      { "value": "{font.weight.body}",     "type": "fontWeight" },
+      "backgroundHover": { "value": "{color.surface.sunken}", "type": "color" }
+    },
+    "focus": {
+      "outlineColor": { "value": "{color.focus.ring.default}", "type": "color" },
+      "outlineWidth": { "value": "{border.width.focus}",       "type": "borderWidth" }
+    },
+    "feedback": {
+      "color":        { "value": "{color.text.placeholder}", "type": "color" },
+      "fontSize":     { "value": "{font.size.body.sm}",      "type": "fontSize" },
+      "paddingBlock": { "value": "{space.inset.sm}",         "type": "dimension" }
+    },
+    "body": {
+      "gap": { "value": "{space.gap.lg}", "type": "dimension" }
+    },
+    "footer": {
+      "gap":           { "value": "{space.gap.md}",   "type": "dimension" },
+      "paddingBlock":  { "value": "{space.inset.md}", "type": "dimension" },
+      "paddingInline": { "value": "{space.inset.lg}", "type": "dimension" }
+    }
+  }
+}

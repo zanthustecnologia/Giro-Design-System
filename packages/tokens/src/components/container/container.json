@@ -1,0 +1,9 @@
+{
+  "container": {
+    "padding": {
+      "sm": { "value": "{space.container.sm}",  "type": "dimension" },
+      "md": { "value": "{space.container.lg}",  "type": "dimension" },
+      "lg": { "value": "{space.container.2xl}", "type": "dimension" }
+    }
+  }
+}

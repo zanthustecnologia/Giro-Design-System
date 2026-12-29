@@ -5,12 +5,20 @@
         "value": "{font.weight.medium}",
         "type": "fontWeight"
       },
+      "labelStrong": {
+        "value": "{font.weight.bold}",
+        "type": "fontWeight"
+      },
       "body": {
         "value": "{font.weight.regular}",
         "type": "fontWeight"
       },
       "title": {
         "value": "{font.weight.medium}",
+        "type": "fontWeight"
+      },
+      "titleStrong": {
+        "value": "{font.weight.bold}",
         "type": "fontWeight"
       },
       "heading": {

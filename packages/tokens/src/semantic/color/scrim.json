@@ -1,0 +1,8 @@
+{
+  "color": {
+    "scrim": {
+      "value": "{color.neutral.900}",
+      "type": "color"
+    }
+  }
+}

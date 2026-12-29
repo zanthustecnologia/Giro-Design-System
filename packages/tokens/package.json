@@ -8,7 +8,8 @@
   },
   "private": false,
   "files": [
-    "build"
+    "build",
+    "MIGRATION.md"
   ],
   "scripts": {
     "build": "node ./config/style-dictionary.config.js && node ./scripts/validate-dart-tokens.mjs && node -e \"require('fs').cpSync('build/dart/tokens.dart', '../flutter/lib/tokens/generated_tokens.dart')\"",

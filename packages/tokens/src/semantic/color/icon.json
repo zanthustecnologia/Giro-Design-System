@@ -22,19 +22,19 @@
         "type": "color"
       },
       "onBrand": {
-        "value": "{color.neutral.0}",
+        "value": "{color.brand.primary.on}",
         "type": "color"
       },
       "onSecondary": {
-        "value": "{color.neutral.900}",
+        "value": "{color.brand.secondary.on}",
         "type": "color"
       },
       "success": {
-        "value": "{color.feedback.success.700}",
+        "value": "{color.feedback.success.800}",
         "type": "color"
       },
       "onSuccess": {
-        "value": "{color.neutral.0}",
+        "value": "{color.neutral.900}",
         "type": "color"
       },
       "alert": {
@@ -44,6 +44,20 @@
       "onAlert": {
         "value": "{color.neutral.0}",
         "type": "color"
+      },
+      "onInverse": {
+        "brand": {
+          "value": "{color.brand.primary.300}",
+          "type": "color"
+        },
+        "success": {
+          "value": "{color.feedback.success.300}",
+          "type": "color"
+        },
+        "alert": {
+          "value": "{color.feedback.alert.300}",
+          "type": "color"
+        }
       }
     }
   }

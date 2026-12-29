@@ -1,0 +1,27 @@
+{
+  "switch": {
+    "radius":      { "value": "{radius.full}",          "type": "borderRadius" },
+    "padding":     { "value": "{space.inset.2xs}",      "type": "dimension" },
+    "borderWidth": { "value": "{border.width.default}", "type": "borderWidth" },
+    "border":      { "value": "{color.border.default}", "type": "color" },
+    "background": {
+      "default":         { "value": "{color.surface.subtle}",                "type": "color" },
+      "hover":           { "value": "{color.surface.sunken}",                "type": "color" },
+      "disabled":        { "value": "{color.interactive.primary.disabled}",  "type": "color" },
+      "checked":         { "value": "{color.interactive.primary.default}",   "type": "color" },
+      "checkedHover":    { "value": "{color.interactive.primary.hover}",     "type": "color" },
+      "checkedDisabled": { "value": "{color.surface.brand.subtle}",          "type": "color" }
+    },
+    "thumb": {
+      "radius": { "value": "{radius.round}", "type": "borderRadius" },
+      "background": {
+        "default": { "value": "{color.border.strong}", "type": "color" },
+        "checked": { "value": "{color.icon.onBrand}",  "type": "color" }
+      }
+    },
+    "focus": {
+      "outlineColor": { "value": "{color.focus.ring.default}", "type": "color" },
+      "outlineWidth": { "value": "{border.width.focus}",       "type": "borderWidth" }
+    }
+  }
+}
