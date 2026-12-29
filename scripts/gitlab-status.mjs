@@ -10,7 +10,8 @@
 // A rede da Zanthus às vezes barra todas as máquinas do GitHub por uns 10 a 15 minutos, logo depois
 // de algumas chamadas. Por isso o script chama o GitLab o mínimo: os avisos vão um depois do outro,
 // na mesma conexão, e, se o GitLab não responder, espera e tenta de novo, por uns 15 minutos. Se não
-// conseguir, falha: "Re-run failed jobs" tenta mais uma vez, sem repetir a CI.
+// conseguir, só avisa: o envio é opcional, e uma queda da rede não deixa a CI vermelha. Só falha se o
+// GitLab recusar o pedido (token vencido, por exemplo), porque aí alguém precisa agir.
 
 const { GITLAB_STATUS_TOKEN: token, GITLAB_API, GITLAB_PROJECT, GITHUB_SHA, GITHUB_REF_NAME } = process.env;
 const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
@@ -99,8 +100,7 @@ try {
   if (!missing) {
     console.log(`GitLab: ${statuses.map(({ job, state }) => `github / ${job} = ${state}`).join(', ')}.`);
   } else {
-    console.log(`::error::O GitLab não respondeu: falta o resultado de ${missing}. "Re-run failed jobs" tenta de novo, sem repetir a CI.`);
-    process.exitCode = 1;
+    console.log(`::warning::O GitLab não respondeu: o MR fica sem o resultado de ${missing}. A CI vale igual: veja os jobs nesta página.`);
   }
 } catch (error) {
   if (!(error instanceof Refused)) throw error;
