@@ -22,6 +22,7 @@
     "storybook:react": "pnpm --filter storybook-react storybook",
     "widgetbook": "cd apps/widgetbook-flutter && flutter run -d chrome",
     "widgetbook:flutter": "cd apps/widgetbook-flutter && flutter run -d chrome",
+    "showcase": "node scripts/compose.mjs :showcase:run",
     "build-storybook": "turbo run build-storybook --filter=storybook-react",
     "changeset": "changeset",
     "check:breaking": "node scripts/check-breaking.mjs",
@@ -29,6 +30,7 @@
     "test:release": "node --test scripts/ensure-main.test.mjs scripts/ensure-mcp-release.test.mjs scripts/sync-flutter-version.test.mjs scripts/check-breaking.test.mjs",
     "ci:node": "node scripts/ci.mjs node",
     "ci:flutter": "node scripts/ci.mjs flutter",
+    "ci:compose": "node scripts/ci.mjs compose",
     "ci:storybook": "node scripts/ci.mjs storybook",
     "changeset:publish": "changeset publish --provenance --tag latest",
     "release": "pnpm run changeset:version && pnpm run build && pnpm run changeset:publish"

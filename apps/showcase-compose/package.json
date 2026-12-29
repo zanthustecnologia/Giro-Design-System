@@ -1,0 +1,10 @@
+{
+  "name": "showcase-compose",
+  "private": true,
+  "description": "Liga o showcase do Compose ao pipeline do monorepo (lint, test e o build web). O projeto Gradle é o de packages/compose.",
+  "scripts": {
+    "lint": "node ../../scripts/compose.mjs :showcase:compileKotlinDesktop :showcase:compileKotlinWasmJs",
+    "test": "node ../../scripts/compose.mjs :showcase:desktopTest",
+    "build-showcase": "node ../../scripts/compose.mjs :showcase:wasmJsBrowserDistribution"
+  }
+}

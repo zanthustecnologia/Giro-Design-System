@@ -2,4 +2,5 @@ packages:
   - 'apps/hub'
   - 'apps/storybook-react'
   - 'apps/widgetbook-flutter'
+  - 'apps/showcase-compose'
   - 'packages/*'
