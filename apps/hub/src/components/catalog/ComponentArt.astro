@@ -32,6 +32,27 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
 
 <svg class="cart" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
   {
+    name === 'AppBar' && (
+      <g>
+        <rect class="soft" x="54.5" y="10.5" width="51" height="76" rx="8" />
+        <path class="fill accent" d="M54.5 28.5v-10a8 8 0 0 1 8-8h35a8 8 0 0 1 8 8v10z" />
+        <path d="M65.5 16.5l-3 3 3 3M62.5 19.5h7M74.5 19.5h14" />
+        <path class="soft" d="M62.5 38.5h36M62.5 48.5h28M62.5 58.5h36M62.5 68.5h22" />
+      </g>
+    )
+  }
+  {
+    name === 'Autocomplete' && (
+      <g>
+        <rect class="soft" x="28.5" y="20.5" width="103" height="20" rx="6" />
+        <path d="M36.5 30.5h18" />
+        <rect class="soft" x="28.5" y="44.5" width="103" height="36" rx="6" />
+        <rect class="fill accent" x="29.5" y="45.5" width="101" height="16" rx="5" />
+        <path class="soft" d="M36.5 53.5h30M36.5 71.5h40" />
+      </g>
+    )
+  }
+  {
     name === 'Avatar' && (
       <g>
         <circle class="accent" cx="80" cy="48" r="24" />
@@ -47,6 +68,17 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
         <path class="soft" d="M70.5 44.5h16M70.5 52.5h10" />
         <circle class="cut" cx="96.5" cy="30.5" r="9.5" />
         <circle class="solid accent" cx="96.5" cy="30.5" r="6.5" />
+      </g>
+    )
+  }
+  {
+    name === 'BottomSheet' && (
+      <g>
+        <rect class="soft" x="54.5" y="10.5" width="51" height="76" rx="8" />
+        <path class="soft" d="M62.5 22.5h26M62.5 30.5h18" />
+        <path class="fill accent" d="M54.5 78.5v-28a6 6 0 0 1 6-6h39a6 6 0 0 1 6 6v28a8 8 0 0 1-8 8h-35a8 8 0 0 1-8-8z" />
+        <path d="M74.5 50.5h11" />
+        <path class="soft" d="M62.5 61.5h30M62.5 69.5h22" />
       </g>
     )
   }
@@ -149,6 +181,15 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
     )
   }
   {
+    name === 'Divider' && (
+      <g>
+        <path class="soft" d="M36.5 28.5h60M36.5 38.5h44" />
+        <path class="accent" d="M28.5 48.5h103" />
+        <path class="soft" d="M36.5 58.5h52M36.5 68.5h66" />
+      </g>
+    )
+  }
+  {
     name === 'Drawer' && (
       <g>
         <rect class="soft" x="24.5" y="18.5" width="111" height="60" rx="6" />
@@ -214,6 +255,42 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
     )
   }
   {
+    name === 'NavigationBar' && (
+      <g>
+        <rect class="soft" x="54.5" y="10.5" width="51" height="76" rx="8" />
+        <path class="soft" d="M62.5 22.5h36M62.5 32.5h28M62.5 42.5h36M62.5 52.5h22" />
+        <path class="fill" d="M54.5 64.5h51v14a8 8 0 0 1-8 8h-35a8 8 0 0 1-8-8z" />
+        <rect class="accent" x="58.5" y="69.5" width="14" height="8" rx="4" />
+        <circle cx="80" cy="73.5" r="2.5" />
+        <circle cx="94" cy="73.5" r="2.5" />
+      </g>
+    )
+  }
+  {
+    name === 'NavigationDrawer' && (
+      <g>
+        <rect class="soft" x="34.5" y="14.5" width="91" height="68" rx="6" />
+        <path class="fill" d="M40.5 14.5h37v68h-37a6 6 0 0 1-6-6v-56a6 6 0 0 1 6-6z" />
+        <rect class="accent" x="39.5" y="30.5" width="33" height="10" rx="5" />
+        <path d="M44.5 35.5h14" />
+        <path class="soft" d="M44.5 50.5h20M44.5 60.5h16M44.5 70.5h22M86.5 30.5h30M86.5 40.5h22" />
+      </g>
+    )
+  }
+  {
+    name === 'NavigationRail' && (
+      <g>
+        <rect class="soft" x="34.5" y="14.5" width="91" height="68" rx="6" />
+        <path class="soft" d="M58.5 14.5v68" />
+        <rect class="accent" x="40.5" y="22.5" width="12" height="8" rx="4" />
+        <circle cx="46.5" cy="42.5" r="2.5" />
+        <circle cx="46.5" cy="56.5" r="2.5" />
+        <circle cx="46.5" cy="70.5" r="2.5" />
+        <path class="soft" d="M68.5 28.5h46M68.5 38.5h32M68.5 48.5h46M68.5 58.5h26" />
+      </g>
+    )
+  }
+  {
     name === 'Popover' && (
       <g>
         <path
@@ -223,6 +300,16 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
         <path d="M46.5 30.5h32" />
         <path class="soft" d="M46.5 39.5h56M46.5 47.5h40" />
         <circle cx="80" cy="78" r="3" />
+      </g>
+    )
+  }
+  {
+    name === 'ProgressIndicator' && (
+      <g>
+        <path class="soft" d="M28.5 34.5h103" />
+        <path class="accent" d="M28.5 34.5h58" />
+        <circle class="soft" cx="80" cy="62.5" r="12" />
+        <path class="accent" d="M80 50.5a12 12 0 0 1 12 12" />
       </g>
     )
   }
@@ -270,10 +357,31 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
     )
   }
   {
+    name === 'Slider' && (
+      <g>
+        <path class="soft" d="M28.5 48.5h103" />
+        <path class="accent" d="M28.5 48.5h50" />
+        <circle class="fill accent" cx="80" cy="48.5" r="6" />
+        <path class="soft" d="M66.5 30.5h28M28.5 66.5h20M111.5 66.5h20" />
+      </g>
+    )
+  }
+  {
     name === 'Switch' && (
       <g>
         <rect class="solid accent" x="56" y="36" width="48" height="24" rx="12" />
         <circle class="fill" cx="92" cy="48" r="8" stroke="none" />
+      </g>
+    )
+  }
+  {
+    name === 'TabBar' && (
+      <g>
+        <path class="soft" d="M28.5 52.5h103" />
+        <path d="M38.5 42.5h22" />
+        <path class="soft" d="M74.5 42.5h14M102.5 42.5h18" />
+        <path class="accent" d="M29.5 51.5h40M29.5 53.5h40" />
+        <path class="soft" d="M38.5 66.5h70M38.5 76.5h50" />
       </g>
     )
   }
@@ -307,6 +415,15 @@ const FIELD = { x: 28.5, y: 34.5, width: 103, height: 28, rx: 6 };
         <rect {...FIELD} />
         <path class="soft" d="M38.5 48.5h40" />
         <path class="accent" d="M84.5 42.5v12" />
+      </g>
+    )
+  }
+  {
+    name === 'TimePicker' && (
+      <g>
+        <circle class="soft" cx="80" cy="48.5" r="26" />
+        <path class="accent" d="M80 48.5v-16M80 48.5l11 7" />
+        <circle class="fill accent" cx="80" cy="48.5" r="2.5" />
       </g>
     )
   }

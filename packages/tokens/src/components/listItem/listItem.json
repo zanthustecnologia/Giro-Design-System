@@ -5,6 +5,7 @@
     "fontFamily":           { "value": "{font.family.body}",     "type": "fontFamily" },
     "fontWeight":           { "value": "{font.weight.body}",     "type": "fontWeight" },
     "radius":               { "value": "{radius.sm}",            "type": "borderRadius" },
+    "height":               { "value": "{size.component.lg}",    "type": "dimension" },
     "backgroundHover":      { "value": "{color.surface.sunken}", "type": "color" },
     "spacing":              { "value": "{space.stack.md}",       "type": "dimension" },
     "paddingInline":        { "value": "{space.inset.md}",       "type": "dimension" },

@@ -1,0 +1,30 @@
+{
+  "slider": {
+    "fontFamily": { "value": "{font.family.body}", "type": "fontFamily" },
+    "track": {
+      "height":              { "value": "{border.width.strong}",              "type": "dimension" },
+      "colorActive":         { "value": "{color.interactive.primary.default}", "type": "color" },
+      "color":               { "value": "{color.border.subtle}",              "type": "color" },
+      "colorActiveDisabled": { "value": "{color.surface.brand.subtle}",       "type": "color" },
+      "colorDisabled":       { "value": "{color.border.subtle}",              "type": "color" }
+    },
+    "thumb": {
+      "size":          { "value": "{size.icon.md}",                     "type": "dimension" },
+      "color":         { "value": "{color.interactive.primary.default}", "type": "color" },
+      "colorDisabled": { "value": "{color.icon.disabled}",              "type": "color" }
+    },
+    "halo": {
+      "size":  { "value": "{size.component.lg}",          "type": "dimension" },
+      "color": { "value": "{color.surface.brand.subtle}", "type": "color" }
+    },
+    "tick": {
+      "colorActive": { "value": "{color.icon.onBrand}",   "type": "color" },
+      "color":       { "value": "{color.border.strong}",  "type": "color" }
+    },
+    "valueIndicator": {
+      "background": { "value": "{color.surface.inverseSubtle}", "type": "color" },
+      "color":      { "value": "{color.text.inverse}",          "type": "color" },
+      "fontSize":   { "value": "{font.size.body.sm}",           "type": "fontSize" }
+    }
+  }
+}

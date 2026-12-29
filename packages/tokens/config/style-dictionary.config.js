@@ -101,103 +101,6 @@ StyleDictionary.registerFormat({
   }
 });
 
-// Flutter/Dart
-StyleDictionary.registerFormat({
-  name: 'flutter/class-custom',
-  format: function({ dictionary, options }) {
-    const className = options.className || 'Tokens';
-    const header = [
-      '//',
-      '// dart/tokens.dart',
-      '//',
-      '',
-      '// Do not edit directly, this file was auto-generated.',
-      '',
-      "import 'dart:ui';",
-      '',
-      `class ${className} {`,
-      `  ${className}._();`,
-      ''
-    ].join('\n');
-    // Categorias que devem ser emitidas como double no Dart (ex: 4 -> 4.0)
-    const dimensionCategories = ['spacing', 'borderRadius', 'borderWidth', 'fontSize'];
-    const tokens = dictionary.allTokens.map(token => {
-      const name = token.name.charAt(0).toLowerCase() + token.name.slice(1);
-      const dartType = token.type === 'color'
-        ? 'Color'
-        : token.type === 'fontFamily' || name.includes('fontFamily')
-          ? 'String'
-          : token.type === 'fontWeight' || name.includes('fontWeight')
-            ? 'int'
-            : dimensionCategories.some((category) => name.includes(category))
-              ? 'double'
-              : 'Object';
-      let value = token.value;
-      let valueStr = String(value);
-      if (valueStr === 'NaN' || valueStr === 'inherit') {
-        value = '0.0';
-      } else if (valueStr.includes(',') && !valueStr.startsWith('Color(')) {
-        value = `'${valueStr.split(',')[0].trim().replace(/["']/g, '')}'`;
-      } else if (!valueStr.startsWith('Color(') && !valueStr.includes("'") && !valueStr.includes('"')) {
-        const cleaned = valueStr.replace(/px/g, '').replace(/%/g, '');
-        if (!isNaN(parseFloat(cleaned)) && cleaned.trim() !== '') {
-          const numValue = parseFloat(cleaned);
-          if (dimensionCategories.some((category) => name.includes(category))) {
-            value = Number.isInteger(numValue) ? `${numValue}.0` : numValue;
-          } else {
-            value = numValue;
-          }
-        }
-      }
-      return `  static const ${dartType} ${name} = ${value};`;
-    }).join('\n');
-    return `${header}${tokens}\n}\n`;
-  }
-});
-
-// ─── Transforms ──────────────────────────────────────────────────────────────
-
-StyleDictionary.registerTransform({
-  name: 'size/flutter',
-  type: 'value',
-  filter: (token) => {
-    const value = String(token.value);
-    return (value.includes('px') || value.includes('%')) && !value.startsWith('#');
-  },
-  transform: (token) => {
-    const value = String(token.value);
-    const numericValue = parseFloat(value);
-    if (value === 'inherit' || isNaN(numericValue)) return 0.0;
-    return numericValue;
-  }
-});
-
-StyleDictionary.registerTransform({
-  name: 'color/flutter-hex',
-  type: 'value',
-  filter: (token) => token.type === 'color',
-  transform: (token) => {
-    const value = String(token.value).replace('#', '').toUpperCase();
-    return `Color(0xFF${value})`;
-  }
-});
-
-StyleDictionary.registerTransform({
-  name: 'font/flutter',
-  type: 'value',
-  filter: (token) => token.type === 'fontFamily' || token.path.includes('family'),
-  transform: (token) => {
-    const value = String(token.value);
-    const cleaned = value.replace(/["']/g, '').split(',')[0].trim();
-    return `'${cleaned}'`;
-  }
-});
-
-StyleDictionary.registerTransformGroup({
-  name: 'flutter-custom',
-  transforms: ['attribute/cti', 'name/pascal', 'color/flutter-hex', 'size/flutter', 'font/flutter']
-});
-
 // ─── Config ──────────────────────────────────────────────────────────────────
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap';
@@ -228,15 +131,6 @@ const legacy = {
       transformGroup: 'scss',
       buildPath: 'build/',
       files: [{ destination: 'scss/tokens.scss', format: 'scss/variables' }]
-    },
-    flutter: {
-      transformGroup: 'flutter-custom',
-      buildPath: 'build/',
-      files: [{
-        destination: 'dart/tokens.dart',
-        format: 'flutter/class-custom',
-        options: { className: 'GiroTokens' }
-      }]
     }
   }
 };

@@ -1,50 +1,62 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+const _icons = <String, IconData?>{
+  'nenhum': null,
+  'person': FluentIcons.person_24_regular,
+  'building': FluentIcons.building_24_regular,
+};
+
 WidgetbookComponent avatarsStory() {
   return WidgetbookComponent(
-    name: 'Avatars',
+    name: 'Avatar',
     useCases: [
       WidgetbookUseCase(
-        name: 'With Initials',
+        name: 'Playground',
         builder: (context) {
-          final initials = context.knobs.string(label: 'Initials', initialValue: 'AB');
-          
-          return Center(
-            child: CircleAvatar(
-              radius: 32,
-              child: Text(initials),
-            ),
+          final text = context.knobs.string(
+            label: 'text',
+            description: 'Iniciais mostradas quando não há foto nem ícone.',
+            initialValue: 'AM',
+          );
+          final icon = context.knobs.object.dropdown<String>(
+            label: 'icon',
+            description: 'Ícone no lugar das iniciais, para quem não tem foto.',
+            options: _icons.keys.toList(),
+          );
+          final image = context.knobs.string(
+            label: 'image',
+            description: 'Foto da pessoa (aqui, a URL de uma imagem). Sem ela, aparecem as iniciais ou o ícone.',
+          );
+          final size = context.knobs.object.segmented<GiroSize>(
+            label: 'size',
+            description: 'Tamanho do avatar: lg (padrão) ou sm, para listas densas.',
+            options: const [GiroSize.lg, GiroSize.sm],
+            labelBuilder: (value) => value.name,
+          );
+
+          return GiroAvatar(
+            text: text.isEmpty ? null : text,
+            icon: _icons[icon],
+            image: image.isEmpty ? null : NetworkImage(image),
+            size: size,
           );
         },
       ),
       WidgetbookUseCase(
-        name: 'With Icon',
-        builder: (context) {
-          return const Center(
-            child: CircleAvatar(
-              radius: 32,
-              child: Icon(Icons.person, size: 32),
-            ),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'Different Sizes',
-        builder: (context) {
-          return Center(
-            child: Wrap(
-              spacing: 16,
-              alignment: WrapAlignment.center,
-              children: const [
-                CircleAvatar(radius: 16, child: Text('S')),
-                CircleAvatar(radius: 24, child: Text('M')),
-                CircleAvatar(radius: 32, child: Text('L')),
-                CircleAvatar(radius: 40, child: Text('XL')),
-              ],
-            ),
-          );
-        },
+        name: 'Variações',
+        builder: (context) => const Wrap(
+          spacing: GiroTokens.spaceGapMd,
+          runSpacing: GiroTokens.spaceGapMd,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            GiroAvatar(text: 'AM'),
+            GiroAvatar(icon: FluentIcons.person_24_regular, semanticLabel: 'Perfil'),
+            GiroAvatar(text: 'AM', size: GiroSize.sm),
+            GiroAvatar(icon: FluentIcons.person_24_regular, size: GiroSize.sm, semanticLabel: 'Perfil'),
+          ],
+        ),
       ),
     ],
   );

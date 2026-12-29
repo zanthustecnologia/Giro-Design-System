@@ -1,0 +1,7 @@
+{
+  "divider": {
+    "color":     { "value": "{color.border.subtle}",   "type": "color" },
+    "thickness": { "value": "{border.width.default}",  "type": "borderWidth" },
+    "space":     { "value": "{space.stack.md}",        "type": "dimension" }
+  }
+}

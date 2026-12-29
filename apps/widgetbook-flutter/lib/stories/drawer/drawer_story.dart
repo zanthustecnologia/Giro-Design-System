@@ -1,134 +1,45 @@
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-class _DrawerState extends StatelessWidget {
-  const _DrawerState();
+/// Um exemplo com a legenda em cima.
+Widget _sample(String caption, Widget child) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: GiroTokens.spaceStackLg),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(caption),
+        const SizedBox(height: GiroTokens.spaceStackXs),
+        child,
+      ],
+    ),
+  );
+}
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Drawer'),
-      ),
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(
-                color: Colors.blue,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  CircleAvatar(
-                    radius: 30,
-                    child: Icon(Icons.person, size: 30),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'User Name',
-                    style: TextStyle(color: Colors.white, fontSize: 18),
-                  ),
-                  Text(
-                    'user@example.com',
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
-                  ),
-                ],
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.home),
-              title: const Text('Home'),
-              onTap: () => Navigator.pop(context),
-            ),
-            ListTile(
-              leading: const Icon(Icons.settings),
-              title: const Text('Settings'),
-              onTap: () => Navigator.pop(context),
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.logout),
-              title: const Text('Logout'),
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
+/// O drawer fora do Scaffold, para ver o painel sem abrir: o fechar não faz nada.
+Widget _inline({Widget? headerContent, Widget? footer}) {
+  return Builder(
+    builder: (context) => SizedBox(
+      width: 320,
+      height: 240,
+      child: DecoratedBox(
+        decoration: BoxDecoration(border: Border.all(color: GiroColorScheme.of(context).borderSubtle)),
+        // Sem o recuo do aparelho: fora da borda da tela, a SafeArea do drawer só empurraria o painel.
+        child: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          removeBottom: true,
+          child: GiroDrawer(
+            title: 'Filtros',
+            onClose: () {},
+            headerContent: headerContent,
+            footer: footer,
+            child: const Text('Escolha os filtros da lista.'),
+          ),
         ),
       ),
-      body: const Center(
-        child: Text('Open drawer with menu icon'),
-      ),
-    );
-  }
-}
-
-class _NavigationDrawerState extends StatefulWidget {
-  const _NavigationDrawerState();
-
-  @override
-  State<_NavigationDrawerState> createState() => _NavigationDrawerStateState();
-}
-
-class _NavigationDrawerStateState extends State<_NavigationDrawerState> {
-  int _selectedIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('NavigationDrawer (M3)'),
-      ),
-      drawer: NavigationDrawer(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() => _selectedIndex = index);
-          Navigator.pop(context);
-        },
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(28, 16, 16, 10),
-            child: Text(
-              'Header',
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ),
-          const NavigationDrawerDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: Text('Home'),
-          ),
-          const NavigationDrawerDestination(
-            icon: Icon(Icons.search_outlined),
-            selectedIcon: Icon(Icons.search),
-            label: Text('Search'),
-          ),
-          const Divider(indent: 28, endIndent: 28),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(28, 16, 16, 10),
-            child: Text(
-              'Settings',
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ),
-          const NavigationDrawerDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: Text('Settings'),
-          ),
-          const NavigationDrawerDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: Text('Profile'),
-          ),
-        ],
-      ),
-      body: Center(
-        child: Text('Selected: $_selectedIndex'),
-      ),
-    );
-  }
+    ),
+  );
 }
 
 WidgetbookComponent drawerStory() {
@@ -136,12 +47,87 @@ WidgetbookComponent drawerStory() {
     name: 'Drawer',
     useCases: [
       WidgetbookUseCase(
-        name: 'Drawer',
-        builder: (context) => const _DrawerState(),
+        name: 'Playground',
+        builder: (context) {
+          final title = context.knobs.string(
+            label: 'title',
+            description: 'O título no topo, ao lado do botão de fechar.',
+            initialValue: 'Filtros',
+          );
+          final headerContent = context.knobs.boolean(
+            label: 'headerContent',
+            description: 'Algo entre o título e o fechar; aqui, um botão "Limpar".',
+          );
+          final footer = context.knobs.boolean(
+            label: 'footer',
+            description: 'O rodapé fixo embaixo do conteúdo; aqui, o botão "Aplicar".',
+            initialValue: true,
+          );
+          final width = context.knobs.double.slider(
+            label: 'width',
+            description: 'A largura do painel. Em telas de até 768 px, o drawer ocupa a tela inteira.',
+            initialValue: GiroDrawerSpec.width,
+            min: 280,
+            max: 640,
+            divisions: 18,
+          );
+
+          // Quem abre é o Scaffold: o drawer abre com `openEndDrawer`. Aberto, ele
+          // acompanha os knobs.
+          return Scaffold(
+            endDrawer: GiroDrawer(
+              title: title,
+              width: width,
+              headerContent:
+                  headerContent ? GiroButton.text(text: 'Limpar', size: GiroSize.sm, onPressed: () {}) : null,
+              footer: footer
+                  ? Padding(
+                      padding: const EdgeInsets.all(GiroDrawerSpec.padding),
+                      child: Builder(
+                        builder: (context) => GiroButton.filled(
+                          text: 'Aplicar',
+                          fullWidth: true,
+                          onPressed: () => Navigator.of(context).maybePop(),
+                        ),
+                      ),
+                    )
+                  : null,
+              child: const Text('Escolha os filtros da lista.'),
+            ),
+            body: Builder(
+              builder: (context) => Center(
+                child: GiroButton.outlined(
+                  text: 'Abrir drawer',
+                  onPressed: () => Scaffold.of(context).openEndDrawer(),
+                ),
+              ),
+            ),
+          );
+        },
       ),
       WidgetbookUseCase(
-        name: 'NavigationDrawer (M3)',
-        builder: (context) => const _NavigationDrawerState(),
+        name: 'Variações',
+        builder: (context) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(GiroTokens.spaceContainerMd),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sample('Só título e conteúdo', _inline()),
+                _sample(
+                  'Com ação no cabeçalho e rodapé',
+                  _inline(
+                    headerContent: GiroButton.text(text: 'Limpar', size: GiroSize.sm, onPressed: () {}),
+                    footer: Padding(
+                      padding: const EdgeInsets.all(GiroDrawerSpec.padding),
+                      child: GiroButton.filled(text: 'Aplicar', fullWidth: true, onPressed: () {}),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     ],
   );

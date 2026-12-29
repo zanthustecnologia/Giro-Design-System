@@ -18,6 +18,9 @@
         "disabled":    { "value": "{color.text.disabled}",    "type": "color" }
       }
     },
+    "disabled": {
+      "opacity": { "value": 0.6, "type": "number" }
+    },
     "focus": {
       "outlineColor":  { "value": "{color.focus.ring.default}", "type": "color" },
       "outlineWidth":  { "value": "{border.width.focus}",       "type": "borderWidth" },

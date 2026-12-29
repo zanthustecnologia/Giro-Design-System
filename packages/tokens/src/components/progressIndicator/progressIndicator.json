@@ -1,0 +1,14 @@
+{
+  "progressIndicator": {
+    "color":      { "value": "{color.interactive.primary.default}", "type": "color" },
+    "trackColor": { "value": "{color.border.subtle}",               "type": "color" },
+    "radius":     { "value": "{radius.full}",                       "type": "borderRadius" },
+    "linear": {
+      "height": { "value": "{border.width.strong}",  "type": "dimension" }
+    },
+    "circular": {
+      "size":        { "value": "{size.component.md}",   "type": "dimension" },
+      "strokeWidth": { "value": "{border.width.strong}", "type": "borderWidth" }
+    }
+  }
+}

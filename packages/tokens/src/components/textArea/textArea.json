@@ -3,6 +3,8 @@
     "fontFamily":    { "value": "{font.family.body}",      "type": "fontFamily" },
     "fontWeight":    { "value": "{font.weight.body}",      "type": "fontWeight" },
     "fontSize":      { "value": "{font.size.body.md}",     "type": "fontSize" },
+    "lineHeight":    { "value": 1.5,                      "type": "number" },
+    "minHeight":     { "value": "70px",                   "type": "dimension" },
     "radius":        { "value": "{radius.sm}",             "type": "borderRadius" },
     "paddingBlock":  { "value": "{space.inset.sm}",        "type": "dimension" },
     "paddingInline": { "value": "{space.inset.md}",        "type": "dimension" },

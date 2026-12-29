@@ -5,8 +5,8 @@
     "generate": { "outputs": ["src/data/components.generated.ts"] },
     "@giro-ds/mcp#build": {
       "dependsOn": ["@giro-ds/tokens#build"],
-      "inputs": ["$TURBO_DEFAULT$", "!src/data/components.generated.ts", "!src/data/tokens.generated.ts", "$TURBO_ROOT$/packages/react/src/**"],
-      "outputs": ["dist/**", "src/data/components.generated.ts", "src/data/tokens.generated.ts"]
+      "inputs": ["$TURBO_DEFAULT$", "!src/data/components.generated.ts", "!src/data/tokens.generated.ts", "!src/data/flutter/components.generated.ts", "$TURBO_ROOT$/packages/react/src/**", "$TURBO_ROOT$/packages/flutter/components.json", "$TURBO_ROOT$/packages/flutter/lib/src/components/**/README.md"],
+      "outputs": ["dist/**", "src/data/components.generated.ts", "src/data/tokens.generated.ts", "src/data/flutter/components.generated.ts"]
     },
     "@giro-ds/mcp#generate": {
       "inputs": ["$TURBO_DEFAULT$", "!src/data/components.generated.ts", "$TURBO_ROOT$/packages/react/src/**"],
@@ -18,6 +18,29 @@
     "lint": { "dependsOn": ["^lint"], "outputs": [] },
     "typecheck": { "dependsOn": ["^typecheck"], "outputs": [] },
     "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] },
+    "flutter_giro#lint": {
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
+    "flutter_giro#test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/tokens/build/css/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
+    "widgetbook-flutter#lint": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/flutter/lib/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
+    "widgetbook-flutter#test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/flutter/lib/**"],
+      "outputs": [],
+      "env": ["GIRO_REQUIRE_FLUTTER"],
+      "passThroughEnv": ["HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PUB_CACHE", "FLUTTER_ROOT", "FLUTTER_STORAGE_BASE_URL", "PUB_HOSTED_URL", "CHROME_EXECUTABLE", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME"]
+    },
     "clean": { "cache": false }
   }
 }

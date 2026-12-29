@@ -9,6 +9,7 @@
     "color":     { "value": "{color.text.primary}",  "type": "color" },
     "radius":    { "value": "{radius.sm}",           "type": "borderRadius" },
     "minHeight": { "value": "{size.component.xl}",   "type": "dimension" },
+    "minHeightWithTitle": { "value": "84px",     "type": "dimension" },
     "padding":   { "value": "{space.inset.md}",      "type": "dimension" },
     "gap":       { "value": "{space.gap.xs}",        "type": "dimension" },
     "icon": {

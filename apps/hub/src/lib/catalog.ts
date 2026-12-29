@@ -12,7 +12,9 @@ const storybookHref = (title: string) =>
 export interface CatalogItem extends CatalogEntry {
   /** No Flutter com o visual do Giro: componente próprio ou Material com o tema. */
   flutterAvailable: boolean;
-  storybookHref: string;
+  /** Componente do Giro que só existe no Flutter: não tem React nem Storybook. */
+  flutterOnly: boolean;
+  storybookHref?: string;
   widgetbookHref?: string;
   tokensHref?: string;
 }
@@ -22,7 +24,8 @@ export const catalog: CatalogItem[] = CATALOG.map((entry) => {
   return {
     ...entry,
     flutterAvailable: entry.flutter.status === 'giro' || entry.flutter.status === 'theme',
-    storybookHref: storybookHref(entry.storybook),
+    flutterOnly: entry.flutter.flutterOnly === true,
+    storybookHref: entry.storybook ? storybookHref(entry.storybook) : undefined,
     widgetbookHref: entry.flutter.widgetbook ? `/widgetbook/#/?path=${entry.flutter.widgetbook}` : undefined,
     tokensHref: tokenContracts.find((contract) => contract.name === tokenName)?.href,
   };

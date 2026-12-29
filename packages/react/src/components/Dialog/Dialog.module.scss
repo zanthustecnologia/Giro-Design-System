@@ -4,7 +4,7 @@
 @include content-scale-keyframes();
 
 .DialogOverlay {
-	opacity: 0.3;
+	opacity: var(--opacity-scrim, 0.3);
 	background-color: var(--dialog-overlay, var(--color-neutral-low-default));
 	position: fixed;
 	inset: 0;

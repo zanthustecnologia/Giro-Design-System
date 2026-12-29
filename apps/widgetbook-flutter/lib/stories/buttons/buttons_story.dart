@@ -1,84 +1,128 @@
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import 'package:flutter_giro/types/giro_types.dart';
 import 'package:widgetbook/widgetbook.dart';
+
+const _icons = <String, IconData?>{
+  'nenhum': null,
+  'add': FluentIcons.add_20_regular,
+  'arrow_right': FluentIcons.arrow_right_20_regular,
+  'delete': FluentIcons.delete_20_regular,
+};
 
 WidgetbookComponent buttonsStory() {
   return WidgetbookComponent(
-    name: 'Buttons',
+    name: 'Button',
     useCases: [
       WidgetbookUseCase(
-        name: 'Button',
+        name: 'Playground',
         builder: (context) {
-          final text =
-              context.knobs.string(label: 'Text', initialValue: 'Button');
-
-          final variant = context.knobs.list<GiroButtonVariant>(
-            label: 'Variant',
+          final text = context.knobs.string(
+            label: 'text',
+            description: 'Rótulo do botão. Só com ícone, vira o nome lido pelo leitor de tela.',
+            initialValue: 'Salvar',
+          );
+          final variant = context.knobs.object.dropdown<GiroButtonVariant>(
+            label: 'variant',
+            description: 'filled para a ação principal, outlined para a secundária, text para a de menor peso.',
             options: GiroButtonVariant.values,
-            initialOption: GiroButtonVariant.filled,
-            labelBuilder: (value) =>
-                value.name, // Retorna apenas 'filled' | 'outlined' | 'text'
+            labelBuilder: (value) => value.name,
+          );
+          final size = context.knobs.object.segmented<GiroSize>(
+            label: 'size',
+            description: 'Altura do botão: lg (padrão) ou sm, para áreas densas.',
+            options: const [GiroSize.lg, GiroSize.sm],
+            labelBuilder: (value) => value.name,
+          );
+          final icon = context.knobs.object.dropdown<String>(
+            label: 'icon',
+            description: 'Ícone ao lado do rótulo.',
+            options: _icons.keys.toList(),
+          );
+          final iconPosition = context.knobs.object.segmented<GiroPosition>(
+            label: 'iconPosition',
+            description: 'Lado do ícone em relação ao rótulo.',
+            options: const [GiroPosition.left, GiroPosition.right],
+            labelBuilder: (value) => value.name,
+          );
+          final iconOnly = context.knobs.boolean(
+            label: 'iconOnly',
+            description: 'Mostra só o ícone; o texto continua como nome acessível. Precisa de icon.',
+          );
+          final fullWidth = context.knobs.boolean(
+            label: 'fullWidth',
+            description: 'Ocupa toda a largura disponível.',
+          );
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Desligado, o botão fica desabilitado e não responde ao toque.',
+            initialValue: true,
+          );
+          final loading = context.knobs.boolean(
+            label: 'loading',
+            description: 'Carregando: o spinner toma o lugar do conteúdo, e o botão mantém a largura e não responde ao toque.',
           );
 
-          final size = context.knobs.list<GiroSize>(
-            label: 'Size',
-            options: [GiroSize.lg, GiroSize.sm],
-            initialOption: GiroSize.lg,
-            labelBuilder: (value) => value.name, // Retorna apenas 'lg' ou 'sm'
-          );
-
-          final fullWidth =
-              context.knobs.boolean(label: 'Full Width', initialValue: false);
-          final disabled =
-              context.knobs.boolean(label: 'Disabled', initialValue: false);
-
-          final iconPosition = context.knobs.list<GiroPosition>(
-            label: 'Icon Position',
-            options: [GiroPosition.none, GiroPosition.left, GiroPosition.right],
-            initialOption: GiroPosition.none,
-            labelBuilder: (value) =>
-                value.name, // Retorna apenas 'none', 'left' ou 'right'
-          );
-
-          final iconOnly =
-              context.knobs.boolean(label: 'Icon Only', initialValue: false);
-
-          Icon? icon;
-          if (iconPosition != GiroPosition.none || iconOnly) {
-            icon = const Icon(FluentIcons.add_16_regular);
-          }
-
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: GiroButton(
-                variant: variant,
-                size: size,
-                fullWidth: fullWidth,
-                iconPosition: iconPosition,
-                iconOnly: iconOnly,
-                icon: icon,
-                onPressed: () {},
-                disable: disabled,
-                text: text,
-              ),
+          final iconData = _icons[icon];
+          return Padding(
+            padding: const EdgeInsets.all(24),
+            child: GiroButton(
+              text: text,
+              onPressed: () {},
+              variant: variant,
+              size: size,
+              icon: iconData == null ? null : Icon(iconData),
+              iconPosition: iconData == null ? GiroPosition.none : iconPosition,
+              iconOnly: iconOnly && iconData != null,
+              fullWidth: fullWidth,
+              enabled: enabled,
+              loading: loading,
             ),
           );
         },
       ),
       WidgetbookUseCase(
-        name: 'Native Buttons (Theme Check)',
+        name: 'Variações',
         builder: (context) {
-          return Center(
-            child: Wrap(
-              spacing: 16,
-              runSpacing: 16,
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                FilledButton(onPressed: () {}, child: const Text('Filled')),
-                OutlinedButton(onPressed: () {}, child: const Text('Outlined')),
-                TextButton(onPressed: () {}, child: const Text('Text')),
-                FilledButton(onPressed: null, child: const Text('Disabled')),
+                for (final size in const [GiroSize.lg, GiroSize.sm])
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        for (final variant in GiroButtonVariant.values) ...[
+                          GiroButton(text: variant.name, onPressed: () {}, variant: variant, size: size),
+                          GiroButton(
+                            text: variant.name,
+                            onPressed: () {},
+                            variant: variant,
+                            size: size,
+                            icon: const Icon(FluentIcons.add_20_regular),
+                          ),
+                          GiroButton(
+                            text: 'desabilitado',
+                            onPressed: () {},
+                            variant: variant,
+                            size: size,
+                            enabled: false,
+                          ),
+                          GiroButton(
+                            text: 'carregando',
+                            onPressed: () {},
+                            variant: variant,
+                            size: size,
+                            loading: true,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
               ],
             ),
           );

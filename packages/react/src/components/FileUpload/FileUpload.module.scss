@@ -39,7 +39,7 @@
 
 .dragging {
   border-color: var(--file-upload-border-active, var(--color-brand-primary-default));
-  background-color: color-mix(in srgb, var(--file-upload-dragging-tint, var(--color-brand-primary-default)) 8%, transparent);
+  background-color: color-mix(in srgb, var(--file-upload-dragging-tint, var(--color-brand-primary-default)) calc(var(--file-upload-dragging-opacity, 0.08) * 100%), transparent);
 }
 
 .alert {
@@ -51,7 +51,7 @@
   cursor: not-allowed;
   border-color: var(--file-upload-border-disabled, var(--color-neutral-high-medium));
   background-color: var(--file-upload-background, var(--color-neutral-high-default));
-  opacity: 0.5;
+  opacity: var(--file-upload-disabled-opacity, 0.5);
 }
 
 .emptyState {
@@ -210,7 +210,7 @@
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: var(--file-upload-disabled-opacity, 0.5);
   }
 }
 

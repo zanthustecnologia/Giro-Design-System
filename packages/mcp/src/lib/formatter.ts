@@ -1,3 +1,4 @@
+import { flutterOf } from '../data/flutter/components.js';
 import type { ComponentMetadata, ComponentProp, DesignToken } from '../types.js';
 
 // ── Props table ──────────────────────────────────────────────────────────────
@@ -22,9 +23,33 @@ const TABLE_HEAD = `| Prop | Type | Required | Default | Description |
 
 // ── Component metadata block ─────────────────────────────────────────────────
 
+const WIDGETBOOK = 'https://giro.zanthusonline.com.br/widgetbook/#/?path=';
+
+/** Situação do componente no Flutter (de packages/flutter/components.json), numa linha. */
+export function formatFlutter(name: string): string | undefined {
+  const f = flutterOf(name);
+  if (!f) return undefined;
+  const widget = f.widget ? `\`${f.widget}\`` : '';
+  const text = {
+    giro: `${widget}, the Giro component (\`package:flutter_giro/flutter_giro.dart\`).`,
+    theme: `the Material ${widget}, styled by the Giro theme (\`applyGiroTheme\`). No Giro widget needed.`,
+    material: `not in Giro yet. The Material ${widget} works, without the Giro look.`,
+    missing: 'not available yet.',
+  }[f.status];
+  const story = f.widgetbook ? ` [Widgetbook](${WIDGETBOOK}${f.widgetbook})` : '';
+  return `**Flutter:** ${text}${story}`;
+}
+
+/** Os exemplos do componente: os do React (tsx) e, quando há, o do Flutter (dart, do README do pacote). */
+export function formatExamples(c: ComponentMetadata): string {
+  const react = c.examples.map((e) => `\`\`\`tsx\n${e}\n\`\`\``).join('\n\n');
+  const dart = flutterOf(c.name)?.example;
+  return dart ? `${react}\n\nFlutter:\n\n\`\`\`dart\n${dart}\n\`\`\`` : react;
+}
+
 export function formatComponentBlock(c: ComponentMetadata): string {
   const propsTable = formatPropsTable(c.props);
-  const examples = c.examples.map((e) => `\`\`\`tsx\n${e}\n\`\`\``).join('\n\n');
+  const examples = formatExamples(c);
   const inherits = c.extends?.length
     ? `\n\nAlso accepts the native attributes of: ${c.extends.map((e) => `\`${e}\``).join(', ')}.`
     : '';
@@ -32,12 +57,14 @@ export function formatComponentBlock(c: ComponentMetadata): string {
     .map((t) => `### ${t.name}\n\n${t.description ? `${t.description}\n\n` : ''}${TABLE_HEAD}\n${formatPropsTable(t.props)}`)
     .join('\n\n');
 
+  const flutter = formatFlutter(c.name);
+
   return `# ${c.name}
 
 **Category:** ${c.category}
 
 ${c.description}
-
+${flutter ? `\n${flutter}\n` : ''}
 ## Props
 
 ${TABLE_HEAD}
@@ -54,6 +81,9 @@ ${examples}`;
  * Returns a markdown table or grouped markdown sections for a list of tokens.
  * When `grouped` is true, groups tokens by category.
  */
+/** Nome no Flutter, para a célula da tabela (— quando o token não existe no Dart). */
+export const dartCell = (token: DesignToken) => (token.dart ? `\`${token.dart}\`` : '—');
+
 export function formatTokensGrouped(tokens: DesignToken[]): string {
   const categorized = tokens.reduce<Record<string, DesignToken[]>>((acc, t) => {
     if (!acc[t.category]) acc[t.category] = [];
@@ -63,8 +93,8 @@ export function formatTokensGrouped(tokens: DesignToken[]): string {
 
   return Object.entries(categorized)
     .map(([cat, toks]) => {
-      const rows = toks.map((t) => `| \`${t.name}\` | \`${t.value}\` |`).join('\n');
-      return `## ${cat}\n\n| Token | Value |\n|-------|-------|\n${rows}`;
+      const rows = toks.map((t) => `| \`${t.name}\` | \`${t.value}\` | ${dartCell(t)} |`).join('\n');
+      return `## ${cat}\n\n| Token (CSS) | Value | Flutter |\n|-------|-------|-------|\n${rows}`;
     })
     .join('\n\n---\n\n');
 }

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 /*
  * Publica o Storybook e o Widgetbook dentro do Hub, num endereço só:
  *   /storybook   ← apps/storybook-react/storybook-static  (pnpm --filter storybook-react build-storybook)
- *   /widgetbook  ← apps/widgetbook-flutter/build/web      (flutter build web --base-href /widgetbook/)
+ *   /widgetbook  ← apps/widgetbook-flutter/build/web      (pnpm --filter widgetbook-flutter build-widgetbook)
  *
  * No build, copia as pastas para o dist. No dev, serve as mesmas pastas, para os links
  * funcionarem igual. Pasta que ainda não foi gerada só gera um aviso: o Hub continua.
@@ -16,7 +16,7 @@ const apps = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 const SITES = [
   { base: '/storybook', dir: path.join(apps, 'storybook-react/storybook-static'), build: 'pnpm --filter storybook-react build-storybook' },
-  { base: '/widgetbook', dir: path.join(apps, 'widgetbook-flutter/build/web'), build: 'pnpm --filter hub build:widgetbook' },
+  { base: '/widgetbook', dir: path.join(apps, 'widgetbook-flutter/build/web'), build: 'pnpm --filter widgetbook-flutter build-widgetbook' },
 ];
 
 const TYPES = {
@@ -50,12 +50,11 @@ function resolveFile(site, pathname) {
   return file;
 }
 
-/** Estilo do bloco para IA no /storybook, enquanto o Storybook carrega (lá não há tokens). */
-const STORYBOOK_AI_STYLE = `<style>
-.aiaddr{max-width:760px;margin:0 auto;padding:48px 24px;font:15px/1.6 system-ui,sans-serif}
-.aiaddr code{font:13px ui-monospace,Consolas,monospace}
-.aiaddr__components{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}
-</style>`;
+/**
+ * O bloco para IA no /storybook fica no HTML e fora da tela, como na raiz do Hub (home.css):
+ * display: none numa folha de estilo, que os leitores de página das IAs não leem.
+ */
+const STORYBOOK_AI_STYLE = `<style>.aiaddr{display:none}</style>`;
 
 /**
  * O Storybook monta a página com JavaScript: uma IA que lê o endereço só vê "Storybook".

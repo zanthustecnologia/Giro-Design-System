@@ -1,58 +1,67 @@
-library flutter_giro;
+// Giro Design System para Flutter.
+//
+// O app importa só este pacote. Ele reexporta o Material sem os widgets que o Giro substitui ou
+// não usa: a lista sai do components.json (o `replaces` de cada componente e o `hidden`), e o
+// components_status_test confere as duas. Os widgets do Material que ficam saem com o visual do
+// Giro pelo `applyGiroTheme`; os componentes abaixo existem onde a API do Material não expressa
+// a regra do Giro.
+export 'package:flutter/material.dart'
+    hide
+        AlertDialog,
+        Autocomplete,
+        BottomAppBar,
+        Card,
+        CircleAvatar,
+        DropdownButton,
+        DropdownButtonFormField,
+        DropdownMenu,
+        ElevatedButton,
+        ExpansionPanelList,
+        ExpansionTile,
+        FilledButton,
+        FloatingActionButton,
+        IconButton,
+        MaterialBanner,
+        OutlinedButton,
+        PaginatedDataTable,
+        PopupMenuButton,
+        SearchBar,
+        showModalBottomSheet,
+        SimpleDialog,
+        SnackBar,
+        Stepper,
+        TextButton,
+        TextField,
+        TextFormField;
 
-// Export Flutter Material Design widgets
-export 'package:flutter/material.dart';
+// Tokens gerados dos JSON do @giro-ds/tokens: GiroTokens, GiroPalette, GiroColorScheme e
+// Giro<Componente>Spec.
+export 'src/tokens/tokens.dart';
 
-// Tokens
-export 'tokens/tokens.dart';
+// Tema do Giro para os widgets do Material.
+export 'src/theme/giro_theme.dart';
+export 'src/theme/giro_brand_contrast.dart' show GiroBrandContrastIssue, giroBrandContrastIssues;
 
-// Re-exports of Flutter Material Components
-export 'components/app_bar/app_bar.dart';
-export 'components/autocomplete/autocomplete.dart';
-export 'components/avatars/avatars.dart';
-export 'components/badges/badges.dart';
-export 'components/banner/banner.dart';
-export 'components/bottom_navigation/bottom_navigation.dart';
-export 'components/bottom_sheet/bottom_sheet.dart';
-export 'components/button_bar/button_bar.dart';
-export 'components/buttons/giro_button.dart';
-export 'components/buttons/button_tokens.dart';
-export 'theme/giro_theme.dart';
-export 'components/cards/cards.dart';
-export 'components/checkbox/checkbox_tokens.dart';
-export 'components/chips/chips.dart';
-export 'components/chips/chip_tokens.dart';
-export 'components/radio/radio_tokens.dart';
-export 'components/switch/switch_tokens.dart';
-export 'components/data_table/data_table.dart';
-export 'components/date_picker/date_picker.dart';
-export 'components/dialogs/dialogs.dart';
-export 'components/dialogs/dialog_tokens.dart';
-export 'components/dialogs/giro_dialog.dart';
-export 'components/dividers/dividers.dart';
-export 'components/drawer/drawer.dart';
-export 'components/dropdown_button/dropdown_button.dart';
-export 'components/expansion/expansion.dart';
-export 'components/fab/fab.dart';
-export 'components/form/form.dart';
-export 'components/icon_buttons/icon_buttons.dart';
-export 'components/list_tile/list_tile.dart';
-export 'components/menu/menu.dart';
-export 'components/navigation_bar/navigation_bar.dart';
-export 'components/navigation_rail/navigation_rail.dart';
-export 'components/popup_menu/popup_menu.dart';
-export 'components/progress/progress.dart';
-export 'components/refresh_indicator/refresh_indicator.dart';
-export 'components/scaffold/scaffold.dart';
-export 'components/search_bar/search_bar.dart';
-export 'components/segmented_button/segmented_button.dart';
-export 'components/selection_controls/selection_controls.dart';
-export 'components/slider/slider.dart';
-export 'components/snackbar/snackbar.dart';
-export 'components/stepper/stepper.dart';
-export 'components/tabs/tabs.dart';
-export 'components/text_field/text_field.dart';
-export 'components/time_picker/time_picker.dart';
-export 'components/select/select_tokens.dart';
-export 'components/select/giro_select.dart';
-export 'components/tooltips/tooltips.dart';
+// Componentes do Giro.
+export 'src/components/autocomplete/giro_autocomplete.dart';
+export 'src/components/avatar/giro_avatar.dart';
+export 'src/components/bottom_sheet/giro_bottom_sheet.dart';
+export 'src/components/buttons/giro_button.dart';
+export 'src/components/callout/giro_callout.dart';
+export 'src/components/card/giro_card.dart';
+export 'src/components/dialogs/giro_dialog.dart';
+export 'src/components/drawer/giro_drawer.dart';
+export 'src/components/file_upload/giro_file_upload.dart';
+export 'src/components/filter/giro_filter.dart';
+export 'src/components/list_item/giro_expansion_tile.dart';
+export 'src/components/menu/giro_menu.dart';
+export 'src/components/popover/giro_popover.dart';
+export 'src/components/quantity/giro_quantity.dart';
+export 'src/components/search/giro_search.dart';
+export 'src/components/select/giro_select.dart';
+export 'src/components/table/giro_table_pagination.dart';
+export 'src/components/text_area/giro_text_area.dart';
+export 'src/components/text_field/giro_text_field.dart';
+export 'src/components/toast/giro_toast.dart';
+export 'src/components/verification_code/giro_verification_code.dart';
+export 'src/types/giro_types.dart';

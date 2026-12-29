@@ -4,7 +4,11 @@
  * tipográfica. Por padrão os mesmos valores valem nos dois temas; opcionalmente, o tema
  * escuro tem valores próprios. Editada no Playground de temas (/temas), salva no navegador
  * e aplicada no Hub inteiro (script inline do Layout + BrandFab).
+ *
+ * O contrato (escalas, passos, valores do Giro, pares de contraste, fonte) vem do
+ * @giro-ds/tokens (src/brand/contract.json), o mesmo que gera o GiroBrand do Flutter.
  */
+import contract from '@giro-ds/tokens/build/brand/contract.json';
 
 // Mesma chave do antigo apps/theme-playground: quem já gerou uma marca não a perde.
 export const BRAND_KEY = 'giro-playground-brand';
@@ -18,7 +22,7 @@ export const BRAND_EVENT = 'giro-brand-change';
  * Versão do contrato de marca (README do @giro-ds/tokens). Mudou a lista de tokens → nova
  * versão. A 3 incluiu as escalas de feedback e o bloco opcional do tema escuro.
  */
-export const BRAND_CONTRACT_VERSION = 3;
+export const BRAND_CONTRACT_VERSION = contract.version;
 
 export type ScaleId = 'primary' | 'secondary' | 'success' | 'alert';
 export type StepId = '100' | '300' | '500' | '600' | '700' | '800' | '900' | 'on';
@@ -43,49 +47,18 @@ export interface ScaleDef {
   steps: [StepId, string][];
 }
 
-const BRAND_STEPS: [StepId, string][] = [
-  ['100', 'Fundo suave'],
-  ['300', 'Texto, ícone e borda no escuro'],
-  ['500', 'Principal'],
-  ['600', 'Hover'],
-  ['700', 'Pressionado; fundo suave no escuro'],
-  ['on', 'Texto e ícone sobre a cor'],
-];
-
-export const SCALES: ScaleDef[] = [
-  { id: 'primary', title: 'Primária', kind: 'brand', steps: BRAND_STEPS },
-  { id: 'secondary', title: 'Secundária', kind: 'brand', steps: BRAND_STEPS },
-  {
-    id: 'success',
-    title: 'Sucesso',
-    kind: 'feedback',
-    steps: [
-      ['100', 'Fundo suave'],
-      ['300', 'Texto e ícone no escuro'],
-      ['500', 'Fundo de destaque'],
-      ['700', 'Tom escuro'],
-      ['800', 'Texto e ícone no claro'],
-      ['900', 'Fundo suave no escuro'],
-    ],
-  },
-  {
-    id: 'alert',
-    title: 'Alerta',
-    kind: 'feedback',
-    steps: [
-      ['100', 'Fundo suave'],
-      ['300', 'Texto, ícone e ação no escuro'],
-      ['500', 'Ação no claro'],
-      ['700', 'Texto e ícone no claro; fundo de destaque'],
-    ],
-  },
-];
+export const SCALES: ScaleDef[] = contract.scales.map((scale) => ({
+  id: scale.id as ScaleId,
+  title: scale.title,
+  kind: scale.kind as ScaleDef['kind'],
+  steps: scale.steps.map(({ step, role }): [StepId, string] => [step as StepId, role]),
+}));
 export const BRAND_SCALES = SCALES.filter((def) => def.kind === 'brand');
 export const FEEDBACK_SCALES = SCALES.filter((def) => def.kind === 'feedback');
 export const scaleDef = (id: ScaleId) => SCALES.find((def) => def.id === id)!;
 
 /** Família padrão do Giro (já carregada pelo giro-tokens.css). */
-export const GIRO_FONT: BrandFont = { family: 'Figtree', googleFonts: true };
+export const GIRO_FONT: BrandFont = { family: contract.font.family, googleFonts: true };
 
 /** Fontes do Google Fonts com os 3 pesos usados pelo Giro (400, 500 e 700). */
 export const FONT_OPTIONS = [
@@ -103,33 +76,34 @@ export const FONT_OPTIONS = [
   'Manrope',
   'Rubik',
 ];
-const FONT_WEIGHTS = '400;500;700';
+const FONT_WEIGHTS = contract.font.weights.join(';');
 const FONT_NAME = /^[A-Za-z0-9][A-Za-z0-9 -]*$/;
 
-/** Valores do Giro (iguais aos tokens core do @giro-ds/tokens). */
-export const GIRO_PALETTE: Palette = {
-  primary: { 100: '#CADAFF', 300: '#4F83FB', 500: '#3B45F2', 600: '#3032D6', 700: '#0D1874', on: '#FFFFFF' },
-  secondary: { 100: '#EEFFD8', 300: '#D3FF9A', 500: '#8CD92A', 600: '#7FC721', 700: '#549500', on: '#111119' },
-  success: { 100: '#C1FAE6', 300: '#6CF4C3', 500: '#0AED9B', 700: '#0AB16B', 800: '#0C784B', 900: '#0A4D33' },
-  alert: { 100: '#FFC7D8', 300: '#FF7495', 500: '#E81E42', 700: '#B4052F' },
-};
+/** Valores do Giro (os tokens core do @giro-ds/tokens). */
+export const GIRO_PALETTE = Object.fromEntries(
+  contract.scales.map((scale) => [scale.id, Object.fromEntries(scale.steps.map(({ step, giro }) => [step, giro]))]),
+) as Palette;
 
 export const GIRO_BRAND: Brand = { ...GIRO_PALETTE, font: GIRO_FONT, dark: null };
 
-/** Fundos de página dos dois temas (background.default) e cores fixas sobre feedback. */
-export const PAGE_BACKGROUND: Record<Theme, string> = { light: '#FFFFFF', dark: '#111119' };
+/** Fundos de página dos dois temas (background.default). */
+export const PAGE_BACKGROUND: Record<Theme, string> = contract.background;
+/** Candidatos ao "on" gerado (o de maior contraste sobre o 500). */
 const ON_CANDIDATES = ['#FFFFFF', '#111119'];
-/** text.onSuccess e text.onAlert: semânticos fixos, fora do contrato. */
-const ON_SUCCESS = '#111119';
-const ON_ALERT = '#FFFFFF';
-/** text.primary nos dois temas: o texto de chip e callout sobre os fundos suaves. */
-const TEXT_PRIMARY: Record<Theme, string> = { light: '#111119', dark: '#FFFFFF' };
-export const MIN_CONTRAST = 4.5;
+export const MIN_CONTRAST = contract.minContrast;
 
 export const HEX = /^#[0-9a-f]{6}$/i;
 
-export const cssVar = (scale: ScaleId, step: StepId | string) =>
-  scaleDef(scale).kind === 'brand' ? `--color-brand-${scale}-${step}` : `--color-feedback-${scale}-${step}`;
+const CSS_VARS = Object.fromEntries(
+  contract.scales.map((scale) => [scale.id, Object.fromEntries(scale.steps.map(({ step, cssVar }) => [step, cssVar]))]),
+) as Record<ScaleId, Record<string, string>>;
+export const cssVar = (scale: ScaleId, step: StepId | string) => CSS_VARS[scale][step];
+
+const DART_NAMES = Object.fromEntries(
+  contract.scales.map((scale) => [scale.id, Object.fromEntries(scale.steps.map(({ step, dart }) => [step, dart]))]),
+) as Record<ScaleId, Record<string, string>>;
+/** Campo do GiroBrand (Flutter) de um passo: `brandPrimary500`. */
+export const dartField = (scale: ScaleId, step: StepId | string) => DART_NAMES[scale][step];
 
 const cloneScale = (scale: Scale) => ({ ...scale });
 export const clonePalette = (palette: Palette): Palette => ({
@@ -218,6 +192,31 @@ export function brandBlocks(brand: Brand, selectors = { root: ':root', dark: '[d
     `${selectors.root} {\n${light.join('\n')}\n}\n`,
     ...(dark.length ? [`\n${selectors.dark} {\n${dark.join('\n')}\n}\n`] : []),
   ].join('');
+}
+
+const dartColor = (hex: string) => `Color(0xFF${hex.slice(1).toUpperCase()})`;
+
+/**
+ * O GiroBrand do Flutter, com a mesma regra do CSS: a escala da marca vai inteira, feedback
+ * só quando difere do Giro, e o escuro (GiroBrandDark) só com o que muda.
+ */
+export function brandDartConst(brand: Brand, name = 'appBrand') {
+  const isBrandScale = (scale: ScaleId) => scaleDef(scale).kind === 'brand';
+  const fields = (palette: Palette, keep: (scale: ScaleId, step: StepId) => boolean, indent: string) =>
+    SCALES.flatMap(({ id, steps }) =>
+      steps.filter(([step]) => keep(id, step)).map(([step]) => `${indent}${dartField(id, step)}: ${dartColor(palette[id][step])},`),
+    );
+  const lines = fields(
+    brand,
+    (scale, step) => isBrandScale(scale) || brand[scale][step].toUpperCase() !== GIRO_PALETTE[scale][step],
+    '  ',
+  );
+  if (!isDefaultFont(brand.font)) lines.push(`  fontFamily: '${brand.font.family.trim()}',`);
+  const dark = brand.dark
+    ? fields(brand.dark, (scale, step) => brand.dark![scale][step].toUpperCase() !== brand[scale][step].toUpperCase(), '    ')
+    : [];
+  if (dark.length) lines.push('  dark: GiroBrandDark(', ...dark, '  ),');
+  return `const ${name} = GiroBrand(\n${lines.join('\n')}\n);\n`;
 }
 
 /** Cada tema num pedaço da página (amostra lado a lado): a paleta inteira de cada um. */
@@ -315,39 +314,23 @@ export interface ContrastCheck {
   theme: Theme;
 }
 
-type CheckDef = [label: string, theme: Theme | 'both', fg: (s: Scale) => string, bg: (s: Scale) => string];
+/** Um lado do par: um passo da escala ("500") ou um papel semântico fixo, com a cor de cada tema. */
+type CheckSide = string | Record<Theme, string>;
+interface CheckDef {
+  label: string;
+  theme: Theme | 'both';
+  fg: CheckSide;
+  bg: CheckSide;
+}
 
 /** Pares que cada escala precisa sustentar (mínimo 4,5:1, texto normal), por tema. */
-const CHECKS: Record<ScaleId, CheckDef[]> = {
-  primary: [
-    ['Botão (on sobre 500)', 'both', (s) => s.on, (s) => s[500]],
-    ['Hover (on sobre 600)', 'both', (s) => s.on, (s) => s[600]],
-    ['Pressionado (on sobre 700)', 'both', (s) => s.on, (s) => s[700]],
-    ['Texto de marca (500 sobre o fundo)', 'light', (s) => s[500], () => PAGE_BACKGROUND.light],
-    ['Texto de marca (300 sobre o fundo)', 'dark', (s) => s[300], () => PAGE_BACKGROUND.dark],
-    ['Chip e aviso (texto sobre o 100)', 'light', () => TEXT_PRIMARY.light, (s) => s[100]],
-    ['Chip e aviso (texto sobre o 700)', 'dark', () => TEXT_PRIMARY.dark, (s) => s[700]],
-  ],
-  secondary: [
-    ['Botão (on sobre 500)', 'both', (s) => s.on, (s) => s[500]],
-    ['Hover (on sobre 600)', 'both', (s) => s.on, (s) => s[600]],
-    ['Pressionado (on sobre 700)', 'both', (s) => s.on, (s) => s[700]],
-  ],
-  success: [
-    ['Texto sobre sucesso (escuro sobre 500)', 'both', () => ON_SUCCESS, (s) => s[500]],
-    ['Texto de sucesso (800 sobre o fundo)', 'light', (s) => s[800], () => PAGE_BACKGROUND.light],
-    ['Texto de sucesso (300 sobre o fundo)', 'dark', (s) => s[300], () => PAGE_BACKGROUND.dark],
-    ['Chip e aviso (texto sobre o 100)', 'light', () => TEXT_PRIMARY.light, (s) => s[100]],
-    ['Chip e aviso (texto sobre o 900)', 'dark', () => TEXT_PRIMARY.dark, (s) => s[900]],
-  ],
-  alert: [
-    ['Texto sobre alerta (branco sobre 700)', 'both', () => ON_ALERT, (s) => s[700]],
-    ['Texto de alerta (700 sobre o fundo)', 'light', (s) => s[700], () => PAGE_BACKGROUND.light],
-    ['Texto de alerta (300 sobre o fundo)', 'dark', (s) => s[300], () => PAGE_BACKGROUND.dark],
-    ['Chip e aviso (texto sobre o 100)', 'light', () => TEXT_PRIMARY.light, (s) => s[100]],
-    ['Chip e aviso (texto sobre o 700)', 'dark', () => TEXT_PRIMARY.dark, (s) => s[700]],
-  ],
-};
+const CHECKS = Object.fromEntries(contract.scales.map((scale) => [scale.id, scale.checks])) as Record<
+  ScaleId,
+  CheckDef[]
+>;
+
+const sideColor = (side: CheckSide, colors: Scale, theme: Theme) =>
+  typeof side === 'string' ? colors[side] : side[theme];
 
 export const THEME_LABEL: Record<Theme, string> = { light: 'claro', dark: 'escuro' };
 
@@ -356,17 +339,18 @@ export const THEME_LABEL: Record<Theme, string> = { light: 'claro', dark: 'escur
  * vezes, cada um com os valores do seu tema.
  */
 export function contrastChecks(brand: Brand, scale: ScaleId): ContrastCheck[] {
-  return CHECKS[scale].flatMap(([label, theme, fg, bg]) => {
+  return CHECKS[scale].flatMap(({ label, theme, fg, bg }) => {
     const themes: Theme[] = theme === 'both' ? (brand.dark ? ['light', 'dark'] : ['light']) : [theme];
     return themes.map((t) => {
       const colors = paletteFor(brand, t)[scale];
+      const [fgColor, bgColor] = [sideColor(fg, colors, t), sideColor(bg, colors, t)];
       // Um par que vale igual nos dois temas não leva o nome do tema.
       const bothThemes = theme === 'both' && !brand.dark;
       return {
         label: bothThemes ? label : `${label} · ${THEME_LABEL[t]}`,
-        fg: fg(colors),
-        bg: bg(colors),
-        ratio: contrast(fg(colors), bg(colors)),
+        fg: fgColor,
+        bg: bgColor,
+        ratio: contrast(fgColor, bgColor),
         theme: t,
       };
     });

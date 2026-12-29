@@ -1,0 +1,276 @@
+{
+  "components": {
+    "AppBar": {
+      "status": "theme",
+      "widget": "AppBar",
+      "flutterOnly": true,
+      "widgetbook": "componentes/appbar/playground",
+      "readme": "lib/src/components/app_bar/README.md"
+    },
+    "Autocomplete": {
+      "status": "giro",
+      "widget": "GiroAutocomplete",
+      "replaces": ["Autocomplete"],
+      "flutterOnly": true,
+      "widgetbook": "componentes/autocomplete/playground",
+      "readme": "lib/src/components/autocomplete/README.md"
+    },
+    "Avatar": {
+      "status": "giro",
+      "widget": "GiroAvatar",
+      "replaces": ["CircleAvatar"],
+      "widgetbook": "componentes/avatar/playground",
+      "readme": "lib/src/components/avatar/README.md"
+    },
+    "Badge": {
+      "status": "theme",
+      "widget": "Badge",
+      "widgetbook": "componentes/badge/playground",
+      "readme": "lib/src/components/badge/README.md"
+    },
+    "BottomSheet": {
+      "status": "giro",
+      "widget": "GiroBottomSheet",
+      "flutterOnly": true,
+      "replaces": ["showModalBottomSheet"],
+      "widgetbook": "componentes/bottomsheet/playground",
+      "readme": "lib/src/components/bottom_sheet/README.md"
+    },
+    "Button": {
+      "status": "giro",
+      "widget": "GiroButton",
+      "replaces": ["ElevatedButton", "FilledButton", "OutlinedButton", "TextButton", "IconButton", "FloatingActionButton"],
+      "widgetbook": "componentes/button/playground",
+      "readme": "lib/src/components/buttons/README.md"
+    },
+    "Calendar": {
+      "status": "missing"
+    },
+    "Callout": {
+      "status": "giro",
+      "widget": "GiroCallout",
+      "replaces": ["MaterialBanner"],
+      "widgetbook": "componentes/callout/playground",
+      "readme": "lib/src/components/callout/README.md"
+    },
+    "Card": {
+      "status": "giro",
+      "widget": "GiroCard",
+      "replaces": ["Card"],
+      "widgetbook": "componentes/card/playground",
+      "readme": "lib/src/components/card/README.md"
+    },
+    "Checkbox": {
+      "status": "theme",
+      "widget": "Checkbox",
+      "widgetbook": "componentes/checkbox/playground",
+      "readme": "lib/src/components/checkbox/README.md"
+    },
+    "Chips": {
+      "status": "theme",
+      "widget": "Chip",
+      "widgetbook": "componentes/chips/playground",
+      "readme": "lib/src/components/chips/README.md"
+    },
+    "Container": {
+      "status": "missing"
+    },
+    "DatePicker": {
+      "status": "theme",
+      "widget": "showDatePicker",
+      "widgetbook": "componentes/datepicker/playground",
+      "readme": "lib/src/components/date_picker/README.md"
+    },
+    "Dialog": {
+      "status": "giro",
+      "widget": "GiroDialog",
+      "replaces": ["AlertDialog", "SimpleDialog"],
+      "widgetbook": "componentes/dialog/playground",
+      "readme": "lib/src/components/dialogs/README.md"
+    },
+    "Divider": {
+      "status": "theme",
+      "widget": "Divider",
+      "flutterOnly": true,
+      "widgetbook": "componentes/divider/playground",
+      "readme": "lib/src/components/divider/README.md"
+    },
+    "Drawer": {
+      "status": "giro",
+      "widget": "GiroDrawer",
+      "widgetbook": "componentes/drawer/playground",
+      "readme": "lib/src/components/drawer/README.md"
+    },
+    "FileUpload": {
+      "status": "giro",
+      "widget": "GiroFileUpload",
+      "widgetbook": "componentes/fileupload/playground",
+      "readme": "lib/src/components/file_upload/README.md"
+    },
+    "Filter": {
+      "status": "giro",
+      "widget": "GiroFilter",
+      "widgetbook": "componentes/filter/playground",
+      "readme": "lib/src/components/filter/README.md"
+    },
+    "ListItem": {
+      "status": "theme",
+      "widget": "ListTile",
+      "replaces": ["ExpansionPanelList", "ExpansionTile"],
+      "replacedBy": { "ExpansionPanelList": "GiroExpansionTile", "ExpansionTile": "GiroExpansionTile" },
+      "widgetbook": "componentes/listitem/playground",
+      "readme": "lib/src/components/list_item/README.md"
+    },
+    "Menu": {
+      "status": "giro",
+      "widget": "GiroMenu",
+      "replaces": ["PopupMenuButton"],
+      "widgetbook": "componentes/menu/playground",
+      "readme": "lib/src/components/menu/README.md"
+    },
+    "Modal": {
+      "status": "missing"
+    },
+    "NavigationBar": {
+      "status": "theme",
+      "widget": "NavigationBar",
+      "flutterOnly": true,
+      "widgetbook": "componentes/navigationbar/playground",
+      "readme": "lib/src/components/navigation_bar/README.md"
+    },
+    "NavigationDrawer": {
+      "status": "theme",
+      "widget": "NavigationDrawer",
+      "flutterOnly": true,
+      "widgetbook": "componentes/navigationdrawer/playground",
+      "readme": "lib/src/components/navigation_drawer/README.md"
+    },
+    "NavigationRail": {
+      "status": "theme",
+      "widget": "NavigationRail",
+      "flutterOnly": true,
+      "widgetbook": "componentes/navigationrail/playground",
+      "readme": "lib/src/components/navigation_rail/README.md"
+    },
+    "Popover": {
+      "status": "giro",
+      "widget": "GiroPopover",
+      "widgetbook": "componentes/popover/playground",
+      "readme": "lib/src/components/popover/README.md"
+    },
+    "ProgressIndicator": {
+      "status": "theme",
+      "widget": "LinearProgressIndicator",
+      "flutterOnly": true,
+      "widgetbook": "componentes/progressindicator/playground",
+      "readme": "lib/src/components/progress_indicator/README.md"
+    },
+    "Quantity": {
+      "status": "giro",
+      "widget": "GiroQuantity",
+      "widgetbook": "componentes/quantity/playground",
+      "readme": "lib/src/components/quantity/README.md"
+    },
+    "Radio": {
+      "status": "theme",
+      "widget": "Radio",
+      "widgetbook": "componentes/radio/playground",
+      "readme": "lib/src/components/radio/README.md"
+    },
+    "Search": {
+      "status": "giro",
+      "widget": "GiroSearch",
+      "replaces": ["SearchBar"],
+      "widgetbook": "componentes/search/playground",
+      "readme": "lib/src/components/search/README.md"
+    },
+    "Select": {
+      "status": "giro",
+      "widget": "GiroSelect",
+      "replaces": ["DropdownButton", "DropdownButtonFormField", "DropdownMenu"],
+      "widgetbook": "componentes/select/playground",
+      "readme": "lib/src/components/select/README.md"
+    },
+    "Slider": {
+      "status": "theme",
+      "widget": "Slider",
+      "flutterOnly": true,
+      "widgetbook": "componentes/slider/playground",
+      "readme": "lib/src/components/slider/README.md"
+    },
+    "Switch": {
+      "status": "theme",
+      "widget": "Switch",
+      "widgetbook": "componentes/switch/playground",
+      "readme": "lib/src/components/switch/README.md"
+    },
+    "TabBar": {
+      "status": "theme",
+      "widget": "TabBar",
+      "flutterOnly": true,
+      "widgetbook": "componentes/tabbar/playground",
+      "readme": "lib/src/components/tab_bar/README.md"
+    },
+    "Table": {
+      "status": "theme",
+      "widget": "DataTable",
+      "replaces": ["PaginatedDataTable"],
+      "replacedBy": { "PaginatedDataTable": "GiroTablePagination" },
+      "widgetbook": "componentes/table/playground",
+      "readme": "lib/src/components/table/README.md"
+    },
+    "TextArea": {
+      "status": "giro",
+      "widget": "GiroTextArea",
+      "widgetbook": "componentes/textarea/playground",
+      "readme": "lib/src/components/text_area/README.md"
+    },
+    "TextField": {
+      "status": "giro",
+      "widget": "GiroTextField",
+      "replaces": ["TextField", "TextFormField"],
+      "widgetbook": "componentes/textfield/playground",
+      "readme": "lib/src/components/text_field/README.md"
+    },
+    "TimePicker": {
+      "status": "theme",
+      "widget": "showTimePicker",
+      "flutterOnly": true,
+      "widgetbook": "componentes/timepicker/playground",
+      "readme": "lib/src/components/time_picker/README.md"
+    },
+    "Toast": {
+      "status": "giro",
+      "widget": "GiroToast",
+      "replaces": ["SnackBar"],
+      "widgetbook": "componentes/toast/playground",
+      "readme": "lib/src/components/toast/README.md"
+    },
+    "ToggleButton": {
+      "status": "theme",
+      "widget": "SegmentedButton",
+      "widgetbook": "componentes/togglebutton/playground",
+      "readme": "lib/src/components/toggle_button/README.md"
+    },
+    "Tooltip": {
+      "status": "theme",
+      "widget": "Tooltip",
+      "widgetbook": "componentes/tooltip/playground",
+      "readme": "lib/src/components/tooltip/README.md"
+    },
+    "VerificationCode": {
+      "status": "giro",
+      "widget": "GiroVerificationCode",
+      "widgetbook": "componentes/verificationcode/playground",
+      "readme": "lib/src/components/verification_code/README.md"
+    },
+    "VirtualKeyboard": {
+      "status": "missing"
+    }
+  },
+  "hidden": [
+    "BottomAppBar",
+    "Stepper"
+  ],
+  "flutterOnly": []
+}

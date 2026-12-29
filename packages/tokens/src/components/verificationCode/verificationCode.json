@@ -3,6 +3,8 @@
     "fontFamily": { "value": "{font.family.body}", "type": "fontFamily" },
     "gap":        { "value": "{space.gap.xs}",     "type": "dimension" },
     "input": {
+      "width":       { "value": "40px",                "type": "dimension" },
+      "height":      { "value": "{size.component.lg}", "type": "dimension" },
       "radius":      { "value": "{radius.sm}",           "type": "borderRadius" },
       "fontSize":    { "value": "{font.size.body.md}",   "type": "fontSize" },
       "caretColor":  { "value": "{color.text.brand}",    "type": "color" },

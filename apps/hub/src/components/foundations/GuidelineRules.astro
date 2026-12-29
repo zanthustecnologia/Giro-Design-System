@@ -17,8 +17,8 @@ interface Props {
 
 const rules = GUIDELINES.filter((rule) => rule.page.path.split('#')[0] === Astro.props.path);
 const CODE_THEMES = { light: 'github-light', dark: 'github-dark' } as const;
-/** JSX começa com `<`; o resto é CSS. */
-const lang = (code: string) => (code.trimStart().startsWith('<') ? 'tsx' : 'css');
+/** Dart quando a regra diz; senão, JSX começa com `<` e o resto é CSS. */
+const lang = (rule: (typeof rules)[number], code: string) => rule.lang ?? (code.trimStart().startsWith('<') ? 'tsx' : 'css');
 ---
 
 {
@@ -39,10 +39,10 @@ const lang = (code: string) => (code.trimStart().startsWith('<') ? 'tsx' : 'css'
           <p class="fsection__text">{rule.rule}</p>
           <div class="dodont">
             <DoDont good={false} kind="code" text="A conferência aponta este trecho.">
-              <Code code={rule.avoid} lang={lang(rule.avoid)} themes={CODE_THEMES} defaultColor={false} />
+              <Code code={rule.avoid} lang={lang(rule, rule.avoid)} themes={CODE_THEMES} defaultColor={false} />
             </DoDont>
             <DoDont good kind="code" text={rule.why}>
-              <Code code={rule.prefer} lang={lang(rule.prefer)} themes={CODE_THEMES} defaultColor={false} />
+              <Code code={rule.prefer} lang={lang(rule, rule.prefer)} themes={CODE_THEMES} defaultColor={false} />
             </DoDont>
           </div>
         </>

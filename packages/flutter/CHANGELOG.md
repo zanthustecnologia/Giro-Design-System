@@ -1,6 +1,4 @@
-﻿# Changelog
-
-All notable changes to the Zanthus Flutter Components package will be documented in this file.
+﻿# flutter_giro
 
 ## [0.5.0] - 2026-11-10
 

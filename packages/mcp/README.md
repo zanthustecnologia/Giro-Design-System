@@ -14,7 +14,8 @@ Model Context Protocol (MCP) server for Giro Design System — enables AI tools 
 | `find-giro-component` | Semantic search for components by description in PT-BR or EN |
 | `review-giro-usage` | Analyzes a JSX/TSX snippet for imports that `@giro-ds/react` does not export, invalid props, missing required props, outdated patterns and the guidelines checked in code (button text, field labels, icon-only button names) |
 | `review-giro-css` | Audits CSS/SCSS or inline `style={{}}` for hardcoded values, legacy tokens and core tokens, suggesting the semantic token for the role |
-| `review-giro-file` | Reviews a whole file (props, deprecated APIs and CSS) and returns a corrected version |
+| `review-giro-dart` | Audits a Dart (Flutter) snippet: hardcoded colors and lengths (with the Dart token name to use), Material icons, Material widgets where Giro has its own, and a `MaterialApp` without `applyGiroTheme` |
+| `review-giro-file` | Reviews a whole file (props, deprecated APIs and CSS; for `.dart`, the Dart rules) and returns a corrected version for React |
 | `resolve-giro-token` | Returns the most suitable tokens for a design intent (e.g. `"error color"`, `"large spacing"`) |
 | `generate-giro-component` | Generates a ready-to-use JSX/TSX snippet from a description in PT-BR or EN |
 | `get-giro-system-prompt` | Returns a system prompt that makes any AI aware of Giro DS |
@@ -181,7 +182,7 @@ pnpm --filter @giro-ds/mcp build
 
 ### Generate token data
 
-Token data is auto-generated from the `@giro-ds/tokens` CSS build output: the semantic tokens (`semantic.css`), with their references to the core tokens resolved to the final light theme value. Core and legacy token names are kept only so the CSS review can flag them.
+Token data is auto-generated from the `@giro-ds/tokens` CSS build output: the semantic tokens (`semantic.css`), with their references to the core tokens resolved to the final light theme value. Each token also carries its Flutter (Dart) name, read from `build/dart/names.json`, which the Dart generator writes. Core and legacy token names are kept only so the CSS review can flag them.
 
 ```bash
 pnpm --filter @giro-ds/tokens build

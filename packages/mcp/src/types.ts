@@ -15,6 +15,31 @@ export interface ComponentType {
   props: ComponentProp[];
 }
 
+/**
+ * Situação de um componente do Giro no Flutter: `giro` (componente próprio), `theme` (widget do
+ * Material com o tema do Giro), `material` (widget do Material, ainda sem o visual do Giro) ou
+ * `missing`.
+ */
+export type FlutterStatus = 'giro' | 'theme' | 'material' | 'missing';
+
+export interface FlutterComponent {
+  status: FlutterStatus;
+  /** Widget a usar hoje. */
+  widget?: string;
+  /** Componente do Giro que só existe no Flutter (sem React nem Storybook). */
+  flutterOnly?: boolean;
+  /** Widgets do Material que o componente substitui (em `giro` e `theme`): o flutter_giro não os exporta e a revisão de Dart aponta o uso deles. */
+  replaces?: string[];
+  /** O widget do Giro de um substituído, quando não é o `widget` (ExpansionTile → GiroExpansionTile). */
+  replacedBy?: Record<string, string>;
+  /** Caminho do caso de uso no Widgetbook. */
+  widgetbook?: string;
+  /** README do componente, no pacote Flutter. */
+  readme?: string;
+  /** Exemplo em Dart, da seção "Uso" do README. */
+  example?: string;
+}
+
 export interface ComponentMetadata {
   name: string;
   description: string;
@@ -35,6 +60,8 @@ export interface DesignToken {
   /** Referência ao token core, como no CSS (ex.: var(--color-neutral-900)). */
   ref?: string;
   category: string;
+  /** Como ler o token no Flutter (ex.: `GiroColorScheme.of(context).textPrimary`). Sem nome: não existe no Dart. */
+  dart?: string;
 }
 
 /** Standard return shape for all MCP tool handlers. */

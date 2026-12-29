@@ -6,12 +6,14 @@
     "border":      { "value": "{color.border.default}",  "type": "color" },
     "gap":         { "value": "{space.gap.md}",          "type": "dimension" },
     "padding":     { "value": "{space.inset.md}",        "type": "dimension" },
+    "minWidth":    { "value": "200px",                   "type": "dimension" },
     "fontFamily":  { "value": "{font.family.body}",      "type": "fontFamily" },
     "scrollbar": {
       "thumb":      { "value": "{color.border.strong}", "type": "color" },
       "radius":     { "value": "{radius.full}",          "type": "borderRadius" }
     },
     "item": {
+      "height":            { "value": "{size.component.lg}",    "type": "dimension" },
       "color":             { "value": "{color.text.primary}",   "type": "color" },
       "colorDisabled":     { "value": "{color.text.disabled}",  "type": "color" },
       "iconColor":         { "value": "{color.icon.primary}",   "type": "color" },

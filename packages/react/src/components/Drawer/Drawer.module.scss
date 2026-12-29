@@ -14,7 +14,7 @@
   visibility: hidden;
   pointer-events: none;
   &--visible {
-    opacity: 0.3;
+    opacity: var(--opacity-scrim, 0.3);
     visibility: visible;
     pointer-events: auto;
   }

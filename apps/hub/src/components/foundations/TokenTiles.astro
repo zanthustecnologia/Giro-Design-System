@@ -3,7 +3,7 @@
  * Grade de cards com uma prévia desenhada com o próprio token: raio, borda, sombra e
  * opacidade. Cada card traz nome (com copiar), valor e a descrição do README.
  */
-import { describe, group, resolvedValue, type Layer, type Token } from '../../lib/tokens';
+import { dartName, describe, group, resolvedValue, type Layer, type Token } from '../../lib/tokens';
 import CopyButton from './CopyButton.astro';
 import '../../styles/token-table.css';
 
@@ -54,6 +54,7 @@ const display = (token: Token, value: string) =>
             <code class="tname__path">{token.path}</code>
             <CopyButton path={token.path} />
           </span>
+          {dartName(token.path) && <span class="tname__dart">Flutter <code>{dartName(token.path)}</code></span>}
           <span class="cval__hex">{display(token, value)}</span>
           {text && <p class="ttile__text">{text}</p>}
         </div>

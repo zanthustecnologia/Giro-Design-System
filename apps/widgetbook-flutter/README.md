@@ -1,177 +1,46 @@
-# Storybook Flutter
+# Widgetbook do Giro
 
-Widgetbook showcase for Zanthus Design System - Material 3 Pure Components.
+Catálogo interativo do `flutter_giro`. Publicado no Hub em `/widgetbook/`.
 
-## Overview
+## Como está organizado
 
-This app uses [Widgetbook](https://widgetbook.io/) to provide an interactive catalog of all 37+ Material 3 Flutter components organized by category.
+Ao abrir, a página inicial ([`lib/docs/home_page.dart`](lib/docs/home_page.dart)) mostra a versão do pacote, o import e o que cada story traz.
 
-## Components Included
+Em **Componentes** ficam os componentes do Giro, com os nomes do catálogo ([`components.json`](../../packages/flutter/components.json)). Cada um abre no **Playground**, seguido do **Uso** e das **Variações**. Widget do Material que não foi integrado ao Giro não entra.
 
-### Actions (4)
-- Buttons (ElevatedButton, FilledButton, OutlinedButton, TextButton)
-- FAB (FloatingActionButton - all variants)
-- IconButton (standard, filled, filledTonal, outlined)
-- SegmentedButton
+Na barra lateral dá para trocar o tema (Giro claro e escuro, marca de exemplo), o aparelho e a escala do texto. Em **Semantics**, o Widgetbook mostra o que o leitor de tela anuncia de cada elemento.
 
-### Communication (4)
-- Dialogs (AlertDialog, SimpleDialog)
-- SnackBar
-- Banner
-- Progress (Circular & Linear)
+## Playground
 
-### Containment (4)
-- Cards (Card, Card.filled, Card.outlined)
-- BottomSheet
-- Drawer
-- Dividers (Horizontal & Vertical)
+O Playground tem um knob para cada parâmetro do componente, com o nome do parâmetro como rótulo: é o que se escreve no código. A descrição, quando há, explica o que o parâmetro faz.
 
-### Navigation (6)
-- AppBar
-- NavigationBar & BottomNavigationBar
-- NavigationRail
-- Tabs
-- SearchBar
+As outras stories mostram variações e exemplos de uso.
 
-### Selection (8)
-- Selection Controls (Checkbox, Switch, Radio)
-- Chips (all 5 variants)
-- Slider (Slider & RangeSlider)
-- Dropdown
-- PopupMenu
-- DatePicker
-- TimePicker
-- Menu & Autocomplete
+## Uso
 
-### Input (2)
-- TextField (all variants)
-- Form
+O Uso mostra para que serve o componente, o código de exemplo (com o botão de copiar) e o link para o componente no Hub. Publicado no Hub, o link é relativo (abre o Hub do mesmo endereço, inclusive em homologação); rodando local, vai para o `site` do Hub. Nada ali é escrito à mão: [`scripts/generate-docs.mjs`](scripts/generate-docs.mjs) gera [`lib/generated/catalog.g.dart`](lib/generated/catalog.g.dart) a partir de:
 
-### Data Display (7)
-- ListTile (all variants)
-- Badge
-- Avatar
-- Tooltip
-- DataTable
-- Stepper
-- Expansion
+- o resumo do card do Hub ([`apps/hub/src/data/components.ts`](../../apps/hub/src/data/components.ts));
+- os blocos `dart` da seção "Uso" do README do componente;
+- a versão do pacote e o endereço do Hub.
 
-### Layout & Feedback (2)
-- Scaffold
-- ButtonBar
-- RefreshIndicator
+O gerador roda antes de `lint`, `test` e `build-widgetbook`. Para mudar o texto ou o exemplo, mude a fonte e rode `pnpm --filter widgetbook-flutter generate-docs`; o arquivo gerado vai para o git.
 
-**Total: 23 stories showcasing 37+ Material 3 components**
+## Adicionar um componente
 
-## Features
+1. Crie a story em `lib/stories/<componente>/`, com o nome do catálogo e o Playground primeiro.
+2. Coloque-a em `giroDirectories()`, em [`lib/main.dart`](lib/main.dart).
+3. No `components.json`, aponte `readme` para o README, que precisa de uma seção "Uso" com um bloco `dart`, e `widgetbook` para `componentes/<nome em minúsculas>/playground`.
 
-- 📱 Interactive component showcase
-- 🎨 Material 3 theme switcher (Light/Dark)
-- 📐 Device frame preview (iPhone, Android, Desktop)
-- 🔍 Text scale testing (1x, 1.5x, 2x)
-- ⚙️ Interactive knobs for component customization
-- 📂 Organized by Material Design categories
+O teste [`test/catalog_test.dart`](test/catalog_test.dart) confere os três passos e o Uso: o Hub e o MCP abrem o Widgetbook por esse caminho.
 
-## Running the App
+## Comandos
 
-### Prerequisites
-
-- Flutter SDK 3.0.0 or higher
-- Dart SDK 3.0.0 or higher
-
-### Install Dependencies
+Da raiz do monorepo:
 
 ```bash
-flutter pub get
+pnpm widgetbook                                   # abre no Chrome
+pnpm --filter widgetbook-flutter build-widgetbook # build publicado no Hub
 ```
 
-### Run the App
-
-```bash
-flutter run
-```
-
-For web:
-
-```bash
-flutter run -d chrome
-```
-
-## Building for Production
-
-### Web
-
-```bash
-flutter build web
-```
-
-### iOS
-
-```bash
-flutter build ios
-```
-
-### Android
-
-```bash
-flutter build apk
-```
-
-## Available Components
-
-- Avatar
-- Badge
-- Button
-- Card
-- Checkbox
-- Chip
-- Dialog
-- Divider
-- Dropdown
-- Icon Button
-- Input
-- List Item
-- Radio
-- Select
-- Switch
-- Text
-- Tooltip
-
-## Development
-
-### Adding New Stories
-
-1. Create a new story file in `lib/stories/`
-2. Import it in `lib/main.dart`
-3. Add it to the Widgetbook directories
-
-Example:
-
-```dart
-// lib/stories/my_component_story.dart
-import 'package:flutter/material.dart';
-import 'package:widgetbook/widgetbook.dart';
-import 'package:zanthus_flutter/zanthus_flutter.dart';
-
-Widget myComponentStory(BuildContext context) {
-  return Center(
-    child: MyComponent(),
-  );
-}
-```
-
-## Structure
-
-```
-lib/
-├── main.dart           # Widgetbook app setup
-└── stories/            # Component stories
-    ├── avatar_story.dart
-    ├── badge_story.dart
-    ├── button_story.dart
-    └── ...
-```
-
-## License
-
-See LICENSE file in the repository root.
+Na pasta do app: `flutter analyze` e `flutter test`.

@@ -39,7 +39,7 @@ const INTRO_KEY = 'giro-ai-intro';
 const STALE_KEY = 'giro-ai-stale';
 
 export interface AiFabProps {
-  versions: { react: string; tokens: string };
+  versions: { react: string; tokens: string; flutter: string };
   /** A página aberta, quando ela tem versão em markdown. */
   page?: { title: string; markdown: string };
 }
@@ -614,7 +614,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
                         <span>
                           {fact.kind === 'flutter'
                             ? VOICE.flutter(fact.component, fact.status, fact.widget)
-                            : `@giro-ds/react ${versions.react} · @giro-ds/tokens ${versions.tokens}`}
+                            : `@giro-ds/react ${versions.react} · @giro-ds/tokens ${versions.tokens} · flutter_giro ${versions.flutter}`}
                         </span>
                         <a href={fact.href}>{fact.kind === 'flutter' ? 'Catálogo' : 'Changelog'}</a>
                       </li>
@@ -702,7 +702,7 @@ export default function AiFab({ versions, page }: AiFabProps) {
 
             {/* As versões que a IA recebe. */}
             <footer className="aiconsole__foot">
-              @giro-ds/react {versions.react} · @giro-ds/tokens {versions.tokens}
+              @giro-ds/react {versions.react} · @giro-ds/tokens {versions.tokens} · flutter_giro {versions.flutter}
             </footer>
           </div>
         </div>

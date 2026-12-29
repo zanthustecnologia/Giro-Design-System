@@ -19,6 +19,7 @@ import {
   MIN_CONTRAST,
   SCALES,
   brandBlocks,
+  brandDartConst,
   clonePalette,
   cloneBrand,
   contrastChecks,
@@ -42,13 +43,24 @@ import {
 
 /* ---------- Arquivos ---------- */
 
-function fileHeader(brand) {
+const headerTitle = () => [
+  'Marca do produto — gerado pelo Giro Theme Playground',
+  `Contrato de marca v${BRAND_CONTRACT_VERSION} · @giro-ds/tokens ${tokensPkg.version} · ${new Date().toISOString().slice(0, 10)}`,
+];
+
+/** O aviso dos pares reprovados, igual no CSS e no Dart. */
+function contrastWarning(brand) {
   const failed = failedChecks(brand);
-  const lines = [
-    'Marca do produto — gerado pelo Giro Theme Playground',
-    `Contrato de marca v${BRAND_CONTRACT_VERSION} · @giro-ds/tokens ${tokensPkg.version} · ${new Date().toISOString().slice(0, 10)}`,
-    'Importe depois de @giro-ds/tokens/build/css/giro-tokens.css',
+  if (!failed.length) return [];
+  return [
+    '',
+    `AVISO: ${failed.length} par(es) abaixo de 4,5:1 de contraste:`,
+    ...failed.map(({ scaleTitle, label, ratio }) => `- ${scaleTitle}: ${label} — ${formatRatio(ratio)}`),
   ];
+}
+
+function fileHeader(brand) {
+  const lines = [...headerTitle(), 'Importe depois de @giro-ds/tokens/build/css/giro-tokens.css'];
   if (brand.dark) {
     lines.push('', 'O tema escuro tem cores próprias: o bloco [data-theme="dark"] traz só o que muda nele.');
   }
@@ -58,10 +70,7 @@ function fileHeader(brand) {
       `Fonte "${brand.font.family.trim()}": o produto carrega os arquivos (@font-face) com os pesos 400, 500 e 700.`,
     );
   }
-  if (failed.length) {
-    lines.push('', `AVISO: ${failed.length} par(es) abaixo de 4,5:1 de contraste:`);
-    failed.forEach(({ scaleTitle, label, ratio }) => lines.push(`- ${scaleTitle}: ${label} — ${formatRatio(ratio)}`));
-  }
+  lines.push(...contrastWarning(brand));
   return `/*\n${lines.map((line) => ` * ${line}`.trimEnd()).join('\n')}\n */\n`;
 }
 
@@ -70,6 +79,26 @@ function brandCss(brand) {
   const fontImport =
     !isDefaultFont(brand.font) && brand.font.googleFonts ? `@import url('${googleFontsUrl(brand.font)}');\n\n` : '';
   return `${fileHeader(brand)}${fontImport}${brandBlocks(brand)}`;
+}
+
+/** A marca no Flutter: o GiroBrand que o app passa para o applyGiroTheme. */
+function brandDart(brand) {
+  const lines = [
+    ...headerTitle(),
+    '',
+    'Use nos dois temas do app:',
+    '  theme: applyGiroTheme(ThemeData.light(), brand: appBrand),',
+    '  darkTheme: applyGiroTheme(ThemeData.dark(), brand: appBrand),',
+  ];
+  if (!isDefaultFont(brand.font)) {
+    lines.push(
+      '',
+      `Fonte "${brand.font.family.trim()}": declare os arquivos no pubspec.yaml do app (fonts:), com os pesos 400, 500 e 700.`,
+    );
+  }
+  lines.push(...contrastWarning(brand));
+  const header = lines.map((line) => `// ${line}`.trimEnd()).join('\n');
+  return `${header}\n\nimport 'package:flutter/painting.dart';\nimport 'package:flutter_giro/flutter_giro.dart';\n\n${brandDartConst(brand)}`;
 }
 
 /** Configuração que reabre no playground para edição. */
@@ -324,7 +353,7 @@ function ContrastSummary({ brand }) {
         </div>
       ))}
       {failed.length > 0 && (
-        <p className="pg-hint">Você pode exportar mesmo assim: o aviso vai como comentário no topo do brand.css.</p>
+        <p className="pg-hint">Você pode exportar mesmo assim: o aviso vai como comentário no topo do brand.css e do giro_brand.dart.</p>
       )}
     </details>
   );
@@ -334,6 +363,7 @@ function ContrastSummary({ brand }) {
 
 const EXPORT_ITEMS = [
   { id: 'css', value: 'css', text: 'Baixar brand.css', subText: 'Vai para o produto', icon: <ArrowDownload16Regular /> },
+  { id: 'dart', value: 'dart', text: 'Baixar giro_brand.dart', subText: 'Vai para o app Flutter', icon: <ArrowDownload16Regular /> },
   { id: 'json', value: 'json', text: 'Baixar brand.json', subText: 'Reabre aqui para ajustar', icon: <ArrowDownload16Regular /> },
   { id: 'copy', value: 'copy', text: 'Copiar CSS', icon: <Copy16Regular /> },
   { id: 'import', value: 'import', text: 'Importar brand.json', icon: <ArrowUpload16Regular /> },
@@ -415,6 +445,7 @@ export default function BrandPanel({ brand, fontError, onChange }) {
       return undefined;
     }
     if (item.value === 'css') downloadFile('brand.css', brandCss(brand), 'text/css');
+    if (item.value === 'dart') downloadFile('giro_brand.dart', brandDart(brand), 'text/plain');
     if (item.value === 'json') downloadFile('brand.json', brandJson(brand), 'application/json');
     if (item.value === 'copy') copyCss();
     return undefined;
@@ -537,8 +568,8 @@ export default function BrandPanel({ brand, fontError, onChange }) {
           </Button>
         </div>
         <p className="pg-hint">
-          O produto importa o <code>brand.css</code> depois do Giro. O <code>brand.json</code> guarda a configuração
-          para reabrir aqui.
+          O produto importa o <code>brand.css</code> depois do Giro; no Flutter, passa o <code>giro_brand.dart</code> para o
+          <code>applyGiroTheme</code>. O <code>brand.json</code> guarda a configuração para reabrir aqui.
         </p>
       </div>
     </aside>

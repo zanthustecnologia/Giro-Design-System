@@ -8,7 +8,7 @@
     "dev:astro": "astro dev --port 4321",
     "build": "astro build",
     "build:site": "pnpm --filter storybook-react build-storybook && pnpm build:widgetbook && astro build",
-    "build:widgetbook": "cd ../widgetbook-flutter && flutter build web --base-href /widgetbook/ --release",
+    "build:widgetbook": "pnpm --filter widgetbook-flutter build-widgetbook",
     "preview": "astro preview",
     "lint": "eslint .",
     "eval:ai": "tsx scripts/ai-eval.ts",

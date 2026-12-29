@@ -1,49 +1,49 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-class _FilterChipState extends StatefulWidget {
-  const _FilterChipState();
+/// As variantes do Chips e o fundo de cada uma.
+enum _Variant { neutral, brand, success, alert }
+
+Color _background(GiroChipsSpec spec, _Variant variant) => switch (variant) {
+      _Variant.neutral => spec.backgroundDefault,
+      _Variant.brand => spec.backgroundBrand,
+      _Variant.success => spec.backgroundSuccess,
+      _Variant.alert => spec.backgroundAlert,
+    };
+
+const _deleteIcon = Icon(FluentIcons.dismiss_circle_16_regular);
+
+class _ChoiceChips extends StatefulWidget {
+  const _ChoiceChips();
 
   @override
-  State<_FilterChipState> createState() => _FilterChipStateState();
+  State<_ChoiceChips> createState() => _ChoiceChipsState();
 }
 
-class _FilterChipStateState extends State<_FilterChipState> {
-  bool _selected = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return FilterChip(
-      label: const Text('Filter'),
-      selected: _selected,
-      onSelected: (value) => setState(() => _selected = value),
-    );
-  }
-}
-
-class _ChoiceChipState extends StatefulWidget {
-  const _ChoiceChipState();
-
-  @override
-  State<_ChoiceChipState> createState() => _ChoiceChipStateState();
-}
-
-class _ChoiceChipStateState extends State<_ChoiceChipState> {
+class _ChoiceChipsState extends State<_ChoiceChips> {
   int _selected = 0;
+  bool _filter = false;
 
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: 8,
-      children: List.generate(3, (index) {
-        return ChoiceChip(
-          label: Text('Choice ${index + 1}'),
-          selected: _selected == index,
-          onSelected: (value) => setState(() => _selected = index),
-        );
-      }),
+      spacing: GiroTokens.spaceGapSm,
+      runSpacing: GiroTokens.spaceGapSm,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (var index = 0; index < 3; index++)
+          ChoiceChip(
+            label: Text('Opção ${index + 1}'),
+            selected: _selected == index,
+            onSelected: (_) => setState(() => _selected = index),
+          ),
+        FilterChip(
+          label: const Text('Filtro'),
+          selected: _filter,
+          onSelected: (value) => setState(() => _filter = value),
+        ),
+      ],
     );
   }
 }
@@ -52,178 +52,81 @@ WidgetbookComponent chipsStory() {
   return WidgetbookComponent(
     name: 'Chips',
     useCases: [
-      // Giro Design System stories
       WidgetbookUseCase(
-        name: 'Default',
+        name: 'Playground',
         builder: (context) {
-          final label = context.knobs.string(label: 'Label', initialValue: 'Etiqueta');
-          final variant = context.knobs.list<String>(
-            label: 'Variant',
-            options: ['neutral', 'brand', 'success', 'alert'],
-            initialOption: 'neutral',
+          final spec = GiroChipsSpec.of(context);
+          final label = context.knobs.string(
+            label: 'label',
+            description: 'Texto do chip: curto, uma ou duas palavras.',
+            initialValue: 'Etiqueta',
           );
-          final disabled = context.knobs.boolean(label: 'Disabled', initialValue: false);
-          final showLeftIcon = context.knobs.boolean(label: 'Left Icon', initialValue: false);
-          final showRightIcon = context.knobs.boolean(label: 'Right Icon', initialValue: false);
-
-          final bg = switch (variant) {
-            'brand'   => GiroTokens.colorBrandPrimaryLight,
-            'success' => GiroTokens.colorFeedbackSuccessLight,
-            'alert'   => GiroTokens.colorFeedbackAlertLight,
-            _         => GiroChipTokens.backgroundColor,
-          };
-
-          final fg = disabled
-              ? GiroChipTokens.disabledLabelColor
-              : GiroChipTokens.labelColor;
-
-          final effectiveBg = disabled ? GiroChipTokens.disabledColor : bg;
-
-          return Center(
-            child: Chip(
-              label: Text(label, style: TextStyle(color: fg)),
-              backgroundColor: effectiveBg,
-              avatar: showLeftIcon
-                  ? Icon(FluentIcons.tag_16_regular, size: GiroChipTokens.iconSize, color: fg)
-                  : null,
-              deleteIcon: showRightIcon
-                  ? Icon(FluentIcons.dismiss_16_regular, size: GiroChipTokens.iconSize, color: fg)
-                  : null,
-              onDeleted: showRightIcon ? () {} : null,
-            ),
+          final variant = context.knobs.object.dropdown<_Variant>(
+            label: 'backgroundColor',
+            description: 'Cor do fundo conforme o sentido: neutral, brand, success ou alert, '
+                'do GiroChipsSpec.',
+            options: _Variant.values,
+            labelBuilder: (value) => value.name,
           );
-        },
-      ),
+          final textColor = context.knobs.colorOrNull(
+            label: 'labelStyle',
+            description: 'Troca a cor do texto e dos ícones. Sem ela, vale a cor do tema.',
+            initialValue: GiroColorScheme.of(context).textPrimary,
+            defaultToNull: true,
+          );
+          final avatar = context.knobs.boolean(
+            label: 'avatar',
+            description: 'Ícone à esquerda do texto.',
+          );
+          final deleteIcon = context.knobs.boolean(
+            label: 'deleteIcon',
+            description: 'Ícone de remover à direita. Aparece junto com onDeleted.',
+          );
+          final enabled = context.knobs.boolean(
+            label: 'isEnabled',
+            description: 'Desligado, o chip fica desabilitado. Só o InputChip tem isEnabled.',
+            initialValue: true,
+          );
 
-      WidgetbookUseCase(
-        name: 'Chip',
-        builder: (context) {
-          final label = context.knobs.string(label: 'Label', initialValue: 'Chip');
-          
-          return Center(
-            child: Chip(
-              label: Text(label),
-              deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
-              onDeleted: () {},
-            ),
+          final color = enabled ? textColor : null;
+          return InputChip(
+            label: Text(label),
+            isEnabled: enabled,
+            backgroundColor: _background(spec, variant),
+            labelStyle: color == null ? null : TextStyle(color: color),
+            avatar: avatar ? Icon(FluentIcons.tag_16_regular, color: color) : null,
+            deleteIcon: deleteIcon ? Icon(FluentIcons.dismiss_circle_16_regular, color: color) : null,
+            onDeleted: deleteIcon ? () {} : null,
           );
         },
       ),
       WidgetbookUseCase(
-        name: 'InputChip',
+        name: 'Variações',
         builder: (context) {
-          return Center(
-            child: InputChip(
-              label: const Text('Input'),
-              avatar: const Icon(FluentIcons.person_16_regular),
-              deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
-              onDeleted: () {},
-              onPressed: () {},
-            ),
+          final spec = GiroChipsSpec.of(context);
+          return Wrap(
+            spacing: GiroTokens.spaceGapSm,
+            runSpacing: GiroTokens.spaceGapMd,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final variant in _Variant.values)
+                Chip(label: Text(variant.name), backgroundColor: _background(spec, variant)),
+              const InputChip(label: Text('disabled'), isEnabled: false),
+              const Chip(avatar: Icon(FluentIcons.tag_16_regular), label: Text('Com ícone')),
+              Chip(label: const Text('Com remover'), deleteIcon: _deleteIcon, onDeleted: () {}),
+              Chip(
+                avatar: const Icon(FluentIcons.tag_16_regular),
+                label: const Text('Ícone e remover'),
+                deleteIcon: _deleteIcon,
+                onDeleted: () {},
+              ),
+            ],
           );
         },
       ),
       WidgetbookUseCase(
-        name: 'ChoiceChip',
-        builder: (context) {
-          return const Center(
-            child: _ChoiceChipState(),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'FilterChip',
-        builder: (context) {
-          return const Center(
-            child: _FilterChipState(),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'ActionChip',
-        builder: (context) {
-          return Center(
-            child: ActionChip(
-              label: const Text('Action'),
-              onPressed: () {},
-              avatar: const Icon(FluentIcons.add_16_regular),
-            ),
-          );
-        },
-      ),
-      WidgetbookUseCase(
-        name: 'All Variants',
-        builder: (context) {
-          return Center(
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                const Chip(label: Text('Chip')),
-                InputChip(label: const Text('Input'), onPressed: () {}),
-                FilterChip(label: const Text('Filter'), onSelected: (v) {}),
-                ChoiceChip(label: const Text('Choice'), selected: true, onSelected: (v) {}),
-                ActionChip(label: const Text('Action'), onPressed: () {}),
-              ],
-            ),
-          );
-        },
-      ),
-
-      // Native Material chips
-      WidgetbookUseCase(
-        name: 'Todas as variantes',
-        builder: (context) {
-          Widget chip(String label, Color bg) => Chip(
-                label: Text(label),
-                backgroundColor: bg,
-              );
-
-          return Center(
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: [
-                chip('Neutral', GiroChipTokens.backgroundColor),
-                chip('Brand', GiroTokens.colorBrandPrimaryLight),
-                chip('Success', GiroTokens.colorFeedbackSuccessLight),
-                chip('Alert', GiroTokens.colorFeedbackAlertLight),
-                chip('Disabled', GiroChipTokens.disabledColor),
-              ],
-            ),
-          );
-        },
-      ),
-
-      WidgetbookUseCase(
-        name: 'Com ícones',
-        builder: (context) {
-          return Center(
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: [
-                const Chip(
-                  avatar: Icon(FluentIcons.person_16_regular),
-                  label: Text('Com avatar'),
-                ),
-                Chip(
-                  label: const Text('Com delete'),
-                  deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
-                  onDeleted: () {},
-                ),
-                Chip(
-                  avatar: const Icon(FluentIcons.tag_16_regular),
-                  label: const Text('Avatar + delete'),
-                  deleteIcon: const Icon(FluentIcons.dismiss_16_regular),
-                  onDeleted: () {},
-                ),
-              ],
-            ),
-          );
-        },
+        name: 'Selecionável',
+        builder: (context) => const _ChoiceChips(),
       ),
     ],
   );

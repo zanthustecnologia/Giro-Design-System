@@ -1,0 +1,16 @@
+{
+  "appBar": {
+    "background":    { "value": "{color.surface.default}",   "type": "color" },
+    "border":        { "value": "{color.border.subtle}",     "type": "color" },
+    "borderWidth":   { "value": "{border.width.default}",    "type": "borderWidth" },
+    "height":        { "value": "{size.component.2xl}",      "type": "dimension" },
+    "paddingInline": { "value": "{space.inset.md}",          "type": "dimension" },
+    "iconColor":     { "value": "{color.icon.primary}",      "type": "color" },
+    "fontFamily":    { "value": "{font.family.heading}",     "type": "fontFamily" },
+    "title": {
+      "color":      { "value": "{color.text.primary}",       "type": "color" },
+      "fontSize":   { "value": "{font.size.title.md}",       "type": "fontSize" },
+      "fontWeight": { "value": "{font.weight.titleStrong}",  "type": "fontWeight" }
+    }
+  }
+}

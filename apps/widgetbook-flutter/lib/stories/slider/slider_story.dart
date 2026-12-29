@@ -1,63 +1,73 @@
 import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-class _SliderState extends StatefulWidget {
-  const _SliderState();
+/// Um slider com estado e o valor escrito ao lado.
+class _Single extends StatefulWidget {
+  const _Single({this.divisions, this.enabled = true, super.key});
+
+  final int? divisions;
+  final bool enabled;
 
   @override
-  State<_SliderState> createState() => _SliderStateState();
+  State<_Single> createState() => _SingleState();
 }
 
-class _SliderStateState extends State<_SliderState> {
-  double _value = 50;
+class _SingleState extends State<_Single> {
+  var _value = 20.0;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    return Row(
       children: [
-        Text('Value: ${_value.round()}'),
-        const SizedBox(height: 16),
-        Slider(
-          value: _value,
-          min: 0,
-          max: 100,
-          divisions: 10,
-          label: _value.round().toString(),
-          onChanged: (value) => setState(() => _value = value),
+        Expanded(
+          child: Slider(
+            value: _value,
+            max: 50,
+            divisions: widget.divisions,
+            label: '${_value.round()}%',
+            semanticFormatterCallback: (value) => '${value.round()} por cento',
+            onChanged: widget.enabled ? (value) => setState(() => _value = value) : null,
+          ),
+        ),
+        SizedBox(
+          width: GiroTokens.sizeComponent2xl,
+          child: Text('${_value.round()}%', style: Theme.of(context).textTheme.bodyMedium),
         ),
       ],
     );
   }
 }
 
-class _RangeSliderState extends StatefulWidget {
-  const _RangeSliderState();
+/// Uma faixa com estado e os dois valores escritos embaixo.
+class _Range extends StatefulWidget {
+  const _Range();
 
   @override
-  State<_RangeSliderState> createState() => _RangeSliderStateState();
+  State<_Range> createState() => _RangeState();
 }
 
-class _RangeSliderStateState extends State<_RangeSliderState> {
-  RangeValues _values = const RangeValues(20, 80);
+class _RangeState extends State<_Range> {
+  var _values = const RangeValues(50, 300);
 
   @override
   Widget build(BuildContext context) {
+    String money(double value) => 'R\$ ${value.round()}';
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Range: ${_values.start.round()} - ${_values.end.round()}'),
-        const SizedBox(height: 16),
         RangeSlider(
           values: _values,
-          min: 0,
-          max: 100,
+          max: 500,
           divisions: 10,
-          labels: RangeLabels(
-            _values.start.round().toString(),
-            _values.end.round().toString(),
-          ),
+          labels: RangeLabels(money(_values.start), money(_values.end)),
           onChanged: (values) => setState(() => _values = values),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: GiroTokens.spaceInsetLg),
+          child: Text(
+            'De ${money(_values.start)} a ${money(_values.end)}',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ),
       ],
     );
@@ -66,26 +76,56 @@ class _RangeSliderStateState extends State<_RangeSliderState> {
 
 WidgetbookComponent sliderStory() {
   return WidgetbookComponent(
-    name: 'Sliders',
+    name: 'Slider',
     useCases: [
       WidgetbookUseCase(
-        name: 'Slider',
+        name: 'Playground',
         builder: (context) {
-          return const Center(
-            child: SizedBox(
-              width: 300,
-              child: _SliderState(),
+          final divisions = context.knobs.intOrNull.slider(
+            label: 'divisions',
+            description: 'Em quantos passos a trilha se divide. Com passos, aparecem as marcas e o balão do valor.',
+            initialValue: 10,
+            min: 2,
+            max: 25,
+          );
+          final enabled = context.knobs.boolean(
+            label: 'Habilitado',
+            description: 'Com onChanged: null, o slider fica desabilitado.',
+            initialValue: true,
+          );
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(GiroTokens.spaceInsetMd),
+              child: _Single(key: ValueKey((divisions, enabled)), divisions: divisions, enabled: enabled),
             ),
           );
         },
       ),
       WidgetbookUseCase(
-        name: 'RangeSlider',
+        name: 'Variações',
         builder: (context) {
-          return const Center(
-            child: SizedBox(
-              width: 300,
-              child: _RangeSliderState(),
+          Widget caption(String text) => Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  GiroTokens.spaceInsetMd,
+                  GiroTokens.spaceStackLg,
+                  GiroTokens.spaceInsetMd,
+                  GiroTokens.spaceStackXs,
+                ),
+                child: Text(text, style: Theme.of(context).textTheme.labelMedium),
+              );
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                caption('Contínuo'),
+                const _Single(),
+                caption('Em passos, com marcas e balão'),
+                const _Single(divisions: 10),
+                caption('Desabilitado'),
+                const _Single(enabled: false),
+                caption('Faixa (RangeSlider)'),
+                const _Range(),
+              ],
             ),
           );
         },

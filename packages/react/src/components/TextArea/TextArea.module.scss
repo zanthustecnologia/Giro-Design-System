@@ -35,7 +35,7 @@
     font-size: var(--text-area-font-size, var(--font-size-16));
     font-family: inherit;
     font-weight: inherit;
-    line-height: 1.5;
+    line-height: var(--text-area-line-height, 1.5);
     box-sizing: border-box;
     background-color: var(--text-area-background, var(--color-neutral-high-default));
 

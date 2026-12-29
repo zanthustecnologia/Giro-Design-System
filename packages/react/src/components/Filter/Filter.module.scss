@@ -70,7 +70,7 @@
 
 .itemDisabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: var(--filter-item-disabled-opacity, 0.5);
   pointer-events: none;
 }
 

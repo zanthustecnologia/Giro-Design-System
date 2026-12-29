@@ -1,50 +1,58 @@
-﻿import 'package:flutter/material.dart';
-import 'package:flutter_giro/flutter_giro.dart';
+﻿import 'package:flutter_giro/flutter_giro.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-Widget _wrap(Widget child) {
-  return Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32.0),
-      child: child,
-    ),
-  );
-}
+/// Checkbox que se marca no clique e volta ao valor do knob quando ele muda.
+class _Checkbox extends StatefulWidget {
+  const _Checkbox({required this.value, this.title, this.enabled = true});
 
-class _CheckboxStateful extends StatefulWidget {
-  const _CheckboxStateful({
-    required this.initialValue,
-    this.tristate = false,
-    this.disabled = false,
-  });
-
-  final bool initialValue;
-  final bool tristate;
-  final bool disabled;
+  final bool? value;
+  final String? title;
+  final bool enabled;
 
   @override
-  State<_CheckboxStateful> createState() => _CheckboxStatefulState();
+  State<_Checkbox> createState() => _CheckboxState();
 }
 
-class _CheckboxStatefulState extends State<_CheckboxStateful> {
-  late bool? _value;
+class _CheckboxState extends State<_Checkbox> {
+  late bool? _value = widget.value;
 
   @override
-  void initState() {
-    super.initState();
-    _value = widget.initialValue;
+  void didUpdateWidget(_Checkbox old) {
+    super.didUpdateWidget(old);
+    if (old.value != widget.value) _value = widget.value;
   }
+
+  void _change(bool? value) => setState(() => _value = value);
 
   @override
   Widget build(BuildContext context) {
-    return Checkbox(
-      tristate: widget.tristate,
-      value: _value,
-      onChanged: widget.disabled
-          ? null
-          : (v) => setState(() => _value = v),
+    final onChanged = widget.enabled ? _change : null;
+    final title = widget.title;
+    if (title == null) return Checkbox(tristate: widget.value == null, value: _value, onChanged: onChanged);
+    return SizedBox(
+      width: 320,
+      child: CheckboxListTile(
+        tristate: widget.value == null,
+        value: _value,
+        onChanged: onChanged,
+        title: Text(title),
+        controlAffinity: ListTileControlAffinity.leading,
+      ),
     );
   }
+}
+
+/// Legenda de um grupo da story Variações.
+class _Caption extends StatelessWidget {
+  const _Caption(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: GiroTokens.spaceStackMd, bottom: GiroTokens.spaceStackXs),
+        child: Text(text, style: Theme.of(context).textTheme.labelMedium),
+      );
 }
 
 WidgetbookComponent checkboxStory() {
@@ -52,48 +60,57 @@ WidgetbookComponent checkboxStory() {
     name: 'Checkbox',
     useCases: [
       WidgetbookUseCase(
-        name: 'Default',
+        name: 'Playground',
         builder: (context) {
-          final checked = context.knobs.boolean(
-            label: 'Checked',
-            initialValue: false,
+          final value = context.knobs.object.dropdown<bool?>(
+            label: 'value',
+            description: 'Marcado, desmarcado ou indeterminado (value null, com tristate: true).',
+            options: const [false, true, null],
+            labelBuilder: (value) => value == null ? 'indeterminado' : '$value',
           );
-          final disabled = context.knobs.boolean(
-            label: 'Disabled',
-            initialValue: false,
+          final title = context.knobs.string(
+            label: 'title',
+            description: 'Rótulo ao lado. Com rótulo, use CheckboxListTile: a linha inteira fica clicável.',
+            initialValue: 'Aceito os termos',
           );
-          return _wrap(
-            _CheckboxStateful(
-              initialValue: checked,
-              disabled: disabled,
-            ),
+          final enabled = context.knobs.boolean(
+            label: 'enabled',
+            description: 'Desligado, o checkbox fica desabilitado: onChanged: null no código.',
+            initialValue: true,
           );
+
+          return _Checkbox(value: value, title: title.isEmpty ? null : title, enabled: enabled);
         },
       ),
       WidgetbookUseCase(
-        name: 'Indeterminado',
-        builder: (context) => _wrap(
-          const _CheckboxStateful(
-            initialValue: false,
-            tristate: true,
-          ),
-        ),
-      ),
-      WidgetbookUseCase(
-        name: 'Desabilitado',
-        builder: (context) => _wrap(
-          const Column(
+        name: 'Variações',
+        builder: (context) => const SingleChildScrollView(
+          padding: EdgeInsets.all(GiroTokens.spaceContainerSm),
+          child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _CheckboxStateful(
-                initialValue: false,
-                disabled: true,
+              _Caption('Desmarcado, marcado e indeterminado'),
+              Wrap(
+                spacing: GiroTokens.spaceGapMd,
+                children: [
+                  _Checkbox(value: false),
+                  _Checkbox(value: true),
+                  _Checkbox(value: null),
+                ],
               ),
-              SizedBox(height: 16),
-              _CheckboxStateful(
-                initialValue: true,
-                disabled: true,
+              _Caption('Desabilitado'),
+              Wrap(
+                spacing: GiroTokens.spaceGapMd,
+                children: [
+                  _Checkbox(value: false, enabled: false),
+                  _Checkbox(value: true, enabled: false),
+                  _Checkbox(value: null, enabled: false),
+                ],
               ),
+              _Caption('Com rótulo'),
+              _Checkbox(value: true, title: 'Aceito os termos'),
+              _Checkbox(value: false, title: 'Receber novidades por e-mail', enabled: false),
             ],
           ),
         ),

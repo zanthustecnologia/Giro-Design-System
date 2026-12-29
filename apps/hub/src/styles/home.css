@@ -586,87 +586,13 @@
 
 /*
  * ===== PARA ASSISTENTES DE IA =====
- * O bloco que a IA lê quando alguém cola o endereço do Hub (lib/ai-address.ts). Para quem
- * lê, é uma seção de referência: discreta, no fim, com a mesma linha do Blog.
+ * O bloco que a IA lê quando alguém cola o endereço do Hub (lib/ai-address.ts). Fica no HTML,
+ * para a IA, e fora da tela e do leitor de tela, para as pessoas. É display: none na folha de
+ * estilo, e não o atributo hidden nem style inline: os leitores de página das IAs descartam
+ * o que o HTML marca como oculto, mas não leem o CSS.
  */
 .aiaddr {
-  margin-top: var(--space-container-2xl);
-  padding-top: var(--space-stack-md);
-  border-top: var(--border-width-default) solid var(--color-border-subtle);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-body-sm);
-}
-
-.aiaddr__title {
-  font-size: var(--font-size-title-lg);
-  font-weight: var(--font-weight-title-strong);
-  letter-spacing: var(--font-letter-spacing-heading);
-  color: var(--color-text-primary);
-}
-
-.aiaddr__lead {
-  max-width: 72ch;
-  margin-top: var(--space-stack-sm);
-  font-size: var(--font-size-body-md);
-}
-
-.aiaddr__sub {
-  margin-top: var(--space-stack-lg);
-  font-size: var(--font-size-label-md);
-  font-weight: var(--font-weight-label-strong);
-  color: var(--color-text-primary);
-}
-
-.aiaddr ul {
-  margin-top: var(--space-stack-sm);
-}
-
-.aiaddr__files {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--space-gap-sm) var(--space-gap-lg);
-  list-style: none;
-}
-
-.aiaddr__files li {
-  display: flex;
-  flex-direction: column;
-}
-
-.aiaddr a {
-  color: var(--color-text-primary);
-  font-weight: var(--font-weight-label);
-}
-
-.aiaddr a:hover {
-  color: var(--color-text-brand);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.aiaddr code {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.92em;
-  overflow-wrap: anywhere;
-}
-
-.aiaddr__rules {
-  display: grid;
-  gap: var(--space-gap-xs);
-  max-width: 88ch;
-  padding-left: 1.2em;
-}
-
-.aiaddr__components {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-gap-xs) var(--space-gap-md);
-  list-style: none;
-}
-
-.aiaddr__components a {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-weight: var(--font-weight-body);
+  display: none;
 }
 
 /* ===== RESPONSIVO ===== */

@@ -22,10 +22,10 @@
     },
     "md": {
       "value": {
-        "color": "#0000001f",
+        "color": "#00000033",
         "offsetX": "0px",
-        "offsetY": "4px",
-        "blur": "12px",
+        "offsetY": "2px",
+        "blur": "16px",
         "spread": "0px"
       },
       "type": "shadow"

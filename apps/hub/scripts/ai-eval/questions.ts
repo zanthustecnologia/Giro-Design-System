@@ -39,9 +39,9 @@ export interface Question {
 export const QUESTIONS: Question[] = [
   /* ---------- Criar: a pessoa descreve o que vai fazer ---------- */
   { q: 'Tela de login com e-mail e senha', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
-  { q: 'Cadastro de cliente com nome, CPF e telefone', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'], pages: ['Formulários'] }, ok: { components: ['Button'] } },
+  { q: 'Cadastro de cliente com nome, CPF e telefone', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
   // "Lançamento" também é palavra de quem pergunta o que mudou: aqui é o assunto da tarefa.
-  { q: 'Formulário de lançamento de notas fiscais', who: 'produto', kind: 'criar', expect: { components: ['TextField'], pages: ['Formulários'] }, ok: { components: ['Button'] } },
+  { q: 'Formulário de lançamento de notas fiscais', who: 'produto', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
   {
     q: 'Listagem de pedidos com filtro por status e busca',
     who: 'desenvolvimento',
@@ -111,6 +111,21 @@ export const QUESTIONS: Question[] = [
   /* ---------- Em qual plataforma? ---------- */
   { q: 'O Calendar existe no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Calendar'], answers: ['flutter:Calendar:missing'] } },
   { q: 'Tem Button no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Button'], answers: ['flutter:Button:giro'] } },
+  // Uma pergunta por situação do components.json: giro, theme, material e missing.
+  { q: 'Tem Select no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Select'], answers: ['flutter:Select:giro'] } },
+  { q: 'Posso usar o Menu no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Menu'], answers: ['flutter:Menu:theme'] } },
+  { q: 'Checkbox no Flutter', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Checkbox'], answers: ['flutter:Checkbox:theme'] } },
+  { q: 'Como mostro um Toast no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Toast'], answers: ['flutter:Toast:giro'] } },
+  { q: 'Dá para usar Avatar no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Avatar'], answers: ['flutter:Avatar:giro'] } },
+  { q: 'Existe Quantity no Flutter?', who: 'desenvolvimento', kind: 'plataforma', expect: { components: ['Quantity'], answers: ['flutter:Quantity:giro'] } },
+  // Uma tarefa em Flutter traz a situação de cada componente que ela usa.
+  {
+    q: 'Tela de login em Flutter com e-mail e senha',
+    who: 'desenvolvimento',
+    kind: 'plataforma',
+    expect: { components: ['TextField', 'Button'], pages: ['Formulários'], answers: ['flutter:TextField:giro', 'flutter:Button:giro'] },
+  },
+  { q: 'Cor do texto de erro no Flutter', who: 'desenvolvimento', kind: 'plataforma', expect: { tokens: ['--color-text-alert'] } },
 
   /* ---------- O que mudou? ---------- */
   { q: 'O que mudou na última versão?', who: 'desenvolvimento', kind: 'versao', expect: { answers: ['changelog'] } },
