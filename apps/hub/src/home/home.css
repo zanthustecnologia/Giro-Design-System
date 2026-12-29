@@ -1,8 +1,9 @@
 /*
  * Página inicial do Hub.
- * Linguagem: superfícies planas e tonais, bordas de 1px, uma única cor de marca usada
- * com intenção (o card de React), dados reais como elemento gráfico e uma anatomia
- * igual para todos os cards. Só tokens semânticos: acompanha tema escuro e marca.
+ * Linguagem: superfícies planas e tonais, bordas de 1px, a cor primária usada com intenção
+ * (o card de React), dados reais como elemento gráfico e uma anatomia igual para todos os
+ * cards. A secundária aparece só no card de marca, ao lado da primária.
+ * Só tokens semânticos: acompanha tema escuro e marca.
  */
 
 .container {
@@ -200,6 +201,10 @@
 .art--themes .brand {
   fill: var(--color-interactive-primary-default);
   stroke: none;
+}
+
+.art--themes .brand--secondary {
+  fill: var(--color-interactive-secondary-default);
 }
 
 .art--themes .light {
