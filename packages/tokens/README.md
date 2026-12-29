@@ -52,6 +52,7 @@ Os semânticos cobrem cor (fundo, superfície, texto, ícone, borda, interação
 | `build/css/themes/dark.css` | O tema escuro, em `[data-theme="dark"]`. |
 | `build/scss/core.scss`, `semantic.scss`, `components.scss` | As mesmas camadas como variáveis SCSS. |
 | `build/dart/` | Os tokens do Flutter, copiados para o `flutter_giro`. |
+| `build/compose/` | Os tokens do Compose, copiados para o `giro_compose`. |
 | `build/brand/contract.json` | O contrato de marca. |
 
 As variáveis SCSS têm o valor fixo do tema claro e não acompanham o tema escuro nem a marca. Prefira as variáveis CSS.
@@ -77,6 +78,20 @@ O que muda com o tema ou a marca (cor) é lido do tema; o resto é constante. `G
 O gerador é `scripts/build-dart.mjs`. Ele recusa o que o Dart não representaria igual ao CSS, como um componente que aponta direto para uma cor core.
 
 A marca do produto no Flutter é um `GiroBrand` (gerado do contrato de marca, abaixo), passado para o tema: `applyGiroTheme(ThemeData.light(), brand: appBrand)`.
+
+## Compose (Kotlin)
+
+Como no Flutter, o build gera os tokens do Compose dos mesmos JSON e copia para `packages/compose/src/commonMain/kotlin/com/zanthus/giro/tokens/`:
+
+| CSS | Kotlin |
+| --- | --- |
+| `--space-inset-sm` | `GiroTokens.spaceInsetSm` |
+| `--color-text-brand` | `GiroTheme.colors.textBrand` |
+| `--color-brand-primary-500` (core) | `GiroPalette().brandPrimary500` |
+| `--button-filled-background-default` | `GiroButtonSpec(GiroTheme.colors).filledBackgroundDefault` |
+| `--button-lg-min-width` | `GiroButtonSpec.lgMinWidth` |
+
+O gerador é `scripts/build-compose.mjs`, e o `GiroTokensCssTest.kt` confere cada valor com o CSS, no claro, no escuro e com a marca trocada.
 
 ## Marca do produto (whitelabel)
 
