@@ -330,10 +330,10 @@ describe('Drawer', () => {
       expect(panel).toHaveStyle({ '--drawer-custom-width': '600px' });
     });
 
-    it('sem customWidth, deixa a largura para o token --drawer-width (400px)', () => {
+    it('deve usar 400px como largura padrão', () => {
       render(<Drawer {...defaultProps} />);
       const panel = screen.getByTestId('drawer-panel');
-      expect(panel.style.getPropertyValue('--drawer-custom-width')).toBe('');
+      expect(panel).toHaveStyle({ '--drawer-custom-width': '400px' });
     });
   });
 

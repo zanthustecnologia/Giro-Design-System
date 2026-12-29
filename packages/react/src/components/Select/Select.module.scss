@@ -3,7 +3,7 @@
 @use '../../styles/mixins/transitions' as *;
 
 // Variaveis
-$select-trigger-height: var(--select-height, 44px);
+$select-trigger-height: 44px;
 $select-field-min-height: 92px;
 $select-content-min-width: 200px;
 $select-content-max-height: 300px;
@@ -128,6 +128,17 @@ $select-icon-size: 16px;
     min-width: var(--radix-popper-anchor-width);
   }
 }
+// O Radix Select sempre trava a rolagem da página ao abrir (react-remove-scroll):
+// aplica `overflow: hidden` e um `margin-right` de compensação no body, o que
+// esconde a barra de rolagem. Desfazemos apenas a parte visual enquanto o
+// conteúdo deste Select estiver aberto. Se houver um diálogo aberto (Modal,
+// Drawer, Dialog, Popover modal etc.), a trava é dele e precisa continuar
+// valendo, então o override não se aplica. A rolagem pela roda do mouse fora
+// da lista continua bloqueada pelo Radix via JavaScript.
+:global(html body[data-scroll-locked]):has(.content):not(:has([role="dialog"])) {
+  overflow: auto !important;
+  margin-right: 0 !important;
+}
 .viewport {
   display: flex;
   flex-direction: column;
@@ -239,6 +250,9 @@ $select-icon-size: 16px;
   &:has([data-highlighted]):not([data-disabled]):not([data-selected='true']) {
     background-color: var(--select-item-background-hover, var(--color-neutral-high-medium));
   }
+  &:focus-visible:not([data-disabled]) {
+    background-color: var(--color-neutral-high-medium);
+  }
   &.disabled {
     color: var(--select-color-disabled, var(--color-neutral-low-light));
     cursor: not-allowed;
@@ -261,7 +275,7 @@ $select-icon-size: 16px;
   width: scale($select-icon-size);
   height: scale($select-icon-size);
   margin-right: scale(var(--select-icon-gap, var(--spacing-16)));
-  flex-shrink: 0;
+  flex-shrink: 1;
   font-size: scale($select-icon-size);
   svg {
     width: 1em;
@@ -286,6 +300,7 @@ $select-icon-size: 16px;
   color: var(--select-helper-color, var(--color-neutral-low-dark));
   font-family: var(--select-font-family, var(--font-family-primary));
   padding-top: scale(var(--select-helper-padding-top, var(--spacing-8)));
+  line-height: 1.4;
   max-width: 100%;
   word-wrap: break-word;
   overflow-wrap: break-word;
@@ -359,7 +374,7 @@ $select-icon-size: 16px;
   align-items: center;
   margin-left: auto;
   padding-left: scale(var(--select-chevron-gap, var(--spacing-8)));
-  flex-shrink: 0;
+  flex-shrink: 1;
   color: var(--select-icon-color, var(--color-neutral-low-default));
   font-size: scale($select-icon-size);
   svg {

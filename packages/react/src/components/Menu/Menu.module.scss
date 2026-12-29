@@ -4,10 +4,10 @@
 .content,
 .subContent {
   --giro-scale: 1;
-  min-width: scale(var(--menu-min-width, 200px));
+  min-width: scale(200px);
   background-color: var(--menu-background, var(--color-neutral-high-default));
   border-radius: scale(var(--menu-radius, var(--border-radius-8)));
-  box-shadow: var(--shadow-overlay, 0 2px 16px 0 rgba(0, 0, 0, 0.20));
+  box-shadow: 0 scale(2px) scale(16px) 0px rgba(0, 0, 0, 0.20);
   border: scale(var(--menu-border-width, var(--border-width-1))) solid var(--menu-border, var(--color-neutral-high-dark));
   display: flex;
   flex-direction: column;
@@ -30,7 +30,7 @@
 }
 .item,
 .subTrigger {
-  height: scale(var(--menu-item-height, 44px));
+  height: scale(44px);
   color: var(--menu-item-color, var(--color-neutral-low-default));
   font-size: scale(var(--menu-item-font-size, var(--font-size-16)));
   border-radius: scale(var(--menu-radius, var(--border-radius-8)));
@@ -78,7 +78,6 @@
 .wrapperText {
   display: flex;
   flex-direction: column;
-  gap: scale(var(--menu-item-text-gap, var(--spacing-4)));
   flex: 1;
   overflow: hidden;
 }
@@ -133,7 +132,6 @@
   flex-shrink: 0;
 }
 
-.loadingState,
 .noResults {
   font-size: scale(var(--menu-subtext-font-size, var(--font-size-14)));
   color: var(--menu-feedback-color, var(--color-neutral-low-dark));
@@ -141,13 +139,5 @@
   padding: scale(var(--menu-feedback-padding-block, var(--spacing-12))) scale(var(--menu-item-padding-inline, var(--spacing-16)));
   text-align: center;
   font-style: italic;
-  flex-shrink: 0;
-}
-
-.loadingMore {
-  padding: scale(var(--menu-feedback-padding-block, var(--spacing-12))) scale(var(--menu-item-padding-inline, var(--spacing-16)));
-  color: var(--menu-feedback-color, var(--color-neutral-low-dark));
-  font-size: scale(var(--menu-subtext-font-size, var(--font-size-14)));
-  text-align: center;
-  flex-shrink: 0;
+  flex-shrink: 1;
 }

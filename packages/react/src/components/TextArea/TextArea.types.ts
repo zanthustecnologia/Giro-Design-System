@@ -1,42 +1,14 @@
 import React from 'react';
 
-import { Side, Align } from '../../types/common.types';
+import { TooltipConfig } from '../../types/common.types';
 
 import type { VirtualKeyboardType } from '../VirtualKeyboard/VirtualKeyboard.types';
 
 /**
- * Props base compartilhadas por todas as configurações de tooltip do TextArea.
+ * Configuração de tooltip do TextArea.
+ * Alias de `TooltipConfig` (ver `types/common.types.ts`), mantido por compatibilidade.
  */
-interface BaseTooltipConfig {
-  /** Lado em que o tooltip será exibido */
-  tooltipSide?: Side;
-  /** Alinhamento do tooltip */
-  tooltipAlign?: Align;
-}
-
-/**
- * Configuração de tooltip com texto.
- * Exibe um tooltip ao redor da label do TextArea.
- */
-interface WithTooltip extends BaseTooltipConfig {
-  /** Texto do tooltip exibido no hover */
-  tooltipText: string;
-}
-
-/**
- * Configuração sem tooltip.
- */
-interface WithoutTooltip {
-  tooltipText?: never;
-  tooltipSide?: never;
-  tooltipAlign?: never;
-}
-
-/**
- * Union type representando a configuração de tooltip do TextArea.
- * Pode ter tooltip com texto (e opcionalmente side/align) ou sem tooltip.
- */
-export type TextAreaTooltipConfig = WithTooltip | WithoutTooltip;
+export type TextAreaTooltipConfig = TooltipConfig;
 
 /**
  * Props base do componente TextArea.

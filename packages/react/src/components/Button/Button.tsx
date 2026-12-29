@@ -126,13 +126,13 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
       return (
         <>
           {!iconOnly && (
-            <span className={styles.buttonContentHidden} aria-hidden="true">
+            <span className={styles.buttonContentHidden}>
               {resolvedIcon && (iconPosition === 'left' || iconPosition === 'both') && (
-                <span className={styles.buttonIconLeft}>{resolvedIcon}</span>
+                <span className={styles.buttonIconLeft} aria-hidden="true">{resolvedIcon}</span>
               )}
               {children}
               {resolvedIcon && (iconPosition === 'right' || iconPosition === 'both') && (
-                <span className={styles.buttonIconRight}>{resolvedIcon}</span>
+                <span className={styles.buttonIconRight} aria-hidden="true">{resolvedIcon}</span>
               )}
             </span>
           )}
@@ -200,6 +200,9 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
       };
     }
     if (Component === 'button') {
+      // `loading` não usa `disabled` nativo: um <button disabled> perde o foco
+      // (vai para o <body>) e quem usa teclado se perde a cada envio. O clique,
+      // inclusive o da submissão implícita por Enter, já é cancelado no handleClick.
       return {
         type,
         disabled,
@@ -209,20 +212,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
     return {};
   };
 
-  if (tooltipText && !loading) {
-    return (
-      <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign}>
-        <Component
-          {...baseProps}
-          {...getNavigationProps()}
-        >
-          {renderContent()}
-        </Component>
-      </Tooltip>
-    );
-  }
-
-  return (
+  const content = (
     <Component
       {...baseProps}
       {...getNavigationProps()}
@@ -230,6 +220,14 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>((
       {renderContent()}
     </Component>
   );
+
+  // O Tooltip fica sempre montado quando há `tooltipText` e só é desligado em
+  // `loading`/`disabled`: trocar a árvore remontaria o botão e tiraria o foco.
+  return tooltipText ? (
+    <Tooltip text={tooltipText} side={tooltipSide} align={tooltipAlign} disabled={disabled || loading} asChild>
+      {content}
+    </Tooltip>
+  ) : content;
 });
 
 Button.displayName = 'Button';

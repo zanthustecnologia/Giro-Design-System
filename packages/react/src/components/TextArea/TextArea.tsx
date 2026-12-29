@@ -84,12 +84,12 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>((
     );
 
     const hasError = Boolean(textareaError) || Boolean(error);
-    const displayHelperText = (error ? errorMessage : undefined) || textareaError || helperText;
-    const helperId = (textareaError || error)
-      ? `${componentId}-error`
-      : helperText
-        ? `${componentId}-helper`
-        : undefined;
+    // Prioridade: erro externo (error + errorMessage) > validação interna > helperText
+    const errorText = (error ? errorMessage : undefined) || textareaError;
+    const helperContent = errorText || helperText;
+    const helperId = helperContent
+      ? `${componentId}-${hasError ? 'error' : 'helper'}`
+      : undefined;
 
     const containerClass = clsx(
       styles.container,
@@ -137,25 +137,26 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>((
             />
           </div>
 
-          {(((error && errorMessage) || textareaError || helperText) || (charCount && maxLength)) && (
-            <div className={styles.footer}>
-              {((error && errorMessage) || textareaError || helperText) && (
-                <span
-                  id={helperId}
-                  className={styles.helperText}
-                  aria-live={hasError ? 'polite' : undefined}
-                >
-                  {displayHelperText}
-                </span>
-              )}
+          {/*
+            Região viva sempre montada: o leitor de tela só anuncia mudanças numa região
+            que já existia antes do conteúdo chegar. Vazia, ela não ocupa espaço (:empty no SCSS),
+            e o aria-describedby só aponta para ela quando há texto.
+          */}
+          <div className={clsx(styles.footer, { [styles.footerWithoutHelper]: !helperContent })}>
+            <span
+              id={helperId}
+              className={styles.helperText}
+              aria-live="polite"
+            >
+              {helperContent}
+            </span>
 
-              {charCount && maxLength && (
-                <span className={styles.charCount}>
-                  {textareaValue.length}/{maxLength}
-                </span>
-              )}
-            </div>
-          )}
+            {charCount && maxLength && (
+              <span className={styles.charCount}>
+                {textareaValue.length}/{maxLength}
+              </span>
+            )}
+          </div>
         </div>
 
         {(virtualKeyboard === 'default' || virtualKeyboard === 'numeric') && (
