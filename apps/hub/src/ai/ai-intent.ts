@@ -137,6 +137,13 @@ const APPROVER = '(fiscal|supervisor|supervisora|gerente|lider|encarregad[oa]|re
 /** Como se paga. */
 const PAYMENT = '(pix|dinheiro|debito|credito|cartao|boleto|vale|voucher)';
 
+/** O que se soma ao item pedido: sempre dá para levar mais de um. */
+const EXTRAS = '(adicionais|acompanhamentos|opcionais|complementos|ingredientes|coberturas|extras)';
+/** Escolher uma lista no plural: "escolher as lojas: Centro, Norte". */
+const CHOOSE_MANY = '(escolh|selecion|marc)\\w* ((os|as|seus|suas|quais) )?(?!formas|opcoes)\\w{3,}s\\b[^:]*:';
+/** Uma operação da loja, que dá para desfazer. */
+const OPERATION = '(compras?|vendas?|pedidos?|cupo(m|ns)|notas?|pagamentos?|carrinho|ite(m|ns)|transac(ao|oes)|operac(ao|oes)|assinaturas?|agendamentos?|reservas?)';
+
 /**
  * O que a pessoa descreve sem dizer o nome, e a palavra que engana. Palavra por palavra,
  * "cartão, Pix ou dinheiro" acha o Card, e "código de barras" acha o VerificationCode; a frase
@@ -153,10 +160,12 @@ const SITUATIONS: { when: RegExp[]; means?: string[]; not?: string[] }[] = [
     when: [
       /\b(escolh|selecion|defin|decid|opta)\w*|: ?[^:]+ ou /,
       /\bentre\b.+ (e|ou) |[:,] ?[^:,]+ ou /,
-      /^(?!.*\b(por|vari[oa]s|mais de uma?|multipl\w+)\b)/,
+      new RegExp(`^(?!.*\\b(por|vari[oa]s|mais de uma?|multipl\\w+|${EXTRAS}|${CHOOSE_MANY}))`),
     ],
     means: ['Radio'],
   },
+  // Escolher vários: o que se soma ao item, ou uma lista escrita no plural.
+  { when: [new RegExp(`\\b(escolh|selecion|marc|mont|acrescent|personaliz)\\w*\\b.*\\b${EXTRAS}\\b|\\b${CHOOSE_MANY}`)], means: ['Checkbox'] },
   { when: [/\b(escolh|selecion|marc)\w*/, /\b(vari[oa]s|mais de uma?|multipl[oa]s)\b/], means: ['Checkbox'] },
   { when: [/\bcaixas? de selecao\b/], means: ['Checkbox'] },
   // A forma de pagamento é uma escolha única, também quando a tarefa só lista as formas. "Vendas
@@ -184,10 +193,36 @@ const SITUATIONS: { when: RegExp[]; means?: string[]; not?: string[] }[] = [
     when: [new RegExp(`\\b${APPROVER}\\b|\\b(ped|exig|solicit|precis|depend|requer)\\w*\\b.*\\b(autorizacao|liberacao|aprovacao)\\b`), /\b(senha|autoriz\w+|liber\w+|aprov\w+)\b/],
     means: ['Dialog'],
   },
+  // Desfazer uma operação pede confirmação. "Pedidos cancelados" é um filtro ou um status.
+  {
+    when: [new RegExp(`\\b(cancel|anul|estorn|esvazi|desist|abandon)(a|e|i)r?\\b.*\\b${OPERATION}\\b`)],
+    means: ['Dialog'],
+  },
   // A gaveta do dinheiro, e não o Drawer.
   { when: [/\bgaveta\b/, new RegExp(`\\b(${APPROVER}|caixa|dinheiro|troco|sangria|pdv)\\b`)], not: ['Drawer'] },
   // O teclado de quem navega sem mouse, e não o da tela.
   { when: [/\b(pelo|por|com o|via) teclado\b|\batalhos? (de|do) teclado\b/], means: ['Acessibilidade'], not: ['VirtualKeyboard', 'Navegação'] },
+  // Quem digita numa tela de toque não tem teclado. A quantidade se ajusta sem digitar.
+  {
+    when: [
+      /\b(digit|preench|escrev|inform)\w*\b(?! (a quantidade|[oa]s? clientes?)\b)|\bcampo\b/,
+      /\b(touch|touchscreen|toque|totem|totens|tablets?|quiosque|autoatendimento|self checkout)\b/,
+    ],
+    means: ['VirtualKeyboard', 'TextField'],
+  },
+  // O aviso rápido e o de que algo deu certo passam; o que não deu certo e o que ainda vai acontecer, não.
+  {
+    when: [
+      new RegExp(
+        '\\b(mensagem|aviso|notificacao|confirmacao|alerta) rapid[oa]\\b' +
+          '|\\b(avis\\w+|notific\\w+|mensagem|alert\\w+|confirmacao|(mostrar|dizer) que)\\b.*\\b(entrou|' +
+          '(adicion|salv|envi|cadastr|atualiz|finaliz|copi|registr|alter|cri)ad[oa]|(conclu|remov|exclu|inclu)id[oa]|(foi|foram) \\w+[aio]d[oa]s?)\\b',
+      ),
+      /^(?!.*\b(nao|erros?|falh\w+|sera|serao|vai|antes)\b)/,
+    ],
+    means: ['Toast'],
+    not: ['Callout', 'Dialog', 'Menu', 'Ações destrutivas'],
+  },
   // A mensagem que sai sozinha é o Toast; a que fica na página, o Callout.
   {
     when: [/\b(some|somem|sumir|suma|desaparec\w+|fech\w+|temporari\w+)\b/, /\b(aviso|avisos|mensage\w+|notificac\w+|alertas?)\b/, /\b(sozinh\w+|automatic\w+|segundos?|depois|rapid\w+|temporari\w+)\b/],
@@ -397,9 +432,10 @@ const mainComponent = (task: string, entries: AiIndexEntry[]) => {
  * O que as pessoas pedem e o Giro não tem. Manual, mas se confere sozinho: quando um
  * componente com um dos `names` entra no índice, o aviso some. `page` é a diretriz do Giro
  * que cobre o assunto, quando há uma (abas → Navegação, gráfico → Visualização de dados).
- * `words` pode ter mais de uma palavra ("codigo de barras").
+ * `words` pode ter mais de uma palavra ("codigo de barras"); `when` lê a frase, quando a palavra
+ * sozinha serve a outra coisa ("leitor de tela").
  */
-export const GAPS: { label: string; words: string[]; names: string[]; page?: string }[] = [
+export const GAPS: { label: string; words: string[]; when?: RegExp; names: string[]; page?: string }[] = [
   { label: 'abas', words: ['aba', 'abas', 'tab', 'tabs'], names: ['Tabs', 'Tab', 'TabBar'], page: 'Navegação' },
   { label: 'acordeão', words: ['acordeao', 'accordion', 'sanfona'], names: ['Accordion'] },
   { label: 'carrossel', words: ['carrossel', 'carousel'], names: ['Carousel'] },
@@ -419,6 +455,8 @@ export const GAPS: { label: string; words: string[]; names: string[]; page?: str
   {
     label: 'leitor de código de barras',
     words: ['codigo de barras', 'codigos de barras', 'barcode', 'bipar', 'leitor de codigo'],
+    // O scanner, a pistola e o leitor da loja; não o de documento, de tela, de cartão nem o QR.
+    when: /^(?!.*\b(documentos?|fotos?|imagens?|qr|tela|cart(ao|oes)|biometri\w+)\b).*\b(scanner|e?scane\w+|pistola|leitor optico|leitor d[eo] (caixa|pdv|checkout)|(pass|aproxim|ler)\w*\b.*\bleitor)\b/,
     names: ['BarcodeScanner', 'BarcodeReader', 'Scanner'],
   },
 ];
@@ -429,7 +467,7 @@ const words = (text: string) => new Set(wordsOf(text));
 export function readGaps(task: string, entries: AiIndexEntry[]) {
   const said = ` ${wordsOf(task).join(' ')} `;
   const names = new Set(entries.filter((entry) => entry.kind === 'component').map((entry) => entry.title));
-  return GAPS.filter((gap) => gap.words.some((word) => said.includes(` ${word} `)) && !gap.names.some((name) => names.has(name))).map(
+  return GAPS.filter((gap) => (gap.words.some((word) => said.includes(` ${word} `)) || gap.when?.test(said.trim())) && !gap.names.some((name) => names.has(name))).map(
     (gap) => ({ label: gap.label, page: entries.find((entry) => entry.kind === 'page' && entry.title === gap.page) }),
   );
 }

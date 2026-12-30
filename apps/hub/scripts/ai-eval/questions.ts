@@ -126,6 +126,32 @@ export const QUESTIONS: Question[] = [
   { q: 'Lista de clientes sem registros', who: 'desenvolvimento', kind: 'criar', expect: { pages: ['Vazio, carregando e erro'] }, ok: { components: ['TableV2', 'ListItem'], pages: ['Tabelas e filtros'] } },
   // Agir sobre vários registros.
   { q: 'Apagar todas as notas marcadas na tabela', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TableV2', 'Dialog'], pages: ['Ações destrutivas'] }, ok: { components: ['Checkbox', 'Menu'], pages: ['Tabelas e filtros'] } },
+  // Desfazer a operação inteira, ou parte dela, pede confirmação.
+  { q: 'Cancelar a compra inteira no self checkout', who: 'produto', kind: 'criar', expect: { components: ['Dialog'] }, ok: { pages: ['Ações destrutivas'] } },
+  { q: 'Anular o cupom fiscal', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Dialog'] }, ok: { pages: ['Ações destrutivas'] } },
+  { q: 'Esvaziar o carrinho', who: 'produto', kind: 'criar', expect: { components: ['Dialog'] }, ok: { pages: ['Ações destrutivas'] } },
+  { q: 'Botão de cancelar no formulário', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Button'] }, ok: { components: ['TextField'], pages: ['Formulários'] } },
+  // Digitar numa tela sem teclado.
+  { q: 'Digitar o peso do produto na tela touch', who: 'desenvolvimento', kind: 'criar', expect: { components: ['VirtualKeyboard', 'TextField'] }, ok: { pages: ['Toque e densidade'] } },
+  { q: 'Informar o CPF no totem', who: 'produto', kind: 'criar', expect: { components: ['VirtualKeyboard', 'TextField'] }, ok: { pages: ['Toque e densidade'] } },
+  { q: 'Campo de valor no terminal de autoatendimento', who: 'desenvolvimento', kind: 'criar', expect: { components: ['VirtualKeyboard', 'TextField'] }, ok: { pages: ['Toque e densidade'] } },
+  { q: 'Informar a quantidade no totem', who: 'produto', kind: 'criar', expect: { components: ['Quantity'] } },
+  // Escolher vários: o que se soma ao item, ou uma lista no plural.
+  { q: 'Escolher adicionais do lanche: bacon, queijo, ovo', who: 'produto', kind: 'criar', expect: { components: ['Checkbox'] } },
+  { q: 'Marcar os ingredientes que o cliente quer tirar', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Checkbox'] } },
+  { q: 'Escolher os extras: borda, catupiry ou cheddar', who: 'produto', kind: 'criar', expect: { components: ['Checkbox'] } },
+  { q: 'Selecionar os sabores: morango, uva e limão', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Checkbox'] }, ok: { components: ['Select'] } },
+  { q: 'Escolher o tamanho do lanche: pequeno, médio ou grande', who: 'produto', kind: 'criar', expect: { components: ['Radio'] }, ok: { components: ['ToggleButton'], pages: ['Espaçamento e tamanho'] } },
+  // O leitor, chamado de scanner ou de pistola; o de documento é um envio de arquivo.
+  { q: 'Cliente precisa passar o produto no scanner', who: 'produto', kind: 'criar', expect: { gaps: ['leitor de código de barras'] } },
+  { q: 'Escanear os itens da compra', who: 'desenvolvimento', kind: 'criar', expect: { gaps: ['leitor de código de barras'] } },
+  { q: 'Ler o código do produto com a pistola', who: 'produto', kind: 'criar', expect: { gaps: ['leitor de código de barras'] } },
+  { q: 'Escanear um documento', who: 'desenvolvimento', kind: 'criar', expect: { components: ['FileUpload'] } },
+  // O aviso de algo que acabou de dar certo.
+  { q: 'Mensagem rápida de item adicionado', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Toast'] }, ok: { pages: ['Mensagens e notificações'] } },
+  { q: 'Avisar que o produto entrou no carrinho', who: 'produto', kind: 'criar', expect: { components: ['Toast'] }, ok: { pages: ['Mensagens e notificações'] } },
+  { q: 'Avisar que o item foi removido', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Toast'] }, ok: { pages: ['Mensagens e notificações'] } },
+  { q: 'Aviso de estoque baixo', who: 'produto', kind: 'criar', expect: { components: ['Callout'] }, ok: { pages: ['Mensagens e notificações'] } },
   // "Cartão" sozinho é o Card; o de pagamento, não.
   { q: 'Cartão de produto', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Card'] } },
   { q: 'Card com os pagamentos do dia', who: 'produto', kind: 'criar', expect: { components: ['Card'] } },

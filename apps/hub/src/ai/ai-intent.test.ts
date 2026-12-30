@@ -104,6 +104,52 @@ describe('ai-intent', () => {
     assert.deepEqual(found('Aviso de licença vencida'), ['Callout', 'Mensagens e notificações']);
   });
 
+  it('leva o cancelamento da operação ao Dialog', () => {
+    for (const task of ['Cancelar a compra inteira', 'Anular o cupom fiscal', 'Esvaziar o carrinho', 'O cliente desiste da venda']) {
+      assert.equal(found(task)[0], 'Dialog', task);
+    }
+    // O que já foi cancelado e o botão com esse nome não pedem confirmação.
+    for (const task of ['Lista de pedidos cancelados', 'Botão de cancelar']) assert.ok(!found(task).includes('Dialog'), task);
+  });
+
+  it('leva quem digita numa tela de toque ao teclado virtual', () => {
+    for (const task of ['Digitar o peso na tela touch', 'Informar o CPF no totem', 'Preencher o nome no tablet']) {
+      assert.deepEqual(found(task).filter((title) => ['TextField', 'VirtualKeyboard'].includes(title)).sort(), ['TextField', 'VirtualKeyboard'], task);
+    }
+    for (const task of ['Botões grandes para a tela touch', 'Informar a quantidade no totem', 'Informar o cliente que o totem parou', 'Digitar o CPF do cliente']) {
+      assert.ok(!found(task).includes('VirtualKeyboard'), task);
+    }
+  });
+
+  it('separa a escolha de vários da escolha única', () => {
+    for (const task of ['Escolher adicionais do lanche: bacon, queijo, ovo', 'Escolher as lojas: Centro, Norte ou Sul', 'Marcar os acompanhamentos do prato']) {
+      assert.ok(found(task).includes('Checkbox'), task);
+      assert.ok(!found(task).includes('Radio'), task);
+    }
+    for (const task of ['Escolher o mês: janeiro, fevereiro ou março', 'Escolher o tamanho: pequeno, médio ou grande']) {
+      assert.ok(found(task).includes('Radio'), task);
+      assert.ok(!found(task).includes('Checkbox'), task);
+    }
+  });
+
+  it('chama de leitor de código de barras o scanner da loja, e não o de documento', () => {
+    for (const task of ['Passar o produto no scanner', 'Escanear os itens', 'Leitor óptico do caixa', 'Aproximar o produto do leitor']) {
+      assert.deepEqual(gaps(task), ['leitor de código de barras'], task);
+    }
+    for (const task of ['Escanear um documento', 'Funcionar com leitor de tela', 'Leitor de cartão', 'Escanear o QR code']) {
+      assert.ok(!gaps(task).includes('leitor de código de barras'), task);
+    }
+  });
+
+  it('leva o aviso do que deu certo ao Toast', () => {
+    for (const task of ['Mensagem rápida de item adicionado', 'Avisar que o produto entrou no carrinho', 'Avisar que o item foi removido', 'Confirmação rápida da venda']) {
+      assert.deepEqual(found(task), ['Toast', 'Mensagens e notificações'], task);
+    }
+    for (const task of ['Confirmação de que o item será excluído', 'Mostrar os itens adicionados', 'Aviso de estoque baixo']) {
+      assert.ok(!found(task).includes('Toast'), task);
+    }
+  });
+
   it('reconhece a lista vazia', () => {
     for (const task of ['Quando não há pedidos', 'Tela sem resultados', 'Se não houver vendas no dia']) {
       assert.deepEqual(found(task), ['Vazio, carregando e erro'], task);
