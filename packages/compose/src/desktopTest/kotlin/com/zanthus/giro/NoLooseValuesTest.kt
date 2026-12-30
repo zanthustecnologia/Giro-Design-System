@@ -24,12 +24,26 @@ class NoLooseValuesTest {
             "99" to "o maior número que aparece inteiro, como no React",
             "0.3f" to "quanto do contador sai do canto: fixo no React, sem token",
         ),
+        "components/GiroBottomSheet.kt" to mapOf(
+            "32" to "a largura da alça: a do Material, como no Flutter",
+            "4" to "a altura da alça: a do Material, como no Flutter",
+        ),
         "components/GiroButton.kt" to mapOf(
             "360f" to "uma volta do spinner, em graus",
             "1000" to "o tempo de uma volta do spinner, como no Flutter",
         ),
         "components/GiroCheckbox.kt" to mapOf("18" to "o lado da caixa: fixo no React, sem token"),
+        "components/GiroDialog.kt" to mapOf(
+            "1024" to "a largura até onde o diálogo é o compacto: a do React",
+            "1.3f" to "a entrelinha do texto: fixa no React, sem token",
+        ),
+        "components/GiroDrawer.kt" to mapOf(
+            "768" to "a largura até onde o painel ocupa a tela inteira: a do React",
+        ),
         "components/GiroListItem.kt" to mapOf("180f" to "meia volta da seta, em graus"),
+        "components/GiroMenu.kt" to mapOf(
+            "400" to "a altura máxima do menu preso ao botão: a do React",
+        ),
         "components/GiroNavigationBar.kt" to mapOf("20" to "a folga do ícone no indicador: a do Material, como no Flutter"),
         "components/GiroRadioGroup.kt" to mapOf(
             "20" to "o lado do círculo: fixo no React, sem token",
@@ -59,6 +73,10 @@ class NoLooseValuesTest {
             "700L" to "a espera para abrir com o mouse, a do React",
             "300L" to "a espera para fechar, para dar tempo de levar o mouse até a dica",
             "1500L" to "o tempo de leitura depois de segurar, o do Material",
+        ),
+        "components/SlidingPanel.kt" to mapOf(
+            "125" to "a velocidade com que o arrastar fecha, em dp por segundo: a do Material",
+            "0.5f" to "metade do caminho",
         ),
     )
     // O date/ só tem conta de calendário: nada nele aparece na tela.

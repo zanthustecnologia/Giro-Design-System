@@ -1,7 +1,16 @@
 package com.zanthus.giro.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -9,12 +18,25 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.PopupPositionProvider
+import com.zanthus.giro.tokens.GiroTokens
 
 /** O lado do elemento em que algo flutuante aparece. */
 public enum class GiroSide { Top, Right, Bottom, Left }
 
 /** O alinhamento de algo flutuante com o elemento, ao longo do lado. */
 public enum class GiroAlign { Start, Center, End }
+
+/** Aparece aos poucos. */
+@Composable
+internal fun Modifier.appears(): Modifier {
+    val alpha = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { alpha.animateTo(1f, tween(GiroTokens.motionDurationAppear, easing = GiroTokens.motionEasingEnter)) }
+    return graphicsLayer { this.alpha = alpha.value }
+}
+
+/** O fundo e a sombra de uma caixa que flutua sobre a tela. */
+internal fun Modifier.floating(background: Color, shape: Shape): Modifier =
+    GiroTokens.shadowOverlay.fold(this) { modifier, shadow -> modifier.dropShadow(shape, shadow) }.background(background, shape)
 
 /**
  * Põe algo flutuante ao [side] do elemento, com a folga [gap]. Sem espaço nesse lado, vai para o oposto,

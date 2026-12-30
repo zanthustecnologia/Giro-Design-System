@@ -30,6 +30,11 @@ internal class ArrowKeys(
         true
     }
 
+    /** Leva o foco ao primeiro item habilitado, sem escolhê-lo. */
+    fun focusFirst() {
+        requesters.indices.firstOrNull(canFocus)?.let { requesters[it].requestFocus() }
+    }
+
     private fun move(from: Int, step: Int) {
         val next = (1..requesters.size).map { (from + it * step).mod(requesters.size) }.firstOrNull(canFocus) ?: return
         // Depois de um clique, a seta sozinha não volta a mostrar o foco.

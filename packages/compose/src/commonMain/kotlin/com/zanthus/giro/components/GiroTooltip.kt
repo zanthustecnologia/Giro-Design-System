@@ -1,7 +1,5 @@
 package com.zanthus.giro.components
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -22,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -41,7 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import com.zanthus.giro.theme.GiroTheme
-import com.zanthus.giro.tokens.GiroTokens
 import com.zanthus.giro.tokens.GiroTooltipSpec
 import kotlinx.coroutines.delay
 
@@ -149,14 +145,12 @@ public fun GiroTooltip(
 @Composable
 private fun Bubble(text: String, modifier: Modifier) {
     val spec = GiroTooltipSpec(GiroTheme.colors)
-    val alpha = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { alpha.animateTo(1f, tween(GiroTokens.motionDurationAppear, easing = GiroTokens.motionEasingEnter)) }
     Text(
         text = text,
         color = spec.color,
         style = GiroTheme.typography.bodyMedium.copy(fontSize = GiroTooltipSpec.fontSize),
         modifier = modifier
-            .graphicsLayer { this.alpha = alpha.value }
+            .appears()
             .background(spec.background, RoundedCornerShape(GiroTooltipSpec.radius))
             .semantics { liveRegion = LiveRegionMode.Polite }
             .padding(horizontal = GiroTooltipSpec.paddingInline, vertical = GiroTooltipSpec.paddingBlock),

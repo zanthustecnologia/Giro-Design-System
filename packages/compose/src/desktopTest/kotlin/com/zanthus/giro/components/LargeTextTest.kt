@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -67,6 +68,21 @@ class LargeTextTest {
             giroContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f), picker) }
 
             assertNothingIsCut(atLeast = 10)
+        }
+    }
+
+    @Test
+    fun `com o texto a 200 por cento as janelas não cortam nada`() {
+        val windows = listOf<@Composable () -> Unit>(
+            { GiroDialog("Excluir o ágil?", "Excluir", {}, {}, text = "Não dá para desfazer.", secondaryAction = "Cancelar") },
+            { GiroBottomSheet(true, {}, title = "Ordenar", actions = { GiroButton("Aplicar", {}) }) { Text("Ágil") } },
+            { GiroDrawer(true, {}, "Detalhes") { Text("Ágil") } },
+            { GiroMenu(listOf(GiroMenuItem("Página ágil", {})), title = "Ágil") { open -> LaunchedEffect(Unit) { open() } } },
+        )
+        for (window in windows) runComposeUiTest {
+            giroContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f), window) }
+
+            assertNothingIsCut(atLeast = 2)
         }
     }
 

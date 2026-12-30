@@ -5,6 +5,7 @@
     <string name="giro_cancel">Cancelar</string>
     <string name="giro_choose_year">Escolher o ano</string>
     <string name="giro_clear">Limpar campo</string>
+    <string name="giro_close">Fechar</string>
     <string name="giro_date_long">%1$d de %2$s de %3$d</string>
     <string name="giro_date_numeric">%1$s/%2$s/%3$s</string>
     <string name="giro_date_range">%1$s – %2$s</string>
