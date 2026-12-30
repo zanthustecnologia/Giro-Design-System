@@ -17,7 +17,7 @@ internal object ButtonStory : Story("Button", "Dispara uma ação, como salvar, 
     private val text by text("text", "Rótulo do botão. Só com ícone, vira o nome lido pelo leitor de tela.", "Salvar")
     private val variant by choice(
         "variant",
-        "Filled para a ação principal, Outlined para a secundária, Text para a de menor peso.",
+        "Filled para a ação principal, Outlined para a secundária, Text para a de menor peso. Bar é só o ícone, para as barras.",
         GiroButtonVariant.entries,
     )
     private val size by choice("size", "Altura do botão: Lg (padrão) ou Sm, para áreas densas.", GiroButtonSize.entries)
@@ -34,7 +34,7 @@ internal object ButtonStory : Story("Button", "Dispara uma ação, como salvar, 
 
     @Composable
     override fun Playground() {
-        val image = icon
+        val image = icon ?: ShowcaseIcons.Add20Regular.takeIf { variant == GiroButtonVariant.Bar }
         GiroButton(
             text = text,
             onClick = {},
@@ -52,7 +52,7 @@ internal object ButtonStory : Story("Button", "Dispara uma ação, como salvar, 
     @Composable
     override fun Variations() {
         for (size in GiroButtonSize.entries) {
-            for (variant in GiroButtonVariant.entries) {
+            for (variant in GiroButtonVariant.entries - GiroButtonVariant.Bar) {
                 Example("$variant, $size") {
                     Examples {
                         GiroButton("Salvar", onClick = {}, variant = variant, size = size)
