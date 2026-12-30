@@ -1,4 +1,5 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
@@ -75,6 +76,11 @@ if (androidSdk != null) {
         androidResources.enable = true
         compilerOptions { jvmTarget = JvmTarget.JVM_17 }
     }
+}
+
+// O motivo de cada teste que falha sai no log, e não só no relatório em HTML. Vale para o showcase também.
+allprojects {
+    tasks.withType<Test>().configureEach { testLogging { exceptionFormat = TestExceptionFormat.FULL } }
 }
 
 compose.resources {

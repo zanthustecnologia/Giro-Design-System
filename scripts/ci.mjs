@@ -126,10 +126,10 @@ const run = (step) =>
     child.on('close', (code) => done({ ok: code === 0, output }));
   });
 
-/** O trecho que explica a falha: no Gradle, o "What went wrong"; nos outros, as últimas linhas. */
+/** O trecho que explica a falha: no Gradle, os erros e o "What went wrong"; nos outros, as últimas linhas. */
 const reason = (output) => {
   const text = stripVTControlCharacters(output).trim();
-  const errors = text.split('\n').filter((line) => /^(e|ERROR): /.test(line)).slice(0, 10);
+  const errors = text.split('\n').filter((line) => /^(e|ERROR): |^\s+[\w.]+(Error|Exception): /.test(line)).slice(0, 10);
   const gradle = [...text.matchAll(/\* What went wrong:\n([\s\S]*?)\n\* Try:/g)].map((match) => match[1].trim());
   return (gradle.length ? [...errors, ...gradle] : text.split('\n').slice(-20)).join('\n').slice(0, 3000);
 };
