@@ -6,10 +6,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
@@ -41,12 +44,12 @@ class ScreenshotTest {
         actual.deleteRecursively()
         val changed = stories.flatMap { story -> listOf("light", "dark").map { story to it } }.mapNotNull { (story, theme) ->
             val name = "${story.id}-$theme.png"
-            val image = draw(story, isDark = theme == "dark")
+            val (image, texts) = draw(story, isDark = theme == "dark")
             if (isUpdating) {
                 save(image, expected.resolve(name))
                 return@mapNotNull null
             }
-            val problem = expected.resolve(name).takeIf { it.exists() }?.let { difference(ImageIO.read(it), image) } ?: "não tem imagem guardada".takeUnless { expected.resolve(name).exists() }
+            val problem = expected.resolve(name).takeIf { it.exists() }?.let { difference(ImageIO.read(it), image, texts) } ?: "não tem imagem guardada".takeUnless { expected.resolve(name).exists() }
             problem?.let {
                 save(image, actual.resolve(name))
                 "$name: $it"
@@ -63,8 +66,10 @@ class ScreenshotTest {
         assertEquals(names, expected.list().orEmpty().toSet())
     }
 
-    private fun draw(story: Story, isDark: Boolean): BufferedImage {
+    /** A imagem da aba Variações e onde estão os textos nela. */
+    private fun draw(story: Story, isDark: Boolean): Pair<BufferedImage, List<Rect>> {
         lateinit var image: BufferedImage
+        lateinit var texts: List<Rect>
         runSkikoComposeUiTest(Size(WIDTH, HEIGHT)) {
             // Parado no começo, para uma animação sair sempre igual.
             mainClock.autoAdvance = false
@@ -77,8 +82,10 @@ class ScreenshotTest {
                 }
             }
             image = onNodeWithTag("page").captureToImage().toAwtImage()
+            val hasText = SemanticsMatcher.keyIsDefined(SemanticsProperties.Text) or SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText)
+            texts = onAllNodes(hasText, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }
         }
-        return image
+        return image to texts
     }
 
     private fun save(image: BufferedImage, file: File) {
@@ -87,16 +94,17 @@ class ScreenshotTest {
     }
 
     /**
-     * Compara a cor média de cada quadrado de [BLOCK] pixels, e não pixel a pixel: a borda das letras sai um
-     * pouco diferente em cada sistema. Uma cor, uma medida ou um elemento trocado muda a média.
+     * Compara a cor média de cada quadrado de [BLOCK] pixels. O Windows, onde as imagens são gravadas, e o
+     * Linux da CI desenham as letras com espessuras um pouco diferentes: onde há texto, a tolerância é maior.
      */
-    private fun difference(before: BufferedImage, now: BufferedImage): String? {
+    private fun difference(before: BufferedImage, now: BufferedImage, texts: List<Rect>): String? {
         if (before.width != now.width || before.height != now.height) {
             return "era ${before.width}x${before.height} e agora é ${now.width}x${now.height}"
         }
         for (y in 0 until now.height step BLOCK) for (x in 0 until now.width step BLOCK) {
             val distance = average(before, x, y).zip(average(now, x, y)).maxOf { (a, b) -> abs(a - b) }
-            if (distance > TOLERANCE) return "mudou perto de x=$x, y=$y (diferença de $distance em 255)"
+            val block = Rect(x.toFloat(), y.toFloat(), (x + BLOCK).toFloat(), (y + BLOCK).toFloat())
+            if (distance > if (texts.any(block::overlaps)) TEXT_TOLERANCE else TOLERANCE) return "mudou perto de x=$x, y=$y (diferença de $distance em 255)"
         }
         return null
     }
@@ -110,6 +118,7 @@ class ScreenshotTest {
         const val WIDTH = 900f
         const val HEIGHT = 1200f
         const val BLOCK = 8
-        const val TOLERANCE = 10
+        const val TOLERANCE = 3
+        const val TEXT_TOLERANCE = 32
     }
 }
