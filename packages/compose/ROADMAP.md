@@ -9,7 +9,7 @@ O Giro para Compose tem os mesmos componentes do Flutter e as mesmas regras, sob
 | 1. Base | Projeto, tokens em Kotlin, `GiroTheme` (claro, escuro e marca), showcase, testes e CI | O showcase abre com a aparência do Giro, no Android também, e um app vazio instala o pacote | Feita |
 | 2. Piloto | Button, TextField, Checkbox e Card | Estão no showcase, com testes | Feita |
 | 3. Simples | Os componentes que no Flutter são o widget do Material com o tema do Giro | Estão no showcase, com testes | Feita |
-| 4. Próprios | Os demais, como Select, Filter e FileUpload | O `components.json` não tem mais o que o Flutter já tem | Em andamento: Avatar, BottomSheet, Dialog, Drawer, Menu e Popover |
+| 4. Próprios | Os demais, como Select, Filter e FileUpload | O `components.json` não tem mais o que o Flutter já tem | Em andamento: Autocomplete, Avatar, BottomSheet, Dialog, Drawer, Menu, Popover, Search, Select e TextArea |
 | 5. Entrega | Showcase no Hub, dados no MCP e publicação | Um app consegue instalar | A fazer |
 
 ## Decisões
@@ -33,3 +33,4 @@ O Giro para Compose tem os mesmos componentes do Flutter e as mesmas regras, sob
 - Digitar a data e a hora: hoje, só se escolhe na caixa do seletor. No TimePicker, também o passo dos minutos e o primeiro e o último horário, que estão no Figma.
 - Quantas linhas por página na Table.
 - O que o Menu do React faz a mais: submenus, a segunda linha do item e a busca.
+- O que o Select do React faz a mais: a busca na lista, os itens que se abrem e a lista que carrega aos poucos.
