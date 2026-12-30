@@ -92,6 +92,45 @@ export const QUESTIONS: Question[] = [
   { q: 'Mensagem de erro no campo de CPF', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'], pages: ['Mensagens e notificações'] }, ok: { pages: ['Formulários', 'Escrita'] } },
   { q: 'Aviso de certificado perto de vencer no topo da página', who: 'design', kind: 'criar', expect: { components: ['Callout'], pages: ['Mensagens e notificações'] } },
 
+  /* ---------- Frente de loja: o caixa, o self checkout e o terminal ---------- */
+  // Cada situação tem variações: a leitura vale para o assunto, não para uma frase.
+  // Escolher uma opção entre poucas.
+  { q: 'Tela de pagamento do self checkout com Pix, cartão e dinheiro', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Radio'] }, ok: { components: ['ToggleButton'] } },
+  { q: 'O cliente escolhe se paga no débito, no crédito ou no Pix', who: 'produto', kind: 'criar', expect: { components: ['Radio'] }, ok: { components: ['ToggleButton'] } },
+  { q: 'Selecionar o meio de pagamento no caixa', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Radio'] }, ok: { components: ['Select', 'ToggleButton'] } },
+  { q: 'Escolher entre retirada na loja ou entrega', who: 'produto', kind: 'criar', expect: { components: ['Radio'] }, ok: { components: ['ToggleButton'] } },
+  { q: 'Definir o tipo de pessoa: física ou jurídica', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Radio'] }, ok: { components: ['ToggleButton'] } },
+  { q: 'Selecionar várias formas de pagamento aceitas pela loja', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Checkbox'] }, ok: { components: ['Select'] } },
+  // QR code e código de barras não são o código que a pessoa recebe e digita.
+  { q: 'Mostrar o QR code do Pix', who: 'desenvolvimento', kind: 'criar', expect: { gaps: ['QR code'] } },
+  { q: 'Gerar um QR-code para o cliente pagar', who: 'produto', kind: 'criar', expect: { gaps: ['QR code'] } },
+  { q: 'Leitor de código de barras no PDV', who: 'desenvolvimento', kind: 'criar', expect: { gaps: ['leitor de código de barras'] } },
+  { q: 'Campo para bipar o código de barras', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'], gaps: ['leitor de código de barras'] } },
+  { q: 'Campo para o código do produto', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField'] } },
+  { q: 'Digitar o código que chegou por e-mail', who: 'desenvolvimento', kind: 'criar', expect: { components: ['VerificationCode'] }, ok: { components: ['TextField'] } },
+  // Outra pessoa autoriza.
+  { q: 'Pedir a senha do fiscal para cancelar um item', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Dialog', 'TextField'] }, ok: { pages: ['Ações destrutivas'] } },
+  { q: 'Pedir senha do gerente para abrir a gaveta', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Dialog', 'TextField'] }, ok: { pages: ['Ações destrutivas'] } },
+  { q: 'Bloquear bebida por idade e pedir liberação', who: 'produto', kind: 'criar', expect: { components: ['Dialog'] }, ok: { pages: ['Ações destrutivas'] } },
+  { q: 'Autorização do supervisor para dar desconto', who: 'produto', kind: 'criar', expect: { components: ['Dialog'] }, ok: { pages: ['Ações destrutivas'] } },
+  // Teclado na tela, e não o teclado de quem navega sem mouse.
+  { q: 'Teclado numérico para digitar o CPF na nota', who: 'desenvolvimento', kind: 'criar', expect: { components: ['VirtualKeyboard', 'TextField'] } },
+  { q: 'Teclado na tela para digitar o telefone', who: 'desenvolvimento', kind: 'criar', expect: { components: ['VirtualKeyboard', 'TextField'] } },
+  { q: 'Navegação por teclado na tabela', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TableV2'], pages: ['Acessibilidade'] }, ok: { pages: ['Navegação', 'Tabelas e filtros'] } },
+  // A mensagem temporária, e não a que fica na página.
+  { q: 'Aviso que some sozinho', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Toast'] }, ok: { pages: ['Mensagens e notificações'] } },
+  { q: 'Mensagem que desaparece depois de alguns segundos', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Toast'], pages: ['Mensagens e notificações'] } },
+  { q: 'Aviso de licença vencida', who: 'produto', kind: 'criar', expect: { components: ['Callout'], pages: ['Mensagens e notificações'] } },
+  // A lista vazia.
+  { q: 'Quando não houver vendas no dia', who: 'produto', kind: 'criar', expect: { pages: ['Vazio, carregando e erro'] } },
+  { q: 'Lista de clientes sem registros', who: 'desenvolvimento', kind: 'criar', expect: { pages: ['Vazio, carregando e erro'] }, ok: { components: ['TableV2', 'ListItem'], pages: ['Tabelas e filtros'] } },
+  // Agir sobre vários registros.
+  { q: 'Apagar todas as notas marcadas na tabela', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TableV2', 'Dialog'], pages: ['Ações destrutivas'] }, ok: { components: ['Checkbox', 'Menu'], pages: ['Tabelas e filtros'] } },
+  // "Cartão" sozinho é o Card; o de pagamento, não.
+  { q: 'Cartão de produto', who: 'desenvolvimento', kind: 'criar', expect: { components: ['Card'] } },
+  { q: 'Card com os pagamentos do dia', who: 'produto', kind: 'criar', expect: { components: ['Card'] } },
+  { q: 'Cadastro do cartão de crédito', who: 'desenvolvimento', kind: 'criar', expect: { components: ['TextField', 'Button'], pages: ['Formulários'] } },
+
   /* ---------- Existe? ---------- */
   { q: 'Tem componente de carrossel?', who: 'design', kind: 'existe', expect: { gaps: ['carrossel'] } },
   { q: 'Existe acordeão no Giro?', who: 'design', kind: 'existe', expect: { gaps: ['acordeão'] } },

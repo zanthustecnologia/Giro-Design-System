@@ -43,7 +43,7 @@ export interface AiIndexEntry {
 
 /** Palavras que não dizem nada sobre a tarefa. */
 const STOPWORDS = new Set(
-  'a ao aos as com como da das de do dos e em entre na nas no nos num numa o os ou para pela pelo por que se sem sobre um uma uns umas meu minha quero preciso fazer criar crie faca gere gerar tela pagina app sistema novo nova usando usar uso usa cada mais produto produtos cliente clientes escolher escolha quando onde qual quais mostrar vou tem ter isso esse essa este esta todo toda todos algo componente componentes giro painel dados'.split(
+  'a ao aos as com como da das de do dos e em entre na nas no nos num numa o os ou para pela pelo por que se sem sobre um uma uns umas meu minha quero preciso fazer criar crie faca gere gerar tela pagina app sistema novo nova usando usar uso usa cada mais produto produtos cliente clientes escolher escolha quando onde qual quais mostrar vou tem ter isso esse essa este esta todo toda todos algo item itens componente componentes giro painel dados'.split(
     ' ',
   ),
 );
@@ -62,10 +62,11 @@ const ALSO_KNOWN_AS: Record<string, string> = {
   Button: 'botão botões',
   Callout: 'aviso banner faixa destaque',
   Card: 'cartão',
-  Checkbox: 'caixa de seleção',
+  // Sem "caixa" (de seleção): na loja, é o caixa.
+  Checkbox: 'desmarcar',
   Chips: 'etiqueta tag',
   DatePicker: 'data',
-  Dialog: 'confirmação diálogo',
+  Dialog: 'confirmação diálogo excluir exclusão apagar remover descartar',
   Drawer: 'gaveta lateral',
   FileUpload: 'arquivo anexo upload foto imagem documento',
   Filter: 'filtro filtros',
@@ -83,7 +84,9 @@ const ALSO_KNOWN_AS: Record<string, string> = {
   Toast: 'notificação snackbar salvo',
   ToggleButton: 'alternar alternância segmentado',
   Tooltip: 'dica',
-  VerificationCode: 'código',
+  // Sem "código": há o de barras, o do produto… O de uso único está em SITUATIONS.
+  VerificationCode: 'verificação',
+  VirtualKeyboard: 'teclado',
   // Só no Flutter.
   AppBar: 'barra superior topo cabeçalho',
   Autocomplete: 'autocompletar sugestões busca',
@@ -98,6 +101,7 @@ const ALSO_KNOWN_AS: Record<string, string> = {
   TimePicker: 'hora horário',
   'Ações destrutivas': 'excluir exclusão apagar remover descartar',
   Formulários: 'cadastro cadastrar login entrar',
+  'Mensagens e notificações': 'aviso avisar banner',
   'Tabelas e filtros': 'listagem',
   // Sem "não" e "nada": quase toda frase tem um ("o select não abre").
   'Vazio, carregando e erro': 'vazia vazio nenhum',
@@ -118,11 +122,92 @@ const splitName = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
 /** As palavras do texto, sem acento e em minúsculas. */
 const wordsOf = (text: string) => normalize(text).split(/[^a-z0-9]+/).filter(Boolean);
 
-/** Começos que juntam palavras diferentes: "confi" é configurar e confirmar. Neles, 6 letras. */
-const AMBIGUOUS = new Set(['confi']);
+/** Começos que juntam palavras diferentes: "confi" é configurar e confirmar; "check", checkbox e checkout. Neles, 6 letras. */
+const AMBIGUOUS = new Set(['confi', 'check']);
 
 /** Terminações de plural, gênero e verbo: "avisar" e "aviso", "botão" e "botões" ficam iguais. */
 const ENDINGS = ['amentos', 'imentos', 'amento', 'imento', 'acoes', 'icoes', 'acao', 'icao', 'agens', 'agem', 'ando', 'endo', 'indo', 'ados', 'adas', 'idos', 'idas', 'ado', 'ada', 'ido', 'ida', 'oes', 'ao', 'ar', 'er', 'ir', 'es', 'os', 'as', 's', 'o', 'a', 'e'];
+
+/* ---------- Situações ---------- */
+
+/** Quem autoriza na loja. */
+const APPROVER = '(fiscal|supervisor|supervisora|gerente|lider|encarregad[oa]|responsavel)';
+/** Como se paga. */
+const PAYMENT = '(pix|dinheiro|debito|credito|cartao|boleto|vale|voucher)';
+
+/**
+ * O que a pessoa descreve sem dizer o nome, e a palavra que engana. Palavra por palavra,
+ * "cartão, Pix ou dinheiro" acha o Card, e "código de barras" acha o VerificationCode; a frase
+ * diz outra coisa. `means` é o que serve à situação e vale como chamado pelo nome; `not`, o que
+ * a palavra lembra e não serve (a não ser que a tarefa diga o nome oficial dele).
+ *
+ * `when` lê a tarefa sem acento e em minúsculas. Manual: cada linha é um assunto, com as
+ * variações dele em scripts/ai-eval/questions.ts, nunca uma frase só.
+ */
+const SITUATIONS: { when: RegExp[]; means?: string[]; not?: string[] }[] = [
+  // Uma opção entre poucas, escritas na tarefa: "entre A e B", "tipo: A, B ou C". "Por nome, código ou
+  // marca" diz como procurar, e várias de uma vez é o caso seguinte.
+  {
+    when: [
+      /\b(escolh|selecion|defin|decid|opta)\w*|: ?[^:]+ ou /,
+      /\bentre\b.+ (e|ou) |[:,] ?[^:,]+ ou /,
+      /^(?!.*\b(por|vari[oa]s|mais de uma?|multipl\w+)\b)/,
+    ],
+    means: ['Radio'],
+  },
+  { when: [/\b(escolh|selecion|marc)\w*/, /\b(vari[oa]s|mais de uma?|multipl[oa]s)\b/], means: ['Checkbox'] },
+  { when: [/\bcaixas? de selecao\b/], means: ['Checkbox'] },
+  // A forma de pagamento é uma escolha única, também quando a tarefa só lista as formas. "Vendas
+  // por forma de pagamento" agrupa, não escolhe.
+  {
+    when: [/\bpag(ar|a|ue|amento)\b/, new RegExp(`(?<!por )\\b(forma|meio|metodo|tipo|opcao) de pagamento|\\b${PAYMENT}\\b.*\\b${PAYMENT}\\b`)],
+    means: ['Radio'],
+  },
+  { when: [/\bformas? de\b/], not: ['Forma e elevação'] },
+  // O cartão de pagar, e não o Card.
+  { when: [/\bcart(ao|oes)\b/, /\b(pag\w+|compras?|pix|credito|debito|dinheiro|boleto|maquininha|fidelidade)\b/], not: ['Card'] },
+  // O código que a pessoa recebe e digita; "código de confirmação" não pede para confirmar nada.
+  {
+    when: [/\bcodigos?\b/, /\b(sms|whatsapp|verificacao|confirmacao|seguranca|autenticacao|uso unico|cheg\w+|receb\w+|envi\w+)\b/],
+    means: ['VerificationCode'],
+    not: ['Dialog', 'Ações destrutivas'],
+  },
+  // O de barras, o QR, o do produto: um código que identifica alguma coisa.
+  {
+    when: [/\bqr\b|\bcodigos? (do|da|de|dos|das) (?!sms|verificacao|confirmacao|seguranca|autenticacao|acesso|ativacao|uso|\d)/],
+    not: ['VerificationCode'],
+  },
+  // Outra pessoa libera a operação: a tela para e pede a decisão (e a senha) dela.
+  {
+    when: [new RegExp(`\\b${APPROVER}\\b|\\b(ped|exig|solicit|precis|depend|requer)\\w*\\b.*\\b(autorizacao|liberacao|aprovacao)\\b`), /\b(senha|autoriz\w+|liber\w+|aprov\w+)\b/],
+    means: ['Dialog'],
+  },
+  // A gaveta do dinheiro, e não o Drawer.
+  { when: [/\bgaveta\b/, new RegExp(`\\b(${APPROVER}|caixa|dinheiro|troco|sangria|pdv)\\b`)], not: ['Drawer'] },
+  // O teclado de quem navega sem mouse, e não o da tela.
+  { when: [/\b(pelo|por|com o|via) teclado\b|\batalhos? (de|do) teclado\b/], means: ['Acessibilidade'], not: ['VirtualKeyboard', 'Navegação'] },
+  // A mensagem que sai sozinha é o Toast; a que fica na página, o Callout.
+  {
+    when: [/\b(some|somem|sumir|suma|desaparec\w+|fech\w+|temporari\w+)\b/, /\b(aviso|avisos|mensage\w+|notificac\w+|alertas?)\b/, /\b(sozinh\w+|automatic\w+|segundos?|depois|rapid\w+|temporari\w+)\b/],
+    means: ['Toast'],
+    not: ['Callout'],
+  },
+  // A lista ou a tela sem nada para mostrar.
+  {
+    when: [/\bnao (ha|houver|existir\w*|tiver|encontr\w+|retorn\w+)\b|\bsem (nenhum\w*|resultados?|registros?|dados|conteudo|pedidos?|vendas?|produtos?|clientes?)\b/],
+    means: ['Vazio, carregando e erro'],
+  },
+];
+
+/** As situações da tarefa, somadas: os títulos que servem e os que só a palavra lembra. */
+function readSituations(task: string) {
+  const text = normalize(task).replace(/[^a-z0-9:,]+/g, ' ');
+  const found = SITUATIONS.filter((situation) => situation.when.every((pattern) => pattern.test(text)));
+  return {
+    means: new Set(found.flatMap((situation) => situation.means ?? [])),
+    not: new Set(found.flatMap((situation) => situation.not ?? [])),
+  };
+}
 
 /** Radical simples: sem a terminação, as primeiras 5 letras. */
 const stem = (word: string) => {
@@ -193,18 +278,21 @@ export function intentEntries(index: {
 /** Pontos de quem a tarefa chama pelo nome (ver `score`). */
 const NAMED = 3;
 
-/** Cada componente e diretriz com os pontos que a tarefa dá a ele, do maior ao menor. */
+/** Cada componente e diretriz com os pontos que a tarefa dá a ele, pelas palavras e pela situação, do maior ao menor. */
 function score(task: string, entries: AiIndexEntry[]) {
   const words = new Set(stems(task));
   // O nome oficial escrito como é ("TextField", "Dialog") vale mais que um apelido.
   const said = new Set(wordsOf(task));
-  if (!words.size) return [];
+  const { means, not } = readSituations(task);
+  if (!words.size && !means.size) return [];
   return entries
     .filter((entry) => entry.kind !== 'token')
     .map((entry) => {
+      const official = entry.kind === 'component' && said.has(normalize(entry.title));
+      if (not.has(entry.title) && !official) return { entry, score: 0 };
       const title = new Set(stems(entry.names));
       const text = new Set(stems(entry.text));
-      let points = entry.kind === 'component' && said.has(normalize(entry.title)) ? NAMED : 0;
+      let points = (official ? NAMED : 0) + (means.has(entry.title) ? NAMED : 0);
       for (const word of words) points += title.has(word) ? NAMED : text.has(word) ? 1 : 0;
       return { entry, score: points };
     })
@@ -214,6 +302,11 @@ function score(task: string, entries: AiIndexEntry[]) {
 
 /** Componentes que uma diretriz traz para o foco: os dois que ela mais cita. */
 const RELATED_PER_PAGE = 2;
+/**
+ * Diretrizes que não trazem componentes: os que elas citam são alternativas (Toast ou Callout),
+ * e a tarefa diz qual é.
+ */
+const ALTERNATIVES = new Set(['Mensagens e notificações', 'Vazio, carregando e erro']);
 /** O que só aparece de passagem (uma palavra no resumo) não entra no foco. */
 const MIN_SCORE = 1.5;
 /**
@@ -249,7 +342,7 @@ export function readIntent(task: string, entries: AiIndexEntry[], limits = { com
   const top = scored.find((item) => item.entry.kind === 'component')?.score ?? 0;
   const asked = (entry: AiIndexEntry) => (points.get(entry) ?? 0) >= Math.max(NAMED, top / 2);
   const namedPages = scored
-    .filter((item) => item.entry.kind === 'page' && item.score >= NAMED)
+    .filter((item) => item.entry.kind === 'page' && item.score >= NAMED && !ALTERNATIVES.has(item.entry.title))
     .map((page) => {
       const related = (page.entry.related ?? [])
         .slice(0, RELATED_PER_PAGE)
@@ -276,12 +369,14 @@ export function readIntent(task: string, entries: AiIndexEntry[], limits = { com
       .slice(0, limit);
   };
   const components = pick('component', limits.components);
-  const namedUi = namedPages.filter(({ page }) => page.entry.group !== AI_HUB_TITLE).length;
+  const namedUi = scored.filter(({ entry, score: value }) => entry.kind === 'page' && value >= NAMED && entry.group !== AI_HUB_TITLE).length;
   const pageLimit = Math.max(limits.pages, Math.min(NAMED_PAGES_MAX, namedUi));
   const pages = pick('page', pageLimit).map((item) => item.entry);
   const patterns = entries.filter((entry) => entry.group === 'Padrões');
   for (const item of components.filter((found) => found.score >= NAMED)) {
     if (pages.length >= limits.pages) break;
+    // Um padrão que já veio e fala do componente basta.
+    if (pages.some((page) => patterns.includes(page) && page.related?.includes(item.entry.title))) continue;
     const pattern = patterns.find((page) => page.related?.[0] === item.entry.title);
     if (pattern && !pages.includes(pattern)) pages.push(pattern);
   }
@@ -300,6 +395,7 @@ const mainComponent = (task: string, entries: AiIndexEntry[]) => {
  * O que as pessoas pedem e o Giro não tem. Manual, mas se confere sozinho: quando um
  * componente com um dos `names` entra no índice, o aviso some. `page` é a diretriz do Giro
  * que cobre o assunto, quando há uma (abas → Navegação, gráfico → Visualização de dados).
+ * `words` pode ter mais de uma palavra ("codigo de barras").
  */
 export const GAPS: { label: string; words: string[]; names: string[]; page?: string }[] = [
   { label: 'abas', words: ['aba', 'abas', 'tab', 'tabs'], names: ['Tabs', 'Tab', 'TabBar'], page: 'Navegação' },
@@ -317,15 +413,21 @@ export const GAPS: { label: string; words: string[]; names: string[]; page?: str
     names: ['Chart'],
     page: 'Visualização de dados',
   },
+  { label: 'QR code', words: ['qr', 'qrcode', 'qrcodes'], names: ['QRCode', 'QrCode'] },
+  {
+    label: 'leitor de código de barras',
+    words: ['codigo de barras', 'codigos de barras', 'barcode', 'bipar', 'leitor de codigo'],
+    names: ['BarcodeScanner', 'BarcodeReader', 'Scanner'],
+  },
 ];
 
 const words = (text: string) => new Set(wordsOf(text));
 
 /** O que a tarefa pede e não existe no Giro (conferido nos componentes do índice). */
 export function readGaps(task: string, entries: AiIndexEntry[]) {
-  const said = words(task);
+  const said = ` ${wordsOf(task).join(' ')} `;
   const names = new Set(entries.filter((entry) => entry.kind === 'component').map((entry) => entry.title));
-  return GAPS.filter((gap) => gap.words.some((word) => said.has(word)) && !gap.names.some((name) => names.has(name))).map(
+  return GAPS.filter((gap) => gap.words.some((word) => said.includes(` ${word} `)) && !gap.names.some((name) => names.has(name))).map(
     (gap) => ({ label: gap.label, page: entries.find((entry) => entry.kind === 'page' && entry.title === gap.page) }),
   );
 }
