@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.zanthus.giro.components.GiroButton
 import com.zanthus.giro.components.GiroButtonSize
 import com.zanthus.giro.components.GiroButtonVariant
+import com.zanthus.giro.components.GiroTabBar
 import com.zanthus.giro.showcase.stories.stories
 import com.zanthus.giro.theme.GiroTheme
 import com.zanthus.giro.tokens.GiroTokens
@@ -121,7 +122,7 @@ private fun Page(location: Location, isWide: Boolean, modifier: Modifier) = key(
                 icon = { Icon(if (location.darkTheme) ShowcaseIcons.WeatherSunny20Regular else ShowcaseIcons.WeatherMoon20Regular, null) },
             )
         }
-        Options(StoryTab.entries.map { it.title }, location.tab.title) { title -> location.tab = StoryTab.entries.first { it.title == title } }
+        GiroTabBar(StoryTab.entries.map { it.title }, location.tab.ordinal, { location.tab = StoryTab.entries[it] }, scrollable = true)
         when (location.tab) {
             StoryTab.Variations -> story.Variations()
             StoryTab.Playground -> if (isWide) {
@@ -162,7 +163,7 @@ internal fun Examples(alignment: Alignment.Vertical = Alignment.CenterVertically
     itemVerticalAlignment = alignment,
 ) { content() }
 
-/** Uma escolha entre poucas opções. Dá lugar ao ToggleButton do Giro quando ele chegar ao Compose. */
+/** Uma escolha entre poucas opções. Desce de linha quando não cabe, o que o grupo do GiroToggleButton não faz. */
 @Composable
 internal fun Options(names: List<String>, selected: String, onSelect: (String) -> Unit) = FlowRow(
     Modifier.selectableGroup(),

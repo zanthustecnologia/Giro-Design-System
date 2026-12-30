@@ -21,6 +21,7 @@ class NoLooseValuesTest {
             "1000" to "o tempo de uma volta do spinner, como no Flutter",
         ),
         "components/GiroCheckbox.kt" to mapOf("18" to "o lado da caixa: fixo no React, sem token"),
+        "components/GiroListItem.kt" to mapOf("180f" to "meia volta da seta, em graus"),
         "components/GiroRadioGroup.kt" to mapOf(
             "20" to "o lado do círculo: fixo no React, sem token",
             "10" to "o lado do indicador: fixo no React, sem token",

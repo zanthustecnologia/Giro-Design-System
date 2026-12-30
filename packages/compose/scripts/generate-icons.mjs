@@ -13,14 +13,26 @@ const SETS = [
     doc: 'Os ícones que os componentes do Giro desenham por dentro. O app usa os ícones dele.',
     package: 'com.zanthus.giro.icons',
     file: 'src/commonMain/kotlin/com/zanthus/giro/icons/GiroIcons.kt',
-    icons: ['Checkmark12Filled', 'Dismiss16Regular', 'SpinnerIos16Regular', 'Subtract12Filled'],
+    icons: ['Checkmark12Filled', 'Checkmark16Regular', 'ChevronDown16Regular', 'Dismiss16Regular', 'DismissCircle16Regular', 'SpinnerIos16Regular', 'Subtract12Filled'],
   },
   {
     object: 'ShowcaseIcons',
     doc: 'Os ícones dos exemplos e da moldura do showcase.',
     package: 'com.zanthus.giro.showcase',
     file: '../../apps/showcase-compose/src/commonMain/kotlin/com/zanthus/giro/showcase/ShowcaseIcons.kt',
-    icons: ['Add20Regular', 'ArrowRight20Regular', 'Delete20Regular', 'Mail20Regular', 'Person20Regular', 'WeatherMoon20Regular', 'WeatherSunny20Regular'],
+    icons: [
+      'Add20Regular',
+      'ArrowRight20Regular',
+      'Delete20Regular',
+      'Folder20Regular',
+      'Grid16Regular',
+      'List16Regular',
+      'Mail20Regular',
+      'Person20Regular',
+      'Tag16Regular',
+      'WeatherMoon20Regular',
+      'WeatherSunny20Regular',
+    ],
   },
 ];
 

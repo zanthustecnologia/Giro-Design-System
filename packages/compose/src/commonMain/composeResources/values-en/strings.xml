@@ -2,5 +2,6 @@
 <resources>
     <string name="giro_clear">Clear field</string>
     <string name="giro_loading">Loading</string>
+    <string name="giro_remove">Remove %1$s</string>
     <string name="giro_required">%1$s, required</string>
 </resources>
