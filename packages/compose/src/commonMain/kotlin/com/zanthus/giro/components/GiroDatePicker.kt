@@ -116,7 +116,7 @@ public fun GiroDatePicker(
 }
 
 @Composable
-private fun numeric(date: GiroDate): String = stringResource(Res.string.giro_date_numeric, date.day.padded(), date.month.padded(), date.year.toString())
+internal fun numeric(date: GiroDate): String = stringResource(Res.string.giro_date_numeric, date.day.padded(), date.month.padded(), date.year.toString())
 
 /** O período depois de tocar em [date]. */
 internal fun GiroDateRange?.next(date: GiroDate): GiroDateRange? = when {

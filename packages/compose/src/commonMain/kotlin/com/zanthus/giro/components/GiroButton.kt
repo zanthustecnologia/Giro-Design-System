@@ -100,14 +100,55 @@ public fun GiroButton(
     val isSquare = iconOnly || isBar
     require(!isSquare || icon != null) { "GiroButton: iconOnly e a variante Bar precisam do icon." }
 
-    val spec = GiroButtonSpec(GiroTheme.colors)
-    val interaction = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(GiroButtonSpec.radius)
     val busy = loading && enabled
     val loadingText = stringResource(Res.string.giro_loading)
 
-    val background = interaction.background(variant, spec, enabled)
-    val content = when (variant) {
+    ButtonBox(
+        // Carregando, o botão continua focável e só ignora o toque: quem usa o teclado não perde o lugar.
+        onClick = { if (!busy) onClick() },
+        modifier = modifier
+            .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
+            .semantics { if (busy) stateDescription = loadingText },
+        variant = variant,
+        size = size,
+        isSquare = isSquare,
+        enabled = enabled,
+        padding = if (isSquare) PaddingValues(0.dp) else buttonPadding(variant, size, icon != null, iconPosition),
+    ) {
+        Row(
+            // Invisível, mas no lugar: segura a largura e o nome do botão enquanto o spinner roda.
+            modifier = Modifier.alpha(if (busy) 0f else 1f),
+            horizontalArrangement = Arrangement.spacedBy(GiroButtonSpec.gap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (isSquare) {
+                IconSlot(if (isBar) GiroTokens.sizeIconLg else GiroButtonSpec.iconSize, Modifier.semantics { contentDescription = text }) { icon?.invoke() }
+            } else {
+                if (icon != null && iconPosition == GiroIconPosition.Left) IconSlot(GiroButtonSpec.iconSize, icon = icon)
+                ButtonText(text, Modifier.weight(1f, fill = false))
+                if (icon != null && iconPosition == GiroIconPosition.Right) IconSlot(GiroButtonSpec.iconSize, icon = icon)
+            }
+        }
+        if (busy) Spinner()
+    }
+}
+
+/** A caixa do botão: as cores, a borda, o foco e o toque de cada variante, em volta do [content]. */
+@Composable
+internal fun ButtonBox(
+    onClick: () -> Unit,
+    modifier: Modifier,
+    variant: GiroButtonVariant,
+    size: GiroButtonSize,
+    isSquare: Boolean,
+    enabled: Boolean,
+    padding: PaddingValues,
+    content: @Composable () -> Unit,
+) {
+    val spec = GiroButtonSpec(GiroTheme.colors)
+    val interaction = remember { MutableInteractionSource() }
+    val shape = RoundedCornerShape(GiroButtonSpec.radius)
+    val color = when (variant) {
         GiroButtonVariant.Filled -> if (enabled) spec.filledColorDefault else spec.filledColorDisabled
         GiroButtonVariant.Outlined -> if (enabled) spec.outlinedColorDefault else spec.outlinedColorDisabled
         GiroButtonVariant.Text -> if (enabled) spec.textColorDefault else spec.textColorDisabled
@@ -115,14 +156,12 @@ public fun GiroButton(
     }
     val border = if (enabled) spec.outlinedBorderDefault else spec.outlinedBorderDisabled
     val isLg = size == GiroButtonSize.Lg
-    val square = if (isLg) GiroButtonSpec.lgIconSize else GiroButtonSpec.smIconSize
 
     Box(
         modifier = modifier
-            .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
             .then(
                 if (isSquare) {
-                    Modifier.size(square)
+                    Modifier.size(if (isLg) GiroButtonSpec.lgIconSize else GiroButtonSpec.smIconSize)
                 } else {
                     Modifier
                         .height(if (isLg) GiroButtonSpec.lgHeight else GiroButtonSpec.smHeight)
@@ -137,40 +176,23 @@ public fun GiroButton(
                 shape = shape,
             )
             .clip(shape)
-            .background(background)
+            .background(interaction.background(variant, spec, enabled))
             .then(if (variant == GiroButtonVariant.Outlined) Modifier.border(GiroButtonSpec.outlinedBorderWidth, border, shape) else Modifier)
-            // Carregando, o botão continua focável e só ignora o toque: quem usa o teclado não perde o lugar.
             .leavesKeyboardOnTouch()
-            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button) { if (!busy) onClick() }
-            .semantics { if (busy) stateDescription = loadingText }
-            .padding(if (isSquare) PaddingValues(0.dp) else padding(variant, isLg, icon != null, iconPosition)),
+            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(padding),
         contentAlignment = Alignment.Center,
-    ) {
-        CompositionLocalProvider(LocalContentColor provides content) {
-            Row(
-                // Invisível, mas no lugar: segura a largura e o nome do botão enquanto o spinner roda.
-                modifier = Modifier.alpha(if (busy) 0f else 1f),
-                horizontalArrangement = Arrangement.spacedBy(GiroButtonSpec.gap),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (isSquare) {
-                    IconSlot(if (isBar) GiroTokens.sizeIconLg else GiroButtonSpec.iconSize, Modifier.semantics { contentDescription = text }) { icon?.invoke() }
-                } else {
-                    if (icon != null && iconPosition == GiroIconPosition.Left) IconSlot(GiroButtonSpec.iconSize, icon = icon)
-                    Text(
-                        text = text,
-                        style = GiroTheme.typography.labelLarge.copy(fontSize = GiroButtonSpec.fontSize, fontWeight = GiroButtonSpec.fontWeight),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    if (icon != null && iconPosition == GiroIconPosition.Right) IconSlot(GiroButtonSpec.iconSize, icon = icon)
-                }
-            }
-            if (busy) Spinner()
-        }
-    }
+    ) { CompositionLocalProvider(LocalContentColor provides color, content) }
 }
+
+@Composable
+internal fun ButtonText(text: String, modifier: Modifier) = Text(
+    text = text,
+    style = GiroTheme.typography.labelLarge.copy(fontSize = GiroButtonSpec.fontSize, fontWeight = GiroButtonSpec.fontWeight),
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis,
+    modifier = modifier,
+)
 
 @Composable
 private fun MutableInteractionSource.background(variant: GiroButtonVariant, spec: GiroButtonSpec, enabled: Boolean): Color = when (variant) {
@@ -183,7 +205,8 @@ private fun MutableInteractionSource.background(variant: GiroButtonVariant, spec
 }
 
 /** O espaço interno de cada lado. Com ícone, o lado dele é menor. */
-private fun padding(variant: GiroButtonVariant, isLg: Boolean, hasIcon: Boolean, position: GiroIconPosition): PaddingValues {
+internal fun buttonPadding(variant: GiroButtonVariant, size: GiroButtonSize, hasIcon: Boolean, position: GiroIconPosition): PaddingValues {
+    val isLg = size == GiroButtonSize.Lg
     val isText = variant == GiroButtonVariant.Text
     val side: Dp = when {
         isText && isLg -> GiroButtonSpec.textLgPaddingInline

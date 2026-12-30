@@ -2,8 +2,10 @@
 <resources>
     <string name="giro_back">Back</string>
     <string name="giro_cancel">Cancel</string>
+    <string name="giro_choose">Select…</string>
     <string name="giro_choose_year">Choose the year</string>
     <string name="giro_clear">Clear field</string>
+    <string name="giro_clear_date">Clear date</string>
     <string name="giro_close">Close</string>
     <string name="giro_date_long">%2$s %1$d, %3$d</string>
     <string name="giro_date_numeric">%2$s/%1$s/%3$s</string>
@@ -12,6 +14,13 @@
     <string name="giro_date_range_title">Select a period</string>
     <string name="giro_date_title">Select a date</string>
     <string name="giro_decrease">%1$s, decrease</string>
+    <string name="giro_file_error">One or more files failed to upload.</string>
+    <string name="giro_file_size_error">One or more files are larger than the maximum size.</string>
+    <string name="giro_file_type_error">One or more files are not of an accepted type.</string>
+    <string name="giro_file_type_size_error">One or more files have an invalid type or size.</string>
+    <string name="giro_filter">Filter</string>
+    <string name="giro_filter_apply">Apply</string>
+    <string name="giro_filter_clear">Clear</string>
     <string name="giro_hours">Hours</string>
     <string name="giro_increase">%1$s, increase</string>
     <string name="giro_loading">Loading</string>
@@ -38,6 +47,14 @@
     <string name="giro_time_title">Select a time</string>
     <string name="giro_today">Today</string>
     <string name="giro_verification_code">Verification code</string>
+    <plurals name="giro_file_limit_error">
+        <item quantity="one">You can't add more than %1$d file.</item>
+        <item quantity="other">You can't add more than %1$d files.</item>
+    </plurals>
+    <plurals name="giro_files">
+        <item quantity="one">%1$d file selected</item>
+        <item quantity="other">%1$d files selected</item>
+    </plurals>
     <string-array name="giro_months">
         <item>January</item>
         <item>February</item>

@@ -43,6 +43,11 @@ class NoLooseValuesTest {
         "components/GiroDrawer.kt" to mapOf(
             "768" to "a largura até onde o painel ocupa a tela inteira: a do React",
         ),
+        "components/GiroFileUpload.kt" to mapOf(
+            "3" to "o traço e o vão da borda, em espessuras: os do CSS nos navegadores",
+            "18" to "quantas letras do nome aparecem na miniatura, como no React",
+        ),
+        "components/GiroFilter.kt" to mapOf("4" to "até quantos itens a lista dispensa a busca, como no React"),
         "components/GiroListItem.kt" to mapOf("180f" to "meia volta da seta, em graus"),
         "components/GiroMenu.kt" to mapOf(
             "400" to "a altura máxima do menu preso ao botão: a do React",

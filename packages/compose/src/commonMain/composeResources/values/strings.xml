@@ -3,8 +3,10 @@
 <resources>
     <string name="giro_back">Voltar</string>
     <string name="giro_cancel">Cancelar</string>
+    <string name="giro_choose">Selecionar…</string>
     <string name="giro_choose_year">Escolher o ano</string>
     <string name="giro_clear">Limpar campo</string>
+    <string name="giro_clear_date">Limpar data</string>
     <string name="giro_close">Fechar</string>
     <string name="giro_date_long">%1$d de %2$s de %3$d</string>
     <string name="giro_date_numeric">%1$s/%2$s/%3$s</string>
@@ -13,6 +15,13 @@
     <string name="giro_date_range_title">Selecione o período</string>
     <string name="giro_date_title">Selecione a data</string>
     <string name="giro_decrease">%1$s, diminuir</string>
+    <string name="giro_file_error">Falha ao subir um ou mais arquivos.</string>
+    <string name="giro_file_size_error">Um ou mais arquivos excedem o tamanho máximo permitido.</string>
+    <string name="giro_file_type_error">Um ou mais arquivos não são do tipo aceito.</string>
+    <string name="giro_file_type_size_error">Um ou mais arquivos possuem tipo ou tamanho inválido.</string>
+    <string name="giro_filter">Filtrar</string>
+    <string name="giro_filter_apply">Aplicar</string>
+    <string name="giro_filter_clear">Limpar</string>
     <string name="giro_hours">Horas</string>
     <string name="giro_increase">%1$s, aumentar</string>
     <string name="giro_loading">Carregando</string>
@@ -39,6 +48,14 @@
     <string name="giro_time_title">Selecione o horário</string>
     <string name="giro_today">Hoje</string>
     <string name="giro_verification_code">Código de verificação</string>
+    <plurals name="giro_file_limit_error">
+        <item quantity="one">Não é possível adicionar mais de %1$d arquivo.</item>
+        <item quantity="other">Não é possível adicionar mais de %1$d arquivos.</item>
+    </plurals>
+    <plurals name="giro_files">
+        <item quantity="one">%1$d arquivo selecionado</item>
+        <item quantity="other">%1$d arquivos selecionados</item>
+    </plurals>
     <string-array name="giro_months">
         <item>janeiro</item>
         <item>fevereiro</item>

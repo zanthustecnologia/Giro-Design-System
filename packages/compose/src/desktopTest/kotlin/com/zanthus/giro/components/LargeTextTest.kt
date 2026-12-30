@@ -94,6 +94,21 @@ class LargeTextTest {
     }
 
     @Test
+    fun `com o texto a 200 por cento nada corta no filtro nem no envio de arquivos`() = runComposeUiTest {
+        giroContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) {
+                Column(Modifier.width(400.dp)) {
+                    GiroFilter("Ágil", listOf(GiroFilterItem(1, "Ágil"), GiroFilterItem(2, "Página")), selectedValues = setOf(1, 2), {})
+                    GiroFileUpload(remember { GiroFileUploadState() }, {}, "Escolher páginas", helperText = "Até 5 MB")
+                    GiroFileUpload(remember { GiroFileUploadState(files = listOf(GiroFile("ágil.pdf"))) }, {}, "Escolher páginas")
+                }
+            }
+        }
+
+        assertNothingIsCut(atLeast = 4)
+    }
+
+    @Test
     fun `com o texto a 200 por cento os seletores cabem na caixa`() {
         val pickers = listOf<@Composable () -> Unit>(
             { GiroDatePicker(GiroDate(2027, 2, 9), {}, {}) },
