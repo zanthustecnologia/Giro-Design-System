@@ -6,7 +6,7 @@ O Giro Design System para Compose. Os tokens são um só (`@giro-ds/tokens`) e o
 
 - **Tema:** o `GiroTheme` aplica cores, tipografia (Figtree) e cantos do Giro, no claro e no escuro. Um componente do Material 3 usado junto também os recebe.
 - **Marca:** a marca do produto entra pelo contrato de marca do Giro (`GiroBrand`).
-- **Componentes:** `GiroButton`, `GiroCard`, `GiroCheckbox` e `GiroTextField`. A situação de cada um está em [`components.json`](components.json).
+- **Componentes:** os mesmos do Flutter, um `Giro…` para cada. O que já está pronto aparece em [`components.json`](components.json).
 - **Tokens:** gerados dos JSON do `@giro-ds/tokens`, com o mesmo nome.
 
 ## Requisitos

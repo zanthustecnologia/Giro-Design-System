@@ -1,6 +1,6 @@
 {
   "components": {
-    "AppBar": { "status": "missing" },
+    "AppBar": { "status": "giro", "composable": "GiroAppBar", "showcase": "app-bar/playground" },
     "Autocomplete": { "status": "missing" },
     "Avatar": { "status": "giro", "composable": "GiroAvatar", "showcase": "avatar/playground" },
     "Badge": { "status": "giro", "composable": "GiroBadge", "showcase": "badge/playground" },
@@ -21,9 +21,9 @@
     "ListItem": { "status": "giro", "composable": "GiroListItem", "showcase": "list-item/playground" },
     "Menu": { "status": "missing" },
     "Modal": { "status": "missing" },
-    "NavigationBar": { "status": "missing" },
-    "NavigationDrawer": { "status": "missing" },
-    "NavigationRail": { "status": "missing" },
+    "NavigationBar": { "status": "giro", "composable": "GiroNavigationBar", "showcase": "navigation-bar/playground" },
+    "NavigationDrawer": { "status": "giro", "composable": "GiroNavigationDrawer", "showcase": "navigation-drawer/playground" },
+    "NavigationRail": { "status": "giro", "composable": "GiroNavigationRail", "showcase": "navigation-rail/playground" },
     "Popover": { "status": "missing" },
     "ProgressIndicator": { "status": "giro", "composable": "GiroProgressIndicator", "showcase": "progress-indicator/playground" },
     "Quantity": { "status": "missing" },

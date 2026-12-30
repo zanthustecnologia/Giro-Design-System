@@ -1,11 +1,13 @@
 package com.zanthus.giro.components
 
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.click
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,6 +23,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -29,6 +32,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -86,6 +90,19 @@ class GiroButtonTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun `na barra é só o ícone na cor do conteúdo em volta`() = runComposeUiTest {
+        giroContent {
+            CompositionLocalProvider(LocalContentColor provides light.textSuccess) {
+                GiroButton("Buscar", onClick = {}, variant = GiroButtonVariant.Bar, icon = { Box(Modifier.fillMaxSize().background(LocalContentColor.current)) })
+            }
+        }
+
+        val button = onNodeWithContentDescription("Buscar")
+        button.assertHeightIsEqualTo(GiroButtonSpec.lgIconSize).assertWidthIsEqualTo(GiroButtonSpec.lgIconSize)
+        assertTrue(button.shows(light.textSuccess))
     }
 
     @Test

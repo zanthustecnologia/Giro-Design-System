@@ -45,6 +45,7 @@ import com.zanthus.giro.resources.Res
 import com.zanthus.giro.resources.giro_loading
 import com.zanthus.giro.theme.GiroTheme
 import com.zanthus.giro.tokens.GiroButtonSpec
+import com.zanthus.giro.tokens.GiroTokens
 import org.jetbrains.compose.resources.stringResource
 
 /** A ênfase do [GiroButton]. */
@@ -57,6 +58,9 @@ public enum class GiroButtonVariant {
 
     /** A ação de menor ênfase: sem fundo até o hover. */
     Text,
+
+    /** Só o ícone, na cor do conteúdo em volta: as ações de uma barra, como a [GiroAppBar]. */
+    Bar,
 }
 
 /** O tamanho do [GiroButton]. */
@@ -74,7 +78,7 @@ public enum class GiroIconPosition { Left, Right }
  *
  * @param text o texto do botão. Com [iconOnly], não aparece: é o nome que o leitor de tela lê.
  * @param icon um `Icon` sem descrição. O botão dá o tamanho e a cor.
- * @param iconOnly mostra só o [icon], num botão quadrado.
+ * @param iconOnly mostra só o [icon], num botão quadrado. O [GiroButtonVariant.Bar] é sempre assim.
  * @param fullWidth ocupa a largura disponível.
  * @param loading troca o conteúdo pelo spinner e ignora o toque. O botão mantém a largura, as cores e o foco.
  */
@@ -92,7 +96,9 @@ public fun GiroButton(
     enabled: Boolean = true,
     loading: Boolean = false,
 ) {
-    require(!iconOnly || icon != null) { "GiroButton: iconOnly precisa do icon." }
+    val isBar = variant == GiroButtonVariant.Bar
+    val isSquare = iconOnly || isBar
+    require(!isSquare || icon != null) { "GiroButton: iconOnly e a variante Bar precisam do icon." }
 
     val spec = GiroButtonSpec(GiroTheme.colors)
     val interaction = remember { MutableInteractionSource() }
@@ -105,6 +111,7 @@ public fun GiroButton(
         GiroButtonVariant.Filled -> if (enabled) spec.filledColorDefault else spec.filledColorDisabled
         GiroButtonVariant.Outlined -> if (enabled) spec.outlinedColorDefault else spec.outlinedColorDisabled
         GiroButtonVariant.Text -> if (enabled) spec.textColorDefault else spec.textColorDisabled
+        GiroButtonVariant.Bar -> if (enabled) LocalContentColor.current else spec.textColorDisabled
     }
     val border = if (enabled) spec.outlinedBorderDefault else spec.outlinedBorderDisabled
     val isLg = size == GiroButtonSize.Lg
@@ -114,7 +121,7 @@ public fun GiroButton(
         modifier = modifier
             .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
             .then(
-                if (iconOnly) {
+                if (isSquare) {
                     Modifier.size(square)
                 } else {
                     Modifier
@@ -136,7 +143,7 @@ public fun GiroButton(
             .leavesKeyboardOnTouch()
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button) { if (!busy) onClick() }
             .semantics { if (busy) stateDescription = loadingText }
-            .padding(if (iconOnly) PaddingValues(0.dp) else padding(variant, isLg, icon != null, iconPosition)),
+            .padding(if (isSquare) PaddingValues(0.dp) else padding(variant, isLg, icon != null, iconPosition)),
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(LocalContentColor provides content) {
@@ -146,8 +153,8 @@ public fun GiroButton(
                 horizontalArrangement = Arrangement.spacedBy(GiroButtonSpec.gap),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (iconOnly) {
-                    IconSlot(GiroButtonSpec.iconSize, Modifier.semantics { contentDescription = text }) { icon?.invoke() }
+                if (isSquare) {
+                    IconSlot(if (isBar) GiroTokens.sizeIconLg else GiroButtonSpec.iconSize, Modifier.semantics { contentDescription = text }) { icon?.invoke() }
                 } else {
                     if (icon != null && iconPosition == GiroIconPosition.Left) IconSlot(GiroButtonSpec.iconSize, icon = icon)
                     Text(
@@ -171,7 +178,7 @@ private fun MutableInteractionSource.background(variant: GiroButtonVariant, spec
         pick(enabled, spec.filledBackgroundDefault, spec.filledBackgroundHover, spec.filledBackgroundPressed, spec.filledBackgroundDisabled)
     GiroButtonVariant.Outlined ->
         pick(enabled, spec.outlinedBackgroundDefault, spec.outlinedBackgroundHover, spec.outlinedBackgroundPressed, spec.outlinedBackgroundDisabled)
-    GiroButtonVariant.Text ->
+    GiroButtonVariant.Text, GiroButtonVariant.Bar ->
         pick(enabled, Color.Transparent, spec.textBackgroundHover, spec.textBackgroundPressed, Color.Transparent)
 }
 

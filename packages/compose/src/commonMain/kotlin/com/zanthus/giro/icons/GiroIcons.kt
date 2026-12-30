@@ -11,6 +11,10 @@ import androidx.compose.ui.unit.dp
 
 /** Os ícones que os componentes do Giro desenham por dentro. O app usa os ícones dele. */
 internal object GiroIcons {
+    val ArrowLeft24Regular: ImageVector by lazy {
+        icon("ArrowLeft24Regular", 24, "M10.73 19.8a.75.75 0 0 0 1.04-1.1l-6.25-5.95h14.73a.75.75 0 0 0 0-1.5H5.52l6.25-5.95a.75.75 0 0 0-1.04-1.1l-7.42 7.08a1 1 0 0 0 0 1.44l7.42 7.07Z")
+    }
+
     val Checkmark12Filled: ImageVector by lazy {
         icon("Checkmark12Filled", 12, "M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04Z")
     }
@@ -29,6 +33,10 @@ internal object GiroIcons {
 
     val DismissCircle16Regular: ImageVector by lazy {
         icon("DismissCircle16Regular", 16, "M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8Zm6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1ZM6.35 5.65a.5.5 0 1 0-.7.7L7.29 8 5.65 9.65a.5.5 0 0 0 .7.7L8 8.71l1.65 1.64a.5.5 0 0 0 .7-.7L8.71 8l1.64-1.65a.5.5 0 0 0-.7-.7L8 7.29 6.35 5.65Z")
+    }
+
+    val Navigation24Regular: ImageVector by lazy {
+        icon("Navigation24Regular", 24, "M2.75 18h18.5a.75.75 0 0 1 .1 1.5H2.75a.75.75 0 0 1-.1-1.5h18.6-18.5Zm0-6.5h18.5a.75.75 0 0 1 .1 1.5H2.75a.75.75 0 0 1-.1-1.5h18.6-18.5Zm0-6.5h18.5a.75.75 0 0 1 .1 1.5H2.75a.75.75 0 0 1-.1-1.49h18.6-18.5Z")
     }
 
     val SpinnerIos16Regular: ImageVector by lazy {
