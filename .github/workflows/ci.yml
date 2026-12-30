@@ -164,7 +164,8 @@ jobs:
   gitlab:
     name: 'GitLab: resultado'
     needs: [node, flutter, compose, storybook]
-    if: always()
+    # Roda mesmo com um job ✗, mas para quando um push novo cancela a rodada. O always() seguraria a fila.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:

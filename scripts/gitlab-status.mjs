@@ -34,8 +34,6 @@ if (!token) {
 
 const results = JSON.parse(process.env.RESULTS ?? '{}');
 const statuses = jobs.map((job) => ({ job, state: STATES[results[job]?.result] ?? 'failed' }));
-// Rodada cancelada (um push novo chegou): uma tentativa só, para não segurar a rodada nova.
-const waits = statuses.some(({ state }) => state === 'canceled') ? [0] : WAITS;
 
 /** O GitLab recusou o pedido (token vencido, sem permissão): tentar de novo não muda nada. */
 class Refused extends Error {}
@@ -83,7 +81,7 @@ async function post({ job, state }) {
  */
 async function deliver() {
   let pending = statuses;
-  for (const wait of waits) {
+  for (const wait of WAITS) {
     if (wait) {
       console.log(`Tentando de novo em ${wait}s.`);
       await new Promise((done) => setTimeout(done, wait * 1000));
