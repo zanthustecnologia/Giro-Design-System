@@ -56,6 +56,11 @@ A aba do navegador mostra `Página · Giro`: o nome da página primeiro, porque 
 
 Não escreva "Giro", "Giro Design System" nem traço no `title`.
 
+## Buscadores e assistentes de IA
+
+- **`public/robots.txt` libera o site inteiro**, para os buscadores e para as IAs. Numa publicação de teste antes do lançamento, troque o arquivo no pacote enviado, não aqui.
+- **Toda página com versão em markdown tem o link "Ver em Markdown"**, na linha da trilha (`chrome/Breadcrumb.astro`). Página nova em `ai/ai.ts` precisa do `Breadcrumb`; sem o link, o build falha.
+
 ## Storybook e Widgetbook (`/storybook` e `/widgetbook`)
 
 O Hub publica os dois catálogos no mesmo endereço. A integração `integrations/docs-sites.mjs` copia, no build, as pastas abaixo para o `dist`, e as serve no `pnpm hub` para os links funcionarem igual no ambiente local:

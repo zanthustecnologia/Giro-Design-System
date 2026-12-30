@@ -76,6 +76,9 @@ export const AI_PAGES: AiPage[] = [
   { path: HUB.contribute, title: 'Contribua', description: 'Como pedir um componente ou uma mudança no Giro.', group: 'Comece aqui' },
 ];
 
+/** A página do índice neste endereço, com ou sem barra final. Sem página: ela não tem markdown. */
+export const aiPageOf = (pathname: string) => AI_PAGES.find((page) => page.path === pathname.replace(/\/$/, ''));
+
 /* ---------- Componentes ---------- */
 
 export interface AiComponent {

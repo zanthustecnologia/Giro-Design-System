@@ -14,7 +14,7 @@ import { ELEMENT_NODE, TEXT_NODE, parse } from 'ultrahtml';
 const SKIP_TAGS = new Set(['script', 'style', 'svg', 'noscript', 'template', 'input', 'button', 'select', 'textarea', 'iframe']);
 /** Classes de navegação e de interface que não são conteúdo. */
 const SKIP_CLASSES = [
-  'crumbs', 'fnav-mobile', 'pager', 'checklist__head', 'checklist__bar', 'skip-link',
+  'crumbs-row', 'fnav-mobile', 'pager', 'checklist__head', 'checklist__bar', 'skip-link',
   // Números decorativos: a lista numerada do markdown já dá a ordem.
   'panatomy__index', 'a11y-principle__index',
 ];

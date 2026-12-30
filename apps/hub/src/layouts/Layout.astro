@@ -25,7 +25,7 @@ import ThemeToggle from '@/chrome/ThemeToggle';
 import HeaderNav from '@/chrome/HeaderNav';
 import HeaderTools from '@/chrome/HeaderTools';
 import { FEEDBACK_URL } from '@/lib/nav';
-import { AI_PAGES, VERSIONS, pageMarkdown } from '@/ai/ai';
+import { VERSIONS, aiPageOf, pageMarkdown } from '@/ai/ai';
 import { aiLeadHtml } from '@/ai/ai-address';
 import { components as componentPages } from '@/lib/componentTokens';
 import { personaArrival } from '@/ai/persona/persona-arrival';
@@ -65,7 +65,7 @@ const isPlayground = Astro.url.pathname.replace(/\/$/, '') === '/temas';
 const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 
 // Giro para IA: as versões que a IA recebe e a página aberta, se tiver markdown.
-const aiCurrent = AI_PAGES.find((page) => page.path === (Astro.url.pathname.replace(/\/$/, '') || '/'));
+const aiCurrent = aiPageOf(Astro.url.pathname);
 const aiPage = aiCurrent && { title: aiCurrent.title, markdown: pageMarkdown(aiCurrent.path) };
 // O que a personalidade comenta ao chegar nesta página.
 const arrival = personaArrival(Astro.url.pathname);

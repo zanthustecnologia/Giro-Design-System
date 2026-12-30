@@ -6,7 +6,11 @@
  *
  * Desktop: "Início / Blog / Título". Celular: só o nível de cima, com seta ("← Blog").
  * Fica acima do título da página, que é o h1.
+ *
+ * Na mesma linha, à direita, o link para a página em markdown, quando ela tem: é para quem a leva
+ * a uma IA e para a IA que lê a página como as pessoas, sem o texto oculto.
  */
+import { aiPageOf, pageMarkdown } from '@/ai/ai';
 import './breadcrumb.css';
 
 interface Crumb {
@@ -23,15 +27,19 @@ interface Props {
 
 const { parents = [], current } = Astro.props;
 const trail: Crumb[] = [{ label: 'Início', href: '/' }, ...parents];
+const aiPage = aiPageOf(Astro.url.pathname);
 ---
 
-<nav class="crumbs" aria-label="Você está em">
-  <ol>
-    {trail.map((crumb, index) => (
-      <li class:list={{ 'crumbs__parent': index === trail.length - 1 }}>
-        <a href={crumb.href}>{crumb.label}</a>
-      </li>
-    ))}
-    <li aria-current="page"><span class="crumbs__current">{current}</span></li>
-  </ol>
-</nav>
+<div class="crumbs-row">
+  <nav class="crumbs" aria-label="Você está em">
+    <ol>
+      {trail.map((crumb, index) => (
+        <li class:list={{ 'crumbs__parent': index === trail.length - 1 }}>
+          <a href={crumb.href}>{crumb.label}</a>
+        </li>
+      ))}
+      <li aria-current="page"><span class="crumbs__current">{current}</span></li>
+    </ol>
+  </nav>
+  {aiPage && <a class="crumbs-row__markdown" href={pageMarkdown(aiPage.path)}>Ver em Markdown</a>}
+</div>

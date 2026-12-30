@@ -1,0 +1,5 @@
+# O Giro é para ser encontrado: buscadores e assistentes de IA leem o site inteiro.
+User-agent: *
+Allow: /
+
+Sitemap: https://giro.zanthusonline.com.br/sitemap-index.xml

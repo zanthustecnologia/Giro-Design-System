@@ -13,7 +13,7 @@ import { htmlToMarkdown } from './lib/html-to-md.mjs';
  *   2. junta tudo em /ai/giro-completo.md, para anexar numa IA que não abre links;
  *   3. confere que nada falta: toda página publicada tem markdown (menos as de WITHOUT_AI),
  *      todo componente exportado pelo @giro-ds/react tem página, e nenhuma página documenta
- *      um componente que não existe;
+ *      um componente que não existe, e toda página com markdown tem o link visível para ele;
  *   4. confere que nenhum link leva a um arquivo ou a uma âncora que não existe.
  * Se a conferência falhar, o build falha: a IA não pode ir buscar algo e não encontrar.
  */
@@ -79,6 +79,9 @@ function pageMarkdown(html, page, site) {
   return { markdown, text: `${body.join('\n')}\n` };
 }
 
+/** O link "Ver em Markdown" do topo (chrome/Breadcrumb.astro). */
+const htmlHasLink = (html, markdown) => html.includes(`class="crumbs-row__markdown" href="${markdown}"`);
+
 const listMarkdown = (dir) =>
   readdirSync(dir, { recursive: true })
     .map((file) => path.join(dir, String(file)))
@@ -133,6 +136,8 @@ export default function aiContext() {
             errors.push(`página listada sem HTML: ${page.path}`);
             continue;
           }
+          // As IAs que leem a página como as pessoas não veem os endereços ocultos: o link fica à vista.
+          if (!htmlHasLink(readFileSync(html, 'utf8'), page.markdown)) errors.push(`página sem o link visível para o markdown: ${page.path} (use o Breadcrumb)`);
           let markdown;
           let text;
           try {

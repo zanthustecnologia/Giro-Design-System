@@ -2,8 +2,34 @@
  * Trilha de navegação (componente Breadcrumb.astro). Rótulo pequeno e discreto, como o
  * antigo "← Blog" dos posts; links na cor secundária, a página atual na primária.
  */
-.crumbs {
+.crumbs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap-md);
   margin-bottom: var(--space-stack-lg);
+}
+
+/* Discreto: menor que a trilha, na cor secundária, com o sublinhado que diz que é link. */
+.crumbs-row__markdown {
+  flex-shrink: 0;
+  font-size: var(--font-size-label-sm);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-default);
+  text-underline-offset: 3px;
+  border-radius: var(--radius-xs);
+  transition: color 0.15s ease;
+}
+
+.crumbs-row__markdown:hover {
+  color: var(--color-text-primary);
+  text-decoration-color: currentColor;
+}
+
+.crumbs {
+  min-width: 0;
   font-size: var(--font-size-label-md);
   font-weight: var(--font-weight-label);
   line-height: 1.4;
@@ -43,7 +69,8 @@
   text-underline-offset: 3px;
 }
 
-.crumbs a:focus-visible {
+.crumbs a:focus-visible,
+.crumbs-row__markdown:focus-visible {
   outline: var(--border-width-focus) solid var(--color-focus-ring-default);
   outline-offset: 2px;
 }
@@ -77,13 +104,15 @@
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
-  .crumbs li.crumbs__parent a {
+  .crumbs li.crumbs__parent a,
+  .crumbs-row__markdown {
     padding-block: 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crumbs a {
+  .crumbs a,
+  .crumbs-row__markdown {
     transition: none;
   }
 }
