@@ -1,3 +1,11 @@
+/** Another prop that a prop needs, as the types say. */
+export interface PropRequirement {
+  /** The prop that must be there too. */
+  prop: string;
+  /** Only with this value, as in the type (`true`, `'multiple'`). Without it, with any value. */
+  when?: string;
+}
+
 export interface ComponentProp {
   name: string;
   type: string;
@@ -6,6 +14,8 @@ export interface ComponentProp {
   description: string;
   since?: string;
   deprecated?: string;
+  /** Props this one needs (`iconOnly` needs `icon`). */
+  requires?: PropRequirement[];
 }
 
 /** A type a component's props refer to by name (an item, a nested props object), with its fields. */

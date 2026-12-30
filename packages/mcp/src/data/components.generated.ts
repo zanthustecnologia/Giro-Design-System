@@ -246,13 +246,23 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "tooltipSide",
         "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
-        "description": "Lado em que o tooltip será exibido"
+        "description": "Lado em que o tooltip será exibido",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipAlign",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": "Alinhamento do tooltip"
+        "description": "Alinhamento do tooltip",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipText",
@@ -265,7 +275,13 @@ export const COMPONENTS: ComponentMetadata[] = [
         "type": "true | false",
         "required": false,
         "defaultValue": "false",
-        "description": "Exibe apenas o ícone, sem texto. Requer obrigatoriamente a prop `icon`."
+        "description": "Exibe apenas o ícone, sem texto. Requer obrigatoriamente a prop `icon`.",
+        "requires": [
+          {
+            "prop": "icon",
+            "when": "true"
+          }
+        ]
       },
       {
         "name": "icon",
@@ -281,7 +297,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     ],
     "types": [],
     "examples": [
-      "<Button variant=\"filled\" size=\"lg\" onClick={handleClick}>\n  Clique aqui\n</Button>",
+      "<Button variant=\"filled\" size=\"lg\" onClick={handleClick}>\n  Continuar\n</Button>",
       "<Button\n  variant=\"outlined\"\n  icon={<Icon />}\n  iconPosition=\"left\"\n  loading={isLoading}\n>\n  Salvar\n</Button>"
     ],
     "keywords": [
@@ -522,7 +538,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     ],
     "types": [],
     "examples": [
-      "<Callout\n  variant=\"success\"\n  title=\"Sucesso!\"\n  text=\"Operação realizada com sucesso\"\n  icon={<CheckIcon />}\n/>",
+      "<Callout\n  variant=\"success\"\n  title=\"Sucesso\"\n  text=\"Operação realizada com sucesso\"\n  icon={<CheckIcon />}\n/>",
       "<Callout\n  variant=\"alert\"\n  title=\"Atenção\"\n  text=\"Verifique os campos obrigatórios\"\n  dismiss\n  onDismiss={() => setVisible(false)}\n/>"
     ],
     "keywords": [
@@ -1698,7 +1714,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       }
     ],
     "examples": [
-      "<Menu \n  items={[\n    { id: '1', text: 'Perfil', icon: <UserIcon /> },\n    { id: '2', text: 'Configurações', icon: <SettingsIcon /> }\n  ]}\n  onItemSelect={(item) => handleSelect(item)}\n>\n  <Button>Menu</Button>\n</Menu>",
+      "<Menu \n  items={[\n    { id: '1', text: 'Perfil', icon: <UserIcon /> },\n    { id: '2', text: 'Configurações', icon: <SettingsIcon /> }\n  ]}\n  onItemSelect={(item) => handleSelect(item)}\n>\n  <Button>Abrir menu</Button>\n</Menu>",
       "<Menu \n  items={menuItems}\n  search={true}\n  maxHeight=\"400px\"\n  align=\"end\"\n/>"
     ],
     "keywords": [
@@ -2453,13 +2469,23 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "tooltipSide",
         "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
-        "description": "Lado em que o tooltip será exibido"
+        "description": "Lado em que o tooltip será exibido",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipAlign",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": "Alinhamento do tooltip"
+        "description": "Alinhamento do tooltip",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipText",
@@ -2544,7 +2570,7 @@ export const COMPONENTS: ComponentMetadata[] = [
       }
     ],
     "examples": [
-      "<Select \n  items={[\n    { value: '1', text: 'Opção 1' },\n    { value: '2', text: 'Opção 2' }\n  ]}\n  variant=\"text\"\n  placeholder=\"Selecione uma opção\"\n  onValueChange={(value) => console.log(value)}\n/>",
+      "<Select \n  items={[\n    { value: '1', text: 'Opção 1' },\n    { value: '2', text: 'Opção 2' }\n  ]}\n  variant=\"text\"\n  label=\"Opção\"\n  placeholder=\"Selecione uma opção\"\n  onValueChange={(value) => console.log(value)}\n/>",
       "<Select \n  items={options}\n  variant=\"checkbox\"\n  search={true}\n  label=\"Selecione múltiplas opções\"\n  helperText=\"Você pode selecionar mais de uma\"\n  required={true}\n/>"
     ],
     "keywords": [
@@ -2955,7 +2981,17 @@ export const COMPONENTS: ComponentMetadata[] = [
             "name": "type",
             "type": "('multiple' | 'single') | 'calendar' | 'combined'",
             "required": true,
-            "description": "Tipo do filtro"
+            "description": "Tipo do filtro",
+            "requires": [
+              {
+                "prop": "items",
+                "when": "'multiple'"
+              },
+              {
+                "prop": "items",
+                "when": "'single'"
+              }
+            ]
           },
           {
             "name": "items",
@@ -3212,13 +3248,23 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "tooltipSide",
         "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
-        "description": "Lado em que o tooltip será exibido"
+        "description": "Lado em que o tooltip será exibido",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipAlign",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": "Alinhamento do tooltip"
+        "description": "Alinhamento do tooltip",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipText",
@@ -3357,13 +3403,23 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "tooltipSide",
         "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
-        "description": "Lado em que o tooltip será exibido"
+        "description": "Lado em que o tooltip será exibido",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipAlign",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": "Alinhamento do tooltip"
+        "description": "Alinhamento do tooltip",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipText",
@@ -3623,13 +3679,23 @@ export const COMPONENTS: ComponentMetadata[] = [
         "name": "tooltipSide",
         "type": "'top' | 'right' | 'bottom' | 'left'",
         "required": false,
-        "description": "Lado em que o tooltip será exibido"
+        "description": "Lado em que o tooltip será exibido",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipAlign",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": "Alinhamento do tooltip"
+        "description": "Alinhamento do tooltip",
+        "requires": [
+          {
+            "prop": "tooltipText"
+          }
+        ]
       },
       {
         "name": "tooltipText",

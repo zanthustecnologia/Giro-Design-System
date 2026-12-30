@@ -54,7 +54,7 @@ export interface DefaultMenuItemProps {
  *   ]}
  *   onItemSelect={(item) => handleSelect(item)}
  * >
- *   <Button>Menu</Button>
+ *   <Button>Abrir menu</Button>
  * </Menu>
  * ```
  * @example

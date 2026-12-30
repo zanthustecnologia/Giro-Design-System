@@ -3,10 +3,12 @@
  * Run: pnpm --filter @giro-ds/mcp generate
  */
 import { Project, JSDocableNode, Node, PropertySignature } from 'ts-morph';
-import { collectProps, type Prop, type Shape } from './lib/collect-props.js';
+import { collectProps, type Prop, type Requirement, type Shape } from './lib/collect-props.js';
 import * as path from 'path';
 import * as fs from 'fs';
 import { fileURLToPath } from 'url';
+
+import type { PropRequirement } from '../src/types.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -38,6 +40,8 @@ interface PropEntry {
   description: string;
   since?: string;
   deprecated?: string;
+  /** Props this one needs, read from the unions of the type. */
+  requires?: PropRequirement[];
 }
 
 interface TypeEntry {
@@ -109,8 +113,9 @@ function deriveKeywords(name: string, description: string): string[] {
   return [...new Set(words)];
 }
 
-function toPropEntries(collected: Map<string, Prop>): PropEntry[] {
-  return [...collected].map(([name, entry]) => {
+function toPropEntries({ props, requirements }: { props: Map<string, Prop>; requirements: Requirement[] }): PropEntry[] {
+  return [...props].map(([name, entry]) => {
+    const requires = requirements.filter(r => r.prop === name).map(({ requires: prop, when }) => ({ prop, ...(when && { when }) }));
     const prop = entry.declarations.find(p => getTypeText(p) !== 'never') ?? entry.declarations[0];
     const propDescription = extractJsDocComment(prop as unknown as JSDocableNode);
     const typeText = entry.type;
@@ -137,6 +142,7 @@ function toPropEntries(collected: Map<string, Prop>): PropEntry[] {
       description: propDescription,
       ...(since && { since }),
       ...(deprecated && { deprecated }),
+      ...(requires.length && { requires }),
     };
   });
 }
@@ -167,7 +173,7 @@ function describeShapes(start: Map<string, Prop>, opaque: string[]): TypeEntry[]
     types.set(name, {
       name,
       description: Node.isJSDocable(shape) ? extractJsDocComment(shape) : '',
-      props: toPropEntries(collected.props),
+      props: toPropEntries(collected),
     });
     queue.push(...[...collected.props.values()].flatMap(p => p.shapes));
   }
@@ -204,7 +210,7 @@ function parseComponent(typesFile: string, componentName: string): ComponentEntr
     name: componentName,
     description,
     category: 'Components',
-    props: toPropEntries(collected.props),
+    props: toPropEntries(collected),
     extends: collected.external,
     types,
     examples,

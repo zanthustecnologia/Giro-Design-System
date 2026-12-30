@@ -8,7 +8,7 @@ import { BaseProps, TextVariant } from '../../types/common.types';
  * ```tsx
  * <Callout
  *   variant="success"
- *   title="Sucesso!"
+ *   title="Sucesso"
  *   text="Operação realizada com sucesso"
  *   icon={<CheckIcon />}
  * />

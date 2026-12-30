@@ -37,6 +37,13 @@ describe('indexProp', () => {
     assert.equal('deprecated' in indexProp(prop('string')), false);
   });
 
+  it('diz de que outras props ela precisa, e com qual valor', () => {
+    assert.deepEqual(indexProp(prop('boolean', { requires: [{ prop: 'icon', when: 'true' }] })).requires, [{ prop: 'icon', when: true }]);
+    assert.deepEqual(indexProp(prop('string', { requires: [{ prop: 'items', when: "'single'" }] })).requires, [{ prop: 'items', when: 'single' }]);
+    assert.deepEqual(indexProp(prop('string', { requires: [{ prop: 'tooltipText' }] })).requires, [{ prop: 'tooltipText' }]);
+    assert.equal('requires' in indexProp(prop('string')), false);
+  });
+
   it('dá o tipo de todas as props de todos os componentes', () => {
     const props = COMPONENTS.flatMap((component) => component.props.map(indexProp));
 

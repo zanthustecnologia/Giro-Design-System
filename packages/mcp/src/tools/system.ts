@@ -4,6 +4,7 @@ import { COMPONENTS } from '../data/react/components.js';
 import { TOKENS, TOKEN_CATEGORIES } from '../data/react/tokens.js';
 import { MIGRATION_GUIDE, DEPRECATED_PROPS } from '../data/react/migration.js';
 import { GUIDELINES, guidelineLine } from '../data/guidelines.js';
+import { requirementsOf } from '../lib/requirements.js';
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
 
@@ -101,7 +102,10 @@ export async function handleSystemPrompt({
       ? `\n  // Deprecated: ${deprecated.map((p) => `${p.name} (${p.deprecated})`).join(', ')}`
       : '';
 
-    return `### ${c.name}\n${c.description}\n\`\`\`tsx\n<${c.name}\n${propList}\n/>${deprecatedNote}\n\`\`\``;
+    const requirements = requirementsOf(c.props).map(({ when, prop }) => `${when} requires ${prop}`);
+    const requirementsNote = requirements.length ? `\n  // ${requirements.join('; ')}` : '';
+
+    return `### ${c.name}\n${c.description}\n\`\`\`tsx\n<${c.name}\n${propList}\n/>${deprecatedNote}${requirementsNote}\n\`\`\``;
   }).join('\n\n');
 
   const tokenSummary = TOKEN_CATEGORIES.map((cat) => {

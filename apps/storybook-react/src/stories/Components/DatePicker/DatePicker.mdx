@@ -136,10 +136,10 @@ A prop `error` deixou de ser `string` e passou a ser `boolean`; a mensagem foi p
 
 ```tsx
 // antes
-<DatePicker error={errors.date?.message} />
+<DatePicker label="Data de entrega" error={errors.date?.message} />
 
 // depois
-<DatePicker error={!!errors.date} errorMessage={errors.date?.message} />
+<DatePicker label="Data de entrega" error={!!errors.date} errorMessage={errors.date?.message} />
 ```
 
 Também mudaram:

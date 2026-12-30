@@ -1,5 +1,7 @@
 import { COMPONENTS } from '../data/react/components.js';
 
+import { tagsInUse } from './jsx.js';
+
 import type { UsageFinding } from './usage-audit.js';
 import type { GuidelineId } from '../data/guidelines.js';
 
@@ -25,6 +27,7 @@ export const USAGE_GUIDELINES: Record<UsageFinding['kind'], GuidelineId> = {
   'unknown-prop': 'api-exists',
   'invalid-value': 'api-exists',
   'missing-prop': 'api-required',
+  'missing-dependency': 'api-required',
   'deprecated-prop': 'api-deprecated',
 };
 
@@ -146,10 +149,9 @@ const has = (element: Element, names: string[]) => names.some((name) => element.
 
 export function auditGuidelines(code: string): GuidelineFinding[] {
   const findings: GuidelineFinding[] = [];
-  const used = COMPONENTS.filter((component) => new RegExp(`<${component.name}[\\s/>]`).test(code));
 
-  for (const component of used) {
-    for (const element of elements(code, component.name)) {
+  for (const { component, tags } of tagsInUse(code, COMPONENTS)) {
+    for (const element of tags.flatMap((name) => elements(code, name))) {
       // Textos de botão: o conteúdo do Button e as ações do Dialog.
       if (component.name === 'Button' && element.text) {
         findings.push(...buttonText(element.text, `<Button>${element.text}</Button>`));

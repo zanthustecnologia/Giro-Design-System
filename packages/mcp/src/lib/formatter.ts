@@ -1,5 +1,6 @@
 import { flutterOf } from '../data/flutter/components.js';
 import { HUB_SITE } from '../data/guidelines.js';
+import { requirementsOf } from './requirements.js';
 
 import type { ComponentMetadata, ComponentProp, DesignToken } from '../types.js';
 
@@ -18,6 +19,12 @@ export function formatPropsTable(props: ComponentProp[]): string {
         } | ${cell(p.description)} |`,
     )
     .join('\n');
+}
+
+/** The props that need another one, after the table: TypeScript rejects the code without it. */
+function formatRequirements(props: ComponentProp[]): string {
+  const lines = requirementsOf(props).map(({ when, prop }) => `- \`${when}\` requires \`${prop}\`.`);
+  return lines.length ? `\n\nProps that need another one:\n\n${lines.join('\n')}` : '';
 }
 
 const TABLE_HEAD = `| Prop | Type | Required | Default | Description |
@@ -56,7 +63,7 @@ export function formatComponentBlock(c: ComponentMetadata): string {
     ? `\n\nAlso accepts the native attributes of: ${c.extends.map((e) => `\`${e}\``).join(', ')}.`
     : '';
   const types = (c.types ?? [])
-    .map((t) => `### ${t.name}\n\n${t.description ? `${t.description}\n\n` : ''}${TABLE_HEAD}\n${formatPropsTable(t.props)}`)
+    .map((t) => `### ${t.name}\n\n${t.description ? `${t.description}\n\n` : ''}${TABLE_HEAD}\n${formatPropsTable(t.props)}${formatRequirements(t.props)}`)
     .join('\n\n');
 
   const flutter = formatFlutter(c.name);
@@ -70,7 +77,7 @@ ${flutter ? `\n${flutter}\n` : ''}
 ## Props
 
 ${TABLE_HEAD}
-${propsTable}${inherits}
+${propsTable}${formatRequirements(c.props)}${inherits}
 ${types ? `\n## Types used by the props\n\n${types}\n` : ''}
 ## Examples
 

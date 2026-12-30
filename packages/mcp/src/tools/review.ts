@@ -9,7 +9,7 @@ import { auditUsage, type UsageFinding } from '../lib/usage-audit.js';
 import { auditGuidelines, type GuidelineFinding } from '../lib/guideline-audit.js';
 import { guideline, HUB_SITE } from '../data/guidelines.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
-import { autoFixed, noGiro, reviewCounts, reviewed } from '../data/voice.js';
+import { autoFixed, missingDependency, noGiro, reviewCounts, reviewed } from '../data/voice.js';
 import type { PropDeprecation } from '../data/migration.js';
 
 // ── Schemas ──────────────────────────────────────────────────────────────────
@@ -37,6 +37,8 @@ function usageIssue(finding: UsageFinding): string {
       return `❌ \`<${finding.component}>\`: \`${finding.prop}\` does not accept \`${finding.value}\`. Accepted values: ${finding.accepted.map((value) => `\`${value}\``).join(', ')}`;
     case 'missing-prop':
       return `⚠️ \`<${finding.component}>\`: required prop \`${finding.prop}\` (${finding.type}) appears to be missing.`;
+    case 'missing-dependency':
+      return `❌ \`<${finding.component}>\`: ${finding.requiredBy.map((name) => `\`${name}\``).join(' and ')} ${finding.requiredBy.length > 1 ? 'require' : 'requires'} \`${finding.prop}\`, which is missing.`;
     case 'deprecated-prop': {
       const since = finding.since ? ` since ${finding.since}` : '';
       const use = finding.replacement ? ` Use \`${finding.replacement}\`.` : '';
@@ -56,6 +58,8 @@ function usageIssuePt(finding: UsageFinding): string {
       return `❌ \`<${finding.component}>\`: \`${finding.prop}\` não aceita \`${finding.value}\`. Valores aceitos: ${finding.accepted.map((value) => `\`${value}\``).join(', ')}`;
     case 'missing-prop':
       return `⚠️ \`<${finding.component}>\`: prop obrigatória \`${finding.prop}\` (${finding.type}) parece ausente`;
+    case 'missing-dependency':
+      return `❌ \`<${finding.component}>\`: ${missingDependency(finding)}`;
     case 'deprecated-prop': {
       const since = finding.since ? ` desde ${finding.since}` : '';
       const use = finding.replacement ? `; use \`${finding.replacement}\`` : '';
@@ -266,7 +270,7 @@ export async function handleReviewFile({
 
   // 3. Detect CSS issues (on original — values haven't been auto-fixed)
   const cssFindings = auditCssFindings(originalCode);
-  const cssIssues = cssFindings.map((finding) => finding.text);
+  const cssIssues = cssFindings.map((finding) => finding.textPt);
 
   // ── Build response ──────────────────────────────────────────────────────────
   const remainingIssues = usageIssues.length + guidelineIssues.length + cssIssues.length;

@@ -35,7 +35,11 @@ packages/mcp/
       scorer.ts           ← Lógica de scoring para busca semântica de componentes
                             e resolução de tokens por intenção
       formatter.ts        ← Serialização markdown compartilhada entre tools
-      usage-audit.ts      ← Auditoria do JSX (imports, props e valores), usada por
+      jsx.ts              ← Leitura do JSX comum às auditorias: nome local dos imports
+                            (`Button as B`) e os dois lados de um ternário
+      requirements.ts     ← As props que precisam de outra, para a documentação
+      usage-audit.ts      ← Auditoria do JSX (imports, props, valores e props que
+                            precisam de outra), usada por
                             review-giro-usage, review-giro-file e o Hub
       css-audit.ts        ← Auditoria de CSS (valores fixos, tokens inexistentes, legados
                             e core), usada por review-giro-css, review-giro-file e o Hub
@@ -152,7 +156,8 @@ O script `extract-react.ts` usa ts-morph para:
 
 1. Localizar o arquivo `*.types.ts` de cada componente em `packages/react/src/components/`
 2. Encontrar a interface `ComponentNameProps` (ou type alias que aponta para ela)
-3. Extrair todas as props com JSDoc — incluindo props herdadas de interfaces no mesmo arquivo
+3. Extrair todas as props com JSDoc — incluindo props herdadas de interfaces no mesmo arquivo —
+   e, das uniões do tipo, as props que precisam de outra (`requires`: `iconOnly` precisa de `icon`)
 4. Exportar para `src/data/components.generated.ts`
 
 **Comportamento especial:**

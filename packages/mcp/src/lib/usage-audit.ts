@@ -1,5 +1,6 @@
 import { COMPONENTS, NATIVE_ATTRIBUTES, REACT_EXPORTS, SHARED_NATIVE_ATTRIBUTES } from '../data/react/components.js';
 import { DEPRECATED_PROPS } from '../data/react/migration.js';
+import { branches, giroImports, tagsInUse } from './jsx.js';
 
 import type { ComponentMetadata } from '../types.js';
 
@@ -20,6 +21,8 @@ export type UsageFinding =
   | { kind: 'invalid-value'; component: string; prop: string; value: string; accepted: string[] }
   /** A required prop that is not passed. */
   | { kind: 'missing-prop'; component: string; prop: string; type: string }
+  /** A prop that others in the tag need (`iconOnly` needs `icon`), and is not passed. */
+  | { kind: 'missing-dependency'; component: string; prop: string; requiredBy: string[] }
   /** A prop that still works but is on its way out. */
   | { kind: 'deprecated-prop'; component: string; prop: string; since?: string; replacement?: string; note: string };
 
@@ -119,29 +122,45 @@ function acceptedValues(type: string): string[] | undefined {
   return [...union.matchAll(new RegExp(LITERAL, 'g'))].map(([value]) => value.replace(/"/g, "'"));
 }
 
-/**
- * The literal outside the accepted values. Whatever the code does not spell out (a variable, a
- * ternary, a template with `${}`) is not checked: better to let it pass than to flag it wrong.
- */
-function invalidValue(component: ComponentMetadata, prop: string, written: string): UsageFinding | undefined {
-  const accepted = acceptedValues(component.props.find((entry) => entry.name === prop)?.type ?? '');
+/** A literal as the types write it (`"sm"` → `'sm'`); undefined for whatever the code does not spell out. */
+function literalOf(written: string): string | undefined {
   const text = written.match(/^(["'`])([^"'`]*)\1$/);
-  if (!accepted || (text ? text[2].includes('${') : !/^(?:-?\d+(?:\.\d+)?|true|false)$/.test(written))) return undefined;
-  if (accepted.includes(text ? `'${text[2]}'` : written)) return undefined;
-  const plain = (value: string) => value.replace(/'/g, '');
-  return { kind: 'invalid-value', component: component.name, prop, value: text ? text[2] : written, accepted: accepted.map(plain) };
+  if (text) return text[2].includes('${') ? undefined : `'${text[2]}'`;
+  return /^(?:-?\d+(?:\.\d+)?|true|false)$/.test(written) ? written : undefined;
 }
 
-/** Names imported from @giro-ds/react (`B` in `A as B` is the local name; the export is `A`). */
-function giroImports(code: string): string[] {
-  const names: string[] = [];
-  for (const [, specifiers] of code.matchAll(/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*['"]@giro-ds\/react['"]/g)) {
-    for (const raw of specifiers.split(',')) {
-      const name = raw.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0].trim();
-      if (name) names.push(name);
+/**
+ * The literals outside the accepted values, also in each side of a ternary. A variable or a
+ * template with `${}` is not checked: better to let it pass than to flag it wrong.
+ */
+function invalidValues(component: ComponentMetadata, prop: string, written: string): UsageFinding[] {
+  const accepted = acceptedValues(component.props.find((entry) => entry.name === prop)?.type ?? '');
+  if (!accepted) return [];
+  const plain = (value: string) => value.replace(/'/g, '');
+  return branches(written)
+    .map(literalOf)
+    .filter((value): value is string => value !== undefined && !accepted.includes(value))
+    .map((value) => ({ kind: 'invalid-value', component: component.name, prop, value: plain(value), accepted: accepted.map(plain) }));
+}
+
+/**
+ * The props that others in the tag need and are missing. A requirement of one value (`iconOnly` as
+ * `true`) only counts when the code writes that value: a variable can have another.
+ */
+function missingDependencies(component: ComponentMetadata, tag: OpeningTag): UsageFinding[] {
+  const missing = new Map<string, string[]>();
+  for (const entry of component.props) {
+    const written = tag.attributes.get(entry.name);
+    if (written === undefined) continue;
+    const values = branches(written);
+    if (values.every((value) => value === 'undefined')) continue;
+    for (const { prop, when } of entry.requires ?? []) {
+      if (tag.attributes.has(prop) || (prop === 'children' && !tag.selfClosing)) continue;
+      if (when !== undefined && !values.some((value) => literalOf(value) === when)) continue;
+      missing.set(prop, [...new Set([...(missing.get(prop) ?? []), entry.name])]);
     }
   }
-  return names;
+  return [...missing].map(([prop, requiredBy]) => ({ kind: 'missing-dependency', component: component.name, prop, requiredBy }));
 }
 
 function deprecationOf(component: ComponentMetadata, prop: string): UsageFinding | undefined {
@@ -164,6 +183,9 @@ function deprecationOf(component: ComponentMetadata, prop: string): UsageFinding
  * - A prop is unknown when it is not one of the component's, nor a native attribute the
  *   component inherits (`extends`), nor `aria-*` or `data-*`.
  * - A literal value is checked when the type of the prop is a union of literals.
+ * - A prop that needs another one (`requires`, read from the types) is checked too, except when
+ *   the tag spreads props.
+ * - A component is found by its local name (`Button as B` → `<B`).
  * - Required props are not reported when the tag spreads props (`{...props}`), and
  *   `children` is not required from a tag that has content.
  * - Imports from @giro-ds/react are checked against `exported`, by default every name the
@@ -171,18 +193,18 @@ function deprecationOf(component: ComponentMetadata, prop: string): UsageFinding
  */
 export function auditUsage(code: string, exported: Set<string> = EXPORTED): UsageAudit {
   const findings: UsageFinding[] = [];
-  for (const name of giroImports(code)) if (!exported.has(name)) findings.push({ kind: 'unknown-import', name });
+  for (const { name } of giroImports(code)) if (!exported.has(name)) findings.push({ kind: 'unknown-import', name });
 
-  const used = COMPONENTS.filter((component) => new RegExp(`<${component.name}[\\s/>]`).test(code));
-  for (const component of used) {
+  const used = tagsInUse(code, COMPONENTS);
+  for (const { component, tags } of used) {
     const known = component.props.map((prop) => prop.name);
     const native = nativeAttributes(component);
-    for (const tag of openingTags(code, component.name)) {
+    for (const tag of tags.flatMap((name) => openingTags(code, name))) {
       for (const [prop, value] of tag.attributes) {
         const deprecated = deprecationOf(component, prop);
-        const invalid = invalidValue(component, prop, value);
+        const invalid = invalidValues(component, prop, value);
         if (deprecated) findings.push(deprecated);
-        else if (invalid) findings.push(invalid);
+        else if (invalid.length) findings.push(...invalid);
         else if (!known.includes(prop) && !native.has(prop) && !ALWAYS_ALLOWED.has(prop) && !/^(aria|data)-/.test(prop)) {
           findings.push({ kind: 'unknown-prop', component: component.name, prop, known });
         }
@@ -192,9 +214,10 @@ export function auditUsage(code: string, exported: Set<string> = EXPORTED): Usag
         if (prop.name === 'children' && !tag.selfClosing) continue;
         if (!tag.attributes.has(prop.name)) findings.push({ kind: 'missing-prop', component: component.name, prop: prop.name, type: prop.type });
       }
+      findings.push(...missingDependencies(component, tag));
     }
   }
 
   const unique = new Map(findings.map((finding) => [JSON.stringify(finding), finding]));
-  return { components: used.map((component) => component.name), findings: [...unique.values()] };
+  return { components: used.map(({ component }) => component.name), findings: [...unique.values()] };
 }

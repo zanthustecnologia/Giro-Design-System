@@ -41,7 +41,7 @@ export function reviewCounts(usage: UsageFinding[], css: Pick<CssFinding, 'guide
     imports: count('unknown-import'),
     props: count('unknown-prop'),
     values: count('invalid-value'),
-    required: count('missing-prop'),
+    required: count('missing-prop') + count('missing-dependency'),
     deprecated: count('deprecated-prop'),
     tokens: token('token-color') + token('token-length'),
     legacy: token('token-semantic'),
@@ -68,6 +68,10 @@ export function reviewed(counts: ReviewCounts) {
   ].filter(Boolean);
   return parts.length ? `Conferi: ${listNames(parts)}.` : 'Não encontrei problemas no que consigo conferir.';
 }
+
+/** A prop que falta porque outras precisam dela: "`iconOnly` exige `icon`, que falta." */
+export const missingDependency = ({ prop, requiredBy }: { prop: string; requiredBy: string[] }) =>
+  `${listNames(requiredBy.map((name) => `\`${name}\``))} ${requiredBy.length > 1 ? 'exigem' : 'exige'} \`${prop}\`, que falta.`;
 
 /** As props obsoletas que o review-giro-file já trocou no código corrigido. */
 export const autoFixed = (count: number) =>

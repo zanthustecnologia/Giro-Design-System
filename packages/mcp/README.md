@@ -15,8 +15,8 @@ Guia de uso com IA: [giro.zanthusonline.com.br/ia](https://giro.zanthusonline.co
 | `generate-giro-component` | Gera um trecho JSX/TSX pronto a partir de uma descrição. |
 | `list-giro-tokens` | Lista os tokens semânticos do `@giro-ds/tokens`, com filtro por categoria. |
 | `resolve-giro-token` | Sugere o token para uma intenção (`"cor de erro"`, `"espaço grande"`). |
-| `review-giro-usage` | Revisa um trecho JSX/TSX: imports que não existem, props inventadas ou faltando, valores que a prop não aceita, padrões antigos e as diretrizes conferidas no código (texto do botão, rótulo do campo, nome do botão só com ícone). |
-| `review-giro-css` | Revisa CSS, SCSS ou `style={{}}`: valores fixos (também os números de `style={{}}`, como `padding: 12`), tokens que não existem, legados e core, com o token semântico do papel. |
+| `review-giro-usage` | Revisa um trecho JSX/TSX: imports que não existem, props inventadas ou faltando, props que precisam de outra (`iconOnly` sem `icon`), valores que a prop não aceita, padrões antigos e as diretrizes conferidas no código (texto do botão, rótulo do campo, nome do botão só com ícone). |
+| `review-giro-css` | Revisa CSS, SCSS ou `style={{}}`: valores fixos (também os números de `style={{}}`, como `padding: 12`, e os negativos), tokens que não existem, legados e core, com o token semântico do papel. |
 | `review-giro-dart` | Revisa um trecho Dart (Flutter): cores e medidas fixas (com o token do Dart), ícones do Material, widgets do Material onde o Giro tem o seu e `MaterialApp` sem `applyGiroTheme`. |
 | `review-giro-file` | Revisa um arquivo inteiro (props, APIs obsoletas e CSS; em `.dart`, as regras do Dart) e devolve a versão corrigida, no React. |
 | `get-giro-system-prompt` | Devolve um prompt de sistema que apresenta o Giro a qualquer IA. |

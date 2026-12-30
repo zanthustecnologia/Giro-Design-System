@@ -1,5 +1,7 @@
 import { CORE_TOKEN_NAMES, LEGACY_TOKEN_NAMES, TOKENS } from '../data/react/tokens.js';
 
+import { branches, splitCommas } from './jsx.js';
+
 import type { GuidelineId } from '../data/guidelines.js';
 import type { DesignToken } from '../types.js';
 
@@ -7,7 +9,12 @@ import type { DesignToken } from '../types.js';
 export interface CssFinding {
   guideline: Extract<GuidelineId, 'token-color' | 'token-length' | 'token-semantic' | 'api-exists'>;
   text: string;
+  /** The same text in Portuguese (review-giro-file and the Hub). */
+  textPt: string;
 }
+
+/** A notice in the two languages of the audit. */
+type Notice = Pick<CssFinding, 'text' | 'textPt'>;
 
 /**
  * CSS audit shared by review-giro-css and review-giro-file.
@@ -21,7 +28,9 @@ export interface CssFinding {
  */
 
 const MAX_CANDIDATES = 4;
-const MIGRATION_HINT = 'see "Instruções para assistentes de IA" in @giro-ds/tokens/MIGRATION.md';
+const MIGRATION_GUIDE = '"Instruções para assistentes de IA"';
+const MIGRATION_HINT = `see ${MIGRATION_GUIDE} in @giro-ds/tokens/MIGRATION.md`;
+const MIGRATION_HINT_PT = `veja ${MIGRATION_GUIDE} no MIGRATION.md do @giro-ds/tokens`;
 const MONO = (name: string) => `\`var(${name})\``;
 
 /** Categories of the role, by CSS property. */
@@ -64,8 +73,8 @@ function rolesFor(property: string, table: Array<[RegExp, string[]]>): string[] 
   return table.find(([pattern]) => pattern.test(property))?.[1];
 }
 
-function list(tokens: DesignToken[]): string {
-  const names = tokens.slice(0, MAX_CANDIDATES).map((token) => MONO(token.name));
+function list(tokens: DesignToken[], show: (token: DesignToken) => string = (token) => MONO(token.name)): string {
+  const names = tokens.slice(0, MAX_CANDIDATES).map(show);
   return names.join(', ') + (tokens.length > MAX_CANDIDATES ? ', …' : '');
 }
 
@@ -73,37 +82,59 @@ function inRole(tokens: DesignToken[], roles: string[] | undefined): DesignToken
   return roles ? tokens.filter((token) => roles.includes(token.category)) : tokens;
 }
 
-function auditColor(property: string, raw: string): string {
+function auditColor(property: string, raw: string): Notice {
   const roles = rolesFor(property, COLOR_ROLES);
   const same = TOKENS.filter((token) => isColor(token) && token.value.toLowerCase() === raw.toLowerCase());
   const sameInRole = inRole(same, roles);
+  const where = `⚠️ \`${property}: ${raw}\``;
 
-  if (roles && sameInRole.length === 1) return `⚠️ \`${property}: ${raw}\` → use ${MONO(sameInRole[0].name)}.`;
+  if (roles && sameInRole.length === 1) {
+    const token = MONO(sameInRole[0].name);
+    return { text: `${where} → use ${token}.`, textPt: `${where} → use ${token}.` };
+  }
   if (sameInRole.length > 0) {
-    return `⚠️ \`${property}: ${raw}\`. Same value as ${list(sameInRole)}: pick the one for the role.`;
+    return {
+      text: `${where}. Same value as ${list(sameInRole)}: pick the one for the role.`,
+      textPt: `${where}. Mesmo valor de ${list(sameInRole)}: escolha pelo papel.`,
+    };
   }
   const hint = roles ? roles.map((role) => `\`--${role}-*\``).join(', ') : '`--color-text-*`, `--color-surface-*`, `--color-border-*`…';
-  return `⚠️ \`${property}: ${raw}\` is not a Giro color${same.length > 0 && roles ? ' for this role' : ''}. Use the semantic token for its role: ${hint}.`;
+  const inOtherRole = same.length > 0 && roles;
+  return {
+    text: `${where} is not a Giro color${inOtherRole ? ' for this role' : ''}. Use the semantic token for its role: ${hint}.`,
+    textPt: `${where} não é uma cor do Giro${inOtherRole ? ' para este papel' : ''}. Use o token semântico do papel: ${hint}.`,
+  };
 }
 
-/** `raw` is the value as written: a number in an inline style has no unit. */
-function auditLength(property: string, amount: string, unit: string, raw = `${amount}${unit}`): string | null {
-  const px = unit === 'rem' ? parseFloat(amount) * 16 : parseFloat(amount);
+/**
+ * `raw` is the value as written: a number in an inline style has no unit. A negative length uses
+ * the token of the same size, negated in a `calc()`.
+ */
+function auditLength(property: string, amount: string, unit: string, raw = `${amount}${unit}`): Notice | null {
+  const written = unit === 'rem' ? parseFloat(amount) * 16 : parseFloat(amount);
+  const px = Math.abs(written);
   if (px === 0) return null;
 
+  const show = (token: DesignToken) => (written < 0 ? `\`calc(var(${token.name}) * -1)\`` : MONO(token.name));
   const roles = rolesFor(property, LENGTH_ROLES);
   const candidates = inRole(TOKENS.filter(isLength), roles);
   const exact = candidates.filter((token) => parseFloat(token.value) === px);
   const near = candidates.filter((token) => Math.abs(parseFloat(token.value) - px) <= 4);
+  const where = `⚠️ \`${property}: ${raw}\``;
 
-  if (roles && exact.length === 1) return `⚠️ \`${property}: ${raw}\` → use ${MONO(exact[0].name)}.`;
-  if (exact.length > 0) return `⚠️ \`${property}: ${raw}\`. Same value as ${list(exact)}: pick the one for the role.`;
-  if (near.length > 0) {
-    const closest = near.slice(0, MAX_CANDIDATES).map((token) => `${MONO(token.name)} (${token.value})`);
-    return `⚠️ \`${property}: ${raw}\` has no exact token. Closest: ${closest.join(', ')}.`;
+  if (roles && exact.length === 1) return { text: `${where} → use ${show(exact[0])}.`, textPt: `${where} → use ${show(exact[0])}.` };
+  if (exact.length > 0) {
+    return {
+      text: `${where}. Same value as ${list(exact, show)}: pick the one for the role.`,
+      textPt: `${where}. Mesmo valor de ${list(exact, show)}: escolha pelo papel.`,
+    };
   }
-  const hint = roles ? roles.map((role) => `\`--${role}-*\``).join(', ') : '`--space-*`, `--radius-*` and `--size-*`';
-  return `⚠️ \`${property}: ${raw}\` has no close token. Check ${hint}.`;
+  if (near.length > 0) {
+    const closest = near.slice(0, MAX_CANDIDATES).map((token) => `${show(token)} (${token.value})`).join(', ');
+    return { text: `${where} has no exact token. Closest: ${closest}.`, textPt: `${where} não tem token exato. Mais próximos: ${closest}.` };
+  }
+  const hint = roles ? roles.map((role) => `\`--${role}-*\``).join(', ') : '`--space-*`, `--radius-*`, `--size-*`';
+  return { text: `${where} has no close token. Check ${hint}.`, textPt: `${where} não tem token próximo. Confira ${hint}.` };
 }
 
 /**
@@ -111,7 +142,7 @@ function auditLength(property: string, amount: string, unit: string, raw = `${am
  * word is of a token family (`--color-…`, `--space-…`) and the code itself does not declare it.
  * Any other name is a variable of the product.
  */
-function auditUnknownToken(name: string, declared: Set<string>): string | null {
+function auditUnknownToken(name: string, declared: Set<string>): Notice | null {
   if (TOKEN_NAMES.has(name) || declared.has(name) || !TOKEN_FAMILIES.has(name.split('-')[2])) return null;
   // The closest family with tokens: `--color-text-danger` → `--color-text-*`.
   const words = name.split('-');
@@ -121,21 +152,45 @@ function auditUnknownToken(name: string, declared: Set<string>): string | null {
     close = TOKENS.filter((token) => token.name.startsWith(`${words.join('-')}-`));
   }
   const use = close.length ? `one that exists, like ${list(close)}` : 'the semantic token for its role';
-  return `❌ \`${name}\` is not a Giro token. Use ${use}. If it is a variable of the product, give it another prefix.`;
+  const usePt = close.length ? `um que existe, como ${list(close)}` : 'o token semântico do papel';
+  return {
+    text: `❌ \`${name}\` is not a Giro token. Use ${use}. If it is a variable of the product, give it another prefix.`,
+    textPt: `❌ \`${name}\` não é um token do Giro. Use ${usePt}. Se for uma variável do produto, dê a ela outro prefixo.`,
+  };
 }
 
 /** The variables the code declares, in CSS or in a style object. */
 const declaredVariables = (code: string) =>
   new Set([...code.matchAll(/(--[\w-]+)['"`]?(?:\s+as\s+\w+)?\s*\]?\s*:|setProperty\(\s*['"`](--[\w-]+)/g)].map((match) => match[1] ?? match[2]));
 
-/** The content of every `style={{…}}`, without comments. */
-function inlineStyles(code: string): string[] {
-  return [...code.matchAll(/style=\{\{/g)].map((match) => {
+/** Where the bracket opened before `start` closes. */
+function closingIndex(code: string, start: number): number {
+  let depth = 1;
+  let quote = '';
+  for (let index = start; index < code.length; index += 1) {
+    const char = code[index];
+    if (quote) quote = char === quote ? '' : quote;
+    else if (char === '"' || char === "'" || char === '`') quote = char;
+    else if (char === '{') depth += 1;
+    else if (char === '}') depth -= 1;
+    if (depth === 0) return index;
+  }
+  return code.length;
+}
+
+/** Every `style={…}` with an object in it (also in a ternary), and its declarations, without comments. */
+function inlineStyles(code: string): { source: string; declarations: [property: string, value: string][] }[] {
+  return [...code.matchAll(/\bstyle=\{/g)].map((match) => {
     const start = (match.index ?? 0) + match[0].length;
-    let depth = 1;
-    let end = start;
-    for (; end < code.length && depth > 0; end += 1) depth += code[end] === '{' ? 1 : code[end] === '}' ? -1 : 0;
-    return code.slice(start, end - 1).replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');
+    const source = code.slice(start, closingIndex(code, start));
+    const objects = branches(source.replace(/\/\*[\s\S]*?\*\/|(?<!:)\/\/[^\n]*/g, '')).filter((part) => part.startsWith('{'));
+    const declarations = objects
+      .flatMap((object) => splitCommas(object.slice(1, closingIndex(object, 1))))
+      .flatMap((entry): [string, string][] => {
+        const [, property, value] = entry.match(/^['"]?([A-Za-z][\w-]*)['"]?\s*:\s*([\s\S]+)$/) ?? [];
+        return property ? [[property, value]] : [];
+      });
+    return { source, declarations };
   });
 }
 
@@ -145,6 +200,21 @@ const kebab = (property: string) => property.replace(/[A-Z]/g, (letter) => `-${l
 /** Every CSS issue, with the guideline it breaks. */
 export function auditCssFindings(code: string): CssFinding[] {
   const issues: CssFinding[] = [];
+  const inline = inlineStyles(code);
+
+  /** The fixed color and length of a value: of each side, when it is a ternary. */
+  const auditValue = (rawProperty: string, value: string) => {
+    // Inline styles use camelCase: backgroundColor → background-color.
+    const property = kebab(rawProperty);
+    for (const part of branches(value)) {
+      const color = part.match(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\([^)]*\)/);
+      if (color) issues.push({ guideline: 'token-color', ...auditColor(property, color[0]) });
+
+      const length = part.match(/(?:^|[\s'"`(,])(-?\d+(?:\.\d+)?)(px|rem)\b/);
+      const issue = length && auditLength(property, length[1], length[2]);
+      if (issue) issues.push({ guideline: 'token-length', ...issue });
+    }
+  };
 
   // 1. Legacy, core and unknown tokens
   const declared = declaredVariables(code);
@@ -153,42 +223,38 @@ export function auditCssFindings(code: string): CssFinding[] {
       issues.push({
         guideline: 'token-semantic',
         text: `🔄 \`${name}\` is a legacy token: it does not follow the dark theme or the product brand. Replace it with the semantic token for its role (${MIGRATION_HINT}).`,
+        textPt: `🔄 \`${name}\` é um token legado: não acompanha o tema escuro nem a marca do produto. Troque pelo token semântico do papel (${MIGRATION_HINT_PT}).`,
       });
     } else if (CORE_TOKEN_NAMES.has(name)) {
       issues.push({
         guideline: 'token-semantic',
         text: `🔄 \`${name}\` is a core token. Product CSS uses semantic tokens by role; core tokens are only overridden in \`:root\` for the product brand (${MIGRATION_HINT}).`,
+        textPt: `🔄 \`${name}\` é um token core. O CSS do produto usa tokens semânticos, pelo papel; os core só mudam em \`:root\`, para a marca do produto (${MIGRATION_HINT_PT}).`,
       });
     } else if (after === ')' || after === ',') {
       // Another character means a name built in the code: `var(--color-${tone})`.
       const issue = auditUnknownToken(name, declared);
-      if (issue) issues.push({ guideline: 'api-exists', text: issue });
+      if (issue) issues.push({ guideline: 'api-exists', ...issue });
     }
   }
 
-  // 2. Hardcoded colors and lengths, declaration by declaration (CSS, SCSS or inline style
-  //    objects). The value stops at a comma outside parentheses, so { a: 1, b: 2 } splits.
-  for (const [, rawProperty, value] of code.matchAll(/([\w-]+)['"]?\s*:\s*((?:[^;{}\n,(]|\([^)]*\))+)/g)) {
-    // Inline styles use camelCase: backgroundColor → background-color.
-    const property = kebab(rawProperty);
-    if (property.startsWith('--')) continue;
-
-    const color = value.match(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\([^)]*\)/);
-    if (color) issues.push({ guideline: 'token-color', text: auditColor(property, color[0]) });
-
-    const length = value.match(/(?:^|[\s'"(,])(\d+(?:\.\d+)?)(px|rem)\b/);
-    if (length) {
-      const issue = auditLength(property, length[1], length[2]);
-      if (issue) issues.push({ guideline: 'token-length', text: issue });
-    }
+  // 2. Hardcoded colors and lengths, declaration by declaration (CSS, SCSS or style objects). The
+  //    value stops at a comma outside parentheses, so { a: 1, b: 2 } splits.
+  const rest = inline.reduce((text, style) => text.replace(style.source, ''), code);
+  for (const [, property, value] of rest.matchAll(/([\w-]+)['"]?\s*:\s*((?:[^;{}\n,(]|\([^)]*\))+)/g)) {
+    if (!property.startsWith('--')) auditValue(property, value);
   }
 
-  // 3. Numbers in inline styles: `padding: 12` is 12px. Only inside `style={{…}}`, since
-  //    `{ width: 12 }` elsewhere can be any data.
-  for (const style of inlineStyles(code)) {
-    for (const [, property, amount] of style.matchAll(/(?:^|,)\s*['"]?([A-Za-z]+)['"]?\s*:\s*(\d+(?:\.\d+)?)\s*(?=,|$)/g)) {
-      const issue = UNITLESS.has(property) ? null : auditLength(kebab(property), amount, 'px', amount);
-      if (issue) issues.push({ guideline: 'token-length', text: issue });
+  // 3. Inline styles, where a number is also a length: `padding: 12` is 12px. Only inside
+  //    `style={…}`, since `{ width: 12 }` elsewhere can be any data.
+  for (const { declarations } of inline) {
+    for (const [property, value] of declarations) {
+      auditValue(property, value);
+      if (UNITLESS.has(property)) continue;
+      for (const amount of branches(value).filter((part) => /^-?\d+(?:\.\d+)?$/.test(part))) {
+        const issue = auditLength(kebab(property), amount, 'px', amount);
+        if (issue) issues.push({ guideline: 'token-length', ...issue });
+      }
     }
   }
 

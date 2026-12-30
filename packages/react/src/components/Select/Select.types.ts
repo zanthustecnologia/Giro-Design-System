@@ -57,6 +57,7 @@ export type SelectVariant = 'text' | 'icon' | 'checkbox';
  *     { value: '2', text: 'Opção 2' }
  *   ]}
  *   variant="text"
+ *   label="Opção"
  *   placeholder="Selecione uma opção"
  *   onValueChange={(value) => console.log(value)}
  * />

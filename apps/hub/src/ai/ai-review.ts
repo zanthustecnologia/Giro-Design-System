@@ -10,7 +10,7 @@
  */
 import { FLUTTER_COMPONENTS } from '../../../../packages/mcp/src/data/flutter/components';
 import { guideline } from '../../../../packages/mcp/src/data/guidelines';
-import { reviewCounts, type ReviewCounts } from '../../../../packages/mcp/src/data/voice';
+import { missingDependency, reviewCounts, type ReviewCounts } from '../../../../packages/mcp/src/data/voice';
 import { auditCssFindings } from '../../../../packages/mcp/src/lib/css-audit';
 import { auditDart, looksLikeDart, type DartFinding } from '../../../../packages/mcp/src/lib/dart-audit';
 import { auditGuidelines, type GuidelineFinding } from '../../../../packages/mcp/src/lib/guideline-audit';
@@ -39,6 +39,8 @@ const line = (finding: UsageFinding) => {
       return `\`<${finding.component}>\`: \`${finding.prop}\` não aceita \`${finding.value}\`. Valores aceitos: ${finding.accepted.map((value) => `\`${value}\``).join(', ')}.`;
     case 'missing-prop':
       return `\`<${finding.component}>\`: falta a prop obrigatória \`${finding.prop}\` (${finding.type}).`;
+    case 'missing-dependency':
+      return `\`<${finding.component}>\`: ${missingDependency(finding)}`;
     case 'deprecated-prop':
       return `\`<${finding.component}>\`: a prop \`${finding.prop}\` está obsoleta${finding.since ? ` desde a ${finding.since}` : ''}${finding.replacement ? `; use \`${finding.replacement}\`` : ''}.`;
   }
@@ -82,7 +84,7 @@ export function reviewCode(code: string): CodeReview {
     platform: 'react',
     components: usage.components,
     // As linhas de CSS vêm do MCP com um ícone na frente; no texto copiado, sem ele.
-    lines: [...usage.findings.map(line), ...guidelines.map(guidelineLine), ...css.map((issue) => issue.text.replace(/^\S+\s+/, ''))],
+    lines: [...usage.findings.map(line), ...guidelines.map(guidelineLine), ...css.map((issue) => issue.textPt.replace(/^\S+\s+/, ''))],
     counts: reviewCounts(usage.findings, css, guidelines.length),
   };
 }

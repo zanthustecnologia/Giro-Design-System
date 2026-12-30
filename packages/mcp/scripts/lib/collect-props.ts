@@ -130,7 +130,63 @@ function literalKeys(node: TypeNode | undefined): string[] {
     .map(t => String(t.getLiteralValue()));
 }
 
-/** Flatten the public prop catalogue; conditional requirements remain in JSDoc.
+/** A prop that needs another one: `prop` (with the value `when`, if given) needs `requires`. */
+export interface Requirement {
+  prop: string;
+  when?: string;
+  requires: string;
+}
+
+/** The props of a type and the needs between them. */
+interface Collected {
+  props: Map<string, Prop>;
+  requirements: Requirement[];
+}
+
+const isLiteral = (text: string) => /^(?:'[^']*'|-?\d+(?:\.\d+)?|true|false)$/.test(text);
+
+/** The members of a type that is only literals; undefined for any other type. */
+function literalsOf(type: string): string[] | undefined {
+  const members = (type === 'boolean' ? 'true | false' : type).match(/'[^']*'|[^|()\s]+/g) ?? [];
+  return members.every(isLiteral) ? members : undefined;
+}
+
+/**
+ * The needs a union creates. Passing a prop (or one of its values) leaves only the branches that
+ * take it; what all of them require is needed: with `iconOnly: true`, only the branch where `icon`
+ * is required is left. A branch that does not name the prop takes it, as TypeScript does.
+ */
+function unionRequirements(branches: Collected[]): Requirement[] {
+  const requirements: Requirement[] = [];
+  const needs = (branch: Collected, prop: string, when?: string) => new Set([
+    ...[...branch.props].filter(([, entry]) => entry.required).map(([name]) => name),
+    ...branch.requirements.filter(r => r.prop === prop && (r.when === undefined || r.when === when)).map(r => r.requires),
+  ]);
+  for (const prop of new Set(branches.flatMap(branch => [...branch.props.keys()]))) {
+    const types = branches.map(branch => branch.props.get(prop)?.type);
+    const literals = new Set([
+      ...types.flatMap(type => (type && literalsOf(type)) ?? []),
+      ...branches.flatMap(branch => branch.requirements.filter(r => r.prop === prop && r.when !== undefined).map(r => r.when!)),
+    ]);
+    for (const when of [undefined, ...literals]) {
+      const left = branches.filter((_, index) => {
+        const type = types[index];
+        if (type === undefined) return true;
+        return type !== 'never' && (when === undefined || (literalsOf(type)?.includes(when) ?? true));
+      });
+      if (!left.length) continue;
+      const [first, ...others] = left.map(branch => needs(branch, prop, when));
+      for (const requires of first) {
+        if (requires === prop || !others.every(set => set.has(requires))) continue;
+        if (requirements.some(r => r.prop === prop && r.requires === requires && r.when === undefined)) continue;
+        requirements.push({ prop, ...(when !== undefined && { when }), requires });
+      }
+    }
+  }
+  return requirements;
+}
+
+/** Flatten the public prop catalogue, with the needs between props that its unions describe.
  * Follows interfaces and aliases written in the project (also across files, as
  * `BaseProps` and `ScalableProps`), keeping React's HTML attributes out.
  */
@@ -161,14 +217,22 @@ export function collectProps(root: Node) {
     return result;
   }
 
-  function visit(node: Node | undefined, ancestors = new Set<Node>()): Map<string, Prop> {
-    if (!node || ancestors.has(node)) return new Map();
+  /** Props without needs: an object type, or a type that loses them (`Omit` of a union). */
+  const only = (props: Map<string, Prop>): Collected => ({ props, requirements: [] });
+
+  function visit(node: Node | undefined, ancestors = new Set<Node>()): Collected {
+    if (!node || ancestors.has(node)) return only(new Map());
     const next = new Set(ancestors).add(node);
     if (Node.isInterfaceDeclaration(node) || Node.isTypeAliasDeclaration(node)) docs.add(node);
     if (Node.isTypeAliasDeclaration(node)) return visit(node.getTypeNode(), next);
     if (Node.isParenthesizedTypeNode(node)) return visit(node.getTypeNode(), next);
     if (Node.isUnionTypeNode(node) || Node.isIntersectionTypeNode(node)) {
-      return merge(node.getTypeNodes().map(child => visit(child, next)), Node.isUnionTypeNode(node));
+      const union = Node.isUnionTypeNode(node);
+      const parts = node.getTypeNodes().map(child => visit(child, next));
+      return {
+        props: merge(parts.map(part => part.props), union),
+        requirements: union ? unionRequirements(parts) : parts.flatMap(part => part.requirements),
+      };
     }
     if (Node.isTypeReference(node) || Node.isExpressionWithTypeArguments(node)) {
       const nameNode = Node.isTypeReference(node) ? node.getTypeName() : node.getExpression();
@@ -181,24 +245,24 @@ export function collectProps(root: Node) {
           && resolveDeclaration(target.getTypeName());
         if (!followed) {
           external.add(oneLine(node.getText()));
-          return new Map();
+          return only(new Map());
         }
         const keys = new Set(literalKeys(args[1]));
-        const base = visit(target, next);
+        const base = visit(target, next).props;
         for (const key of [...base.keys()]) if (keys.has(key) === (name === 'Omit')) base.delete(key);
-        return base;
+        return only(base);
       }
       // Other generic utilities and types outside the project are not expanded.
       const declaration = args.length ? undefined : resolveDeclaration(nameNode);
       if (!declaration) {
         external.add(oneLine(node.getText()));
-        return new Map();
+        return only(new Map());
       }
       return visit(declaration, next);
     }
     if (Node.isInterfaceDeclaration(node) || Node.isTypeLiteral(node)) {
       const inherited = Node.isInterfaceDeclaration(node)
-        ? merge(node.getExtends().map(base => visit(base, next)), false)
+        ? merge(node.getExtends().map(base => visit(base, next).props), false)
         : new Map<string, Prop>();
       for (const prop of node.getProperties()) {
         const typeNode = prop.getTypeNode();
@@ -214,11 +278,13 @@ export function collectProps(root: Node) {
           shapes: expanded.shapes,
         });
       }
-      return inherited;
+      return only(inherited);
     }
-    return new Map();
+    return only(new Map());
   }
 
-  const props = visit(root);
-  return { props, docs: [...docs], external: [...external], opaque: [...opaque] };
+  const { props, requirements } = visit(root);
+  // A prop that is always required is not a need of another one.
+  const unique = new Map(requirements.filter(r => !props.get(r.requires)?.required).map(r => [JSON.stringify(r), r]));
+  return { props, requirements: [...unique.values()], docs: [...docs], external: [...external], opaque: [...opaque] };
 }

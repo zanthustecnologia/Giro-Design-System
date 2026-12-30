@@ -2,6 +2,8 @@ import type { GetStaticPaths } from 'astro';
 
 import { AI_COMPONENTS, AI_FILES, SITE, VERSIONS, type AiComponent } from '@/ai/ai';
 
+import { requirementsOf } from '../../../../../../packages/mcp/src/lib/requirements';
+
 
 /*
  * /ai/componentes/<componente>.md: um componente para assistentes de IA.
@@ -29,6 +31,12 @@ export function GET({ props }: { props: { component: AiComponent } }) {
       ),
     ].join('\n');
 
+  /** As props que precisam de outra, depois da tabela: sem ela, o TypeScript recusa o código. */
+  const requirements = (list: AiComponent['props']) => {
+    const lines = requirementsOf(list).map(({ when, prop }) => `- \`${when}\` exige \`${prop}\`.`);
+    return lines.length ? `\n\nProps que precisam de outra:\n\n${lines.join('\n')}` : '';
+  };
+
   const native = component.extends.length
     ? `\n\nTambém aceita os atributos nativos de ${component.extends.map((type) => `\`${type}\``).join(', ')}. Nenhum outro.`
     : '';
@@ -40,7 +48,7 @@ export function GET({ props }: { props: { component: AiComponent } }) {
 Os campos de cada tipo citado na tabela acima.
 
 ${component.types
-  .map((type) => `### ${type.name}\n\n${type.description ? `${cell(type.description)}\n\n` : ''}${table(type.props)}`)
+  .map((type) => `### ${type.name}\n\n${type.description ? `${cell(type.description)}\n\n` : ''}${table(type.props)}${requirements(type.props)}`)
   .join('\n\n')}
 `
     : '';
@@ -59,7 +67,7 @@ import { ${imports} } from '@giro-ds/react';
 
 Use só estas props. Uma prop que não está aqui não existe no componente.
 
-${table(active)}${native}
+${table(active)}${requirements(active)}${native}
 ${types}${
   component.examples.length
     ? `

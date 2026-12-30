@@ -103,7 +103,7 @@ type ButtonAsCustom = ButtonOwnProps &
  * @example
  * ```tsx
  * <Button variant="filled" size="lg" onClick={handleClick}>
- *   Clique aqui
+ *   Continuar
  * </Button>
  * ```
  * @example
