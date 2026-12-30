@@ -3685,7 +3685,7 @@ export const COMPONENTS: ComponentMetadata[] = [
     ],
     "examples": [
       "// Toggle único (modo simple — padrão)\n<ToggleButton mode=\"simple\" onPressedChange={(pressed) => console.log(pressed)}>\n  Negrito\n</ToggleButton>",
-      "// Grupo de toggles (modo combined)\n<ToggleButton\n  mode=\"combined\"\n  type=\"single\"\n  items={[\n    { value: 'left', label: 'Esquerda' },\n    { value: 'center', label: 'Centro' },\n    { value: 'right', label: 'Direita' },\n  ]}\n  onValueChange={(value) => console.log(value)}\n/>"
+      "// Grupo de toggles (modo combined)\n<ToggleButton\n  mode=\"combined\"\n  selectionType=\"single\"\n  items={[\n    { value: 'left', label: 'Esquerda' },\n    { value: 'center', label: 'Centro' },\n    { value: 'right', label: 'Direita' },\n  ]}\n  onValueChange={(value) => console.log(value)}\n/>"
     ],
     "keywords": [
       "togglebutton",

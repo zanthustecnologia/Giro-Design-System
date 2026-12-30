@@ -114,9 +114,7 @@ test('the examples of every component pass the new rules', () => {
       ...css(example).filter((text) => /is not a Giro token|: \d+(\.\d+)?`/.test(text)),
     ].map((item) => `${component.name}: ${item}`)),
   );
-  // Not a false alarm: the example in ToggleButton.types.ts still uses `type`, renamed to
-  // `selectionType`. Empty this list when the example is fixed.
-  assert.deepEqual(alarms, ['ToggleButton: unknown-prop ToggleButton.type']);
+  assert.deepEqual(alarms, []);
 });
 
 test('with no findings, the voice only speaks for what it checks', () => {

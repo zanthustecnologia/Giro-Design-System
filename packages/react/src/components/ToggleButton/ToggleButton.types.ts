@@ -96,7 +96,7 @@ export type ToggleGroupProps = {
  * // Grupo de toggles (modo combined)
  * <ToggleButton
  *   mode="combined"
- *   type="single"
+ *   selectionType="single"
  *   items={[
  *     { value: 'left', label: 'Esquerda' },
  *     { value: 'center', label: 'Centro' },
