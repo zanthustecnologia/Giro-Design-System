@@ -19,6 +19,9 @@ class LargeTextTest {
         giroContent {
             CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) {
                 Column {
+                    GiroAvatar(text = "Ág")
+                    GiroAvatar(text = "Ág", size = GiroAvatarSize.Sm)
+                    GiroBadge(count = 100)
                     GiroButton("Salvar", onClick = {})
                     GiroButton("Salvar", onClick = {}, size = GiroButtonSize.Sm)
                     GiroCheckbox(false, {}, label = "Aceito os termos")
@@ -30,7 +33,7 @@ class LargeTextTest {
         }
 
         val texts = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes()
-        assertTrue(texts.size >= 9)
+        assertTrue(texts.size >= 12)
         for (node in texts) {
             val layout = mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }.first()
             val name = layout.layoutInput.text.text

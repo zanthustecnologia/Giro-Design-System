@@ -12,6 +12,10 @@ class NoLooseValuesTest {
     private val allowed = setOf("0", "0f", "1", "1f", "2")
     private val exceptions = mapOf(
         "theme/GiroBrandContrast.kt" to mapOf("0.05f" to "constante da fórmula de contraste da WCAG 2.x"),
+        "components/GiroBadge.kt" to mapOf(
+            "99" to "o maior número que aparece inteiro, como no React",
+            "0.3f" to "quanto do contador sai do canto: fixo no React, sem token",
+        ),
         "components/GiroButton.kt" to mapOf(
             "360f" to "uma volta do spinner, em graus",
             "1000" to "o tempo de uma volta do spinner, como no Flutter",
