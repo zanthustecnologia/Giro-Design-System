@@ -15,6 +15,18 @@ internal object GiroIcons {
         icon("ArrowLeft24Regular", 24, "M10.73 19.8a.75.75 0 0 0 1.04-1.1l-6.25-5.95h14.73a.75.75 0 0 0 0-1.5H5.52l6.25-5.95a.75.75 0 0 0-1.04-1.1l-7.42 7.08a1 1 0 0 0 0 1.44l7.42 7.07Z")
     }
 
+    val ArrowSort16Regular: ImageVector by lazy {
+        icon("ArrowSort16Regular", 16, "M4.85 2.15a.5.5 0 0 0-.7 0l-3 3a.5.5 0 1 0 .7.7L4 3.71v9.79a.5.5 0 0 0 1 0V3.7l2.15 2.15a.5.5 0 1 0 .7-.7l-3-3Zm6.3 11.71c.2.19.5.19.7 0l3-2.9a.5.5 0 1 0-.7-.72L12 12.32V2.5a.5.5 0 0 0-1 0v9.82l-2.15-2.08a.5.5 0 1 0-.7.72l3 2.9Z")
+    }
+
+    val ArrowSortDown16Regular: ImageVector by lazy {
+        icon("ArrowSortDown16Regular", 16, "M7.15 13.85c.2.2.5.2.7 0l3-3a.5.5 0 0 0-.7-.7L8 12.29V2.5a.5.5 0 0 0-1 0v9.8l-2.15-2.15a.5.5 0 0 0-.7.7l3 3Z")
+    }
+
+    val ArrowSortUp16Regular: ImageVector by lazy {
+        icon("ArrowSortUp16Regular", 16, "M7.15 2.15c.2-.2.5-.2.7 0l3 3a.5.5 0 0 1-.7.7L8 3.71v9.79a.5.5 0 0 1-1 0V3.7L4.85 5.86a.5.5 0 1 1-.7-.7l3-3Z")
+    }
+
     val Checkmark12Filled: ImageVector by lazy {
         icon("Checkmark12Filled", 12, "M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04Z")
     }
@@ -25,6 +37,14 @@ internal object GiroIcons {
 
     val ChevronDown16Regular: ImageVector by lazy {
         icon("ChevronDown16Regular", 16, "M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7Z")
+    }
+
+    val ChevronLeft16Regular: ImageVector by lazy {
+        icon("ChevronLeft16Regular", 16, "M10.35 3.15c.2.2.2.5 0 .7L6.21 8l4.14 4.15a.5.5 0 0 1-.7.7l-4.5-4.5a.5.5 0 0 1 0-.7l4.5-4.5c.2-.2.5-.2.7 0Z")
+    }
+
+    val ChevronRight16Regular: ImageVector by lazy {
+        icon("ChevronRight16Regular", 16, "M5.65 3.15a.5.5 0 0 0 0 .7L9.79 8l-4.14 4.15a.5.5 0 0 0 .7.7l4.5-4.5a.5.5 0 0 0 0-.7l-4.5-4.5a.5.5 0 0 0-.7 0Z")
     }
 
     val Dismiss16Regular: ImageVector by lazy {

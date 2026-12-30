@@ -20,17 +20,12 @@ import androidx.compose.ui.unit.LayoutDirection
 internal class ArrowKeys(
     private val inputMode: InputModeManager,
     private val requesters: List<FocusRequester>,
-    private val forward: Set<Key>,
-    private val back: Set<Key>,
+    private val steps: Map<Key, Int>,
     private val canFocus: (Int) -> Boolean,
     private val onMove: (Int) -> Unit,
 ) {
     fun item(index: Int): Modifier = Modifier.focusRequester(requesters[index]).onKeyEvent { event ->
-        val step = when (event.key) {
-            in forward -> 1
-            in back -> -1
-            else -> return@onKeyEvent false
-        }
+        val step = steps[event.key] ?: return@onKeyEvent false
         if (event.type == KeyEventType.KeyDown) move(index, step)
         true
     }
@@ -46,12 +41,25 @@ internal class ArrowKeys(
 
 /**
  * @param vertical atende também as setas para cima e para baixo. Num grupo deitado, elas ficam para rolar a página.
+ * @param columns quantos itens há em cada linha de uma grade: é o quanto andam as setas para cima e para baixo.
  * @param onMove o que mais acontece com o item que recebeu o foco, como escolhê-lo.
  */
 @Composable
-internal fun rememberArrowKeys(count: Int, vertical: Boolean, canFocus: (Int) -> Boolean = { true }, onMove: (Int) -> Unit = {}): ArrowKeys {
+internal fun rememberArrowKeys(
+    count: Int,
+    vertical: Boolean,
+    columns: Int = 1,
+    canFocus: (Int) -> Boolean = { true },
+    onMove: (Int) -> Unit = {},
+): ArrowKeys {
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    val forward = setOfNotNull(if (isLtr) Key.DirectionRight else Key.DirectionLeft, Key.DirectionDown.takeIf { vertical })
-    val back = setOfNotNull(if (isLtr) Key.DirectionLeft else Key.DirectionRight, Key.DirectionUp.takeIf { vertical })
-    return ArrowKeys(LocalInputModeManager.current, remember(count) { List(count) { FocusRequester() } }, forward, back, canFocus, onMove)
+    val steps = buildMap {
+        put(if (isLtr) Key.DirectionRight else Key.DirectionLeft, 1)
+        put(if (isLtr) Key.DirectionLeft else Key.DirectionRight, -1)
+        if (vertical) {
+            put(Key.DirectionDown, columns)
+            put(Key.DirectionUp, -columns)
+        }
+    }
+    return ArrowKeys(LocalInputModeManager.current, remember(count) { List(count) { FocusRequester() } }, steps, canFocus, onMove)
 }

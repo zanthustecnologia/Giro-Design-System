@@ -12,6 +12,14 @@ class NoLooseValuesTest {
     private val allowed = setOf("0", "0f", "1", "1f", "2")
     private val exceptions = mapOf(
         "theme/GiroBrandContrast.kt" to mapOf("0.05f" to "constante da fórmula de contraste da WCAG 2.x"),
+        "components/Calendar.kt" to mapOf(
+            "7" to "os dias da semana",
+            "6" to "as semanas à vista, para a altura não mudar de um mês para o outro",
+            "12" to "os meses do ano",
+            "20" to "os anos à vista, como no React",
+            "4" to "as colunas da grade de meses e de anos, como no React",
+            "180f" to "meia volta da seta, em graus",
+        ),
         "components/GiroBadge.kt" to mapOf(
             "99" to "o maior número que aparece inteiro, como no React",
             "0.3f" to "quanto do contador sai do canto: fixo no React, sem token",
@@ -37,6 +45,15 @@ class NoLooseValuesTest {
             "22" to "o botão desligado: fixo no React, sem token",
             "26" to "o botão ligado: fixo no React, sem token",
         ),
+        "components/GiroTable.kt" to mapOf("0.4f" to "a seta de uma coluna que não ordena: fixa no React, sem token"),
+        "components/GiroTimePicker.kt" to mapOf(
+            "24" to "as horas do dia",
+            "12" to "as horas de meio dia",
+            "60" to "os minutos da hora",
+            "5" to "as linhas à vista, como no Figma",
+            "200" to "quantas vezes a lista se repete, para parecer sem fim",
+            "1.5f" to "o quanto a letra pode crescer sem as colunas passarem da caixa",
+        ),
         "components/GiroTooltip.kt" to mapOf(
             "10" to "a folga até o elemento: fixa no React, sem token",
             "700L" to "a espera para abrir com o mouse, a do React",
@@ -44,7 +61,8 @@ class NoLooseValuesTest {
             "1500L" to "o tempo de leitura depois de segurar, o do Material",
         ),
     )
-    private val generated = listOf("tokens/", "icons/")
+    // O date/ só tem conta de calendário: nada nele aparece na tela.
+    private val ignored = listOf("tokens/", "icons/", "date/")
 
     private val number = Regex("""(?<![\w.${'$'}"%])\d+(\.\d+)?[fL]?(?![\w"%])""")
     private val color = Regex("""Color\(0x|Color\.(?!Transparent\b|Unspecified\b|Companion\b)[A-Z]\w+|\bIcons\.\w+""")
@@ -54,7 +72,7 @@ class NoLooseValuesTest {
         val root = File("src/commonMain/kotlin/com/zanthus/giro")
         val found = root.walk().filter { it.extension == "kt" }.flatMap { file ->
             val path = file.relativeTo(root).invariantSeparatorsPath
-            if (generated.any(path::startsWith)) return@flatMap emptyList()
+            if (ignored.any(path::startsWith)) return@flatMap emptyList()
             val known = exceptions[path].orEmpty().keys + allowed
             file.readText().replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL)) { "\n".repeat(it.value.count { c -> c == '\n' }) }
                 .lines().flatMapIndexed { i, line ->

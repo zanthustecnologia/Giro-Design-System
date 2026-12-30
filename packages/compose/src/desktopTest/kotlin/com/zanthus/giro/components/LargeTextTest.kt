@@ -3,17 +3,23 @@ package com.zanthus.giro.components
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import com.zanthus.giro.date.GiroDate
+import com.zanthus.giro.date.GiroTime
 import kotlin.test.Test
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
@@ -34,6 +40,7 @@ class LargeTextTest {
                         GiroListItem("Ágil", subtext = "Segunda linha")
                         GiroAppBar("Ágil")
                         GiroNavigationBar(listOf(navigationItem("Ágil")), 0, {})
+                        GiroTable(listOf(GiroTableColumn<String>("Ágil", sortable = true) { Text(it) }), listOf("Página"), pagination = GiroTablePagination(1, 9) {})
                     }
                     Column(Modifier.width(400.dp)) {
                         GiroTabBar(listOf("Ágil"), 0, {})
@@ -47,12 +54,31 @@ class LargeTextTest {
             }
         }
 
+        assertNothingIsCut(atLeast = 22)
+    }
+
+    @Test
+    fun `com o texto a 200 por cento os seletores cabem na caixa`() {
+        val pickers = listOf<@Composable () -> Unit>(
+            { GiroDatePicker(GiroDate(2027, 2, 9), {}, {}) },
+            { GiroTimePicker(GiroTime(10, 30), {}, {}, is24Hour = false) },
+        )
+        for (picker in pickers) runComposeUiTest {
+            giroContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f), picker) }
+
+            assertNothingIsCut(atLeast = 10)
+        }
+    }
+
+    private fun ComposeUiTest.assertNothingIsCut(atLeast: Int) {
         val texts = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes()
-        assertTrue(texts.size >= 19)
+        assertTrue(texts.size >= atLeast)
         for (node in texts) {
             val layout = mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }.first()
             val name = layout.layoutInput.text.text
             assertTrue(layout.size.height + 1 >= layout.multiParagraph.height, name)
+            val broken = (0 until layout.lineCount - 1).any { name[layout.getLineEnd(it) - 1].isLetterOrDigit() }
+            assertFalse(broken || layout.getLineRight(0) - layout.getLineLeft(0) > layout.size.width + 1, "$name não cabe na largura")
             assertTrue(node.parent!!.boundsInRoot.height >= layout.size.height, "$name não cabe em ${node.parent!!.boundsInRoot}")
         }
     }

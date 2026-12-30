@@ -1,9 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="giro_back">Back</string>
+    <string name="giro_cancel">Cancel</string>
+    <string name="giro_choose_year">Choose the year</string>
     <string name="giro_clear">Clear field</string>
+    <string name="giro_date_long">%2$s %1$d, %3$d</string>
+    <string name="giro_date_numeric">%2$s/%1$s/%3$s</string>
+    <string name="giro_date_range">%1$s – %2$s</string>
+    <string name="giro_date_range_empty">Choose the start and the end</string>
+    <string name="giro_date_range_title">Select a period</string>
+    <string name="giro_date_title">Select a date</string>
+    <string name="giro_hours">Hours</string>
     <string name="giro_loading">Loading</string>
     <string name="giro_menu">Open menu</string>
+    <string name="giro_minutes">Minutes</string>
+    <string name="giro_next_month">Next month</string>
+    <string name="giro_next_page">Next page</string>
+    <string name="giro_next_years">Next years</string>
+    <string name="giro_page">%1$d of %2$d</string>
+    <string name="giro_period">Period</string>
+    <string name="giro_previous_month">Previous month</string>
+    <string name="giro_previous_page">Previous page</string>
+    <string name="giro_previous_years">Previous years</string>
     <string name="giro_remove">Remove %1$s</string>
     <string name="giro_required">%1$s, required</string>
+    <string name="giro_save">Save</string>
+    <string name="giro_select_all">Select all rows</string>
+    <string name="giro_select_row">Select row %1$d</string>
+    <string name="giro_sort">Sort</string>
+    <string name="giro_sort_ascending">Ascending order</string>
+    <string name="giro_sort_descending">Descending order</string>
+    <string name="giro_time_title">Select a time</string>
+    <string name="giro_today">Today</string>
+    <string-array name="giro_months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+    <string-array name="giro_months_short">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
+    <string-array name="giro_weekdays">
+        <item>S</item>
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+    </string-array>
 </resources>

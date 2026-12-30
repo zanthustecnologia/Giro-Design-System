@@ -1,10 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- O que os componentes dizem ao leitor de tela. O texto visível é sempre do app. -->
+<!-- O que os componentes dizem ao leitor de tela, e o texto fixo dos seletores e da tabela. O resto do texto visível é do app. -->
 <resources>
     <string name="giro_back">Voltar</string>
+    <string name="giro_cancel">Cancelar</string>
+    <string name="giro_choose_year">Escolher o ano</string>
     <string name="giro_clear">Limpar campo</string>
+    <string name="giro_date_long">%1$d de %2$s de %3$d</string>
+    <string name="giro_date_numeric">%1$s/%2$s/%3$s</string>
+    <string name="giro_date_range">%1$s – %2$s</string>
+    <string name="giro_date_range_empty">Escolha o início e o fim</string>
+    <string name="giro_date_range_title">Selecione o período</string>
+    <string name="giro_date_title">Selecione a data</string>
+    <string name="giro_hours">Horas</string>
     <string name="giro_loading">Carregando</string>
     <string name="giro_menu">Abrir menu</string>
+    <string name="giro_minutes">Minutos</string>
+    <string name="giro_next_month">Próximo mês</string>
+    <string name="giro_next_page">Próxima página</string>
+    <string name="giro_next_years">Próximos anos</string>
+    <string name="giro_page">%1$d de %2$d</string>
+    <string name="giro_period">Período</string>
+    <string name="giro_previous_month">Mês anterior</string>
+    <string name="giro_previous_page">Página anterior</string>
+    <string name="giro_previous_years">Anos anteriores</string>
     <string name="giro_remove">Remover %1$s</string>
     <string name="giro_required">%1$s, obrigatório</string>
+    <string name="giro_save">Salvar</string>
+    <string name="giro_select_all">Selecionar todas as linhas</string>
+    <string name="giro_select_row">Selecionar a linha %1$d</string>
+    <string name="giro_sort">Ordenar</string>
+    <string name="giro_sort_ascending">Ordem crescente</string>
+    <string name="giro_sort_descending">Ordem decrescente</string>
+    <string name="giro_time_title">Selecione o horário</string>
+    <string name="giro_today">Hoje</string>
+    <string-array name="giro_months">
+        <item>janeiro</item>
+        <item>fevereiro</item>
+        <item>março</item>
+        <item>abril</item>
+        <item>maio</item>
+        <item>junho</item>
+        <item>julho</item>
+        <item>agosto</item>
+        <item>setembro</item>
+        <item>outubro</item>
+        <item>novembro</item>
+        <item>dezembro</item>
+    </string-array>
+    <string-array name="giro_months_short">
+        <item>Jan</item>
+        <item>Fev</item>
+        <item>Mar</item>
+        <item>Abr</item>
+        <item>Mai</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Ago</item>
+        <item>Set</item>
+        <item>Out</item>
+        <item>Nov</item>
+        <item>Dez</item>
+    </string-array>
+    <string-array name="giro_weekdays">
+        <item>D</item>
+        <item>S</item>
+        <item>T</item>
+        <item>Q</item>
+        <item>Q</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
 </resources>
