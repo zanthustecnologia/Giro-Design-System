@@ -20,9 +20,8 @@ import { claimSecret, cuesFor, emitSecret, secretReply, secretWord, smallTalk, t
 import { readMs, VOICE } from './persona/persona-voice';
 import Typed from './persona/Typed';
 import { isNumber, isString, storedList, storedText, storeText } from './storage';
-
-
-import type { CodeReview } from './ai-review';
+import { useCodeReview } from './useCodeReview';
+import { useTextFiles } from './useTextFiles';
 
 /** O que o console está fazendo agora (o resto do vocabulário vem da interação). */
 type Work = 'rest' | 'working' | 'ready' | 'error';
@@ -276,8 +275,6 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   // Ela está digitando uma fala: a forma muda e pulsa a cada letra.
   const [speaking, setSpeaking] = useState(false);
   const introTimer = useRef<number | undefined>(undefined);
-  const [instructions, setInstructions] = useState('');
-  const [appendix, setAppendix] = useState<string[]>([]);
   const [entries, setEntries] = useState<AiIndexEntry[]>([]);
   // O índice não veio: "não consegui ler" não é "não achei".
   const [noIndex, setNoIndex] = useState(false);
@@ -524,25 +521,8 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
     [isCode, task, entries, context, platform],
   );
   const gaps = reading.gaps;
-  // `null`: ainda conferindo; `failed`: a conferência não carregou (e não fica "conferindo" para sempre).
-  const [review, setReview] = useState<CodeReview | 'failed' | null>(null);
+  const { review, checking } = useCodeReview(task, isCode);
   const checked = review === 'failed' ? undefined : (review ?? undefined);
-  useEffect(() => {
-    if (!isCode) {
-      setReview(null);
-      return;
-    }
-    let alive = true;
-    // A conferência traz as props e os tokens: só carrega quando aparece código.
-    setThinking(true);
-    import('./ai-review')
-      .then(({ reviewCode }) => alive && setReview(reviewCode(task)))
-      .catch(() => alive && setReview('failed'))
-      .finally(() => alive && setThinking(false));
-    return () => {
-      alive = false;
-    };
-  }, [isCode, task]);
   // O que a tarefa pede, encontrado no índice. Cada achado novo acende o núcleo.
   const focus: AiFocus[] = useMemo(() => {
     if (isCode) {
@@ -643,29 +623,10 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
   }, []);
   const fail = useCallback((line: string) => settle('error', line), [settle]);
 
-  // No modo Texto, as instruções, as páginas do foco e os fundamentos principais vão inteiros:
-  // baixa antes, para o tamanho mostrado ser o do texto copiado.
-  useEffect(() => {
-    if (mode !== 'text') return;
-    let alive = true;
-    setThinking(true);
-    Promise.all([load(AI_FILES.instructions), ...textPages(focus).map((item) => load(item.markdown))])
-      .then(([text, ...pages]) => {
-        if (!alive) return;
-        setInstructions(text);
-        setAppendix(pages);
-      })
-      .catch(() => {
-        if (!alive) return;
-        setAppendix([]);
-        // Sem as páginas, o texto copiado sairia incompleto: é erro, e ela avisa.
-        fail(VOICE.loadFailed);
-      })
-      .finally(() => alive && setThinking(false));
-    return () => {
-      alive = false;
-    };
-  }, [mode, focus, fail]);
+  // No modo Texto, as instruções, as páginas do foco e os fundamentos principais vão inteiros.
+  // Sem as páginas, o texto copiado sairia incompleto: é erro, e ela avisa.
+  const loadFailed = useCallback(() => fail(VOICE.loadFailed), [fail]);
+  const { instructions, appendix, loading } = useTextFiles(mode === 'text', textPages(focus).map((item) => item.markdown), load, loadFailed);
 
   const copy = async (text: () => Promise<string>, done: string) => {
     const began = Date.now();
@@ -732,7 +693,7 @@ export default function AiFab({ versions, page, arrival, componentPages }: AiFab
             : 'listening'
           : (speaking && open) || (bubbleTyping && !open)
           ? 'speaking'
-          : (mood ?? (thinking && open ? 'thinking' : open || hover || line ? 'attention' : 'rest'));
+          : (mood ?? ((thinking || checking || loading) && open ? 'thinking' : open || hover || line ? 'attention' : 'rest'));
 
   // O que ela diz de cada controle.
   const explanations: Record<string, string> = {
