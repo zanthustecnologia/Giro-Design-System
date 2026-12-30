@@ -11,6 +11,7 @@ internal val stories: List<Story> = listOf(
     CardStory,
     CheckboxStory,
     ChipsStory,
+    DatePickerStory,
     DividerStory,
     ListItemStory,
     NavigationBarStory,
@@ -21,7 +22,9 @@ internal val stories: List<Story> = listOf(
     SliderStory,
     SwitchStory,
     TabBarStory,
+    TableStory,
     TextFieldStory,
+    TimePickerStory,
     ToggleButtonStory,
     TooltipStory,
 )

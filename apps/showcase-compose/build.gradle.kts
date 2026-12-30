@@ -69,5 +69,7 @@ tasks.withType<Test>().configureEach {
     // As imagens do ScreenshotTest. Com -Pscreenshots=update, ele as grava em vez de comparar.
     inputs.files(fileTree("screenshots")).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("screenshots", providers.gradleProperty("screenshots").getOrElse("check"))
+    // As imagens têm textos do Giro, como "Salvar", e a máquina da CI está em inglês.
+    systemProperty("user.language", "pt")
     workingDir = projectDir
 }

@@ -27,7 +27,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * Compara a aba Variações de cada componente, no claro e no escuro, com a imagem guardada em `screenshots/`.
+ * Compara a aba Variações de cada componente, ou a janela que ele abre, no claro e no escuro, com a imagem
+ * guardada em `screenshots/`.
  *
  * Mudou o visual de propósito? Rode `pnpm --filter showcase-compose update-screenshots`, olhe as imagens e
  * faça commit delas.
@@ -66,7 +67,7 @@ class ScreenshotTest {
         assertEquals(names, expected.list().orEmpty().toSet())
     }
 
-    /** A imagem da aba Variações e onde estão os textos nela. */
+    /** A imagem da aba Variações, ou da janela que o componente abre, e onde estão os textos nela. */
     private fun draw(story: Story, isDark: Boolean): Pair<BufferedImage, List<Rect>> {
         lateinit var image: BufferedImage
         lateinit var texts: List<Rect>
@@ -78,12 +79,16 @@ class ScreenshotTest {
                     Column(
                         Modifier.testTag("page").fillMaxWidth().background(GiroTheme.colors.backgroundDefault).padding(GiroTokens.spaceContainerSm),
                         Arrangement.spacedBy(GiroTokens.spaceStackLg),
-                    ) { story.Variations() }
+                    ) { story.window?.invoke() ?: story.Variations() }
                 }
             }
-            image = onNodeWithTag("page").captureToImage().toAwtImage()
+            val page = if (story.window == null) onNodeWithTag("page") else onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.PaneTitle))
+            // A janela aparece aos poucos.
+            if (story.window != null) mainClock.advanceTimeBy(1000)
+            val origin = page.fetchSemanticsNode().boundsInRoot.topLeft
+            image = page.captureToImage().toAwtImage()
             val hasText = SemanticsMatcher.keyIsDefined(SemanticsProperties.Text) or SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText)
-            texts = onAllNodes(hasText, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }
+            texts = onAllNodes(hasText, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot.translate(-origin) }
         }
         return image to texts
     }
