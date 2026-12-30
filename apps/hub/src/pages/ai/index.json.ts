@@ -1,8 +1,6 @@
 import { AI_COMPONENTS, AI_FILES, AI_PAGES, AI_TOKENS, SITE, VERSIONS, componentMarkdown, pageMarkdown } from '@/ai/ai';
 import { AI_FLUTTER, flutterMarkdown } from '@/ai/ai-docs';
-
-/** A primeira linha da descrição de uma prop: o console mostra só ela. */
-const firstLine = (text = '') => text.split(/\r?\n/)[0].trim();
+import { indexProp } from '@/ai/ai-index';
 
 /** O arquivo para IA do widget no Flutter, quando ele existe. */
 const flutterFile = (widget?: string) => {
@@ -10,14 +8,11 @@ const flutterFile = (widget?: string) => {
   return component && flutterMarkdown(component);
 };
 
-/** Prop descontinuada: fica fora da resposta, como fica fora do código. */
-const deprecated = (text = '') => /@deprecated|descontinuad/i.test(text);
-
 /*
  * /ai/index.json: o índice de tudo o que o Hub entrega à IA. Usado pelo painel "Giro para
  * IA" e pela conferência do build (integrations/ai-context.mjs), que gera o markdown das
- * páginas listadas aqui e falha se faltar algum arquivo. As props, a situação no Flutter e os
- * tokens deixam o console responder direto (ai/ai-intent.ts).
+ * páginas listadas aqui e falha se faltar algum arquivo. As props (ai/ai-index.ts), a situação no
+ * Flutter e os tokens deixam o console responder direto (ai/ai-intent.ts).
  */
 export function GET() {
   const index = {
@@ -30,9 +25,7 @@ export function GET() {
       summary: component.summary,
       markdown: componentMarkdown(component),
       exports: [component.name, ...component.alsoExports],
-      props: component.props
-        .filter((prop) => !('deprecated' in prop && prop.deprecated) && !deprecated(prop.description))
-        .map((prop) => ({ name: prop.name, description: firstLine(prop.description) })),
+      props: component.props.map(indexProp),
       flutter: component.flutter && {
         status: component.flutter.status,
         widget: component.flutter.widget,

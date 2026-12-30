@@ -19,6 +19,8 @@ import { HUB } from '@/lib/links';
 export interface AiProp {
   name: string;
   description: string;
+  /** Prop obsoleta: ela não responde com uma dessas. */
+  deprecated?: string;
 }
 
 export interface AiIndexEntry {
@@ -250,7 +252,7 @@ export function intentEntries(index: {
       text: component.summary,
       markdown: component.markdown,
       kind: 'component' as const,
-      props: component.props ?? [],
+      props: (component.props ?? []).filter((prop) => !prop.deprecated),
       flutter: component.flutter,
     })),
     // Os contratos de tokens repetem os componentes; ficam de fora da leitura.
