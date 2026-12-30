@@ -11,7 +11,9 @@
     <string name="giro_date_range_empty">Choose the start and the end</string>
     <string name="giro_date_range_title">Select a period</string>
     <string name="giro_date_title">Select a date</string>
+    <string name="giro_decrease">%1$s, decrease</string>
     <string name="giro_hours">Hours</string>
+    <string name="giro_increase">%1$s, increase</string>
     <string name="giro_loading">Loading</string>
     <string name="giro_menu">Open menu</string>
     <string name="giro_minutes">Minutes</string>
@@ -24,6 +26,7 @@
     <string name="giro_previous_month">Previous month</string>
     <string name="giro_previous_page">Previous page</string>
     <string name="giro_previous_years">Previous years</string>
+    <string name="giro_quantity">Quantity</string>
     <string name="giro_remove">Remove %1$s</string>
     <string name="giro_required">%1$s, required</string>
     <string name="giro_save">Save</string>
@@ -34,6 +37,7 @@
     <string name="giro_sort_descending">Descending order</string>
     <string name="giro_time_title">Select a time</string>
     <string name="giro_today">Today</string>
+    <string name="giro_verification_code">Verification code</string>
     <string-array name="giro_months">
         <item>January</item>
         <item>February</item>

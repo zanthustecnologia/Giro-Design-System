@@ -7,7 +7,7 @@
     "BottomSheet": { "status": "giro", "composable": "GiroBottomSheet", "showcase": "bottom-sheet/playground" },
     "Button": { "status": "giro", "composable": "GiroButton", "showcase": "button/playground" },
     "Calendar": { "status": "missing" },
-    "Callout": { "status": "missing" },
+    "Callout": { "status": "giro", "composable": "GiroCallout", "showcase": "callout/playground" },
     "Card": { "status": "giro", "composable": "GiroCard", "showcase": "card/playground" },
     "Checkbox": { "status": "giro", "composable": "GiroCheckbox", "showcase": "checkbox/playground" },
     "Chips": { "status": "giro", "composable": "GiroChips", "showcase": "chips/playground" },
@@ -26,7 +26,7 @@
     "NavigationRail": { "status": "giro", "composable": "GiroNavigationRail", "showcase": "navigation-rail/playground" },
     "Popover": { "status": "giro", "composable": "GiroPopover", "showcase": "popover/playground" },
     "ProgressIndicator": { "status": "giro", "composable": "GiroProgressIndicator", "showcase": "progress-indicator/playground" },
-    "Quantity": { "status": "missing" },
+    "Quantity": { "status": "giro", "composable": "GiroQuantity", "showcase": "quantity/playground" },
     "Radio": { "status": "giro", "composable": "GiroRadioGroup", "showcase": "radio/playground" },
     "Search": { "status": "giro", "composable": "GiroSearch", "showcase": "search/playground" },
     "Select": { "status": "giro", "composable": "GiroSelect", "showcase": "select/playground" },
@@ -37,10 +37,10 @@
     "TextArea": { "status": "giro", "composable": "GiroTextArea", "showcase": "text-area/playground" },
     "TextField": { "status": "giro", "composable": "GiroTextField", "showcase": "text-field/playground" },
     "TimePicker": { "status": "giro", "composable": "GiroTimePicker", "showcase": "time-picker/playground" },
-    "Toast": { "status": "missing" },
+    "Toast": { "status": "giro", "composable": "GiroToastHost", "showcase": "toast/playground" },
     "ToggleButton": { "status": "giro", "composable": "GiroToggleButton", "showcase": "toggle-button/playground" },
     "Tooltip": { "status": "giro", "composable": "GiroTooltip", "showcase": "tooltip/playground" },
-    "VerificationCode": { "status": "missing" },
+    "VerificationCode": { "status": "giro", "composable": "GiroVerificationCode", "showcase": "verification-code/playground" },
     "VirtualKeyboard": { "status": "missing" }
   }
 }

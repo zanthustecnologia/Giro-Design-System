@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -71,6 +72,25 @@ class LargeTextTest {
         }
 
         assertNothingIsCut(atLeast = 6)
+    }
+
+    @Test
+    fun `com o texto a 200 por cento nada corta nos avisos nem nos campos de número e código`() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        giroContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) {
+                Column(Modifier.width(400.dp)) {
+                    GiroCallout("Texto ágil", title = "Título ágil", onDismiss = {})
+                    GiroQuantity(9999, {})
+                    GiroQuantity(1.5, {}, size = GiroQuantitySize.Sm)
+                    GiroVerificationCode("gW", {}, type = GiroVerificationCodeType.Alpha, errorMessage = "Não confere")
+                    GiroToastHost(remember { GiroToastState().apply { show("Protótipo salvo agora") } })
+                }
+            }
+        }
+        mainClock.advanceTimeBy(1000)
+
+        assertNothingIsCut(atLeast = 8)
     }
 
     @Test

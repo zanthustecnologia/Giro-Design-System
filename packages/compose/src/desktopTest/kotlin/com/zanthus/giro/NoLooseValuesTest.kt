@@ -48,6 +48,14 @@ class NoLooseValuesTest {
             "400" to "a altura máxima do menu preso ao botão: a do React",
         ),
         "components/GiroNavigationBar.kt" to mapOf("20" to "a folga do ícone no indicador: a do Material, como no Flutter"),
+        "components/GiroQuantity.kt" to mapOf(
+            "10" to "a base decimal",
+            "1L" to "um",
+            "9" to "o último algarismo",
+            "0.0" to "zero",
+            "1.0" to "um",
+            "9999" to "o maior número, se o app não disser outro: o do React",
+        ),
         "components/GiroRadioGroup.kt" to mapOf(
             "20" to "o lado do círculo: fixo no React, sem token",
             "10" to "o lado do indicador: fixo no React, sem token",
@@ -74,11 +82,25 @@ class NoLooseValuesTest {
             "200" to "quantas vezes a lista se repete, para parecer sem fim",
             "1.5f" to "o quanto a letra pode crescer sem as colunas passarem da caixa",
         ),
+        "components/GiroToast.kt" to mapOf(
+            "5000L" to "o tempo na tela, o do React",
+            "5" to "quantos avisos cabem, como no React",
+            "360" to "a largura até onde a tela é pequena: a do React",
+            "1024" to "a largura até onde a tela é média: a do React",
+            "329" to "a menor largura: fixa no React, sem token",
+            "532" to "a maior largura: fixa no React, sem token",
+            "50" to "o quanto arrastar para fechar: o do Radix, que o React usa",
+            "1.3f" to "a entrelinha do título: fixa no React, sem token",
+        ),
         "components/GiroTooltip.kt" to mapOf(
             "10" to "a folga até o elemento: fixa no React, sem token",
             "700L" to "a espera para abrir com o mouse, a do React",
             "300L" to "a espera para fechar, para dar tempo de levar o mouse até a dica",
             "1500L" to "o tempo de leitura depois de segurar, o do Material",
+        ),
+        "components/GiroVerificationCode.kt" to mapOf(
+            "6" to "quantas caixas, se o app não disser outro número",
+            "9" to "o último algarismo",
         ),
         "components/SlidingPanel.kt" to mapOf(
             "125" to "a velocidade com que o arrastar fecha, em dp por segundo: a do Material",
