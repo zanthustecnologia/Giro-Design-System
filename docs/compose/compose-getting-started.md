@@ -88,7 +88,7 @@ O `pnpm lint` e o `pnpm test` da raiz também os rodam, em quem já usou o Compo
 | `LargeTextTest` | Nada corta com o texto do sistema a 200% |
 | `Giro<Componente>Test` | Toque, teclado, estados, cores na tela e o que o leitor de tela recebe |
 | `ShowcaseTest` | Todo componente pronto tem uma página, que abre no claro e no escuro |
-| `ScreenshotTest` | A aba Variações de cada componente igual à imagem guardada, no claro e no escuro |
+| `ScreenshotTest` | A aba Variações de cada componente, ou a janela que ele abre, igual à imagem guardada, no claro e no escuro |
 
 Mudou o visual de propósito? Grave as imagens de novo, olhe cada uma e faça commit delas:
 
