@@ -26,7 +26,7 @@ internal object SelectStory : Story("Select", "Um campo para escolher uma ou vá
     private val required by toggle("required", "Mostra o asterisco no rótulo. Quem valida é o app.")
     private val enabled by toggle("enabled", "Desligado, não abre.", initial = true)
     private val anchored by toggle("anchored", "Preso ao campo, para janelas largas, em vez de na folha de baixo.")
-    private val isMultiple by toggle("Várias escolhas", "Com um Set no selected, cada opção tem uma caixa.")
+    private val isMultiple by toggle("Várias escolhas", "Com um conjunto no selectedValues, cada opção tem uma caixa.")
     private val hasIcon by toggle("icon", "Um ícone em cada opção.")
     private val hasSubtext by toggle("subtext", "Uma segunda linha em cada opção.")
 

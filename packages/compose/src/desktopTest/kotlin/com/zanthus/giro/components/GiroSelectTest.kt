@@ -83,7 +83,8 @@ class GiroSelectTest {
 
     @Test
     fun `com um conjunto cada opção tem uma caixa e a lista continua aberta`() = runComposeUiTest {
-        giroContent { GiroSelect(roles, many, { many = it }, Modifier.testTag("campo")) }
+        // Com a lista montada na chamada, só o nome do parâmetro diz ao compilador que são várias.
+        giroContent { GiroSelect(roles.map { it }, selectedValues = many, { many = it }, Modifier.testTag("campo")) }
         open()
 
         onNode(option("Administração")).performClick()

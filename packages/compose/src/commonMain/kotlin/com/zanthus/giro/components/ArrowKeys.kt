@@ -3,6 +3,7 @@ package com.zanthus.giro.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.InputMode
@@ -12,6 +13,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -67,4 +69,24 @@ internal fun rememberArrowKeys(
         }
     }
     return ArrowKeys(LocalInputModeManager.current, remember(count) { List(count) { FocusRequester() } }, steps, canFocus, onMove)
+}
+
+/** As setas para cima e para baixo numa lista longa, que só monta o que está à vista: levam o foco ao vizinho. */
+@Composable
+internal fun Modifier.arrowsMoveFocus(): Modifier {
+    val focus = LocalFocusManager.current
+    val inputMode = LocalInputModeManager.current
+    return onKeyEvent { event ->
+        val direction = when (event.key) {
+            Key.DirectionDown -> FocusDirection.Down
+            Key.DirectionUp -> FocusDirection.Up
+            else -> return@onKeyEvent false
+        }
+        if (event.type == KeyEventType.KeyDown) {
+            // Depois de um clique, a seta sozinha não volta a mostrar o foco.
+            inputMode.requestInputMode(InputMode.Keyboard)
+            focus.moveFocus(direction)
+        }
+        true
+    }
 }

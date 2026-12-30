@@ -32,18 +32,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.InputMode
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
@@ -82,7 +73,7 @@ public class GiroSelectItem<T>(
  * ```
  *
  * A lista abre numa [GiroBottomSheet], com itens grandes para o dedo. Em janelas largas, com [anchored], abre presa
- * ao campo. Escolher fecha a lista. Para escolher várias, passe um conjunto em [selected]. Para uma lista grande, em
+ * ao campo. Escolher fecha a lista. Para escolher várias, passe um conjunto em `selectedValues`. Para uma lista grande, em
  * que se sabe o que procurar, use o [GiroAutocomplete].
  *
  * @param selected o valor escolhido. Sem ele, o campo mostra o [placeholder].
@@ -119,7 +110,7 @@ public fun <T> GiroSelect(
  * var papeis by remember { mutableStateOf(emptySet<Papel>()) }
  * GiroSelect(
  *     items = Papel.entries.map { GiroSelectItem(it, it.nome) },
- *     selected = papeis,
+ *     selectedValues = papeis,
  *     onSelectedChange = { papeis = it },
  *     label = "Papéis",
  * )
@@ -127,14 +118,14 @@ public fun <T> GiroSelect(
  *
  * Cada opção tem uma caixa, e a lista continua aberta. O campo mostra as escolhidas, na ordem da lista.
  *
- * @param selected os valores escolhidos. Vazio, o campo mostra o [placeholder].
+ * @param selectedValues os valores escolhidos. Vazio, o campo mostra o [placeholder].
  * @param errorMessage a mensagem de erro. Com ela, o campo fica inválido, e ela toma o lugar da ajuda.
  * @param required mostra o asterisco no rótulo. Quem valida é o app.
  */
 @Composable
 public fun <T> GiroSelect(
     items: List<GiroSelectItem<T>>,
-    selected: Set<T>,
+    selectedValues: Set<T>,
     onSelectedChange: (Set<T>) -> Unit,
     modifier: Modifier = Modifier,
     label: String? = null,
@@ -145,10 +136,10 @@ public fun <T> GiroSelect(
     enabled: Boolean = true,
     anchored: Boolean = false,
 ) {
-    val text = items.filter { it.value in selected }.joinToString { it.label }.ifEmpty { null }
+    val text = items.filter { it.value in selectedValues }.joinToString { it.label }.ifEmpty { null }
     SelectField(text, modifier, label, placeholder, helperText, errorMessage, required, enabled, anchored) { list, _ ->
-        Options(items, list, isMultiple = true, isSelected = { it in selected }) {
-            onSelectedChange(if (it in selected) selected - it else selected + it)
+        Options(items, list, isMultiple = true, isSelected = { it in selectedValues }) {
+            onSelectedChange(if (it in selectedValues) selectedValues - it else selectedValues + it)
         }
     }
 }
@@ -260,25 +251,11 @@ private fun <T> Options(items: List<GiroSelectItem<T>>, modifier: Modifier, isMu
     val startFocus = remember { FocusRequester() }
     var isReady by remember { mutableStateOf(false) }
     val list = rememberLazyListState(start.coerceAtLeast(0))
-    val focus = LocalFocusManager.current
-    val inputMode = LocalInputModeManager.current
 
     LazyColumn(
         modifier = modifier
             .then(if (isMultiple) Modifier else Modifier.selectableGroup())
-            .onKeyEvent { event ->
-                val direction = when (event.key) {
-                    Key.DirectionDown -> FocusDirection.Down
-                    Key.DirectionUp -> FocusDirection.Up
-                    else -> return@onKeyEvent false
-                }
-                if (event.type == KeyEventType.KeyDown) {
-                    // Depois de um clique, a seta sozinha não volta a mostrar o foco.
-                    inputMode.requestInputMode(InputMode.Keyboard)
-                    focus.moveFocus(direction)
-                }
-                true
-            },
+            .arrowsMoveFocus(),
         state = list,
         contentPadding = PaddingValues(GiroSelectSpec.contentPadding),
         verticalArrangement = Arrangement.spacedBy(GiroSelectSpec.itemSpacing),
