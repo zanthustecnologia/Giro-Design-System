@@ -18,6 +18,8 @@ internal val stories: List<Story> = listOf(
     DialogStory,
     DividerStory,
     DrawerStory,
+    FileUploadStory,
+    FilterStory,
     ListItemStory,
     MenuStory,
     NavigationBarStory,
