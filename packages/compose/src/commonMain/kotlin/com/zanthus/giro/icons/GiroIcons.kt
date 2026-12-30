@@ -47,6 +47,10 @@ internal object GiroIcons {
         icon("ChevronRight16Regular", 16, "M5.65 3.15a.5.5 0 0 0 0 .7L9.79 8l-4.14 4.15a.5.5 0 0 0 .7.7l4.5-4.5a.5.5 0 0 0 0-.7l-4.5-4.5a.5.5 0 0 0-.7 0Z")
     }
 
+    val ChevronUp16Regular: ImageVector by lazy {
+        icon("ChevronUp16Regular", 16, "M3.15 10.35c.2.2.5.2.7 0L8 6.21l4.15 4.14a.5.5 0 0 0 .7-.7l-4.5-4.5a.5.5 0 0 0-.7 0l-4.5 4.5a.5.5 0 0 0 0 .7Z")
+    }
+
     val Dismiss16Regular: ImageVector by lazy {
         icon("Dismiss16Regular", 16, "m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07-.06.07Z")
     }
@@ -57,6 +61,10 @@ internal object GiroIcons {
 
     val Navigation24Regular: ImageVector by lazy {
         icon("Navigation24Regular", 24, "M2.75 18h18.5a.75.75 0 0 1 .1 1.5H2.75a.75.75 0 0 1-.1-1.5h18.6-18.5Zm0-6.5h18.5a.75.75 0 0 1 .1 1.5H2.75a.75.75 0 0 1-.1-1.5h18.6-18.5Zm0-6.5h18.5a.75.75 0 0 1 .1 1.5H2.75a.75.75 0 0 1-.1-1.49h18.6-18.5Z")
+    }
+
+    val Search16Regular: ImageVector by lazy {
+        icon("Search16Regular", 16, "M11.02 11.73a5.5 5.5 0 1 1 .7-.7l3.13 3.12a.5.5 0 0 1-.7.7l-3.13-3.12ZM12 7.5a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z")
     }
 
     val SpinnerIos16Regular: ImageVector by lazy {

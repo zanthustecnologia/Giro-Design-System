@@ -20,6 +20,9 @@ class NoLooseValuesTest {
             "4" to "as colunas da grade de meses e de anos, como no React",
             "180f" to "meia volta da seta, em graus",
         ),
+        "components/GiroAutocomplete.kt" to mapOf(
+            "200L" to "o tempo entre o toque no teclado virtual e a letra chegar ao campo",
+        ),
         "components/GiroBadge.kt" to mapOf(
             "99" to "o maior número que aparece inteiro, como no React",
             "0.3f" to "quanto do contador sai do canto: fixo no React, sem token",
@@ -48,6 +51,9 @@ class NoLooseValuesTest {
         "components/GiroRadioGroup.kt" to mapOf(
             "20" to "o lado do círculo: fixo no React, sem token",
             "10" to "o lado do indicador: fixo no React, sem token",
+        ),
+        "components/GiroSelect.kt" to mapOf(
+            "300" to "a altura máxima da lista presa ao campo: a do React",
         ),
         "components/GiroSlider.kt" to mapOf(
             "0.01f" to "o passo do teclado num valor livre, 1% da faixa",

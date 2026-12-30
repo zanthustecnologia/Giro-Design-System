@@ -60,7 +60,7 @@ public class GiroMenuItem(
  * ```
  *
  * Abre numa [GiroBottomSheet], com itens grandes para o dedo. Em janelas largas, com [anchored], abre preso ao
- * botão. O item fecha o menu e chama a ação dele. Para escolher um valor de formulário, use o GiroSelect.
+ * botão. O item fecha o menu e chama a ação dele. Para escolher um valor de formulário, use o [GiroSelect].
  *
  * @param title do que é o menu, no alto da folha. Preso ao botão, não aparece.
  * @param align o lado do botão em que o menu preso a ele se alinha.
@@ -83,14 +83,10 @@ public fun GiroMenu(
         if (!anchored) {
             GiroBottomSheet(isOpen, close, title = title) { MenuItems(items, close) }
         } else if (isOpen) {
-            val spec = GiroMenuSpec(GiroTheme.colors)
-            val shape = RoundedCornerShape(GiroMenuSpec.radius)
             Popup(rememberPopupPosition(GiroSide.Bottom, align, GiroTokens.spaceGapXs), close, PopupProperties(focusable = true)) {
                 Box(
                     Modifier
-                        .appears()
-                        .floating(spec.background, shape)
-                        .border(GiroMenuSpec.borderWidth, spec.border, shape)
+                        .menuSurface()
                         .widthIn(min = GiroMenuSpec.minWidth)
                         .width(IntrinsicSize.Max)
                         .heightIn(max = MAX_HEIGHT.dp)
@@ -101,6 +97,14 @@ public fun GiroMenu(
             }
         }
     }
+}
+
+/** A superfície de uma lista que flutua: a do menu, e a das opções de um campo. */
+@Composable
+internal fun Modifier.menuSurface(): Modifier {
+    val spec = GiroMenuSpec(GiroTheme.colors)
+    val shape = RoundedCornerShape(GiroMenuSpec.radius)
+    return appears().floating(spec.background, shape).border(GiroMenuSpec.borderWidth, spec.border, shape)
 }
 
 @Composable
@@ -118,13 +122,14 @@ private fun MenuItems(items: List<GiroMenuItem>, close: () -> Unit) {
     }
 }
 
+/** @param isHighlighted com o fundo do hover, mesmo sem o mouse: é onde estão as setas de quem digita. */
 @Composable
-private fun MenuItem(item: GiroMenuItem, modifier: Modifier, onClick: () -> Unit) {
+internal fun MenuItem(item: GiroMenuItem, modifier: Modifier, isHighlighted: Boolean = false, onClick: () -> Unit) {
     val spec = GiroMenuSpec(GiroTheme.colors)
     val interaction = remember { MutableInteractionSource() }
     val isHovered by interaction.collectIsHoveredAsState()
     val isPressed by interaction.collectIsPressedAsState()
-    val isActive = item.enabled && (isHovered || isPressed || interaction.isFocusVisible())
+    val isActive = item.enabled && (isHighlighted || isHovered || isPressed || interaction.isFocusVisible())
 
     Row(
         modifier = modifier

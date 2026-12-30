@@ -18,6 +18,7 @@
     <string name="giro_next_month">Next month</string>
     <string name="giro_next_page">Next page</string>
     <string name="giro_next_years">Next years</string>
+    <string name="giro_no_results">No results found</string>
     <string name="giro_page">%1$d of %2$d</string>
     <string name="giro_period">Period</string>
     <string name="giro_previous_month">Previous month</string>

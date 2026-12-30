@@ -59,6 +59,21 @@ class LargeTextTest {
     }
 
     @Test
+    fun `com o texto a 200 por cento nada corta nos outros campos`() = runComposeUiTest {
+        giroContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) {
+                Column(Modifier.width(400.dp)) {
+                    GiroSearch("Ágil", {}, "Buscar")
+                    GiroSelect(listOf(GiroSelectItem(1, "Ágil")), 1, {}, label = "Papel", helperText = "Ajuda")
+                    GiroTextArea("Ágil", {}, label = "Notas", helperText = "Ajuda", maxLength = 100, showCounter = true)
+                }
+            }
+        }
+
+        assertNothingIsCut(atLeast = 6)
+    }
+
+    @Test
     fun `com o texto a 200 por cento os seletores cabem na caixa`() {
         val pickers = listOf<@Composable () -> Unit>(
             { GiroDatePicker(GiroDate(2027, 2, 9), {}, {}) },

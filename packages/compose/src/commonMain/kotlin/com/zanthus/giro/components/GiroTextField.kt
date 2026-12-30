@@ -2,19 +2,18 @@ package com.zanthus.giro.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -23,24 +22,22 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
-import com.zanthus.giro.icons.GiroIcons
-import com.zanthus.giro.resources.Res
-import com.zanthus.giro.resources.giro_clear
 import com.zanthus.giro.theme.GiroTheme
 import com.zanthus.giro.tokens.GiroTextFieldSpec
 import com.zanthus.giro.tokens.GiroTokens
-import org.jetbrains.compose.resources.stringResource
 
 /**
  * O campo de texto do Giro, de uma linha: rótulo, campo, ajuda ou erro, e o botão de limpar.
@@ -78,6 +75,34 @@ public fun GiroTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
+    TextFieldWithPopup(
+        value, onValueChange, modifier, label, placeholder, helperText, errorMessage, required, enabled, icon, keyboardOptions, keyboardActions, visualTransformation,
+    )
+}
+
+/**
+ * O [GiroTextField], com o [popup] preso à caixa dele, e não à ajuda, que fica embaixo.
+ *
+ * @param cursor onde está o cursor, para quem precisa movê-lo. O texto que vale é o [value].
+ */
+@Composable
+internal fun TextFieldWithPopup(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier,
+    label: String?,
+    placeholder: String?,
+    helperText: String?,
+    errorMessage: String?,
+    required: Boolean,
+    enabled: Boolean,
+    icon: (@Composable () -> Unit)?,
+    keyboardOptions: KeyboardOptions,
+    keyboardActions: KeyboardActions,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    cursor: MutableState<TextFieldValue> = remember { mutableStateOf(TextFieldValue(value)) },
+    popup: (@Composable BoxScope.() -> Unit)? = null,
+) {
     val spec = GiroTextFieldSpec(GiroTheme.colors)
     val interaction = remember { MutableInteractionSource() }
     val isFocused by interaction.collectIsFocusedAsState()
@@ -88,18 +113,31 @@ public fun GiroTextField(
         fontSize = GiroTextFieldSpec.fontSize,
         fontWeight = GiroTextFieldSpec.fontWeight,
     )
-    val border = when {
-        !enabled -> spec.borderDisabled
-        isError -> spec.borderError
-        isFocused -> spec.borderFocus
-        isHovered -> spec.borderHover
-        else -> spec.borderDefault
-    }
-    val shape = RoundedCornerShape(GiroTextFieldSpec.radius)
+    val box = GiroFieldBoxStyle(
+        background = spec.background,
+        border = spec.borderDefault,
+        borderHover = spec.borderHover,
+        borderFocus = spec.borderFocus,
+        borderError = spec.borderError,
+        borderDisabled = spec.borderDisabled,
+        borderWidth = GiroTextFieldSpec.borderWidthDefault,
+        borderWidthFocus = GiroTextFieldSpec.borderWidthFocus,
+        radius = GiroTextFieldSpec.radius,
+    )
+
+    // O último texto que o campo avisou: duas teclas podem chegar antes de o app devolver o [value].
+    var lastText by remember(value) { mutableStateOf(value) }
 
     BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
+        value = cursor.value.copy(text = value),
+        onValueChange = {
+            cursor.value = it
+            // Mover o cursor não muda o texto.
+            if (it.text != lastText) {
+                lastText = it.text
+                onValueChange(it.text)
+            }
+        },
         modifier = modifier
             // O BasicTextField avisa o foco, mas não o hover.
             .hoverable(interaction, enabled)
@@ -127,61 +165,48 @@ public fun GiroTextField(
                 paddingTop = GiroTextFieldSpec.helperPaddingTop,
             ),
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    // Mínima: com o texto do sistema aumentado, a linha cabe.
-                    .heightIn(min = GiroTextFieldSpec.height)
-                    .background(spec.background, shape)
-                    .border(if (isFocused) GiroTextFieldSpec.borderWidthFocus else GiroTextFieldSpec.borderWidthDefault, border, shape)
-                    // A largura da borda muda no foco; o recuo não, para o texto não se mexer.
-                    .padding(horizontal = GiroTextFieldSpec.borderWidthDefault + GiroTextFieldSpec.paddingInline),
-                horizontalArrangement = Arrangement.spacedBy(GiroTokens.spaceGapXs),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                // Pelo alto, e não no centro: vazio, o campo pode medir 1 px a mais do que com texto.
-                Box(Modifier.weight(1f), Alignment.TopStart) {
-                    if (value.isEmpty() && placeholder != null) {
-                        Text(
-                            text = placeholder,
-                            color = if (enabled) spec.colorPlaceholder else spec.colorDisabled,
-                            style = textStyle,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+            Box {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        // Mínima: com o texto do sistema aumentado, a linha cabe.
+                        .heightIn(min = GiroTextFieldSpec.height)
+                        .fieldBox(box, enabled, isError, isFocused, isHovered)
+                        // A largura da borda muda no foco; o recuo não, para o texto não se mexer.
+                        .padding(horizontal = GiroTextFieldSpec.borderWidthDefault + GiroTextFieldSpec.paddingInline),
+                    horizontalArrangement = Arrangement.spacedBy(GiroTokens.spaceGapXs),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // Pelo alto, e não no centro: vazio, o campo pode medir 1 px a mais do que com texto.
+                    Box(Modifier.weight(1f), Alignment.TopStart) {
+                        if (value.isEmpty() && placeholder != null) {
+                            Text(
+                                text = placeholder,
+                                color = if (enabled) spec.colorPlaceholder else spec.colorDisabled,
+                                style = textStyle,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        innerTextField()
                     }
-                    innerTextField()
-                }
-                val iconColor = when {
-                    !enabled -> spec.iconColorDisabled
-                    isError -> spec.iconColorError
-                    else -> spec.colorDefault
-                }
-                CompositionLocalProvider(LocalContentColor provides iconColor) {
-                    if (enabled && isFocused && value.isNotEmpty()) {
-                        ClearButton(spec) { onValueChange("") }
-                    } else if (icon != null) {
-                        Box(Modifier.size(GiroTextFieldSpec.iconSize), propagateMinConstraints = true) { icon() }
+                    val iconColor = when {
+                        !enabled -> spec.iconColorDisabled
+                        isError -> spec.iconColorError
+                        else -> spec.colorDefault
+                    }
+                    CompositionLocalProvider(LocalContentColor provides iconColor) {
+                        if (enabled && isFocused && value.isNotEmpty()) {
+                            FieldClearButton(GiroTextFieldSpec.iconSize, GiroTextFieldSpec.iconSize, GiroTextFieldSpec.clearRadius, spec.clearBackgroundHover) {
+                                onValueChange("")
+                            }
+                        } else if (icon != null) {
+                            Box(Modifier.size(GiroTextFieldSpec.iconSize), propagateMinConstraints = true) { icon() }
+                        }
                     }
                 }
+                popup?.invoke(this)
             }
         }
     }
-}
-
-/** O limpar. Não recebe o foco, como no React: o cursor continua no campo, e no teclado basta apagar o texto. */
-@Composable
-private fun ClearButton(spec: GiroTextFieldSpec, onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    val isHovered by interaction.collectIsHoveredAsState()
-    val shape = RoundedCornerShape(GiroTextFieldSpec.clearRadius)
-    Icon(
-        imageVector = GiroIcons.Dismiss16Regular,
-        contentDescription = stringResource(Res.string.giro_clear),
-        modifier = Modifier
-            .focusProperties { canFocus = false }
-            .clickable(interaction, indication = null, role = Role.Button, onClick = onClick)
-            .then(if (isHovered) Modifier.background(spec.clearBackgroundHover, shape) else Modifier)
-            .size(GiroTextFieldSpec.iconSize),
-    )
 }
