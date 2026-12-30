@@ -83,8 +83,8 @@ class ScreenshotTest {
                 }
             }
             val page = if (story.window == null) onNodeWithTag("page") else onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.PaneTitle))
-            // A janela aparece aos poucos.
-            if (story.window != null) mainClock.advanceTimeBy(1000)
+            // A janela e o aviso aparecem aos poucos.
+            if (story.window != null || story.animatesIn) mainClock.advanceTimeBy(1000)
             val origin = page.fetchSemanticsNode().boundsInRoot.topLeft
             image = page.captureToImage().toAwtImage()
             val hasText = SemanticsMatcher.keyIsDefined(SemanticsProperties.Text) or SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText)

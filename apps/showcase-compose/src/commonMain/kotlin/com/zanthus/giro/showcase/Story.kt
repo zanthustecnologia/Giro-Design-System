@@ -36,6 +36,9 @@ internal abstract class Story(val name: String, val description: String) {
     /** O que abre por cima da tela, já aberto: é dele a imagem do teste visual. */
     open val window: (@Composable () -> Unit)? = null
 
+    /** As variações entram com uma animação: o teste visual espera ela acabar. */
+    open val animatesIn: Boolean = false
+
     protected fun text(label: String, description: String, initial: String = ""): MutableState<String> =
         mutableStateOf(initial).also { list += Control.Text(label, description, it) }
 
