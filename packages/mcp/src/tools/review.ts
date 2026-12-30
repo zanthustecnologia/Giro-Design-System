@@ -33,6 +33,8 @@ function usageIssue(finding: UsageFinding): string {
       return `❌ \`${finding.name}\` is not exported by @giro-ds/react.`;
     case 'unknown-prop':
       return `❌ \`<${finding.component}>\`: prop \`${finding.prop}\` is not in the component API. Known props: ${finding.known.join(', ')}`;
+    case 'invalid-value':
+      return `❌ \`<${finding.component}>\`: \`${finding.prop}\` does not accept \`${finding.value}\`. Accepted values: ${finding.accepted.map((value) => `\`${value}\``).join(', ')}`;
     case 'missing-prop':
       return `⚠️ \`<${finding.component}>\`: required prop \`${finding.prop}\` (${finding.type}) appears to be missing.`;
     case 'deprecated-prop': {
@@ -50,6 +52,8 @@ function usageIssuePt(finding: UsageFinding): string {
       return `❌ \`${finding.name}\` não é exportado pelo @giro-ds/react`;
     case 'unknown-prop':
       return `❌ \`<${finding.component}>\`: prop \`${finding.prop}\` não existe na API`;
+    case 'invalid-value':
+      return `❌ \`<${finding.component}>\`: \`${finding.prop}\` não aceita \`${finding.value}\`. Valores aceitos: ${finding.accepted.map((value) => `\`${value}\``).join(', ')}`;
     case 'missing-prop':
       return `⚠️ \`<${finding.component}>\`: prop obrigatória \`${finding.prop}\` (${finding.type}) parece ausente`;
     case 'deprecated-prop': {
@@ -157,7 +161,7 @@ export async function handleReviewCss({ code }: { code: string }): Promise<ToolR
       content: [
         {
           type: 'text',
-          text: `${reviewed(reviewCounts([], [], 0))}\n\n✅ No hardcoded values, legacy or core tokens found.`,
+          text: `${reviewed(reviewCounts([], [], 0))}\n\n✅ No hardcoded values, unknown, legacy or core tokens found.`,
         },
       ],
     };

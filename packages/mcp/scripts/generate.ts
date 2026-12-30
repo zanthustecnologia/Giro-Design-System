@@ -57,6 +57,8 @@ interface ComponentEntry {
   types: TypeEntry[];
   examples: string[];
   keywords: string[];
+  /** Native attributes inherited from React's types; empty without `extends`. Not in the metadata: see main(). */
+  native: string[];
 }
 
 /** One project for every component, so imports (BaseProps, ScalableProps…) resolve. */
@@ -172,6 +174,16 @@ function describeShapes(start: Map<string, Prop>, opaque: string[]): TypeEntry[]
   return [...types.values()];
 }
 
+/**
+ * Every native attribute the props take besides the listed ones, as the checker resolves them
+ * (`Omit` included). `aria-*` and `data-*` are left out: the review accepts them all.
+ */
+function nativeAttributes(declaration: Node, props: Map<string, Prop>): string[] {
+  const type = declaration.getType();
+  const names = (type.isUnion() ? type.getUnionTypes() : [type]).flatMap(t => t.getApparentProperties().map(p => p.getName()));
+  return [...new Set(names)].filter(name => !props.has(name) && !/^(aria|data)-/.test(name)).sort();
+}
+
 function parseComponent(typesFile: string, componentName: string): ComponentEntry | null {
   const sourceFile = project.addSourceFileAtPath(typesFile);
   project.resolveSourceFileDependencies();
@@ -197,6 +209,7 @@ function parseComponent(typesFile: string, componentName: string): ComponentEntr
     types,
     examples,
     keywords: deriveKeywords(componentName, description),
+    native: collected.external.length ? nativeAttributes(declaration, collected.props) : [],
   };
 }
 
@@ -264,16 +277,28 @@ function main() {
     return;
   }
 
+  // Most native attributes are the same for every component: they are written once.
+  const inheriting = entries.filter(entry => entry.native.length);
+  const shared = inheriting.map(entry => entry.native).reduce((a, b) => a.filter(name => b.includes(name)));
+  const own = Object.fromEntries(inheriting.map(({ name, native }) => [name, native.filter(attribute => !shared.includes(attribute))]));
+  const metadata = entries.map(({ native: _native, ...entry }) => entry);
+
   const output = `// AUTO-GENERATED — do not edit manually
 // Run: pnpm --filter @giro-ds/mcp generate
 import type { ComponentMetadata } from '../types.js';
 
-export const COMPONENTS: ComponentMetadata[] = ${JSON.stringify(entries, lf, 2)};
+export const COMPONENTS: ComponentMetadata[] = ${JSON.stringify(metadata, lf, 2)};
 
 export const COMPONENT_NAMES = COMPONENTS.map((c) => c.name);
 
 /** Every name exported by @giro-ds/react (components, G_ aliases, types, hooks). */
 export const REACT_EXPORTS: string[] = ${JSON.stringify(exported)};
+
+/** Native attributes (React's types) every component with \`extends\` takes. */
+export const SHARED_NATIVE_ATTRIBUTES: string[] = ${JSON.stringify(shared)};
+
+/** The other native attributes, by component. Only components with \`extends\` are here. */
+export const NATIVE_ATTRIBUTES: Record<string, string[]> = ${JSON.stringify(own)};
 `;
 
   fs.writeFileSync(OUTPUT_FILE, output, 'utf-8');

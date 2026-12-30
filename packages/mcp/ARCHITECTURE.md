@@ -35,8 +35,10 @@ packages/mcp/
       scorer.ts           ← Lógica de scoring para busca semântica de componentes
                             e resolução de tokens por intenção
       formatter.ts        ← Serialização markdown compartilhada entre tools
-      css-audit.ts        ← Auditoria de CSS (valores fixos, tokens legados e core),
-                            usada por review-giro-css e review-giro-file
+      usage-audit.ts      ← Auditoria do JSX (imports, props e valores), usada por
+                            review-giro-usage, review-giro-file e o Hub
+      css-audit.ts        ← Auditoria de CSS (valores fixos, tokens inexistentes, legados
+                            e core), usada por review-giro-css, review-giro-file e o Hub
       dart-audit.ts       ← Auditoria de Dart (Flutter): tokens, ícones, widgets do Giro
                             e tema, usada por review-giro-dart, review-giro-file e o Hub
     tools/
@@ -113,8 +115,8 @@ dist/index.js (executável publicado no npm)
 | `find-giro-component` | `tools/components.ts` | Busca semântica por componente |
 | `list-giro-tokens` | `tools/tokens.ts` | Lista tokens com filtro por categoria/query |
 | `resolve-giro-token` | `tools/tokens.ts` | Encontra o token ideal para uma intenção |
-| `review-giro-usage` | `tools/review.ts` | Diagnostica props erradas em JSX/TSX |
-| `review-giro-css` | `tools/review.ts` | Audita valores hardcoded no CSS |
+| `review-giro-usage` | `tools/review.ts` | Diagnostica props e valores errados em JSX/TSX |
+| `review-giro-css` | `tools/review.ts` | Audita valores hardcoded e tokens inexistentes no CSS |
 | `review-giro-dart` | `tools/review.ts` | Audita Dart (Flutter): tokens, ícones, widgets do Giro e tema |
 | `generate-giro-component` | `tools/generation.ts` | Gera snippets JSX a partir de descrição |
 | `giro-migration-guide` | `tools/system.ts` | Guia v2→v3→v4 |

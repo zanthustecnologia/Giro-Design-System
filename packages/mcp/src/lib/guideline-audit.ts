@@ -23,6 +23,7 @@ export interface GuidelineFinding {
 export const USAGE_GUIDELINES: Record<UsageFinding['kind'], GuidelineId> = {
   'unknown-import': 'api-exists',
   'unknown-prop': 'api-exists',
+  'invalid-value': 'api-exists',
   'missing-prop': 'api-required',
   'deprecated-prop': 'api-deprecated',
 };

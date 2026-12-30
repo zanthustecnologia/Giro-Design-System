@@ -1,8 +1,8 @@
 /**
  * Confere o código que a IA gerou, quando a pessoa cola no painel Giro para IA. Usa as mesmas
  * conferências do Giro MCP (review-giro-usage, review-giro-css e, no Flutter, review-giro-dart),
- * que rodam no navegador: componentes e props do @giro-ds/react, props obsoletas, valores fixos
- * no lugar de tokens e as diretrizes executáveis (packages/mcp/src/data/guidelines.ts), como o
+ * que rodam no navegador: componentes, props e valores do @giro-ds/react, props obsoletas, valores
+ * fixos no lugar de tokens, tokens que não existem e as diretrizes executáveis (packages/mcp/src/data/guidelines.ts), como o
  * texto dos botões, os ícones Fluent e o tema do Giro no Flutter.
  *
  * O painel carrega este módulo só quando a tarefa parece código (`looksLikeCode`, em
@@ -35,6 +35,8 @@ const line = (finding: UsageFinding) => {
       return `\`${finding.name}\` não existe no @giro-ds/react.`;
     case 'unknown-prop':
       return `\`<${finding.component}>\`: a prop \`${finding.prop}\` não existe. Props do componente: ${finding.known.map((name) => name.replace(/'/g, '')).join(', ')}.`;
+    case 'invalid-value':
+      return `\`<${finding.component}>\`: \`${finding.prop}\` não aceita \`${finding.value}\`. Valores aceitos: ${finding.accepted.map((value) => `\`${value}\``).join(', ')}.`;
     case 'missing-prop':
       return `\`<${finding.component}>\`: falta a prop obrigatória \`${finding.prop}\` (${finding.type}).`;
     case 'deprecated-prop':
