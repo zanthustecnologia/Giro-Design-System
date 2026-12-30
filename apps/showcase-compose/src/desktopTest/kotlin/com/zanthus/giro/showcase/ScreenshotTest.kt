@@ -88,7 +88,9 @@ class ScreenshotTest {
             val origin = page.fetchSemanticsNode().boundsInRoot.topLeft
             image = page.captureToImage().toAwtImage()
             val hasText = SemanticsMatcher.keyIsDefined(SemanticsProperties.Text) or SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText)
-            texts = onAllNodes(hasText, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot.translate(-origin) }
+            // O texto que o leitor de tela não lê, como o número de um dia do calendário: ele recebe a data inteira.
+            val hidesText = SemanticsMatcher("esconde o texto do leitor de tela") { it.config.isClearingSemantics }
+            texts = onAllNodes(hasText or hidesText, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot.translate(-origin) }
         }
         return image to texts
     }
