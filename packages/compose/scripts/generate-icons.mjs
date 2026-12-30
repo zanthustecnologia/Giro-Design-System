@@ -20,7 +20,7 @@ const SETS = [
     doc: 'Os ícones dos exemplos e da moldura do showcase.',
     package: 'com.zanthus.giro.showcase',
     file: '../../apps/showcase-compose/src/commonMain/kotlin/com/zanthus/giro/showcase/ShowcaseIcons.kt',
-    icons: ['Add20Regular', 'ArrowRight20Regular', 'Delete20Regular', 'Mail20Regular', 'WeatherMoon20Regular', 'WeatherSunny20Regular'],
+    icons: ['Add20Regular', 'ArrowRight20Regular', 'Delete20Regular', 'Mail20Regular', 'Person20Regular', 'WeatherMoon20Regular', 'WeatherSunny20Regular'],
   },
 ];
 

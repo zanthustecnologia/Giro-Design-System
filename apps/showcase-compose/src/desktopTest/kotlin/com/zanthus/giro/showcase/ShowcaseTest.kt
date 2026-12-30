@@ -42,7 +42,7 @@ class ShowcaseTest {
 
     @Test
     fun `o controle muda o componente e o botão de tema troca o tema`() = runComposeUiTest {
-        val location = Location()
+        val location = Location().also { it.path = "button/playground" }
         setContent { ShowcaseApp(location) }
 
         onNode(hasText("text") and hasSetTextAction()).performTextReplacement("Publicar")
@@ -67,7 +67,7 @@ class ShowcaseTest {
         for (path in listOf("", "nada", "nada/nada?x=1")) {
             val location = Location().also { it.path = path }
 
-            assertEquals("button/playground", location.path)
+            assertEquals("${stories.first().id}/playground", location.path)
         }
     }
 }
