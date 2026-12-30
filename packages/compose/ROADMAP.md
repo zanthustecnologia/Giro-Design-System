@@ -8,7 +8,7 @@ O Giro para Compose tem os mesmos componentes do Flutter e as mesmas regras, sob
 | --- | --- | --- | --- |
 | 1. Base | Projeto, tokens em Kotlin, `GiroTheme` (claro, escuro e marca), showcase, testes e CI | O showcase abre com a aparência do Giro, no Android também, e um app vazio instala o pacote | Feita |
 | 2. Piloto | Button, TextField, Checkbox e Card | Estão no showcase, com testes | Feita |
-| 3. Simples | Os componentes que no Flutter são o widget do Material com o tema do Giro | Estão no showcase, com testes | Em andamento: 11 de 18 (Switch, Radio, Slider, Tooltip, Divider, Badge, ProgressIndicator, Chips, ListItem, ToggleButton e TabBar) |
+| 3. Simples | Os componentes que no Flutter são o widget do Material com o tema do Giro | Estão no showcase, com testes | Em andamento: 15 de 18. Faltam Table, DatePicker e TimePicker |
 | 4. Próprios | Os demais, como Select, Filter e FileUpload | O `components.json` não tem mais o que o Flutter já tem | Em andamento: Avatar |
 | 5. Entrega | Showcase no Hub, dados no MCP e publicação | Um app consegue instalar | A fazer |
 
