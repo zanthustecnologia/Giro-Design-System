@@ -18,15 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.InputMode
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.zanthus.giro.theme.GiroTheme
@@ -64,17 +55,7 @@ public fun <T> GiroRadioGroup(
     modifier: Modifier = Modifier,
     orientation: GiroOrientation = GiroOrientation.Vertical,
 ) {
-    val inputMode = LocalInputModeManager.current
-    val requesters = remember(items.size) { items.map { FocusRequester() } }
-
-    /** A próxima opção habilitada na direção de [step], dando a volta no fim. */
-    fun move(from: Int, step: Int) {
-        val next = (1..items.size).map { (from + it * step).mod(items.size) }.firstOrNull { items[it].enabled } ?: return
-        // Depois de um clique, a seta sozinha não volta a mostrar o foco.
-        inputMode.requestInputMode(InputMode.Keyboard)
-        requesters[next].requestFocus()
-        if (items[next].value != selected) onSelect(items[next].value)
-    }
+    val arrows = rememberArrowKeys(items.size, vertical = true, canFocus = { items[it].enabled }) { if (items[it].value != selected) onSelect(items[it].value) }
 
     val options: @Composable () -> Unit = {
         items.forEachIndexed { index, item ->
@@ -82,15 +63,7 @@ public fun <T> GiroRadioGroup(
                 item = item,
                 isSelected = item.value == selected,
                 onClick = { onSelect(item.value) },
-                modifier = Modifier.focusRequester(requesters[index]).onKeyEvent { event ->
-                    val step = when (event.key) {
-                        Key.DirectionDown, Key.DirectionRight -> 1
-                        Key.DirectionUp, Key.DirectionLeft -> -1
-                        else -> return@onKeyEvent false
-                    }
-                    if (event.type == KeyEventType.KeyDown) move(index, step)
-                    true
-                },
+                modifier = arrows.item(index),
             )
         }
     }

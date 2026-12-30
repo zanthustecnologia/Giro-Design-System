@@ -127,7 +127,7 @@ public fun GiroButton(
                 color = spec.focusOutlineColor,
                 width = GiroButtonSpec.focusOutlineWidth,
                 offset = GiroButtonSpec.focusOutlineOffset,
-                radius = GiroButtonSpec.radius,
+                shape = shape,
             )
             .clip(shape)
             .background(background)
@@ -147,9 +147,9 @@ public fun GiroButton(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (iconOnly) {
-                    ButtonIcon(icon, Modifier.semantics { contentDescription = text })
+                    IconSlot(GiroButtonSpec.iconSize, Modifier.semantics { contentDescription = text }) { icon?.invoke() }
                 } else {
-                    if (iconPosition == GiroIconPosition.Left) ButtonIcon(icon)
+                    if (icon != null && iconPosition == GiroIconPosition.Left) IconSlot(GiroButtonSpec.iconSize, icon = icon)
                     Text(
                         text = text,
                         style = GiroTheme.typography.labelLarge.copy(fontSize = GiroButtonSpec.fontSize, fontWeight = GiroButtonSpec.fontWeight),
@@ -157,7 +157,7 @@ public fun GiroButton(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    if (iconPosition == GiroIconPosition.Right) ButtonIcon(icon)
+                    if (icon != null && iconPosition == GiroIconPosition.Right) IconSlot(GiroButtonSpec.iconSize, icon = icon)
                 }
             }
             if (busy) Spinner()
@@ -191,12 +191,6 @@ private fun padding(variant: GiroButtonVariant, isLg: Boolean, hasIcon: Boolean,
         else -> GiroButtonSpec.smPaddingInlineIcon
     }
     return if (position == GiroIconPosition.Left) PaddingValues(start = iconSide, end = side) else PaddingValues(start = side, end = iconSide)
-}
-
-/** O ícone no tamanho do token, seja qual for o tamanho do desenho dele. */
-@Composable
-private fun ButtonIcon(icon: (@Composable () -> Unit)?, modifier: Modifier = Modifier) {
-    if (icon != null) Box(modifier.size(GiroButtonSpec.iconSize), propagateMinConstraints = true) { icon() }
 }
 
 /** O spinner do Fluent, uma volta por segundo. Com as animações do sistema desligadas, fica parado. */

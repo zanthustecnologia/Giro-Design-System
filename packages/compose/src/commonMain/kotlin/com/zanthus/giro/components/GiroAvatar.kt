@@ -73,7 +73,7 @@ public fun GiroAvatar(
         if (icon != null) {
             CompositionLocalProvider(LocalContentColor provides spec.color) {
                 val iconSize = if (isLg) GiroAvatarSpec.lgIconSize else GiroAvatarSpec.smIconSize
-                Box(Modifier.size(iconSize).clearAndSetSemantics {}, propagateMinConstraints = true) { icon() }
+                IconSlot(iconSize, Modifier.clearAndSetSemantics {}, icon)
             }
         } else if (text != null) {
             // O círculo tem tamanho fixo: as iniciais não crescem com o texto do sistema, para não cortar.

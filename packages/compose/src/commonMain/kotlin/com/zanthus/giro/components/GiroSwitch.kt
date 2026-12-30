@@ -3,6 +3,7 @@ package com.zanthus.giro.components
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
@@ -43,8 +44,22 @@ public fun GiroSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val spec = GiroSwitchSpec(GiroTheme.colors)
     val interaction = remember { MutableInteractionSource() }
+
+    SwitchTrack(
+        checked = checked,
+        enabled = enabled,
+        interaction = interaction,
+        modifier = modifier
+            .leavesKeyboardOnTouch()
+            .toggleable(checked, interaction, indication = null, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
+    )
+}
+
+/** O desenho da chave, sem o toque: num item de lista, quem responde é a linha inteira. */
+@Composable
+internal fun SwitchTrack(checked: Boolean, enabled: Boolean, interaction: InteractionSource, modifier: Modifier = Modifier) {
+    val spec = GiroSwitchSpec(GiroTheme.colors)
     val isFocusVisible = enabled && interaction.isFocusVisible()
     val track = if (checked) {
         interaction.pick(enabled, spec.backgroundChecked, spec.backgroundCheckedHover, spec.backgroundCheckedHover, spec.backgroundCheckedDisabled)
@@ -64,11 +79,9 @@ public fun GiroSwitch(
                 color = if (isFocusVisible) spec.focusOutlineColor else spec.border,
                 width = if (isFocusVisible) GiroSwitchSpec.focusOutlineWidth else GiroSwitchSpec.borderWidth,
                 offset = 0.dp,
-                radius = GiroSwitchSpec.radius,
+                shape = RoundedCornerShape(GiroSwitchSpec.radius),
             )
             .background(track, RoundedCornerShape(GiroSwitchSpec.radius))
-            .leavesKeyboardOnTouch()
-            .toggleable(checked, interaction, indication = null, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(GiroSwitchSpec.padding),
         contentAlignment = Alignment.CenterStart,
     ) {

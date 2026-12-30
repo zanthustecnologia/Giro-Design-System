@@ -46,7 +46,6 @@ public fun GiroCheckbox(
 ) {
     val spec = GiroCheckboxSpec(GiroTheme.colors)
     val interaction = remember { MutableInteractionSource() }
-    val isMarked = checked || indeterminate
     val state = if (indeterminate) ToggleableState.Indeterminate else ToggleableState(checked)
     val halo = interaction.halo(enabled, spec.wrapperBackgroundHover, spec.wrapperBackgroundPressed)
 
@@ -56,34 +55,7 @@ public fun GiroCheckbox(
         },
         horizontalArrangement = Arrangement.spacedBy(GiroCheckboxSpec.gap),
     ) {
-        Box(
-            modifier = Modifier.size(GiroCheckboxSpec.wrapperSize).background(halo, RoundedCornerShape(GiroCheckboxSpec.wrapperRadius)),
-            contentAlignment = Alignment.Center,
-        ) {
-            val shape = RoundedCornerShape(GiroCheckboxSpec.radius)
-            val fill = if (enabled) spec.backgroundChecked else spec.backgroundDisabled
-            val border = when {
-                !enabled -> spec.borderDisabled
-                isMarked -> spec.borderChecked
-                else -> spec.borderDefault
-            }
-            Box(
-                modifier = Modifier
-                    .size(BOX_SIZE.dp)
-                    .background(if (isMarked) fill else Color.Transparent, shape)
-                    .border(GiroCheckboxSpec.borderWidth, border, shape),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (isMarked) {
-                    Icon(
-                        imageVector = if (indeterminate) GiroIcons.Subtract12Filled else GiroIcons.Checkmark12Filled,
-                        contentDescription = null,
-                        tint = spec.iconColor,
-                        modifier = Modifier.size(GiroCheckboxSpec.iconSize),
-                    )
-                }
-            }
-        }
+        CheckboxBox(state, enabled, halo)
         if (label != null) {
             Text(
                 text = label,
@@ -96,6 +68,42 @@ public fun GiroCheckbox(
                 // Com várias linhas, a caixa fica no meio da primeira.
                 modifier = Modifier.padding(vertical = (GiroCheckboxSpec.wrapperSize - GiroCheckboxSpec.labelLineHeight.value.dp) / 2),
             )
+        }
+    }
+}
+
+/** O desenho da caixa, sem o toque: num item de lista, quem responde é a linha inteira. */
+@Composable
+internal fun CheckboxBox(state: ToggleableState, enabled: Boolean, halo: Color) {
+    val spec = GiroCheckboxSpec(GiroTheme.colors)
+    val isMarked = state != ToggleableState.Off
+
+    Box(
+        modifier = Modifier.size(GiroCheckboxSpec.wrapperSize).background(halo, RoundedCornerShape(GiroCheckboxSpec.wrapperRadius)),
+        contentAlignment = Alignment.Center,
+    ) {
+        val shape = RoundedCornerShape(GiroCheckboxSpec.radius)
+        val fill = if (enabled) spec.backgroundChecked else spec.backgroundDisabled
+        val border = when {
+            !enabled -> spec.borderDisabled
+            isMarked -> spec.borderChecked
+            else -> spec.borderDefault
+        }
+        Box(
+            modifier = Modifier
+                .size(BOX_SIZE.dp)
+                .background(if (isMarked) fill else Color.Transparent, shape)
+                .border(GiroCheckboxSpec.borderWidth, border, shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (isMarked) {
+                Icon(
+                    imageVector = if (state == ToggleableState.Indeterminate) GiroIcons.Subtract12Filled else GiroIcons.Checkmark12Filled,
+                    contentDescription = null,
+                    tint = spec.iconColor,
+                    modifier = Modifier.size(GiroCheckboxSpec.iconSize),
+                )
+            }
         }
     }
 }
