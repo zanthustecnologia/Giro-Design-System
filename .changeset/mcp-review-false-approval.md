@@ -13,3 +13,5 @@
 - **review-giro-css e review-giro-file:** apontam medidas negativas, como `marginTop: -8`, com o token dentro de `calc()`.
 - **review-giro-file:** escreve em português os avisos de cor, medida e token.
 - **get-giro-component-metadata e get-giro-system-prompt:** dizem quais props precisam de outra.
+- **get-giro-system-prompt:** diz de qual pacote vêm os ícones.
+- **get-giro-component-metadata e get-giro-component-examples:** corrigem os exemplos do `Radio`, que usavam `RadioGroup`, um nome que o pacote não exporta.

@@ -2160,8 +2160,8 @@ export const COMPONENTS: ComponentMetadata[] = [
       }
     ],
     "examples": [
-      "<RadioGroup \n  items={[\n    { value: 'option1', label: 'Opção 1' },\n    { value: 'option2', label: 'Opção 2' }\n  ]}\n  onValueChange={(value) => setSelected(value)}\n  defaultValue=\"option1\"\n/>",
-      "<RadioGroup \n  items={options}\n  onValueChange={handleChange}\n  name=\"preference\"\n  orientation=\"horizontal\"\n  ariaLabel=\"Selecione sua preferência\"\n/>"
+      "<Radio\n  items={[\n    { value: 'option1', label: 'Opção 1' },\n    { value: 'option2', label: 'Opção 2' }\n  ]}\n  onValueChange={(value) => setSelected(value)}\n  defaultValue=\"option1\"\n/>",
+      "<Radio\n  items={options}\n  onValueChange={handleChange}\n  name=\"preference\"\n  orientation=\"horizontal\"\n  ariaLabel=\"Selecione sua preferência\"\n/>"
     ],
     "keywords": [
       "radio",

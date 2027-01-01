@@ -11,6 +11,7 @@ import { formatComponentBlock } from '../src/lib/formatter.js';
 import { auditGuidelines } from '../src/lib/guideline-audit.js';
 import { auditUsage } from '../src/lib/usage-audit.js';
 import { handleReviewCss, handleReviewFile, handleReviewUsage } from '../src/tools/review.js';
+import { handleSystemPrompt } from '../src/tools/system.js';
 
 const WRONG = `import { Button } from '@giro-ds/react';
 
@@ -195,6 +196,18 @@ test('the examples of every component pass the review', () => {
     ),
   );
   assert.deepEqual(alarms, []);
+});
+
+test('the examples of a component use the name the package exports', () => {
+  const wrong = COMPONENTS.flatMap(({ name, examples }) =>
+    examples.filter((example) => !new RegExp(`<${name}\\b|\\bshow${name}\\(`).test(example)).map((example) => `${name}: ${example.split('\n')[0]}`),
+  );
+  assert.deepEqual(wrong, []);
+});
+
+test('the system prompt says where the icons come from', async () => {
+  const { content } = await handleSystemPrompt({});
+  assert.match(content[0].text, /from '@fluentui\/react-icons'/);
 });
 
 test('with no findings, the voice only speaks for what it checks', () => {

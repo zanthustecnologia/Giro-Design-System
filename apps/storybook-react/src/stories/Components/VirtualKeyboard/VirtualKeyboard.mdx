@@ -44,7 +44,7 @@ import { VirtualKeyboard } from '@giro-ds/react';
       No modo <strong>native</strong>, passe um <code>ref</code> do campo de texto para a prop <code>targetRef</code>. O teclado aparecerá ao focar no campo e sumirá ao perder o foco.
     </>,
     <>
-      Use <code>showEmoticonButton</code> para controlar se o botao <code>{'{emoticon}'}</code> deve aparecer. Isso permite ativar ou desativar emojis conforme a regra de negocio da tela.
+      Use <code>Emoji</code> para controlar se o botao <code>{'{emoticon}'}</code> deve aparecer. Isso permite ativar ou desativar emojis conforme a regra de negocio da tela.
     </>,
   ]}
 />
@@ -59,7 +59,7 @@ O VirtualKeyboard possui dois modos de exibição, configurados pela prop `varia
 
 O teclado fica sempre visível na tela com um **TextField próprio** acima. O campo é somente leitura — toda a entrada vem pelas teclas do teclado. Ideal para totens, painéis e interfaces sem teclado físico onde a digitação é o fluxo principal.
 
-Use `textFieldLabel` e `textFieldPlaceholder` para personalizar o campo interno.
+Use `placeholder` para mudar o texto de ajuda do campo interno.
 
 <Canvas of={VirtualKeyboardStories.ModoFixed} />
 
@@ -92,7 +92,7 @@ Indicado para entradas de PINs, senhas e códigos. Exibe apenas os dígitos de 0
 
 ### Sem botao de smileys
 
-Quando a tela nao deve permitir emojis, desative o botao de smileys com <code>showEmoticonButton=false</code>.
+Quando a tela nao deve permitir emojis, deixe `Emoji` em `false`, que e o padrao: o botao de smileys nao aparece.
 
 <Canvas of={VirtualKeyboardStories.SemEmoji} />
 

@@ -161,6 +161,7 @@ export const BEHAVIOR = [
 export const CODE_RULES = [
   'React: `pnpm add @giro-ds/react @giro-ds/tokens`. Importe uma vez, na entrada do app: `@giro-ds/tokens/build/css/giro-tokens.css` e `@giro-ds/react/dist/styles.css`.',
   "Componentes vêm de `@giro-ds/react`: `import { Button, TextField } from '@giro-ds/react'`.",
+  "React: os ícones são os do Fluent, do pacote `@fluentui/react-icons` (`pnpm add @fluentui/react-icons`): `import { Add20Regular } from '@fluentui/react-icons'`.",
   'Nunca use props marcadas como descontinuadas.',
   'No CSS do produto, use só tokens semânticos, escolhidos pelo papel: `var(--color-text-primary)`, `var(--space-container-md)`, `var(--radius-lg)`.',
   'Não use valores fixos (hex, px), tokens core (`--color-neutral-900`, `--color-brand-primary-500`, `--spacing-16`) nem os tokens legados (`--color-brand-primary-default`, `--color-neutral-low-default`, `--border-radius-8`).',

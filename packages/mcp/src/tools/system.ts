@@ -137,6 +137,7 @@ Pick the token by role, not by value:
 ## Rules
 - Load the styles once, in the app entry: \`import '@giro-ds/tokens/build/css/giro-tokens.css'\` and \`import '@giro-ds/react/dist/styles.css'\`
 - Import components from \`@giro-ds/react\`: \`import { Button, TextField } from '@giro-ds/react'\`
+- Icons are the Fluent ones, from the \`@fluentui/react-icons\` package (\`pnpm add @fluentui/react-icons\`): \`import { Add20Regular } from '@fluentui/react-icons'\`
 - Never use props marked as DEPRECATED
 - Never use core tokens (\`--color-neutral-900\`, \`--color-brand-primary-500\`, \`--spacing-16\`) or legacy tokens (\`--color-brand-primary-default\`, \`--color-neutral-low-default\`, \`--border-radius-8\`) in product CSS
 - Never override semantic or component tokens. The only allowed override is the product brand contract, in \`:root\`

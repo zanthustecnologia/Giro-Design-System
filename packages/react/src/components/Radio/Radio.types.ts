@@ -26,7 +26,7 @@ export interface RadioProps {
  * Props do componente RadioGroup
  * @example
  * ```tsx
- * <RadioGroup 
+ * <Radio
  *   items={[
  *     { value: 'option1', label: 'Opção 1' },
  *     { value: 'option2', label: 'Opção 2' }
@@ -37,7 +37,7 @@ export interface RadioProps {
  * ```
  * @example
  * ```tsx
- * <RadioGroup 
+ * <Radio
  *   items={options}
  *   onValueChange={handleChange}
  *   name="preference"

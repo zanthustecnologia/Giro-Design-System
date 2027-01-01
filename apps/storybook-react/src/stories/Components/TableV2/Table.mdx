@@ -7,15 +7,14 @@ import { Footer } from '../../../internal-components/mdx/Footer/Footer';
 
 # TableV2
 
-O TableV2 é a nova implementação da tabela, construída com [TanStack Table](https://tanstack.com/table/latest). Oferece uma API declarativa baseada em `createColumnHelper`, com suporte a tipagem genérica, renderização customizada por célula e extensibilidade nativa da biblioteca.
+O TableV2 é a nova implementação da tabela, construída com [TanStack Table](https://tanstack.com/table/latest). Oferece uma API declarativa baseada em `createTableColumnHelper`, com suporte a tipagem genérica, renderização customizada por célula e extensibilidade nativa da biblioteca.
 
 <Canvas of={TableStories.Default} />
 
 ## Importação
 
 ```js
-import { TableV2 } from '@giro-ds/react';
-import { createColumnHelper } from '@tanstack/react-table';
+import { TableV2, createTableColumnHelper } from '@giro-ds/react';
 ```
 
 <div style={{ marginTop: '48px' }} />
@@ -31,8 +30,8 @@ import { createColumnHelper } from '@tanstack/react-table';
 <UsageGuidelines
   guidelines={[
     <>
-      Use <code>createColumnHelper&lt;T&gt;()</code> para definir as colunas com tipagem automática. O helper garante autocompletar e segurança de tipos nas células.
-      Para usar o <code>createColumnHelper</code>, é necessário importá-lo de <code>@giro-ds/react</code>.
+      Use <code>createTableColumnHelper&lt;T&gt;()</code> para definir as colunas com tipagem automática. O helper garante autocompletar e segurança de tipos nas células.
+      Importe o <code>createTableColumnHelper</code> de <code>@giro-ds/react</code>.
     </>,
     <>
       Use <code>columnHelper.accessor('campo', {'{'} header, cell {'}'} )</code> para colunas que leem diretamente de uma propriedade do dado.

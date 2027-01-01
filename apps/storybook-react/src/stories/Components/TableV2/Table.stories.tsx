@@ -156,7 +156,7 @@ const meta: Meta<DefaultArgs> = {
     layout: 'centered',
     docs: {
       description: {
-        component: 'O TableV2 é a nova implementação da tabela, construída com TanStack Table. Oferece uma API declarativa baseada em `createColumnHelper`, com suporte a tipagem genérica, renderização customizada por célula e extensibilidade nativa da biblioteca.',
+        component: 'O TableV2 é a nova implementação da tabela, construída com TanStack Table. Oferece uma API declarativa baseada em `createTableColumnHelper`, com suporte a tipagem genérica, renderização customizada por célula e extensibilidade nativa da biblioteca.',
       },
     },
   },

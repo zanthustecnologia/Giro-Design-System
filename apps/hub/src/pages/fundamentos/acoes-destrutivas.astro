@@ -35,7 +35,7 @@ const CHECKLIST: [string, string[]][] = [
       'O título é a pergunta, com o verbo e o objeto.',
       'O texto diz a consequência e se dá para desfazer.',
       'O botão repete o verbo; nunca “Sim” ou “OK”.',
-      'Foco inicial na opção segura; Esc não executa.',
+      'Foco inicial na opção segura; Esc e clique fora não executam.',
     ],
   ],
   [
@@ -137,7 +137,7 @@ const CHECKLIST: [string, string[]][] = [
       <li>O título é a pergunta, com o verbo e o objeto: “Excluir o cliente Padaria Central?”.</li>
       <li>O texto diz a consequência e se dá para desfazer. Sem “Tem certeza?”.</li>
       <li>O botão da ação repete o verbo. Quando a ação é cancelar, a saída segura é “Voltar”.</li>
-      <li>O foco começa na opção segura. <kbd class="key">Esc</kbd> e o clique fora fecham sem executar.</li>
+      <li>O foco começa na opção segura. <kbd class="key">Esc</kbd> e o clique fora nunca executam a ação. No React, o <code>Dialog</code> só fecha pelos botões.</li>
       <li>No <code>Dialog</code>, o texto dos botões vem de <code>textPrimaryAction</code> e <code>textSecondaryAction</code>.</li>
       <li>Uma confirmação por ação. Dois diálogos seguidos ensinam a clicar sem ler.</li>
     </ul>
