@@ -21,12 +21,12 @@ const meta: Meta<typeof Chips> = {
     },
     disabled: {
       control: { type: 'boolean' },
-      description: 'Desabilita o chip visualmente e bloqueia interações. Sobrescreve backgroundColor e foregroundColor.',
+      description: 'Desabilita o chip visualmente e bloqueia interações. Sobrescreve backgroundColor e textColor.',
     },
     variant: {
       control: { type: 'select' },
       options: ['neutral', 'brand', 'success', 'alert'],
-      description: 'Preset semântico de cor. Pode ser sobrescrito por backgroundColor/foregroundColor.',
+      description: 'Preset semântico de cor. Pode ser sobrescrito por backgroundColor/textColor.',
     },
     backgroundColor: {
       control: { type: 'text' },

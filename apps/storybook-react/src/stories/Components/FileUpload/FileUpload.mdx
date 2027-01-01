@@ -61,13 +61,13 @@ Quando `multiple={false}`, cada nova seleção substitui o arquivo anterior.
 
 ### Com limite de tamanho
 
-Arquivos que excedem `maxSize` (em bytes) são silenciosamente ignorados na seleção e no drop.
+Arquivos que excedem `maxFileSize` (em bytes) não entram na lista, na seleção e no drop, e o componente mostra uma mensagem de erro.
 
 <Canvas of={FileUploadStories.ComLimiteDeTamanho} />
 
 ### Com máximo de arquivos
 
-Use `maxFiles` para limitar a quantidade total de arquivos aceitos. Arquivos excedentes são descartados.
+Use `maxFilesQuantity`, com `multiple`, para limitar a quantidade total de arquivos aceitos. Arquivos excedentes são descartados, e o componente mostra uma mensagem de erro.
 
 <Canvas of={FileUploadStories.ComMaximoDeArquivos} />
 
@@ -107,7 +107,7 @@ Use `maxFiles` para limitar a quantidade total de arquivos aceitos. Arquivos exc
           <FileUpload
             helperText="Formatos aceitos: PNG, JPG. Máximo: 2 MB por arquivo."
             accept="image/png, image/jpeg"
-            maxSize={2 * 1024 * 1024}
+            maxFileSize={2 * 1024 * 1024}
           />
         ),
         description: "Informe os formatos aceitos e o limite de tamanho no helperText. O usuário sabe o que pode enviar antes mesmo de selecionar o arquivo."

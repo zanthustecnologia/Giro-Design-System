@@ -35,7 +35,7 @@ import { Chips } from '@giro-ds/react';
       Escolha o <code>variant</code> de acordo com a semântica do conteúdo: <code>success</code> para estados ativos ou positivos, <code>alert</code> para situações que requerem atenção, <code>neutral</code> ou <code>brand</code> para classificações e etiquetas informativas.
     </>,
     <>
-      Para cores fora dos presets semânticos, use as props <code>backgroundColor</code> e <code>foregroundColor</code> passando qualquer token CSS do sistema sem o prefixo <code>--</code>. Ex: <code>backgroundColor="color-brand-secondary-medium"</code>.
+      Para cores fora dos presets semânticos, use as props <code>backgroundColor</code> e <code>textColor</code> passando qualquer token CSS do sistema sem o prefixo <code>--</code>. Ex: <code>backgroundColor="color-brand-secondary-medium"</code>.
     </>,
     <>
       Use ícones à esquerda para reforçar visualmente a semântica do tipo. Use ícones à direita, como o de fechar, apenas quando o chip representar um filtro removível.
@@ -57,7 +57,7 @@ import { Chips } from '@giro-ds/react';
 
 ### Cores customizadas via tokens
 
-Use `backgroundColor` e `foregroundColor` para aplicar qualquer token de cor do sistema, sem precisar de um novo `variant`.
+Use `backgroundColor` e `textColor` para aplicar qualquer token de cor do sistema, sem precisar de um novo `variant`.
 
 <Canvas of={ChipsStories.CoresCustomizadas} />
 

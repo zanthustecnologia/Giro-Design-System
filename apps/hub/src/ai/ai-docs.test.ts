@@ -17,15 +17,6 @@ const prose = (mdx: string) => mdx.replace(/```[\s\S]*?```/g, '').replace(/^impo
 const namesIn = (text: string) =>
   [...text.matchAll(/(?:`|<code>)([a-z]+[A-Z]\w*)(?:=[^`<]*|(?:<T>|&lt;T&gt;)?\(\))?(?:`|<\/code>)/g)].map(([, name]) => name);
 
-/**
- * Nomes errados que já estavam na documentação e esperam correção. O teste também falha quando
- * um deles sai do texto: aí ele sai daqui.
- */
-const PENDING: Record<string, string[]> = {
-  Chips: ['foregroundColor'],
-  FileUpload: ['maxSize', 'maxFiles'],
-};
-
 describe('Documentação dos componentes para IA', () => {
   const exported = readFileSync(new URL('packages/react/src/components/index.ts', ROOT), 'utf8').replace(/\b\w+ as /g, '');
   const known = new Set([...OUTSIDE.map((name) => [name]), ...JSON.stringify(COMPONENTS).matchAll(/\w+/g), ...exported.matchAll(/\w+/g)].map(([word]) => word));
@@ -40,7 +31,7 @@ describe('Documentação dos componentes para IA', () => {
 
         const invented = [...new Set(namesIn(prose(mdx)))].filter((name) => !known.has(name));
 
-        assert.deepEqual(invented, PENDING[folder] ?? []);
+        assert.deepEqual(invented, []);
       });
     }
   }
